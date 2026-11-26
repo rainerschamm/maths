@@ -35,6 +35,8 @@ None of the programs read input, apart from `GeneralMorphismFrame`'s optional ar
 | `GeneticDGraph` | Genetic algorithm searching for the kernel size $m$ that maximises the expected number of kernels in a 50-frame. |
 | `GeneticFrame` | Genetic algorithm searching for the 3-part partition of a 100-frame that contributes most to the expected number of $f$-partitions (pattern 15). |
 
+| `LargeN` | **Added in 2026, not an original source.** Evaluates the same sum as `GeneralMorphismFrame` in log-space, for $n$ up to about $10^{300}$, for 2- and 3-point frames with a central point. It only enumerates non-central clusters of size up to $\log_2 n + 40$, so it is not valid for the complete frame. `LargeNTest` checks it against `GeneralMorphismFrame` at $n = 50$. Args: `check`, `table`, or `scan <from> <to> <step>` (range of $\log_2 n$). |
+
 Shared code: `Combinatorics` (exact binomial coefficients via `BigInteger`) and `BitVector` (the genetic algorithms' chromosome).
 
 ## Changes from the 2001–2002 sources
