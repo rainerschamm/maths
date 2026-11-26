@@ -1,0 +1,72 @@
+Hello Proff =)
+
+here is a list of the current changes. All page numbers refer to the NEW version.
+
+ 1) P5 Definition 2.2 (iv): added the equality symbol
+
+ 2) P8 L12: added text that explains the use of 2^^X notation for the power set of X.
+
+ 3) P8 L14: corrected a <script> K to <normal> K
+
+ 4) P10 Definintion 2.16: added this definition which defines an omega-categorical theory
+
+ 5) P15: added a new sentence right before Theorem 2.26 which says that the problem is decidable since the theory T is recursive
+
+ 6) P16 L1: changed "Proof" into "Sketch"
+
+ 7) P16 L2: added text in brackets which helps to explain the slightly sloppy notation (elements will interpret some implicit constants)
+
+ 8) P18 Definition 3.1: rewrote this definition as proposed by replacing the text "infinite formula" with the equivalent symbols
+
+ 9) P18 L-3: added a new sentence which further explains the notion of an infinitary logic with k variables. "The point is ..."  
+
+10) P21 L13: replaced "solvable" by "decidable"
+
+11) P25 L-3 to P26 L3: rewrote the text about Le Bars's counter-example and Haplerns admission slightly
+
+12) P28 Definition 3.22: added a new definition for the notion of diameter 2
+
+13) P29 Definition 3.25: added a new definition for p-morphism (had no refernce material available, I hope
+    both directions are accuratly defined)
+
+14) P30 L-2: changed the notation of the "first-moment method" as proposed
+
+15) P31 L4: changed "Fagins" into "Fagin's"
+
+16) P32 L3: changed the notation of the "first-moment method" as proposed
+
+17) P33 L5: added new paragraph and Theorem 3.35 for the obervations made about arrow removals
+    Here, I in the end decided to simply assume uniform distribution, since it makes the proof nice and clear.
+    And after thinking about it for a while I was not all together sure anymore that the result is true anyhow for arbitrary values of p.
+
+18) P34 start of second paragraph: also changed text slightly with regard to the counter-example
+
+19) P36 L2: added text in brackes which points the reader to the Appendix for a sample proof of a first-moment method proof
+
+20) P37+P38: added new section in the Appendix of a sample proof that shows that the existence of a frame partition
+    type (which differs from the double kernel by one arrow) is almost surely false. Here I played around again with
+    different simplifications and different integrals at the end of the proof, but in the end had to settle
+    for simplifications that produced the same integral as in your paper. Also, I think there might be another
+    minor typo with regard to the evaluation of the integral in your paper: as far as I can see the "ln(c)" has to
+    go into the denominator.  
+
+21) P48: added a reference book on model theory (Chang&Keisler)
+
+--------
+
+Some issues mentioned by the examiner that I decided not to deal with:
+
+1) P7 second last paragraph in submitted paper: the examiner wanted a definition of "theory", which is done already in page 6
+
+2) P11 L-4,-5,-6 in submitted paper: examiner proposed to use larger braces.
+   I tried hard to find some in Scientific Workplace, but could not find any bigger ones =\
+
+3) P18 L-4 and P19 L-7 in submitted paper: examiner proposed to change "variables" into "bounded variables". I went back
+   to the original paper by Kolaits and Vardi and double checked this.
+   But they dont use this wording, so I decided to keep it in line with their wording.
+
+
+
+regards
+
+Rainer

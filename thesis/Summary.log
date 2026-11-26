@@ -1,0 +1,103 @@
+This is TeX, Version 3.1415 (preloaded format=latex 95.10.5)  27 MAR 2002 13:42
+**&latex Summary.tex
+(
+LaTeX2e <1995/06/01>
+Hyphenation patterns for english, ukenglish, catalan, danish, spanish, french, 
+german, italian, latin, dutch, polish, portuguese, loaded.
+(
+Document Class: article 1995/06/26 v1.3g Standard LaTeX document class
+(
+File: size12.clo 1995/06/19 v1.3e Standard LaTeX file (size option)
+)
+\c@part=\count82
+\c@section=\count83
+\c@subsection=\count84
+\c@subsubsection=\count85
+\c@paragraph=\count86
+\c@subparagraph=\count87
+\c@figure=\count88
+\c@table=\count89
+\abovecaptionskip=\skip41
+\belowcaptionskip=\skip42
+\bibindent=\dimen102
+) (
+TCI Document Style `sw20jart' <1 July 1994>.
+NOTICE: This macro file is NOT proprietary and may be freely copied and distrib
+uted.
+(
+\chaptopsep=\skip43
+\chapaftersep=\skip44
+\c@theorem=\count90
+\underheadsep=\skip45
+) (
+TCI Theorem Support for Scientific Word <1 July 1994>.
+NOTICE: This macro file is NOT proprietary and may be freely copied and distrib
+uted.
+(
+\c@theorem=\count91
+\c@axiom=\count92
+\c@remark=\count93
+\c@exercise=\count94
+))) (
+TCILATEX Macros for Scientific Word 2.5 <22 Dec 95>.
+NOTICE: This macro file is NOT proprietary and may be freely copied and distrib
+uted.
+\@hour=\count95
+\@minute=\count96
+\GRAPHICSTYPE=\count97
+\draft=\count98
+\dispkind=\count99
+\c@chapter=\count100
+\theight=\dimen103
+LaTeX Info: Redefining \rm on input line 557.
+LaTeX Info: Redefining \sf on input line 558.
+LaTeX Info: Redefining \tt on input line 559.
+LaTeX Info: Redefining \bf on input line 560.
+LaTeX Info: Redefining \it on input line 561.
+LaTeX Info: Redefining \sl on input line 562.
+LaTeX Info: Redefining \sc on input line 563.
+(
+Package: latexsym 1995/03/18 v2.2a Standard LaTeX package (lasy symbols)
+\symlasy=\mathgroup4
+LaTeX Font Info:    Overwriting symbol font `lasy' in version `bold'
+(Font)                  U/lasy/m/n --> U/lasy/b/n on input line 81.
+)
+\c@equationnumber=\count101
+\intno@=\count102
+\ex@=\dimen104
+)
+No file Summary.aux.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 15.
+LaTeX Font Info:    ... okay on input line 15.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <12> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <8> on input line 27.
+LaTeX Font Info:    External font `cmex10' loaded for size
+(Font)              <6> on input line 27.
+LaTeX Font Info:    Try loading font information for U+lasy on input line 27.
+(
+File: Ulasy.fd 1995/03/18 v2.2aLaTeX symbol font definitions
+) [1
+
+] () )
+Here is how much of TeX's memory you used:
+705 strings out of 10823
+6368 string characters out of 72203
+53534 words of memory out of 262141
+3634 multiletter control sequences out of 10000
+7747 words of font info for 28 fonts, out of 100000 for 255
+94 hyphenation exceptions out of 607
+25i,4n,21p,234b,112s stack positions out of 300i,40n,60p,4096b,4000s
+
+Output written on  (1 page, 2116 bytes).

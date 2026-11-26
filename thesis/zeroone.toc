@@ -1,0 +1,38 @@
+\contentsline {section}{\numberline {1}Introduction}{3}
+\contentsline {section}{\numberline {2}First-order logic}{5}
+\contentsline {subsection}{\numberline {2.1}Introduction}{5}
+\contentsline {subsubsection}{\numberline {2.1.1}Syntax and semantics}{5}
+\contentsline {subsubsection}{\numberline {2.1.2}Asymptotic probabilities of first-order properties}{8}
+\contentsline {subsection}{\numberline {2.2}Extension axioms}{9}
+\contentsline {subsection}{\numberline {2.3}First-order 0-1 Laws}{13}
+\contentsline {subsubsection}{\numberline {2.3.1}Labeled 0-1 Law}{13}
+\contentsline {subsubsection}{\numberline {2.3.2}Unlabeled 0-1 Law}{13}
+\contentsline {subsubsection}{\numberline {2.3.3}Relativised 0-1 Law}{14}
+\contentsline {subsubsection}{\numberline {2.3.4}Grandjean vs. Trachtenbrot}{15}
+\contentsline {subsubsection}{\numberline {2.3.5}Asymptotic probabilities of non-relational first-order sentences}{16}
+\contentsline {section}{\numberline {3}Beyond first-order logic}{18}
+\contentsline {subsection}{\numberline {3.1}0-1 Law for infinitary logics}{18}
+\contentsline {subsubsection}{\numberline {3.1.1}Introduction}{18}
+\contentsline {subsubsection}{\numberline {3.1.2}$0$-$1$ law for $L_{\infty {{\setbox 0=\hbox {$\@mathbf {x\global \edef 7{0}}$}}\mathchar "0121}}^{{{\setbox 0=\hbox {$\@mathbf {x\global \edef 7{0}}$}}\mathchar "0121}}$}{19}
+\contentsline {subsection}{\numberline {3.2}0-1 Laws for fragments of second-order logic}{20}
+\contentsline {subsubsection}{\numberline {3.2.1}Introduction}{20}
+\contentsline {subsubsection}{\numberline {3.2.2}$0$-$1$ Law for $\Sigma _{1}^{1}$(Bernays-Schoenfinkel)}{21}
+\contentsline {subsubsection}{\numberline {3.2.3}$0$-$1$ Law for $\Sigma _{1}^{1}$(Ackermann)}{22}
+\contentsline {subsubsection}{\numberline {3.2.4}Counter example for $\Sigma _{1}^{1}$(FO$^{2}$)}{24}
+\contentsline {subsection}{\numberline {3.3}Modal logics}{25}
+\contentsline {subsubsection}{\numberline {3.3.1}Introduction}{25}
+\contentsline {subsubsection}{\numberline {3.3.2}Syntax and semantics}{26}
+\contentsline {subsubsection}{\numberline {3.3.3}0-1 Law for structure validity}{27}
+\contentsline {subsubsection}{\numberline {3.3.4}The modal logic of the countable random frame}{28}
+\contentsline {subsubsection}{\numberline {3.3.5}Kernel partitions}{30}
+\contentsline {subsubsection}{\numberline {3.3.6}Investigations into an axiomatization of $ML^{as}$}{31}
+\contentsline {section}{\numberline {4}Conclusion}{34}
+\contentsline {section}{\numberline {5}Appendix}{37}
+\contentsline {subsection}{\numberline {5.1}Example of analytic proof}{37}
+\contentsline {subsection}{\numberline {5.2}Java Frame class}{39}
+\contentsline {subsubsection}{\numberline {5.2.1}Short description}{39}
+\contentsline {subsubsection}{\numberline {5.2.2}The code}{39}
+\contentsline {subsection}{\numberline {5.3}Java class for evaluating the expected number of f-partitions}{42}
+\contentsline {subsubsection}{\numberline {5.3.1}Short description}{42}
+\contentsline {subsubsection}{\numberline {5.3.2}The code}{42}
+\contentsline {subsection}{\numberline {5.4}References}{47}

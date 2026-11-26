@@ -1,0 +1,54 @@
+# Zero-One Laws thesis experiments (Java)
+
+These are the numerical experiments written in 2001–2002 for the dissertation *Zero-One Laws and Almost Sure Validities on Finite Structures* (see `../thesis/zeroone.md`, especially sections 3.3.5–3.3.6 and the Appendix). They estimate, for random frames (directed graphs with loops) of size $n$ and edge probability $p = 1/2$, how likely kernels, double kernels and $f$-partitions are, or how many to expect.
+
+The sources were originally stored in `CORBALab/source/com/corbalab/Thesis`. This folder is a Maven version of them.
+
+## Build and run
+
+Requires JDK 21. The Maven wrapper is included, so no separate Maven install is needed.
+
+```sh
+./mvnw verify                      # compile + run the JUnit tests
+./mvnw test -Dtest=FrameTest       # run a single test class
+./mvnw exec:java                   # run GeneralMorphismFrame (default main class)
+./mvnw exec:java -Dexec.mainClass=com.corbalab.thesis.KernelFrame
+./mvnw exec:java -Dexec.args="50 0 15"   # GeneralMorphismFrame with the thesis appendix settings
+```
+
+None of the programs read input, apart from `GeneralMorphismFrame`'s optional arguments. All other parameters are constants in the source, as they were in 2001.
+
+## Programs
+
+| Class | What it computes |
+|---|---|
+| `Frame` | The random frame (boolean adjacency matrix) used by most programs. Thesis Appendix 5.2. `main` prints a random 3-element frame. |
+| `GeneralMorphismFrame` | Expected number of $f$-partitions of a random $n$-frame for each 3-element target frame $f$ (patterns 0–15 = choices of the edges among points 1, 2). It sums over all compositions of $n$ into 3 parts. Thesis Appendix 5.3. Args: `[n] [firstPattern] [lastPattern]`, default `1000 6 6` (the values left in the source); the thesis used `50 0 15`. |
+| `SizeCheck` | Same calculation for one pattern (14), printing the partitions that contribute most. |
+| `MorphismFrame` | Earlier version of the above with explicit loops for 3 parts, for a random target frame and $n = 6..19$. Also contains `doubleKernelEstimation()` (not called from `main`). |
+| `KernelFrame` | Expected number of kernels of the predicted size $m = \lceil \log_{1/q} n - \log_{1/q}\log_{1/q} n \rceil$ for $n = 5$ up to $10^6$ (prints a line for every $n$). |
+| `KernelGraph` | Prints that predicted kernel size $m$ for $n = 1000, 2000, \dots, 5000$. |
+| `AntiFrame` | Monte Carlo estimate (10,000 random 20-frames) of the probability of a stable set that dominates all points reachable from point 0. |
+| `AntiFrameCalc` | Closed-form version of `AntiFrame` for frame sizes 10–1000, compared against the predicted size. |
+| `AntiDiGraph` | Monte Carlo estimate (100,000 random 100-frames) of the probability of a dominating stable set of size 1–7. |
+| `GeneticAlg` | Toy genetic algorithm that maximises $\cos x - \sin 2x$ on $[0, 2\pi]$. |
+| `GeneticDGraph` | Genetic algorithm searching for the kernel size $m$ that maximises the expected number of kernels in a 50-frame. |
+| `GeneticFrame` | Genetic algorithm searching for the 3-part partition of a 100-frame that contributes most to the expected number of $f$-partitions (pattern 15). |
+
+Shared code: `Combinatorics` (exact binomial coefficients via `BigInteger`) and `BitVector` (the genetic algorithms' chromosome).
+
+## Changes from the 2001–2002 sources
+
+The calculations are unchanged. The only edits were those needed for a modern build, plus some de-duplication:
+
+- The package is now `com.corbalab.thesis` (was `com.corbalab.Thesis`). Line endings are LF instead of CRLF, and unused imports are removed.
+- The `combination` methods, copied identically into nine classes, now live in `Combinatorics`.
+- `GeneticAlg`, `GeneticDGraph` and `GeneticFrame` each declared their own top-level `BitVector` and `Farm` classes, so they could not be compiled together. `BitVector` is now a single shared class. Each `Farm` (they differ) is now a static nested class of its program.
+- `new Integer(bv).doubleValue()` (removed from modern Java) is now a plain widening conversion. `Frame` is now `public`.
+- `GeneralMorphismFrame.main` takes optional arguments, with the original hard-coded values as defaults.
+- Three compiler lint warnings are fixed: static members are qualified by type, and `(long)` casts on an `int` became `(int)`. The results are identical.
+
+Known quirks kept as-is:
+- Very large expected counts print as `9223372036854775807`, because `Math.round` caps at `Long.MAX_VALUE`.
+- `MorphismFrame.main` uses a `while (true) { ... break; }` loop.
+- `KernelFrame` prints about a million lines.
