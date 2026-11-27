@@ -27,6 +27,8 @@
 
 19. Double-checked frame 221 in the same way. Its restriction $p<1-1/e$ came from the proof, which used only typical configurations; a second-moment proof (Theorem F) gives presence for $p<0.9313$ and no limiting probability beyond. Checked with the exact expected count and a simulation at $p=0.75$.
 
+20. Relaxed the condition $q>1/e$ of Theorem A in the same way (Theorem A′): present for $q>0.0687$, no limit below. The classes of the looped seeds are taken of size about $\sqrt L$ to leave room for the class of the seed without a loop.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
