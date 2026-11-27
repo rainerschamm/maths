@@ -35,6 +35,8 @@
 
 23. Set out to prove the twelve "likely absent" frames absent. Eleven are, by three short first-moment theorems about a seed without a loop and its class (`absent-frames.md`). Working through the twelfth, 30139, showed that it is present, with the hosted cluster of size about $0.45L$; proved that, and confirmed it by simulation. 20 five-point frames remain.
 
+24. Went through the 20 remaining five-point frames again, this time looking for a sub-configuration that every partition must contain and bounding its expected number, instead of sorting by ways of realising the frame. Ten are absent (Theorems M and N), one more is present (15831, with a forced independent cluster of about $2\log_2\log_2n$ points). For four the first moment itself has no limit (Theorem O): it tends to $0$ along almost all sizes and grows like $\sqrt{\log n}$ along the rest. Nine frames remain open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -53,6 +55,7 @@ These are recorded because they show where the reasoning was weakest.
 - **"Combining anchors with seeds does not help below six points"** (`seed-lemma.md`). True for forced classes, false for out-seeds.
 - **The pattern "present frames have at most $2m-2$ missing arrows".** Frame 5495 has seven.
 - **The sorting of the open five-point frames.** It considered a hosted cluster only as a single point, or all clusters of about $L$ points. Frame 30139, labelled absent, is present with a cluster of a fraction of $L$ points. The eight "present" predictions were right; the labels of the 20 frames still open are unreliable.
+- **The labels "critical" and "absent or critical" for the last 20 frames.** Of the 13 "critical" ones, six are absent with probability about $1/\log n$, one is present (15831), four have a first moment without a limit, and two are still open. Of the 7 "absent or critical", four are absent with probability $n^{-0.8}$, two are expected present (40699, 46973) and one is open. The label had lumped together frames that behave in four different ways.
 - **Frame 221.** A second-moment proof with a case analysis of overlapping configurations was planned and partly worked out for frame 215. For 221 it turned out to be unnecessary: counting sets of a slightly different size, for which everything is typical, makes the proof short.
 - **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
 - **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.

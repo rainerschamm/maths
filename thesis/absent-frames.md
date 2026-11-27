@@ -186,9 +186,11 @@ For $\frac12<\gamma\le1$ and $\chi=0.45$ the bracket is at least $0.30$. So $E[W
 
 Then $Z(S)=S\cup T$, $Z(T)=Z_T=P_1\cup Q$, $Z(Q)=T$ and $Z(P_1)=Z(A)=\emptyset$, which is a partition by Lemma 1. So $E[W]\ge(1-\varepsilon_n)E[W'']$, and $P(W=0)\to0$ as in Theorem F. **Q.E.D.**
 
-**Simulation** (`scripts/chain_frames_sim.py 30139`: all independent sets $S$, with $Q$ taken as *all* points that have no arrows to or from $T$, and a direct test of the definition): a partition was found in 6 of 200 frames at $n=40$, 8 of 120 at $n=80$, 21 of 60 at $n=160$ and 10 of 24 at $n=320$. The search is narrower than the theorem, since it does not try subsets for $Q$; the trend is what matters.
+**Simulation** (`scripts/chain_frames_sim.py 30139`: all independent sets $S$, with $Q$ taken as *all* points that have no arrows to or from $T$, and a direct test of the definition): a partition was found in 6 of 200 frames at $n=40$, 8 of 120 at $n=80$, 21 of 60 at $n=160$, 10 of 24 at $n=320$ and 10 of 10 at $n=640$ (mean number of partitions $2.9$). The search is narrower than the theorem, since it does not try subsets for $Q$.
 
 ## What this says about the sorting
+
+*Added later: `remaining-frames.md` goes through the 20 frames again. Eleven are settled there (ten absent, one present); nine remain.*
 
 The sorting in `anchored-frames.md` gave each open frame an exponent computed in one of two ways of realising it: with the hosted point as a single-point cluster, or with all clusters of about $L$ points. Frame 30139 is realised in a third way, with the cluster of the hosted point of size a fraction of $L$ and its class of polynomial size, as in Theorems A and F. That possibility was not examined for any of the frames.
 

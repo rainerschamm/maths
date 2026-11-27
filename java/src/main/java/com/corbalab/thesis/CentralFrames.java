@@ -33,9 +33,10 @@ import java.util.TreeMap;
  *       1 - p > 0.2515 and so for p = 1/2: 4-point frame 215 and the frames obtained from it by
  *       adding points that have all arrows. For larger p these frames have no limiting
  *       probability or are absent; see the note.
- *   <li>CUTOFF: absent by Theorems L1 to L3 of absent-frames.md (p = 1/2): a seed without a loop
- *       whose class contains a piece that is cut off, or is cut off from a large cluster, or is
- *       shared with a second such seed.
+ *   <li>CUTOFF: absent by a first-moment theorem about a small sub-configuration: Theorems L1 to L3
+ *       of absent-frames.md (a seed without a loop whose class is cut off) and Theorems M and N of
+ *       remaining-frames.md (an isolated pair with a common exception; a chain whose last cluster
+ *       is cut off from the seed or its class).
  *   <li>ANCHORED: present by Theorem G of anchored-frames.md: a point with a host serves as a
  *       single-point anchor and the rest of the frame is an out-seed frame (Theorem B).
  *   <li>CHAIN: present by Theorem H of anchored-frames.md (5-point frames 16253, 30203, 30653), for
@@ -537,7 +538,8 @@ public class CentralFrames {
    *   <li>3: N(s) = {s, t} and N(s2) = {s2, t} for a second point s2 without a loop.
    * </ul>
    *
-   * Returns the number of the first that applies, or 0.
+   * Returns the number of the first that applies, or 0. The numbers 4 and 5 stand for Theorems M
+   * and N of remaining-frames.md, described in the code below.
    */
   static int cutOff(boolean[][] e) {
     int m = e.length;
@@ -559,7 +561,48 @@ public class CentralFrames {
           if (s2 != s && s2 != t && !e[s2][s2] && missers(e, s2) == (1 << s2 | 1 << t)) return 3;
       }
     }
+    // Theorem M of remaining-frames.md: r and q have loops and no arrows between them, both without
+    // a host; every other point with no arrow to r or to q is one point t; and at least two of the
+    // four kinds of arrows between t and r, q are absent.
+    for (int r = 1; r < m; r++)
+      for (int q = r + 1; q < m; q++) {
+        if (!e[r][r] || !e[q][q] || e[r][q] || e[q][r] || hasHostFor(e, r) || hasHostFor(e, q)) continue;
+        for (int t = 1; t < m; t++) {
+          if (t == r || t == q) continue;
+          int allowedR = 1 << q | 1 << t, allowedQ = 1 << r | 1 << t;
+          if ((missers(e, r) & ~allowedR) != 0 || (missers(e, q) & ~allowedQ) != 0) continue;
+          int absent = (e[t][r] ? 0 : 1) + (e[t][q] ? 0 : 1) + (e[r][t] ? 0 : 1) + (e[q][t] ? 0 : 1);
+          if (absent >= 2) return 4;
+        }
+      }
+    // Theorem N of remaining-frames.md: s has no loop, N(s) = {s, c}, N(c) = {y}, and s or c has no
+    // arrow to y.
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      for (int c = 1; c < m; c++) {
+        if (c == s || missers(e, s) != (1 << s | 1 << c)) continue;
+        for (int y = 1; y < m; y++)
+          if (y != s && y != c && missers(e, c) == 1 << y && (!e[s][y] || !e[c][y])) return 5;
+      }
+    }
     return 0;
+  }
+
+  /**
+   * The fifth frame of Theorem H (15831): the absent arrows are exactly the loops at s and t,
+   * c -> s, t -> c and h -> t.
+   */
+  static boolean chainSeed15831(boolean[][] e) {
+    int m = e.length;
+    if (m != 5 || missingCount(e) != 5) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int t = 1; t < m; t++)
+          for (int h = 1; h < m; h++) {
+            if (s == c || s == t || s == h || c == t || c == h || t == h) continue;
+            if (!e[s][s] && !e[t][t] && !e[c][s] && !e[t][c] && !e[h][t]) return true;
+          }
+    return false;
   }
 
   /**
@@ -689,7 +732,7 @@ public class CentralFrames {
       else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
       else if (secondMoment(e)) st = Status.MOMENT;
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
-      else if (chainSeed(e) || chainSeed5(e)) st = Status.CHAIN;
+      else if (chainSeed(e) || chainSeed5(e) || chainSeed15831(e)) st = Status.CHAIN;
       else if (determinedChain(e) || anchorSeed(e)) st = Status.MOMENT;
       else st = Status.OPEN;
       out.put(c, st);

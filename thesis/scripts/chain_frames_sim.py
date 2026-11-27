@@ -14,7 +14,7 @@ def run(code, n, rnd):
             if mask>>v&1: out|=adj[v]
         return full & ~out
     def bits(m): return [v for v in range(n) if m>>v&1]
-    miss={30203:{(1,3),(3,2),(3,4),(4,4)}, 30653:{(1,2),(2,3),(3,4),(4,4)}, 16253:{(1,2),(2,4),(4,3),(4,4)}, 16239:{(2,1),(2,4),(4,3),(4,4)}, 30139:{(1,3),(2,3),(3,2),(3,4),(4,4)}}[code]
+    miss={30203:{(1,3),(3,2),(3,4),(4,4)}, 30653:{(1,2),(2,3),(3,4),(4,4)}, 16253:{(1,2),(2,4),(4,3),(4,4)}, 16239:{(2,1),(2,4),(4,3),(4,4)}, 30139:{(1,3),(2,3),(3,2),(3,4),(4,4)}, 15831:{(1,4),(2,2),(3,2),(4,3),(4,4)}}[code]
     cand=[v for v in range(n) if not adj[v]>>v&1]; found=[0]
     def test(S):
         C=Z(S)&~S
@@ -36,6 +36,12 @@ def run(code, n, rnd):
             Q=ZT&Dset(T)                 # P_2: no arrows between it and T
             P1=ZT&~Q
             cl=[None,bits(P1),bits(Q),bits(T),bits(S)]
+        elif code==15831:
+            T=Z(C)                       # P_4 = Z(C); S is P_2, C is P_3
+            if not T or T&(S|C): return
+            P1=Z(T)&~T
+            if P1&(S|C): return
+            cl=[None,bits(P1),bits(S),bits(C),bits(T)]
         elif code==16239:
             if Z(C): return
             P1=Dset(C)&~(S|C)
