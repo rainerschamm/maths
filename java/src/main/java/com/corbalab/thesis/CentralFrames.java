@@ -1,0 +1,233 @@
+/**
+ * Thesis CentralFrames.java (added 2026, not part of the original 2001-2002 sources)
+ */
+package com.corbalab.thesis;
+
+
+import java.util.ArrayList;
+import java.util.EnumMap;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
+
+/**
+ * Classifies the finite frames with m points whose point 0 is central, up to relabelling the
+ * non-central points 1..m-1, by the rules of ../thesis/four-point-frames.md:
+ *
+ * <ol>
+ *   <li>KERNEL: the frame has a kernel, i.e. maps onto F2 (kernel-proof.md). Partition absent.
+ *   <li>TRANSFER: maps p-morphically onto a smaller central frame whose partition is almost surely
+ *       absent. Partition absent, and chi_F follows from the smaller frame's formula (Thm 3.34).
+ *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9).
+ *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
+ *   <li>OPEN: none of the above.
+ * </ol>
+ *
+ * A frame is encoded as an int: bit b is the arrow (i,j), 1 <= i,j <= m-1, with b = (i-1)(m-1)+(j-1).
+ * For m = 3 this is the "pattern" numbering of GeneralMorphismFrame and LargeN.pattern3.
+ *
+ * Args: [m] (default 4).
+ */
+public class CentralFrames {
+
+  public enum Status {
+    KERNEL, TRANSFER, BESPOKE, ANCHOR, OPEN;
+    public boolean absent() { return this == KERNEL || this == TRANSFER || this == BESPOKE; }
+  }
+
+  /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
+  static boolean bespoke(int m, int canon) { return m == 3 && (canon == 1 || canon == 9); }
+
+  static boolean[][] frame(int m, int bits) {
+    boolean[][] e = new boolean[m][m];
+    for (int i = 0; i < m; i++) { e[0][i] = true; e[i][0] = true; }
+    for (int i = 1; i < m; i++)
+      for (int j = 1; j < m; j++)
+        if ((bits >> ((i - 1) * (m - 1) + (j - 1)) & 1) != 0) e[i][j] = true;
+    return e;
+  }
+
+  static int encode(boolean[][] e) {
+    int m = e.length, bits = 0;
+    for (int i = 1; i < m; i++)
+      for (int j = 1; j < m; j++)
+        if (e[i][j]) bits |= 1 << ((i - 1) * (m - 1) + (j - 1));
+    return bits;
+  }
+
+  /** Smallest code over all relabellings of the points 1..m-1. */
+  static int canonical(int m, int bits) {
+    boolean[][] e = frame(m, bits);
+    int[] perm = new int[m - 1];
+    for (int i = 0; i < perm.length; i++) perm[i] = i + 1;
+    int best = Integer.MAX_VALUE;
+    do {
+      int c = 0;
+      for (int i = 1; i < m; i++)
+        for (int j = 1; j < m; j++)
+          if (e[perm[i - 1]][perm[j - 1]]) c |= 1 << ((i - 1) * (m - 1) + (j - 1));
+      best = Math.min(best, c);
+    } while (nextPermutation(perm));
+    return best;
+  }
+
+  static boolean nextPermutation(int[] a) {
+    int i = a.length - 2;
+    while (i >= 0 && a[i] >= a[i + 1]) i--;
+    if (i < 0) return false;
+    int j = a.length - 1;
+    while (a[j] <= a[i]) j--;
+    int t = a[i]; a[i] = a[j]; a[j] = t;
+    for (int l = i + 1, r = a.length - 1; l < r; l++, r--) { t = a[l]; a[l] = a[r]; a[r] = t; }
+    return true;
+  }
+
+  /** A kernel: non-empty, no arrows inside (so no loops), every other point has an arrow into it. */
+  static boolean hasKernel(boolean[][] e) {
+    int m = e.length;
+    for (int set = 1; set < (1 << m); set++) {
+      boolean ok = true;
+      for (int a = 0; a < m && ok; a++)
+        for (int b = 0; b < m && ok; b++)
+          if ((set >> a & 1) != 0 && (set >> b & 1) != 0 && e[a][b]) ok = false;
+      for (int w = 0; w < m && ok; w++) {
+        if ((set >> w & 1) != 0) continue;
+        boolean dom = false;
+        for (int k = 0; k < m; k++) if ((set >> k & 1) != 0 && e[w][k]) dom = true;
+        ok = dom;
+      }
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  /** Is there a p-morphism from f onto g? Brute force over all maps. */
+  static boolean ontoPMorphism(boolean[][] f, boolean[][] g) {
+    int n = f.length, m = g.length;
+    int[] map = new int[n];
+    long total = 1;
+    for (int i = 0; i < n; i++) total *= m;
+    for (long code = 0; code < total; code++) {
+      long c = code;
+      int used = 0;
+      for (int i = 0; i < n; i++) { map[i] = (int) (c % m); c /= m; used |= 1 << map[i]; }
+      if (used != (1 << m) - 1) continue;
+      if (isPMorphism(f, g, map)) return true;
+    }
+    return false;
+  }
+
+  static boolean isPMorphism(boolean[][] f, boolean[][] g, int[] map) {
+    int n = f.length, m = g.length;
+    for (int s = 0; s < n; s++)
+      for (int t = 0; t < n; t++)
+        if (f[s][t] && !g[map[s]][map[t]]) return false; // forth
+    for (int s = 0; s < n; s++)
+      for (int u = 0; u < m; u++) {
+        if (!g[map[s]][u]) continue;
+        boolean found = false;
+        for (int t = 0; t < n && !found; t++) found = f[s][t] && map[t] == u;
+        if (!found) return false; // back
+      }
+    return true;
+  }
+
+  /**
+   * The anchor construction (four-point-frames.md): a set S of non-central points (possibly empty)
+   * such that, with B the other points (x included),
+   *
+   * <ul>
+   *   <li>all arrows among B are present, and
+   *   <li>for every vector a in {0,1}^S there is a b in B with (b -> s) = a_s for all s in S and
+   *       s -> b for all s in S ("covering" points).
+   * </ul>
+   *
+   * Arrows from anchors to non-covering points of B may be missing. Returns S as a bit set over
+   * points, or -1 if there is none.
+   */
+  static int anchors(boolean[][] e) {
+    int m = e.length;
+    for (int set = 0; set < (1 << m); set += 2) { // point 0 is never an anchor
+      int r = Integer.bitCount(set);
+      if (r >= m - 1) continue;
+      boolean ok = true;
+      for (int s = 0; s < m && ok; s++)
+        for (int b = 0; b < m && ok; b++)
+          if ((set >> s & 1) == 0 && (set >> b & 1) == 0 && !e[s][b]) ok = false;
+      if (!ok) continue;
+      boolean[] seen = new boolean[1 << r];
+      int count = 0;
+      for (int b = 0; b < m; b++) {
+        if ((set >> b & 1) != 0) continue;
+        boolean covering = true;
+        int v = 0, idx = 0;
+        for (int s = 0; s < m; s++)
+          if ((set >> s & 1) != 0) {
+            if (e[b][s]) v |= 1 << idx;
+            if (!e[s][b]) covering = false;
+            idx++;
+          }
+        if (covering && !seen[v]) { seen[v] = true; count++; }
+      }
+      if (count == (1 << r)) return set;
+    }
+    return -1;
+  }
+
+  /** Classification of all central frames of size m, keyed by canonical code. */
+  static Map<Integer, Status> classify(int m) {
+    List<boolean[][]> absentSmaller = new ArrayList<>();
+    for (int k = 2; k < m; k++)
+      for (Map.Entry<Integer, Status> en : classify(k).entrySet())
+        if (en.getValue().absent()) absentSmaller.add(frame(k, en.getKey()));
+    Map<Integer, Status> out = new TreeMap<>();
+    int nbits = (m - 1) * (m - 1);
+    for (int bits = 0; bits < (1 << nbits); bits++) {
+      int c = canonical(m, bits);
+      if (c != bits) continue;
+      boolean[][] e = frame(m, c);
+      Status st;
+      if (hasKernel(e)) st = Status.KERNEL;
+      else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
+      else if (bespoke(m, c)) st = Status.BESPOKE;
+      else if (anchors(e) >= 0) st = Status.ANCHOR;
+      else st = Status.OPEN;
+      out.put(c, st);
+    }
+    return out;
+  }
+
+  /** The arrows among the non-central points, e.g. "12 22 31" (empty: "-"). */
+  static String arrows(int m, int bits) {
+    boolean[][] e = frame(m, bits);
+    StringBuilder sb = new StringBuilder();
+    for (int i = 1; i < m; i++)
+      for (int j = 1; j < m; j++)
+        if (e[i][j]) sb.append(sb.length() > 0 ? " " : "").append(i).append(j);
+    return sb.length() == 0 ? "-" : sb.toString();
+  }
+
+  /** Does some smaller central frame (any status) receive a p-morphism from e? */
+  static boolean hasSmallerCentralImage(boolean[][] e) {
+    int m = e.length;
+    for (int k = 1; k < m; k++)
+      for (int bits = 0; bits < (1 << ((k - 1) * (k - 1))); bits++)
+        if (canonical(k, bits) == bits && ontoPMorphism(e, frame(k, bits)) && k > 1) return true;
+    return false;
+  }
+
+  public static void main(String[] a) {
+    int m = a.length > 0 ? Integer.parseInt(a[0]) : 4;
+    Map<Integer, Status> cl = classify(m);
+    Map<Status, Integer> counts = new EnumMap<>(Status.class);
+    for (Status s : cl.values()) counts.merge(s, 1, Integer::sum);
+    System.out.println(cl.size() + " classes: " + counts);
+    for (Map.Entry<Integer, Status> en : cl.entrySet()) {
+      if (en.getValue() != Status.OPEN && en.getValue() != Status.ANCHOR) continue;
+      boolean[][] e = frame(m, en.getKey());
+      System.out.printf("%-7s %5d  %-26s %s%n", en.getValue(), en.getKey(), arrows(m, en.getKey()),
+          hasSmallerCentralImage(e) ? "" : "(no smaller central image)");
+    }
+  }
+}
