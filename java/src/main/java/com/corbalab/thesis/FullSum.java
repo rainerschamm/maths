@@ -85,7 +85,7 @@ public class FullSum {
     System.out.println();
     for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(4).entrySet()) {
       if (en.getValue() != CentralFrames.Status.OPEN && en.getValue() != CentralFrames.Status.ANCHOR
-          && en.getValue() != CentralFrames.Status.SPARSE) continue;
+          && en.getValue() != CentralFrames.Status.SPARSE && en.getValue() != CentralFrames.Status.MERGED) continue;
       int c = en.getKey();
       System.out.printf("%-7s %5d  %-22s%s%n", en.getValue(), c, CentralFrames.arrows(4, c), row(CentralFrames.frame(4, c), ns));
     }

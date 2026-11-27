@@ -104,7 +104,7 @@ $$
 |---|---|---|---|
 | 3 | 10 | 3: patterns 0 ($K_3$), 1 ($K_5$), 2 ($K_4$) | 1: $K_5$ |
 | 4 | 104 | 71 | **18** |
-| 5 | 3044 | 2705 | 458 |
+| 5 | 3044 | 2705 | 408 |
 
 **The 18 four-point frames** are exactly the "fast decayers" of `four-point-frames.md`, found there numerically:
 
@@ -118,16 +118,16 @@ Earlier results that are special cases:
 
 **Corollary (18 independent axioms from four points).** None of the 18 frames has a kernel or maps onto $K_5$ or $K_9$. Since the 3-point classification is complete, none of them has a smaller absent image, so all 18 are minimal absent frames. By Corollary 2 of `frame-20-proof.md` (Proposition 4.4 of Goranko 2020), each $\chi_{\mathcal F}$ is in $ML^{as}\setminus ML^{r}$ and does not follow from $ML^{r}$ together with the formulae of all other frames that are not images of $\mathcal F$.
 
-**What remains open at four points.** Seven frames:
+**What remained open at four points.** Seven frames. Frames 93 and 107 have since been proved absent in `host-frames-proof.md`, so five are open now.
 
 | Frames | Which hypothesis fails | Numerics (`four-point-frames.md`) |
 |---|---|---|
-| 93, 107 | (S2): $y_1$ is a host | decay like $(\log n)^2/n$ and $1/\sqrt{\log n}$, with one large and one small $y$-cluster |
+| 93, 107 (now proved absent) | (S2): $y_1$ is a host | decay like $(\log n)^2/n$ and $1/\sqrt{\log n}$, with one large and one small $y$-cluster |
 | 311, 371 | (S1): exactly $m=3$ absent arrows | slow oscillating decay |
 | 215, 221 | (S1): exactly 3 absent arrows | growing expectation |
 | 319 | (S1): only 2 absent arrows | growing expectation |
 
-At five points 138 of 3044 classes remain open (44 fail (S1), 94 have a host). Of the 458 new absent frames, 311 are certainly minimal. The other 147 map onto one of the seven open 4-point frames, so they are minimal unless that frame turns out to be absent.
+At five points, with `host-frames-proof.md` taken into account, 99 of 3044 classes remain open (42 fail (S1), 57 have a host). Of the 408 five-point frames that are absent by this theorem and not by kernel or transfer, 311 are certainly minimal. The other 97 map onto one of the five open 4-point frames, so they are minimal unless that frame turns out to be absent.
 
 ## Remarks
 
@@ -150,4 +150,4 @@ At five points 138 of 3044 classes remain open (44 fail (S1), 94 have a host). O
 
 ## Toward the general rule
 
-Lemma A is the first half of a general principle: *a cluster can be small only if the frame provides somewhere for the points that miss it to go.* A host is the simplest such provision. Frames 93 and 107 show what happens next: the host's cluster becomes large, one cluster becomes tiny, and the remaining clusters have to be analysed again relative to these. Iterating Lemma A with "tiny" and "large" clusters fixed in advance, and replacing Lemma B by the Poisson estimates in the critical case, is the natural route to the general small/big rule discussed in `four-point-frames.md`.
+Lemma A is the first half of a general principle: *a cluster can be small only if the frame provides somewhere for the points that miss it to go.* A host is the simplest such provision. Frames 93 and 107 show what happens next: the host's cluster becomes large, one cluster becomes tiny, and the remaining clusters have to be analysed again relative to these. Iterating Lemma A with "tiny" and "large" clusters fixed in advance, and replacing Lemma B by the Poisson estimates in the critical case, is the natural route to the general small/big rule discussed in `four-point-frames.md`. For frames 93 and 107 themselves a shortcut works, merging the host's cluster into the central one: see `host-frames-proof.md`.

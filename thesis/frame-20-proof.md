@@ -43,7 +43,7 @@ So the **irredundant candidate axioms** are exactly the absent frames with no sm
 |---|---|---|
 | 2 | $F_2$ ($y$ without loop) | proved (`kernel-proof.md`) |
 | 3 | pattern 1 ($K_5$), pattern 9 ($K_9$) | proved (`one-loop-frame-proof.md`, `pattern-9-frame-proof.md`) |
-| 4 | the 18 fast decayers of `four-point-frames.md`; possibly also 93, 107, 311, 371, 215, 221, 319 | the 18 are proved (`sparse-frames-proof.md`; frame 20 also below); the other seven are open |
+| 4 | the 18 fast decayers of `four-point-frames.md`, and frames 93 and 107; possibly also 311, 371, 215, 221, 319 | the 18 are proved in `sparse-frames-proof.md` (frame 20 also below), 93 and 107 in `host-frames-proof.md`; the other five are open |
 | $p+1$, $p$ an odd prime | the cycle frame $C_p$ | proved (`cycle-frames-proof.md`) |
 
 The 3-point frames $K_3$, $K_4$ and $K_6$ (patterns 0, 2, 6) are redundant, since they all map onto $F_2$. The 23 TRANSFER frames at 4 points are redundant as well.

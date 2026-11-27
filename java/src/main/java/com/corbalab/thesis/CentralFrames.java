@@ -21,6 +21,9 @@ import java.util.TreeMap;
  *       absent. Partition absent, and chi_F follows from the smaller frame's formula (Thm 3.34).
  *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9).
  *   <li>SPARSE: the sparse-frame theorem applies (sparse-frames-proof.md). Partition absent.
+ *   <li>MERGED: after merging some clusters into the central one, the remaining conditions are
+ *       those of the K5 proof, the K9 proof or the nested-kernel theorem (host-frames-proof.md).
+ *       Partition absent.
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
  *   <li>OPEN: none of the above.
  * </ol>
@@ -33,8 +36,8 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, ANCHOR, OPEN;
-    public boolean absent() { return this == KERNEL || this == TRANSFER || this == BESPOKE || this == SPARSE; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, ANCHOR, OPEN;
+    public boolean absent() { return this != ANCHOR && this != OPEN; }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -203,6 +206,57 @@ public class CentralFrames {
     return true;
   }
 
+  private static boolean noArrows(boolean[][] e, int from, int to) {
+    for (int i = 0; i < e.length; i++)
+      if ((from >> i & 1) != 0)
+        for (int j = 0; j < e.length; j++)
+          if ((to >> j & 1) != 0 && e[i][j]) return false;
+    return true;
+  }
+
+  /** Does every point in the set "who" have an arrow into the set "into"? */
+  private static boolean allPointInto(boolean[][] e, int who, int into) {
+    for (int i = 0; i < e.length; i++) {
+      if ((who >> i & 1) == 0) continue;
+      boolean has = false;
+      for (int j = 0; j < e.length && !has; j++) has = (into >> j & 1) != 0 && e[i][j];
+      if (!has) return false;
+    }
+    return true;
+  }
+
+  /**
+   * The three "merged" conditions of host-frames-proof.md. S and T range over disjoint non-empty
+   * sets of non-central points; "rest" is every other point, the central one included. Returns 1,
+   * 2 or 3 for the first that applies, 0 for none:
+   *
+   * <ol>
+   *   <li>(K5 type) S has no arrows inside, there are no arrows between S and T, and every point
+   *       of rest has an arrow into S;
+   *   <li>(K9 type) there are no arrows between S and T, and every point of rest has an arrow into
+   *       S and an arrow into T;
+   *   <li>(nested kernel) S and T have no arrows inside, there is no arrow from T to S, every point
+   *       of S has an arrow into T, and every point of rest has an arrow into S.
+   * </ol>
+   */
+  static int merged(boolean[][] e) {
+    int m = e.length, all = (1 << m) - 1;
+    for (int type = 1; type <= 3; type++)
+      for (int s = 2; s < (1 << m); s += 2)
+        for (int t = 2; t < (1 << m); t += 2) {
+          if ((s & t) != 0) continue;
+          int rest = all & ~s & ~t;
+          boolean ok = switch (type) {
+            case 1 -> noArrows(e, s, s) && noArrows(e, s, t) && noArrows(e, t, s) && allPointInto(e, rest, s);
+            case 2 -> noArrows(e, s, t) && noArrows(e, t, s) && allPointInto(e, rest, s) && allPointInto(e, rest, t);
+            default -> noArrows(e, s, s) && noArrows(e, t, t) && noArrows(e, t, s) && allPointInto(e, s, t)
+                && allPointInto(e, rest, s);
+          };
+          if (ok) return type;
+        }
+    return 0;
+  }
+
   /** Classification of all central frames of size m, keyed by canonical code. */
   static Map<Integer, Status> classify(int m) {
     List<boolean[][]> absentSmaller = new ArrayList<>();
@@ -220,6 +274,7 @@ public class CentralFrames {
       else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
       else if (bespoke(m, c)) st = Status.BESPOKE;
       else if (sparse(e)) st = Status.SPARSE;
+      else if (merged(e) > 0) st = Status.MERGED;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else st = Status.OPEN;
       out.put(c, st);
