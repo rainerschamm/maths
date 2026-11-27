@@ -37,8 +37,53 @@ class CentralFramesTest {
         Map<CentralFrames.Status, Integer> c = counts(4);
         assertEquals(47, c.get(CentralFrames.Status.KERNEL));
         assertEquals(23, c.get(CentralFrames.Status.TRANSFER));
+        assertEquals(18, c.get(CentralFrames.Status.SPARSE));
         assertEquals(9, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(25, c.get(CentralFrames.Status.OPEN));
+        assertEquals(7, c.get(CentralFrames.Status.OPEN));
+    }
+
+    /**
+     * The sparse-frame theorem (sparse-frames-proof.md) covers exactly the 18 four-point frames
+     * whose first-moment sums decay fast, and none of the seven with slow decay or growth.
+     */
+    @Test
+    void sparseTheoremCoversExactlyTheFastDecayers() {
+        Set<Integer> fast = Set.of(20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285, 309);
+        Set<Integer> stillOpen = Set.of(93, 107, 215, 221, 311, 319, 371);
+        for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(4).entrySet()) {
+            if (fast.contains(en.getKey())) assertEquals(CentralFrames.Status.SPARSE, en.getValue(), "code " + en.getKey());
+            else if (stillOpen.contains(en.getKey())) assertEquals(CentralFrames.Status.OPEN, en.getValue(), "code " + en.getKey());
+            else assertFalse(en.getValue() == CentralFrames.Status.SPARSE || en.getValue() == CentralFrames.Status.OPEN, "code " + en.getKey());
+        }
+    }
+
+    /** Three-point frames satisfying the sparse hypotheses: K3, K5 and K4; and the 5-point counts. */
+    @Test
+    void sparseHypothesesOnSmallFrames() {
+        for (int p3 = 0; p3 < 16; p3++) {
+            boolean expected = Set.of(0, 1, 2, 4, 8).contains(p3);
+            assertEquals(expected, CentralFrames.sparse(CentralFrames.frame(3, p3)), "pattern " + p3);
+        }
+        assertFalse(CentralFrames.sparse(LargeN.pattern2(false)));
+        assertFalse(CentralFrames.sparse(LargeN.pattern2(true)));
+        Map<CentralFrames.Status, Integer> c = counts(5);
+        assertEquals(458, c.get(CentralFrames.Status.SPARSE));
+        assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
+        assertEquals(138, c.get(CentralFrames.Status.OPEN));
+    }
+
+    /**
+     * The sparse theorem says "absent" and the anchor lemma says "present", so no frame may satisfy
+     * both. Checked for every class with up to 5 points, whatever its status.
+     */
+    @ParameterizedTest
+    @ValueSource(ints = {2, 3, 4, 5})
+    void sparseAndAnchorNeverBothApply(int m) {
+        for (int bits = 0; bits < (1 << ((m - 1) * (m - 1))); bits++) {
+            if (CentralFrames.canonical(m, bits) != bits) continue;
+            boolean[][] e = CentralFrames.frame(m, bits);
+            if (CentralFrames.sparse(e)) assertEquals(-1, CentralFrames.anchors(e), "m=" + m + " code=" + bits);
+        }
     }
 
     /** No frame may be classified absent and also satisfy the "present" anchor rule. */

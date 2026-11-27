@@ -35,6 +35,8 @@ $$
 
 Both terms tend to $0$ faster than any power of $n$. So $\mathcal F$-partitions almost surely do not exist, and $\chi_{\mathcal F}\in ML^{as}\setminus ML^{r}$. In particular this holds for $C_m$, $m\ge3$.
 
+(This theorem is now a special case of the sparse-frame theorem in `sparse-frames-proof.md`, which has a different proof. The first-moment proof here is kept because it also bounds the expected number of partitions.)
+
 *Proof.* Let the clusters be $A$ (sent to $x$, size $a$) and $P_1,\dots,P_m$ (sizes $k_1,\dots,k_m\ge1$). Put $s=k_1+\dots+k_m$, so $a=n-s\ge1$.
 
 **Step 1: a bound on $\Phi$.** Every factor of $\Phi_{\mathcal F}$ (section 3.3.6 of the thesis) is at most $1$. Keep the following.

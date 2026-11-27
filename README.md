@@ -50,25 +50,40 @@ Consequences:
 - **The minimal absent frames with at most three points are $K_2$, $K_5$ and $K_9$.** $K_3$, $K_4$, $K_6$ and the other five frames with a kernel all map onto $K_2$, so their formulae follow from $\chi_{K_2}$. $K_5$ and $K_9$ have no kernel, so $\chi_{K_5}$ and $\chi_{K_9}$ are axioms of $ML^{as}$ that are independent of $\chi_{K_2}$ and of each other.
 - **The growth labels of 2002 do not decide existence.** Every "No growth" frame is indeed absent. But four frames with *growing* expectation (3, 7, 12, 14) are absent too: they have a kernel, and in the rare frames with a kernel there are exponentially many partitions. The five present frames needed a different argument altogether, an explicit construction.
 
-### Four points: classification and a first new axiom
+### Four points: 18 new axioms, 7 frames open
 
-There are 104 frames up to relabelling. Details are in [four-point-frames.md](thesis/four-point-frames.md).
+There are 104 frames up to relabelling. Details are in [four-point-frames.md](thesis/four-point-frames.md) and [sparse-frames-proof.md](thesis/sparse-frames-proof.md).
 
 | | Classes | Status |
 |---|---|---|
 | absent because they have a kernel | 47 | proved |
 | absent because they map onto $K_5$ or $K_9$ (so redundant) | 23 | proved |
-| present, by the anchor construction (Lemma 2) | 9 | proved |
-| open in the classifier | 25 | 2 proved absent, 23 see below |
+| absent by the sparse-frame theorem (below); all 18 are minimal | 18 | proved, **new as far as we know** |
+| present, by the anchor construction | 9 | proved |
+| open | 7 | numerical only |
 
-The 25 open frames are exactly the ones where new axioms can come from. For them we computed the first-moment sum at $p=\tfrac12$ up to $n=10^{13}$ to $10^{100}$:
+The 18 frames are 20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285 and 309 (codes as in `four-point-frames.md`). None has a smaller absent image, so **each gives an axiom of $ML^{as}$ that is independent of $ML^{r}$ and of the formulae of all frames that are not its images.**
 
-- **18 frames decay like $e^{-c(\log n)^2}$.** Two of them are **proved** absent: **frame 20** (arrows $y_1\to y_3$ and a loop at $y_2$) in [frame-20-proof.md](thesis/frame-20-proof.md), and **frame 98** (the directed 3-cycle) in [cycle-frames-proof.md](thesis/cycle-frames-proof.md). Neither has a kernel or a smaller absent image, so $\chi_{20}$ and $\chi_{98}$ are new independent axioms. The other 16 are numerical.
-- **Frames 311 and 371** decay slowly with oscillations, like the kernel count. Numerical.
-- **Frames 93 and 107** have two large clusters. Frame 93 decays like $(\log n)^2/n$. Frame 107 decays like $1/\sqrt{\log n}$, and a closed model ("a kernel inside a kernel") matches the computed values to four decimals. Numerical.
-- **Frames 215, 221 and 319** have growing expectation. Undecided; the 3-point case shows that growth proves nothing.
+They were found numerically first: for the 25 frames not settled by kernels, transfer or anchors we computed the first-moment sum at $p=\tfrac12$ up to $n=10^{13}$ to $10^{100}$, and exactly these 18 decay like $e^{-c(\log n)^2}$. The seven that remain open:
 
-Running the same classifier on 5 points leaves 1127 of 3044 classes open.
+- **Frames 311 and 371** decay slowly with oscillations, like the kernel count.
+- **Frames 93 and 107** have two large clusters. Frame 93 decays like $(\log n)^2/n$. Frame 107 decays like $1/\sqrt{\log n}$, and a closed model ("a kernel inside a kernel") matches the computed values to four decimals.
+- **Frames 215, 221 and 319** have growing expectation. Undecided; growth proves nothing.
+
+### The sparse-frame theorem
+
+This is the most general result so far ([sparse-frames-proof.md](thesis/sparse-frames-proof.md)). Let $\mathcal F$ have a central point and $m$ other points. Call one of the other points a *host* if it has every arrow to and from the other points, its own loop included, except exactly one arrow leading out of it. If
+
+- at least $m+1$ of the $m^2$ possible arrows among the other points are absent, and
+- $\mathcal F$ has no host,
+
+then $\mathcal F$-partitions almost surely do not exist, with probability at most $e^{-c(\log n)^2}$, for every fixed $p$. **Proved.**
+
+- The proof is two pages and does not count partitions. Without a host no cluster can have fewer than about $\log_{1/q}n$ points, and with $m+1$ absent arrows the clusters cannot all be that large.
+- The earlier results for $K_5$, frame 20 and the cycle frames are special cases.
+- Both conditions are sharp: with exactly $m$ absent arrows one gets the slowly decaying frames ($K_2$, $K_6$, $K_9$, 311, 371), and a host is what makes the present frames and frames 93 and 107 work.
+- It bounds the probability, not the expectation. Three 4-point frames it covers have a *growing* expected number of partitions.
+- At five points it leaves 138 of 3044 classes open; before it, 1127 were open.
 
 ### Any number of points: an infinite independent family
 
@@ -78,14 +93,14 @@ Let $C_m$ be a central point plus a directed cycle of length $m$ on the other po
 - The p-morphic images of $C_m$ are the reflexive point, $C_d$ for $d\mid m$, and $K_2$ when $m$ is even. **Proved**, and checked by brute force for $m\le9$.
 - So for odd primes $p$ the frames $C_p$ are minimal absent frames, and **the formulae $\chi_{C_p}$ are infinitely many axioms of $ML^{as}$ beyond $ML^{r}$, none of which follows from the others.** This is the statement of Proposition 4.7 of Goranko (2020) for a family that works (see section 4). **New as far as we know.**
 
-### Two general lemmas
+### Two further lemmas
 
 - **Transfer.** If $\mathcal F$ maps onto an absent frame, $\mathcal F$ is absent and its formula is redundant. With the equivalence in Goranko (2020) this gives: an absent frame's formula is redundant exactly when the frame has a smaller absent image ([frame-20-proof.md](thesis/frame-20-proof.md), Part 1).
 - **Anchor construction.** A sufficient condition for a frame to be present: some of its points can be realised as single "anchor" points, and every other point of the random frame can then be sorted by its arrows to and from the anchors ([four-point-frames.md](thesis/four-point-frames.md), Lemma 2). It covers exactly the present frames found so far.
 
 ### Software
 
-[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 46 tests). It contains the 2001 programs and the new ones: `CentralFrames` (classification for any number of points) and `FullSum`, `TruncatedSum`, `HybridSum` (first-moment sums up to $n=10^{100}$). See [java/README.md](java/README.md).
+[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 52 tests). It contains the 2001 programs and the new ones: `CentralFrames` (classification for any number of points) and `FullSum`, `TruncatedSum`, `HybridSum` (first-moment sums up to $n=10^{100}$). See [java/README.md](java/README.md).
 
 ## 3. How we got here
 
@@ -97,6 +112,7 @@ Let $C_m$ be a central point plus a directed cycle of length $m$ on the other po
 6. Classified the 4-point frames, generalised the two constructions into lemmas, built evaluators for large $n$, and proved frame 20.
 7. Wrote this README, and for it did the literature check that should have come first.
 8. Prompted by that check, proved the cycle frames absent and determined their images, which gives an infinite independent family.
+9. Looked for one lemma covering the 18 fast-decaying 4-point frames. The first attempts, by first moments, failed because several of these frames have a looped point whose cluster could be large. The proof that worked asks instead where the points that send no arrow into a small cluster can go.
 
 ## 4. Retrospective
 
@@ -107,7 +123,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 1. **The kernel theorem is Le Bars's.** Goranko (2020) states that $\chi_{K_2}\in ML^{as}$ was proved by Le Bars (2002). Our proof in `kernel-proof.md` was found independently and gives an explicit rate for all $p$, but the result is not new. We have not seen Le Bars's proof and cannot compare the methods.
 2. **The redundancy criterion is in Goranko (2020).** Part 1 of `frame-20-proof.md` is essentially Proposition 4.4 and the remark on minimal frames after Proposition 4.6.
 3. **A possible problem with Proposition 4.7 of Goranko (2020).** The proposition gives frames $F_n$ (a central point $0$ and a path $1\to2\to\dots\to n$, no other loops) and states that the formulae $\chi_{F_n}$ are independent because the $F_n$ have no proper images. Unless we misread the definition, every $F_n$ has the kernel $\{n,n-2,n-4,\dots\}$, so it maps onto $K_2=F_1$ by sending the kernel to $y$ and the rest to $x$. Then $\chi_{F_1}\models\chi_{F_n}$ for all $n$, and the family is not independent. (Checked by brute force for $n\le7$ with `thesis/scripts/pmorphic_images.py`.) The cycle frames $C_p$ of section 2 give a family for which the statement does hold. The supporting step also seems to fail: $\forall x\exists y(Rxy\wedge\neg Ryy)$ is not preserved under bounded morphic images, because of the negative atom. The 2-cycle without loops satisfies it and maps onto the single reflexive point, which does not. The same sentence fails in the complete 3-point frame, which is present.
-4. **So the question "are these all the missing axioms?" in section 4.2 of that paper seems to have the answer no.** $K_5$, $K_9$, frame 20 and the cycle frames are not detected by a first-order sentence preserved under bounded morphisms; they need the probabilistic argument. This agrees with the paper's alternative, that the axioms "may hinge on rather difficult combinatorial-probabilistic calculations".
+4. **So the question "are these all the missing axioms?" in section 4.2 of that paper seems to have the answer no.** $K_5$, $K_9$, the 18 four-point frames and the cycle frames are not detected by a first-order sentence preserved under bounded morphisms; they need the probabilistic argument. This agrees with the paper's alternative, that the axioms "may hinge on rather difficult combinatorial-probabilistic calculations".
 5. **Not every frame need be present or absent.** Le Bars's formula has no asymptotic probability. In `four-point-frames.md` we guessed a present/absent dichotomy; it should be a trichotomy with "no limit" as a third case. We have not found a frame $\mathcal F$ whose partition probability has no limit, but the slowly oscillating expectations (kernels, frames 107, 311, 371) show the mechanism: an expectation that oscillates at constant order instead of decaying would do it.
 
 ### Are we on the right path?
@@ -115,23 +131,26 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 We think so, with a narrower claim to novelty than we assumed.
 
 - The programme is the one in Goranko (2020): determine the minimal absent frames. By Proposition 4.6 there, that is the combinatorial core of axiomatising $ML^{as}$.
-- What we add is a first systematic answer for small frames: the complete 3-point list, two new minimal axioms there, the 4-point classification with two more proved axioms and about twenty numerical candidates, an infinite independent family of axioms, and techniques that go beyond single cases.
+- What we add is a first systematic answer for small frames: the complete 3-point list, two new minimal axioms there, the 4-point classification with 18 new minimal axioms and seven frames left open, an infinite independent family of axioms, and a general theorem that settles nine tenths of the 5-point frames that were open.
 - We have **not** touched the completeness side (derivability, Kripke completeness, recursive axiomatisability). Whether an infinite list of such axioms is complete is a separate problem.
 
 ### What to be careful about
 
 - All proofs are unreviewed. The independent checks are: exact rational arithmetic for small $n$, exact sums against the bounds at many $n$, brute-force p-morphism searches, and for $n=4$ an exhaustive check over all 65,536 frames.
-- Several closed-form bounds only become smaller than 1 for very large $n$ (frame 20: beyond $10^{12}$; $K_9$: far beyond anything computable). The limit statements are unaffected, and the intermediate bounds are effective early.
+- Several closed-form bounds only become smaller than 1 for very large $n$ (frame 20: beyond $10^{12}$; the sparse-frame theorem at four points: beyond $10^{60}$; $K_9$: far beyond anything computable). The limit statements are unaffected, and the intermediate bounds are effective early.
 - The numerics are for $p=\tfrac12$ in double precision, with stated ranges of validity.
 - The 4-point classification depends on the 3-point proofs.
 
 ## 5. Next steps
 
-1. **One lemma for the fast decayers** instead of sixteen separate proofs. The proof for the cycle frames already covers every loopless oriented frame; the remaining fast decayers all have loops, as frame 20 does.
-2. **More infinite families.** The cycle frames show that minimal absent frames exist at every size $p+1$. Which other families are there, and is there a description of all minimal absent frames?
-3. **Rigorous proofs for frames 107, 93, 311 and 371**, using the Poisson technique (107 needs it twice, nested).
-4. **Frames 215, 221 and 319.** Either a structural obstruction, as for kernels, or a second-moment or constructive proof of existence.
-5. **A general rule.** In every case so far, each cluster of a typical partition is either of size $O(\log n)$ or linear. A rule in terms of such small/big labellings would classify frames by a finite check, and should also say when no limit exists. A concrete test: look for a 5-point frame with oscillating expectation of constant order.
+1. **The seven open 4-point frames.**
+   - 311 and 371 are critical (exactly $m$ absent arrows): the Poisson technique of the $K_6$ and $K_9$ proofs should apply.
+   - 93 and 107 have a host. The clusters should be analysed again with the host's cluster large and one cluster tiny; 107 needs the Poisson estimate twice, nested.
+   - 215, 221 and 319 have growing expectation: either a structural obstruction, or a proof of existence.
+2. **Iterate the theorem.** Lemma A of the sparse-frame proof says a cluster can be small only if there is a host for it. Repeating the argument relative to a tiny cluster and its host should give the general small/big rule, and settle most of the 94 five-point frames that are open because of a host.
+3. **More infinite families.** The cycle frames show that minimal absent frames exist at every size $p+1$. The sparse-frame theorem gives 18 at four points and at least 311 at five. Is there a description of all minimal absent frames?
+4. **No-limit frames.** Look for a frame whose partition probability has no limit; the critical frames are the place to look.
+5. **Sharper rates and effective bounds.** Several closed forms only take effect for astronomically large $n$.
 6. **Housekeeping.** Pages 34 and 35 of the thesis are missing from the LaTeX source and the Markdown conversion (they are in the PDF). The proofs should be typeset and reviewed.
 
 Questions for a reader who knows the area:
@@ -150,7 +169,7 @@ Questions for a reader who knows the area:
 | [thesis/scripts/](thesis/scripts/) | Two Python scripts (standard library only): the brute-force p-morphism check and the generator of the figure |
 | [java/](java/) | The experiments and evaluators |
 
-Suggested reading order: [kernel-proof.md](thesis/kernel-proof.md), [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md), [existence-proof.md](thesis/existence-proof.md), [four-point-frames.md](thesis/four-point-frames.md), [frame-20-proof.md](thesis/frame-20-proof.md), [cycle-frames-proof.md](thesis/cycle-frames-proof.md). The last one is the shortest and is self-contained.
+Suggested reading order: [kernel-proof.md](thesis/kernel-proof.md), [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md), [existence-proof.md](thesis/existence-proof.md), [four-point-frames.md](thesis/four-point-frames.md), [frame-20-proof.md](thesis/frame-20-proof.md), [cycle-frames-proof.md](thesis/cycle-frames-proof.md), [sparse-frames-proof.md](thesis/sparse-frames-proof.md). For a first look, read the last two: they are short and self-contained, and they contain the strongest results.
 
 ## References
 

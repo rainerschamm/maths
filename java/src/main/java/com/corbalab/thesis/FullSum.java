@@ -84,7 +84,8 @@ public class FullSum {
     for (int n : ns) System.out.printf("  log10 E(n=%d) [argmax k0,k1,k2,k3]", n);
     System.out.println();
     for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(4).entrySet()) {
-      if (en.getValue() != CentralFrames.Status.OPEN && en.getValue() != CentralFrames.Status.ANCHOR) continue;
+      if (en.getValue() != CentralFrames.Status.OPEN && en.getValue() != CentralFrames.Status.ANCHOR
+          && en.getValue() != CentralFrames.Status.SPARSE) continue;
       int c = en.getKey();
       System.out.printf("%-7s %5d  %-22s%s%n", en.getValue(), c, CentralFrames.arrows(4, c), row(CentralFrames.frame(4, c), ns));
     }

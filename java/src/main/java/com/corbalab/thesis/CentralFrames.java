@@ -20,6 +20,7 @@ import java.util.TreeMap;
  *   <li>TRANSFER: maps p-morphically onto a smaller central frame whose partition is almost surely
  *       absent. Partition absent, and chi_F follows from the smaller frame's formula (Thm 3.34).
  *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9).
+ *   <li>SPARSE: the sparse-frame theorem applies (sparse-frames-proof.md). Partition absent.
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
  *   <li>OPEN: none of the above.
  * </ol>
@@ -32,8 +33,8 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, ANCHOR, OPEN;
-    public boolean absent() { return this == KERNEL || this == TRANSFER || this == BESPOKE; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, ANCHOR, OPEN;
+    public boolean absent() { return this == KERNEL || this == TRANSFER || this == BESPOKE || this == SPARSE; }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -175,6 +176,33 @@ public class CentralFrames {
     return -1;
   }
 
+  /**
+   * The hypotheses of the sparse-frame theorem (sparse-frames-proof.md), with y = m-1 non-central
+   * points:
+   *
+   * <ul>
+   *   <li>(S1) at least y+1 of the y*y possible arrows among the non-central points are absent;
+   *   <li>(S2) there is no "host": a non-central point c that has all arrows to and from all
+   *       non-central points (its loop included) except exactly one arrow c -> j, j != c.
+   * </ul>
+   */
+  static boolean sparse(boolean[][] e) {
+    int m = e.length, y = m - 1, absent = 0;
+    for (int i = 1; i < m; i++)
+      for (int j = 1; j < m; j++)
+        if (!e[i][j]) absent++;
+    if (absent < y + 1) return false;
+    for (int c = 1; c < m; c++) {
+      int missOut = 0, missIn = 0;
+      for (int j = 1; j < m; j++) {
+        if (!e[c][j]) missOut++;
+        if (!e[j][c]) missIn++;
+      }
+      if (missOut == 1 && missIn == 0) return false; // the loop is present, so the missing arrow is c -> j, j != c
+    }
+    return true;
+  }
+
   /** Classification of all central frames of size m, keyed by canonical code. */
   static Map<Integer, Status> classify(int m) {
     List<boolean[][]> absentSmaller = new ArrayList<>();
@@ -191,6 +219,7 @@ public class CentralFrames {
       if (hasKernel(e)) st = Status.KERNEL;
       else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
       else if (bespoke(m, c)) st = Status.BESPOKE;
+      else if (sparse(e)) st = Status.SPARSE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else st = Status.OPEN;
       out.put(c, st);
