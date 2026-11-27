@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-This is an archive of LaTeX math documents from about 2001–2002, plus the Java experiments that went with the thesis (`java/`). Every `.TEX`/`.tex` file was produced by **Scientific Word 2.0/2.5** (TCI). There is no git repo. The only build and tests are in `java/`.
+This is an archive of LaTeX math documents from about 2001–2002, plus the Java experiments that went with the thesis (`java/`). Every `.TEX`/`.tex` file was produced by **Scientific Word 2.0/2.5** (TCI). The only build and tests are in `java/`.
 
 - `thesis/`: the master's dissertation on **zero-one laws**: asymptotic probabilities of first-order, higher-order and modal properties on finite structures/frames. Main file `zeroone.TEX` (~2400 lines: Introduction → First-order logic → Beyond first-order logic → Conclusion → Appendix). `Summary.tex` is the one-page abstract. This is the **revised, post-examination version** (March 2002).
 - `Thesis Submitted/` (and `Thesis Submitted.zip`): the **originally submitted** version (Feb 2002). Treat it as a historical snapshot. Make edits in `thesis/` unless told otherwise.
@@ -12,7 +12,7 @@ This is an archive of LaTeX math documents from about 2001–2002, plus the Java
 - `pi/PI.TEX`: a short essay on π. `Algebra/GALOIS.TEX`: an essay on Galois theory and polynomial solvability (uses `\part`).
 - `java/`: the thesis's Java experiments as a Maven project (JDK 21, package `com.corbalab.thesis`). Build and test with `./mvnw verify`. Run one test class with `./mvnw test -Dtest=FrameTest`, and run a program with `./mvnw exec:java -Dexec.mainClass=com.corbalab.thesis.<Class>`. `java/README.md` describes each program and lists what was changed from the original 2001 sources. The original sources are outside this repo, in `CORBALab/source/com/corbalab/Thesis` on Google Drive. Keep the calculations faithful to the originals.
 - `*.md` next to a `.TEX` file (`pi/PI.md`, `thesis/zeroone.md`, `thesis/Summary.md`) are Markdown conversions with `$`-math. If you edit the LaTeX, they will be out of date.
-- `thesis/kernel-proof.md`, `thesis/one-loop-frame-proof.md`, `thesis/pattern-6-frame-proof.md`, `thesis/pattern-9-frame-proof.md`: new proofs written in November 2026 as follow-ups to the thesis (not part of the 2002 text, not externally reviewed). "Pattern N" in them is the 4-bit code used by `GeneralMorphismFrame` for the arrows among $y_1,y_2$. `kernel-proof.md` has the status table for all sixteen 3-point frames.
+- `thesis/kernel-proof.md`, `thesis/one-loop-frame-proof.md`, `thesis/pattern-6-frame-proof.md`, `thesis/pattern-9-frame-proof.md`, `thesis/existence-proof.md`: new proofs written in November 2026 as follow-ups to the thesis (not part of the 2002 text, not externally reviewed). "Pattern N" in them is the 4-bit code used by `GeneralMorphismFrame` for the arrows among $y_1,y_2$. `kernel-proof.md` has the status table for all sixteen 3-point frames.
 - `*.aux`, `*.log`, `*.toc`, `*.dvi`, `*.bak` are build artifacts from the original Windows build. `*.ps` files are figures or pre-rendered pages: `brandnewframes.ps` is the figure in the Conclusion, and `title.ps`/`page34.ps`/`page35.ps` are separately printed pages.
 
 ## Building

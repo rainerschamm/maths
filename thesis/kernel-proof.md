@@ -136,7 +136,7 @@ The status of all sixteen frames is then:
 | 3, 7, 12, 14 | almost surely false | Theorem 2 (although the expectation grows) |
 | 1, 8 ($K_5$) | almost surely false | `one-loop-frame-proof.md`; $K_5$ has no kernel |
 | 9 ($K_9$) | almost surely false | `pattern-9-frame-proof.md`; $K_9$ has no kernel |
-| 5, 10, 11, 13, 15 | almost surely true | explicit partitions (sketched and simulated only, not written out) |
+| 5, 10, 11, 13, 15 | almost surely true | explicit partitions, `existence-proof.md` |
 
 ## Remarks
 
