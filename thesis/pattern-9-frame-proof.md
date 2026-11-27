@@ -145,7 +145,7 @@ $$
 
 ## Remarks
 
-**What the result gives.** $K_9$ has a central point, so $\chi_{K_9}\notin ML^{r}$ by Theorem 3.30. By the theorem above and the thesis's chain of reasoning for $K_3$ and $K_4$, $\chi_{K_9}$ is almost surely valid, so $\chi_{K_9}\in ML^{as}\setminus ML^{r}$. Unlike $K_3$, $K_4$ and $K_6$, it is not a consequence of the 2-point formula $\chi_{F_2}$ by Theorem 3.34, because $K_9$ does not map p-morphically onto $F_2$. Whether it follows from the other formulas some other way is not settled here.
+**What the result gives.** $K_9$ has a central point, so $\chi_{K_9}\notin ML^{r}$ by Theorem 3.30. By the theorem above and the thesis's chain of reasoning for $K_3$ and $K_4$, $\chi_{K_9}$ is almost surely valid, so $\chi_{K_9}\in ML^{as}\setminus ML^{r}$. Unlike $K_3$, $K_4$ and $K_6$, it is not a consequence of the 2-point formula $\chi_{F_2}$ by Theorem 3.34, because $K_9$ does not map p-morphically onto $F_2$. It does not follow from them in any other way either: by Theorem 1 of `frame-20-proof.md`, $\chi_{K_9}$ is not implied by $ML^r$ together with all $\chi_{\mathcal F_1}$ for frames $\mathcal F_1$ that are not images of $K_9$.
 
 **With this, all sixteen 3-point frames are accounted for.** Partitions almost surely do not exist for patterns 0, 2, 3, 4, 6, 7, 12, 14 (`kernel-proof.md`), 1 and 8 (`one-loop-frame-proof.md`) and 9 (this note). For patterns 5, 10, 11, 13 and 15 they almost surely do exist (`existence-proof.md`).
 
