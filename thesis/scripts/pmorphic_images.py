@@ -59,7 +59,7 @@ G = {(0, 1), (1, 0)}                       # 2-cycle, no loops: the sentence hol
 print("2-cycle images:", sorted(images(G, 2)))   # includes the single reflexive point, where it fails
 
 print("== central point + directed cycle of length m on the other points (no loops) ==")
-for m in (3, 5, 7):
+for m in (3, 4, 5, 6, 7, 9):   # m = 9 takes about a minute
     R = central(m + 1, {(1 + i, 1 + (i + 1) % m) for i in range(m)})
     ims = images(R, m + 1)
     print(f"C_{m}: kernel {has_kernel(R, m+1)}; images:")
