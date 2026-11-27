@@ -35,7 +35,7 @@ import java.util.TreeMap;
  * A frame is encoded as an int: bit b is the arrow (i,j), 1 <= i,j <= m-1, with b = (i-1)(m-1)+(j-1).
  * For m = 3 this is the "pattern" numbering of GeneralMorphismFrame and LargeN.pattern3.
  *
- * Args: [m] (default 4).
+ * Args: [m] (default 4), optionally followed by "all" to list every class with its status.
  */
 public class CentralFrames {
 
@@ -507,6 +507,11 @@ public class CentralFrames {
     Map<Status, Integer> counts = new EnumMap<>(Status.class);
     for (Status s : cl.values()) counts.merge(s, 1, Integer::sum);
     System.out.println(cl.size() + " classes: " + counts);
+    if (a.length > 1 && a[1].equals("all")) {   // one line per class: code, status, arrows
+      for (Map.Entry<Integer, Status> en : cl.entrySet())
+        System.out.println(en.getKey() + " " + en.getValue() + " " + arrows(m, en.getKey()));
+      return;
+    }
     for (Map.Entry<Integer, Status> en : cl.entrySet()) {
       if (en.getValue() != Status.OPEN && en.getValue() != Status.ANCHOR) continue;
       boolean[][] e = frame(m, en.getKey());

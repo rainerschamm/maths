@@ -1,0 +1,122 @@
+# The classification in pictures
+
+*Written in November 2026. It is not part of the 2002 thesis and has not been reviewed by anyone else. This note contains no new proofs. It shows the state of the classification of the frames with a central point and up to four other points, and records the patterns that are visible in it.*
+
+A frame with a central point and $m$ other points is determined by the arrows among those $m$ non-central points. It is **absent** if its partitions almost surely do not exist in a random frame (then $\chi_{\mathcal F}$ is almost surely valid), **present** if they almost surely exist, and **open** if neither is proved.
+
+## The figures
+
+- [three-point-frames.svg](three-point-frames.svg): the 16 frames with two non-central points (10 up to relabelling).
+- [four-point-frames.svg](four-point-frames.svg): the 104 frames with three non-central points.
+- [five-point-frames.svg](five-point-frames.svg): the 3044 frames with four non-central points. This file is large (3.4 MB); open it directly and zoom. Hovering over a frame shows its code.
+
+In the last two figures only the non-central points are drawn, since the central point has all arrows in every frame. The frames are arranged in rows by the number of **missing arrows** among the non-central points (loops included), and inside a row by classification.
+
+![The 104 four-point frames](four-point-frames.svg)
+
+![The 3044 five-point frames](five-point-frames.svg)
+
+The colours:
+
+| Colour | Classification | Where proved |
+|---|---|---|
+| dark blue | absent: the frame has a kernel | `kernel-proof.md` |
+| light blue | absent: it maps onto a smaller absent frame, so its axiom is redundant | `four-point-frames.md`, Lemma 1 |
+| purple | absent: sparse-frame theorem | `sparse-frames-proof.md` |
+| pink | absent: host merged into the centre | `host-frames-proof.md` |
+| ochre | absent: critical cycle | `critical-frames-proof.md` |
+| green | present: anchor construction | `four-point-frames.md`, Lemma 2 |
+| light green | present: seed theorems | `seed-lemma.md` |
+| orange | open | `frame-215.md`, `five-point-open.md` |
+
+The purple, pink and ochre frames are the ones that give **new independent axioms**: they are absent and have no smaller absent image.
+
+## The numbers
+
+| Non-central points | 2 | 3 | 4 |
+|---|---|---|---|
+| frames up to relabelling | 10 | 104 | 3044 |
+| absent | 7 | 92 | 2943 |
+| present | 3 | 11 | 31 |
+| open | 0 | 1 | 70 |
+| absent with no smaller absent image | 2 | 22 | 385 (372 if frame 215 is absent) |
+
+## Pattern 1: the number of missing arrows
+
+Let $f$ be the number of missing arrows among the $m$ non-central points, out of $m^{2}$ possible.
+
+**Four points** ($m=3$):
+
+| $f$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| absent | 0 | 1 | 4 | 12 | 23 | 24 | 17 | 8 | 2 | 1 |
+| present | 1 | 1 | 4 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
+| open | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+**Five points** ($m=4$):
+
+| $f$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14–16 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| absent | 0 | 1 | 4 | 18 | 67 | 175 | 355 | 510 | 583 | 515 | 373 | 203 | 95 | 32 | 12 |
+| present | 1 | 1 | 5 | 11 | 9 | 3 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open | 0 | 0 | 0 | 3 | 19 | 25 | 17 | 5 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+
+What this shows:
+
+- **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $9$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
+- **Present frames have few missing arrows.** The largest $f$ of a frame proved present is $2$, $4$, $6$ for $m=2,3,4$, which is $2m-2$ each time. No frame with more missing arrows is known to be present.
+- **The open frames sit in between**, at $f=m-1$ to $2m$.
+
+A natural question is whether $f\ge2m-1$ always forces absence. It holds for $m=2$ and $m=3$. For $m=4$ it depends on the six open frames with $f=7$ or $8$.
+
+## Pattern 2: hosts
+
+A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from the non-central points except the arrow $c\to y$ (`sparse-frames-proof.md`). A point *has a host* if some other point is a host for it.
+
+| Points that have a host | absent | present | open |
+|---|---|---|---|
+| **four points:** none | 85 | 2 | 1 |
+| one | 7 | 9 | 0 |
+| **five points:** none | 2768 | 3 | 7 |
+| one | 174 | 23 | 59 |
+| two | 1 | 5 | 4 |
+
+- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The three present exceptions are the complete frame and two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody.
+- **Almost all present and open frames have a host.** A host is what allows a cluster to be small, and every construction of a partition so far uses a small cluster.
+
+So the presence of a host is the best single indicator. It separates the "easy absent" frames from the rest much more sharply than the number of missing arrows does.
+
+## Pattern 3: loops
+
+| Non-central points without a loop | absent | present | open |
+|---|---|---|---|
+| **four points:** 0 | 10 | 6 | 0 |
+| 1 | 30 | 5 | 1 |
+| 2 | 36 | 0 | 0 |
+| 3 | 16 | 0 | 0 |
+| **five points:** 0 | 185 | 16 | 17 |
+| 1 | 698 | 14 | 40 |
+| 2 | 1090 | 1 | 13 |
+| 3 | 752 | 0 | 0 |
+| 4 | 218 | 0 | 0 |
+
+- **With enough points without a loop, every frame is absent**: two or more for $m=2$ and $m=3$, three or more for $m=4$. A cluster of a point without a loop is an independent set, which can have at most about $\log_{1/q}n$ points, and the frames cannot accommodate that many small clusters.
+- Present frames have at most one point without a loop, with a single exception at five points.
+
+## What the patterns suggest
+
+1. **Absence is the rule, and it has a simple cause in most cases**: no host, and more missing arrows than a few logarithmic clusters can pay for. This is the sparse-frame theorem and its subset version.
+2. **Presence needs a small cluster and a place for the points that miss it**, that is, a host. All the existence proofs (anchors, seed theorems) build on this.
+3. **The open cases are frames with a host in which the small cluster is still constrained from two sides.** In the language of `seed-lemma.md`, some cluster must lie in $Z(P_t)\cap Z(P_{t'})$. This is the situation of frame 215.
+
+None of the three patterns is a theorem as stated. They are observations on the frames with at most five points.
+
+## Reproducing
+
+```sh
+cd ../java && ./mvnw -q compile
+java -cp target/classes com.corbalab.thesis.CentralFrames 4 all > /tmp/classes4.txt
+java -cp target/classes com.corbalab.thesis.CentralFrames 5 all > /tmp/classes5.txt
+cd .. && python3 thesis/scripts/frames_overview_svg.py 4 /tmp/classes4.txt thesis/four-point-frames.svg
+python3 thesis/scripts/frames_overview_svg.py 5 /tmp/classes5.txt thesis/five-point-frames.svg
+```
