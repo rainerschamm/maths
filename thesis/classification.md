@@ -25,12 +25,13 @@ The colours:
 | purple | absent: sparse-frame theorem | `sparse-frames-proof.md` |
 | pink | absent: host merged into the centre | `host-frames-proof.md` |
 | ochre | absent: critical cycle | `critical-frames-proof.md` |
+| brown | absent: a seed without a loop with a cut-off class (Theorems L1 to L3) | `absent-frames.md` |
 | green | present: anchor construction | `four-point-frames.md`, Lemma 2 |
 | light green | present: seed theorems | `seed-lemma.md` |
 | dark teal | present: second-moment theorems (215, 30207 and seven more) | `frame-215.md`, `second-moment-theorem.md`, `eight-frames.md` |
 | pale teal | present: anchor with an out-seed (Theorem G) | `anchored-frames.md` |
 | lime | present: chain from a seed without a loop (Theorem H) | `anchored-frames.md` |
-| orange | open | `eight-frames.md` (the list), `anchored-frames.md` (the sorting) |
+| orange | open | `absent-frames.md` (the list) |
 
 The purple, pink and ochre frames are the ones that give **new independent axioms**: they are absent and have no smaller absent image.
 
@@ -39,10 +40,10 @@ The purple, pink and ochre frames are the ones that give **new independent axiom
 | Non-central points | 2 | 3 | 4 |
 |---|---|---|---|
 | frames up to relabelling | 10 | 104 | 3044 |
-| absent | 7 | 92 | 2943 |
-| present | 3 | 12 | 69 |
-| open | 0 | 0 | 32 |
-| absent with no smaller absent image | 2 | 22 | 385 |
+| absent | 7 | 92 | 2954 |
+| present | 3 | 12 | 70 |
+| open | 0 | 0 | 20 |
+| absent with no smaller absent image | 2 | 22 | 396 |
 
 ## Pattern 1: the number of missing arrows
 
@@ -59,15 +60,15 @@ Let $f$ be the number of missing arrows among the $m$ non-central points, out of
 
 | $f$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14–16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| absent | 0 | 1 | 4 | 18 | 67 | 175 | 355 | 510 | 583 | 515 | 373 | 203 | 95 | 32 | 12 |
-| present | 1 | 1 | 5 | 14 | 24 | 16 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| open | 0 | 0 | 0 | 0 | 4 | 12 | 11 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| absent | 0 | 1 | 4 | 18 | 67 | 179 | 359 | 512 | 584 | 515 | 373 | 203 | 95 | 32 | 12 |
+| present | 1 | 1 | 5 | 14 | 24 | 17 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open | 0 | 0 | 0 | 0 | 4 | 7 | 7 | 2 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 What this shows:
 
-- **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $9$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
+- **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $8$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
 - **Present frames have fewer missing arrows, but not as few as it first seemed.** The largest $f$ of a frame proved present is $2$, $4$, $7$ for $m=2,3,4$. Before Theorem G of `anchored-frames.md` it was $6$ for $m=4$, and the pattern $2m-2$ suggested itself; frame 5495, with seven missing arrows, ended that.
-- **The open frames sit in between**, at $f=4$ to $8$ for $m=4$.
+- **The open frames sit in between**, at $f=4$ to $7$ for $m=4$.
 
 So $f\ge2m-1$ does not force absence: it fails for $m=4$.
 
@@ -80,7 +81,7 @@ A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from t
 | **four points:** none | 85 | 3 | 0 |
 | one | 7 | 9 | 0 |
 | **five points:** none | 2768 | 7 | 3 |
-| one | 174 | 53 | 29 |
+| one | 185 | 54 | 17 |
 | two | 1 | 9 | 0 |
 
 - **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
@@ -97,8 +98,8 @@ So the presence of a host is the best single indicator. It separates the "easy a
 | 2 | 36 | 0 | 0 |
 | 3 | 16 | 0 | 0 |
 | **five points:** 0 | 185 | 29 | 4 |
-| 1 | 698 | 36 | 18 |
-| 2 | 1090 | 4 | 10 |
+| 1 | 705 | 37 | 10 |
+| 2 | 1094 | 4 | 6 |
 | 3 | 752 | 0 | 0 |
 | 4 | 218 | 0 | 0 |
 

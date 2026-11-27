@@ -131,7 +131,7 @@ So $E[W]\ge(1-\varepsilon_n)E[W'']$, and $P(W=0)\to0$ as in Theorem F. **Q.E.D.*
 
 ## The 40 frames that remain
 
-*Added later: the eight frames expected to be present below are proved present in `eight-frames.md`. 32 frames remain.*
+*Added later: the eight frames expected to be present below are proved present in `eight-frames.md`. Of the twelve expected to be absent, eleven are proved absent in `absent-frames.md` and one, 30139, is present: the sorting below overlooked clusters of a fraction of $L$ points. Its labels for the 20 frames still open should not be relied on.*
 
 What follows is a sorting, not a classification. For each frame one regime was examined, and the exponent of the expected number of configurations in that regime was computed by hand with the rules of `second-moment-theorem.md`: a seed without a loop together with its class is worth at most $2\ln2$; a further set of exact size costs $\ln2$; a single-point anchor can be chosen in $n$ ways, worth $\ln\frac1q$; and every small cluster that has to lie on a prescribed side of an anchor costs $\ln\frac1\pi$ per such condition, where $\pi$ is $p$ or $q$. A frame may have a better regime that was not examined, as 30203 and 30653 did.
 

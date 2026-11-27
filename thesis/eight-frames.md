@@ -241,7 +241,7 @@ Five-point frames now: 2943 absent, 69 present, **32 open**. By the sorting of `
 | absent or critical (two points with loops and no arrows between them) | 40699; 7607, 15671, 15799, 40375, 38845, 46973 |
 | absent (a cluster would have to be a kernel) | 15677, 15741, 16189, 30139, 30171 |
 
-All eight frames that the sorting expected to be present are now proved present. That is some evidence that the sorting is sound in the other direction too, but for the 32 nothing is proved: each was examined in one regime only.
+All eight frames that the sorting expected to be present are now proved present. For the 32 nothing is proved: each was examined in one regime only. *(Added later: `absent-frames.md` proves eleven of the twelve "absent" ones absent, and shows that the twelfth, 30139, is present. So the sorting is not reliable in this direction.)*
 
 ## Reproducing
 

@@ -200,8 +200,9 @@ class CentralFramesTest {
         assertEquals(11, c.get(CentralFrames.Status.SEED));      // ten by Theorems A to D, and 40703 by Theorem J
         assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem E), 30639 and 16239 (K), five by Theorem I
         assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem G of anchored-frames.md
-        assertEquals(3, c.get(CentralFrames.Status.CHAIN));      // Theorem H: 16253, 30203 and 30653
-        assertEquals(32, c.get(CentralFrames.Status.OPEN));
+        assertEquals(4, c.get(CentralFrames.Status.CHAIN));      // Theorem H: 16253, 30139, 30203 and 30653
+        assertEquals(11, c.get(CentralFrames.Status.CUTOFF));    // Theorems L1 to L3 of absent-frames.md
+        assertEquals(20, c.get(CentralFrames.Status.OPEN));
     }
 
     /** Theorems G and H of anchored-frames.md: no frame classified absent satisfies them. */
@@ -224,6 +225,23 @@ class CentralFramesTest {
         assertEquals(CentralFrames.Status.CHAIN, cl.get(30203));
         assertEquals(CentralFrames.Status.CHAIN, cl.get(30653));
         assertEquals(CentralFrames.Status.CHAIN, cl.get(16253));
+    }
+
+    /** Theorems L1 to L3 of absent-frames.md: which frames they settle, and that no present frame satisfies them. */
+    @Test
+    void cutOffFrames() {
+        Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
+        int[][] expected = {{4919, 1}, {5591, 1}, {7095, 1}, {13627, 1}, {13691, 1}, {30011, 1}, {30075, 1},
+                            {15677, 2}, {15741, 2}, {16189, 2}, {30171, 3}};
+        for (int[] x : expected) {
+            assertEquals(CentralFrames.Status.CUTOFF, cl.get(x[0]), "code " + x[0]);
+            assertEquals(x[1], CentralFrames.cutOff(CentralFrames.frame(5, x[0])), "code " + x[0]);
+        }
+        assertEquals(CentralFrames.Status.CHAIN, cl.get(30139));
+        for (int m = 3; m <= 5; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (CentralFrames.cutOff(CentralFrames.frame(m, en.getKey())) > 0)
+                    assertTrue(en.getValue().absent(), "m " + m + " code " + en.getKey());
     }
 
     /** Theorems I, J and K of eight-frames.md: the frames they cover, and none that is classified absent. */

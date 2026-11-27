@@ -26,14 +26,14 @@ Frames are counted up to relabelling of the non-central points.
 | Frames with a central point and … | 2 other points | 3 other points | 4 other points |
 |---|---|---|---|
 | number of frames | 10 | 104 | 3044 |
-| **proved absent** | 7 | 92 | 2943 |
-| **proved present** | 3 | 12 | 69 |
-| open | 0 | 0 | 32 |
-| minimal absent frames (independent axioms) | 2 | 22 | 385 |
+| **proved absent** | 7 | 92 | 2954 |
+| **proved present** | 3 | 12 | 70 |
+| open | 0 | 0 | 20 |
+| minimal absent frames (independent axioms) | 2 | 22 | 396 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
-- **Five points: 98.9% classified.**
+- **Five points: 99.3% classified.**
 - **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence.
 
 "Proved" means there is a written proof in this repository, unreviewed. The table is for $p=\tfrac12$. Two of the twelve four-point present frames are proved for a restricted range of $p$: frame 221 for $p<0.9313$, and frame 215 for $p<0.7485$. Both restrictions are real: for larger $p$ these frames have no limiting probability, and frame 215 is probably absent for $p>0.951$ (see below).
@@ -50,8 +50,8 @@ The five-point figure has 3044 small diagrams and is a 3.4 MB file: [thesis/five
 
 From [classification.md](thesis/classification.md), with $m$ the number of non-central points and $f$ the number of missing arrows among them:
 
-- **Many missing arrows force absence.** Every frame with $f\ge3,5,9$ (for $m=2,3,4$) is proved absent.
-- **Present frames have few.** No frame proved present has $f>2m-2$.
+- **Many missing arrows force absence.** Every frame with $f\ge3,5,8$ (for $m=2,3,4$) is proved absent.
+- **Present frames have fewer, but there is no sharp bound.** The largest $f$ of a present frame is $2,4,7$; the pattern $2m-2$ that the first results suggested is false.
 - **Hosts are the dividing line.** A *host* is a non-central point with every arrow except one that leads out of it. Of the 2778 five-point frames in which no point has a host, 2768 are absent. Almost all present and open frames have one.
 - **Loops.** With three or more points without a loop ($m=4$), every frame is absent.
 
@@ -79,6 +79,7 @@ These are observations on small frames, not theorems.
 | Critical cycles | Frames 311 and 371, with probability $O((\log n)^{-3/2})$. | [critical-frames-proof.md](thesis/critical-frames-proof.md) |
 | **Cycle frames** | A central point plus a directed cycle of length $m\ge3$ is absent. Its images are determined exactly, so for odd primes $p$ the formulae $\chi_{C_p}$ are **infinitely many axioms, none of which follows from the others**. | [cycle-frames-proof.md](thesis/cycle-frames-proof.md) |
 | Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [frame-20-proof.md](thesis/frame-20-proof.md) |
+| **Cut-off classes (Theorems L1 to L3)** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it (L1), if the class is cut off from a large cluster that also receives nothing from $S$ (L2), or if two such seeds share one class (L3). Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. L1, L2 for $p=\tfrac12$. | [absent-frames.md](thesis/absent-frames.md) |
 
 ### Presence: frames whose formula is almost surely not valid
 
@@ -92,6 +93,7 @@ These are observations on small frames, not theorems.
 | **Anchored out-seeds (Theorem G)** | If a point has a host and the rest of the frame is an out-seed frame (Theorem B), the frame is present, for every $p$ and whatever the other arrows of that point are. The hosted point becomes a single-point cluster and the out-seed is built on the prescribed side of it. Settles 26 five-point frames, among them one with seven missing arrows. | [anchored-frames.md](thesis/anchored-frames.md) |
 | **Three chains (Theorem H)** | Frames 16253, 30203, 30653 are present for $p=\tfrac12$: a seed without a loop whose class has a prescribed size, after which everything is typical. | [anchored-frames.md](thesis/anchored-frames.md) |
 | **Theorems I, J, K** | Eight more five-point frames. J: frame 40703, the out-seed construction applied twice, every $p$. K: frames 30639 and 16239, a second moment as for frame 215. I: five frames with a single-point anchor and a seed without a loop, a second moment over pairs (anchor, seed). K and I for $p=\tfrac12$. | [eight-frames.md](thesis/eight-frames.md) |
+| **Theorem H, fourth frame** | Frame 30139 is present ($p=\tfrac12$). It had been expected to be absent; it is realised with a cluster of about $0.45\log_2n$ points, a possibility the earlier sorting had not examined. | [absent-frames.md](thesis/absent-frames.md) |
 | **Seed theorems A to D** | General sufficient conditions built on *seed* clusters of about $\log n$ points, chosen so that every set they force has its typical size. D handles one forced set of precise size by trying many disjoint seeds. | [seed-lemma.md](thesis/seed-lemma.md) |
 
 A useful reformulation from [seed-lemma.md](thesis/seed-lemma.md): for a set $S$ of points let $Z(S)$ be the points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when
@@ -111,7 +113,7 @@ Since $|Z(S)|$ is typically $n\,q^{|S|}$, this ties the cluster sizes together. 
 
 ### Software
 
-[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 81 tests). It contains the 2001 programs and the new ones:
+[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 82 tests). It contains the 2001 programs and the new ones:
 
 - `CentralFrames`: the classifier for any number of points. Every theorem above is a rule in it, and the tests check that no "absent" rule and "present" rule ever apply to the same frame.
 - `FullSum`, `TruncatedSum`, `HybridSum`: first-moment sums up to $n=10^{100}$.
@@ -139,7 +141,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 ## 6. What is open
 
-1. **The 32 open five-point frames.** [anchored-frames.md](thesis/anchored-frames.md) sorted the then 40 open frames by a heuristic exponent: 8 expected present, 13 critical, 19 absent or critical. The 8 are now proved present ([eight-frames.md](thesis/eight-frames.md)). For the 32 that remain the sorting says: 13 critical at $p=\tfrac12$, 19 absent or critical. That part is not proved; the next step is an absence proof for the frames with negative exponent and the method of the critical frames for the others. *The earlier description follows.* The frames in which a point misses two others: They have the difficulty that frame 215 had: two clusters whose sets $Z(\cdot)$ must contain a common cluster. The second-moment theorem covers only those in which one seed determines the whole configuration (one frame at five points). In the others a forced set has to be divided between two clusters, and the count must run over pairs of sets. The exponents suggest a budget rule (one exact link: present; two: critical; three: absent), stated in [second-moment-theorem.md](thesis/second-moment-theorem.md) and not proved.
+1. **The 20 open five-point frames** (listed in [absent-frames.md](thesis/absent-frames.md)). An earlier heuristic sorting predicted 8 of 40 present, which was right, and 12 absent, of which 11 were and one (30139) turned out present by a mechanism the sorting had not considered. Its labels for the remaining 20 ("critical" or "absent or critical") are therefore not to be trusted; each frame has to be re-examined with all three ways of realising a cluster in mind (a single point, about $\log n$ points, a fraction of $\log n$ points).
 2. **Frame 15799** should be provable absent by the $K_9$ method with one more factor.
 3. **The other open five-point frames** ([five-point-open.md](thesis/five-point-open.md)): eight more with a cycle of missing arrows, five where a forced set would have to be independent, one chain.
 4. **A general rule.** The conjecture that fits everything so far: a frame is present exactly when the equations $Z(P_t)=\bigcup_{c\in N_t}P_c$ can be solved in typical sizes (allowing a set of precise size to be found by trying many seeds), and absent otherwise, unless its probability has no limit.
@@ -176,7 +178,7 @@ Questions for a reader who knows the area:
 4. [seed-lemma.md](thesis/seed-lemma.md): the set equations and the existence theorems.
 5. [frame-215.md](thesis/frame-215.md): the hardest case, and the one frame whose behaviour no computation at accessible sizes reveals; then [second-moment-theorem.md](thesis/second-moment-theorem.md) for what happens at other $p$.
 
-**In the order they were written** (each builds on the earlier ones): [kernel-proof.md](thesis/kernel-proof.md), [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-6-frame-proof.md](thesis/pattern-6-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md), [existence-proof.md](thesis/existence-proof.md), [four-point-frames.md](thesis/four-point-frames.md), [frame-20-proof.md](thesis/frame-20-proof.md), [cycle-frames-proof.md](thesis/cycle-frames-proof.md), [sparse-frames-proof.md](thesis/sparse-frames-proof.md), [host-frames-proof.md](thesis/host-frames-proof.md), [critical-frames-proof.md](thesis/critical-frames-proof.md), [frame-215.md](thesis/frame-215.md), [second-moment-theorem.md](thesis/second-moment-theorem.md), [anchored-frames.md](thesis/anchored-frames.md), [eight-frames.md](thesis/eight-frames.md), [open-frames.md](thesis/open-frames.md), [seed-lemma.md](thesis/seed-lemma.md), [five-point-open.md](thesis/five-point-open.md). The earlier notes contain remarks that later notes supersede. In most places the earlier note points to the later one; where the two differ, the later note and this README are right.
+**In the order they were written** (each builds on the earlier ones): [kernel-proof.md](thesis/kernel-proof.md), [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-6-frame-proof.md](thesis/pattern-6-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md), [existence-proof.md](thesis/existence-proof.md), [four-point-frames.md](thesis/four-point-frames.md), [frame-20-proof.md](thesis/frame-20-proof.md), [cycle-frames-proof.md](thesis/cycle-frames-proof.md), [sparse-frames-proof.md](thesis/sparse-frames-proof.md), [host-frames-proof.md](thesis/host-frames-proof.md), [critical-frames-proof.md](thesis/critical-frames-proof.md), [frame-215.md](thesis/frame-215.md), [second-moment-theorem.md](thesis/second-moment-theorem.md), [anchored-frames.md](thesis/anchored-frames.md), [eight-frames.md](thesis/eight-frames.md), [absent-frames.md](thesis/absent-frames.md), [open-frames.md](thesis/open-frames.md), [seed-lemma.md](thesis/seed-lemma.md), [five-point-open.md](thesis/five-point-open.md). The earlier notes contain remarks that later notes supersede. In most places the earlier note points to the later one; where the two differ, the later note and this README are right.
 
 ## References
 

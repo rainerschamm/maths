@@ -33,6 +33,9 @@ import java.util.TreeMap;
  *       1 - p > 0.2515 and so for p = 1/2: 4-point frame 215 and the frames obtained from it by
  *       adding points that have all arrows. For larger p these frames have no limiting
  *       probability or are absent; see the note.
+ *   <li>CUTOFF: absent by Theorems L1 to L3 of absent-frames.md (p = 1/2): a seed without a loop
+ *       whose class contains a piece that is cut off, or is cut off from a large cluster, or is
+ *       shared with a second such seed.
  *   <li>ANCHORED: present by Theorem G of anchored-frames.md: a point with a host serves as a
  *       single-point anchor and the rest of the frame is an out-seed frame (Theorem B).
  *   <li>CHAIN: present by Theorem H of anchored-frames.md (5-point frames 16253, 30203, 30653), for
@@ -48,7 +51,7 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OPEN;
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OPEN;
     public boolean absent() {
       return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != OPEN;
     }
@@ -430,6 +433,23 @@ public class CentralFrames {
     return false;
   }
 
+  /**
+   * The fourth frame of Theorem H (30139): the absent arrows are exactly the loop at s, c -> s,
+   * u -> c, c -> w and w -> c.
+   */
+  static boolean chainSeed5(boolean[][] e) {
+    int m = e.length;
+    if (m != 5 || missingCount(e) != 5) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int u = 1; u < m; u++)
+          for (int w = 1; w < m; w++) {
+            if (s == c || s == u || s == w || c == u || c == w || u == w) continue;
+            if (!e[s][s] && !e[c][s] && !e[u][c] && !e[c][w] && !e[w][c]) return true;
+          }
+    return false;
+  }
+
   private static int missingCount(boolean[][] e) {
     int missing = 0;
     for (int i = 1; i < e.length; i++) for (int j = 1; j < e.length; j++) if (!e[i][j]) missing++;
@@ -497,6 +517,49 @@ public class CentralFrames {
             if (ok) return true;
           }
     return false;
+  }
+
+  /** The non-central points with no arrow to t, as a bit set (bit i for point i). */
+  private static int missers(boolean[][] e, int t) {
+    int set = 0;
+    for (int i = 1; i < e.length; i++) if (!e[i][t]) set |= 1 << i;
+    return set;
+  }
+
+  /**
+   * Theorems L1 to L3 of absent-frames.md. With N(t) the set of non-central points that have no
+   * arrow to t, and s a point without a loop:
+   *
+   * <ul>
+   *   <li>1: N(s) = {s, c, t}, c has no host, and t has no arrow to c;
+   *   <li>2: N(s) = {s, t}, and some point w without a host receives no arrow from s and has no
+   *       arrow from t or none to t;
+   *   <li>3: N(s) = {s, t} and N(s2) = {s2, t} for a second point s2 without a loop.
+   * </ul>
+   *
+   * Returns the number of the first that applies, or 0.
+   */
+  static int cutOff(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      int ns = missers(e, s);
+      for (int c = 1; c < m; c++)
+        for (int t = 1; t < m; t++)
+          if (c != t && c != s && t != s && ns == (1 << s | 1 << c | 1 << t) && !hasHostFor(e, c) && !e[t][c]) return 1;
+    }
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      int ns = missers(e, s);
+      for (int t = 1; t < m; t++) {
+        if (t == s || ns != (1 << s | 1 << t)) continue;
+        for (int w = 1; w < m; w++)
+          if (w != s && w != t && !hasHostFor(e, w) && !e[s][w] && (!e[t][w] || !e[w][t])) return 2;
+        for (int s2 = 1; s2 < m; s2++)
+          if (s2 != s && s2 != t && !e[s2][s2] && missers(e, s2) == (1 << s2 | 1 << t)) return 3;
+      }
+    }
+    return 0;
   }
 
   /**
@@ -621,11 +684,12 @@ public class CentralFrames {
       else if (merged(e) > 0) st = Status.MERGED;
       else if (criticalCycle(e) >= 0) st = Status.CYCLE;
       else if (sparseSubset(e) >= 0) st = Status.SPARSE;
+      else if (cutOff(e) > 0) st = Status.CUTOFF;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
       else if (secondMoment(e)) st = Status.MOMENT;
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
-      else if (chainSeed(e)) st = Status.CHAIN;
+      else if (chainSeed(e) || chainSeed5(e)) st = Status.CHAIN;
       else if (determinedChain(e) || anchorSeed(e)) st = Status.MOMENT;
       else st = Status.OPEN;
       out.put(c, st);
