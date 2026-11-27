@@ -78,8 +78,9 @@ A union bound over the $n$ points and $m$ clusters gives the last term. **Q.E.D.
 3. BESPOKE: the separate 3-point proofs (patterns 1/8 and 9).
 4. SPARSE: the sparse-frame theorem of `sparse-frames-proof.md` (added after the numerics below were done).
 5. MERGED: Theorem 5 of `host-frames-proof.md` (also added later).
-6. ANCHOR: Lemma 2.
-7. OPEN: everything else.
+6. CYCLE: Theorem 1 of `critical-frames-proof.md` (also added later).
+7. ANCHOR: Lemma 2.
+8. OPEN: everything else.
 
 It recomputes the smaller classifications recursively, so the same program runs for 5-point frames. A unit test checks that no frame is classified "absent" and also satisfies Lemma 2.
 
@@ -91,12 +92,13 @@ It recomputes the smaller classifications recursively, so the same program runs 
 | BESPOKE (absent) | – | 2 | – |
 | SPARSE (absent) | – | – | 18 |
 | MERGED (absent) | – | – | 2 |
+| CYCLE (absent) | – | – | 2 |
 | ANCHOR (present) | 1 | 3 | 9 |
-| OPEN | – | – | **5** |
+| OPEN | – | – | **3** |
 
 The 23 TRANSFER frames have no kernel but map onto pattern 1/8 or pattern 9.
 
-Before the sparse-frame theorem, 25 frames were open: the 18 that are now SPARSE, frames 93 and 107 that are now MERGED, and the 5 that remain. The next section records the numerics that were done for all 25, and that led to the theorem.
+Before the sparse-frame theorem, 25 frames were open: the 18 that are now SPARSE, frames 93 and 107 that are now MERGED, frames 311 and 371 that are now CYCLE, and the 3 that remain (215, 221, 319). The next section records the numerics that were done for all 25, and that led to the theorem.
 
 ## Numerics for the 25 frames that were open
 
@@ -125,7 +127,7 @@ Values are $\log_{10}$ of the first-moment sum. The 3-frame groups agree to all 
 
 **All 18 are now proved absent** by the sparse-frame theorem in `sparse-frames-proof.md`. (Frame 20 was first proved in `frame-20-proof.md` and frame 98, the directed 3-cycle $C_3$, in `cycle-frames-proof.md`.) They are minimal absent frames, so by Corollary 2 of `frame-20-proof.md` each $\chi_{\mathcal F}$ is a **new axiom**, independent of $ML^r$ and of the formulae of all frames that are not its images. Four of them (20, 21, 28, 29) have no smaller central image at all.
 
-**(b) 2 frames: slow, kernel-like decay.** Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, so a proof would need the Poisson technique of `pattern-6-frame-proof.md`.
+**(b) 2 frames: slow, kernel-like decay.** Both are now **proved absent** in `critical-frames-proof.md`, with rate $(\log n)^{-3/2}$. Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, so a proof would need the Poisson technique of `pattern-6-frame-proof.md`.
 
 **(c) 2 frames with a big cluster and a singleton or small set: both decay.** Both are now **proved absent** in `host-frames-proof.md`; the heuristics below are what that proof makes rigorous. In frames 93 (11 13 21 22 31) and 107 (11 12 21 23 31), the dominant terms have $x$ and $y_1$ of linear size, so neither `TruncatedSum` (all $y$-clusters small) nor `FullSum` (too slow beyond $n\approx 3000$) is enough. `HybridSum` lets clusters $0$ and $y_1$ take all sizes and enumerates $y_2,y_3$ up to $2\log_2 n+20$. The sum over $k_1$ is exact for the 2000 values at each end and uses the trapezoid rule around the single interior peak, since the terms are log-concave in $k_1$. It reproduces `FullSum` to 4 decimals at $n=300$ to $4500$ and is reliable to about $n=10^{13}$ in double precision.
 
@@ -172,11 +174,12 @@ What the 4-point case suggests:
    | | 3 points | 4 points | 5 points |
    |---|---|---|---|
    | classes | 10 | 104 | 3044 |
-   | absent by kernel, transfer or the 3-point proofs | 7 | 70 | 2505 |
-   | absent by the sparse-frame theorem | – | 18 | 408 |
+   | absent by kernel, transfer or the 3-point proofs | 7 | 70 | 2558 |
+   | absent by the sparse-frame theorem | – | 18 | 361 |
    | absent by merging (`host-frames-proof.md`) | – | 2 | 11 |
+   | absent by a critical cycle (`critical-frames-proof.md`) | – | 2 | 4 |
    | present by Lemma 2 | 3 | 9 | 21 |
-   | open | 0 | 5 | 99 (3.3%) |
+   | open | 0 | 3 | 89 (2.9%) |
 
    Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
 2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.
@@ -190,7 +193,7 @@ A rule of this kind would, if true, classify all finite frames with a central po
 cd ../java
 ./mvnw -q compile
 java -cp target/classes com.corbalab.thesis.CentralFrames 4             # classification
-java -cp target/classes com.corbalab.thesis.FullSum open 50 200 800     # all SPARSE/MERGED/ANCHOR/OPEN frames, full sums (minutes)
+java -cp target/classes com.corbalab.thesis.FullSum open 50 200 800     # all SPARSE/MERGED/CYCLE/ANCHOR/OPEN frames, full sums (minutes)
 java -cp target/classes com.corbalab.thesis.FullSum frame 4 93 400 1600
 java -cp target/classes com.corbalab.thesis.TruncatedSum 4 20 3 6 12 30 # log10 E for n = 10^3, 10^6, ...
 java -cp target/classes com.corbalab.thesis.HybridSum 4 107 1 4 6 8 10 13  # clusters 0 and y1 big

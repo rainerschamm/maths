@@ -39,8 +39,37 @@ class CentralFramesTest {
         assertEquals(23, c.get(CentralFrames.Status.TRANSFER));
         assertEquals(18, c.get(CentralFrames.Status.SPARSE));
         assertEquals(2, c.get(CentralFrames.Status.MERGED));
+        assertEquals(2, c.get(CentralFrames.Status.CYCLE));
         assertEquals(9, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(5, c.get(CentralFrames.Status.OPEN));
+        assertEquals(3, c.get(CentralFrames.Status.OPEN));
+    }
+
+    /** critical-frames-proof.md: frames 311 and 371 have a critical cycle; 215, 221 and 319 do not. */
+    @Test
+    void criticalCycleSettles311And371() {
+        Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(4);
+        for (int code : new int[]{311, 371}) {
+            assertEquals(0b1110, CentralFrames.criticalCycle(CentralFrames.frame(4, code)), "code " + code);
+            assertEquals(CentralFrames.Status.CYCLE, cl.get(code));
+        }
+        for (int code : new int[]{215, 221, 319}) {
+            assertEquals(-1, CentralFrames.criticalCycle(CentralFrames.frame(4, code)), "code " + code);
+            assertEquals(CentralFrames.Status.OPEN, cl.get(code));
+        }
+        assertFalse(CentralFrames.hasHostFor(CentralFrames.frame(4, 215), 1));
+        assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 93), 2));   // y1 hosts y2
+        assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 107), 3));  // y1 hosts y3
+    }
+
+    /** The critical-cycle theorem says "absent" and the anchor lemma says "present": never both. */
+    @ParameterizedTest
+    @ValueSource(ints = {2, 3, 4, 5})
+    void criticalCycleAndAnchorNeverBothApply(int m) {
+        for (int bits = 0; bits < (1 << ((m - 1) * (m - 1))); bits++) {
+            if (CentralFrames.canonical(m, bits) != bits) continue;
+            boolean[][] e = CentralFrames.frame(m, bits);
+            if (CentralFrames.criticalCycle(e) >= 0) assertEquals(-1, CentralFrames.anchors(e), "m=" + m + " code=" + bits);
+        }
     }
 
     /** host-frames-proof.md: frame 93 is of type 1 (K5 conditions), frame 107 of type 3 (nested kernel). */
@@ -75,11 +104,12 @@ class CentralFramesTest {
     @Test
     void sparseTheoremCoversExactlyTheFastDecayers() {
         Set<Integer> fast = Set.of(20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285, 309);
-        Set<Integer> stillOpen = Set.of(215, 221, 311, 319, 371);
+        Set<Integer> stillOpen = Set.of(215, 221, 319);
         for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(4).entrySet()) {
             if (fast.contains(en.getKey())) assertEquals(CentralFrames.Status.SPARSE, en.getValue(), "code " + en.getKey());
             else if (stillOpen.contains(en.getKey())) assertEquals(CentralFrames.Status.OPEN, en.getValue(), "code " + en.getKey());
             else if (en.getKey() == 93 || en.getKey() == 107) assertEquals(CentralFrames.Status.MERGED, en.getValue(), "code " + en.getKey());
+            else if (en.getKey() == 311 || en.getKey() == 371) assertEquals(CentralFrames.Status.CYCLE, en.getValue(), "code " + en.getKey());
             else assertFalse(en.getValue() == CentralFrames.Status.SPARSE || en.getValue() == CentralFrames.Status.OPEN, "code " + en.getKey());
         }
     }
@@ -94,10 +124,11 @@ class CentralFramesTest {
         assertFalse(CentralFrames.sparse(LargeN.pattern2(false)));
         assertFalse(CentralFrames.sparse(LargeN.pattern2(true)));
         Map<CentralFrames.Status, Integer> c = counts(5);
-        assertEquals(408, c.get(CentralFrames.Status.SPARSE));
+        assertEquals(361, c.get(CentralFrames.Status.SPARSE));
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
+        assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(99, c.get(CentralFrames.Status.OPEN));
+        assertEquals(89, c.get(CentralFrames.Status.OPEN));
     }
 
     /**

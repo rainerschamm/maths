@@ -24,6 +24,7 @@ import java.util.TreeMap;
  *   <li>MERGED: after merging some clusters into the central one, the remaining conditions are
  *       those of the K5 proof, the K9 proof or the nested-kernel theorem (host-frames-proof.md).
  *       Partition absent.
+ *   <li>CYCLE: the critical-cycle theorem applies (critical-frames-proof.md). Partition absent.
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
  *   <li>OPEN: none of the above.
  * </ol>
@@ -36,7 +37,7 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, ANCHOR, OPEN;
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, OPEN;
     public boolean absent() { return this != ANCHOR && this != OPEN; }
   }
 
@@ -257,6 +258,60 @@ public class CentralFrames {
     return 0;
   }
 
+  /** Is there a host for the non-central point z (sparse-frames-proof.md)? */
+  static boolean hasHostFor(boolean[][] e, int z) {
+    int m = e.length;
+    for (int c = 1; c < m; c++) {
+      if (c == z || e[c][z]) continue;
+      boolean ok = true;
+      for (int y = 1; y < m && ok; y++) ok = e[y][c] && (y == z || e[c][y]);
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  /**
+   * The hypotheses of the critical-cycle theorem (critical-frames-proof.md): a set Z of at least
+   * three non-central points such that
+   *
+   * <ul>
+   *   <li>no point of Z has a host,
+   *   <li>every point outside Z (the central one included) has an arrow to every point of Z, and
+   *   <li>Z can be arranged in a cycle so that between any two neighbours at least one of the two
+   *       arrows is absent.
+   * </ul>
+   *
+   * Returns Z as a bit set over points, or -1.
+   */
+  static int criticalCycle(boolean[][] e) {
+    int m = e.length;
+    for (int set = 2; set < (1 << m); set += 2) {
+      int len = Integer.bitCount(set);
+      if (len < 3) continue;
+      int[] z = new int[len];
+      boolean ok = true;
+      for (int i = 0, idx = 0; i < m; i++) if ((set >> i & 1) != 0) z[idx++] = i;
+      for (int zi : z) if (hasHostFor(e, zi)) ok = false;
+      for (int r = 0; r < m && ok; r++)
+        if ((set >> r & 1) == 0)
+          for (int zi : z) if (!e[r][zi]) ok = false;
+      if (!ok) continue;
+      int[] rest = new int[len - 1];
+      System.arraycopy(z, 1, rest, 0, len - 1);
+      do {
+        boolean cyc = true;
+        int prev = z[0];
+        for (int i = 0; i < len && cyc; i++) {
+          int next = i < len - 1 ? rest[i] : z[0];
+          cyc = !e[prev][next] || !e[next][prev];
+          prev = next;
+        }
+        if (cyc) return set;
+      } while (nextPermutation(rest));
+    }
+    return -1;
+  }
+
   /** Classification of all central frames of size m, keyed by canonical code. */
   static Map<Integer, Status> classify(int m) {
     List<boolean[][]> absentSmaller = new ArrayList<>();
@@ -275,6 +330,7 @@ public class CentralFrames {
       else if (bespoke(m, c)) st = Status.BESPOKE;
       else if (sparse(e)) st = Status.SPARSE;
       else if (merged(e) > 0) st = Status.MERGED;
+      else if (criticalCycle(e) >= 0) st = Status.CYCLE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else st = Status.OPEN;
       out.put(c, st);

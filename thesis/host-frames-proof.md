@@ -240,7 +240,7 @@ With the 18 frames of `sparse-frames-proof.md`, four points now give **20 indepe
 | open before this note | 7 | 138 |
 | open now | **5** | **99** |
 
-The five open 4-point frames are 215, 221, 311, 319 and 371. All of them have at most $m=3$ absent arrows among the non-central points, so they are not sparse. Of the 99 open 5-point frames, 42 have fewer than 5 absent arrows and 57 have a host that Theorem 5 does not deal with.
+(Frames 311 and 371 have since been settled in `critical-frames-proof.md`, which leaves 3 and 89.) The five open 4-point frames at this stage are 215, 221, 311, 319 and 371. All of them have at most $m=3$ absent arrows among the non-central points, so they are not sparse. Of the 99 open 5-point frames, 42 have fewer than 5 absent arrows and 57 have a host that Theorem 5 does not deal with.
 
 Theorem 5 also applies to many frames that were already settled: 58 of the 104 four-point classes satisfy one of its three cases. For example $K_4$ (pattern 2) is case 3 with $S=\{y_1\}$, $T=\{y_2\}$.
 
