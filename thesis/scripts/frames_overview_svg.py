@@ -21,6 +21,7 @@ STATUS = [  # key, colour, legend text
     ("CYCLE",    "#8C6D1F", "absent: critical cycle"),
     ("ANCHOR",   "#009E73", "present: anchor construction"),
     ("SEED",     "#8BC34A", "present: seed theorems"),
+    ("MOMENT",   "#00695C", "present: second-moment proof"),
     ("OPEN",     "#D55E00", "open"),
 ]
 ORDER = {k: i for i, (k, _, _) in enumerate(STATUS)}

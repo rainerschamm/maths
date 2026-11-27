@@ -21,6 +21,8 @@
 15. Tried the critical-cycle method on the eleven open frames with a cycle of missing arrows. It applied to none directly, but led to a stronger sparse-frame theorem (9 more frames) and to an exact computation for one frame that corrected a first, wrong, guess of "no limit".
 16. Consolidated: drew all four-point and five-point frames coloured by classification, recorded the patterns visible in them ([thesis/classification.md](thesis/classification.md)), and rewrote the README around the results.
 
+17. Gave frame 215 an extended try and proved it present for $p=\tfrac12$. The step that made it work was to count independent sets instead of triples of clusters, so that configurations with the same independent set never appear as a pair; the rest is counting. This completed the four-point classification.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -31,6 +33,7 @@ These are recorded because they show where the reasoning was weakest.
 - **Frame 319** was described as "plausibly absent" on the strength of a kernel-like heuristic. It is present; its exponentially growing count comes from configurations that almost never occur.
 - **The fast-decaying four-point frames.** The first attempts at a common lemma, by first moments, failed. A first version of the argument that finally worked covered only 6 of the 18; strengthening the pattern that the "missing" points must have gave the host condition and all 18.
 - **Frame 215.** Simulation alone would have suggested "absent" (a few percent of frames have a partition at every size that can be simulated). Only the exact expectation of the reduced count showed that it grows for very large $n$.
+- **Frame 215, second moment.** The first attempt counted triples of clusters and was abandoned as too delicate, with the remark that the margin was thin. The second attempt showed the difficulty was an artefact of what was being counted.
 - **Frame 221.** A second-moment proof with a case analysis of overlapping configurations was planned and partly worked out for frame 215. For 221 it turned out to be unnecessary: counting sets of a slightly different size, for which everything is typical, makes the proof short.
 - **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
 - **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.

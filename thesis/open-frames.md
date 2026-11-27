@@ -2,11 +2,11 @@
 
 *Written in November 2026 as a follow-up to `frame-215.md`. It is not part of the 2002 thesis and has not been reviewed by anyone else.*
 
-After `critical-frames-proof.md` three 4-point frames were open: 215, 221 and 319. All three have a growing first-moment sum. `frame-215.md` found that frame 215 is probably present, but with a probability of only a few percent at every size that can be simulated. This note asks whether that is typical. It is not:
+After `critical-frames-proof.md` three 4-point frames were open: 215, 221 and 319. All three have a growing first-moment sum. `frame-215.md` found that frame 215 is present, but with a probability of only a few percent at every size that can be simulated. This note asks whether that is typical. It is not:
 
 | Frame | Structure | Simulation ($p=\tfrac12$) | Status |
 |---|---|---|---|
-| 215 | one independent set determines the rest, up to a subset | $2$–$10\%$ of frames for $n=16,\dots,2048$ | conjectured present (`frame-215.md`) |
+| 215 | one independent set determines the rest, up to a subset | $2$–$10\%$ of frames for $n=16,\dots,2048$ | **proved present** for $p=\tfrac12$ (`frame-215.md`, by a second-moment argument) |
 | 221 | one independent set determines everything | $82\%$ at $n=64$, all of 2000 frames at $n=256$ | **proved present** for $p<1-1/e$, in particular $p=\tfrac12$ (Theorem 5) |
 | 319 | one dominating set and two sets it misses | all of 200 frames at $n=48$ | **proved present** (Theorem 3) |
 
@@ -234,11 +234,11 @@ using $\kappa_jq^{j}\ge(1-q^{j})\ln\frac1q$ (from $\ln\frac1{1-x}\le\frac x{1-x}
 | expected number of reduced configurations | $\to\infty$ slowly, below $1$ up to $n\approx2^{18}$ | $\approx n^{1.9}$ | super-polynomial |
 | is there a regime where a fixed candidate works with probability near $1$? | no | yes | yes |
 | seen in simulation | rarely | from $n\approx100$ always | from $n\approx48$ always |
-| proof of presence | open (second moment) | **Theorem 5** ($p<1-1/e$) | **Theorem 3** |
+| proof of presence | second moment (`frame-215.md`, $p=\tfrac12$) | **Theorem 5** ($p<1-1/e$) | **Theorem 3** |
 
-So two of the three are proved present, and frame 215 is the extreme case. The last row of the table is the real difference. For 221 and 319 one can choose the sizes so that everything forced by the first cluster is typical, and then existence follows from a simple count. For frame 215 this is impossible: its cluster $P_2$ must receive an arrow from every point, which needs about $L$ points, and at the same time miss at least $L$ points, which needs fewer than $L-\log_{1/q}L$. Any partition has to pay for this with an event whose probability is a negative power of $n$, and that is why its second moment is genuinely harder (`frame-215.md`).
+So all three are present, and frame 215 is the extreme case. The last row of the table is the real difference. For 221 and 319 one can choose the sizes so that everything forced by the first cluster is typical, and then existence follows from a simple count. For frame 215 this is impossible: its cluster $P_2$ must receive an arrow from every point, which needs about $L$ points, and at the same time miss at least $L$ points, which needs fewer than $L-\log_{1/q}L$. Any partition has to pay for this with an event whose probability is a negative power of $n$, and that is why its second moment is genuinely harder (`frame-215.md`).
 
-If the conjecture for frame 215 holds, the 4-point classification is complete: 92 classes absent and 12 present.
+With frame 215 settled in `frame-215.md`, the 4-point classification is complete for $p=\tfrac12$: 92 classes absent and 12 present.
 
 The two proofs in this note are stated for general frames in `seed-lemma.md` (Theorems A and B there).
 

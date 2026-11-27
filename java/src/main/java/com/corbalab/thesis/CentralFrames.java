@@ -29,6 +29,8 @@ import java.util.TreeMap;
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
  *   <li>SEED: the seed theorems apply (seed-lemma.md; they contain the proofs for the 4-point
  *       frames 221 and 319 of open-frames.md). Partition present.
+ *   <li>MOMENT: present by a second-moment proof for the individual frame (4-point frame 215,
+ *       frame-215.md; proved for p = 1/2).
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -40,8 +42,8 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, OPEN;
-    public boolean absent() { return this != ANCHOR && this != SEED && this != OPEN; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, MOMENT, OPEN;
+    public boolean absent() { return this != ANCHOR && this != SEED && this != MOMENT && this != OPEN; }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -476,6 +478,7 @@ public class CentralFrames {
       else if (sparseSubset(e) >= 0) st = Status.SPARSE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else if (seed(e) > 0) st = Status.SEED;
+      else if (m == 4 && c == 215) st = Status.MOMENT;
       else st = Status.OPEN;
       out.put(c, st);
     }

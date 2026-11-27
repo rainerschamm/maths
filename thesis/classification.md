@@ -27,7 +27,8 @@ The colours:
 | ochre | absent: critical cycle | `critical-frames-proof.md` |
 | green | present: anchor construction | `four-point-frames.md`, Lemma 2 |
 | light green | present: seed theorems | `seed-lemma.md` |
-| orange | open | `frame-215.md`, `five-point-open.md` |
+| dark teal | present: second-moment proof (frame 215 only) | `frame-215.md` |
+| orange | open | `five-point-open.md` |
 
 The purple, pink and ochre frames are the ones that give **new independent axioms**: they are absent and have no smaller absent image.
 
@@ -37,9 +38,9 @@ The purple, pink and ochre frames are the ones that give **new independent axiom
 |---|---|---|---|
 | frames up to relabelling | 10 | 104 | 3044 |
 | absent | 7 | 92 | 2943 |
-| present | 3 | 11 | 31 |
-| open | 0 | 1 | 70 |
-| absent with no smaller absent image | 2 | 22 | 385 (372 if frame 215 is absent) |
+| present | 3 | 12 | 31 |
+| open | 0 | 0 | 70 |
+| absent with no smaller absent image | 2 | 22 | 385 |
 
 ## Pattern 1: the number of missing arrows
 
@@ -50,8 +51,7 @@ Let $f$ be the number of missing arrows among the $m$ non-central points, out of
 | $f$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 |
 |---|---|---|---|---|---|---|---|---|---|---|
 | absent | 0 | 1 | 4 | 12 | 23 | 24 | 17 | 8 | 2 | 1 |
-| present | 1 | 1 | 4 | 4 | 1 | 0 | 0 | 0 | 0 | 0 |
-| open | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | 0 |
+| present | 1 | 1 | 4 | 5 | 1 | 0 | 0 | 0 | 0 | 0 |
 
 **Five points** ($m=4$):
 
@@ -75,13 +75,13 @@ A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from t
 
 | Points that have a host | absent | present | open |
 |---|---|---|---|
-| **four points:** none | 85 | 2 | 1 |
+| **four points:** none | 85 | 3 | 0 |
 | one | 7 | 9 | 0 |
 | **five points:** none | 2768 | 3 | 7 |
 | one | 174 | 23 | 59 |
 | two | 1 | 5 | 4 |
 
-- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The three present exceptions are the complete frame and two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody.
+- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The three present exceptions are the complete frame and two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody. At four points the three are the complete frame, frame 319 and frame 215.
 - **Almost all present and open frames have a host.** A host is what allows a cluster to be small, and every construction of a partition so far uses a small cluster.
 
 So the presence of a host is the best single indicator. It separates the "easy absent" frames from the rest much more sharply than the number of missing arrows does.
@@ -91,7 +91,7 @@ So the presence of a host is the best single indicator. It separates the "easy a
 | Non-central points without a loop | absent | present | open |
 |---|---|---|---|
 | **four points:** 0 | 10 | 6 | 0 |
-| 1 | 30 | 5 | 1 |
+| 1 | 30 | 6 | 0 |
 | 2 | 36 | 0 | 0 |
 | 3 | 16 | 0 | 0 |
 | **five points:** 0 | 185 | 16 | 17 |
@@ -107,7 +107,7 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 1. **Absence is the rule, and it has a simple cause in most cases**: no host, and more missing arrows than a few logarithmic clusters can pay for. This is the sparse-frame theorem and its subset version.
 2. **Presence needs a small cluster and a place for the points that miss it**, that is, a host. All the existence proofs (anchors, seed theorems) build on this.
-3. **The open cases are frames with a host in which the small cluster is still constrained from two sides.** In the language of `seed-lemma.md`, some cluster must lie in $Z(P_t)\cap Z(P_{t'})$. This is the situation of frame 215.
+3. **The open cases are mostly frames with a host in which the small cluster is still constrained from two sides.** In the language of `seed-lemma.md`, some cluster must lie in $Z(P_t)\cap Z(P_{t'})$. Frame 215, the last four-point frame to be settled, is of this kind (although it has no host), and its proof in `frame-215.md` is the model for them.
 
 None of the three patterns is a theorem as stated. They are observations on the frames with at most five points.
 
