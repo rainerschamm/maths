@@ -73,6 +73,20 @@ class CentralFramesTest {
         assertEquals(0, CentralFrames.seed(CentralFrames.frame(3, 9)));
     }
 
+    /** seed-lemma.md, Theorems C and D: the forest conditions on the five-point frames they settle. */
+    @Test
+    void forestTheorems() {
+        for (int code : new int[]{48637, 30587, 30685}) assertEquals(3, CentralFrames.forest(CentralFrames.frame(5, code)), "code " + code);
+        assertEquals(4, CentralFrames.forest(CentralFrames.frame(5, 48623)));
+        assertEquals(0, CentralFrames.forest(CentralFrames.frame(5, 30653)));    // chain with a root without loop
+        assertEquals(0, CentralFrames.forest(CentralFrames.frame(4, 215)));      // y2 misses two points
+        assertEquals(0, CentralFrames.forest(CentralFrames.frame(4, 319)));
+        assertEquals(0, CentralFrames.forest(CentralFrames.frame(3, 0)));        // kernel frames are not forests of this kind
+        assertEquals(0, CentralFrames.forest(CentralFrames.frame(3, 9)));
+        Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
+        for (int code : new int[]{48637, 30587, 30685, 48623}) assertEquals(CentralFrames.Status.SEED, cl.get(code), "code " + code);
+    }
+
     /**
      * The seed theorems say "present". They must never apply to a frame that one of the absence
      * results covers. Checked for every class with up to 5 points.
@@ -161,8 +175,8 @@ class CentralFramesTest {
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(6, c.get(CentralFrames.Status.SEED));
-        assertEquals(83, c.get(CentralFrames.Status.OPEN));
+        assertEquals(10, c.get(CentralFrames.Status.SEED));
+        assertEquals(79, c.get(CentralFrames.Status.OPEN));
     }
 
     /**

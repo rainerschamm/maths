@@ -1,4 +1,4 @@
-# The seed theorems: a general sufficient condition for presence
+# The seed theorems: general sufficient conditions for presence
 
 *Written in November 2026 as a follow-up to `open-frames.md`. It is not part of the 2002 thesis and has not been reviewed by anyone else.*
 
@@ -6,7 +6,8 @@ The proofs that frames 221 and 319 are present (`open-frames.md`) use the same i
 
 1. **Lemma 1** rewrites the definition of a partition as a system of equations between sets. This is exact, holds for every frame, and is the form in which all the recent proofs read a frame.
 2. **Theorem A** (in-seeds) and **Theorem B** (out-seed) give two sufficient conditions for a frame to be present. Theorem A contains the proof for frame 221, Theorem B the proof for frame 319.
-3. A short account of how far this reaches: it settles 6 of the 89 open 5-point frames, and it says why the other 83 need more.
+3. **Theorem C** (forests) allows a forced set to be split and the forcing to go on for several levels. **Theorem D** adds one link where a forced set must have a precise size; it is proved by trying many disjoint seeds, which succeed independently.
+4. A short account of how far this reaches: together the theorems settle 10 of the 89 open 5-point frames, and the note says why the other 79 need more.
 
 ## Setting
 
@@ -139,31 +140,159 @@ In terms of Lemma 1: $N_t=\emptyset$, $N_c=\{t\}$ for $c\in\Gamma$, and $N_b=\em
 
 *It is a partition.* With $P_t=T$: every point sends an arrow into $T$ (stage 2), as (B1) requires. No point of $T$ sends an arrow into a $P_c$, $c\in\Gamma$ (definition of $D$), and every other point does (stage 4), as (B2) and (B3) require. Every point, including those of $T$, sends an arrow into $A$ and into every $P_{b_i}$ (stage 5); these arrows are all required, because $t\to b_i$ by the definition of $\Gamma$ and the rest by (B3). **Q.E.D.**
 
+## Theorem C: forests
+
+Call $c$ a *child* of $t$, and $t$ a *parent* of $c$, if $c\ne t$ are non-central points and $c$ has no arrow to $t$. So the children of $t$ are the points of $N_t$ other than $t$. A point without children is a *leaf*; a point without a parent is a *root*.
+
+**Theorem C.** Suppose that:
+
+- **(C1)** every non-central point has at most one parent, and no point is its own ancestor (the child relation is a forest);
+- **(C2)** a non-central point without a loop is a root and has a child;
+- **(C3)** every point that has children has a child that is a leaf.
+
+Then the probability that a random frame has an $\mathcal F$-partition tends to $1$, for every fixed $0<p<1$.
+
+By (C1) and (C2) the only absent arrows among non-central points are the arrows from a child to its parent and the loops at some roots. In terms of Lemma 1, $Z(P_t)$ is the union of the clusters of the children of $t$ (together with $P_t$ if $t$ has no loop). (C3) is what frees the construction from luck: the forced set $Z(P_t)$ is divided among the children of $t$; the children that have children of their own get a prescribed number of points, and a leaf child takes whatever is left.
+
+### Sizes
+
+Call a root with children a *seed* and a non-root with children an *inner class*. Let $b$ be the number of seeds without a loop, or $1$ if there are none. Put
+
+$$
+\kappa=\big\lceil(1-\tfrac q4)L\big\rceil,\qquad\text{so that}\qquad q\,n^{-(1-q/4)}<q^{\kappa}\le n^{-(1-q/4)},
+$$
+
+and for a seed $t$ let $k_t$ be the smallest integer with $U_t:=nq^{k_t}\le12bmL/q$; then $12bmL<U_t\le12bmL/q$. Every inner class will get exactly $\kappa$ points.
+
+### The construction for given seeds
+
+Let the seeds be given as disjoint sets $S_t$ with $|S_t|=k_t$, and let $\mathbf S$ be their union.
+
+**Lemma 3.** Conditionally on $S_t$ being independent for every seed $t$ without a loop, the following construction yields an $\mathcal F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\mathcal F$.
+
+*Proof.* Clusters are created one after another; a point is *placed* once it belongs to a cluster. Each step looks only at arrows ending in a set whose incoming arrows have not been looked at before.
+
+*Step 0.* Look at the arrows between points of $\mathbf S$, except those inside seeds without a loop. Require that every point of a seed sends an arrow into every other seed, and into its own seed if that seed has a loop. As in Lemma 2 this fails with probability $O(L^{2}/n)$.
+
+*Step 1 (the seeds).* Look at the arrows from the points outside $\mathbf S$ into $\mathbf S$. For a seed $t$ let $Z_t$ be the set of points outside $\mathbf S$ that send no arrow into $S_t$. As in Lemma 2, outside an event of probability $n^{-c}$ the sets $Z_t$ are pairwise disjoint and $4mL<\frac13U_t\le|Z_t|\le2U_t$. Divide $Z_t$, in the order of the indices of its points: give $\kappa$ points to each child of $t$ that is an inner class, and distribute the remaining points in turn among the leaf children of $t$; there is at least one by (C3). At least $4mL-m(L+1)\ge2mL$ points remain, so every leaf child gets at least $2L-1\ge\frac32L$ points.
+
+*Step 2 (the inner classes).* Take the inner classes in the order of their distance from the root. When the turn of an inner class $c$ comes, its cluster $C$ exists already and has $\kappa$ points. Look at the arrows from all points into $C$.
+
+- Require that every placed point sends an arrow into $C$. The points placed so far are those of the seeds, of the sets $Z_t$, and of the sets $Z_{c'}$ of the inner classes treated earlier. By the bound below there are at most $3m\,n^{q/4}$ of them, so this fails with probability at most $3m\,n^{q/4}q^{\kappa}\le3m\,n^{-(1-q/2)}$.
+- Let $Z_c$ be the set of unplaced points that send no arrow into $C$. At least $n/2$ points are unplaced and each is in $Z_c$ with probability $q^{\kappa}$. By Chernoff's bounds, outside an event of probability $2e^{-qn^{q/4}/16}$,
+  $$
+  \tfrac q4\,n^{q/4}\le|Z_c|\le2\,n^{q/4}.
+  $$
+- Divide $Z_c$ as in step 1: $\kappa$ points to each child of $c$ that is an inner class, the rest in turn to the leaf children of $c$. For large $n$ every leaf child gets at least $\ell:=\frac{q}{8m}n^{q/4}$ points.
+
+*Step 3 (the rest).* Let $R$ be the set of points still unplaced; $|R|\ge n/2$. Distribute them in turn among $A$ and the clusters of the roots without children. Now look at the arrows from all points into the clusters that are neither seeds nor inner classes, that is, the clusters of the leaf children and the clusters just formed. No arrow ending in these sets has been looked at. Each of them has at least $\frac32L$ points, so a given point sends no arrow into a given one with probability at most $n^{-3/2}$. Outside an event of probability $(m+1)\,n^{-1/2}$, every point sends an arrow into every one of these clusters.
+
+*It is a partition.* Outside the exceptional events, go through the clusters as targets.
+
+- *A seed $S_t$.* Arrows are required from every point except the children of $t$, and from $t$ itself iff it has a loop. The clusters of the children of $t$ are parts of $Z_t$ and send none. Every other point outside $\mathbf S$ is not in $Z_t$ and sends one. For the seeds see step 0; a seed without a loop is independent by assumption.
+- *An inner class $C$.* Arrows are required from every point except the children of $c$. The points placed before the turn of $c$ send one by the first requirement of step 2; this includes the points of $C$ itself, as $c$ has a loop by (C2). The points unplaced at that time are either in $Z_c$, which is divided among the children of $c$, or send an arrow into $C$.
+- *A leaf, or a root without children, or $x$.* Arrows are required from every point: step 3.
+
+By (C1) and (C2) these are all the requirements. **Q.E.D.**
+
+### Finding the seeds
+
+*Proof of Theorem C.* Divide the points into $b+1$ fixed blocks $V_0,\dots,V_b$ of at least $n/(b+1)-1$ points. Fix the seeds with a loop in advance, inside $V_0$. For the $i$-th seed $t$ without a loop let $S_t$ range over the $k_t$-subsets of $V_i$, and let $I_i$ be the number of those that are independent.
+
+With $n_i=|V_i|$, the proof of Lemma 6 of `open-frames.md` gives $E[I_i]\ge\frac{1}{2e\sqrt{k_t}}\big(\frac{e\,n_iq^{k_t}}{k_t}\big)^{k_t}$, and here $\frac{e\,n_iq^{k_t}}{k_t}\ge\frac{e\,U_t}{2(b+1)L}\ge3e$. So $E[I_i]\to\infty$, and the second-moment estimate of that proof, which needs only $\frac12L\le k_t\le L$ and $U_t=O(L)$, gives $P(I_i\le\frac12E[I_i])\to0$.
+
+Consider the tuples $(S_t)$ of independent sets, one in each block. Sets in different blocks are independent of each other as events, so the expected number of tuples is $\prod_iE[I_i]$, and by Lemma 3 the expected number of tuples for which the construction fails is at most $\varepsilon_n\prod_iE[I_i]$. By Markov's inequality, with probability at least $1-2^{b}\varepsilon_n$ fewer than $2^{-b}\prod_iE[I_i]$ tuples fail. With probability tending to $1$ every $I_i$ exceeds $\frac12E[I_i]$, and then there are more than $2^{-b}\prod_iE[I_i]$ tuples. So some tuple succeeds. **Q.E.D.**
+
+## Theorem D: one link of precise size
+
+In a forest, condition (C3) can fail in the following way: a point $t$ has a single child $c$, and $c$ has children. Then $P_c=Z(P_t)$ is forced as a whole and must have fewer than $L$ points (so that $Z(P_c)$ is not empty), which fixes $|P_t|$ up to a bounded error. If $t$ is itself the only child of a root $r$, then $P_t=Z(P_r)$ is forced as a whole too, and its size fluctuates by about $\sqrt L$. A given set $P_r$ then succeeds only with a small probability. But the event depends only on the arrows ending in $P_r$, so disjoint candidates for $P_r$ succeed or fail **independently**, and one can simply try many.
+
+**Theorem D.** Suppose (C1) and (C2) hold, and (C3) holds for all points except two, $r$ and $t$, where
+
+- $r$ is a root with a loop and $t$ is its only child;
+- $t$ has exactly one child, $c$.
+
+Then the probability that a random frame has an $\mathcal F$-partition tends to $1$, for every fixed $0<p<1$.
+
+(The point $c$ has children, and by (C3) one of them is a leaf.)
+
+*Proof.* We describe the changes to the proof of Theorem C. All other seeds and inner classes are treated as there.
+
+*Target sizes.* Let $k^{*}$ be the smallest integer with $nq^{k^{*}}\le\frac9{10}L$; this will be $|P_t|$, and $\frac9{10}qL<nq^{k^{*}}\le\frac9{10}L$. Let $k_r$ be the smallest integer with $U_r:=nq^{k_r}\le k^{*}$, so $q\,k^{*}<U_r\le k^{*}\le L$.
+
+*Candidates.* Put $\psi=1-\dfrac{1-q}{\ln(1/q)}$ and $\psi'=\frac12(1+\psi)$. Since $\ln(1/q)>1-q$, we have $0<\psi<\psi'<1$. Inside $V_0$, away from the fixed seeds, take $M=\lfloor n^{\psi'}\rfloor$ disjoint sets $S^{1},\dots,S^{M}$ of $k_r$ points each, and let $V^{*}$ be their union; $|V^{*}|\le n^{\psi'}L$. Call the candidate $S^{j}$ *successful* if
+
+- (s1) every point of $S^{j}$ sends an arrow into $S^{j}$;
+- (s2) every point of $V^{*}\setminus S^{j}$ and every point of the other seeds sends an arrow into $S^{j}$;
+- (s3) exactly $k^{*}$ of the remaining points send no arrow into $S^{j}$.
+
+These conditions concern only arrows ending in $S^{j}$, so the candidates are successful independently of each other.
+
+A point sends no arrow into $S^{j}$ with probability $\pi=q^{k_r}=U_r/n\le L/n$. So (s1) and (s2) fail with probability at most $(n^{\psi'}L+mL)\,L/n\to0$. In (s3) the number of points is binomial with $N=n-o(n)$ trials, and
+
+$$
+P(\text{s3})=\binom N{k^{*}}\pi^{k^{*}}(1-\pi)^{N-k^{*}}\ge(1-o(1))\,\frac{\mu^{k^{*}}e^{-\mu}}{k^{*}!},\qquad\mu=N\pi\in\big((1-o(1))\,q\,k^{*},\,k^{*}\big].
+$$
+
+The function $\mu\mapsto\mu^{k^{*}}e^{-\mu}$ increases on $(0,k^{*}]$, and $k^{*}!\le e\sqrt{k^{*}}(k^{*}/e)^{k^{*}}$, so
+
+$$
+P(\text{s3})\ge(1-o(1))\,\frac{(q\,e^{1-q})^{k^{*}}}{e\sqrt{k^{*}}}\ge\frac{(q\,e^{1-q})^{L}}{3\sqrt L}=\frac{n^{-\psi}}{3\sqrt L},
+$$
+
+because $q\,e^{1-q}<1$, $k^{*}\le L$ and $(q\,e^{1-q})^{L}=e^{-L(\ln(1/q)-(1-q))}=n^{-\psi}$. (The factors $1-o(1)$ come from $(1-k^{*}/N)^{k^{*}}$, from $(1-\pi)^{N}\ge e^{-\mu(1+2\pi)}$ and from $(N/n)^{k^{*}}$; all tend to $1$ because $k^{*}\le L$ and $n-N\le n^{\psi'}L+O(L)$.) The three conditions concern different arrows, so a candidate is successful with probability at least $n^{-\psi}/(4\sqrt L)$, and
+
+$$
+P(\text{no candidate is successful})\le\Big(1-\frac{n^{-\psi}}{4\sqrt L}\Big)^{M}\le\exp\!\Big(-\frac{n^{\psi'-\psi}}{5\sqrt L}\Big)\to0 .
+$$
+
+*The chain.* Let $S_r$ be the first successful candidate and $P_t$ the set of $k^{*}$ points in (s3). So far only arrows ending in $V^{*}$ have been looked at, and $P_t$ is disjoint from $V^{*}$ and from the seeds. From here on the points of $V^{*}\setminus S_r$ are ordinary points, but arrows ending in them are never used again. Steps 0 and 1 are carried out for all seeds as before (the arrows from the other seeds into $S_r$ are covered by (s2)). Then, before the other inner classes:
+
+- Look at the arrows into $P_t$. Require that every placed point sends one; there are $O(L)$ placed points and $q^{k^{*}}\le L/n$. Let $P_c$ be the set of all unplaced points that send no arrow into $P_t$. Its size is binomial with mean in $\big((1-o(1))\frac9{10}qL,\frac9{10}L\big]$, so outside an event of probability $n^{-c}$, $\frac25qL\le|P_c|\le\frac{19}{20}L$.
+- Treat $c$ as an inner class with cluster $P_c$, as in step 2. The set $Z_c$ of unplaced points that send no arrow into $P_c$ has mean size at least $\frac12n^{1/20}$, so outside an event of probability $e^{-n^{1/20}/16}$ it has at least $\frac14n^{1/20}$ points. It is divided among the children of $c$ as before.
+
+*Keeping $V^{*}$ out of the way.* Arrows ending in $V^{*}$ were looked at when the candidates were tested, so no later step may depend on them. Three small changes ensure this.
+
+- Require that no point of $V^{*}\setminus S_r$ sends no arrow into $P_t$, so that $P_c$ contains no point of $V^{*}$. The arrows concerned end in $P_t$ and are new; this fails with probability at most $n^{\psi'}L\cdot L/n\to0$.
+- In every division of a set $Z_t$, $Z_c$ or $Z_{c'}$, and in the distribution of $R$ in step 3, set the points of $V^{*}$ aside, carry out the division with the other points, and then add the points of $V^{*}$ to one of the leaf children (in step 3, to $A$). Then no seed, no inner class, and neither $P_t$ nor $P_c$ contains a point of $V^{*}$ other than those of $S_r$. The size bounds are unaffected, since they were derived from at least $n/2$ unplaced points and $|V^{*}|=o(n)$.
+- In step 3, require that every point sends an arrow into the part of each cluster that lies outside $V^{*}$. These parts have the sizes used there.
+
+A point of $V^{*}$ is treated like any other point as a *source* of arrows: the arrows from it into seeds, inner classes, $P_t$ and $P_c$ end outside $V^{*}$ and are new when they are looked at.
+
+*Error terms.* In step 2 the number of placed points may now be as large as $|Z_c|\le2n^{1-2q/5}$, so the first requirement there fails with probability at most $3m\,n^{1-2q/5}\,n^{-(1-q/4)}=3m\,n^{-3q/20}$, which still tends to $0$.
+
+*It is a partition.* As for Theorem C, with two additions. Into $S_r$: arrows are required from every point except those of $P_t$; this is (s1), (s2) and (s3). Into $P_t$: arrows are required from every point except those of $P_c$; the placed points send one, and the unplaced points that send none form $P_c$. **Q.E.D.**
+
+**Remarks.**
+
+- *Where the luck is.* A given candidate succeeds with probability about $n^{-\psi}$, a negative power of $n$ and not just $1/\sqrt L$. The reason is the spacing of the possible values of $nq^{k_r}$: the mean size of $Z(S^{j})$ can be smaller than the required $k^{*}$ by a factor up to $1/q$. For $p=\tfrac12$, $\psi\approx0.28$.
+- *Why the root must have a loop.* A root without a loop is an independent set of nearly maximal size. There are only polynomially many of those and they are not disjoint, so "try many disjoint candidates" is not available. This is the case of the five-point frame 30653, which stays open.
+
 ## What the theorems cover
 
-`CentralFrames.seed` checks the hypotheses of both theorems; the classifier applies them after the anchor construction (status SEED).
+`CentralFrames.seed` checks the hypotheses of the four theorems; the classifier applies them after the anchor construction (status SEED).
 
-| Points | Classes satisfying A or B | of these, not already present by anchors |
+| Points | Classes satisfying A, B, C or D | of these, not already present by anchors |
 |---|---|---|
-| 3 | 2 (patterns 10 and 11) | 0 |
-| 4 | 5 | 2: frames 221 (A) and 319 (B) |
-| 5 | 10 | 6 |
+| 3 | 3 | 0 |
+| 4 | 8 | 2: frames 221 (A) and 319 (B) |
+| 5 | 19 | 10 |
 
-- For the frames already known to be present, Theorem A gives a second construction, with a seed of about $L$ points where the anchor construction uses a single point.
-- The six new 5-point frames are those with codes 30651, 30655, 30703 and 49135 (Theorem A; the last has two seeds) and 36863 and 40959 (Theorem B). After this, **83 of the 3044 five-point classes are open**.
-- No frame with at most 5 points satisfies A or B and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
+- For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 (Theorem A), 36863, 40959 (Theorem B), 30587, 30685, 48637 (Theorem C) and 48623 (Theorem D). After this, **79 of the 3044 five-point classes are open**.
+- No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
 
-## Why most open frames are out of reach
+## What is still out of reach
 
-The theorems use one level of forcing: seeds, the sets they force, and bulk. Of the 83 open 5-point frames, most have a point $t$ whose set $N_t$ contains two or more other points, or a chain $N_{t_1}\ni t_2$, $N_{t_2}\ni t_3$, $N_{t_3}\ni t_4$ of length three. By Lemma 1 and the table of sizes this means one of the following, none of which a single level can handle.
+**Combining anchors with seeds does not help below six points.** An anchor is a single point $v$; it divides all other points into those that send it an arrow and those that do not, two sets of linear size. If there is also a seed $S$, the points that send no arrow into $S$ fall on both sides of this division, so the frame needs two classes for the seed, one on each side. It also needs a bulk point for the points that send no arrow to $v$. With the anchor and the seed that makes five non-central points. So no frame with at most five points can use both, and the question only arises from six points on.
 
-- **A forced set must itself be split** between two clusters, each with further conditions. The split has to be found, not just read off.
-- **A forced set must have a precise size** (third row of the table). Its size then fluctuates by about $\sqrt L$ where an error of $O(1)$ is needed, so a given seed works only with probability about $1/\sqrt L$. One then needs many seeds and a second-moment argument across them; the success events for disjoint seeds are nearly independent, so this should be routine, but it is not done.
-- **Two different sets must have the same $Z$**, as in frame 215. This costs a power of $n$ and needs the full second-moment computation described in `frame-215.md`.
-- **Anchors and seeds must be combined.** The anchor construction and Theorem A are the two ends of one scale (seeds of size $1$ and of size about $L$), and a frame may need both.
+**The 79 open five-point frames** are of two kinds.
 
-A general rule for presence would say: *$\mathcal F$ is present iff the system (1) has a solution in typical sizes, allowing the second and third of these mechanisms.* The two theorems here are the part of that statement that can be proved by a direct construction.
+- *62 have a point that has no arrow to two or more other non-central points.* By Lemma 1 its cluster lies in $Z(P_t)\cap Z(P_{t'})$ for two different clusters. Unless one of the two is a single point, this intersection is typically empty or too small, so such a partition requires an event of small probability, as in frame 215 (where $P_2\subseteq Z(P_1)\cap Z(P_3)$). These need the second-moment computation described in `frame-215.md`, or an obstruction showing they are absent. Theorem B is the one case of this kind that is easy, because there the cluster in question is the seed itself.
+- *17 have no such point but are not forests of the kind in Theorems C and D.* In 11 of them the child relation has a cycle: for example two points with no arrows between them, as in $K_9$. These are candidates for the critical frames of `critical-frames-proof.md` (slow decay) rather than for presence. In 5 a point without a loop has a parent, so a *forced* set would have to be independent. The last one, 30653, is a chain with a root without a loop (see the remark after Theorem D).
+
+A general rule for presence would say: *$\mathcal F$ is present iff the system (1) has a solution in typical sizes, where a set of precise size may be obtained by trying many seeds.* Theorems A to D are the part of that statement that can be proved by a direct construction. What is missing is the case of two sets with a common $Z$.
 
 ## What the proofs rest on
 
-Lemma 1 is a restatement of the definition. Theorem A uses Lemma 6 of `open-frames.md` (independent sets of a given size exist) and otherwise only Chernoff bounds and independence of the arrows. Theorem B uses Lemma 4 and the stages of Theorem 3 of `open-frames.md`.
+Lemma 1 is a restatement of the definition. Theorems A and C use Lemma 6 of `open-frames.md` (independent sets of a given size exist) and otherwise only Chernoff bounds and independence of the arrows. Theorem B uses Lemma 4 and the stages of Theorem 3 of `open-frames.md`. Theorem D uses the proof of Theorem C and a lower bound for one binomial probability.

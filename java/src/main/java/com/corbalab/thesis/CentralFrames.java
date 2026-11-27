@@ -315,8 +315,9 @@ public class CentralFrames {
   }
 
   /**
-   * The hypotheses of the two seed theorems of seed-lemma.md. Returns 1 if Theorem A (in-seeds)
-   * applies, 2 if Theorem B (out-seed) applies, 0 if neither.
+   * The hypotheses of the seed theorems of seed-lemma.md. Returns 1 if Theorem A (in-seeds)
+   * applies, 3 or 4 if Theorem C or D (forests, see {@link #forest}) applies, 2 if Theorem B
+   * (out-seed) applies, 0 if none.
    *
    * <p>Theorem A: the non-central points are divided into seeds s_1..s_a, classes c_1..c_a and
    * bulk points so that (i) c_i has no arrow to s_i; (ii) every other arrow among non-central
@@ -330,6 +331,8 @@ public class CentralFrames {
    */
   static int seed(boolean[][] e) {
     if (inSeeds(e, new int[e.length], 0)) return 1;
+    int f = forest(e);
+    if (f > 0) return f;
     int m = e.length;
     for (int t = 1; t < m; t++) {
       if (!e[t][t]) continue;
@@ -344,6 +347,47 @@ public class CentralFrames {
       if (ok && missed > 0) return 2;
     }
     return 0;
+  }
+
+  /**
+   * Theorems C and D of seed-lemma.md. Say that c is a child of t if c != t and c has no arrow to
+   * t. Returns 3 if
+   *
+   * <ul>
+   *   <li>every non-central point has at most one parent, and there are no cycles (a forest);
+   *   <li>a non-central point without a loop is a root and has a child;
+   *   <li>every point that has children has a child without children;
+   * </ul>
+   *
+   * and 4 if the last condition fails only along one chain r, t, c: r is a root with a loop whose
+   * only child is t, the only child of t is c, and c has a child without children. Returns 0
+   * otherwise.
+   */
+  static int forest(boolean[][] e) {
+    int m = e.length;
+    int[] parent = new int[m], kids = new int[m], only = new int[m];
+    for (int c = 1; c < m; c++)
+      for (int t = 1; t < m; t++)
+        if (t != c && !e[c][t]) { if (parent[c] != 0) return 0; parent[c] = t; }
+    for (int c = 1; c < m; c++) {
+      int steps = 0;
+      for (int v = c; parent[v] != 0; v = parent[v]) if (++steps > m) return 0;   // cycle
+      if (parent[c] != 0) { kids[parent[c]]++; only[parent[c]] = c; }
+    }
+    java.util.List<Integer> tight = new java.util.ArrayList<>();
+    for (int t = 1; t < m; t++) {
+      if (!e[t][t] && (parent[t] != 0 || kids[t] == 0)) return 0;
+      if (kids[t] == 0) continue;
+      boolean leafChild = false;
+      for (int c = 1; c < m; c++) if (parent[c] == t && kids[c] == 0) leafChild = true;
+      if (!leafChild) tight.add(t);
+    }
+    if (tight.isEmpty()) return 3;
+    if (tight.size() != 2) return 0;
+    int r = parent[tight.get(0)] == 0 ? tight.get(0) : tight.get(1);
+    int t = r == tight.get(0) ? tight.get(1) : tight.get(0);
+    if (parent[r] != 0 || !e[r][r] || kids[r] != 1 || only[r] != t || kids[t] != 1) return 0;
+    return 4;   // the child c of t is not tight, so it has a child without children
   }
 
   /** role[v]: 0 = bulk, +i = seed i, -i = class i. Tries to add seed/class pairs (seeds in increasing order). */
