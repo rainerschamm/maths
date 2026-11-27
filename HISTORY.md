@@ -29,6 +29,8 @@
 
 20. Relaxed the condition $q>1/e$ of Theorem A in the same way (Theorem A′): present for $q>0.0687$, no limit below. The classes of the looped seeds are taken of size about $\sqrt L$ to leave room for the class of the seed without a loop.
 
+21. Set out to prove a second-moment theorem for the open frames with loops at all points and to compute exponents for the others. Sorting the frames first showed that most have a hosted point and that the rest of the frame is then often an out-seed frame. That gave Theorem G (an anchor with an out-seed, 26 frames, a construction, every $p$) and Theorem H (three chains, second moment as in Theorem F). 40 five-point frames remain, sorted by a heuristic exponent.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -42,6 +44,10 @@ These are recorded because they show where the reasoning was weakest.
 - **Frame 215, second moment.** The first attempt counted triples of clusters and was abandoned as too delicate, with the remark that the margin was thin. The second attempt showed the difficulty was an artefact of what was being counted.
 - **Frame 215 and other $p$.** After the proof for $p=\tfrac12$ the summary said "a rough calculation suggests this holds for $q>0.3$". The careful calculation gives $q>0.2515$, and showed what had not been suspected: below that value the probability does not converge.
 - **"The method should carry over" to the 55 five-point frames.** It carries over as written to one of them. In most of the others the seed does not determine the configuration.
+- **"Most of the 17 frames with loops everywhere need a new second-moment theorem."** Wrong on the method: twelve of the 17 are present by a construction with an anchor, one more (40703) should yield to a repeated construction, and four look critical or absent.
+- **"The nine frames with a cycle of missing arrows are candidates for slow decay."** Several of them (14203, 15735, 46971, 48503) are present by Theorem G.
+- **"Combining anchors with seeds does not help below six points"** (`seed-lemma.md`). True for forced classes, false for out-seeds.
+- **The pattern "present frames have at most $2m-2$ missing arrows".** Frame 5495 has seven.
 - **Frame 221.** A second-moment proof with a case analysis of overlapping configurations was planned and partly worked out for frame 215. For 221 it turned out to be unnecessary: counting sets of a slightly different size, for which everything is typical, makes the proof short.
 - **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
 - **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.

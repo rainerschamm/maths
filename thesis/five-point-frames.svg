@@ -18,9 +18,13 @@
 <rect x="1835.0" y="82" width="18" height="14" rx="3" fill="#8BC34A" fill-opacity="0.35" stroke="#8BC34A" stroke-width="2"/>
 <text x="1860.0" y="94" font-size="13" fill="#1b1b1b">present: seed theorems (10)</text>
 <rect x="2064.0" y="82" width="18" height="14" rx="3" fill="#00695C" fill-opacity="0.35" stroke="#00695C" stroke-width="2"/>
-<text x="2089.0" y="94" font-size="13" fill="#1b1b1b">present: second-moment proof (1)</text>
-<rect x="2328.0" y="82" width="18" height="14" rx="3" fill="#D55E00" fill-opacity="0.35" stroke="#D55E00" stroke-width="2"/>
-<text x="2353.0" y="94" font-size="13" fill="#1b1b1b">open (69)</text>
+<text x="2089.0" y="94" font-size="13" fill="#1b1b1b">present: second-moment theorem (1)</text>
+<rect x="2342.0" y="82" width="18" height="14" rx="3" fill="#4DB6AC" fill-opacity="0.35" stroke="#4DB6AC" stroke-width="2"/>
+<text x="2367.0" y="94" font-size="13" fill="#1b1b1b">present: anchor with an out-seed (26)</text>
+<rect x="2641.0" y="82" width="18" height="14" rx="3" fill="#C0CA33" fill-opacity="0.35" stroke="#C0CA33" stroke-width="2"/>
+<text x="2666.0" y="94" font-size="13" fill="#1b1b1b">present: chain from a loopless seed (3)</text>
+<rect x="2954.0" y="82" width="18" height="14" rx="3" fill="#D55E00" fill-opacity="0.35" stroke="#D55E00" stroke-width="2"/>
+<text x="2979.0" y="94" font-size="13" fill="#1b1b1b">open (40)</text>
 <text x="20" y="166" font-size="13" font-weight="bold" fill="#1b1b1b">0 missing</text>
 <text x="20" y="181" font-size="12" fill="#666">1 frame</text>
 <g transform="translate(120,150)"><title>frame 65535: anchor; arrows 11 12 13 14 21 22 23 24 31 32 33 34 41 42 43 44</title>
@@ -885,16 +889,16 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1590,321)"><title>frame 40703: open; arrows 11 12 13 14 21 22 23 24 32 33 34 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(1590,321)"><title>frame 40955: anchored; arrows 11 12 14 21 22 23 24 31 32 33 34 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,14.0 L31.3,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -905,16 +909,16 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1639,321)"><title>frame 40955: open; arrows 11 12 14 21 22 23 24 31 32 33 34 41 44</title>
+<g transform="translate(1639,321)"><title>frame 40703: open; arrows 11 12 13 14 21 22 23 24 32 33 34 41 44</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,14.0 L31.3,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2371,8 +2375,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(316,427)"><title>frame 15863: open; arrows 11 12 13 21 22 23 24 31 33 34 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(316,427)"><title>frame 15863: anchored; arrows 11 12 13 21 22 23 24 31 33 34 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2390,7 +2394,216 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(365,427)"><title>frame 16239: open; arrows 11 12 13 14 22 23 31 32 33 34 41 42</title>
+<g transform="translate(365,427)"><title>frame 16251: anchored; arrows 11 12 14 21 22 23 31 32 33 34 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(414,427)"><title>frame 30199: anchored; arrows 11 12 13 21 22 23 24 31 33 41 42 43</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(463,427)"><title>frame 38907: anchored; arrows 11 12 14 21 22 23 24 31 32 33 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(512,427)"><title>frame 40439: anchored; arrows 11 12 13 21 22 23 24 31 33 34 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(561,427)"><title>frame 40443: anchored; arrows 11 12 14 21 22 23 24 31 33 34 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(610,427)"><title>frame 40445: anchored; arrows 11 13 14 21 22 23 24 31 33 34 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(659,427)"><title>frame 46971: anchored; arrows 11 12 14 21 22 23 31 32 33 41 42 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(708,427)"><title>frame 48503: anchored; arrows 11 12 13 21 22 23 31 33 34 41 42 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(757,427)"><title>frame 16253: chain; arrows 11 13 14 21 22 23 31 32 33 34 41 42</title>
+<rect width="46" height="46" rx="3" fill="#C0CA33" fill-opacity="0.3" stroke="#C0CA33" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(806,427)"><title>frame 30203: chain; arrows 11 12 14 21 22 23 24 31 33 41 42 43</title>
+<rect width="46" height="46" rx="3" fill="#C0CA33" fill-opacity="0.3" stroke="#C0CA33" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(855,427)"><title>frame 30653: chain; arrows 11 13 14 21 22 24 31 32 33 41 42 43</title>
+<rect width="46" height="46" rx="3" fill="#C0CA33" fill-opacity="0.3" stroke="#C0CA33" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(904,427)"><title>frame 16239: open; arrows 11 12 13 14 22 23 31 32 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,12.0 L30.2,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2409,45 +2622,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(414,427)"><title>frame 16251: open; arrows 11 12 14 21 22 23 31 32 33 34 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(463,427)"><title>frame 16253: open; arrows 11 13 14 21 22 23 31 32 33 34 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(512,427)"><title>frame 29951: open; arrows 11 12 13 14 21 22 23 24 33 41 42 43</title>
+<g transform="translate(953,427)"><title>frame 29951: open; arrows 11 12 13 14 21 22 23 24 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2466,7 +2641,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(561,427)"><title>frame 30191: open; arrows 11 12 13 14 22 23 24 31 33 41 42 43</title>
+<g transform="translate(1002,427)"><title>frame 30191: open; arrows 11 12 13 14 22 23 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,12.0 L30.2,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2485,45 +2660,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(610,427)"><title>frame 30199: open; arrows 11 12 13 21 22 23 24 31 33 41 42 43</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(659,427)"><title>frame 30203: open; arrows 11 12 14 21 22 23 24 31 33 41 42 43</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(708,427)"><title>frame 30205: open; arrows 11 13 14 21 22 23 24 31 33 41 42 43</title>
+<g transform="translate(1051,427)"><title>frame 30205: open; arrows 11 13 14 21 22 23 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2542,7 +2679,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(757,427)"><title>frame 30639: open; arrows 11 12 13 14 22 24 31 32 33 41 42 43</title>
+<g transform="translate(1100,427)"><title>frame 30639: open; arrows 11 12 13 14 22 24 31 32 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,12.0 L30.2,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2561,102 +2698,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(806,427)"><title>frame 30653: open; arrows 11 13 14 21 22 24 31 32 33 41 42 43</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M30.8,12.8 L13.5,30.1" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M15.2,33.2 L32.5,15.9" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(855,427)"><title>frame 38907: open; arrows 11 12 14 21 22 23 24 31 32 33 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(904,427)"><title>frame 40439: open; arrows 11 12 13 21 22 23 24 31 33 34 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(953,427)"><title>frame 40443: open; arrows 11 12 14 21 22 23 24 31 33 34 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(1002,427)"><title>frame 40445: open; arrows 11 13 14 21 22 23 24 31 33 34 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,12.0 L15.8,12.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(1051,427)"><title>frame 40699: open; arrows 11 12 14 21 22 23 24 32 33 34 41 44</title>
+<g transform="translate(1149,427)"><title>frame 40699: open; arrows 11 12 14 21 22 23 24 32 33 34 41 44</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2675,26 +2717,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1100,427)"><title>frame 46971: open; arrows 11 12 14 21 22 23 31 32 33 41 42 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.3,14.8 L32.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(1149,427)"><title>frame 46973: open; arrows 11 13 14 21 22 23 31 32 33 41 42 44</title>
+<g transform="translate(1198,427)"><title>frame 46973: open; arrows 11 13 14 21 22 23 31 32 33 41 42 44</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -2706,25 +2729,6 @@
 <path d="M35.7,31.2 L35.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(1198,427)"><title>frame 48503: open; arrows 11 12 13 21 22 23 31 33 34 41 42 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
@@ -5938,8 +5942,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1786,582)"><title>frame 7671: open; arrows 11 12 13 21 22 23 24 31 33 34 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(1786,582)"><title>frame 7671: anchored; arrows 11 12 13 21 22 23 24 31 33 34 41</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -5956,8 +5960,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1835,582)"><title>frame 13815: open; arrows 11 12 13 21 22 23 24 31 33 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(1835,582)"><title>frame 13815: anchored; arrows 11 12 13 21 22 23 24 31 33 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -5974,8 +5978,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1884,582)"><title>frame 14203: open; arrows 11 12 14 21 22 23 31 32 33 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(1884,582)"><title>frame 14203: anchored; arrows 11 12 14 21 22 23 31 32 33 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -5992,7 +5996,133 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1933,582)"><title>frame 15227: open; arrows 11 12 14 21 22 23 31 32 34 41 42</title>
+<g transform="translate(1933,582)"><title>frame 15735: anchored; arrows 11 12 13 21 22 23 31 33 34 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(1982,582)"><title>frame 16183: anchored; arrows 11 12 13 21 22 31 32 33 34 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2031,582)"><title>frame 30071: anchored; arrows 11 12 13 21 22 23 31 33 41 42 43</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2080,582)"><title>frame 38391: anchored; arrows 11 12 13 21 22 23 24 31 33 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2129,582)"><title>frame 38839: anchored; arrows 11 12 13 21 22 24 31 32 33 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2178,582)"><title>frame 38843: anchored; arrows 11 12 14 21 22 24 31 32 33 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2227,582)"><title>frame 40379: anchored; arrows 11 12 14 21 22 24 31 33 34 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(2276,582)"><title>frame 15227: open; arrows 11 12 14 21 22 23 31 32 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6010,25 +6140,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(1982,582)"><title>frame 15735: open; arrows 11 12 13 21 22 23 31 33 34 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2031,582)"><title>frame 15739: open; arrows 11 12 14 21 22 23 31 33 34 41 42</title>
+<g transform="translate(2325,582)"><title>frame 15739: open; arrows 11 12 14 21 22 23 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6046,7 +6158,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2080,582)"><title>frame 15741: open; arrows 11 13 14 21 22 23 31 33 34 41 42</title>
+<g transform="translate(2374,582)"><title>frame 15741: open; arrows 11 13 14 21 22 23 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6064,7 +6176,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2129,582)"><title>frame 15799: open; arrows 11 12 13 21 22 24 31 33 34 41 42</title>
+<g transform="translate(2423,582)"><title>frame 15799: open; arrows 11 12 13 21 22 24 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6082,7 +6194,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2178,582)"><title>frame 15831: open; arrows 11 12 13 21 23 24 31 33 34 41 42</title>
+<g transform="translate(2472,582)"><title>frame 15831: open; arrows 11 12 13 21 23 24 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6100,25 +6212,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2227,582)"><title>frame 16183: open; arrows 11 12 13 21 22 31 32 33 34 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2276,582)"><title>frame 16187: open; arrows 11 12 14 21 22 31 32 33 34 41 42</title>
+<g transform="translate(2521,582)"><title>frame 16187: open; arrows 11 12 14 21 22 31 32 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6136,7 +6230,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2325,582)"><title>frame 16189: open; arrows 11 13 14 21 22 31 32 33 34 41 42</title>
+<g transform="translate(2570,582)"><title>frame 16189: open; arrows 11 13 14 21 22 31 32 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6154,25 +6248,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2374,582)"><title>frame 30071: open; arrows 11 12 13 21 22 23 31 33 41 42 43</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2423,582)"><title>frame 30075: open; arrows 11 12 14 21 22 23 31 33 41 42 43</title>
+<g transform="translate(2619,582)"><title>frame 30075: open; arrows 11 12 14 21 22 23 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6190,7 +6266,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2472,582)"><title>frame 30077: open; arrows 11 13 14 21 22 23 31 33 41 42 43</title>
+<g transform="translate(2668,582)"><title>frame 30077: open; arrows 11 13 14 21 22 23 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6208,7 +6284,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2521,582)"><title>frame 30139: open; arrows 11 12 14 21 22 24 31 33 41 42 43</title>
+<g transform="translate(2717,582)"><title>frame 30139: open; arrows 11 12 14 21 22 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6226,7 +6302,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2570,582)"><title>frame 30141: open; arrows 11 13 14 21 22 24 31 33 41 42 43</title>
+<g transform="translate(2766,582)"><title>frame 30141: open; arrows 11 13 14 21 22 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6244,7 +6320,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2619,582)"><title>frame 30167: open; arrows 11 12 13 21 23 24 31 33 41 42 43</title>
+<g transform="translate(2815,582)"><title>frame 30167: open; arrows 11 12 13 21 23 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6262,7 +6338,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2668,582)"><title>frame 30171: open; arrows 11 12 14 21 23 24 31 33 41 42 43</title>
+<g transform="translate(2864,582)"><title>frame 30171: open; arrows 11 12 14 21 23 24 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6280,61 +6356,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2717,582)"><title>frame 38391: open; arrows 11 12 13 21 22 23 24 31 33 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2766,582)"><title>frame 38839: open; arrows 11 12 13 21 22 24 31 32 33 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2815,582)"><title>frame 38843: open; arrows 11 12 14 21 22 24 31 32 33 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2864,582)"><title>frame 38845: open; arrows 11 13 14 21 22 24 31 32 33 41 44</title>
+<g transform="translate(2913,582)"><title>frame 38845: open; arrows 11 13 14 21 22 24 31 32 33 41 44</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6352,7 +6374,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(2913,582)"><title>frame 40375: open; arrows 11 12 13 21 22 24 31 33 34 41 44</title>
+<g transform="translate(2962,582)"><title>frame 40375: open; arrows 11 12 13 21 22 24 31 33 34 41 44</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -6364,24 +6386,6 @@
 <circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(2962,582)"><title>frame 40379: open; arrows 11 12 14 21 22 24 31 33 34 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M10.3,14.8 L10.3,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M32.0,32.0 L14.7,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
 <circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
@@ -12442,8 +12446,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(3452,835)"><title>frame 5623: open; arrows 11 12 13 21 22 23 24 31 33 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(3452,835)"><title>frame 5623: anchored; arrows 11 12 13 21 22 23 24 31 33 41</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12459,8 +12463,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(3501,835)"><title>frame 6071: open; arrows 11 12 13 21 22 24 31 32 33 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(3501,835)"><title>frame 6071: anchored; arrows 11 12 13 21 22 24 31 32 33 41</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12476,42 +12480,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(3550,835)"><title>frame 7095: open; arrows 11 12 13 21 22 24 31 32 34 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(3599,835)"><title>frame 7607: open; arrows 11 12 13 21 22 24 31 33 34 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(120,884)"><title>frame 13687: open; arrows 11 12 13 21 22 23 31 33 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(3550,835)"><title>frame 13687: anchored; arrows 11 12 13 21 22 23 31 33 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12527,7 +12497,75 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(169,884)"><title>frame 13691: open; arrows 11 12 14 21 22 23 31 33 41 42</title>
+<g transform="translate(3599,835)"><title>frame 14135: anchored; arrows 11 12 13 21 22 31 32 33 41 42</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(120,884)"><title>frame 38263: anchored; arrows 11 12 13 21 22 23 31 33 41 44</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(169,884)"><title>frame 7095: open; arrows 11 12 13 21 22 24 31 32 34 41</title>
+<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(218,884)"><title>frame 7607: open; arrows 11 12 13 21 22 24 31 33 34 41</title>
+<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M32.0,14.0 L14.7,31.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
+<path d="M31.2,34.0 L15.8,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
+<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
+<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
+<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
+</g>
+<g transform="translate(267,884)"><title>frame 13691: open; arrows 11 12 14 21 22 23 31 33 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12544,7 +12582,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(218,884)"><title>frame 13783: open; arrows 11 12 13 21 23 24 31 33 41 42</title>
+<g transform="translate(316,884)"><title>frame 13783: open; arrows 11 12 13 21 23 24 31 33 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12561,24 +12599,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(267,884)"><title>frame 14135: open; arrows 11 12 13 21 22 31 32 33 41 42</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M34.0,31.2 L34.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(316,884)"><title>frame 14139: open; arrows 11 12 14 21 22 31 32 33 41 42</title>
+<g transform="translate(365,884)"><title>frame 14139: open; arrows 11 12 14 21 22 31 32 33 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12595,7 +12616,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(365,884)"><title>frame 14715: open; arrows 11 12 14 21 22 23 31 34 41 42</title>
+<g transform="translate(414,884)"><title>frame 14715: open; arrows 11 12 14 21 22 23 31 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12612,7 +12633,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(414,884)"><title>frame 15159: open; arrows 11 12 13 21 22 31 32 34 41 42</title>
+<g transform="translate(463,884)"><title>frame 15159: open; arrows 11 12 13 21 22 31 32 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12629,7 +12650,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(463,884)"><title>frame 15163: open; arrows 11 12 14 21 22 31 32 34 41 42</title>
+<g transform="translate(512,884)"><title>frame 15163: open; arrows 11 12 14 21 22 31 32 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12646,7 +12667,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(512,884)"><title>frame 15671: open; arrows 11 12 13 21 22 31 33 34 41 42</title>
+<g transform="translate(561,884)"><title>frame 15671: open; arrows 11 12 13 21 22 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12663,7 +12684,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(561,884)"><title>frame 15675: open; arrows 11 12 14 21 22 31 33 34 41 42</title>
+<g transform="translate(610,884)"><title>frame 15675: open; arrows 11 12 14 21 22 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12680,7 +12701,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(610,884)"><title>frame 15677: open; arrows 11 13 14 21 22 31 33 34 41 42</title>
+<g transform="translate(659,884)"><title>frame 15677: open; arrows 11 13 14 21 22 31 33 34 41 42</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12697,7 +12718,7 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(659,884)"><title>frame 30011: open; arrows 11 12 14 21 22 31 33 41 42 43</title>
+<g transform="translate(708,884)"><title>frame 30011: open; arrows 11 12 14 21 22 31 33 41 42 43</title>
 <rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
@@ -12709,23 +12730,6 @@
 <path d="M13.7,31.2 L13.7,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M14.0,32.0 L31.3,14.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M14.8,34.0 L30.2,34.0" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
-<circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
-<circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
-</g>
-<g transform="translate(708,884)"><title>frame 38263: open; arrows 11 12 13 21 22 23 31 33 41 44</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
-<circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M31.2,10.3 L15.8,10.3" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M34.0,14.8 L34.0,30.2" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<path d="M33.2,30.8 L15.9,13.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="37.3" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
-<path d="M12.0,31.2 L12.0,15.8" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
-<circle cx="8.7" cy="37.3" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <circle cx="12" cy="12" r="2.3" fill="#1b1b1b"/>
 <circle cx="34" cy="12" r="2.3" fill="#1b1b1b"/>
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
@@ -20893,8 +20897,8 @@
 <circle cx="34" cy="34" r="2.3" fill="#1b1b1b"/>
 <circle cx="12" cy="34" r="2.3" fill="#1b1b1b"/>
 </g>
-<g transform="translate(414,1284)"><title>frame 5495: open; arrows 11 12 13 21 22 23 31 33 41</title>
-<rect width="46" height="46" rx="3" fill="#D55E00" fill-opacity="0.3" stroke="#D55E00" stroke-width="1"/>
+<g transform="translate(414,1284)"><title>frame 5495: anchored; arrows 11 12 13 21 22 23 31 33 41</title>
+<rect width="46" height="46" rx="3" fill="#4DB6AC" fill-opacity="0.3" stroke="#4DB6AC" stroke-width="1"/>
 <circle cx="8.7" cy="8.7" r="3.6" fill="none" stroke="#1b1b1b" stroke-width="0.9"/>
 <path d="M14.8,13.7 L30.2,13.7" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>
 <path d="M12.8,15.2 L30.1,32.5" stroke="#1b1b1b" stroke-width="0.9" marker-end="url(#ah)"/>

@@ -284,6 +284,8 @@ A point of $V^{*}$ is treated like any other point as a *source* of arrows: the 
 
 ## What is still out of reach
 
+*(Added later: the next paragraph is true only for seeds whose class is forced. For an out-seed, which is built, an anchor does combine with it at five points: Theorem G of `anchored-frames.md`, 26 frames.)*
+
 **Combining anchors with seeds does not help below six points.** An anchor is a single point $v$; it divides all other points into those that send it an arrow and those that do not, two sets of linear size. If there is also a seed $S$, the points that send no arrow into $S$ fall on both sides of this division, so the frame needs two classes for the seed, one on each side. It also needs a bulk point for the points that send no arrow to $v$. With the anchor and the seed that makes five non-central points. So no frame with at most five points can use both, and the question only arises from six points on.
 
 **The 79 open five-point frames** are of two kinds.

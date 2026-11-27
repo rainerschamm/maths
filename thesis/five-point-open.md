@@ -75,6 +75,8 @@ A first, quicker estimate for this frame had suggested that $E_n$ oscillates at 
 
 ## What is open now
 
+*Superseded by `anchored-frames.md`, which proves 29 of these present and sorts the remaining 40. In particular several frames with a cycle of missing arrows (14203, 15735, 46971, 48503) turned out to be present, not slowly decaying. The table below is the state before that note.*
+
 69 of the 3044 five-point classes (70 before `second-moment-theorem.md`, which settles frame 30207):
 
 | Kind | Number | Remark |

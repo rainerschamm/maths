@@ -33,6 +33,10 @@ import java.util.TreeMap;
  *       1 - p > 0.2515 and so for p = 1/2: 4-point frame 215 and the frames obtained from it by
  *       adding points that have all arrows. For larger p these frames have no limiting
  *       probability or are absent; see the note.
+ *   <li>ANCHORED: present by Theorem G of anchored-frames.md: a point with a host serves as a
+ *       single-point anchor and the rest of the frame is an out-seed frame (Theorem B).
+ *   <li>CHAIN: present by Theorem H of anchored-frames.md (5-point frames 16253, 30203, 30653), for
+ *       p = 1/2; a seed without a loop whose class has a prescribed size.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -44,8 +48,10 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, MOMENT, OPEN;
-    public boolean absent() { return this != ANCHOR && this != SEED && this != MOMENT && this != OPEN; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OPEN;
+    public boolean absent() {
+      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != OPEN;
+    }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -374,6 +380,57 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem G of anchored-frames.md. Returns a point y (1-based index among all points) such that y
+   * has a host and the frame without y satisfies Theorem B (some point t has a loop, receives an
+   * arrow from every other non-central point, misses at least one point, and all other arrows are
+   * present). Returns 0 if there is none. The arrows between y and the other points are arbitrary,
+   * apart from those of the host.
+   */
+  static int anchoredOutSeed(boolean[][] e) {
+    int m = e.length;
+    for (int y = 1; y < m; y++) {
+      if (!hasHostFor(e, y)) continue;
+      for (int t = 1; t < m; t++) {
+        if (t == y || !e[t][t]) continue;
+        boolean ok = true;
+        int missed = 0;
+        for (int a = 1; a < m && ok; a++) {
+          if (a == y) continue;
+          for (int b = 1; b < m && ok; b++) {
+            if (b == y || e[a][b]) continue;
+            if (a == t && b != t) missed++;
+            else ok = false;
+          }
+        }
+        if (ok && missed > 0) return y;
+      }
+    }
+    return 0;
+  }
+
+  /**
+   * Theorem H of anchored-frames.md, for frames with four non-central points s, c, u, w whose
+   * absent arrows are exactly: the loop at s, c -> s, u -> c, and one of c -> w [frame 30203],
+   * w -> u [frame 30653], s -> w [frame 16253].
+   */
+  static boolean chainSeed(boolean[][] e) {
+    int m = e.length;
+    if (m != 5) return false;
+    int missing = 0;
+    for (int i = 1; i < m; i++) for (int j = 1; j < m; j++) if (!e[i][j]) missing++;
+    if (missing != 4) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int u = 1; u < m; u++)
+          for (int w = 1; w < m; w++) {
+            if (s == c || s == u || s == w || c == u || c == w || u == w) continue;
+            if (e[s][s] || e[c][s] || e[u][c]) continue;
+            if (!e[c][w] || !e[w][u] || !e[s][w]) return true;
+          }
+    return false;
+  }
+
+  /**
    * Theorem E of second-moment-theorem.md: there are non-central points c, s, t such that the only
    * absent arrows among the non-central points are c -> s, c -> t and the loop at s. (All other
    * non-central points then have all arrows.)
@@ -498,6 +555,8 @@ public class CentralFrames {
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else if (seed(e) > 0) st = Status.SEED;
       else if (secondMoment(e)) st = Status.MOMENT;
+      else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
+      else if (chainSeed(e)) st = Status.CHAIN;
       else st = Status.OPEN;
       out.put(c, st);
     }
