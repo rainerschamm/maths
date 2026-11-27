@@ -291,6 +291,8 @@ A point of $V^{*}$ is treated like any other point as a *source* of arrows: the 
 - *62 have a point that has no arrow to two or more other non-central points.* By Lemma 1 its cluster lies in $Z(P_t)\cap Z(P_{t'})$ for two different clusters. Unless one of the two is a single point, this intersection is typically empty or too small, so such a partition requires an event of small probability, as in frame 215 (where $P_2\subseteq Z(P_1)\cap Z(P_3)$). These need the second-moment computation described in `frame-215.md`, or an obstruction showing they are absent. Theorem B is the one case of this kind that is easy, because there the cluster in question is the seed itself.
 - *17 have no such point but are not forests of the kind in Theorems C and D.* In 11 of them the child relation has a cycle: for example two points with no arrows between them, as in $K_9$. These are candidates for the critical frames of `critical-frames-proof.md` (slow decay) rather than for presence. In 5 a point without a loop has a parent, so a *forced* set would have to be independent. The last one, 30653, is a chain with a root without a loop (see the remark after Theorem D).
 
+*Added later.* Frame 215 is settled in `frame-215.md`, and `second-moment-theorem.md` states its proof as a theorem (Theorem E), which also covers the five-point frame 30207. It shows in addition that for such frames the answer depends on $p$.
+
 A general rule for presence would say: *$\mathcal F$ is present iff the system (1) has a solution in typical sizes, where a set of precise size may be obtained by trying many seeds.* Theorems A to D are the part of that statement that can be proved by a direct construction. What is missing is the case of two sets with a common $Z$.
 
 ## What the proofs rest on

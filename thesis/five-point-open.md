@@ -75,11 +75,11 @@ A first, quicker estimate for this frame had suggested that $E_n$ oscillates at 
 
 ## What is open now
 
-70 of the 3044 five-point classes:
+69 of the 3044 five-point classes (70 before `second-moment-theorem.md`, which settles frame 30207):
 
 | Kind | Number | Remark |
 |---|---|---|
-| a point misses two or more others | 55 | the difficulty of frame 215: two sets with a common $Z$. Frame 215 itself is now proved present (`frame-215.md`); the method should extend |
+| a point misses two or more others | 54 | the difficulty of frame 215: two sets with a common $Z$. Frame 215 and frame 30207 are proved present (`second-moment-theorem.md`). In most of the others one seed does not determine the configuration; frames 29951 and 30191 have exponent $0$ and look critical |
 | a cycle of missing arrows, no point missing two | 9 | the last nine rows of the table above |
 | a point without a loop has a parent | 5 | a forced set would have to be independent |
 | a chain with a root without a loop | 1 | frame 30653, see `seed-lemma.md` |

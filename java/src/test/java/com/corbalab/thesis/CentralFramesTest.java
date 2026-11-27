@@ -198,7 +198,27 @@ class CentralFramesTest {
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
         assertEquals(10, c.get(CentralFrames.Status.SEED));
-        assertEquals(70, c.get(CentralFrames.Status.OPEN));
+        assertEquals(1, c.get(CentralFrames.Status.MOMENT));     // frame 30207 = frame 215 plus a point with all arrows
+        assertEquals(69, c.get(CentralFrames.Status.OPEN));
+    }
+
+    /** Theorem E of second-moment-theorem.md: frame 215 and its extensions by points with all arrows. */
+    @Test
+    void secondMomentFamily() {
+        assertTrue(CentralFrames.secondMoment(CentralFrames.frame(4, 215)));
+        assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(5).get(30207));
+        for (int m = 3; m <= 5; m++) {
+            int found = 0;
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (CentralFrames.secondMoment(CentralFrames.frame(m, en.getKey()))) {
+                    found++;
+                    assertEquals(CentralFrames.Status.MOMENT, en.getValue(), "m " + m + " code " + en.getKey());
+                }
+            assertEquals(m == 3 ? 0 : 1, found);
+        }
+        // two looped targets (29951) and a chain of two links (30191) are not covered
+        assertFalse(CentralFrames.secondMoment(CentralFrames.frame(5, 29951)));
+        assertFalse(CentralFrames.secondMoment(CentralFrames.frame(5, 30191)));
     }
 
     /**

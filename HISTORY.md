@@ -23,6 +23,10 @@
 
 17. Gave frame 215 an extended try and proved it present for $p=\tfrac12$. The step that made it work was to count independent sets instead of triples of clusters, so that configurations with the same independent set never appear as a pair; the rest is counting. This completed the four-point classification.
 
+18. Stated the proof for frame 215 as a theorem for a family (frame 215 with further points that have all arrows) and for every $p$. The general statement is about an explicit exponent, and working it out showed that the answer depends on $p$: present for $p<0.7485$, no limiting probability for $0.7486<p<0.9509$, probably absent beyond. Confirmed with the exact expected count at $q=0.5,0.2,0.1,0.03$.
+
+19. Double-checked frame 221 in the same way. Its restriction $p<1-1/e$ came from the proof, which used only typical configurations; a second-moment proof (Theorem F) gives presence for $p<0.9313$ and no limiting probability beyond. Checked with the exact expected count and a simulation at $p=0.75$.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -34,6 +38,8 @@ These are recorded because they show where the reasoning was weakest.
 - **The fast-decaying four-point frames.** The first attempts at a common lemma, by first moments, failed. A first version of the argument that finally worked covered only 6 of the 18; strengthening the pattern that the "missing" points must have gave the host condition and all 18.
 - **Frame 215.** Simulation alone would have suggested "absent" (a few percent of frames have a partition at every size that can be simulated). Only the exact expectation of the reduced count showed that it grows for very large $n$.
 - **Frame 215, second moment.** The first attempt counted triples of clusters and was abandoned as too delicate, with the remark that the margin was thin. The second attempt showed the difficulty was an artefact of what was being counted.
+- **Frame 215 and other $p$.** After the proof for $p=\tfrac12$ the summary said "a rough calculation suggests this holds for $q>0.3$". The careful calculation gives $q>0.2515$, and showed what had not been suspected: below that value the probability does not converge.
+- **"The method should carry over" to the 55 five-point frames.** It carries over as written to one of them. In most of the others the seed does not determine the configuration.
 - **Frame 221.** A second-moment proof with a case analysis of overlapping configurations was planned and partly worked out for frame 215. For 221 it turned out to be unnecessary: counting sets of a slightly different size, for which everything is typical, makes the proof short.
 - **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
 - **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.

@@ -16,15 +16,11 @@ def logEW(L):
     d2 = (n-c)*math.log1p(-2.0**-j)
     return (lN + b1 + d1 + b2 + d2)/math.log(2), (lN)/math.log(2), (b1+d1+b2+d2)/math.log(2), k, c, j, U/L, mu/L
 print("   L   | log2 E[W] | log2 N_S | log2 sigma |  k   c   j | U/L   mu/L")
-worst = None
-for L10 in list(range(200, 1000, 37)) + list(range(1000, 30001, 911)):
+for L10 in list(range(200, 1000, 37)) + list(range(1000, 10001, 911)):   # L <= 1000: 2.0**L overflows beyond 1023
     L = L10/10.0
     e, a, s, k, c, j, g, b = logEW(L)
-    if L10 < 1000 or L10 % 4555 == 1000 % 4555 or True:
-        pass
     print(f"{L:7.1f} | {e:9.1f} | {a:8.1f} | {s:9.1f} | {k:3d} {c:3d} {j:3d} | {g:.2f}  {b:.2f}")
-# minimum of log2 E[W] / L over a fine range of large L
-m = min(logEW(L/7.0)[0]/(L/7.0) for L in range(7*500, 7*4000))
-print("min of log2 E[W] / L for 500 <= L < 4000:", round(m, 4))
-first = next(L/20.0 for L in range(20*10, 20*2000) if all(logEW(x/20.0)[0] > 0 for x in range(L, L+400)))
-print("log2 E[W] > 0 for all L from about", first)
+m = min(logEW(L/7.0)[0]/(L/7.0) for L in range(7*300, 7*1000))
+print("min of log2 E[W] / L for 300 <= L < 1000:", round(m, 4))
+first = next(L/20.0 for L in range(20*10, 20*900) if all(logEW(x/20.0)[0] > 0 for x in range(L, 20*1000)))
+print("log2 E[W] > 0 for all L from about", first, "up to 1000")

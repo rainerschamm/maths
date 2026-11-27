@@ -323,19 +323,20 @@ If $W\ge1$ there is a good set $S$, which is suitable. With probability tending 
 
 ### Remarks on the proof
 
-- **Other values of $p$.** Lemmas 5 to 7 do not use $p=\tfrac12$ in an essential way. Lemma 4 does: the windows for $U$ and $\mu$ get wider as $q$ decreases, and $\Phi$ must stay positive at their ends. A rough calculation suggests this holds for $q>0.3$, but only $p=\tfrac12$ has been checked.
+- **Other values of $p$.** Lemmas 5 to 7 do not use $p=\tfrac12$ in an essential way; Lemma 4 does. `second-moment-theorem.md` carries this out and finds that the restriction is real: the theorem holds for $p<0.7485$; for $0.7486<p<0.9509$ the probability of a 215-partition has **no limit**; and for larger $p$ the frame is probably absent. The same note extends the theorem to frame 215 with further points that have all arrows.
 - **How large $n$ must be.** For the sizes of the proof, $E[W]>1$ for all $n>2^{43}$ and $E[W]\ge n^{0.57}$ from $n=2^{300}$ on (`scripts/frame215_second_moment_sizes.py`). The count $Y_n$ of Proposition 2 includes all sizes and exceeds $1$ from about $n=2^{18}$. Either way, frame 215 is "present" only for frames far larger than any that can be examined.
 - **Why an earlier attempt stalled.** It counted triples $(S,C,P)$ and tried to bound all overlap patterns of two triples. Pairs with the same $S$ and different $C,P$ then appear in the sum, although they cannot both occur, and a crude bound overestimates them by a power of $n$. Counting sets $S$ removes these pairs, and the remaining large overlaps are disposed of by Lemma 5.
 - **The constants are far from sharp**, for instance $e^{121L}$ in Lemma 6. They only need to be polynomial in $n$.
 
 ## What this changes
 
-- **The four-point classification is complete for $p=\tfrac12$**: 92 frames absent, 12 present (one of them, 221, proved for $p<1-1/e$; this one for $p=\tfrac12$).
+- **The four-point classification is complete for $p=\tfrac12$**: 92 frames absent, 12 present (two of them with a restriction on $p$ that includes $p=\tfrac12$: frame 221 for $p<0.9313$ and this one for $p<0.7485$, see `second-moment-theorem.md`).
 - **A new kind of present frame.** The nine present 4-point frames found first all come from the anchor construction, with clusters that are single points or large. In frame 215 all three clusters have about $\log_2n$ points, and no choice of sizes makes the forced sets typical: every suitable set pays for an event of probability $n^{-c}$.
 - **Numerics can mislead in both directions.** Patterns 3, 7, 12 and 14 have a growing first-moment sum and are absent. Frame 215 has a growing first-moment sum for a reason that says little about existence, a probability of a few percent at every size that can be simulated, and is nevertheless present.
 - **The right count.** The useful quantity is not the number of partitions but the number of configurations after everything forced has been removed: here the good sets.
 - **The method should carry over.** The 55 open five-point frames in which a point misses two others have the same difficulty. The scheme of this proof (count the seed sets, bound pairs with few common points crudely, dispose of the rest by counting) does not depend on the particular frame.
-- **The axioms.** $\chi_{215}$ is not an axiom of $ML^{as}$, although it is valid in about $95\%$ of all frames with $1000$ points.
+- **The answer depends on $p$**, and for some $p$ there is none (`second-moment-theorem.md`).
+- **The axioms.** For $p=\tfrac12$, $\chi_{215}$ is not an axiom of $ML^{as}$, although it is valid in about $95\%$ of all frames with $1000$ points.
 
 ## The other two frames
 

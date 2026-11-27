@@ -43,6 +43,8 @@ Here the first-moment sum tells the truth: it counts partitions, they are not bu
 
 ### Theorem 5: frame 221 is present
 
+*(Added later: Theorem F of `second-moment-theorem.md` extends this to all $p<0.9313$, and shows that for larger $p$ the probability of a 221-partition has no limit.)*
+
 **Theorem 5.** Let $0<p<1-1/e$, that is $q>1/e$; this includes $p=\tfrac12$. Then the probability that a random frame of size $n$ has a 221-partition tends to $1$. Hence $\chi_{221}$ is almost surely **not** valid.
 
 The first-moment sum is dominated by partitions in which $P_2$ is unusually small for its $P_3$. The proof ignores those. It uses independent sets $S$ that are slightly smaller, for which everything that $S$ forces has its typical size. For such a set the conditions of Lemma 1 hold with probability tending to $1$ (Lemma 7), so all that is needed is that such sets exist (Lemma 6), and that is the classical second-moment argument for independent sets.

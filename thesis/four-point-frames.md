@@ -182,8 +182,8 @@ What the 4-point case suggests:
    | absent by a critical cycle (`critical-frames-proof.md`) | – | 2 | 4 |
    | present by Lemma 2 | 3 | 9 | 21 |
    | present by the seed theorems (`seed-lemma.md`) | – | 2 | 10 |
-   | present by a second-moment proof (`frame-215.md`) | – | 1 | – |
-   | open | 0 | 0 | 70 (2.3%) |
+   | present by the second-moment theorem (`frame-215.md`, `second-moment-theorem.md`) | – | 1 | 1 |
+   | open | 0 | 0 | 69 (2.3%) |
 
    Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
 2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.

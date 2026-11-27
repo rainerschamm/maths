@@ -29,8 +29,10 @@ import java.util.TreeMap;
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
  *   <li>SEED: the seed theorems apply (seed-lemma.md; they contain the proofs for the 4-point
  *       frames 221 and 319 of open-frames.md). Partition present.
- *   <li>MOMENT: present by a second-moment proof for the individual frame (4-point frame 215,
- *       frame-215.md; proved for p = 1/2).
+ *   <li>MOMENT: present by the second-moment theorem of second-moment-theorem.md (Theorem E), for
+ *       1 - p > 0.2515 and so for p = 1/2: 4-point frame 215 and the frames obtained from it by
+ *       adding points that have all arrows. For larger p these frames have no limiting
+ *       probability or are absent; see the note.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -372,6 +374,23 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem E of second-moment-theorem.md: there are non-central points c, s, t such that the only
+   * absent arrows among the non-central points are c -> s, c -> t and the loop at s. (All other
+   * non-central points then have all arrows.)
+   */
+  static boolean secondMoment(boolean[][] e) {
+    int m = e.length;
+    int missing = 0;
+    for (int i = 1; i < m; i++) for (int j = 1; j < m; j++) if (!e[i][j]) missing++;
+    if (missing != 3) return false;
+    for (int c = 1; c < m; c++)
+      for (int s = 1; s < m; s++)
+        for (int t = 1; t < m; t++)
+          if (c != s && c != t && s != t && !e[c][s] && !e[c][t] && !e[s][s]) return true;
+    return false;
+  }
+
+  /**
    * Theorems C and D of seed-lemma.md. Say that c is a child of t if c != t and c has no arrow to
    * t. Returns 3 if
    *
@@ -478,7 +497,7 @@ public class CentralFrames {
       else if (sparseSubset(e) >= 0) st = Status.SPARSE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else if (seed(e) > 0) st = Status.SEED;
-      else if (m == 4 && c == 215) st = Status.MOMENT;
+      else if (secondMoment(e)) st = Status.MOMENT;
       else st = Status.OPEN;
       out.put(c, st);
     }
