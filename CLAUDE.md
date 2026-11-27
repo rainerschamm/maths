@@ -11,7 +11,8 @@ This is an archive of LaTeX math documents from about 2001–2002, plus the Java
 - `java/`: the thesis's Java experiments as a Maven project (JDK 21, package `com.corbalab.thesis`). Build and test with `./mvnw verify`. Run one test class with `./mvnw test -Dtest=FrameTest`, and run a program with `./mvnw exec:java -Dexec.mainClass=com.corbalab.thesis.<Class>`. `java/README.md` describes each program and lists what was changed from the original 2001 sources. The original sources are outside this repo, in `CORBALab/source/com/corbalab/Thesis` on Google Drive. Keep the calculations faithful to the originals.
 - `*.md` next to a `.TEX` file (`thesis/zeroone.md`, `thesis/Summary.md`) are Markdown conversions with `$`-math. If you edit the LaTeX, they will be out of date.
 - `thesis/kernel-proof.md`, `thesis/one-loop-frame-proof.md`, `thesis/pattern-6-frame-proof.md`, `thesis/pattern-9-frame-proof.md`, `thesis/existence-proof.md`, `thesis/four-point-frames.md`, `thesis/frame-20-proof.md`: new proofs written in November 2026 as follow-ups to the thesis (not part of the 2002 text, not externally reviewed). "Pattern N" in them is the 4-bit code used by `GeneralMorphismFrame` for the arrows among $y_1,y_2$. `kernel-proof.md` has the status table for all sixteen 3-point frames; `four-point-frames.md` has the 4-point classification (from `CentralFrames`) and numerics (`FullSum`, `TruncatedSum`, `HybridSum`).
-- `*.aux`, `*.log`, `*.toc`, `*.dvi`, `*.bak` are build artifacts from the original Windows build. `*.ps` files are figures or pre-rendered pages: `brandnewframes.ps` is the figure in the Conclusion, and `title.ps`/`page34.ps`/`page35.ps` are separately printed pages.
+- The build artifacts of the original Windows build (`.aux`, `.log`, `.toc`, `.dvi`, `.bak`) were removed in November 2026; they are in git history. `*.ps` files are figures or pre-rendered pages: `brandnewframes.ps` is the figure in the Conclusion, and `title.ps`/`page34.ps`/`page35.ps` are separately printed pages.
+- `thesis/page35-scan.png`: a scan of p. 35 (the sixteen 3-point frames), redrawn with pattern codes and classification as `thesis/three-point-frames.svg`.
 - `thesis/zeroone_from_uj.pdf`: a copy of the thesis from UJ (50 pages, encrypted PDF). It is the only readable source for pages 34 and 35, which are not in `zeroone.TEX` (they were printed separately from `page34.ps`/`page35.ps`) and so are also missing from `zeroone.md`. Rendering pages needs poppler (`brew install poppler`), which is not installed.
 
 ## Building
@@ -22,9 +23,9 @@ The sources depend on Scientific Word's private support files, which are **not i
 
 Other build quirks:
 - The single figure is embedded as a Scientific Word `\special{language "Scientific Word";type "GRAPHIC";...}` with a hard-coded Windows path (`D:/rainer/tex/thesis/brandnewframes.ps`). Modern LaTeX ignores this. Swap it for `\includegraphics{brandnewframes.ps}` (or a converted PDF) if the figure is needed.
-- Even the original build logged "Missing control sequence inserted" errors from tcilatex macros, so some errors are expected and not caused by later edits.
+- The original build logs (since removed) showed "Missing control sequence inserted" errors from tcilatex macros, so some errors are expected and not caused by later edits.
 
 ## Editing conventions
 
 - Keep the existing Scientific Word header comments (`%TCIDATA{...}`) and markup style (`\emph`, `$...$`, `\[...\]`, `\QQQ{...}` in older files). Don't reformat whole files: the line wrapping comes from Scientific Word, and reflowing it makes diffs unreadable.
-- File names are uppercase `.TEX` for the older files and mixed-case for others. Preserve them, since the `.log` files show `latex zeroone.tex` on a case-insensitive filesystem.
+- File names are uppercase `.TEX` for the older files and mixed-case for others. Preserve them, since the original build ran `latex zeroone.tex` on a case-insensitive filesystem.
