@@ -73,6 +73,26 @@ class CentralFramesTest {
         assertEquals(0, CentralFrames.seed(CentralFrames.frame(3, 9)));
     }
 
+    /** The subset version of the sparse theorem: contains the original one, and never meets a presence rule. */
+    @ParameterizedTest
+    @ValueSource(ints = {2, 3, 4, 5})
+    void sparseSubsetVersion(int m) {
+        for (int bits = 0; bits < (1 << ((m - 1) * (m - 1))); bits++) {
+            if (CentralFrames.canonical(m, bits) != bits) continue;
+            boolean[][] e = CentralFrames.frame(m, bits);
+            if (CentralFrames.sparse(e)) assertTrue(CentralFrames.sparseSubset(e) >= 0, "m=" + m + " code=" + bits);
+            if (CentralFrames.sparseSubset(e) >= 0) {
+                assertEquals(-1, CentralFrames.anchors(e), "anchor, m=" + m + " code=" + bits);
+                assertEquals(0, CentralFrames.seed(e), "seed, m=" + m + " code=" + bits);
+            }
+        }
+        if (m == 5) {
+            assertEquals(0b11000, CentralFrames.sparseSubset(CentralFrames.frame(5, 14173)));   // y3, y4
+            assertEquals(-1, CentralFrames.sparseSubset(CentralFrames.frame(5, 15799)));
+        }
+        if (m == 4) for (int code : new int[]{93, 107, 215, 221, 311, 319, 371}) assertEquals(-1, CentralFrames.sparseSubset(CentralFrames.frame(4, code)), "code " + code);
+    }
+
     /** seed-lemma.md, Theorems C and D: the forest conditions on the five-point frames they settle. */
     @Test
     void forestTheorems() {
@@ -171,12 +191,12 @@ class CentralFramesTest {
         assertFalse(CentralFrames.sparse(LargeN.pattern2(false)));
         assertFalse(CentralFrames.sparse(LargeN.pattern2(true)));
         Map<CentralFrames.Status, Integer> c = counts(5);
-        assertEquals(361, c.get(CentralFrames.Status.SPARSE));
+        assertEquals(370, c.get(CentralFrames.Status.SPARSE));   // 361 by the original theorem, 9 by the subset version
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
         assertEquals(10, c.get(CentralFrames.Status.SEED));
-        assertEquals(79, c.get(CentralFrames.Status.OPEN));
+        assertEquals(70, c.get(CentralFrames.Status.OPEN));
     }
 
     /**

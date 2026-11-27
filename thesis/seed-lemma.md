@@ -279,7 +279,7 @@ A point of $V^{*}$ is treated like any other point as a *source* of arrows: the 
 | 5 | 19 | 10 |
 
 - For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
-- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 (Theorem A), 36863, 40959 (Theorem B), 30587, 30685, 48637 (Theorem C) and 48623 (Theorem D). After this, **79 of the 3044 five-point classes are open**.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 (Theorem A), 36863, 40959 (Theorem B), 30587, 30685, 48637 (Theorem C) and 48623 (Theorem D). After this, 79 of the 3044 five-point classes were open; `five-point-open.md` brings this down to 70.
 - No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
 
 ## What is still out of reach

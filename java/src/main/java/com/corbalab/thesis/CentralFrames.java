@@ -20,7 +20,8 @@ import java.util.TreeMap;
  *   <li>TRANSFER: maps p-morphically onto a smaller central frame whose partition is almost surely
  *       absent. Partition absent, and chi_F follows from the smaller frame's formula (Thm 3.34).
  *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9).
- *   <li>SPARSE: the sparse-frame theorem applies (sparse-frames-proof.md). Partition absent.
+ *   <li>SPARSE: the sparse-frame theorem applies (sparse-frames-proof.md), in its original form or,
+ *       after the next two rules, in the subset form. Partition absent.
  *   <li>MERGED: after merging some clusters into the central one, the remaining conditions are
  *       those of the K5 proof, the K9 proof or the nested-kernel theorem (host-frames-proof.md).
  *       Partition absent.
@@ -260,6 +261,25 @@ public class CentralFrames {
     return 0;
   }
 
+  /**
+   * The subset version of the sparse-frame theorem (sparse-frames-proof.md, Theorem 2): a
+   * non-empty set of non-central points, none of which has a host, with more absent arrows among
+   * them (loops included) than points. Returns the set as a bit set over points, or -1.
+   */
+  static int sparseSubset(boolean[][] e) {
+    int m = e.length, unhosted = 0;
+    for (int z = 1; z < m; z++) if (!hasHostFor(e, z)) unhosted |= 1 << z;
+    for (int set = unhosted; set != 0; set = (set - 1) & unhosted) {
+      int absent = 0;
+      for (int u = 1; u < m; u++)
+        if ((set >> u & 1) != 0)
+          for (int v = 1; v < m; v++)
+            if ((set >> v & 1) != 0 && !e[u][v]) absent++;
+      if (absent > Integer.bitCount(set)) return set;
+    }
+    return -1;
+  }
+
   /** Is there a host for the non-central point z (sparse-frames-proof.md)? */
   static boolean hasHostFor(boolean[][] e, int z) {
     int m = e.length;
@@ -453,6 +473,7 @@ public class CentralFrames {
       else if (sparse(e)) st = Status.SPARSE;
       else if (merged(e) > 0) st = Status.MERGED;
       else if (criticalCycle(e) >= 0) st = Status.CYCLE;
+      else if (sparseSubset(e) >= 0) st = Status.SPARSE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
       else if (seed(e) > 0) st = Status.SEED;
       else st = Status.OPEN;

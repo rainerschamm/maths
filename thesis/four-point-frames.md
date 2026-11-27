@@ -176,12 +176,12 @@ What the 4-point case suggests:
    |---|---|---|---|
    | classes | 10 | 104 | 3044 |
    | absent by kernel, transfer or the 3-point proofs | 7 | 70 | 2558 |
-   | absent by the sparse-frame theorem | – | 18 | 361 |
+   | absent by the sparse-frame theorem (incl. its subset version) | – | 18 | 370 |
    | absent by merging (`host-frames-proof.md`) | – | 2 | 11 |
    | absent by a critical cycle (`critical-frames-proof.md`) | – | 2 | 4 |
    | present by Lemma 2 | 3 | 9 | 21 |
    | present by the seed theorems (`seed-lemma.md`) | – | 2 | 10 |
-   | open | 0 | 1 | 79 (2.6%) |
+   | open | 0 | 1 | 70 (2.3%) |
 
    Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
 2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.
