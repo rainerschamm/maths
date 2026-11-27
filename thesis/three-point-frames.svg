@@ -1,0 +1,287 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1232" height="1570" viewBox="0 0 1232 1570" font-family="Helvetica, Arial, sans-serif">
+<rect width="1232" height="1570" fill="#fff"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker></defs>
+<text x="616.0" y="34" text-anchor="middle" font-size="24" font-weight="bold" fill="#222">The sixteen 3-point central frames</text>
+<text x="616.0" y="58" text-anchor="middle" font-size="14" fill="#555">x is central (looped, arrows to and from every point). Pattern code: 1 = loop at y₁, 2 = y₁→y₂, 4 = y₂→y₁, 8 = loop at y₂. Grey: label in the 2002 thesis (p. 35).</text>
+<rect x="22" y="76" width="288" height="318" rx="12" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="2.5"/>
+<path d="M161.5,135.4 Q108.1,199.6 80.3,278.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.5,279.6 Q135.9,215.4 163.7,136.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M168.3,136.6 Q196.1,215.4 249.5,279.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M251.7,278.4 Q223.9,199.6 170.5,135.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="166.0" cy="116.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="166" cy="130" r="5" fill="#222"/>
+<circle cx="78" cy="285" r="5" fill="#222"/>
+<circle cx="254" cy="285" r="5" fill="#222"/>
+<text x="144.0" y="136.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="78.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="254.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="36" y="102" font-size="18" font-weight="bold" fill="#222">0 (K₃)</text>
+<text x="166.0" y="353" text-anchor="middle" font-size="16" font-weight="bold" fill="#0072B2">absent · kernel, E → 0</text>
+<text x="166.0" y="376" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="322" y="76" width="288" height="318" rx="12" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="2.5"/>
+<path d="M461.5,135.4 Q408.1,199.6 380.3,278.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M382.5,279.6 Q435.9,215.4 463.7,136.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M468.3,136.6 Q496.1,215.4 549.5,279.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M551.7,278.4 Q523.9,199.6 470.5,135.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="466.0" cy="116.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="365.9" cy="292.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="466" cy="130" r="5" fill="#222"/>
+<circle cx="378" cy="285" r="5" fill="#222"/>
+<circle cx="554" cy="285" r="5" fill="#222"/>
+<text x="444.0" y="136.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="378.0" y="319.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="554.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="336" y="102" font-size="18" font-weight="bold" fill="#222">1</text>
+<text x="466.0" y="353" text-anchor="middle" font-size="16" font-weight="bold" fill="#D55E00">absent · no kernel</text>
+<text x="466.0" y="376" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="622" y="76" width="288" height="318" rx="12" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="2.5"/>
+<path d="M761.5,135.4 Q708.1,199.6 680.3,278.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M682.5,279.6 Q735.9,215.4 763.7,136.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M768.3,136.6 Q796.1,215.4 849.5,279.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M851.7,278.4 Q823.9,199.6 770.5,135.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M684.8,286.7 Q766.0,307.0 847.2,286.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="766.0" cy="116.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="766" cy="130" r="5" fill="#222"/>
+<circle cx="678" cy="285" r="5" fill="#222"/>
+<circle cx="854" cy="285" r="5" fill="#222"/>
+<text x="744.0" y="136.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="678.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="854.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="636" y="102" font-size="18" font-weight="bold" fill="#222">2 (K₄)</text>
+<text x="766.0" y="353" text-anchor="middle" font-size="16" font-weight="bold" fill="#0072B2">absent · kernel, E → 0</text>
+<text x="766.0" y="376" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="922" y="76" width="288" height="318" rx="12" fill="#8E44AD" fill-opacity="0.10" stroke="#8E44AD" stroke-width="2.5"/>
+<path d="M1061.5,135.4 Q1008.1,199.6 980.3,278.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M982.5,279.6 Q1035.9,215.4 1063.7,136.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1068.3,136.6 Q1096.1,215.4 1149.5,279.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1151.7,278.4 Q1123.9,199.6 1070.5,135.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M984.8,286.7 Q1066.0,307.0 1147.2,286.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="1066.0" cy="116.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="965.9" cy="292.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1066" cy="130" r="5" fill="#222"/>
+<circle cx="978" cy="285" r="5" fill="#222"/>
+<circle cx="1154" cy="285" r="5" fill="#222"/>
+<text x="1044.0" y="136.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="978.0" y="319.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="1154.0" y="315.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="936" y="102" font-size="18" font-weight="bold" fill="#222">3</text>
+<text x="1066.0" y="353" text-anchor="middle" font-size="16" font-weight="bold" fill="#8E44AD">absent · kernel, E grows</text>
+<text x="1066.0" y="376" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Very slow growth</text>
+<rect x="22" y="406" width="288" height="318" rx="12" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="2.5"/>
+<path d="M161.5,465.4 Q108.1,529.6 80.3,608.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.5,609.6 Q135.9,545.4 163.7,466.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M168.3,466.6 Q196.1,545.4 249.5,609.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M251.7,608.4 Q223.9,529.6 170.5,465.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M247.2,613.3 Q166.0,593.0 84.8,613.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="166.0" cy="446.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="166" cy="460" r="5" fill="#222"/>
+<circle cx="78" cy="615" r="5" fill="#222"/>
+<circle cx="254" cy="615" r="5" fill="#222"/>
+<text x="144.0" y="466.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="78.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="254.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="36" y="432" font-size="18" font-weight="bold" fill="#222">4</text>
+<text x="166.0" y="683" text-anchor="middle" font-size="16" font-weight="bold" fill="#0072B2">absent · kernel, E → 0</text>
+<text x="166.0" y="706" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="322" y="406" width="288" height="318" rx="12" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="2.5"/>
+<path d="M461.5,465.4 Q408.1,529.6 380.3,608.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M382.5,609.6 Q435.9,545.4 463.7,466.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M468.3,466.6 Q496.1,545.4 549.5,609.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M551.7,608.4 Q523.9,529.6 470.5,465.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M547.2,613.3 Q466.0,593.0 384.8,613.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="466.0" cy="446.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="365.9" cy="622.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="466" cy="460" r="5" fill="#222"/>
+<circle cx="378" cy="615" r="5" fill="#222"/>
+<circle cx="554" cy="615" r="5" fill="#222"/>
+<text x="444.0" y="466.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="378.0" y="649.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="554.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="336" y="432" font-size="18" font-weight="bold" fill="#222">5</text>
+<text x="466.0" y="683" text-anchor="middle" font-size="16" font-weight="bold" fill="#009E73">present</text>
+<text x="466.0" y="706" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Slow growth</text>
+<rect x="622" y="406" width="288" height="318" rx="12" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="2.5"/>
+<path d="M761.5,465.4 Q708.1,529.6 680.3,608.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M682.5,609.6 Q735.9,545.4 763.7,466.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M768.3,466.6 Q796.1,545.4 849.5,609.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M851.7,608.4 Q823.9,529.6 770.5,465.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M684.8,616.7 Q766.0,637.0 847.2,616.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M847.2,613.3 Q766.0,593.0 684.8,613.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="766.0" cy="446.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="766" cy="460" r="5" fill="#222"/>
+<circle cx="678" cy="615" r="5" fill="#222"/>
+<circle cx="854" cy="615" r="5" fill="#222"/>
+<text x="744.0" y="466.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="678.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="854.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="636" y="432" font-size="18" font-weight="bold" fill="#222">6 (K₆)</text>
+<text x="766.0" y="683" text-anchor="middle" font-size="16" font-weight="bold" fill="#0072B2">absent · kernel, E → 0</text>
+<text x="766.0" y="706" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="922" y="406" width="288" height="318" rx="12" fill="#8E44AD" fill-opacity="0.10" stroke="#8E44AD" stroke-width="2.5"/>
+<path d="M1061.5,465.4 Q1008.1,529.6 980.3,608.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M982.5,609.6 Q1035.9,545.4 1063.7,466.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1068.3,466.6 Q1096.1,545.4 1149.5,609.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1151.7,608.4 Q1123.9,529.6 1070.5,465.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M984.8,616.7 Q1066.0,637.0 1147.2,616.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1147.2,613.3 Q1066.0,593.0 984.8,613.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="1066.0" cy="446.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="965.9" cy="622.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1066" cy="460" r="5" fill="#222"/>
+<circle cx="978" cy="615" r="5" fill="#222"/>
+<circle cx="1154" cy="615" r="5" fill="#222"/>
+<text x="1044.0" y="466.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="978.0" y="649.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="1154.0" y="645.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="936" y="432" font-size="18" font-weight="bold" fill="#222">7</text>
+<text x="1066.0" y="683" text-anchor="middle" font-size="16" font-weight="bold" fill="#8E44AD">absent · kernel, E grows</text>
+<text x="1066.0" y="706" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Fast growth</text>
+<rect x="22" y="736" width="288" height="318" rx="12" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="2.5"/>
+<path d="M161.5,795.4 Q108.1,859.6 80.3,938.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.5,939.6 Q135.9,875.4 163.7,796.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M168.3,796.6 Q196.1,875.4 249.5,939.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M251.7,938.4 Q223.9,859.6 170.5,795.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="166.0" cy="776.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="266.1" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="166" cy="790" r="5" fill="#222"/>
+<circle cx="78" cy="945" r="5" fill="#222"/>
+<circle cx="254" cy="945" r="5" fill="#222"/>
+<text x="144.0" y="796.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="78.0" y="975.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="254.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="36" y="762" font-size="18" font-weight="bold" fill="#222">8 (K₅)</text>
+<text x="166.0" y="1013" text-anchor="middle" font-size="16" font-weight="bold" fill="#D55E00">absent · no kernel</text>
+<text x="166.0" y="1036" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="322" y="736" width="288" height="318" rx="12" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="2.5"/>
+<path d="M461.5,795.4 Q408.1,859.6 380.3,938.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M382.5,939.6 Q435.9,875.4 463.7,796.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M468.3,796.6 Q496.1,875.4 549.5,939.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M551.7,938.4 Q523.9,859.6 470.5,795.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="466.0" cy="776.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="365.9" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="566.1" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="466" cy="790" r="5" fill="#222"/>
+<circle cx="378" cy="945" r="5" fill="#222"/>
+<circle cx="554" cy="945" r="5" fill="#222"/>
+<text x="444.0" y="796.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="378.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="554.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="336" y="762" font-size="18" font-weight="bold" fill="#222">9 (K₉)</text>
+<text x="466.0" y="1013" text-anchor="middle" font-size="16" font-weight="bold" fill="#D55E00">absent · no kernel</text>
+<text x="466.0" y="1036" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: No growth</text>
+<rect x="622" y="736" width="288" height="318" rx="12" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="2.5"/>
+<path d="M761.5,795.4 Q708.1,859.6 680.3,938.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M682.5,939.6 Q735.9,875.4 763.7,796.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M768.3,796.6 Q796.1,875.4 849.5,939.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M851.7,938.4 Q823.9,859.6 770.5,795.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M684.8,946.7 Q766.0,967.0 847.2,946.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="766.0" cy="776.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="866.1" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="766" cy="790" r="5" fill="#222"/>
+<circle cx="678" cy="945" r="5" fill="#222"/>
+<circle cx="854" cy="945" r="5" fill="#222"/>
+<text x="744.0" y="796.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="678.0" y="975.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="854.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="636" y="762" font-size="18" font-weight="bold" fill="#222">10</text>
+<text x="766.0" y="1013" text-anchor="middle" font-size="16" font-weight="bold" fill="#009E73">present</text>
+<text x="766.0" y="1036" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Slow growth</text>
+<rect x="922" y="736" width="288" height="318" rx="12" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="2.5"/>
+<path d="M1061.5,795.4 Q1008.1,859.6 980.3,938.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M982.5,939.6 Q1035.9,875.4 1063.7,796.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1068.3,796.6 Q1096.1,875.4 1149.5,939.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1151.7,938.4 Q1123.9,859.6 1070.5,795.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M984.8,946.7 Q1066.0,967.0 1147.2,946.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="1066.0" cy="776.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="965.9" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1166.1" cy="952.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1066" cy="790" r="5" fill="#222"/>
+<circle cx="978" cy="945" r="5" fill="#222"/>
+<circle cx="1154" cy="945" r="5" fill="#222"/>
+<text x="1044.0" y="796.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="978.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="1154.0" y="979.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="936" y="762" font-size="18" font-weight="bold" fill="#222">11</text>
+<text x="1066.0" y="1013" text-anchor="middle" font-size="16" font-weight="bold" fill="#009E73">present</text>
+<text x="1066.0" y="1036" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Medium growth</text>
+<rect x="22" y="1066" width="288" height="318" rx="12" fill="#8E44AD" fill-opacity="0.10" stroke="#8E44AD" stroke-width="2.5"/>
+<path d="M161.5,1125.4 Q108.1,1189.6 80.3,1268.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.5,1269.6 Q135.9,1205.4 163.7,1126.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M168.3,1126.6 Q196.1,1205.4 249.5,1269.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M251.7,1268.4 Q223.9,1189.6 170.5,1125.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M247.2,1273.3 Q166.0,1253.0 84.8,1273.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="166.0" cy="1106.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="266.1" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="166" cy="1120" r="5" fill="#222"/>
+<circle cx="78" cy="1275" r="5" fill="#222"/>
+<circle cx="254" cy="1275" r="5" fill="#222"/>
+<text x="144.0" y="1126.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="78.0" y="1305.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="254.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="36" y="1092" font-size="18" font-weight="bold" fill="#222">12</text>
+<text x="166.0" y="1343" text-anchor="middle" font-size="16" font-weight="bold" fill="#8E44AD">absent · kernel, E grows</text>
+<text x="166.0" y="1366" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Very slow growth</text>
+<rect x="322" y="1066" width="288" height="318" rx="12" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="2.5"/>
+<path d="M461.5,1125.4 Q408.1,1189.6 380.3,1268.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M382.5,1269.6 Q435.9,1205.4 463.7,1126.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M468.3,1126.6 Q496.1,1205.4 549.5,1269.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M551.7,1268.4 Q523.9,1189.6 470.5,1125.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M547.2,1273.3 Q466.0,1253.0 384.8,1273.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="466.0" cy="1106.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="365.9" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="566.1" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="466" cy="1120" r="5" fill="#222"/>
+<circle cx="378" cy="1275" r="5" fill="#222"/>
+<circle cx="554" cy="1275" r="5" fill="#222"/>
+<text x="444.0" y="1126.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="378.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="554.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="336" y="1092" font-size="18" font-weight="bold" fill="#222">13</text>
+<text x="466.0" y="1343" text-anchor="middle" font-size="16" font-weight="bold" fill="#009E73">present</text>
+<text x="466.0" y="1366" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Medium growth</text>
+<rect x="622" y="1066" width="288" height="318" rx="12" fill="#8E44AD" fill-opacity="0.10" stroke="#8E44AD" stroke-width="2.5"/>
+<path d="M761.5,1125.4 Q708.1,1189.6 680.3,1268.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M682.5,1269.6 Q735.9,1205.4 763.7,1126.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M768.3,1126.6 Q796.1,1205.4 849.5,1269.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M851.7,1268.4 Q823.9,1189.6 770.5,1125.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M684.8,1276.7 Q766.0,1297.0 847.2,1276.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M847.2,1273.3 Q766.0,1253.0 684.8,1273.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="766.0" cy="1106.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="866.1" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="766" cy="1120" r="5" fill="#222"/>
+<circle cx="678" cy="1275" r="5" fill="#222"/>
+<circle cx="854" cy="1275" r="5" fill="#222"/>
+<text x="744.0" y="1126.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="678.0" y="1305.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="854.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="636" y="1092" font-size="18" font-weight="bold" fill="#222">14</text>
+<text x="766.0" y="1343" text-anchor="middle" font-size="16" font-weight="bold" fill="#8E44AD">absent · kernel, E grows</text>
+<text x="766.0" y="1366" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Fast growth</text>
+<rect x="922" y="1066" width="288" height="318" rx="12" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="2.5"/>
+<path d="M1061.5,1125.4 Q1008.1,1189.6 980.3,1268.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M982.5,1269.6 Q1035.9,1205.4 1063.7,1126.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1068.3,1126.6 Q1096.1,1205.4 1149.5,1269.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1151.7,1268.4 Q1123.9,1189.6 1070.5,1125.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M984.8,1276.7 Q1066.0,1297.0 1147.2,1276.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M1147.2,1273.3 Q1066.0,1253.0 984.8,1273.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="1066.0" cy="1106.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="965.9" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1166.1" cy="1282.0" r="11" fill="none" stroke="#222" stroke-width="1.8"/>
+<circle cx="1066" cy="1120" r="5" fill="#222"/>
+<circle cx="978" cy="1275" r="5" fill="#222"/>
+<circle cx="1154" cy="1275" r="5" fill="#222"/>
+<text x="1044.0" y="1126.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">x</text>
+<text x="978.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₁</text>
+<text x="1154.0" y="1309.0" text-anchor="middle" font-size="15" font-style="italic" fill="#222">y₂</text>
+<text x="936" y="1092" font-size="18" font-weight="bold" fill="#222">15</text>
+<text x="1066.0" y="1343" text-anchor="middle" font-size="16" font-weight="bold" fill="#009E73">present</text>
+<text x="1066.0" y="1366" text-anchor="middle" font-size="13" font-style="italic" fill="#777">2002: Very fast growth</text>
+<rect x="36" y="1400" width="22" height="18" rx="4" fill="#0072B2" fill-opacity="0.25" stroke="#0072B2" stroke-width="2.5"/>
+<text x="70" y="1414" font-size="15" fill="#222">Absent: has a kernel, expectation → 0 (kernel-proof.md): <tspan font-weight="bold">0, 2, 4, 6</tspan></text>
+<rect x="36" y="1430" width="22" height="18" rx="4" fill="#8E44AD" fill-opacity="0.25" stroke="#8E44AD" stroke-width="2.5"/>
+<text x="70" y="1444" font-size="15" fill="#222">Absent: has a kernel, expectation grows (kernel-proof.md): <tspan font-weight="bold">3, 7, 12, 14</tspan></text>
+<rect x="36" y="1460" width="22" height="18" rx="4" fill="#D55E00" fill-opacity="0.25" stroke="#D55E00" stroke-width="2.5"/>
+<text x="70" y="1474" font-size="15" fill="#222">Absent: no kernel, bespoke proof (one-loop / pattern-9 proofs): <tspan font-weight="bold">1, 8, 9</tspan></text>
+<rect x="36" y="1490" width="22" height="18" rx="4" fill="#009E73" fill-opacity="0.25" stroke="#009E73" stroke-width="2.5"/>
+<text x="70" y="1504" font-size="15" fill="#222">Present: explicit partition exists a.s. (existence-proof.md): <tspan font-weight="bold">5, 10, 11, 13, 15</tspan></text>
+<text x="36" y="1536" font-size="13" fill="#555">"Absent" means that almost surely no partition exists, so χ_F is almost surely valid; "present" means one almost surely exists.</text>
+</svg>

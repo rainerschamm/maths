@@ -138,6 +138,10 @@ The status of all sixteen frames is then:
 | 9 ($K_9$) | almost surely false | `pattern-9-frame-proof.md`; $K_9$ has no kernel |
 | 5, 10, 11, 13, 15 | almost surely true | explicit partitions, `existence-proof.md` |
 
+![The sixteen 3-point central frames, coloured by status](three-point-frames.svg)
+
+The figure redraws the frames of p. 35 of the thesis, numbered by pattern and coloured by the status above. The grey label under each frame is the growth label from the thesis, based on the 2002 numerics. On p. 35 the frames are in a different order: going along a row, the second column adds a loop at $y_1$ and the third adds $y_1\to y_2$; going down, the second row adds a loop at $y_2$ and the third adds $y_2\to y_1$.
+
 ## Remarks
 
 **All eight formulas follow from one.** Let $F_2=\langle\{x,y\},\{\langle x,x\rangle,\langle x,y\rangle,\langle y,x\rangle\}\rangle$. A frame $\mathcal{F}$ with a central point $x$ and a kernel $Y$ maps p-morphically onto $F_2$ by sending $Y$ to $y$ and everything else to $x$: the forth condition is the independence of $Y$, and the back condition holds because every point outside $Y$ has arrows to $x$ and into $Y$, and every point of $Y$ has an arrow to $x$. So by Theorem 3.34, $\chi_{F_2}\models\chi_{\mathcal{F}}$. In particular $\chi_{K_3}$, $\chi_{K_4}$ and $\chi_{K_6}$ are consequences of $\chi_{F_2}$ and are not needed as separate axioms. Whether Goranko and Kapron already use $F_2$ should be checked against their paper.

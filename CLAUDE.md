@@ -7,13 +7,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 This is an archive of LaTeX math documents from about 2001–2002, plus the Java experiments that went with the thesis (`java/`). Every `.TEX`/`.tex` file was produced by **Scientific Word 2.0/2.5** (TCI). The only build and tests are in `java/`.
 
 - `thesis/`: the master's dissertation on **zero-one laws**: asymptotic probabilities of first-order, higher-order and modal properties on finite structures/frames. Main file `zeroone.TEX` (~2400 lines: Introduction → First-order logic → Beyond first-order logic → Conclusion → Appendix). `Summary.tex` is the one-page abstract. This is the **revised, post-examination version** (March 2002).
-- `Thesis Submitted/` (and `Thesis Submitted.zip`): the **originally submitted** version (Feb 2002). Treat it as a historical snapshot. Make edits in `thesis/` unless told otherwise.
-- `thesis/Corrections.txt`: a letter to the supervisor listing every change between the submitted and revised versions, by page/line of the new version. Use it to understand or audit the differences between the two thesis directories.
-- `pi/PI.TEX`: a short essay on π. `Algebra/GALOIS.TEX`: an essay on Galois theory and polynomial solvability (uses `\part`).
+- `thesis/Corrections.txt`: a letter to the supervisor listing every change between the submitted and revised versions, by page/line of the new version. Use it to understand or audit the differences from the originally submitted version (Feb 2002, not in this repo).
 - `java/`: the thesis's Java experiments as a Maven project (JDK 21, package `com.corbalab.thesis`). Build and test with `./mvnw verify`. Run one test class with `./mvnw test -Dtest=FrameTest`, and run a program with `./mvnw exec:java -Dexec.mainClass=com.corbalab.thesis.<Class>`. `java/README.md` describes each program and lists what was changed from the original 2001 sources. The original sources are outside this repo, in `CORBALab/source/com/corbalab/Thesis` on Google Drive. Keep the calculations faithful to the originals.
-- `*.md` next to a `.TEX` file (`pi/PI.md`, `thesis/zeroone.md`, `thesis/Summary.md`) are Markdown conversions with `$`-math. If you edit the LaTeX, they will be out of date.
+- `*.md` next to a `.TEX` file (`thesis/zeroone.md`, `thesis/Summary.md`) are Markdown conversions with `$`-math. If you edit the LaTeX, they will be out of date.
 - `thesis/kernel-proof.md`, `thesis/one-loop-frame-proof.md`, `thesis/pattern-6-frame-proof.md`, `thesis/pattern-9-frame-proof.md`, `thesis/existence-proof.md`, `thesis/four-point-frames.md`, `thesis/frame-20-proof.md`: new proofs written in November 2026 as follow-ups to the thesis (not part of the 2002 text, not externally reviewed). "Pattern N" in them is the 4-bit code used by `GeneralMorphismFrame` for the arrows among $y_1,y_2$. `kernel-proof.md` has the status table for all sixteen 3-point frames; `four-point-frames.md` has the 4-point classification (from `CentralFrames`) and numerics (`FullSum`, `TruncatedSum`, `HybridSum`).
 - `*.aux`, `*.log`, `*.toc`, `*.dvi`, `*.bak` are build artifacts from the original Windows build. `*.ps` files are figures or pre-rendered pages: `brandnewframes.ps` is the figure in the Conclusion, and `title.ps`/`page34.ps`/`page35.ps` are separately printed pages.
+- `thesis/zeroone_from_uj.pdf`: a copy of the thesis from UJ (50 pages, encrypted PDF). It is the only readable source for pages 34 and 35, which are not in `zeroone.TEX` (they were printed separately from `page34.ps`/`page35.ps`) and so are also missing from `zeroone.md`. Rendering pages needs poppler (`brew install poppler`), which is not installed.
 
 ## Building
 
@@ -27,5 +26,5 @@ Other build quirks:
 
 ## Editing conventions
 
-- Keep the existing Scientific Word header comments (`%TCIDATA{...}`) and markup style (`\emph`, `$...$`, `\[...\]`, `\QQQ{...}` in older files). Don't reformat whole files: the line wrapping comes from Scientific Word, and reflowing it makes diffs against `Thesis Submitted/` unreadable.
+- Keep the existing Scientific Word header comments (`%TCIDATA{...}`) and markup style (`\emph`, `$...$`, `\[...\]`, `\QQQ{...}` in older files). Don't reformat whole files: the line wrapping comes from Scientific Word, and reflowing it makes diffs unreadable.
 - File names are uppercase `.TEX` for the older files and mixed-case for others. Preserve them, since the `.log` files show `latex zeroone.tex` on a case-insensitive filesystem.
