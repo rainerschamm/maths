@@ -197,11 +197,11 @@ class CentralFramesTest {
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(10, c.get(CentralFrames.Status.SEED));
-        assertEquals(1, c.get(CentralFrames.Status.MOMENT));     // frame 30207 = frame 215 plus a point with all arrows
+        assertEquals(11, c.get(CentralFrames.Status.SEED));      // ten by Theorems A to D, and 40703 by Theorem J
+        assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem E), 30639 and 16239 (K), five by Theorem I
         assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem G of anchored-frames.md
         assertEquals(3, c.get(CentralFrames.Status.CHAIN));      // Theorem H: 16253, 30203 and 30653
-        assertEquals(40, c.get(CentralFrames.Status.OPEN));
+        assertEquals(32, c.get(CentralFrames.Status.OPEN));
     }
 
     /** Theorems G and H of anchored-frames.md: no frame classified absent satisfies them. */
@@ -224,6 +224,32 @@ class CentralFramesTest {
         assertEquals(CentralFrames.Status.CHAIN, cl.get(30203));
         assertEquals(CentralFrames.Status.CHAIN, cl.get(30653));
         assertEquals(CentralFrames.Status.CHAIN, cl.get(16253));
+    }
+
+    /** Theorems I, J and K of eight-frames.md: the frames they cover, and none that is classified absent. */
+    @Test
+    void eightFrames() {
+        Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
+        int i = 0, j = 0, k = 0;
+        for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
+            boolean[][] e = CentralFrames.frame(5, en.getKey());
+            boolean isI = CentralFrames.anchorSeed(e), isJ = CentralFrames.outTree(e), isK = CentralFrames.determinedChain(e);
+            if (isI) i++;
+            if (isJ) j++;
+            if (isK) k++;
+            if (isI || isJ || isK) assertFalse(en.getValue().absent(), "code " + en.getKey());
+        }
+        assertEquals(1, j);
+        assertEquals(2, k);
+        assertEquals(CentralFrames.Status.SEED, cl.get(40703));
+        for (int code : new int[]{30639, 16239, 15163, 15227, 16187, 30167, 30205})
+            assertEquals(CentralFrames.Status.MOMENT, cl.get(code), "code " + code);
+        assertTrue(i >= 5);
+        for (int m = 3; m <= 4; m++)
+            for (int code : CentralFrames.classify(m).keySet()) {
+                boolean[][] e = CentralFrames.frame(m, code);
+                assertFalse(CentralFrames.anchorSeed(e) || CentralFrames.outTree(e) || CentralFrames.determinedChain(e));
+            }
     }
 
     /** Theorem E of second-moment-theorem.md: frame 215 and its extensions by points with all arrows. */

@@ -430,6 +430,75 @@ public class CentralFrames {
     return false;
   }
 
+  private static int missingCount(boolean[][] e) {
+    int missing = 0;
+    for (int i = 1; i < e.length; i++) for (int j = 1; j < e.length; j++) if (!e[i][j]) missing++;
+    return missing;
+  }
+
+  /**
+   * Theorem J of eight-frames.md (frame 40703): four non-central points t, r, u, w, all with loops,
+   * whose absent arrows are exactly t -> r, t -> u and r -> w.
+   */
+  static boolean outTree(boolean[][] e) {
+    int m = e.length;
+    if (m != 5 || missingCount(e) != 3) return false;
+    for (int t = 1; t < m; t++)
+      for (int r = 1; r < m; r++)
+        for (int u = 1; u < m; u++)
+          for (int w = 1; w < m; w++) {
+            if (t == r || t == u || t == w || r == u || r == w || u == w) continue;
+            if (!e[t][r] && !e[t][u] && !e[r][w]) return true;
+          }
+    return false;
+  }
+
+  /**
+   * Theorem K of eight-frames.md: four non-central points s, c, b, w whose absent arrows are exactly
+   * the loop at s, c -> s, and either (b -> c and b -> w) [frame 30639] or (c -> w and s -> b)
+   * [frame 16239].
+   */
+  static boolean determinedChain(boolean[][] e) {
+    int m = e.length;
+    if (m != 5 || missingCount(e) != 4) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int b = 1; b < m; b++)
+          for (int w = 1; w < m; w++) {
+            if (s == c || s == b || s == w || c == b || c == w || b == w) continue;
+            if (e[s][s] || e[c][s]) continue;
+            if (!e[b][c] && !e[b][w]) return true;
+            if (!e[c][w] && !e[s][b]) return true;
+          }
+    return false;
+  }
+
+  /**
+   * Theorem I of eight-frames.md: four non-central points y, h, s, c such that h is a host for y;
+   * among h, s, c the only absent arrows are c -> s and the loop at s; and y has arrows to s and
+   * to c. The loop at y and the arrows s -> y, c -> y are arbitrary.
+   */
+  static boolean anchorSeed(boolean[][] e) {
+    int m = e.length;
+    if (m != 5) return false;
+    for (int y = 1; y < m; y++)
+      for (int h = 1; h < m; h++)
+        for (int s = 1; s < m; s++)
+          for (int c = 1; c < m; c++) {
+            if (y == h || y == s || y == c || h == s || h == c || s == c) continue;
+            if (e[h][y] || !e[y][h] || !e[y][s] || !e[y][c] || e[s][s] || e[c][s]) continue;
+            boolean ok = true;
+            int[] rest = {h, s, c};
+            for (int a : rest)
+              for (int b : rest) {
+                boolean absent = (a == c && b == s) || (a == s && b == s);
+                if (e[a][b] == absent) ok = false;
+              }
+            if (ok) return true;
+          }
+    return false;
+  }
+
   /**
    * Theorem E of second-moment-theorem.md: there are non-central points c, s, t such that the only
    * absent arrows among the non-central points are c -> s, c -> t and the loop at s. (All other
@@ -553,10 +622,11 @@ public class CentralFrames {
       else if (criticalCycle(e) >= 0) st = Status.CYCLE;
       else if (sparseSubset(e) >= 0) st = Status.SPARSE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
-      else if (seed(e) > 0) st = Status.SEED;
+      else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
       else if (secondMoment(e)) st = Status.MOMENT;
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
       else if (chainSeed(e)) st = Status.CHAIN;
+      else if (determinedChain(e) || anchorSeed(e)) st = Status.MOMENT;
       else st = Status.OPEN;
       out.put(c, st);
     }

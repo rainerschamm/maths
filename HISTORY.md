@@ -31,6 +31,8 @@
 
 21. Set out to prove a second-moment theorem for the open frames with loops at all points and to compute exponents for the others. Sorting the frames first showed that most have a hosted point and that the rest of the frame is then often an out-seed frame. That gave Theorem G (an anchor with an out-seed, 26 frames, a construction, every $p$) and Theorem H (three chains, second moment as in Theorem F). 40 five-point frames remain, sorted by a heuristic exponent.
 
+22. Proved the eight frames that the sorting expected to be present (`eight-frames.md`): 40703 by the out-seed construction applied twice, with a covering lemma for subsets of a set of $O(L)$ points; 30639 and 16239 by the second moment of frame 215, whose key estimate turned out to have a simpler and more general form; and five frames with an anchor and a seed without a loop by a second moment over pairs. Each prediction was checked by exact expected counts, and the five anchor frames by simulation, before the proof was written. 32 five-point frames remain.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
