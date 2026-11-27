@@ -161,6 +161,7 @@ Questions for a reader who knows the area:
 | `thesis/*-proof.md` and the notes named above | The 2026 notes |
 | [thesis/scripts/](thesis/scripts/) | Python scripts (standard library only): figures, brute-force checks, exact expectations |
 | [java/](java/) | The experiments, the classifier and the evaluators |
+| [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
 
 **A short route** through the main results:
 

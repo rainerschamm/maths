@@ -1,0 +1,53 @@
+# How this work developed
+
+*A chronological account of the November 2026 follow-up to the 2002 thesis. The [README](README.md) describes the results as they stand; this file records the order in which they were found, the wrong turns, and the checks that were made. It was the "How we got here" section of earlier versions of the README.*
+
+## The steps
+
+1. Converted the thesis to Markdown ([thesis/zeroone.md](thesis/zeroone.md)) and ported the Java experiments.
+2. Proved $K_5$ absent by the first-moment method, as an exercise extending Appendix 5.1.
+3. Proved $K_6$ absent. Its expectation is of order $1/\log n$, so the proof needs Poisson estimates. This led to the 2-point frame and to kernels.
+4. Proved that kernels are almost surely absent, which settled eight 3-point frames at once and explained the "growing" ones.
+5. Proved $K_9$ absent (same technique, with an extra off-diagonal argument) and the five remaining frames present (explicit partitions). That completed three points.
+6. Classified the 4-point frames, generalised the two constructions into lemmas, built evaluators for large $n$, and proved frame 20.
+7. Wrote the first README, and for it did the literature check that should have come first.
+8. Prompted by that check, proved the cycle frames absent and determined their images, which gives an infinite independent family.
+9. Looked for one lemma covering the 18 fast-decaying 4-point frames. The first attempts, by first moments, failed because several of these frames have a looped point whose cluster could be large. The proof that worked asks instead where the points that send no arrow into a small cluster can go.
+10. Settled the two frames with a host, 93 and 107, by merging the host's cluster into the central one. For 107 this made the "kernel inside a kernel" model from the numerics into a proof.
+11. Settled 311 and 371 by combining "no small cluster without a host" with a cyclic version of the $K_9$ estimate.
+12. For frame 215, found that one cluster determines the others, which allows an exact search. Simulation and an exact expectation point to "present, but only for very large $n$".
+13. Did the same for 221 and 319. Both are plainly present in simulation. 319 could be proved present by a staged construction. For 221 the planned overlap analysis turned out to be unnecessary once the right sets were counted.
+14. Stated the two existence proofs as general theorems, then extended them to forests of forced sets and to one link of precise size. Together they reach 10 of the 89 open five-point frames. That is fewer than hoped, and it shows where the general rule is still missing on the "present" side: two sets with a common $Z$.
+15. Tried the critical-cycle method on the eleven open frames with a cycle of missing arrows. It applied to none directly, but led to a stronger sparse-frame theorem (9 more frames) and to an exact computation for one frame that corrected a first, wrong, guess of "no limit".
+16. Consolidated: drew all four-point and five-point frames coloured by classification, recorded the patterns visible in them ([thesis/classification.md](thesis/classification.md)), and rewrote the README around the results.
+
+## Wrong turns and corrections
+
+These are recorded because they show where the reasoning was weakest.
+
+- **The literature check came late** (step 7). Two results that had been written up as new were already known: kernels are almost surely absent (Le Bars 2002), and the criterion for a redundant axiom (Goranko 2020). The notes now say so.
+- **Frame 107.** A first estimate of its expected number of partitions, $n^{-0.415}$, assumed a cluster of fixed size and was wrong. The numerics showed the cluster growing, which led to the "kernel inside a kernel" model and later to the proof.
+- **The anchor rule in the classifier** was first too strict and missed four present frames; relaxing it changed the count of open four-point frames from 29 to 25.
+- **Frame 319** was described as "plausibly absent" on the strength of a kernel-like heuristic. It is present; its exponentially growing count comes from configurations that almost never occur.
+- **The fast-decaying four-point frames.** The first attempts at a common lemma, by first moments, failed. A first version of the argument that finally worked covered only 6 of the 18; strengthening the pattern that the "missing" points must have gave the host condition and all 18.
+- **Frame 215.** Simulation alone would have suggested "absent" (a few percent of frames have a partition at every size that can be simulated). Only the exact expectation of the reduced count showed that it grows for very large $n$.
+- **Frame 221.** A second-moment proof with a case analysis of overlapping configurations was planned and partly worked out for frame 215. For 221 it turned out to be unnecessary: counting sets of a slightly different size, for which everything is typical, makes the proof short.
+- **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
+- **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.
+- **Bounds that are only asymptotic.** Several closed forms exceed $1$ for every $n$ one could compute with. The limit statements are unaffected, and each note has a table comparing its bound with exact values.
+
+## What the claims rest on
+
+- The programme is the one in Goranko (2020): determine the minimal absent frames. By Proposition 4.6 there, that is the combinatorial core of axiomatising $ML^{as}$.
+- The completeness side (derivability, Kripke completeness, recursive axiomatisability) has not been touched.
+
+## What to be careful about
+
+- All proofs are unreviewed. The independent checks are: exact rational arithmetic for small $n$, exact sums against the bounds at many $n$, brute-force p-morphism searches, and for $n=4$ an exhaustive check over all 65,536 frames.
+- Several closed-form bounds only become smaller than 1 for very large $n$ (frame 20: beyond $10^{12}$; the sparse-frame theorem at four points: beyond $10^{60}$; $K_9$: far beyond anything computable). The limit statements are unaffected, and the intermediate bounds are effective early.
+- The numerics are for $p=\tfrac12$ in double precision, with stated ranges of validity.
+- The 4-point classification depends on the 3-point proofs.
+
+## Method
+
+The work was done in conversation with Claude Code. A typical step was: compute first (exact sums, brute-force searches, simulation), look at which configurations dominate, guess the mechanism, write a proof, then compare the main inequalities of the proof with exact values at several $n$. Each general result was also added to the classifier as a rule, with a unit test that it never contradicts a result of the opposite kind on any frame with up to five points. Those tests never failed; it was the comparisons with exact values that caught several of the errors listed above.
