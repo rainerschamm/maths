@@ -6,7 +6,7 @@ Short dissertation submitted in fulfilment of the requirements for the degree Ma
 
 Supervisor: Prof. V. Goranko. January 2002.
 
-*Markdown conversion of `zeroone.TEX` (revised version, March 2002). Theorem and section numbers follow the original typeset document.*
+*Markdown conversion of `original/zeroone.TEX` (revised version, March 2002). Theorem and section numbers follow the original typeset document.*
 
 ## Contents
 
@@ -693,7 +693,7 @@ since $1-p=\frac{1}{2}$ if we assume uniform distribution. Thus the inequality h
 
 ## 4 Conclusion
 
-> *[Figure: `brandnewframes.ps` (in this directory) is not reproduced here, because Markdown viewers cannot display PostScript.]*
+> *[Figure: `original/brandnewframes.ps` is not reproduced here, because Markdown viewers cannot display PostScript.]*
 
 $0$-$1$ laws are a fascinating area of research since they unveil a surprising relationship between logical definability of properties and their asymptotic tendency in finite relational structures. Indeed we have seen that for several logics, every property expressible in them is either true in almost all finite structures or false in almost all finite structures. Moreover, there is a purely logical description of all those formulae that are almost surely true; vis. those that are a logical consequence of the extension axioms. Further, Grandjean developed a fairly straight forward algorithm which can decide whether or not a given first-order formula holds in almost all finite structures.
 
