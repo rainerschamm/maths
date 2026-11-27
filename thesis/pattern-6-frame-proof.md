@@ -141,7 +141,7 @@ $$
 
 So kernels almost surely do not exist in a random frame. This differs from random directed graphs without loops, where Fernandez de la Vega showed kernels almost surely exist; the difference is the factor $q^{k}$ for the $k$ missing loops. The full proof is in `kernel-proof.md` (Theorem 1), together with the general statement that any frame with a kernel is ruled out (Theorem 2).
 
-**Consequences for the 3-point frames (to be checked against Goranko and Kapron's paper).** Eight of the sixteen 3-point frames map p-morphically onto $F_2$:
+**Consequences for the 3-point frames.** (That $\chi_{F_2}$ is almost surely valid is due to Le Bars, LICS 2002; $F_2$ is the frame $K_2$ of Goranko 2020.) Eight of the sixteen 3-point frames map p-morphically onto $F_2$:
 
 | Map | Works when | Patterns |
 |---|---|---|

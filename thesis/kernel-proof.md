@@ -2,6 +2,8 @@
 
 *Written in November 2026 as a follow-up to `zeroone.md`, `one-loop-frame-proof.md` and `pattern-6-frame-proof.md`. It is not part of the 2002 thesis and has not been reviewed by anyone else.*
 
+**Prior work.** Theorem 1 is not new: according to Goranko (2020, section 3.3), Le Bars (LICS 2002) proved that kernels are almost surely absent in random frames, i.e. that $\chi_{K_2}$ is almost surely valid. The frame called $F_2$ below is Goranko's $K_2$. The proof here was found independently and gives an explicit rate for every $p$; we have not compared it with Le Bars's. See the README for the references.
+
 This note proves that a random frame almost surely has no kernel (Theorem 1), and deduces that for every finite frame $\mathcal{F}$ that itself has a kernel, the existence of an $\mathcal{F}$-partition is almost surely false (Theorem 2). Among the sixteen 3-point frames with a central point this settles eight at once, including four whose expected number of partitions grows.
 
 ## Setting
@@ -144,7 +146,7 @@ The figure redraws the frames of p. 35 of the thesis, numbered by pattern and co
 
 ## Remarks
 
-**All eight formulas follow from one.** Let $F_2=\langle\{x,y\},\{\langle x,x\rangle,\langle x,y\rangle,\langle y,x\rangle\}\rangle$. A frame $\mathcal{F}$ with a central point $x$ and a kernel $Y$ maps p-morphically onto $F_2$ by sending $Y$ to $y$ and everything else to $x$: the forth condition is the independence of $Y$, and the back condition holds because every point outside $Y$ has arrows to $x$ and into $Y$, and every point of $Y$ has an arrow to $x$. So by Theorem 3.34, $\chi_{F_2}\models\chi_{\mathcal{F}}$. In particular $\chi_{K_3}$, $\chi_{K_4}$ and $\chi_{K_6}$ are consequences of $\chi_{F_2}$ and are not needed as separate axioms. Whether Goranko and Kapron already use $F_2$ should be checked against their paper.
+**All eight formulas follow from one.** Let $F_2=\langle\{x,y\},\{\langle x,x\rangle,\langle x,y\rangle,\langle y,x\rangle\}\rangle$. A frame $\mathcal{F}$ with a central point $x$ and a kernel $Y$ maps p-morphically onto $F_2$ by sending $Y$ to $y$ and everything else to $x$: the forth condition is the independence of $Y$, and the back condition holds because every point outside $Y$ has arrows to $x$ and into $Y$, and every point of $Y$ has an arrow to $x$. So by Theorem 3.34, $\chi_{F_2}\models\chi_{\mathcal{F}}$. In particular $\chi_{K_3}$, $\chi_{K_4}$ and $\chi_{K_6}$ are consequences of $\chi_{F_2}$ and are not needed as separate axioms. This is noted in Goranko (2020), where $F_2$ is called $K_2$ and $K_3\twoheadrightarrow K_2$ is the running example.
 
 **Why the expectation can grow while the probability vanishes.** Take pattern 7. If a random frame has a kernel $A$, the remaining points can be split between the $x$-cluster and the $y_1$-cluster in about $2^{n}$ ways, and almost every split is a valid partition. So the expected number of partitions is roughly $P(\text{kernel})\cdot 2^{n}$. The first-moment method applied to the 3-point frame only sees this product. "Growth" in the experiments therefore does not show that a partition is likely.
 

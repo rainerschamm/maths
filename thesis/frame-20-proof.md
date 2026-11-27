@@ -11,6 +11,8 @@ Together they give the first 4-point formula that is almost surely valid, not va
 
 ## Part 1: when is $\chi_{\mathcal F}$ redundant?
 
+**Prior work.** The content of this part is in Goranko (2020): Proposition 4.4 there states that $\mathcal G\twoheadrightarrow\mathcal F$ iff $\chi_{\mathcal F}\models^{fr}_{fin}\chi_{\mathcal G}$, and the remark after Proposition 4.6 reduces the search to minimal frames. It is kept here because the rest of the notes refer to it. One caution: the independent family of Proposition 4.7 of that paper does not seem to be independent, since its frames all have kernels (see the README, section 4).
+
 Theorem 3.34 gives one direction: if $\mathcal F$ maps p-morphically onto $\mathcal F_1$, then $\chi_{\mathcal F_1}\models\chi_{\mathcal F}$. Here $\models$ is frame consequence, as in the thesis: every frame that validates the left side validates the right side. The converse also holds, in a strong form.
 
 **Theorem 1.** Let $\mathcal F$ be a finite frame with a central point. Let $\Gamma$ consist of $ML^{r}$ together with the formulae $\chi_{\mathcal F_1}$ for **all** finite frames $\mathcal F_1$ that are not p-morphic images of $\mathcal F$. Then $\Gamma\not\models\chi_{\mathcal F}$.
