@@ -26,7 +26,8 @@ import java.util.TreeMap;
  *       Partition absent.
  *   <li>CYCLE: the critical-cycle theorem applies (critical-frames-proof.md). Partition absent.
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
- *   <li>STAGED: present by a separate proof (4-point frames 221 and 319, open-frames.md).
+ *   <li>SEED: the seed theorems apply (seed-lemma.md; they contain the proofs for the 4-point
+ *       frames 221 and 319 of open-frames.md). Partition present.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -38,8 +39,8 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, STAGED, OPEN;
-    public boolean absent() { return this != ANCHOR && this != STAGED && this != OPEN; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, SEED, OPEN;
+    public boolean absent() { return this != ANCHOR && this != SEED && this != OPEN; }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -313,6 +314,82 @@ public class CentralFrames {
     return -1;
   }
 
+  /**
+   * The hypotheses of the two seed theorems of seed-lemma.md. Returns 1 if Theorem A (in-seeds)
+   * applies, 2 if Theorem B (out-seed) applies, 0 if neither.
+   *
+   * <p>Theorem A: the non-central points are divided into seeds s_1..s_a, classes c_1..c_a and
+   * bulk points so that (i) c_i has no arrow to s_i; (ii) every other arrow among non-central
+   * points is present, except possibly loops at seeds and arrows from bulk points to classes;
+   * (iii) at most one seed has no loop; (iv) if I is the set of classes missed by some bulk
+   * point, every non-empty subset of I is the set of classes missed by some bulk point.
+   *
+   * <p>Theorem B: a looped non-central point t that receives arrows from all non-central points,
+   * sends no arrow to at least one of them, and such that all arrows among the other non-central
+   * points are present.
+   */
+  static int seed(boolean[][] e) {
+    if (inSeeds(e, new int[e.length], 0)) return 1;
+    int m = e.length;
+    for (int t = 1; t < m; t++) {
+      if (!e[t][t]) continue;
+      boolean ok = true;
+      int missed = 0;
+      for (int y = 1; y < m && ok; y++) {
+        if (y == t) continue;
+        ok = e[y][t];
+        if (!e[t][y]) missed++;
+        for (int y2 = 1; y2 < m && ok; y2++) if (y2 != t) ok = e[y][y2];
+      }
+      if (ok && missed > 0) return 2;
+    }
+    return 0;
+  }
+
+  /** role[v]: 0 = bulk, +i = seed i, -i = class i. Tries to add seed/class pairs (seeds in increasing order). */
+  private static boolean inSeeds(boolean[][] e, int[] role, int pairs) {
+    int m = e.length;
+    if (pairs > 0 && inSeedsCheck(e, role, pairs)) return true;
+    for (int s = 1; s < m; s++) {
+      if (role[s] != 0) continue;
+      boolean last = true;
+      for (int v = s + 1; v < m; v++) if (role[v] > 0) last = false;
+      if (!last) continue;
+      for (int c = 1; c < m; c++) {
+        if (c == s || role[c] != 0 || e[c][s] || !e[c][c] || !e[s][c]) continue;
+        role[s] = pairs + 1; role[c] = -(pairs + 1);
+        boolean found = inSeeds(e, role, pairs + 1);
+        role[s] = 0; role[c] = 0;
+        if (found) return true;
+      }
+    }
+    return false;
+  }
+
+  private static boolean inSeedsCheck(boolean[][] e, int[] role, int a) {
+    int m = e.length, unlooped = 0;
+    int[] cls = new int[a + 1];
+    for (int v = 1; v < m; v++) if (role[v] < 0) cls[-role[v]] = v;
+    for (int u = 1; u < m; u++)
+      for (int v = 1; v < m; v++) {
+        if (role[u] < 0 && role[v] == -role[u]) { if (e[u][v]) return false; continue; }   // class -/-> its seed
+        boolean mayBeAbsent = u == v ? role[u] > 0 : role[u] == 0 && role[v] < 0;
+        if (!e[u][v] && !mayBeAbsent) return false;
+        if (u == v && !e[u][v]) unlooped++;
+      }
+    if (unlooped > 1) return false;
+    int union = 0;
+    java.util.Set<Integer> missSets = new java.util.HashSet<>();
+    for (int b = 1; b < m; b++) {
+      if (role[b] != 0) continue;
+      int miss = 0;
+      for (int i = 1; i <= a; i++) if (!e[b][cls[i]]) miss |= 1 << i;
+      union |= miss; missSets.add(miss);
+    }
+    for (int sub = union; sub != 0; sub = (sub - 1) & union) if (!missSets.contains(sub)) return false;
+    return true;
+  }
+
   /** Classification of all central frames of size m, keyed by canonical code. */
   static Map<Integer, Status> classify(int m) {
     List<boolean[][]> absentSmaller = new ArrayList<>();
@@ -333,7 +410,7 @@ public class CentralFrames {
       else if (merged(e) > 0) st = Status.MERGED;
       else if (criticalCycle(e) >= 0) st = Status.CYCLE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
-      else if (m == 4 && (c == 221 || c == 319)) st = Status.STAGED;
+      else if (seed(e) > 0) st = Status.SEED;
       else st = Status.OPEN;
       out.put(c, st);
     }

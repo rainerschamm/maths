@@ -41,7 +41,7 @@ class CentralFramesTest {
         assertEquals(2, c.get(CentralFrames.Status.MERGED));
         assertEquals(2, c.get(CentralFrames.Status.CYCLE));
         assertEquals(9, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(2, c.get(CentralFrames.Status.STAGED));   // frames 221 and 319, open-frames.md
+        assertEquals(2, c.get(CentralFrames.Status.SEED));   // frames 221 and 319
         assertEquals(1, c.get(CentralFrames.Status.OPEN));     // frame 215
     }
 
@@ -55,11 +55,42 @@ class CentralFramesTest {
         }
         for (int code : new int[]{215, 221, 319}) {
             assertEquals(-1, CentralFrames.criticalCycle(CentralFrames.frame(4, code)), "code " + code);
-            assertEquals(code == 215 ? CentralFrames.Status.OPEN : CentralFrames.Status.STAGED, cl.get(code));
+            assertEquals(code == 215 ? CentralFrames.Status.OPEN : CentralFrames.Status.SEED, cl.get(code));
         }
         assertFalse(CentralFrames.hasHostFor(CentralFrames.frame(4, 215), 1));
         assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 93), 2));   // y1 hosts y2
         assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 107), 3));  // y1 hosts y3
+    }
+
+    /** seed-lemma.md: frame 221 is covered by Theorem A, frame 319 by Theorem B, frame 215 by neither. */
+    @Test
+    void seedTheoremsCoverTheKnownCases() {
+        assertEquals(1, CentralFrames.seed(CentralFrames.frame(4, 221)));
+        assertEquals(2, CentralFrames.seed(CentralFrames.frame(4, 319)));
+        assertEquals(0, CentralFrames.seed(CentralFrames.frame(4, 215)));
+        assertEquals(1, CentralFrames.seed(CentralFrames.frame(3, 10)));   // y1 seed without loop, y2 its class
+        assertEquals(1, CentralFrames.seed(CentralFrames.frame(3, 11)));
+        assertEquals(0, CentralFrames.seed(CentralFrames.frame(3, 9)));
+    }
+
+    /**
+     * The seed theorems say "present". They must never apply to a frame that one of the absence
+     * results covers. Checked for every class with up to 5 points.
+     */
+    @ParameterizedTest
+    @ValueSource(ints = {2, 3, 4, 5})
+    void seedTheoremsNeverContradictAbsence(int m) {
+        for (int bits = 0; bits < (1 << ((m - 1) * (m - 1))); bits++) {
+            if (CentralFrames.canonical(m, bits) != bits) continue;
+            boolean[][] e = CentralFrames.frame(m, bits);
+            if (CentralFrames.seed(e) == 0) continue;
+            assertFalse(CentralFrames.hasKernel(e), "kernel, m=" + m + " code=" + bits);
+            assertFalse(CentralFrames.sparse(e), "sparse, m=" + m + " code=" + bits);
+            assertEquals(0, CentralFrames.merged(e), "merged, m=" + m + " code=" + bits);
+            assertEquals(-1, CentralFrames.criticalCycle(e), "cycle, m=" + m + " code=" + bits);
+        }
+        for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+            if (en.getValue().absent()) assertEquals(0, CentralFrames.seed(CentralFrames.frame(m, en.getKey())), "m=" + m + " code=" + en.getKey());
     }
 
     /** The critical-cycle theorem says "absent" and the anchor lemma says "present": never both. */
@@ -111,7 +142,7 @@ class CentralFramesTest {
             else if (stillOpen.contains(en.getKey())) assertEquals(CentralFrames.Status.OPEN, en.getValue(), "code " + en.getKey());
             else if (en.getKey() == 93 || en.getKey() == 107) assertEquals(CentralFrames.Status.MERGED, en.getValue(), "code " + en.getKey());
             else if (en.getKey() == 311 || en.getKey() == 371) assertEquals(CentralFrames.Status.CYCLE, en.getValue(), "code " + en.getKey());
-            else if (en.getKey() == 319 || en.getKey() == 221) assertEquals(CentralFrames.Status.STAGED, en.getValue());
+            else if (en.getKey() == 319 || en.getKey() == 221) assertEquals(CentralFrames.Status.SEED, en.getValue());
             else assertFalse(en.getValue() == CentralFrames.Status.SPARSE || en.getValue() == CentralFrames.Status.OPEN, "code " + en.getKey());
         }
     }
@@ -130,7 +161,8 @@ class CentralFramesTest {
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(89, c.get(CentralFrames.Status.OPEN));
+        assertEquals(6, c.get(CentralFrames.Status.SEED));
+        assertEquals(83, c.get(CentralFrames.Status.OPEN));
     }
 
     /**

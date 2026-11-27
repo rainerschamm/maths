@@ -94,7 +94,7 @@ It recomputes the smaller classifications recursively, so the same program runs 
 | MERGED (absent) | – | – | 2 |
 | CYCLE (absent) | – | – | 2 |
 | ANCHOR (present) | 1 | 3 | 9 |
-| STAGED (present) | – | – | 2 |
+| SEED (present) | – | – | 2 |
 | OPEN | – | – | **1** |
 
 The 23 TRANSFER frames have no kernel but map onto pattern 1/8 or pattern 9.
@@ -180,7 +180,8 @@ What the 4-point case suggests:
    | absent by merging (`host-frames-proof.md`) | – | 2 | 11 |
    | absent by a critical cycle (`critical-frames-proof.md`) | – | 2 | 4 |
    | present by Lemma 2 | 3 | 9 | 21 |
-   | open | 0 | 3 | 89 (2.9%) |
+   | present by the seed theorems (`seed-lemma.md`) | – | 2 | 6 |
+   | open | 0 | 1 | 83 (2.7%) |
 
    Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
 2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.

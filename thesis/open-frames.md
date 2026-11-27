@@ -240,6 +240,8 @@ So two of the three are proved present, and frame 215 is the extreme case. The l
 
 If the conjecture for frame 215 holds, the 4-point classification is complete: 92 classes absent and 12 present.
 
+The two proofs in this note are stated for general frames in `seed-lemma.md` (Theorems A and B there).
+
 ## Reproducing
 
 ```sh

@@ -116,6 +116,14 @@ Let $C_m$ be a central point plus a directed cycle of length $m$ on the other po
 - **Frame 319 is present. Proved.** A partition is built in five stages that use disjoint sets of arrows: a set $T$ that receives an arrow from every point (found with a small second-moment argument for its last few points), then two sets among the points that $T$ misses. All three clusters have about $\log_{1/q}n$ points, so this is the first present frame outside the anchor construction. In simulation every random frame with 48 or more points had a partition.
 - **Frame 221 is present. Proved** for $p<1-1/e$, which includes $p=\tfrac12$. One independent set determines the whole partition. The proof counts independent sets of a size for which everything they force is typical: a given one then works with probability tending to $1$, and such sets exist by the classical second-moment argument for independent sets. In simulation 82% of random frames have a partition at $n=64$ and all 2000 at $n=256$.
 
+### The seed theorems
+
+[seed-lemma.md](thesis/seed-lemma.md) states the idea behind these two proofs in general.
+
+- **A partition is a solution of a system of set equations.** For a set $S$ of points let $Z(S)$ be the set of points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the set of points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every $t$. Since $|Z(S)|$ is typically $n\,q^{|S|}$, this ties the cluster sizes together, and it is the form in which all the later proofs read a frame.
+- **Theorem A (in-seeds)** and **Theorem B (out-seed)** are two sufficient conditions for presence, checkable on the frame. Both start from a *seed* cluster of about $\log_{1/q}n$ points, chosen so that every set it forces has its typical size. Theorem A contains the proof for frame 221, Theorem B the one for 319. **Proved.**
+- They settle 6 of the 89 open five-point frames, so **83 of 3044 remain open**. The note explains why the others are out of reach: they need a forced set to be split, or to have a precise size, or two sets to have the same $Z$ (as in frame 215), or anchors and seeds combined.
+
 ### Frame 215: probably present, in a new way
 
 Frame 215 is the hardest of the three, and we have no proof either way. [frame-215.md](thesis/frame-215.md) contains what is established.
@@ -134,7 +142,7 @@ If this is right, $\chi_{215}$ is not an axiom although it holds in about 95% of
 
 ### Software
 
-[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 68 tests). It contains the 2001 programs and the new ones: `CentralFrames` (classification for any number of points) and `FullSum`, `TruncatedSum`, `HybridSum` (first-moment sums up to $n=10^{100}$) and `Frame215Search`, `OpenFrameSearch` (exact searches and simulation for frames 215, 221 and 319). See [java/README.md](java/README.md).
+[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 73 tests). It contains the 2001 programs and the new ones: `CentralFrames` (classification for any number of points) and `FullSum`, `TruncatedSum`, `HybridSum` (first-moment sums up to $n=10^{100}$) and `Frame215Search`, `OpenFrameSearch` (exact searches and simulation for frames 215, 221 and 319). See [java/README.md](java/README.md).
 
 ## 3. How we got here
 
@@ -151,6 +159,7 @@ If this is right, $\chi_{215}$ is not an axiom although it holds in about 95% of
 11. Settled 311 and 371 by combining "no small cluster without a host" with a cyclic version of the $K_9$ estimate.
 12. For frame 215, found that one cluster determines the others, which allows an exact search. Simulation and an exact expectation point to "present, but only for very large $n$".
 13. Did the same for 221 and 319. Both are plainly present in simulation. 319 could be proved present by a staged construction. For 221 the planned overlap analysis turned out to be unnecessary once the right sets were counted.
+14. Stated the two existence proofs as general theorems. They reach fewer five-point frames than hoped (6 of 89), which shows how much of the general rule is still missing on the "present" side.
 
 ## 4. Retrospective
 
@@ -182,8 +191,8 @@ We think so, with a narrower claim to novelty than we assumed.
 ## 5. Next steps
 
 1. **Frame 215**, the last open 4-point frame. It needs a genuine second-moment computation ([frame-215.md](thesis/frame-215.md)); the shortcut that settled 221 does not apply. With it the 4-point classification would be complete: 92 classes absent, 12 present.
-2. **Generalise the two new existence proofs.** Both rest on the same idea: choose cluster sizes so that everything forced by the first cluster is typical. Stated generally, this should give a second sufficient condition for presence next to the anchor lemma, and settle many of the 89 open 5-point frames.
-3. **A general rule.** Five mechanisms are now known: no small cluster without a host (sparse frames), merging a host into the centre, Poisson products along cycles of absent arrows (critical frames), and for present frames anchors and staged constructions. Iterating them should classify most of the 89 open 5-point frames (80 have a host).
+2. **Extend the seed theorems.** [seed-lemma.md](thesis/seed-lemma.md) lists four things the 83 open five-point frames need: splitting a forced set, forced sets of precise size (a second moment across seeds, which should be routine), two sets with the same $Z$ (as in frame 215), and combining anchors with seeds. The second and fourth look like the next reachable steps.
+3. **A general rule.** Five mechanisms are now known: no small cluster without a host (sparse frames), merging a host into the centre, Poisson products along cycles of absent arrows (critical frames), and for present frames anchors and seeds. The equations $Z(P_t)=\bigcup_{c\in N_t}P_c$ are the natural language for the rule: a frame should be present exactly when they can be solved in typical sizes. Iterating them should classify most of the 83 open 5-point frames.
 4. **More infinite families.** The cycle frames show that minimal absent frames exist at every size $p+1$. Four points give 22, and five points at least 311. Is there a description of all minimal absent frames?
 5. **No-limit frames.** Look for a frame whose partition probability has no limit; the critical frames are the place to look.
 6. **Sharper rates and effective bounds.** Several closed forms only take effect for astronomically large $n$.
