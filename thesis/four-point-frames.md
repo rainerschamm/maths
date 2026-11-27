@@ -94,11 +94,12 @@ It recomputes the smaller classifications recursively, so the same program runs 
 | MERGED (absent) | – | – | 2 |
 | CYCLE (absent) | – | – | 2 |
 | ANCHOR (present) | 1 | 3 | 9 |
-| OPEN | – | – | **3** |
+| STAGED (present) | – | – | 2 |
+| OPEN | – | – | **1** |
 
 The 23 TRANSFER frames have no kernel but map onto pattern 1/8 or pattern 9.
 
-Before the sparse-frame theorem, 25 frames were open: the 18 that are now SPARSE, frames 93 and 107 that are now MERGED, frames 311 and 371 that are now CYCLE, and the 3 that remain (215, 221, 319). The next section records the numerics that were done for all 25, and that led to the theorem.
+Before the sparse-frame theorem, 25 frames were open: the 18 that are now SPARSE, frames 93 and 107 that are now MERGED, frames 311 and 371 that are now CYCLE, frames 221 and 319 that are now proved present (`open-frames.md`), and frame 215, which remains (conjectured present). The next section records the numerics that were done for all 25, and that led to the theorem.
 
 ## Numerics for the 25 frames that were open
 
@@ -161,7 +162,7 @@ by the lemma of `pattern-6-frame-proof.md`. The model alone continues the oscill
 
 To turn this into a proof, two things are needed. First, a rigorous upper bound on the full sum by a constant times $M(n)$ plus negligible terms, which is the usual case analysis. Second, a uniform bound on the inner sum. The inner sum is a sum of Poisson-like terms $\pi(w;t_w)\,e^{t_w-k2^{-w}}$ with $t_w=u_k2^{-w}$, and these are at most $\pi(w;t_w)$ whenever $k\ge u_k$. For $k<u_k$ the kernel factor is already exponentially small.
 
-**(d) 3 frames: growing expectation.** For frames 215 (11 12 13 22 31 32) and 221 (11 13 21 22 31 32), all clusters are small and $E$ grows roughly like $n^{1.9}$. For frame 319 (11 12 13 21 22 23 33), the dominant terms have two large interchangeable clusters ($y_1$ and $y_2$ have identical arrows), and $E$ grows exponentially.
+**(d) 3 frames: growing expectation.** All three turn out to be present or probably present: frames 319 and 221 are proved present (`open-frames.md`); frame 215 is probably present, but with a probability of only a few percent at every size that can be simulated (`frame-215.md`). The remark below that 319 is plausibly absent was wrong. For frames 215 (11 12 13 22 31 32) and 221 (11 13 21 22 31 32), all clusters are small and $E$ grows roughly like $n^{1.9}$. For frame 319 (11 12 13 21 22 23 33), the dominant terms have two large interchangeable clusters ($y_1$ and $y_2$ have identical arrows), and $E$ grows exponentially.
 
 A growing expectation decides nothing, as patterns 3, 7, 12 and 14 showed. In 319 the growth plainly comes from the $2^{\Theta(n)}$ ways of splitting one set between the interchangeable $y_1$ and $y_2$. Any single partition still needs a small dominating set $T$ for $y_3$ (with loops) that has no arrows into $y_1\cup y_2$. And $y_1\cup y_2$ must be non-empty, so it is the common non-successor set of $T$, which has size only about $n\,2^{-|T|}$. This looks like a kernel-type obstruction, so 319 is plausibly *absent*. 215 and 221 need a closer look.
 

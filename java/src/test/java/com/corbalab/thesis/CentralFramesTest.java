@@ -41,7 +41,8 @@ class CentralFramesTest {
         assertEquals(2, c.get(CentralFrames.Status.MERGED));
         assertEquals(2, c.get(CentralFrames.Status.CYCLE));
         assertEquals(9, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(3, c.get(CentralFrames.Status.OPEN));
+        assertEquals(2, c.get(CentralFrames.Status.STAGED));   // frames 221 and 319, open-frames.md
+        assertEquals(1, c.get(CentralFrames.Status.OPEN));     // frame 215
     }
 
     /** critical-frames-proof.md: frames 311 and 371 have a critical cycle; 215, 221 and 319 do not. */
@@ -54,7 +55,7 @@ class CentralFramesTest {
         }
         for (int code : new int[]{215, 221, 319}) {
             assertEquals(-1, CentralFrames.criticalCycle(CentralFrames.frame(4, code)), "code " + code);
-            assertEquals(CentralFrames.Status.OPEN, cl.get(code));
+            assertEquals(code == 215 ? CentralFrames.Status.OPEN : CentralFrames.Status.STAGED, cl.get(code));
         }
         assertFalse(CentralFrames.hasHostFor(CentralFrames.frame(4, 215), 1));
         assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 93), 2));   // y1 hosts y2
@@ -104,12 +105,13 @@ class CentralFramesTest {
     @Test
     void sparseTheoremCoversExactlyTheFastDecayers() {
         Set<Integer> fast = Set.of(20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285, 309);
-        Set<Integer> stillOpen = Set.of(215, 221, 319);
+        Set<Integer> stillOpen = Set.of(215);
         for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(4).entrySet()) {
             if (fast.contains(en.getKey())) assertEquals(CentralFrames.Status.SPARSE, en.getValue(), "code " + en.getKey());
             else if (stillOpen.contains(en.getKey())) assertEquals(CentralFrames.Status.OPEN, en.getValue(), "code " + en.getKey());
             else if (en.getKey() == 93 || en.getKey() == 107) assertEquals(CentralFrames.Status.MERGED, en.getValue(), "code " + en.getKey());
             else if (en.getKey() == 311 || en.getKey() == 371) assertEquals(CentralFrames.Status.CYCLE, en.getValue(), "code " + en.getKey());
+            else if (en.getKey() == 319 || en.getKey() == 221) assertEquals(CentralFrames.Status.STAGED, en.getValue());
             else assertFalse(en.getValue() == CentralFrames.Status.SPARSE || en.getValue() == CentralFrames.Status.OPEN, "code " + en.getKey());
         }
     }

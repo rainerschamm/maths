@@ -26,6 +26,7 @@ import java.util.TreeMap;
  *       Partition absent.
  *   <li>CYCLE: the critical-cycle theorem applies (critical-frames-proof.md). Partition absent.
  *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
+ *   <li>STAGED: present by a separate proof (4-point frames 221 and 319, open-frames.md).
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -37,8 +38,8 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, OPEN;
-    public boolean absent() { return this != ANCHOR && this != OPEN; }
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, ANCHOR, STAGED, OPEN;
+    public boolean absent() { return this != ANCHOR && this != STAGED && this != OPEN; }
   }
 
   /** Frames settled absent by their own proofs: m = 3, patterns 1 (K5) and 9 (K9). */
@@ -332,6 +333,7 @@ public class CentralFrames {
       else if (merged(e) > 0) st = Status.MERGED;
       else if (criticalCycle(e) >= 0) st = Status.CYCLE;
       else if (anchors(e) >= 0) st = Status.ANCHOR;
+      else if (m == 4 && (c == 221 || c == 319)) st = Status.STAGED;
       else st = Status.OPEN;
       out.put(c, st);
     }
