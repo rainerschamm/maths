@@ -187,7 +187,8 @@ What the 4-point case suggests:
    | present by Theorems I, J, K (`eight-frames.md`) | – | – | 8 |
    | absent by Theorems L1 to L3 (`absent-frames.md`) | – | – | 11 |
    | absent by Theorems M and N; present by Theorem H, fifth frame (`remaining-frames.md`) | – | – | 10; 1 |
-   | open | 0 | 0 | 9 (0.3%) |
+   | almost absent (Theorem O) | – | – | 4 |
+   | open | 0 | 0 | 5 (0.2%) |
 
    Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
 2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.

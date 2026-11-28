@@ -28,12 +28,14 @@ Frames are counted up to relabelling of the non-central points.
 | number of frames | 10 | 104 | 3044 |
 | **proved absent** | 7 | 92 | 2964 |
 | **proved present** | 3 | 12 | 71 |
-| open | 0 | 0 | 9 |
+| almost absent (see below) | 0 | 0 | 4 |
+| open | 0 | 0 | 5 |
 | minimal absent frames (independent axioms) | 2 | 22 | 406 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
-- **Five points: 99.7% classified.** Of the 9 open frames, 4 are proved absent at almost all sizes and may have no limiting probability even at $p=\tfrac12$.
+- **Five points: 99.7% classified.** Four more frames are *almost absent*: the probability of a partition tends to $0$ along a set of sizes of density $1$, and they may have no limiting probability even at $p=\tfrac12$. Five are open.
+- **Three categories, not two.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Oscillating frames are proved to exist for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
 - **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence.
 
 "Proved" means there is a written proof in this repository, unreviewed. The table is for $p=\tfrac12$. Two of the twelve four-point present frames are proved for a restricted range of $p$: frame 221 for $p<0.9313$, and frame 215 for $p<0.7485$. Both restrictions are real: for larger $p$ these frames have no limiting probability, and frame 215 is probably absent for $p>0.951$ (see below).
@@ -81,7 +83,7 @@ These are observations on small frames, not theorems.
 | Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [frame-20-proof.md](thesis/frame-20-proof.md) |
 | **Cut-off classes (Theorems L1 to L3)** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it (L1), if the class is cut off from a large cluster that also receives nothing from $S$ (L2), or if two such seeds share one class (L3). Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. L1, L2 for $p=\tfrac12$. | [absent-frames.md](thesis/absent-frames.md) |
 | **Isolated pairs and cut-off chains (Theorems M, N)** | M: two clusters with loops and no arrows between them that share a twice cut-off exception; probability $O(n^{-0.8})$, every $p$. N: a chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ in which $Y$ is cut off from $S$ or $C$; probability at most $3/\log_2n$, $p=\tfrac12$. Ten five-point frames. | [remaining-frames.md](thesis/remaining-frames.md) |
-| **Absent at almost all sizes (Theorem O)** | For four five-point frames the probability of a partition tends to $0$ along a set of sizes of density $1$, while at the other sizes the expected number of configurations grows like $\sqrt{\log n}$. These frames are *not* counted as absent. | [remaining-frames.md](thesis/remaining-frames.md) |
+| **Absent at almost all sizes (Theorem O)** | For four five-point frames the probability of a partition tends to $0$ along a set of sizes of density $1$, while at the other sizes the expected number of configurations grows like $\sqrt{\log n}$. These frames have the status *almost absent* and are not counted as absent. | [remaining-frames.md](thesis/remaining-frames.md) |
 
 ### Presence: frames whose formula is almost surely not valid
 
@@ -144,7 +146,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 ## 6. What is open
 
-1. **The 9 open five-point frames** ([remaining-frames.md](thesis/remaining-frames.md)). *Four* (13111, 14139, 15159, 30077) are absent at almost all sizes; whether the probability of a partition stays away from $0$ at the remaining sizes is the most interesting open question here, since a yes would mean that $\chi_{\mathcal F}$ has no asymptotic probability in the uniform case. *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
+1. **The 4 almost absent and 5 open five-point frames** ([remaining-frames.md](thesis/remaining-frames.md)). *Four* (13111, 14139, 15159, 30077) are almost absent; whether the probability of a partition stays away from $0$ at the remaining sizes is the most interesting open question here, since a yes would mean that $\chi_{\mathcal F}$ has no asymptotic probability in the uniform case. *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
 2. **Frame 15799** should be provable absent by the $K_9$ method with one more factor.
 3. **The other open five-point frames** ([five-point-open.md](thesis/five-point-open.md)): eight more with a cycle of missing arrows, five where a forced set would have to be independent, one chain.
 4. **A general rule.** The conjecture that fits everything so far: a frame is present exactly when the equations $Z(P_t)=\bigcup_{c\in N_t}P_c$ can be solved in typical sizes (allowing a set of precise size to be found by trying many seeds), and absent otherwise, unless its probability has no limit.

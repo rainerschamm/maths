@@ -2,7 +2,25 @@
 
 *Written in November 2026. It is not part of the 2002 thesis and has not been reviewed by anyone else. This note contains no new proofs. It shows the state of the classification of the frames with a central point and up to four other points, and records the patterns that are visible in it.*
 
-A frame with a central point and $m$ other points is determined by the arrows among those $m$ non-central points. It is **absent** if its partitions almost surely do not exist in a random frame (then $\chi_{\mathcal F}$ is almost surely valid), **present** if they almost surely exist, and **open** if neither is proved.
+A frame with a central point and $m$ other points is determined by the arrows among those $m$ non-central points. Let $P_n$ be the probability that a random frame with $n$ points has an $\mathcal F$-partition.
+
+## The categories
+
+| Category | Definition | What it means for $\chi_{\mathcal F}$ |
+|---|---|---|
+| **absent** | $P_n\to0$ | almost surely valid: an axiom candidate for $ML^{as}$ |
+| **present** | $P_n\to1$ | almost surely not valid |
+| **oscillating** | $P_n$ has no limit: $\liminf P_n=0$ and $\limsup P_n=1$ | no asymptotic probability; neither of the above |
+| *almost absent* | $P_n\to0$ along a set of sizes of density $1$; nothing known at the other sizes | a holding label: such a frame is absent or oscillating (or has some other behaviour at the exceptional sizes), and which is not known |
+| *open* | none of these is proved | |
+
+The first three exclude each other, but they are not exhaustive: $P_n$ could also converge to a number strictly between $0$ and $1$, or oscillate between other values. No frame is known to do that.
+
+**Oscillating frames exist, but so far only for $p\ne\tfrac12$.** The cause is arithmetic. A partition needs clusters whose sizes are integers near $\log_{1/q}n$ and whose sizes must hit certain targets within a bounded factor; changing a size by one point changes the target by the factor $1/q$. For some $q$ there are sizes $n$ at which no choice fits, and sizes at which one does (`second-moment-theorem.md`).
+
+**Whether a frame oscillates at $p=\tfrac12$ is open.** The four almost absent frames are the candidates: for them the expected number of configurations tends to $0$ along most sizes and grows like $\sqrt{\log n}$ along the others (Theorem O of `remaining-frames.md`).
+
+The classification below is for $p=\tfrac12$, which is the uniform distribution on frames.
 
 ## The figures
 
@@ -31,6 +49,7 @@ The colours:
 | dark teal | present: second-moment theorems (215, 30207 and seven more) | `frame-215.md`, `second-moment-theorem.md`, `eight-frames.md` |
 | pale teal | present: anchor with an out-seed (Theorem G) | `anchored-frames.md` |
 | lime | present: chain from a seed without a loop (Theorem H) | `anchored-frames.md` |
+| yellow | almost absent (Theorem O) | `remaining-frames.md` |
 | orange | open | `remaining-frames.md` |
 
 The purple, pink and ochre frames are the ones that give **new independent axioms**: they are absent and have no smaller absent image.
@@ -42,7 +61,9 @@ The purple, pink and ochre frames are the ones that give **new independent axiom
 | frames up to relabelling | 10 | 104 | 3044 |
 | absent | 7 | 92 | 2964 |
 | present | 3 | 12 | 71 |
-| open | 0 | 0 | 9 |
+| oscillating | 0 | 0 | 0 |
+| almost absent | 0 | 0 | 4 |
+| open | 0 | 0 | 5 |
 | absent with no smaller absent image | 2 | 22 | 406 |
 
 ## Pattern 1: the number of missing arrows
@@ -62,13 +83,14 @@ Let $f$ be the number of missing arrows among the $m$ non-central points, out of
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | absent | 0 | 1 | 4 | 18 | 67 | 183 | 364 | 513 | 584 | 515 | 373 | 203 | 95 | 32 | 12 |
 | present | 1 | 1 | 5 | 14 | 24 | 18 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| open | 0 | 0 | 0 | 0 | 4 | 2 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| almost absent | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 What this shows:
 
 - **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $8$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
 - **Present frames have fewer missing arrows, but not as few as it first seemed.** The largest $f$ of a frame proved present is $2$, $4$, $7$ for $m=2,3,4$. Before Theorem G of `anchored-frames.md` it was $6$ for $m=4$, and the pattern $2m-2$ suggested itself; frame 5495, with seven missing arrows, ended that.
-- **The open frames sit in between**, at $f=4$ to $7$ for $m=4$.
+- **The frames not yet settled sit in between**: the open ones at $f=4$ and $5$, the almost absent ones at $f=5$ to $7$, for $m=4$.
 
 So $f\ge2m-1$ does not force absence: it fails for $m=4$.
 
@@ -76,12 +98,12 @@ So $f\ge2m-1$ does not force absence: it fails for $m=4$.
 
 A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from the non-central points except the arrow $c\to y$ (`sparse-frames-proof.md`). A point *has a host* if some other point is a host for it.
 
-| Points that have a host | absent | present | open |
+| Points that have a host | absent | present | almost absent or open |
 |---|---|---|---|
 | **four points:** none | 85 | 3 | 0 |
 | one | 7 | 9 | 0 |
-| **five points:** none | 2768 | 7 | 3 |
-| one | 195 | 55 | 6 |
+| **five points:** none | 2768 | 7 | 0 + 3 |
+| one | 195 | 55 | 4 + 2 |
 | two | 1 | 9 | 0 |
 
 - **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
@@ -91,15 +113,15 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 ## Pattern 3: loops
 
-| Non-central points without a loop | absent | present | open |
+| Non-central points without a loop | absent | present | almost absent or open |
 |---|---|---|---|
 | **four points:** 0 | 10 | 6 | 0 |
 | 1 | 30 | 6 | 0 |
 | 2 | 36 | 0 | 0 |
 | 3 | 16 | 0 | 0 |
-| **five points:** 0 | 187 | 29 | 2 |
-| 1 | 710 | 37 | 5 |
-| 2 | 1097 | 5 | 2 |
+| **five points:** 0 | 187 | 29 | 0 + 2 |
+| 1 | 710 | 37 | 2 + 3 |
+| 2 | 1097 | 5 | 2 + 0 |
 | 3 | 752 | 0 | 0 |
 | 4 | 218 | 0 | 0 |
 
@@ -114,13 +136,19 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 None of the three patterns is a theorem as stated. They are observations on the frames with at most five points.
 
-## A second caution: four open frames may have no limit at all
+## Other values of $p$
 
-For frames 13111, 14139, 15159 and 30077 the probability of a partition tends to $0$ along almost all sizes, but the expected number of configurations grows like $\sqrt{\log n}$ along the others (Theorem O of `remaining-frames.md`). They are drawn as open. If the probability does not tend to $0$ at those sizes, "absent or present" is not a complete list of possibilities even for $p=\tfrac12$.
+Most of the proofs hold for every fixed $p$, and then so does the category. Where the range of $p$ is known to matter:
 
-## A caution: all of this is for $p=\tfrac12$
+| Frames | present | oscillating | absent | Where |
+|---|---|---|---|---|
+| 215 and 30207 (frames of type E) | $p<0.7485$ | $0.7486<p<0.9509$ | probably for $p>0.951$ (proved except at one position of $n$) | Theorem E, `second-moment-theorem.md` |
+| 221 | $p<0.9313$ | $p>0.9314$ | never | Theorem F |
+| 30651, 30655 (Theorem A with a seed without a loop that a bulk point misses) | $p<0.9313$ | $p>0.9314$ | never | Theorem A′ |
 
-The classification above is for $p=\tfrac12$. Most of the proofs hold for every $p$, but not all of the answers do: by `second-moment-theorem.md`, frames 215 and 30207 are present for $p<0.7485$, have no limiting probability for $0.7486<p<0.9509$, and are probably absent beyond. Frame 221 is present for $p<0.9313$ and has no limiting probability beyond. So the picture, and with it the set of axioms, can change with $p$.
+For the following results only $p=\tfrac12$ is claimed; their exponents depend on $p$ and the category may change: Theorems H, I and K (present), L1, L2 and N (absent), O (almost absent). Proved for every $p$: the kernel, sparse, merged-host and cycle results, Theorems L3 and M (absent); the anchor construction, Theorems B, C, D, G and J (present).
+
+So the picture above, and with it the set of axioms, belongs to $p=\tfrac12$.
 
 ## Reproducing
 

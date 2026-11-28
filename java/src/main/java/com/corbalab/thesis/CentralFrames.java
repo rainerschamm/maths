@@ -41,6 +41,9 @@ import java.util.TreeMap;
  *       single-point anchor and the rest of the frame is an out-seed frame (Theorem B).
  *   <li>CHAIN: present by Theorem H of anchored-frames.md (5-point frames 16253, 30203, 30653), for
  *       p = 1/2; a seed without a loop whose class has a prescribed size.
+ *   <li>ALMOST_ABSENT: Theorem O of remaining-frames.md (p = 1/2): the probability of a partition
+ *       tends to 0 along a set of sizes of density 1; at the other sizes nothing is known. Not
+ *       counted as absent, so it is not used for TRANSFER.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -52,9 +55,10 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OPEN;
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, ALMOST_ABSENT, OPEN;
     public boolean absent() {
-      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != OPEN;
+      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
+          && this != ALMOST_ABSENT && this != OPEN;
     }
   }
 
@@ -606,6 +610,22 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem O of remaining-frames.md: s has no loop, N(s) = {s, c, y}, every non-central point has
+   * an arrow to c, and c has no arrow to y.
+   */
+  static boolean almostAbsent(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      int ns = missers(e, s);
+      for (int c = 1; c < m; c++)
+        for (int y = 1; y < m; y++)
+          if (c != s && y != s && c != y && ns == (1 << s | 1 << c | 1 << y) && missers(e, c) == 0 && !e[c][y]) return true;
+    }
+    return false;
+  }
+
+  /**
    * Theorem E of second-moment-theorem.md: there are non-central points c, s, t such that the only
    * absent arrows among the non-central points are c -> s, c -> t and the loop at s. (All other
    * non-central points then have all arrows.)
@@ -734,6 +754,7 @@ public class CentralFrames {
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
       else if (chainSeed(e) || chainSeed5(e) || chainSeed15831(e)) st = Status.CHAIN;
       else if (determinedChain(e) || anchorSeed(e)) st = Status.MOMENT;
+      else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
       else st = Status.OPEN;
       out.put(c, st);
     }

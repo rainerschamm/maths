@@ -14,7 +14,7 @@
 | | 40699, 46973 | expected present | **heuristic** |
 | | 30191 | exponent within $0.02$ of zero | **heuristic**; nothing can be said |
 
-Five-point frames after this note: **2964 absent, 71 present, 9 open**.
+Five-point frames after this note: **2964 absent, 71 present, 4 almost absent, 5 open**.
 
 Notation as in `absent-frames.md`: $q=1-p$, $L=\log_{1/q}n$, $a_k=\binom nkq^{k^{2}}$, $U_k=nq^{k}$, $\mu_c=nq^{c}$; given that a $k$-set $S$ is independent, $X=|Z(S)\setminus S|$ is binomial with mean about $U_k$; $N_t$ is the set of non-central points with no arrow to $t$.
 
@@ -182,7 +182,7 @@ Here $\Lambda_n=\{n2^{-i}/L\}$ is the lattice of `second-moment-theorem.md`, and
 
 The largest value grows like $0.18\sqrt L$. So at the sizes where the lattice contains a point very close to $2$, the first moment does not rule out a partition, and it does not show that one exists either. If the probability there stays away from $0$, these four frames have **no limiting probability at $p=\tfrac12$**: the formula $\chi_{\mathcal F}$ would be valid in almost all frames of most sizes, and fail in a positive fraction of the frames of the others. That would be a failure of convergence in the uniform case, which the results so far only showed for other $p$. It is not proved, and settling it needs a second-moment computation at a count that grows only like $\sqrt{\log n}$.
 
-Because of this the four frames are **not** classified as absent. The classifier leaves them open.
+Because of this the four frames are **not** classified as absent. They have their own status, *almost absent* (`CentralFrames.almostAbsent`, status ALMOST_ABSENT), defined in `classification.md`: the probability tends to $0$ along a set of sizes of density $1$. If it also fails to tend to $0$ along the rest, they are *oscillating*.
 
 **Why.** $Y$ is a single point $v$ chosen among the roughly $L$ points of the class, cut off from $C$ and tied to $S$; that costs $n^{-2}$ and gains the factor $L$ from the choice. In Theorem N the point was forced, not chosen, which is the difference between $1/\log n$ and $\sqrt{\log n}$.
 
@@ -205,7 +205,7 @@ The following is the result of going through each frame by hand with Lemma 1. Th
 - Theorems M and N apply to exactly these ten frames among those that were open, and to no frame with at most five points that is classified present (a unit test).
 - None of the ten maps onto a smaller absent frame. Five-point frames now give **406** independent axioms.
 
-The nine frames still open: 13111, 14139, 15159, 30077 (Theorem O); 15799, 29951 (expected absent); 40699, 46973 (expected present); 30191.
+Almost absent: 13111, 14139, 15159, 30077 (Theorem O). Open: 15799, 29951 (expected absent); 40699, 46973 (expected present); 30191.
 
 ## What was learned
 

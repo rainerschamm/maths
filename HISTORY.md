@@ -37,6 +37,8 @@
 
 24. Went through the 20 remaining five-point frames again, this time looking for a sub-configuration that every partition must contain and bounding its expected number, instead of sorting by ways of realising the frame. Ten are absent (Theorems M and N), one more is present (15831, with a forced independent cluster of about $2\log_2\log_2n$ points). For four the first moment itself has no limit (Theorem O): it tends to $0$ along almost all sizes and grows like $\sqrt{\log n}$ along the rest. Nine frames remain open.
 
+25. Introduced a third category, *oscillating* (no limiting probability), next to absent and present, and the holding label *almost absent* for the four frames of Theorem O, which now have their own status in the classifier. `classification.md` defines the categories and lists the ranges of $p$ where they are known to change.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
