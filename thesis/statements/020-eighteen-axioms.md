@@ -1,0 +1,23 @@
+# Corollary 20: Eighteen independent axioms from four points
+
+*Formerly Corollary of sparse-frames-proof.md. Range of $p$: every p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
+
+`CentralFrames` in `java/` checks (S1) and (S2) (method `sparse`). Among the frames up to relabelling:
+
+| Points | Classes | (S1) and (S2) hold | of these, not already absent by kernel or transfer |
+|---|---|---|---|
+| 3 | 10 | 3: patterns 0 ($K_3$), 1 ($K_5$), 2 ($K_4$) | 1: $K_5$ |
+| 4 | 104 | 71 | **18** |
+| 5 | 3044 | 2705 | 361 |
+
+**The 18 four-point frames** are exactly the "fast decayers" of `four-point-frames.md`, found there numerically:
+
+20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285, 309.
+
+Earlier results that are special cases:
+
+- $K_5$ ([Theorem 5](005-k5-absent.md)), with a better rate than the $O((\log n)^3/n)$ proved there.
+- Frame 20 ([Theorem 13](013-frame-20-absent.md)) and frame 98 $=C_3$.
+- [Theorem 14](014-cycle-frames-absent.md): a loopless oriented graph on $m\ge3$ points has at least $m+\binom m2\ge m+1$ absent arrows, and no host, because a host has a loop.
+
+**Corollary 20.** None of the 18 frames has a kernel or maps onto $K_5$ or $K_9$. Since the 3-point classification is complete, none of them has a smaller absent image, so all 18 are minimal absent frames. By [Corollary 12](012-minimal-absent-frames.md) (Proposition 4.4 of Goranko 2020), each $\chi_{\mathcal F}$ is in $ML^{as}\setminus ML^{r}$ and does not follow from $ML^{r}$ together with the formulae of all other frames that are not images of $\mathcal F$.

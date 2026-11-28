@@ -1,110 +1,53 @@
-# Four-point frames with a central point
+# Four-point frames
 
-*Written in November 2026 as a follow-up to section 3.3.6 of `zeroone.md` and to the 3-point proofs in this folder. It is not part of the 2002 thesis and has not been reviewed by anyone else. The classification relies on the 3-point results, which are also unreviewed drafts.*
+*Written in November 2026. It is not part of the 2002 thesis and has not been reviewed by anyone else. This is the second of three documents that follow the work through the frame sizes; it comes after [three-point-frames.md](three-point-frames.md) and before [five-point-frames.md](five-point-frames.md). Statements are numbered globally and each has its own file, with its proof, in [statements/](statements/README.md).*
 
 ## Setting
 
 A 4-point frame with central point $x$ has points $x,y_1,y_2,y_3$. The arrows to and from $x$ are fixed (including the loop at $x$), and the 9 possible arrows among $y_1,y_2,y_3$ are free. That gives $2^9=512$ frames, which fall into **104 classes** up to relabelling $y_1,y_2,y_3$.
 
-In `../java`, `CentralFrames` encodes such a frame as an integer: bit $3(i-1)+(j-1)$ is the arrow $y_i\to y_j$. Each class is listed by its smallest code. In the tables below, a frame is also written by its arrows among the $y$'s: "13 22" means $y_1\to y_3$ and a loop at $y_2$, and nothing else among the $y$'s. For 3-point frames the same encoding gives the "pattern" numbers used so far.
+In `java/`, `CentralFrames` encodes such a frame as an integer: bit $3(i-1)+(j-1)$ is the arrow $y_i\to y_j$. Each class is listed by its smallest code. In the tables below, a frame is also written by its arrows among the $y$'s: "13 22" means $y_1\to y_3$ and a loop at $y_2$, and nothing else among the $y$'s. For 3-point frames the same encoding gives the "pattern" numbers used so far.
 
 As before, $\mathcal F$-partitions are the preimages of onto p-morphisms $\mathcal G\to\mathcal F$ (Definition 3.31). Random frames have $n$ points, with each of the $n^2$ arrows present independently with probability $p$, and $q=1-p$. The numerics use $p=\tfrac12$.
 
-## Two general lemmas
+## The answer
 
-### Lemma 1 (transfer down)
+For $p=\tfrac12$ all 104 classes are settled: **92 are absent and 12 are present**. `CentralFrames` applies the rules in the order of the table and gives each class the first that fits.
 
-*If $\mathcal F$ maps p-morphically onto $\mathcal F'$, and $\mathcal F'$-partitions almost surely do not exist, then $\mathcal F$-partitions almost surely do not exist. Moreover $\chi_{\mathcal F'}\models\chi_{\mathcal F}$.*
-
-*Proof.* If $g:\mathcal G\to\mathcal F$ and $h:\mathcal F\to\mathcal F'$ are onto p-morphisms, so is $h\circ g$. So every frame with an $\mathcal F$-partition also has an $\mathcal F'$-partition, and $P(\mathcal F\text{-partition})\le P(\mathcal F'\text{-partition})\to 0$. The second claim is Theorem 3.34. **Q.E.D.**
-
-Two facts make this easy to use.
-
-- **Images stay central.** If $x$ is central in $\mathcal F$ and $h$ is onto, then $h(x)$ is central in $\mathcal F'$ by the forth condition. So only smaller frames *with a central point* need to be checked.
-- **The kernel result is a special case.** A frame with a central point has a kernel exactly when it maps onto the 2-point frame $F_2$ (`kernel-proof.md`).
-
-The second half of the lemma matters for the axiomatisation programme. **A frame settled by transfer gives no new axiom**, because its $\chi_{\mathcal F}$ already follows from a smaller frame's formula. Conversely, an absent frame with no smaller absent image gives an axiom that is independent of all the others (Corollary 2 of `frame-20-proof.md`).
-
-### Lemma 2 (anchor construction)
-
-This generalises the construction in `existence-proof.md`.
-
-*Let $\mathcal F$ have central point $x$. Suppose there is a set $S$ of non-central points (possibly empty), with complement $B$ ($x\in B$), such that:*
-
-- *(A1) all arrows among the points of $B$ are present in $\mathcal F$ (loops included);*
-- *(A2) for every vector $a\in\{0,1\}^S$ there is a "covering" point $c_a\in B$ with $c_a\to s$ exactly when $a_s=1$, and $s\to c_a$ for every $s\in S$.*
-
-*Then a random frame almost surely has an $\mathcal F$-partition. For $p=\tfrac12$, the probability that it has none is at most*
-
-$$
-(1-2^{-r^{2}})^{\lfloor\sqrt n\rfloor}+4^{r}e^{-c n}+n m\,q^{\,n/(4m4^{r})-1}
-$$
-
-*for large $n$, where $r=|S|$, $m$ is the number of points of $\mathcal F$, and $c>0$ depends only on $r$. For other $p$ the same proof works with $2^{-1}$ replaced by $\min(p,q)$.*
-
-In words: each anchor $s\in S$ becomes a single point $v_s$. Every other point is sorted by its arrows to and from the anchors. Condition (A2) guarantees that every point fits somewhere.
-
-*Proof.* Reveal the random frame $\mathcal G$ in three stages.
-
-**Stage 1 (choose the anchors).** Let $D$ be the first $r\lfloor\sqrt n\rfloor$ points, split into $\lfloor\sqrt n\rfloor$ blocks of $r$ points. Reveal all arrows inside $D$. Take the first block whose induced subframe matches $\mathcal F$ restricted to $S$ under a fixed bijection, loops included, and call its points $v_s$. Each block matches with probability at least $\min(p,q)^{r^2}$. So this fails with probability at most $(1-\min(p,q)^{r^2})^{\lfloor\sqrt n\rfloor}$, which is the first term for $p=\tfrac12$.
-
-**Stage 2 (sort the other points).** Reveal all arrows between anchors and non-anchors. A non-anchor $w$ has the *type* $(a,b)\in\{0,1\}^S\times\{0,1\}^S$, where $a_s=[w\to v_s]$ and $b_s=[v_s\to w]$. Call $w$ *compatible* with $c\in B$ if $a_s=f(c,s)$ and $b_s\le f(s,c)$ for all $s$. The covering point $c_a$ is compatible with every type whose first part is $a$, so every point has at least one compatible cluster. Put $P_s=\{v_s\}$. Within each type, deal the points outside $D$ round-robin to the compatible clusters, and put the points in $D$ into any compatible cluster.
-
-For points outside $D$, the anchor arrows were not revealed in stage 1. So each such point has each type independently with probability at least $\min(p,q)^{2r}$. By Hoeffding's inequality, outside an event of probability at most $4^re^{-cn}$, every type has at least $n\min(p,q)^{2r}/2$ points outside $D$. Then every $P_c$ ($c\in B$) receives at least $n/(4m4^r)$ points outside $D$ (taking $p=\tfrac12$, for large $n$). It also receives at least one point of each type that is compatible with it.
-
-**Stage 3 (all other arrows).** Every requirement of Definition 3.31 now holds by construction, except "every point of $P_c$ has a successor in $P_{c'}$" for $c,c'\in B$:
-
-- *anchor to anchor:* exact by stage 1;
-- *$c\to s$:* $w\in P_c$ has $w\to v_s$ exactly when $f(c,s)=1$, by compatibility;
-- *$s\to c$ forbidden:* compatibility gives $b_s=0$, so there is no arrow;
-- *$s\to c$ required:* $P_c$ contains a point of type $(f(c,\cdot),e_s)$, which is compatible with $c$. That point receives an arrow from $v_s$.
-
-For the remaining requirement, (A1) says it is required for all $c,c'\in B$. A point $w$ needs an arrow to some $z\in P_{c'}\setminus D$ with $z\ne w$. These arrows join two non-anchors, $z\notin D$ and $z\neq w$, so stages 1 and 2 never revealed them. The clusters depend only on stages 1 and 2. So, conditionally, the arrows are independent and
-
-$$
-P(w\text{ has no successor in }P_{c'}\setminus(D\cup\{w\}))\le q^{\,n/(4m4^r)-1}.
-$$
-
-A union bound over the $n$ points and $m$ clusters gives the last term. **Q.E.D.**
-
-**Checks against the 3-point case.** For pattern 15, $S=\emptyset$ and (A2) is trivial. For pattern 10, $S=\{y_1\}$: the covering points are $x$ (for $a=1$) and $y_2$ (for $a=0$). Patterns 5, 11 and 13 work the same way. Lemma 2 reproduces exactly the five "present" 3-point frames and none of the others.
-
-## The classification
-
-`CentralFrames` applies the rules in this order:
-
-1. KERNEL: the frame has a kernel.
-2. TRANSFER: Lemma 1 with an "absent" smaller frame.
-3. BESPOKE: the separate 3-point proofs (patterns 1/8 and 9).
-4. SPARSE: the sparse-frame theorem of `sparse-frames-proof.md` (added after the numerics below were done).
-5. MERGED: Theorem 5 of `host-frames-proof.md` (also added later).
-6. CYCLE: Theorem 1 of `critical-frames-proof.md` (also added later).
-7. ANCHOR: Lemma 2.
-8. OPEN: everything else.
-
-It recomputes the smaller classifications recursively, so the same program runs for 5-point frames. A unit test checks that no frame is classified "absent" and also satisfies Lemma 2.
-
-| | 2 points | 3 points | 4 points |
+| Rule | Status in the classifier | Classes | Statement |
 |---|---|---|---|
-| classes | 2 | 10 | 104 |
-| KERNEL (absent) | 1 | 5 | 47 |
-| TRANSFER (absent, redundant) | – | – | 23 |
-| BESPOKE (absent) | – | 2 | – |
-| SPARSE (absent) | – | – | 18 |
-| MERGED (absent) | – | – | 2 |
-| CYCLE (absent) | – | – | 2 |
-| ANCHOR (present) | 1 | 3 | 9 |
-| SEED (present) | – | – | 2 |
-| MOMENT (present; frame 215) | – | – | 1 |
-| OPEN | – | – | **0** |
+| the frame has a kernel | KERNEL (absent) | 47 | [Theorem 3](statements/003-frames-with-kernel.md) |
+| it maps onto a smaller absent frame | TRANSFER (absent, redundant axiom) | 23 | [Lemma 9](statements/009-transfer-down.md) |
+| sparse-frame theorem | SPARSE (absent) | 18 | [Theorem 17](statements/017-sparse-frames.md) |
+| a merged host | MERGED (absent) | 2 | [Theorem 25](statements/025-merged-hosts.md) |
+| a critical cycle | CYCLE (absent) | 2 | [Theorem 27](statements/027-critical-cycles.md) |
+| anchor construction | ANCHOR (present) | 9 | [Lemma 10](statements/010-anchor-construction.md) |
+| seed theorems | SEED (present) | 2 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md) |
+| second moment for frame 215 | MOMENT (present) | 1 | [Theorem 45](statements/045-frame-215-present.md) |
 
-The 23 TRANSFER frames have no kernel but map onto pattern 1/8 or pattern 9.
+The 23 TRANSFER frames have no kernel but map onto $K_5$ or $K_9$. The 22 frames with status SPARSE, MERGED or CYCLE have no smaller absent image; they are the **new independent axioms** from four points.
 
-Before the sparse-frame theorem, 25 frames were open: the 18 that are now SPARSE, frames 93 and 107 that are now MERGED, frames 311 and 371 that are now CYCLE, frames 221 and 319 that are now proved present (`open-frames.md`), and frame 215, which remains (conjectured present). The next section records the numerics that were done for all 25, and that led to the theorem.
+Two of the present frames are proved for a restricted range of $p$ that includes $\tfrac12$: frame 221 for $p<0.9313$ and frame 215 for $p<0.7485$. For larger $p$ both have no limiting probability; see [five-point-frames.md](five-point-frames.md) and [classification.md](classification.md).
+
+![The 104 four-point frames](four-point-frames.svg)
+
+## Two lemmas that carry over from three points
+
+- [Lemma 9](statements/009-transfer-down.md) (transfer down): a frame that maps p-morphically onto an absent frame is absent, and its formula follows from that of the image. So only frames without an absent image can give new axioms.
+- [Lemma 10](statements/010-anchor-construction.md) (anchor construction): if some points of the frame can be realised as single points, and for every pattern of arrows into those points there is a large cluster to receive the points with that pattern, the frame is present. This generalises [Theorem 8](statements/008-three-point-present.md).
+
+After these two lemmas and the kernel theorem, 25 of the 104 classes were open.
+
+## Which absent frames give new axioms
+
+- [Theorem 11](statements/011-independence-of-axioms.md): the formula of a frame with a central point does not follow from $ML^{r}$ together with the formulae of all frames that are not its images. This is Proposition 4.4 of Goranko (2020), reproved.
+- [Corollary 12](statements/012-minimal-absent-frames.md): so an absent frame gives an axiom independent of the others exactly when it has no smaller absent image. Such frames are called **minimal absent**.
 
 ## Numerics for the 25 frames that were open
 
-Two new programs in `../java` compute the first-moment sum $\sum\Psi_{\mathcal F}$ at $p=\tfrac12$:
+These computations were done before the theorems below and led to them. They are kept because they show what the first-moment sum looks like in each case.
+
+Two new programs in `java/` compute the first-moment sum $\sum\Psi_{\mathcal F}$ at $p=\tfrac12$:
 
 - `FullSum` evaluates all $\binom{n-1}{3}$ cluster-size combinations in log space (practical to $n\approx 3000$). It records the dominant combination $[k_x,k_1,k_2,k_3]$, which shows which clusters are large.
 - `TruncatedSum` is a log-space version of `LargeN`. It keeps the three non-central clusters below $2\log_2 n+20$, which is valid when they are small in the dominant terms, and runs up to $n=10^{100}$.
@@ -127,11 +70,11 @@ Frames with identical rows from $n=10^9$ on are grouped; they share the same dom
 
 Values are $\log_{10}$ of the first-moment sum. The 3-frame groups agree to all printed digits only from about $n=10^9$; at $n=10^3$ they differ in the first decimal, and the value shown is for the first frame listed.
 
-**All 18 are now proved absent** by the sparse-frame theorem in `sparse-frames-proof.md`. (Frame 20 was first proved in `frame-20-proof.md` and frame 98, the directed 3-cycle $C_3$, in `cycle-frames-proof.md`.) They are minimal absent frames, so by Corollary 2 of `frame-20-proof.md` each $\chi_{\mathcal F}$ is a **new axiom**, independent of $ML^r$ and of the formulae of all frames that are not its images. Four of them (20, 21, 28, 29) have no smaller central image at all.
+**All 18 are now proved absent** by the sparse-frame theorem ([Theorem 17](statements/017-sparse-frames.md)). (Frame 20 was first proved in [Theorem 13](statements/013-frame-20-absent.md) and frame 98, the directed 3-cycle $C_3$, in [Theorem 14](statements/014-cycle-frames-absent.md).) They are minimal absent frames, so by [Corollary 12](statements/012-minimal-absent-frames.md) each $\chi_{\mathcal F}$ is a **new axiom**, independent of $ML^r$ and of the formulae of all frames that are not its images. Four of them (20, 21, 28, 29) have no smaller central image at all.
 
-**(b) 2 frames: slow, kernel-like decay.** Both are now **proved absent** in `critical-frames-proof.md`, with rate $(\log n)^{-3/2}$. Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, so a proof would need the Poisson technique of `pattern-6-frame-proof.md`.
+**(b) 2 frames: slow, kernel-like decay.** Both are now **proved absent** in [Theorem 27](statements/027-critical-cycles.md), with rate $(\log n)^{-3/2}$. Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, so a proof would need the Poisson technique of [Theorem 6](statements/006-pattern-6-absent.md).
 
-**(c) 2 frames with a big cluster and a singleton or small set: both decay.** Both are now **proved absent** in `host-frames-proof.md`; the heuristics below are what that proof makes rigorous. In frames 93 (11 13 21 22 31) and 107 (11 12 21 23 31), the dominant terms have $x$ and $y_1$ of linear size, so neither `TruncatedSum` (all $y$-clusters small) nor `FullSum` (too slow beyond $n\approx 3000$) is enough. `HybridSum` lets clusters $0$ and $y_1$ take all sizes and enumerates $y_2,y_3$ up to $2\log_2 n+20$. The sum over $k_1$ is exact for the 2000 values at each end and uses the trapezoid rule around the single interior peak, since the terms are log-concave in $k_1$. It reproduces `FullSum` to 4 decimals at $n=300$ to $4500$ and is reliable to about $n=10^{13}$ in double precision.
+**(c) 2 frames with a big cluster and a singleton or small set: both decay.** Both are now **proved absent** in [Theorem 25](statements/025-merged-hosts.md); the heuristics below are what that proof makes rigorous. In frames 93 (11 13 21 22 31) and 107 (11 12 21 23 31), the dominant terms have $x$ and $y_1$ of linear size, so neither `TruncatedSum` (all $y$-clusters small) nor `FullSum` (too slow beyond $n\approx 3000$) is enough. `HybridSum` lets clusters $0$ and $y_1$ take all sizes and enumerates $y_2,y_3$ up to $2\log_2 n+20$. The sum over $k_1$ is exact for the 2000 values at each end and uses the trapezoid rule around the single interior peak, since the terms are log-concave in $k_1$. It reproduces `FullSum` to 4 decimals at $n=300$ to $4500$ and is reliable to about $n=10^{13}$ in double precision.
 
 | $\log_{10}n$ | 3.5 | 4 | 5 | 6 | 8 | 10 | 11 | 12 | 13 |
 |---|---|---|---|---|---|---|---|---|---|
@@ -153,57 +96,119 @@ $$
 M(n)=\sum_{k}\pi(k;u_k)\;\sum_{w}\frac{(u_k2^{-w})^{w}\,(1-2^{-w})^{k}}{w!} .
 $$
 
-The first factor is the kernel term from `kernel-proof.md`. The inner sum is a second Poisson-type sum one scale down, at "size" $u_k\approx\log n$ instead of $n$. As the table shows, $M(n)$ agrees with the full expectation to 4 decimals. The inner sum stays between $0.1$ and $0.5$ for all $n$ checked, so
+The first factor is the kernel term from [Theorem 1](statements/001-no-kernels.md). The inner sum is a second Poisson-type sum one scale down, at "size" $u_k\approx\log n$ instead of $n$. As the table shows, $M(n)$ agrees with the full expectation to 4 decimals. The inner sum stays between $0.1$ and $0.5$ for all $n$ checked, so
 
 $$
 E[X^n_{107}]\approx M(n)\le C\sum_k\pi(k;u_k)=O\!\left(\frac{1}{\sqrt{\log n}}\right)\longrightarrow 0
 $$
 
-by the lemma of `pattern-6-frame-proof.md`. The model alone continues the oscillation: $\log_{10}M=-3.20$, $-2.04$, $-3.26$ at $n=10^{20}$, $10^{30}$, $10^{50}$. **So frame 107's partitions almost surely do not exist, and frame 107 is another candidate new axiom.**
+by the lemma of [Theorem 6](statements/006-pattern-6-absent.md). The model alone continues the oscillation: $\log_{10}M=-3.20$, $-2.04$, $-3.26$ at $n=10^{20}$, $10^{30}$, $10^{50}$. **So frame 107's partitions almost surely do not exist, and frame 107 is another candidate new axiom.**
 
-To turn this into a proof, two things are needed. First, a rigorous upper bound on the full sum by a constant times $M(n)$ plus negligible terms, which is the usual case analysis. Second, a uniform bound on the inner sum. The inner sum is a sum of Poisson-like terms $\pi(w;t_w)\,e^{t_w-k2^{-w}}$ with $t_w=u_k2^{-w}$, and these are at most $\pi(w;t_w)$ whenever $k\ge u_k$. For $k<u_k$ the kernel factor is already exponentially small.
+**(d) 3 frames: growing expectation.** Frames 215 (arrows 11 12 13 22 31 32), 221 (11 13 21 22 31 32) and 319 (11 12 13 21 22 23 33). For 215 and 221 all clusters are small and the sum grows roughly like $n^{1.9}$; for 319 it grows exponentially. A growing expectation decides nothing, as patterns 3, 7, 12 and 14 showed. All three turned out to be present, each for a different reason (below).
 
-**(d) 3 frames: growing expectation.** All three turn out to be present or probably present: frames 319 and 221 are proved present (`open-frames.md`); frame 215 is present too, proved for $p=\tfrac12$ by a second-moment argument, although only a few percent of the frames of any size that can be simulated have a partition (`frame-215.md`). The remark below that 319 is plausibly absent was wrong. For frames 215 (11 12 13 22 31 32) and 221 (11 13 21 22 31 32), all clusters are small and $E$ grows roughly like $n^{1.9}$. For frame 319 (11 12 13 21 22 23 33), the dominant terms have two large interchangeable clusters ($y_1$ and $y_2$ have identical arrows), and $E$ grows exponentially.
+## Absence
 
-A growing expectation decides nothing, as patterns 3, 7, 12 and 14 showed. In 319 the growth plainly comes from the $2^{\Theta(n)}$ ways of splitting one set between the interchangeable $y_1$ and $y_2$. Any single partition still needs a small dominating set $T$ for $y_3$ (with loops) that has no arrows into $y_1\cup y_2$. And $y_1\cup y_2$ must be non-empty, so it is the common non-successor set of $T$, which has size only about $n\,2^{-|T|}$. This looks like a kernel-type obstruction, so 319 is plausibly *absent*. 215 and 221 need a closer look.
+**Frame 20, the first new axiom.** [Theorem 13](statements/013-frame-20-absent.md): frame 20 (arrows 13 22) is absent, by a direct bound on the expected number of partitions. It is now a case of the sparse-frame theorem.
 
-## Toward a general rule ($m\to m+1$)
+**Cycle frames.** Let $C_m$ be a central point plus a directed cycle through $m$ other points.
 
-What the 4-point case suggests:
+- [Theorem 14](statements/014-cycle-frames-absent.md): $C_m$ is absent for $m\ge3$.
+- [Theorem 15](statements/015-cycle-frame-images.md) determines all p-morphic images of $C_m$.
+- [Corollary 16](statements/016-cycle-axioms.md): for odd primes $m$ the frames $C_m$ are minimal absent, so their formulae are infinitely many independent axioms. (The family $F_n$ of Proposition 4.7 in Goranko 2020 appears not to be independent, since each $F_n$ has a kernel; see the README.)
 
-1. **Recursion handles most frames, but less of them as $m$ grows.** Lemma 1 settles every frame with an absent image (70 of 104 here), and these give no new axioms. So the work at size $m+1$ is only on frames whose every proper central image is "present" or open. Running `CentralFrames 5` (about a second) gives the 5-point picture:
+**Hosts and the sparse-frame theorem.** A non-central point $c$ is a **host** for $y$ if $c$ has no arrow to $y$ and every other arrow between $c$ and the non-central points is present. A point without a host cannot have a small cluster:
 
-   | | 3 points | 4 points | 5 points |
-   |---|---|---|---|
-   | classes | 10 | 104 | 3044 |
-   | absent by kernel, transfer or the 3-point proofs | 7 | 70 | 2558 |
-   | absent by the sparse-frame theorem (incl. its subset version) | – | 18 | 370 |
-   | absent by merging (`host-frames-proof.md`) | – | 2 | 11 |
-   | absent by a critical cycle (`critical-frames-proof.md`) | – | 2 | 4 |
-   | present by Lemma 2 | 3 | 9 | 21 |
-   | present by the seed theorems (`seed-lemma.md`) | – | 2 | 10 |
-   | present by the second-moment theorem (`frame-215.md`, `second-moment-theorem.md`) | – | 1 | 1 |
-   | present by Theorems G and H (`anchored-frames.md`) | – | – | 29 |
-   | present by Theorems I, J, K (`eight-frames.md`) | – | – | 8 |
-   | absent by Theorems L1 to L3 (`absent-frames.md`) | – | – | 11 |
-   | absent by Theorems M and N; present by Theorem H, fifth frame (`remaining-frames.md`) | – | – | 10; 1 |
-   | almost absent (Theorem O) | – | – | 4 |
-   | open | 0 | 0 | 5 (0.2%) |
+- [Lemma 18](statements/018-no-small-clusters.md): outside an event of negligible probability, in every partition the cluster of a point without a host has at least $k_0=\lceil\lambda L\rceil$ points, $\lambda=\frac{2m+1}{2m+2}$.
+- [Lemma 19](statements/019-not-all-large.md): with more missing arrows than points, not all clusters can be that large.
+- [Theorem 17](statements/017-sparse-frames.md) (the sparse-frame theorem): a frame with more than $m$ missing arrows among its $m$ non-central points and no host is absent. The bound is on the *probability* of a partition; the expected number can still grow.
+- [Corollary 20](statements/020-eighteen-axioms.md): this settles the 18 "fast decayers" of the numerics, and all 18 are minimal absent.
 
-   Before the sparse-frame theorem the open counts were 25 and 1127 (37%). One general statement removed nine tenths of the open cases, which case-by-case proofs could not have done. What is left are frames with a host and the critical frames (see `sparse-frames-proof.md`).
-2. **Clusters are small or big.** In every dominant term above, each cluster has either $O(\log n)$ points or a linear number. A forbidden arrow can never join two big clusters, and a big cluster can never lack its loop. In this language, Lemma 2 is the case where every small cluster is a single point and all big clusters are complete among themselves.
-3. **A plausible dichotomy to aim for.** Partitions are almost surely present exactly when some "small/big" labelling of the points of $\mathcal F$ is realisable by points definable from finitely many anchors. They are almost surely absent when every labelling forces some small cluster to be a kernel-like set, meaning independent or loopless and dominating a big set, with extra constraints that cost more than the $\binom{n}{k}$ choices gain. Frame 107 shows that the obstruction can be nested: a kernel at scale $n$ containing a kernel at scale $\log n$, which costs a second Poisson factor. Frames 93 and 319 are further test cases: they mix a big cluster, a singleton and a kernel-like cluster.
+**Merging the host into the centre.** Frames 93 and 107 have a host.
 
-A rule of this kind would, if true, classify all finite frames with a central point by a finite check on $\mathcal F$, and also characterise which $\chi_{\mathcal F}$ are almost surely valid. Point 3 is a guess, not a theorem. It is also incomplete as stated: Le Bars (LICS 2002) gave a modal formula with no asymptotic probability, so a third case, "no limit", has to be allowed. A frame whose expected number of partitions oscillates at constant order, instead of decaying like the kernel count, would be a candidate.
+- [Lemma 21](statements/021-merging-clusters.md): unions of clusters inherit some of the conditions of a partition.
+- [Proposition 22](statements/022-pairs-of-sets.md): three kinds of pairs of sets almost surely do not exist. Two are what the proofs for $K_5$ and $K_9$ really show; the third is [Theorem 23](statements/023-nested-kernels.md), *nested kernels* (a kernel inside the set that another kernel fails to dominate), which needs [Lemma 24](statements/024-inner-sum.md).
+- [Theorem 25](statements/025-merged-hosts.md): a frame in which two sets of points form such a pair is absent. [Corollary 26](statements/026-frames-93-107.md): frames 93 and 107 are minimal absent.
+
+**Critical cycles.** Frames 311 and 371 have exactly as many missing arrows as points, arranged in a cycle.
+
+- [Theorem 27](statements/027-critical-cycles.md): such frames are absent, with probability $O((\log n)^{-3/2})$. The count is of the same critical kind as for $K_9$: polynomial factors decide.
+- [Corollary 28](statements/028-frames-311-371.md): frames 311 and 371 are minimal absent.
+
+## Presence
+
+After the absence results three frames were open: 215, 221 and 319, the ones with a growing first-moment sum.
+
+**Frame 221.** [Lemma 31](statements/031-frame-221-partitions.md) describes its partitions: one independent set $S$ determines everything. [Theorem 32](statements/032-frame-221-present.md): frame 221 is present for $p<1-1/e$, because an independent set of the right size exists ([Lemma 33](statements/033-independent-sets-exist.md)) and a given one works with probability near $1$ ([Lemma 34](statements/034-frame-221-given-set.md)). The restriction on $p$ is relaxed to $p<0.9313$ in [Theorem 55](statements/055-frame-221-every-p.md).
+
+**Frame 319.** [Lemma 35](statements/035-frame-319-partitions.md) describes its partitions. [Theorem 36](statements/036-frame-319-present.md): frame 319 is present for every $p$, by a construction in five stages. The one stage that is more than a union bound is [Lemma 37](statements/037-covering.md), which finds a few points that cover a small set; it is reused in [Theorem 58](statements/058-anchored-out-seed.md) and [Theorem 61](statements/061-frame-40703-present.md).
+
+**The seed theorems.** The two proofs are stated for general frames.
+
+- [Lemma 38](statements/038-set-equations.md): a cover is a partition exactly when $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every point $t$ of the frame. Here $Z(X)$ is the set of points that send no arrow into $X$ and $N_t$ the set of points of the frame with no arrow to $t$. All later arguments read a frame through these equations.
+- [Theorem 39](statements/039-in-seeds.md) (in-seeds, with the construction in [Lemma 40](statements/040-in-seeds-construction.md)), [Theorem 41](statements/041-out-seed.md) (an out-seed), [Theorem 42](statements/042-forests.md) (forests, with [Lemma 43](statements/043-forests-construction.md)) and [Theorem 44](statements/044-precise-link.md) (one link of precise size).
+
+`CentralFrames.seed` checks the hypotheses of the four theorems; the classifier applies them after the anchor construction (status SEED).
+
+| Points | Classes satisfying A, B, C or D | of these, not already present by anchors |
+|---|---|---|
+| 3 | 3 | 0 |
+| 4 | 8 | 2: frames 221 (A) and 319 (B) |
+| 5 | 19 | 10 |
+
+- For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 70.
+- No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
+
+**Frame 215.** Frame 215 has no host and only three missing arrows, so none of the theorems above applies.
+
+- [Lemma 29](statements/029-frame-215-determined.md): a 215-partition is determined by one independent set, called *suitable*.
+- [Proposition 30](statements/030-frame-215-expectation.md): the exact expected number $E[Y_n]$ of suitable sets. It is below $1$ up to about $n=2^{18}$ and then grows without bound.
+
+| Statement | Status |
+|---|---|
+| A frame has a 215-partition iff it has a *suitable* independent set ([Lemma 29](statements/029-frame-215-determined.md)) | **proved**; also checked against brute force on 3000 random frames |
+| The expected number $E[Y_n]$ of suitable sets is given by an explicit sum ([Proposition 30](statements/030-frame-215-expectation.md)) | **proved** |
+| $P(\text{a 215-partition exists})\le E[Y_n]$. For $p=\tfrac12$ the sum is at most $0.06$ at $n=2^{5},\dots,2^{10}$ and $0.25$ at $n=2^{16}$ | **proved** (the numbers are computed from the sum, at powers of 2) |
+| In simulation, $P(\text{partition})$ agrees with $E[Y_n]$: about $2$–$5\%$ for $n=16,\dots,1024$ | **simulation**, 1500–2000 frames per size (60 frames at $n=2048$: 6 with a partition) |
+| $E[Y_n]\to\infty$, roughly like $n^{0.7}$ to $n$ divided by a power of $\log n$ | **computed** up to $n=2^{100}$, with a heuristic derivation |
+| Frame 215 is present for $p=\tfrac12$: $P(\text{partition})\to1$ ([Theorem 45](statements/045-frame-215-present.md)) | **proved**, by a second-moment argument |
+
+So frame 215 is **present**, but in a way no other frame so far is. At $n=1000$ about one random frame in twenty has a 215-partition. The probability should pass $\tfrac12$ only around $n\approx2^{18}$ and approach $1$ beyond $n\approx2^{25}$. No simulation can reach those sizes.
+
+- [Theorem 45](statements/045-frame-215-present.md): for $p=\tfrac12$ frame 215 is present. The proof is a second moment for the number of suitable sets of prescribed sizes: [Lemma 46](statements/046-frame-215-first-moment.md) (the expected number tends to infinity), [Lemma 47](statements/047-pairs-of-independent-sets.md) (pairs of independent sets), [Lemma 48](statements/048-frame-215-few-common.md) (two sets that share few points) and [Lemma 49](statements/049-frame-215-many-common.md) (two sets that share many points).
+
+| | 215 | 221 | 319 |
+|---|---|---|---|
+| absent arrows among $y_1,y_2,y_3$ | 3 | 3 | 2 |
+| host | no | yes | no |
+| cluster of $y_3$ | independent, nearly maximal | independent, nearly maximal | receives arrows from all |
+| expected number of reduced configurations | $\to\infty$ slowly, below $1$ up to $n\approx2^{18}$ | $\approx n^{1.9}$ | super-polynomial |
+| is there a regime where a fixed candidate works with probability near $1$? | no | yes | yes |
+| seen in simulation | rarely | from $n\approx100$ always | from $n\approx48$ always |
+| proof of presence | second moment ([Theorem 45](statements/045-frame-215-present.md), $p=\tfrac12$) | **[Theorem 32](statements/032-frame-221-present.md)** ($p<1-1/e$) | **[Theorem 36](statements/036-frame-319-present.md)** |
+
+So all three are present, and frame 215 is the extreme case. The last row of the table is the real difference. For 221 and 319 one can choose the sizes so that everything forced by the first cluster is typical, and then existence follows from a simple count. For frame 215 this is impossible: its cluster $P_2$ must receive an arrow from every point, which needs about $L$ points, and at the same time miss at least $L$ points, which needs fewer than $L-\log_{1/q}L$. Any partition has to pay for this with an event whose probability is a negative power of $n$, and that is why its second moment is genuinely harder ([Theorem 45](statements/045-frame-215-present.md)).
+
+## What four points showed
+
+- **The four-point classification is complete for $p=\tfrac12$**: 92 frames absent, 12 present (two of them with a restriction on $p$ that includes $p=\tfrac12$: frame 221 for $p<0.9313$ and this one for $p<0.7485$, see [Theorem 52](statements/052-type-e.md)).
+- **A new kind of present frame.** The nine present 4-point frames found first all come from the anchor construction, with clusters that are single points or large. In frame 215 all three clusters have about $\log_2n$ points, and no choice of sizes makes the forced sets typical: every suitable set pays for an event of probability $n^{-c}$.
+- **Numerics can mislead in both directions.** Patterns 3, 7, 12 and 14 have a growing first-moment sum and are absent. Frame 215 has a growing first-moment sum for a reason that says little about existence, a probability of a few percent at every size that can be simulated, and is nevertheless present.
+- **The right count.** The useful quantity is not the number of partitions but the number of configurations after everything forced has been removed: here the good sets.
+- **The method should carry over.** The 55 open five-point frames in which a point misses two others have the same difficulty. The scheme of this proof (count the seed sets, bound pairs with few common points crudely, dispose of the rest by counting) does not depend on the particular frame.
+- **The answer depends on $p$**, and for some $p$ there is none ([Theorem 52](statements/052-type-e.md)).
+- **The axioms.** For $p=\tfrac12$, $\chi_{215}$ is not an axiom of $ML^{as}$, although it is valid in about $95\%$ of all frames with $1000$ points.
 
 ## Reproducing
 
 ```sh
-cd ../java
-./mvnw -q compile
+cd java && ./mvnw -q compile
 java -cp target/classes com.corbalab.thesis.CentralFrames 4             # classification
-java -cp target/classes com.corbalab.thesis.FullSum open 50 200 800     # all SPARSE/MERGED/CYCLE/ANCHOR/OPEN frames, full sums (minutes)
-java -cp target/classes com.corbalab.thesis.FullSum frame 4 93 400 1600
+java -cp target/classes com.corbalab.thesis.CentralFrames 4 all         # every class with its status
+java -cp target/classes com.corbalab.thesis.FullSum open 50 200 800     # full first-moment sums (minutes)
 java -cp target/classes com.corbalab.thesis.TruncatedSum 4 20 3 6 12 30 # log10 E for n = 10^3, 10^6, ...
-java -cp target/classes com.corbalab.thesis.HybridSum 4 107 1 4 6 8 10 13  # clusters 0 and y1 big
+java -cp target/classes com.corbalab.thesis.HybridSum 4 107 1 4 6 8 10 13
+java -cp target/classes com.corbalab.thesis.OpenFrameSearch 221 128 500 # simulation for frame 221
+python3 ../thesis/scripts/frame215_expected.py                          # E[Y_n] for frame 215
+python3 ../thesis/scripts/frames_overview_svg.py 4 /tmp/classes4.txt ../thesis/four-point-frames.svg
 ```

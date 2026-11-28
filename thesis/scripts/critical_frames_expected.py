@@ -1,8 +1,8 @@
-"""Exact expected counts (p = 1/2) for the frames of remaining-frames.md.
+"""Exact expected counts (p = 1/2) for the frames of thesis/five-point-frames.md.
 
-EA: Theorem N (e.g. 15739): S independent, C = Z(S)-S, Y = Z(C), no arrows S -> Y, every point of C sends into Y.
-EB: Theorem O (e.g. 14139): S independent, Z(S)-S = C + Y, no arrows between Y and S, none from C to Y, C receives an arrow from every point.
-E15831: the fifth frame of Theorem H.
+EA: Theorem 70 (e.g. 15739): S independent, C = Z(S)-S, Y = Z(C), no arrows S -> Y, every point of C sends into Y.
+EB: Theorem 71 (e.g. 14139): S independent, Z(S)-S = C + Y, no arrows between Y and S, none from C to Y, C receives an arrow from every point.
+E15831: the fifth frame of Theorem 59.
 """
 import math
 l2=math.log(2)
@@ -44,10 +44,10 @@ def E15831(L):
             t.append(ak+b+lse(ys))
     return lse(t)
 if __name__=="__main__":
-    print("Theorem N (class A, e.g. 15739): largest expected number over a period, times L")
+    print("Theorem 70 (class A, e.g. 15739): largest expected number over a period, times L")
     for L0 in (20,40,80,160,320,640):
         v=max(EA(L0+s/20) for s in range(20)); print(f"  L~{L0}: max E = {math.exp(v):.4g}   L*E = {L0*math.exp(v):.3f}")
-    print("Theorem O (class B, e.g. 14139): largest and smallest expected number over a period")
+    print("Theorem 71 (class B, e.g. 14139): largest and smallest expected number over a period")
     for L0 in (20,40,80,160,320,640):
         vs=[(EB(L0+s/40),L0+s/40) for s in range(40)]; mx=max(vs); mn=min(vs)
         print(f"  L~{L0}: max E = {math.exp(mx[0]):.4g} at L={mx[1]:.3f} (max/sqrt(L) = {math.exp(mx[0])/math.sqrt(L0):.3f});  min E = {math.exp(mn[0]):.3g} at L={mn[1]:.3f}")

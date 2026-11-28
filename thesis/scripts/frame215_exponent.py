@@ -1,4 +1,4 @@
-"""Frame 215 and its family (second-moment-theorem.md) for general p: the exponent and the exact
+"""Frame 215 and its family (Theorem 52) for general p: the exponent and the exact
 expected number of suitable sets.
 
 Part 1. For q = 1 - p the exponent at position theta is
@@ -6,7 +6,7 @@ Part 1. For q = 1 - p the exponent at position theta is
     Phi1(g) = 2 + 2 ln g - g,   G(b) = 1 + ln b - 2b for b <= 1 and -b for b >= 1.
 Prints its smallest and largest value over all positions, and the two thresholds.
 
-Part 2. ln E[Y_n] from the exact sum of Proposition 2 of frame-215.md, n = q^-L for real L, over
+Part 2. ln E[Y_n] from the exact sum of Proposition 30, n = q^-L for real L, over
 one period of L. E[Y_n] is an upper bound for the probability that a partition exists.
 
 Usage: python3 frame215_exponent.py            (both parts, a few minutes)

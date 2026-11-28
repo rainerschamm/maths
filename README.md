@@ -73,35 +73,34 @@ These are observations on small frames, not theorems.
 
 | Result | Statement in brief | Where |
 |---|---|---|
-| Kernels | A random frame has a kernel with probability $O(1/\sqrt{\log n})$; so every frame with a kernel is absent. Re-proves Le Bars's theorem, with a rate, for all $p$. | [kernel-proof.md](thesis/kernel-proof.md) |
-| $K_5$, $K_6$, $K_9$ | First-moment proofs with rates $(\log n)^3/n$, $1/\log n$, $1/\log n$. $K_5$ and $K_9$ have no kernel. | [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-6-frame-proof.md](thesis/pattern-6-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md) |
-| Transfer | If $\mathcal F$ maps onto an absent frame, $\mathcal F$ is absent and its formula is redundant. | [four-point-frames.md](thesis/four-point-frames.md) |
-| **Sparse-frame theorem** | If some set of points without hosts has more missing arrows among them than points, the frame is absent, with probability at most $e^{-c(\log n)^2}$. The most general absence result: it settles 18 four-point and 370 five-point frames. | [sparse-frames-proof.md](thesis/sparse-frames-proof.md) |
-| Hosts merged into the centre | Frames 93 and 107. The second needs a "nested kernel" count of order $1/\sqrt{\log n}$. | [host-frames-proof.md](thesis/host-frames-proof.md) |
-| Critical cycles | Frames 311 and 371, with probability $O((\log n)^{-3/2})$. | [critical-frames-proof.md](thesis/critical-frames-proof.md) |
-| **Cycle frames** | A central point plus a directed cycle of length $m\ge3$ is absent. Its images are determined exactly, so for odd primes $p$ the formulae $\chi_{C_p}$ are **infinitely many axioms, none of which follows from the others**. | [cycle-frames-proof.md](thesis/cycle-frames-proof.md) |
-| Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [frame-20-proof.md](thesis/frame-20-proof.md) |
-| **Cut-off classes (Theorems L1 to L3)** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it (L1), if the class is cut off from a large cluster that also receives nothing from $S$ (L2), or if two such seeds share one class (L3). Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. L1, L2 for $p=\tfrac12$. | [absent-frames.md](thesis/absent-frames.md) |
-| **Isolated pairs and cut-off chains (Theorems M, N)** | M: two clusters with loops and no arrows between them that share a twice cut-off exception; probability $O(n^{-0.8})$, every $p$. N: a chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ in which $Y$ is cut off from $S$ or $C$; probability at most $3/\log_2n$, $p=\tfrac12$. Ten five-point frames. | [remaining-frames.md](thesis/remaining-frames.md) |
-| **Absent at almost all sizes (Theorem O)** | For four five-point frames the probability of a partition tends to $0$ along a set of sizes of density $1$, while at the other sizes the expected number of configurations grows like $\sqrt{\log n}$. These frames have the status *almost absent* and are not counted as absent. | [remaining-frames.md](thesis/remaining-frames.md) |
+| Kernels | A random frame has a kernel with probability $O(1/\sqrt{\log n})$; so every frame with a kernel is absent. Re-proves Le Bars's theorem, with a rate, for all $p$. | [Theorem 1](thesis/statements/001-no-kernels.md), [Theorem 3](thesis/statements/003-frames-with-kernel.md) |
+| $K_5$, $K_6$, $K_9$ | First-moment proofs with rates $(\log n)^3/n$, $1/\log n$, $1/\log n$. $K_5$ and $K_9$ have no kernel. | [Theorem 5](thesis/statements/005-k5-absent.md), [Theorem 6](thesis/statements/006-pattern-6-absent.md), [Theorem 7](thesis/statements/007-k9-absent.md) |
+| Transfer | If $\mathcal F$ maps onto an absent frame, $\mathcal F$ is absent and its formula is redundant. | [Lemma 9](thesis/statements/009-transfer-down.md) |
+| **Sparse-frame theorem** | If some set of points without hosts has more missing arrows among them than points, the frame is absent, with probability at most $e^{-c(\log n)^2}$. The most general absence result: it settles 18 four-point and 370 five-point frames. | [Theorem 17](thesis/statements/017-sparse-frames.md), [Theorem 50](thesis/statements/050-sparse-subset.md) |
+| Hosts merged into the centre | Frames 93 and 107. The second needs a "nested kernel" count of order $1/\sqrt{\log n}$. | [Theorem 25](thesis/statements/025-merged-hosts.md) |
+| Critical cycles | Frames 311 and 371, with probability $O((\log n)^{-3/2})$. | [Theorem 27](thesis/statements/027-critical-cycles.md) |
+| **Cycle frames** | A central point plus a directed cycle of length $m\ge3$ is absent. Its images are determined exactly, so for odd primes $p$ the formulae $\chi_{C_p}$ are **infinitely many axioms, none of which follows from the others**. | [Theorem 14](thesis/statements/014-cycle-frames-absent.md), [Corollary 16](thesis/statements/016-cycle-axioms.md) |
+| Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [Theorem 13](thesis/statements/013-frame-20-absent.md) |
+| **Cut-off classes** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it, if the class is cut off from a large cluster that also receives nothing from $S$, or if two such seeds share one class. Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. The first two for $p=\tfrac12$. | [Theorem 66](thesis/statements/066-cut-off-piece.md), [Theorem 67](thesis/statements/067-cut-off-cluster.md), [Theorem 68](thesis/statements/068-two-seeds-one-class.md) |
+| **Isolated pairs and cut-off chains** | Two clusters with loops and no arrows between them that share a twice cut-off exception: probability $O(n^{-0.8})$, every $p$. A chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ in which $Y$ is cut off from $S$ or $C$: probability at most $3/\log_2n$, $p=\tfrac12$. Ten five-point frames. | [Theorem 69](thesis/statements/069-isolated-pair.md), [Theorem 70](thesis/statements/070-cut-off-chain.md) |
+| **Absent at almost all sizes** | For four five-point frames the probability of a partition tends to $0$ along a set of sizes of density $1$, while at the other sizes the expected number of configurations grows like $\sqrt{\log n}$. These frames have the status *almost absent* and are not counted as absent. | [Theorem 71](thesis/statements/071-almost-absent.md) |
 
 ### Presence: frames whose formula is almost surely not valid
 
 | Result | Statement in brief | Where |
 |---|---|---|
-| Three points | Patterns 5, 10, 11, 13, 15 are present, by an explicit partition. | [existence-proof.md](thesis/existence-proof.md) |
-| Anchor construction | A sufficient condition: some points are realised by single "anchor" points and the others sorted by their arrows to the anchors. | [four-point-frames.md](thesis/four-point-frames.md), Lemma 2 |
-| Frames 319 and 221 | Present. In 319 all clusters have about $\log n$ points; these are the first present frames outside the anchor construction. | [open-frames.md](thesis/open-frames.md) |
-| **Frame 215** | Present, for $p=\tfrac12$. A partition is determined by one independent set of nearly maximal size; the proof is a second-moment argument over such sets. In simulation only 2–10% of frames with $n\le2048$ have a partition; the probability passes $\tfrac12$ near $n=2^{18}$. | [frame-215.md](thesis/frame-215.md) |
-| **Second-moment theorem (Theorem E)** | Frame 215 with any number of further points that have all arrows, for every $p$. The exponent $\Psi(n)$ of the expected number of configurations is explicit and depends on $p$ and on the arithmetic position of $n$. **Present** for $p<0.7485$; **no limiting probability** for $0.7486<p<0.9509$ (the probability of a partition comes arbitrarily close to both $0$ and $1$); probably absent for larger $p$. Settles the five-point frame 30207 at $p=\tfrac12$. **Theorem F** does the same for frame 221: present for $p<0.9313$ (the earlier proof needed $p<1-1/e\approx0.632$), no limiting probability beyond. **Theorem A′** extends this to all frames of Theorem A with that condition (at five points: 30651 and 30655). | [second-moment-theorem.md](thesis/second-moment-theorem.md) |
-| **Anchored out-seeds (Theorem G)** | If a point has a host and the rest of the frame is an out-seed frame (Theorem B), the frame is present, for every $p$ and whatever the other arrows of that point are. The hosted point becomes a single-point cluster and the out-seed is built on the prescribed side of it. Settles 26 five-point frames, among them one with seven missing arrows. | [anchored-frames.md](thesis/anchored-frames.md) |
-| **Three chains (Theorem H)** | Frames 16253, 30203, 30653 are present for $p=\tfrac12$: a seed without a loop whose class has a prescribed size, after which everything is typical. | [anchored-frames.md](thesis/anchored-frames.md) |
-| **Theorems I, J, K** | Eight more five-point frames. J: frame 40703, the out-seed construction applied twice, every $p$. K: frames 30639 and 16239, a second moment as for frame 215. I: five frames with a single-point anchor and a seed without a loop, a second moment over pairs (anchor, seed). K and I for $p=\tfrac12$. | [eight-frames.md](thesis/eight-frames.md) |
-| **Theorem H, fifth frame** | Frame 15831 is present ($p=\tfrac12$), with a forced independent cluster of about $2\log_2\log_2n$ points. | [remaining-frames.md](thesis/remaining-frames.md) |
-| **Theorem H, fourth frame** | Frame 30139 is present ($p=\tfrac12$). It had been expected to be absent; it is realised with a cluster of about $0.45\log_2n$ points, a possibility the earlier sorting had not examined. | [absent-frames.md](thesis/absent-frames.md) |
-| **Seed theorems A to D** | General sufficient conditions built on *seed* clusters of about $\log n$ points, chosen so that every set they force has its typical size. D handles one forced set of precise size by trying many disjoint seeds. | [seed-lemma.md](thesis/seed-lemma.md) |
+| Three points | Patterns 5, 10, 11, 13, 15 are present, by an explicit partition. | [Theorem 8](thesis/statements/008-three-point-present.md) |
+| Anchor construction | A sufficient condition: some points are realised by single "anchor" points and the others sorted by their arrows to the anchors. | [Lemma 10](thesis/statements/010-anchor-construction.md) |
+| Frames 319 and 221 | Present. In 319 all clusters have about $\log n$ points; these are the first present frames outside the anchor construction. | [Theorem 36](thesis/statements/036-frame-319-present.md), [Theorem 32](thesis/statements/032-frame-221-present.md) |
+| **Frame 215** | Present, for $p=\tfrac12$. A partition is determined by one independent set of nearly maximal size; the proof is a second-moment argument over such sets. In simulation only 2–10% of frames with $n\le2048$ have a partition; the probability passes $\tfrac12$ near $n=2^{18}$. | [Theorem 45](thesis/statements/045-frame-215-present.md) |
+| **Frames of type E: an exponent decides** | Frame 215 with any number of further points that have all arrows, for every $p$. The exponent $\Psi(n)$ of the expected number of configurations is explicit and depends on $p$ and on the arithmetic position of $n$. **Present** for $p<0.7485$; **oscillating** for $0.7486<p<0.9509$ (the probability of a partition comes arbitrarily close to both $0$ and $1$); probably absent for larger $p$. Settles the five-point frame 30207 at $p=\tfrac12$. | [Theorem 52](thesis/statements/052-type-e.md) |
+| **Frame 221 and in-seeds for every $p$** | Present for $p<0.9313$ (the first proof needed $p<1-1/e\approx0.632$), oscillating beyond. The same for the frames of the in-seed theorem that carried that condition (at five points: 30651 and 30655). | [Theorem 55](thesis/statements/055-frame-221-every-p.md), [Theorem 57](thesis/statements/057-in-seeds-every-p.md) |
+| **An anchor with an out-seed** | If a point has a host and the rest of the frame is an out-seed frame, the frame is present, for every $p$ and whatever the other arrows of that point are. The hosted point becomes a single-point cluster and the out-seed is built on the prescribed side of it. Settles 26 five-point frames, among them one with seven missing arrows. | [Theorem 58](thesis/statements/058-anchored-out-seed.md) |
+| **Five chains** | Frames 16253, 30203, 30653, 30139 and 15831 are present for $p=\tfrac12$: a seed without a loop whose class has a prescribed size, after which everything is typical. 30139 had been expected to be absent; it uses a class of about $0.45\log_2n$ points. 15831 has a forced independent cluster of about $2\log_2\log_2n$ points. | [Theorem 59](thesis/statements/059-chains.md) |
+| **Eight more five-point frames** | Frame 40703: the out-seed construction applied twice, every $p$. Frames 30639 and 16239: a second moment as for frame 215. Five frames with a single-point anchor and a seed without a loop: a second moment over pairs (anchor, seed). The last two for $p=\tfrac12$. | [Theorem 61](thesis/statements/061-frame-40703-present.md), [Theorem 62](thesis/statements/062-frames-30639-16239-present.md), [Theorem 64](thesis/statements/064-anchor-with-seed.md) |
+| **Seed theorems** | General sufficient conditions built on *seed* clusters of about $\log n$ points, chosen so that every set they force has its typical size: in-seeds, an out-seed, forests, and one forced set of precise size (found by trying many disjoint seeds). | [Theorem 39](thesis/statements/039-in-seeds.md), [Theorem 41](thesis/statements/041-out-seed.md), [Theorem 42](thesis/statements/042-forests.md), [Theorem 44](thesis/statements/044-precise-link.md) |
 
-A useful reformulation from [seed-lemma.md](thesis/seed-lemma.md): for a set $S$ of points let $Z(S)$ be the points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when
+A useful reformulation ([Lemma 38](thesis/statements/038-set-equations.md)): for a set $S$ of points let $Z(S)$ be the points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when
 
 $$
 Z(P_t)=\bigcup_{c\in N_t}P_c\qquad\text{for every }t .
@@ -113,8 +112,8 @@ Since $|Z(S)|$ is typically $n\,q^{|S|}$, this ties the cluster sizes together. 
 
 | Claim | Evidence | Where |
 |---|---|---|
-| Frame 15799 (five points) is absent. | The expected number of partitions, computed exactly up to $n=2^{263}$, is about $0.1/(\log_2n)^2$. | [five-point-open.md](thesis/five-point-open.md) |
-| Rates and sharpness | Tables comparing every bound with exact sums. | in each note |
+| Frame 15799 (five points) is absent. | The expected number of partitions, computed exactly up to $n=2^{263}$, is about $0.1/(\log_2n)^2$. | [five-point-frames.md](thesis/five-point-frames.md) |
+| Rates and sharpness | Tables comparing every bound with exact sums. | in the statement files, under "Remarks and checks" |
 
 ### Software
 
@@ -142,19 +141,17 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 2. **The redundancy criterion is in Goranko (2020)**: Proposition 4.4 and the remark on minimal frames after Proposition 4.6.
 3. **A possible problem with Proposition 4.7 of Goranko (2020).** It gives frames $F_n$ (a central point $0$ and a path $1\to2\to\dots\to n$) and states that the formulae $\chi_{F_n}$ are independent because the $F_n$ have no proper images. Unless we misread the definition, every $F_n$ has the kernel $\{n,n-2,n-4,\dots\}$, so it maps onto $K_2=F_1$, and $\chi_{F_1}\models\chi_{F_n}$ for all $n$. (Checked by brute force for $n\le7$ with `thesis/scripts/pmorphic_images.py`.) The supporting step also seems to fail: $\forall x\exists y(Rxy\wedge\neg Ryy)$ is not preserved under bounded morphic images. **The cycle frames $C_p$ give a family for which the statement does hold.**
 4. **The question "are these all the missing axioms?"** in section 4.2 of that paper seems to have the answer no. $K_5$, $K_9$, the 22 four-point frames and the cycle frames are not detected by a first-order sentence preserved under bounded morphisms; they need the probabilistic argument, as the paper anticipates.
-5. **Not every frame need be present or absent.** Le Bars's formula has no asymptotic probability. We have not found a frame whose partition probability has no limit. One candidate (frame 15799) was checked and its count tends to $0$.
+5. **Not every frame need be present or absent.** Le Bars's formula has no asymptotic probability. For frames with a central point we found the same for some $p\ne\tfrac12$ (frames 215 and 221, see section 3), and four five-point frames for which it is open at $p=\tfrac12$.
 
 ## 6. What is open
 
-1. **The 4 almost absent and 5 open five-point frames** ([remaining-frames.md](thesis/remaining-frames.md)). *Four* (13111, 14139, 15159, 30077) are almost absent; whether the probability of a partition stays away from $0$ at the remaining sizes is the most interesting open question here, since a yes would mean that $\chi_{\mathcal F}$ has no asymptotic probability in the uniform case. *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
-2. **Frame 15799** should be provable absent by the $K_9$ method with one more factor.
-3. **The other open five-point frames** ([five-point-open.md](thesis/five-point-open.md)): eight more with a cycle of missing arrows, five where a forced set would have to be independent, one chain.
-4. **A general rule.** The conjecture that fits everything so far: a frame is present exactly when the equations $Z(P_t)=\bigcup_{c\in N_t}P_c$ can be solved in typical sizes (allowing a set of precise size to be found by trying many seeds), and absent otherwise, unless its probability has no limit.
-5. **Does $f\ge2m-1$ missing arrows force absence?** True for $m=2,3$; for $m=4$ it depends on six open frames.
-6. **Is there a frame with no limiting probability?**
-7. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
-8. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$; The condition $p<1-1/e$ in Theorem A of the seed theorems has been relaxed to $p<0.9313$ (Theorems F and A′), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
-9. **Review.** Everything here should be read by someone else. Pages 34 and 35 of the thesis are missing from the LaTeX source and the Markdown conversion (they are in the PDF).
+1. **The 4 almost absent and 5 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)). *Four* (13111, 14139, 15159, 30077) are almost absent; whether the probability of a partition stays away from $0$ at the remaining sizes is the most interesting open question here, since a yes would mean that $\chi_{\mathcal F}$ has no asymptotic probability in the uniform case. *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
+2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
+3. **Six and seven points.** A sample with the rules that are stated for every size leaves about 20% (six points) and 30% (seven points) of the frames with 4 to 6 missing arrows unsettled, and almost none elsewhere. Several five-point theorems are not yet stated for larger frames.
+4. **Is there an oscillating frame at $p=\tfrac12$?** See item 1.
+5. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
+6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$; The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
+7. **Review.** Everything here should be read by someone else. Pages 34 and 35 of the thesis are missing from the LaTeX source and the Markdown conversion (they are in the PDF).
 
 Questions for a reader who knows the area:
 
@@ -167,23 +164,23 @@ Questions for a reader who knows the area:
 
 | Path | Contents |
 |---|---|
+| [thesis/three-point-frames.md](thesis/three-point-frames.md), [thesis/four-point-frames.md](thesis/four-point-frames.md), [thesis/five-point-frames.md](thesis/five-point-frames.md) | The new work, told in the order of the frame sizes. Each links to the statements it uses |
+| [thesis/statements/](thesis/statements/README.md) | Every theorem, lemma, proposition and corollary in its own file, with its proof; numbered globally; with an index and the notation |
+| [thesis/classification.md](thesis/classification.md) | The categories, the figures, the numbers and the patterns |
+| [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
 | [thesis/original/](thesis/original/) | The 2002 files: LaTeX source, PostScript figures, the PDF of the thesis |
 | [thesis/zeroone.md](thesis/zeroone.md), [thesis/Summary.md](thesis/Summary.md) | Markdown conversions of the thesis and its abstract |
-| [thesis/classification.md](thesis/classification.md) | The figures, the numbers and the patterns |
-| `thesis/*-proof.md` and the notes named above | The 2026 notes |
-| [thesis/scripts/](thesis/scripts/) | Python scripts (standard library only): figures, brute-force checks, exact expectations |
-| [java/](java/) | The experiments, the classifier and the evaluators |
-| [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
+| [thesis/scripts/](thesis/scripts/) | Python scripts (standard library only): figures, brute-force checks, exact expectations, simulations |
+| [java/](java/) | The 2001 experiments, the classifier and the evaluators |
 
 **A short route** through the main results:
 
 1. [classification.md](thesis/classification.md) for the overall picture.
-2. [sparse-frames-proof.md](thesis/sparse-frames-proof.md): the main absence theorem, two pages, self-contained.
-3. [cycle-frames-proof.md](thesis/cycle-frames-proof.md): the infinite independent family.
-4. [seed-lemma.md](thesis/seed-lemma.md): the set equations and the existence theorems.
-5. [frame-215.md](thesis/frame-215.md): the hardest case, and the one frame whose behaviour no computation at accessible sizes reveals; then [second-moment-theorem.md](thesis/second-moment-theorem.md) for what happens at other $p$.
-
-**In the order they were written** (each builds on the earlier ones): [kernel-proof.md](thesis/kernel-proof.md), [one-loop-frame-proof.md](thesis/one-loop-frame-proof.md), [pattern-6-frame-proof.md](thesis/pattern-6-frame-proof.md), [pattern-9-frame-proof.md](thesis/pattern-9-frame-proof.md), [existence-proof.md](thesis/existence-proof.md), [four-point-frames.md](thesis/four-point-frames.md), [frame-20-proof.md](thesis/frame-20-proof.md), [cycle-frames-proof.md](thesis/cycle-frames-proof.md), [sparse-frames-proof.md](thesis/sparse-frames-proof.md), [host-frames-proof.md](thesis/host-frames-proof.md), [critical-frames-proof.md](thesis/critical-frames-proof.md), [frame-215.md](thesis/frame-215.md), [second-moment-theorem.md](thesis/second-moment-theorem.md), [anchored-frames.md](thesis/anchored-frames.md), [eight-frames.md](thesis/eight-frames.md), [absent-frames.md](thesis/absent-frames.md), [remaining-frames.md](thesis/remaining-frames.md), [open-frames.md](thesis/open-frames.md), [seed-lemma.md](thesis/seed-lemma.md), [five-point-open.md](thesis/five-point-open.md). The earlier notes contain remarks that later notes supersede. In most places the earlier note points to the later one; where the two differ, the later note and this README are right.
+2. [Theorem 17](thesis/statements/017-sparse-frames.md): the main absence theorem, two pages, self-contained.
+3. [Theorem 14](thesis/statements/014-cycle-frames-absent.md) and [Corollary 16](thesis/statements/016-cycle-axioms.md): the infinite independent family.
+4. [Lemma 38](thesis/statements/038-set-equations.md): the set equations through which every later argument reads a frame.
+5. [Theorem 45](thesis/statements/045-frame-215-present.md): the hardest case, and the one frame whose behaviour no computation at accessible sizes reveals; then [Theorem 52](thesis/statements/052-type-e.md) for what happens at other $p$.
+6. [Theorem 71](thesis/statements/071-almost-absent.md): the frames that may have no limiting probability in the uniform case.
 
 ## References
 

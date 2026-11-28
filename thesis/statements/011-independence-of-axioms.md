@@ -1,0 +1,22 @@
+# Theorem 11: A frame's formula does not follow from the formulae of its non-images
+
+*Formerly Theorem 1 of frame-20-proof.md (Goranko 2020, Proposition 4.4). Range of $p$: not about p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
+
+**Prior work.** The content of this part is in Goranko (2020): Proposition 4.4 there states that $\mathcal G\twoheadrightarrow\mathcal F$ iff $\chi_{\mathcal F}\models^{fr}_{fin}\chi_{\mathcal G}$, and the remark after Proposition 4.6 reduces the search to minimal frames. It is kept here because the rest of the notes refer to it. One caution: the independent family of Proposition 4.7 of that paper does not seem to be independent, since its frames all have kernels (see the README, section 4).
+
+Theorem 3.34 gives one direction: if $\mathcal F$ maps p-morphically onto $\mathcal F_1$, then $\chi_{\mathcal F_1}\models\chi_{\mathcal F}$. Here $\models$ is frame consequence, as in the thesis: every frame that validates the left side validates the right side. The converse also holds, in a strong form.
+
+**Theorem 11.** Let $\mathcal F$ be a finite frame with a central point. Let $\Gamma$ consist of $ML^{r}$ together with the formulae $\chi_{\mathcal F_1}$ for **all** finite frames $\mathcal F_1$ that are not p-morphic images of $\mathcal F$. Then $\Gamma\not\models\chi_{\mathcal F}$.
+
+*Proof.* The frame $\mathcal F$ itself is a counter-model.
+
+- $\mathcal F\models ML^{r}$. By Theorem 3.30, $\mathcal F$ is a p-morphic image of $\mathcal F^{r}$. Validity of modal formulae, including those with the universal modality $\mathbf A$, is preserved under onto p-morphisms. So every formula valid in $\mathcal F^{r}$ is valid in $\mathcal F$.
+- $\mathcal F\models\chi_{\mathcal F_1}$ for every $\mathcal F_1$ in $\Gamma$. $\mathcal F$ has diameter $2$, since every point reaches every other through the central point. So Lemma 3.26 applies: $\mathcal F\nvDash\chi_{\mathcal F_1}$ would mean $\mathcal F_1$ is a p-morphic image of $\mathcal F$, which is excluded.
+- $\mathcal F\nvDash\chi_{\mathcal F}$. Again by Lemma 3.26, since the identity is an onto p-morphism. **Q.E.D.**
+
+Two facts about p-morphic images of $\mathcal F$ are useful here.
+
+- **They are smaller or isomorphic.** An onto p-morphism between frames of the same size is a bijection, and a bijective p-morphism is an isomorphism (the back condition gives $sRt$ whenever $f(s)Rf(t)$).
+- **They have a central point.** This was shown in `four-point-frames.md`.
+
+Now call a frame $\mathcal F$ with a central point **absent** if $\mathcal F$-partitions almost surely do not exist, so that $\chi_{\mathcal F}\in ML^{as}\setminus ML^{r}$.

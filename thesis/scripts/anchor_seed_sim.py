@@ -1,4 +1,4 @@
-"""Theorem I of eight-frames.md: an anchor v together with a seed S without a loop and its class C.
+"""Theorem 64: an anchor v together with a seed S without a loop and its class C.
 Goes through all independent sets S of a random frame (p = 1/2); for each, C = Z(S) minus S and every
 point v is tried as the anchor. A partition is verified with the direct test of the definition.
 

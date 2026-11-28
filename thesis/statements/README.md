@@ -1,0 +1,120 @@
+# Statements
+
+*Every theorem, lemma, proposition and corollary of the new work, one per file, with its proof. They were written in November 2026 as follow-ups to the 2002 thesis; none has been reviewed by anyone else.*
+
+The statements are numbered **globally**, in the order in which they were first needed as the work went through the frames with three, four and five points. The kind (Theorem, Lemma, Proposition, Corollary) is part of the name, but the number alone identifies a statement: there is one Theorem 45 and no Lemma 45. The three documents [three-point-frames.md](../three-point-frames.md), [four-point-frames.md](../four-point-frames.md) and [five-point-frames.md](../five-point-frames.md) tell the story and link here.
+
+Each file has the statement, its proof, and where there are any, remarks, numerical checks and simulations that belong to that statement. The first line of a file gives the name the statement had before the renumbering, the range of $p$ for which it is proved, and the document in which it is first used.
+
+References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2002 thesis (`thesis/zeroone.md`).
+
+## Notation
+
+| Symbol | Meaning |
+|---|---|
+| random frame $\mathcal G$ | $n$ points; each of the $n^{2}$ possible arrows (loops included) is present independently with probability $p$ |
+| $q$, $L$ | $q=1-p$ and $L=\log_{1/q}n$, so $q^{L}=1/n$ |
+| $\mathcal F$ | a finite frame with a *central point* $x$ (arrows to and from every point, and a loop) and non-central points $y_1,\dots,y_m$ |
+| $\mathcal F$-partition | the preimages of an onto p-morphism $\mathcal G\to\mathcal F$ (Definition 3.31 of the thesis); its parts are the *clusters* $A=P_x$ and $P_y$ |
+| absent, present | $\mathcal F$ is *absent* if the probability that $\mathcal G$ has an $\mathcal F$-partition tends to $0$, and *present* if it tends to $1$; see [classification.md](../classification.md) for the other categories |
+| $\chi_{\mathcal F}$ | the formula of the thesis that is valid in a frame exactly when the frame has no $\mathcal F$-partition; it is almost surely valid iff $\mathcal F$ is absent |
+| pattern, code | a frame is named by an integer: bit $(i-1)m+(j-1)$ is the arrow $y_i\to y_j$. For $m=2$ this is the *pattern*; "13 22" lists arrows $y_1\to y_3$, $y_2\to y_2$ |
+| independent set | a set with no arrows inside it, loops included |
+| kernel | a non-empty independent set into which every other point sends an arrow |
+| $Z(X)$ | the set of points that send **no** arrow into the set $X$ |
+| $N_t$ | the set of non-central points of $\mathcal F$ that have no arrow to the point $t$; $t\in N_t$ iff $t$ has no loop |
+| host | a non-central point $c$ is a host for $y$ if $c\ne y$, $c$ has no arrow to $y$, and every other arrow between $c$ and the non-central points is present |
+| $k_0$, $\lambda$ | $\lambda=\frac{2m+1}{2m+2}$ and $k_0=\lceil\lambda L\rceil$: the size below which a cluster needs a host ([Lemma 18](018-no-small-clusters.md)) |
+| $a_k$, $U_k$, $\mu_c$ | $a_k=\binom nkq^{k^{2}}$ is the expected number of independent $k$-sets; $U_k=nq^{k}$ and $\mu_c=nq^{c}$ are the expected sizes of $Z(X)$ for sets of $k$ and $c$ points |
+| $\Lambda_n$, position | $\Lambda_n=\{nq^{i}/L:i\in\mathbb Z\}$, the possible values of $U_k/L$; the *position* of $n$ is the fractional part of $\log_{1/q}(n/L)$ |
+| $\Phi_1$, $\Phi_2$ | $\Phi_1(\gamma)=2+2\ln\gamma-\gamma$ and $\Phi_2(\beta)=1+\ln\beta-2\beta$, the two exponents of [Theorem 52](052-type-e.md) |
+| seed, class | a cluster whose size is chosen, and the set $Z(S)\setminus S$ that it forces |
+
+## Index
+
+### Three-point frames ([three-point-frames.md](../three-point-frames.md))
+
+| No. | Kind | Statement | Range of $p$ | Formerly |
+|---|---|---|---|---|
+| 1 | Theorem | [Random frames almost surely have no kernel](001-no-kernels.md) | every p | Theorem 1 of kernel-proof.md |
+| 2 | Lemma | [A sum of Poisson probabilities](002-poisson-sum.md) | every p | Lemma of kernel-proof.md and of pattern-6-frame-proof.md |
+| 3 | Theorem | [A frame with a kernel is absent](003-frames-with-kernel.md) | every p | Theorem 2 of kernel-proof.md |
+| 4 | Corollary | [Frames with a kernel give almost surely valid formulae](004-kernel-axioms.md) | every p | Corollary of kernel-proof.md |
+| 5 | Theorem | [The frame K5 (patterns 1 and 8) is absent](005-k5-absent.md) | every p | Theorem of one-loop-frame-proof.md |
+| 6 | Theorem | [The frame K6 (pattern 6) is absent](006-pattern-6-absent.md) | every p | Theorem of pattern-6-frame-proof.md |
+| 7 | Theorem | [The frame K9 (pattern 9) is absent](007-k9-absent.md) | every p | Theorem of pattern-9-frame-proof.md |
+| 8 | Theorem | [Patterns 5, 10, 11, 13 and 15 are present](008-three-point-present.md) | every p | Theorem of existence-proof.md |
+
+### Four-point frames ([four-point-frames.md](../four-point-frames.md))
+
+| No. | Kind | Statement | Range of $p$ | Formerly |
+|---|---|---|---|---|
+| 9 | Lemma | [Transfer down: a frame that maps onto an absent frame is absent](009-transfer-down.md) | every p | Lemma 1 of four-point-frames.md |
+| 10 | Lemma | [The anchor construction](010-anchor-construction.md) | every p | Lemma 2 of four-point-frames.md |
+| 11 | Theorem | [A frame's formula does not follow from the formulae of its non-images](011-independence-of-axioms.md) | not about p | Theorem 1 of frame-20-proof.md (Goranko 2020, Proposition 4.4) |
+| 12 | Corollary | [Minimal absent frames are the independent axioms](012-minimal-absent-frames.md) | not about p | Corollary 2 of frame-20-proof.md |
+| 13 | Theorem | [Frame 20 is absent](013-frame-20-absent.md) | every p | Theorem 3 of frame-20-proof.md |
+| 14 | Theorem | [Cycle frames are absent](014-cycle-frames-absent.md) | every p | Theorem 1 of cycle-frames-proof.md |
+| 15 | Theorem | [The p-morphic images of a cycle frame](015-cycle-frame-images.md) | not about p | Theorem 2 of cycle-frames-proof.md |
+| 16 | Corollary | [Odd prime cycles give infinitely many independent axioms](016-cycle-axioms.md) | every p | Corollary 3 of cycle-frames-proof.md |
+| 17 | Theorem | [The sparse-frame theorem](017-sparse-frames.md) | every p | Theorem of sparse-frames-proof.md |
+| 18 | Lemma | [A cluster of a point without a host is not small](018-no-small-clusters.md) | every p | Lemma A of sparse-frames-proof.md; Lemma A (per point) of critical-frames-proof.md |
+| 19 | Lemma | [Not all clusters can be large](019-not-all-large.md) | every p | Lemma B of sparse-frames-proof.md |
+| 20 | Corollary | [Eighteen independent axioms from four points](020-eighteen-axioms.md) | every p | Corollary of sparse-frames-proof.md |
+| 21 | Lemma | [Merging clusters](021-merging-clusters.md) | not about p | Lemma 1 of host-frames-proof.md |
+| 22 | Proposition | [Three kinds of pairs of sets that almost surely do not exist](022-pairs-of-sets.md) | every p | Proposition 2 of host-frames-proof.md |
+| 23 | Theorem | [Nested kernels almost surely do not exist](023-nested-kernels.md) | every p | Theorem 3 of host-frames-proof.md |
+| 24 | Lemma | [A bound for the inner sum of the nested-kernel count](024-inner-sum.md) | every p | Lemma 4 of host-frames-proof.md |
+| 25 | Theorem | [Frames with a merged host are absent](025-merged-hosts.md) | every p | Theorem 5 of host-frames-proof.md |
+| 26 | Corollary | [Frames 93 and 107 are minimal absent frames](026-frames-93-107.md) | every p | Corollary 6 of host-frames-proof.md |
+| 27 | Theorem | [Critical cycles are absent](027-critical-cycles.md) | every p | Theorem 1 of critical-frames-proof.md |
+| 28 | Corollary | [Frames 311 and 371 are absent](028-frames-311-371.md) | every p | Corollary 2 of critical-frames-proof.md |
+| 29 | Lemma | [A 215-partition is determined by one independent set](029-frame-215-determined.md) | not about p | Lemma 1 of frame-215.md |
+| 30 | Proposition | [The expected number of suitable sets for frame 215](030-frame-215-expectation.md) | every p | Proposition 2 of frame-215.md |
+| 31 | Lemma | [What a 221-partition is](031-frame-221-partitions.md) | not about p | Lemma 1 of open-frames.md |
+| 32 | Theorem | [Frame 221 is present for p < 1 - 1/e](032-frame-221-present.md) | p < 1 - 1/e | Theorem 5 of open-frames.md |
+| 33 | Lemma | [Independent sets of a suitable size exist](033-independent-sets-exist.md) | every p (given the lower bound on eU/k) | Lemma 6 of open-frames.md |
+| 34 | Lemma | [A given independent set gives a 221-partition](034-frame-221-given-set.md) | p < 1 - 1/e | Lemma 7 of open-frames.md |
+| 35 | Lemma | [What a 319-partition is](035-frame-319-partitions.md) | not about p | Lemma 2 of open-frames.md |
+| 36 | Theorem | [Frame 319 is present](036-frame-319-present.md) | every p | Theorem 3 of open-frames.md |
+| 37 | Lemma | [Covering a small set by a few chosen points](037-covering.md) | every p | Lemma 4 of open-frames.md |
+| 38 | Lemma | [A partition is a solution of a system of set equations](038-set-equations.md) | not about p | Lemma 1 of seed-lemma.md |
+| 39 | Theorem | [In-seeds](039-in-seeds.md) | every p, or q > 1/e if the seed without a loop is missed by a bulk point (relaxed in Theorem 57) | Theorem A of seed-lemma.md |
+| 40 | Lemma | [The construction for given in-seeds](040-in-seeds-construction.md) | as Theorem 39 | Lemma 2 of seed-lemma.md |
+| 41 | Theorem | [An out-seed](041-out-seed.md) | every p | Theorem B of seed-lemma.md |
+| 42 | Theorem | [Forests](042-forests.md) | every p | Theorem C of seed-lemma.md |
+| 43 | Lemma | [The construction for forests](043-forests-construction.md) | every p | Lemma 3 of seed-lemma.md |
+| 44 | Theorem | [One link of precise size](044-precise-link.md) | every p | Theorem D of seed-lemma.md |
+| 45 | Theorem | [Frame 215 is present](045-frame-215-present.md) | p = 1/2 (all p < 0.7485 by Theorem 52) | Theorem 3 of frame-215.md |
+| 46 | Lemma | [The expected number of good sets tends to infinity](046-frame-215-first-moment.md) | p = 1/2 | Lemma 4 of frame-215.md |
+| 47 | Lemma | [Pairs of independent sets by the size of their intersection](047-pairs-of-independent-sets.md) | every p | Lemma 5 of frame-215.md |
+| 48 | Lemma | [Two good sets that share few points](048-frame-215-few-common.md) | p = 1/2 | Lemma 6 of frame-215.md |
+| 49 | Lemma | [Two good sets that share many points](049-frame-215-many-common.md) | p = 1/2 | Lemma 7 of frame-215.md |
+
+### Five-point frames ([five-point-frames.md](../five-point-frames.md))
+
+| No. | Kind | Statement | Range of $p$ | Formerly |
+|---|---|---|---|---|
+| 50 | Theorem | [The sparse-frame theorem for a subset of the points](050-sparse-subset.md) | every p | Theorem 2 of sparse-frames-proof.md |
+| 51 | Lemma | [Partitions of frames of type E give suitable sets](051-type-e-suitable.md) | not about p | Lemma 1 of second-moment-theorem.md |
+| 52 | Theorem | [Frames of type E: an exponent decides](052-type-e.md) | every p (the conclusion depends on p) | Theorem E of second-moment-theorem.md |
+| 53 | Corollary | [Frames of type E are present for q > 0.2515](053-type-e-present.md) | p < 0.7485 | Corollary 1 of second-moment-theorem.md |
+| 54 | Corollary | [Frames of type E oscillate for 0.0491 < q < 0.2514](054-type-e-oscillating.md) | 0.7486 < p < 0.9509 | Corollary 2 of second-moment-theorem.md |
+| 55 | Theorem | [Frame 221 for every p](055-frame-221-every-p.md) | every p (the conclusion depends on p) | Theorem F of second-moment-theorem.md |
+| 56 | Corollary | [Frame 221 is present for q > 0.0687 and oscillates below](056-frame-221-ranges.md) | all p | Corollary 3 of second-moment-theorem.md |
+| 57 | Theorem | [In-seeds without the condition q > 1/e](057-in-seeds-every-p.md) | every p (the conclusion depends on p) | Theorem A' of second-moment-theorem.md |
+| 58 | Theorem | [An anchor with an out-seed](058-anchored-out-seed.md) | every p | Theorem G of anchored-frames.md |
+| 59 | Theorem | [Five chains from a seed without a loop](059-chains.md) | p = 1/2 | Theorem H of anchored-frames.md, with its fourth frame (absent-frames.md) and fifth frame (remaining-frames.md) |
+| 60 | Lemma | [Covering by a subset of a small set](060-covering-by-subset.md) | every p | Lemma J1 of eight-frames.md |
+| 61 | Theorem | [Frame 40703 is present](061-frame-40703-present.md) | every p | Theorem J of eight-frames.md |
+| 62 | Theorem | [Frames 30639 and 16239 are present](062-frames-30639-16239-present.md) | p = 1/2 | Theorem K of eight-frames.md |
+| 63 | Lemma | [Two good sets that share few points, for determined configurations](063-determined-few-common.md) | p = 1/2 | Lemma K1 of eight-frames.md |
+| 64 | Theorem | [An anchor with a seed without a loop](064-anchor-with-seed.md) | p = 1/2 | Theorem I of eight-frames.md |
+| 65 | Lemma | [Weighted sums over independent sets](065-weighted-independent-sets.md) | every p | Lemma P of absent-frames.md |
+| 66 | Theorem | [A piece of the class is cut off](066-cut-off-piece.md) | p = 1/2 | Theorem L1 of absent-frames.md |
+| 67 | Theorem | [The class is cut off from a large cluster](067-cut-off-cluster.md) | p = 1/2 | Theorem L2 of absent-frames.md |
+| 68 | Theorem | [Two seeds without loops and one class](068-two-seeds-one-class.md) | every p | Theorem L3 of absent-frames.md |
+| 69 | Theorem | [Two isolated clusters with a common exception](069-isolated-pair.md) | every p | Theorem M of remaining-frames.md |
+| 70 | Theorem | [A chain whose last cluster is cut off](070-cut-off-chain.md) | p = 1/2 | Theorem N of remaining-frames.md |
+| 71 | Theorem | [Absent at almost all sizes](071-almost-absent.md) | p = 1/2 | Theorem O of remaining-frames.md |
+| 72 | Corollary | [The exceptional sizes have density zero](072-almost-absent-density.md) | p = 1/2 | Corollary of remaining-frames.md (to Theorem O) |

@@ -1,0 +1,169 @@
+# Five-point frames
+
+*Written in November 2026. It is not part of the 2002 thesis and has not been reviewed by anyone else. This is the third of three documents that follow the work through the frame sizes, after [three-point-frames.md](three-point-frames.md) and [four-point-frames.md](four-point-frames.md). Statements are numbered globally and each has its own file, with its proof, in [statements/](statements/README.md).*
+
+## Setting
+
+A five-point frame with central point $x$ has four non-central points $y_1,\dots,y_4$ and sixteen possible arrows among them. That gives $2^{16}$ frames in **3044 classes** up to relabelling. `CentralFrames` encodes a frame as an integer: bit $4(i-1)+(j-1)$ is the arrow $y_i\to y_j$, and a class is named by its smallest code. "13 24" stands for the arrows $y_1\to y_3$ and $y_2\to y_4$. Where a list of arrows is called *absent* or *missing*, it lists the arrows that the frame does not have.
+
+## The answer so far
+
+For $p=\tfrac12$: **2964 classes are absent, 71 are present, 4 are almost absent and 5 are open.** The categories are defined in [classification.md](classification.md).
+
+| Rule | Status in the classifier | Classes | Statement |
+|---|---|---|---|
+| the frame has a kernel | KERNEL (absent) | 1238 | [Theorem 3](statements/003-frames-with-kernel.md) |
+| it maps onto a smaller absent frame | TRANSFER (absent, redundant axiom) | 1320 | [Lemma 9](statements/009-transfer-down.md) |
+| sparse-frame theorem, with its subset version | SPARSE (absent) | 370 | [Theorem 17](statements/017-sparse-frames.md), [Theorem 50](statements/050-sparse-subset.md) |
+| a merged host | MERGED (absent) | 11 | [Theorem 25](statements/025-merged-hosts.md) |
+| a critical cycle | CYCLE (absent) | 4 | [Theorem 27](statements/027-critical-cycles.md) |
+| first-moment theorems for a small sub-configuration | CUTOFF (absent) | 21 | [Theorem 66](statements/066-cut-off-piece.md), [Theorem 67](statements/067-cut-off-cluster.md), [Theorem 68](statements/068-two-seeds-one-class.md), [Theorem 69](statements/069-isolated-pair.md), [Theorem 70](statements/070-cut-off-chain.md) |
+| anchor construction | ANCHOR (present) | 21 | [Lemma 10](statements/010-anchor-construction.md) |
+| seed theorems, and frame 40703 | SEED (present) | 11 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md), [Theorem 42](statements/042-forests.md), [Theorem 44](statements/044-precise-link.md), [Theorem 61](statements/061-frame-40703-present.md) |
+| second-moment theorems | MOMENT (present) | 8 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md) |
+| an anchor with an out-seed | ANCHORED (present) | 26 | [Theorem 58](statements/058-anchored-out-seed.md) |
+| chains from a seed without a loop | CHAIN (present) | 5 | [Theorem 59](statements/059-chains.md) |
+| absent at almost all sizes | ALMOST_ABSENT | 4 | [Theorem 71](statements/071-almost-absent.md) |
+| none of these | OPEN | 5 | |
+
+The 406 classes with status SPARSE, MERGED, CYCLE or CUTOFF have no smaller absent image, so by [Corollary 12](statements/012-minimal-absent-frames.md) their formulae are independent axioms.
+
+![The 3044 five-point frames](five-point-frames.svg)
+
+(The figure is large; open it directly and zoom.)
+
+## What carried over from four points
+
+The kernel theorem, transfer, the sparse-frame theorem, merged hosts, critical cycles, the anchor construction and the seed theorems are stated for frames of any size. Applied to five points they left 79 classes open.
+
+**The sparse-frame theorem for a subset.** Eleven of the 79 have a cycle among their missing arrows and looked like candidates for the critical-cycle theorem [Theorem 27](statements/027-critical-cycles.md). Its hypotheses fail for all eleven. Looking at them gave something else:
+
+- [Theorem 50](statements/050-sparse-subset.md): the sparse-frame theorem holds for any set of points without hosts that has more missing arrows among its points than points. The frame may then have hosts elsewhere.
+
+It settles nine frames: 14173 and 14205 among the eleven, and 6583, 13117, 13659, 13661, 13693, 14141 and 15165. That left 70.
+
+## An exponent decides, and it depends on $p$
+
+Frame 30207 is frame 215 with one more point that has all arrows. Stating the proof of [Theorem 45](statements/045-frame-215-present.md) for this family and for every $p$ showed that the answer changes with $p$.
+
+- [Lemma 51](statements/051-type-e-suitable.md): for a frame of *type E* (frame 215 with any number of further points that have all arrows), a partition gives a suitable independent set, as for frame 215.
+- [Theorem 52](statements/052-type-e.md): the expected number of suitable sets is $e^{L\Psi(n)}$ up to lower-order factors, where the exponent $\Psi$ depends on $q$ and on the *position* of $n$, a number in $[0,1)$ that records how the integers near $\log_{1/q}n$ sit relative to $n$. Where $\Psi$ stays positive the frame has a partition with probability tending to $1$; where it stays negative, with probability tending to $0$.
+- [Corollary 53](statements/053-type-e-present.md): present for $q>0.2515$, in particular for $p=\tfrac12$. [Corollary 54](statements/054-type-e-oscillating.md): for $0.0491<q<0.2514$ the probability has no limit.
+
+The same was then done for frame 221 and for the seed theorem it comes from:
+
+- [Theorem 55](statements/055-frame-221-every-p.md) and [Corollary 56](statements/056-frame-221-ranges.md): frame 221 is present for $q>0.0687$, well beyond the range $q>1/e$ of [Theorem 32](statements/032-frame-221-present.md), and has no limiting probability for smaller $q$.
+- [Theorem 57](statements/057-in-seeds-every-p.md): the same for all frames of [Theorem 39](statements/039-in-seeds.md) that carried the condition $q>1/e$ (at five points: 30651 and 30655).
+
+- **Whether a frame is present can depend on $p$.** All earlier results in this repository are either proved for every $p$ or carry a restriction on $p$ that looked like a limitation of the proof (frame 221: $p<1-1/e$). For frames of type E the restriction is real. For frame 221 it is partly real: [Theorem 55](statements/055-frame-221-every-p.md) below shows that frame 221 is present for all $p<0.9313$, well beyond $1-1/e\approx0.632$, and has no limiting probability for larger $p$.
+- **A formula $\chi_{\mathcal F}$ need not have an asymptotic probability.** For $0.75<p<0.95$, $\chi_{215}$ is valid in almost all frames of some sizes and almost none of others. The cause is arithmetic: the partition needs three sets whose sizes are integers near $\log_{1/q}n$ and hit certain targets within a bounded factor, and for small $q$ a step of one point changes those targets by the large factor $1/q$.
+- **For $p=\tfrac12$ nothing changes.** The set of almost surely valid formulae at $p=\tfrac12$ is not affected, and the classification in `classification.md` is for $p=\tfrac12$.
+- **The proof gives a budget.** An independent seed with its class contributes at most $2\ln2$ to the exponent, and each further cluster whose size must be exact up to $O(1)$ costs at least $\ln2$.
+
+A frame whose probability has no limit is called **oscillating** in [classification.md](classification.md).
+
+## Presence by constructions with an anchor
+
+Most of the remaining frames have a point with a host. Such a point can be realised as a single point $v$, an *anchor*. The other clusters then have to lie on prescribed sides of $v$: among the points that send an arrow to $v$ or among those that do not, and similarly for arrows from $v$.
+
+- [Theorem 58](statements/058-anchored-out-seed.md): if a point has a host and the rest of the frame is an out-seed frame ([Theorem 41](statements/041-out-seed.md)), the frame is present, for every $p$ and whatever the other arrows of that point are. The out-seed is built on the prescribed side. This settles **26** frames, among them one with seven missing arrows (5495).
+- [Theorem 59](statements/059-chains.md): frames 16253, 30203, 30653, 30139 and 15831 are present for $p=\tfrac12$. In each, a seed $S$ without a loop determines the partition, and once its class $Z(S)\setminus S$ has a prescribed size everything else is typical. The five frames use classes of different sizes: about $\log_2n$ points, about $0.45\log_2n$, and in 15831 a further forced cluster of about $2\log_2\log_2n$ points that has to be independent.
+
+## Eight frames by three further arguments
+
+- [Theorem 61](statements/061-frame-40703-present.md): frame 40703 is present, for every $p$. The out-seed construction is applied twice, which needs [Lemma 60](statements/060-covering-by-subset.md): a set that receives an arrow from everybody, but is thinner than typical, can be found inside a set of only $O(\log n)$ points.
+- [Theorem 62](statements/062-frames-30639-16239-present.md): frames 30639 and 16239 are present for $p=\tfrac12$, by the second moment of frame 215. The estimate for two configurations that share few points takes a simpler and more general form here, [Lemma 63](statements/063-determined-few-common.md): the points that pay for a coincidence and the points that gain from it are always different.
+- [Theorem 64](statements/064-anchor-with-seed.md): five frames (15163, 15227, 16187, 30167, 30205) with an anchor *and* a seed without a loop are present for $p=\tfrac12$, by a second moment over pairs (anchor, seed).
+
+## Absence by counting a small sub-configuration
+
+The absence proofs at five points all have the same form: find a few sets that every partition must contain, and bound their expected number. No assumption is made about the sizes of the clusters. The tool is [Lemma 65](statements/065-weighted-independent-sets.md), a bound for sums over independent sets with weights.
+
+All concern a point $s$ without a loop. Its cluster $S$ is independent, and $Z(S)\setminus S$, its *class*, is the union of the clusters of the other points that have no arrow to $s$.
+
+- [Theorem 66](statements/066-cut-off-piece.md): absent if a piece of the class is cut off from the rest of it (7 frames).
+- [Theorem 67](statements/067-cut-off-cluster.md): absent if the class is cut off from a large cluster that also receives nothing from $S$ (3 frames).
+- [Theorem 68](statements/068-two-seeds-one-class.md): absent if two such seeds have the same class (frame 30171; every $p$).
+- [Theorem 69](statements/069-isolated-pair.md): absent if two clusters with loops and no arrows between them share an exception that is cut off from them twice (4 frames; every $p$; probability about $n^{-0.8}$).
+- [Theorem 70](statements/070-cut-off-chain.md): absent if the frame has a chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ and $Y$ is cut off from $S$ or from $C$ (6 frames; probability at most $3/\log_2n$).
+
+The frames of [Theorem 70](statements/070-cut-off-chain.md) are absent only just, like $K_9$: the exact expected number is about $0.2/\log_2n$.
+
+## Absent at almost all sizes
+
+- [Theorem 71](statements/071-almost-absent.md): for frames 13111, 14139, 15159 and 30077 the probability of a partition is at most $e^{L\psi(n)}$ up to lower-order factors, where $\psi(n)\le0$ and $\psi(n)=0$ only at one position of $n$. [Corollary 72](statements/072-almost-absent-density.md): so the probability tends to $0$ along a set of sizes of density $1$.
+
+At the remaining sizes the expected number of configurations grows like $\sqrt{\log n}$ (it is $4.7$ at $n=2^{640}$). Whether the probability of a partition stays away from $0$ there is not known. If it does, these frames are oscillating at $p=\tfrac12$, which would be a failure of convergence in the uniform case. They are classified as *almost absent*, not as absent.
+
+## The five open frames
+
+The following is the result of going through each frame by hand with [Lemma 38](statements/038-set-equations.md). The exponents are of the expected number of configurations. The earlier sorting was wrong once out of twenty; these estimates deserve no more trust than that.
+
+**15799** (absent arrows 14 23 32 43 44). The clusters of $y_2$ and $y_3$ have loops and no arrows between them, and the cluster $T$ of $y_4$ is an independent set of points that send nothing into the cluster of $y_3$. This is $K_9$ with one more factor. Unlike in [Theorem 69](statements/069-isolated-pair.md), $T$ is cut off only once, so it can have about $\log_2L$ points, and the extra factor is a power of $1/L$ instead of a power of $1/n$. The exact count is about $0.1/(\log_2n)^{2}$ ([five-point-frames.md](five-point-frames.md)). Expected **absent**. A proof needs the argument for $K_9$ in [Theorem 7](statements/007-k9-absent.md) redone with the extra factor inside the sum.
+
+**29951** (31 32 34 44). $S=P_4$ is independent, $C=Z(S)\setminus S$ receives an arrow from every point, and the points that receive no arrow from $C$ must be divided into two clusters, each receiving an arrow from every point outside $C$. A set of $j$ points can be divided in this way only with probability at most $2^{j}\exp(-2n2^{-j/2})$, so $j\ge2L-2\log_2L$ is needed, where about $L$ are expected. The exponent is $0$ at the best position and the powers of $L$ multiply to about $L^{-3/2}$. Expected **absent**. A proof needs a sharp first-moment bound of the kind in [Theorem 70](statements/070-cut-off-chain.md).
+
+**30191** (21 32 34 44). As frame 215, and in addition the cluster $P$ of $y_2$ must itself leave about $L$ points that receive no arrow from it. $P$ may be any suitable subset of the points that receive no arrow from $C$, and the number of subsets enters the count. The resulting exponent is about $+0.02$ at the best positions and negative at most. **Nothing can be said.**
+
+**40699** (13 31 42 43) and **46973** (12 24 34 43). Both contain two clusters $R$, $Q$ with loops and no arrows between them, as in $K_9$. In both, one of the two is allowed a set of exceptions (points that send no arrow into it) which is another cluster of the frame, and that cluster is *not* cut off from the pair. The exceptions then contribute a factor that grows exponentially in $L$: the exponent is $\ln2$ for 40699 and up to about $1.3$ for 46973. Expected **present**. A proof needs a second moment for pairs of mutually isolated sets of about $L$ points each, which is harder than anything in this repository: neither set is determined by the other, and pairs of configurations that share most of both sets have to be controlled.
+
+For frame 15799 the expected number has been computed exactly:
+
+Frame 15799 has the missing arrows $y_1\not\to y_4$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_4\not\to y_3$ and no loop at $y_4$. By [Lemma 38](statements/038-set-equations.md),
+
+$$
+Z(P_2)=P_3,\qquad Z(P_3)=P_2\cup P_4,\qquad Z(P_4)=P_1\cup P_4,\qquad Z(P_1)=\emptyset .
+$$
+
+So $P_2$ and $P_3$ have no arrows between them, as the two clusters of $K_9$ do; $P_4$ is an independent set; and $P_1$ is determined by $P_4$. A partition is determined by the triple $(P_2,P_3,P_4)$, and for sets of sizes $k_2,k_3,j$ the conditions that involve only these three sets hold with probability
+
+$$
+q^{2k_2k_3+j^{2}+jk_3}\,(1-q^{k_3})^{n-k_2-j}\,(1-q^{k_2})^{n-k_3}\,(1-q^{j})^{k_2+k_3}.
+$$
+
+The factors are: no arrows between $P_2$ and $P_3$; $P_4$ independent and without arrows into $P_3$; every other point sends an arrow into $P_3$; every point outside $P_3$ sends an arrow into $P_2$; every point of $P_2\cup P_3$ sends an arrow into $P_4$. Summing over all triples gives an upper bound $E_n$ for the probability of a partition.
+
+**Computed values** (`scripts/frame15799_expected.py`, $p=\tfrac12$):
+
+- $E_n$ agrees with the full first-moment sum from `HybridSum` to four decimals at $n=10^{3},10^{4},10^{5}$ ($\log_{10}$: $-2.595$, $-3.027$, $-3.364$). So the other conditions of a partition cost nothing.
+- $E_n$ has peaks where $n\approx k\,2^{k}$ for an integer $k$, as the kernel and $K_9$ counts do. At the peaks:
+
+  | $\log_2n$ | $10$ | $19.1$ | $36$ | $69$ | $134$ | $263$ |
+  |---|---|---|---|---|---|---|
+  | $E_n$ | $2.5\times10^{-3}$ | $3.7\times10^{-4}$ | $8.0\times10^{-5}$ | $2.0\times10^{-5}$ | $5.4\times10^{-6}$ | $1.5\times10^{-6}$ |
+  | $E_n\cdot(\log_2n)^{2}$ | $0.25$ | $0.14$ | $0.10$ | $0.10$ | $0.10$ | $0.10$ |
+
+  Between the peaks $E_n$ is smaller.
+
+So $E_n\approx0.1/(\log_2n)^{2}$ at its largest, and frame 15799 is very probably absent.
+
+**Why $(\log n)^{-2}$.** The pair $(P_2,P_3)$ contributes the $K_9$ term, of order $1/\log n$. The set $P_4$ has to be small, since it is independent, yet every one of the roughly $2\log_2n$ points of $P_2\cup P_3$ must send an arrow into it. For $j$ points this costs $(1-q^{j})^{2L}$, and summing the resulting factor over $j$ gives another $1/\log n$.
+
+**What a proof needs.** The method of [Theorem 7](statements/007-k9-absent.md) with one more factor: bound the sum over $j$ uniformly, and check that the off-diagonal terms ($k_2\ne k_3$) remain negligible when multiplied by it. This is not done here.
+
+## What five points showed
+
+- **The answer can depend on $p$, and need not exist.** See above and [classification.md](classification.md).
+- **Being absent has degrees**: $n^{-0.8}$ ([Theorem 69](statements/069-isolated-pair.md)), $1/\log n$ ([Theorem 70](statements/070-cut-off-chain.md)), and "at almost all sizes" ([Theorem 71](statements/071-almost-absent.md)).
+- **Forced or chosen.** The same single-point cluster costs a factor $1/\log n$ when it is forced ([Theorem 70](statements/070-cut-off-chain.md)) and gains $\sqrt{\log n}$ when it is chosen among about $\log n$ candidates ([Theorem 71](statements/071-almost-absent.md)). When it is not cut off at all it can be larger than one point, and the frame is present ([Theorem 59](statements/059-chains.md)).
+- **Clusters come in more sizes than expected**: one point; about $\log\log n$ points; a fraction of $\log n$; about $\log n$; a power of $n$; a constant fraction of $n$.
+- **The number of missing arrows is a poor guide.** Frame 5495 has seven missing arrows among four points and is present.
+- **Sorting frames by ways of realising them failed.** A heuristic exponent, computed for each open frame in one or two ways of realising it, predicted eight frames present (correctly) and twelve absent (one of them, 30139, is present); and its label "critical" lumped together frames that behave in four different ways. The account is in [HISTORY.md](../HISTORY.md). Only proofs that count a forced sub-configuration, whatever the sizes, are safe.
+- **Simulation helps when the construction is explicit** ([Theorem 58](statements/058-anchored-out-seed.md), [Theorem 59](statements/059-chains.md), [Theorem 64](statements/064-anchor-with-seed.md): a partition in nearly every frame with a few hundred points) and not otherwise (frames 215, 16239: a few percent at every size that can be examined).
+
+## Reproducing
+
+```sh
+cd java && ./mvnw -q compile
+java -cp target/classes com.corbalab.thesis.CentralFrames 5             # the counts
+java -cp target/classes com.corbalab.thesis.CentralFrames 5 all         # every class with its status
+cd ../thesis/scripts
+python3 frame215_exponent.py                 # the exponent of Theorem 52 and exact counts for any q
+python3 frame221_exponent.py                 # the same for frame 221
+python3 anchored_frames_sim.py 40955         # simulation of the construction of Theorem 58
+python3 chain_frames_sim.py 30203            # Theorem 59
+python3 anchor_seed_sim.py 30205             # Theorem 64
+python3 eight_frames_sizes.py                # expected counts for Theorems 62 and 64
+python3 critical_frames_expected.py          # exact counts for Theorems 70 and 71 and for frame 15831
+python3 frame15799_expected.py               # frame 15799
+```

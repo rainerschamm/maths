@@ -19,7 +19,7 @@ class CentralFramesTest {
         return c;
     }
 
-    /** The sixteen 3-point frames: 10 classes, matching the status table in kernel-proof.md. */
+    /** The sixteen 3-point frames: 10 classes, matching the status table in thesis/three-point-frames.md. */
     @Test
     void threePointClassification() {
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(3);
@@ -42,11 +42,11 @@ class CentralFramesTest {
         assertEquals(2, c.get(CentralFrames.Status.CYCLE));
         assertEquals(9, c.get(CentralFrames.Status.ANCHOR));
         assertEquals(2, c.get(CentralFrames.Status.SEED));   // frames 221 and 319
-        assertEquals(1, c.get(CentralFrames.Status.MOMENT));   // frame 215, frame-215.md
+        assertEquals(1, c.get(CentralFrames.Status.MOMENT));   // frame 215, Theorem 45
         assertFalse(c.containsKey(CentralFrames.Status.OPEN)); // four points: nothing open
     }
 
-    /** critical-frames-proof.md: frames 311 and 371 have a critical cycle; 215, 221 and 319 do not. */
+    /** Theorem 27: frames 311 and 371 have a critical cycle; 215, 221 and 319 do not. */
     @Test
     void criticalCycleSettles311And371() {
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(4);
@@ -63,7 +63,7 @@ class CentralFramesTest {
         assertTrue(CentralFrames.hasHostFor(CentralFrames.frame(4, 107), 3));  // y1 hosts y3
     }
 
-    /** seed-lemma.md: frame 221 is covered by Theorem A, frame 319 by Theorem B, frame 215 by neither. */
+    /** The seed theorems: frame 221 is covered by Theorem 39, frame 319 by Theorem 41, frame 215 by neither. */
     @Test
     void seedTheoremsCoverTheKnownCases() {
         assertEquals(1, CentralFrames.seed(CentralFrames.frame(4, 221)));
@@ -94,7 +94,7 @@ class CentralFramesTest {
         if (m == 4) for (int code : new int[]{93, 107, 215, 221, 311, 319, 371}) assertEquals(-1, CentralFrames.sparseSubset(CentralFrames.frame(4, code)), "code " + code);
     }
 
-    /** seed-lemma.md, Theorems C and D: the forest conditions on the five-point frames they settle. */
+    /** Theorems 42 and 44: the forest conditions on the five-point frames they settle. */
     @Test
     void forestTheorems() {
         for (int code : new int[]{48637, 30587, 30685}) assertEquals(3, CentralFrames.forest(CentralFrames.frame(5, code)), "code " + code);
@@ -139,7 +139,7 @@ class CentralFramesTest {
         }
     }
 
-    /** host-frames-proof.md: frame 93 is of type 1 (K5 conditions), frame 107 of type 3 (nested kernel). */
+    /** Theorem 25: frame 93 is of type 1 (K5 conditions), frame 107 of type 3 (nested kernel). */
     @Test
     void mergedRuleSettlesTheHostFrames() {
         assertEquals(1, CentralFrames.merged(CentralFrames.frame(4, 93)));
@@ -165,7 +165,7 @@ class CentralFramesTest {
     }
 
     /**
-     * The sparse-frame theorem (sparse-frames-proof.md) covers exactly the 18 four-point frames
+     * The sparse-frame theorem (Theorem 17) covers exactly the 18 four-point frames
      * whose first-moment sums decay fast, and none of the seven with slow decay or growth.
      */
     @Test
@@ -197,16 +197,16 @@ class CentralFramesTest {
         assertEquals(11, c.get(CentralFrames.Status.MERGED));
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
-        assertEquals(11, c.get(CentralFrames.Status.SEED));      // ten by Theorems A to D, and 40703 by Theorem J
-        assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem E), 30639 and 16239 (K), five by Theorem I
-        assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem G of anchored-frames.md
-        assertEquals(5, c.get(CentralFrames.Status.CHAIN));      // Theorem H: 15831, 16253, 30139, 30203 and 30653
-        assertEquals(21, c.get(CentralFrames.Status.CUTOFF));    // Theorems L1 to L3 (11), M (4) and N (6)
-        assertEquals(4, c.get(CentralFrames.Status.ALMOST_ABSENT));  // Theorem O: 13111, 14139, 15159, 30077
+        assertEquals(11, c.get(CentralFrames.Status.SEED));      // ten by Theorems 39, 41, 42 and 44, and 40703 by Theorem 61
+        assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem 52), 30639 and 16239 (Theorem 62), five by Theorem 64
+        assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem 58
+        assertEquals(5, c.get(CentralFrames.Status.CHAIN));      // Theorem 59: 15831, 16253, 30139, 30203 and 30653
+        assertEquals(21, c.get(CentralFrames.Status.CUTOFF));    // Theorems 66 to 68 (11), 69 (4) and 70 (6)
+        assertEquals(4, c.get(CentralFrames.Status.ALMOST_ABSENT));  // Theorem 71: 13111, 14139, 15159, 30077
         assertEquals(5, c.get(CentralFrames.Status.OPEN));
     }
 
-    /** Theorems G and H of anchored-frames.md: no frame classified absent satisfies them. */
+    /** Theorems 58 and 59: no frame classified absent satisfies them. */
     @Test
     void anchoredAndChainFrames() {
         for (int m = 3; m <= 5; m++) {
@@ -218,8 +218,8 @@ class CentralFramesTest {
                 if (isH) h++;
                 if (isG || isH) assertFalse(en.getValue().absent(), "m " + m + " code " + en.getKey());
             }
-            assertEquals(m == 5 ? 31 : 0, g, "Theorem G, m=" + m);   // 26 new and 5 that the seed theorems cover too
-            assertEquals(m == 5 ? 3 : 0, h, "Theorem H, m=" + m);
+            assertEquals(m == 5 ? 31 : 0, g, "Theorem 58, m=" + m);   // 26 new and 5 that the seed theorems cover too
+            assertEquals(m == 5 ? 3 : 0, h, "Theorem 59, m=" + m);
         }
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
         for (int code : new int[]{40955, 48503, 5495, 14203, 40445}) assertEquals(CentralFrames.Status.ANCHORED, cl.get(code), "code " + code);
@@ -228,7 +228,7 @@ class CentralFramesTest {
         assertEquals(CentralFrames.Status.CHAIN, cl.get(16253));
     }
 
-    /** Theorems L1 to L3 of absent-frames.md: which frames they settle, and that no present frame satisfies them. */
+    /** Theorems 66 to 68: which frames they settle, and that no present frame satisfies them. */
     @Test
     void cutOffFrames() {
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
@@ -256,7 +256,7 @@ class CentralFramesTest {
                     assertTrue(en.getValue().absent(), "m " + m + " code " + en.getKey());
     }
 
-    /** Theorems I, J and K of eight-frames.md: the frames they cover, and none that is classified absent. */
+    /** Theorems 64, 61 and 62: the frames they cover, and none that is classified absent. */
     @Test
     void eightFrames() {
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(5);
@@ -282,7 +282,7 @@ class CentralFramesTest {
             }
     }
 
-    /** Theorem E of second-moment-theorem.md: frame 215 and its extensions by points with all arrows. */
+    /** Theorem 52: frame 215 and its extensions by points with all arrows. */
     @Test
     void secondMomentFamily() {
         assertTrue(CentralFrames.secondMoment(CentralFrames.frame(4, 215)));

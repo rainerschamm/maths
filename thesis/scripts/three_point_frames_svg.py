@@ -11,10 +11,10 @@ GROWTH = {0: "No growth", 1: "No growth", 2: "No growth", 3: "Very slow growth",
 NAMES = {0: "K₃", 2: "K₄", 6: "K₆", 8: "K₅", 9: "K₉"}
 
 CLASSES = [  # key, colour, short label, legend text, patterns
-    ("k0", "#0072B2", "absent · kernel, E → 0", "Absent: has a kernel, expectation → 0 (kernel-proof.md)", [0, 2, 4, 6]),
-    ("kg", "#8E44AD", "absent · kernel, E grows", "Absent: has a kernel, expectation grows (kernel-proof.md)", [3, 7, 12, 14]),
-    ("nk", "#D55E00", "absent · no kernel", "Absent: no kernel, bespoke proof (one-loop / pattern-9 proofs)", [1, 8, 9]),
-    ("ex", "#009E73", "present", "Present: explicit partition exists a.s. (existence-proof.md)", [5, 10, 11, 13, 15]),
+    ("k0", "#0072B2", "absent · kernel, E → 0", "Absent: has a kernel, expectation → 0 (Theorem 3)", [0, 2, 4, 6]),
+    ("kg", "#8E44AD", "absent · kernel, E grows", "Absent: has a kernel, expectation grows (Theorem 3)", [3, 7, 12, 14]),
+    ("nk", "#D55E00", "absent · no kernel", "Absent: no kernel, separate proofs (Theorems 5 and 7)", [1, 8, 9]),
+    ("ex", "#009E73", "present", "Present: explicit partition exists a.s. (Theorem 8)", [5, 10, 11, 13, 15]),
 ]
 CLS = {p: c for c in CLASSES for p in c[4]}
 

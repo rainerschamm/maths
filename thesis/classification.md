@@ -16,9 +16,9 @@ A frame with a central point and $m$ other points is determined by the arrows am
 
 The first three exclude each other, but they are not exhaustive: $P_n$ could also converge to a number strictly between $0$ and $1$, or oscillate between other values. No frame is known to do that.
 
-**Oscillating frames exist, but so far only for $p\ne\tfrac12$.** The cause is arithmetic. A partition needs clusters whose sizes are integers near $\log_{1/q}n$ and whose sizes must hit certain targets within a bounded factor; changing a size by one point changes the target by the factor $1/q$. For some $q$ there are sizes $n$ at which no choice fits, and sizes at which one does (`second-moment-theorem.md`).
+**Oscillating frames exist, but so far only for $p\ne\tfrac12$.** The cause is arithmetic. A partition needs clusters whose sizes are integers near $\log_{1/q}n$ and whose sizes must hit certain targets within a bounded factor; changing a size by one point changes the target by the factor $1/q$. For some $q$ there are sizes $n$ at which no choice fits, and sizes at which one does ([Theorem 52](statements/052-type-e.md)).
 
-**Whether a frame oscillates at $p=\tfrac12$ is open.** The four almost absent frames are the candidates: for them the expected number of configurations tends to $0$ along most sizes and grows like $\sqrt{\log n}$ along the others (Theorem O of `remaining-frames.md`).
+**Whether a frame oscillates at $p=\tfrac12$ is open.** The four almost absent frames are the candidates: for them the expected number of configurations tends to $0$ along most sizes and grows like $\sqrt{\log n}$ along the others ([Theorem 71](statements/071-almost-absent.md).
 
 The classification below is for $p=\tfrac12$, which is the uniform distribution on frames.
 
@@ -38,19 +38,19 @@ The colours:
 
 | Colour | Classification | Where proved |
 |---|---|---|
-| dark blue | absent: the frame has a kernel | `kernel-proof.md` |
-| light blue | absent: it maps onto a smaller absent frame, so its axiom is redundant | `four-point-frames.md`, Lemma 1 |
-| purple | absent: sparse-frame theorem | `sparse-frames-proof.md` |
-| pink | absent: host merged into the centre | `host-frames-proof.md` |
-| ochre | absent: critical cycle | `critical-frames-proof.md` |
-| brown | absent: first-moment theorems L1 to L3, M and N | `absent-frames.md`, `remaining-frames.md` |
-| green | present: anchor construction | `four-point-frames.md`, Lemma 2 |
-| light green | present: seed theorems | `seed-lemma.md` |
-| dark teal | present: second-moment theorems (215, 30207 and seven more) | `frame-215.md`, `second-moment-theorem.md`, `eight-frames.md` |
-| pale teal | present: anchor with an out-seed (Theorem G) | `anchored-frames.md` |
-| lime | present: chain from a seed without a loop (Theorem H) | `anchored-frames.md` |
-| yellow | almost absent (Theorem O) | `remaining-frames.md` |
-| orange | open | `remaining-frames.md` |
+| dark blue | absent: the frame has a kernel | [Theorem 3](statements/003-frames-with-kernel.md) |
+| light blue | absent: it maps onto a smaller absent frame, so its axiom is redundant | [Lemma 9](statements/009-transfer-down.md) |
+| purple | absent: sparse-frame theorem | [Theorem 17](statements/017-sparse-frames.md), [Theorem 50](statements/050-sparse-subset.md) |
+| pink | absent: host merged into the centre | [Theorem 25](statements/025-merged-hosts.md) |
+| ochre | absent: critical cycle | [Theorem 27](statements/027-critical-cycles.md) |
+| brown | absent: first-moment theorems for a small sub-configuration | Theorems [66](statements/066-cut-off-piece.md) to [70](statements/070-cut-off-chain.md) |
+| green | present: anchor construction | [Lemma 10](statements/010-anchor-construction.md) |
+| light green | present: seed theorems, and frame 40703 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md), [Theorem 42](statements/042-forests.md), [Theorem 44](statements/044-precise-link.md), [Theorem 61](statements/061-frame-40703-present.md) |
+| dark teal | present: second-moment theorems (215, 30207 and seven more) | [Theorem 45](statements/045-frame-215-present.md), [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md) |
+| pale teal | present: anchor with an out-seed | [Theorem 58](statements/058-anchored-out-seed.md) |
+| lime | present: chain from a seed without a loop | [Theorem 59](statements/059-chains.md) |
+| yellow | almost absent | [Theorem 71](statements/071-almost-absent.md) |
+| orange | open | [five-point-frames.md](five-point-frames.md) |
 
 The purple, pink and ochre frames are the ones that give **new independent axioms**: they are absent and have no smaller absent image.
 
@@ -89,14 +89,14 @@ Let $f$ be the number of missing arrows among the $m$ non-central points, out of
 What this shows:
 
 - **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $8$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
-- **Present frames have fewer missing arrows, but not as few as it first seemed.** The largest $f$ of a frame proved present is $2$, $4$, $7$ for $m=2,3,4$. Before Theorem G of `anchored-frames.md` it was $6$ for $m=4$, and the pattern $2m-2$ suggested itself; frame 5495, with seven missing arrows, ended that.
+- **Present frames have fewer missing arrows, but not as few as it first seemed.** The largest $f$ of a frame proved present is $2$, $4$, $7$ for $m=2,3,4$. Before [Theorem 58](statements/058-anchored-out-seed.md) it was $6$ for $m=4$, and the pattern $2m-2$ suggested itself; frame 5495, with seven missing arrows, ended that.
 - **The frames not yet settled sit in between**: the open ones at $f=4$ and $5$, the almost absent ones at $f=5$ to $7$, for $m=4$.
 
 So $f\ge2m-1$ does not force absence: it fails for $m=4$.
 
 ## Pattern 2: hosts
 
-A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from the non-central points except the arrow $c\to y$ (`sparse-frames-proof.md`). A point *has a host* if some other point is a host for it.
+A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from the non-central points except the arrow $c\to y$ ([Theorem 17](statements/017-sparse-frames.md)). A point *has a host* if some other point is a host for it.
 
 | Points that have a host | absent | present | almost absent or open |
 |---|---|---|---|
@@ -106,7 +106,7 @@ A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from t
 | one | 195 | 55 | 4 + 2 |
 | two | 1 | 9 | 0 |
 
-- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of Theorem B of `seed-lemma.md`, where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
+- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of [Theorem 41](statements/041-out-seed.md), where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
 - **Almost all present and open frames have a host.** A host is what allows a cluster to be small, and every construction of a partition so far uses a small cluster.
 
 So the presence of a host is the best single indicator. It separates the "easy absent" frames from the rest much more sharply than the number of missing arrows does.
@@ -126,13 +126,13 @@ So the presence of a host is the best single indicator. It separates the "easy a
 | 4 | 218 | 0 | 0 |
 
 - **With enough points without a loop, every frame is absent**: two or more for $m=2$ and $m=3$, three or more for $m=4$. A cluster of a point without a loop is an independent set, which can have at most about $\log_{1/q}n$ points, and the frames cannot accommodate that many small clusters.
-- Present frames have at most one point without a loop, with five exceptions at five points (three from Theorem I of `eight-frames.md`, where one of the two is a single-point anchor, and frame 15831).
+- Present frames have at most one point without a loop, with five exceptions at five points (three from [Theorem 64](statements/064-anchor-with-seed.md), where one of the two is a single-point anchor, and frame 15831).
 
 ## What the patterns suggest
 
 1. **Absence is the rule, and it has a simple cause in most cases**: no host, and more missing arrows than a few logarithmic clusters can pay for. This is the sparse-frame theorem and its subset version.
 2. **Presence needs a small cluster and a place for the points that miss it**, that is, a host. All the existence proofs (anchors, seed theorems) build on this.
-3. **The open cases are mostly frames with a host in which the small cluster is still constrained from two sides.** In the language of `seed-lemma.md`, some cluster must lie in $Z(P_t)\cap Z(P_{t'})$. Frame 215, the last four-point frame to be settled, is of this kind (although it has no host), and its proof in `frame-215.md` is the model for them.
+3. **The open cases are mostly frames with a host in which the small cluster is still constrained from two sides.** In the language of [four-point-frames.md](four-point-frames.md), some cluster must lie in $Z(P_t)\cap Z(P_{t'})$. Frame 215, the last four-point frame to be settled, is of this kind (although it has no host), and its proof in [Theorem 45](statements/045-frame-215-present.md) is the model for them.
 
 None of the three patterns is a theorem as stated. They are observations on the frames with at most five points.
 
@@ -142,11 +142,11 @@ Most of the proofs hold for every fixed $p$, and then so does the category. Wher
 
 | Frames | present | oscillating | absent | Where |
 |---|---|---|---|---|
-| 215 and 30207 (frames of type E) | $p<0.7485$ | $0.7486<p<0.9509$ | probably for $p>0.951$ (proved except at one position of $n$) | Theorem E, `second-moment-theorem.md` |
-| 221 | $p<0.9313$ | $p>0.9314$ | never | Theorem F |
-| 30651, 30655 (Theorem A with a seed without a loop that a bulk point misses) | $p<0.9313$ | $p>0.9314$ | never | Theorem A′ |
+| 215 and 30207 (frames of type E) | $p<0.7485$ | $0.7486<p<0.9509$ | probably for $p>0.951$ (proved except at one position of $n$) | [Theorem 52](statements/052-type-e.md) |
+| 221 | $p<0.9313$ | $p>0.9314$ | never | [Theorem 55](statements/055-frame-221-every-p.md) |
+| 30651, 30655 ([Theorem 39](statements/039-in-seeds.md) with a seed without a loop that a bulk point misses) | $p<0.9313$ | $p>0.9314$ | never | [Theorem 57](statements/057-in-seeds-every-p.md) |
 
-For the following results only $p=\tfrac12$ is claimed; their exponents depend on $p$ and the category may change: Theorems H, I and K (present), L1, L2 and N (absent), O (almost absent). Proved for every $p$: the kernel, sparse, merged-host and cycle results, Theorems L3 and M (absent); the anchor construction, Theorems B, C, D, G and J (present).
+For the following results only $p=\tfrac12$ is claimed; their exponents depend on $p$ and the category may change: Theorems [59](statements/059-chains.md), [62](statements/062-frames-30639-16239-present.md) and [64](statements/064-anchor-with-seed.md) (present), [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md) and [70](statements/070-cut-off-chain.md) (absent), [71](statements/071-almost-absent.md) (almost absent). Proved for every $p$: the kernel, sparse, merged-host and cycle results and Theorems [68](statements/068-two-seeds-one-class.md) and [69](statements/069-isolated-pair.md) (absent); the anchor construction and Theorems [41](statements/041-out-seed.md), [42](statements/042-forests.md), [44](statements/044-precise-link.md), [58](statements/058-anchored-out-seed.md) and [61](statements/061-frame-40703-present.md) (present).
 
 So the picture above, and with it the set of axioms, belongs to $p=\tfrac12$.
 

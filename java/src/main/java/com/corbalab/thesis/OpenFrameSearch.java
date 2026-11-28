@@ -10,7 +10,7 @@ import java.util.Random;
 
 /**
  * Searches a given frame for partitions of the 4-point types 221 and 319, using the structure
- * worked out in ../thesis/open-frames.md, and estimates by simulation (p = 1/2) how often random
+ * worked out in thesis/four-point-frames.md, and estimates by simulation (p = 1/2) how often random
  * frames have one. Z(S) denotes the set of points that send no arrow into S.
  *
  * <p><b>Frame 221</b> (arrows 11 13 21 22 31 32): in a partition (A, P1, P2, P3), P3 is an

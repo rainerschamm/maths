@@ -1,0 +1,27 @@
+# Corollary 12: Minimal absent frames are the independent axioms
+
+*Formerly Corollary 2 of frame-20-proof.md. Range of $p$: not about p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
+
+**Corollary 12.** Let $\mathcal A$ be the set of formulae $\chi_{\mathcal F}$ with $\mathcal F$ absent. For an absent frame $\mathcal F$, the following are equivalent:
+
+- (a) $\chi_{\mathcal F}$ follows from $ML^{r}$ together with the other members of $\mathcal A$;
+- (b) $\mathcal F$ maps p-morphically onto a smaller absent frame.
+
+*Proof.* (b)⇒(a) is Theorem 3.34. For (a)⇒(b), suppose $\mathcal F$ has no smaller absent image. Its only other images are isomorphic to $\mathcal F$, and they give the same formula up to renaming the variables. So no other member of $\mathcal A$ comes from an image of $\mathcal F$, and [Theorem 11](011-independence-of-axioms.md) shows that $\chi_{\mathcal F}$ does not follow from them. **Q.E.D.**
+
+So the **irredundant candidate axioms** are exactly the absent frames with no smaller absent image. Moreover, each of them is independent of all the others *simultaneously*, not just of any finite subset.
+
+| Points | Irredundant absent frames | Status |
+|---|---|---|
+| 2 | $F_2$ ($y$ without loop) | proved ([Theorem 1](001-no-kernels.md)) |
+| 3 | pattern 1 ($K_5$), pattern 9 ($K_9$) | proved ([Theorem 5](005-k5-absent.md), [Theorem 7](007-k9-absent.md)) |
+| 4 | the 18 fast decayers of `four-point-frames.md`, and frames 93, 107, 311 and 371; possibly also 215, 221, 319 | the 18 are proved in [Theorem 17](017-sparse-frames.md) (frame 20 also below), 93 and 107 in [Theorem 25](025-merged-hosts.md), 311 and 371 in [Theorem 27](027-critical-cycles.md); the other three are open |
+| $p+1$, $p$ an odd prime | the cycle frame $C_p$ | proved ([Theorem 14](014-cycle-frames-absent.md)) |
+
+The 3-point frames $K_3$, $K_4$ and $K_6$ (patterns 0, 2, 6) are redundant, since they all map onto $F_2$. The 23 TRANSFER frames at 4 points are redundant as well.
+
+This also answers the question left open in [Theorem 5](005-k5-absent.md) and [Theorem 7](007-k9-absent.md): $\chi_{K_5}$ and $\chi_{K_9}$ do **not** follow from $\chi_{K_3}$, $\chi_{K_4}$, or any other $\chi_{\mathcal F_1}$ that is not an image.
+
+## Remarks and checks
+
+**What is still unproved.** [Theorem 11](011-independence-of-axioms.md) and Corollary 12 rest on the thesis's Theorem 3.30, Lemma 3.26 and Theorem 3.34, and on the standard fact that onto p-morphisms preserve validity in the language with $\mathbf A$. They do not depend on any of the new numerics. [Theorem 13](013-frame-20-absent.md) is self-contained.

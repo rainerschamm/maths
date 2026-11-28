@@ -13,37 +13,38 @@ import java.util.TreeMap;
 
 /**
  * Classifies the finite frames with m points whose point 0 is central, up to relabelling the
- * non-central points 1..m-1, by the rules of ../thesis/four-point-frames.md:
+ * non-central points 1..m-1. The statements cited by number are in thesis/statements/; the story
+ * is told in thesis/three-point-frames.md, four-point-frames.md and five-point-frames.md. The
+ * classification is for p = 1/2.
  *
  * <ol>
- *   <li>KERNEL: the frame has a kernel, i.e. maps onto F2 (kernel-proof.md). Partition absent.
+ *   <li>KERNEL: the frame has a kernel, i.e. maps onto F2 (Theorem 3). Partition absent.
  *   <li>TRANSFER: maps p-morphically onto a smaller central frame whose partition is almost surely
- *       absent. Partition absent, and chi_F follows from the smaller frame's formula (Thm 3.34).
- *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9).
- *   <li>SPARSE: the sparse-frame theorem applies (sparse-frames-proof.md), in its original form or,
- *       after the next two rules, in the subset form. Partition absent.
+ *       absent (Lemma 9). Partition absent, and chi_F follows from the smaller frame's formula.
+ *   <li>BESPOKE: settled absent by a separate first-moment proof (3-point patterns 1/8 and 9:
+ *       Theorems 5 and 7).
+ *   <li>SPARSE: the sparse-frame theorem applies (Theorem 17), in its original form or, after the
+ *       next two rules, in the subset form (Theorem 50). Partition absent.
  *   <li>MERGED: after merging some clusters into the central one, the remaining conditions are
- *       those of the K5 proof, the K9 proof or the nested-kernel theorem (host-frames-proof.md).
- *       Partition absent.
- *   <li>CYCLE: the critical-cycle theorem applies (critical-frames-proof.md). Partition absent.
- *   <li>ANCHOR: the anchor construction applies (existence-proof.md, generalised). Partition present.
- *   <li>SEED: the seed theorems apply (seed-lemma.md; they contain the proofs for the 4-point
- *       frames 221 and 319 of open-frames.md). Partition present.
- *   <li>MOMENT: present by the second-moment theorem of second-moment-theorem.md (Theorem E), for
- *       1 - p > 0.2515 and so for p = 1/2: 4-point frame 215 and the frames obtained from it by
- *       adding points that have all arrows. For larger p these frames have no limiting
- *       probability or are absent; see the note.
- *   <li>CUTOFF: absent by a first-moment theorem about a small sub-configuration: Theorems L1 to L3
- *       of absent-frames.md (a seed without a loop whose class is cut off) and Theorems M and N of
- *       remaining-frames.md (an isolated pair with a common exception; a chain whose last cluster
- *       is cut off from the seed or its class).
- *   <li>ANCHORED: present by Theorem G of anchored-frames.md: a point with a host serves as a
- *       single-point anchor and the rest of the frame is an out-seed frame (Theorem B).
- *   <li>CHAIN: present by Theorem H of anchored-frames.md (5-point frames 16253, 30203, 30653), for
- *       p = 1/2; a seed without a loop whose class has a prescribed size.
- *   <li>ALMOST_ABSENT: Theorem O of remaining-frames.md (p = 1/2): the probability of a partition
- *       tends to 0 along a set of sizes of density 1; at the other sizes nothing is known. Not
- *       counted as absent, so it is not used for TRANSFER.
+ *       those of the K5 proof, the K9 proof or the nested-kernel theorem (Theorem 25). Absent.
+ *   <li>CYCLE: the critical-cycle theorem applies (Theorem 27). Partition absent.
+ *   <li>CUTOFF: absent by a first-moment theorem about a small sub-configuration: a seed without
+ *       a loop whose class is cut off (Theorems 66 to 68), an isolated pair with a common
+ *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70).
+ *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
+ *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
+ *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
+ *   <li>MOMENT: present by a second-moment theorem: frame 215 and the frames obtained from it by
+ *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
+ *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
+ *       with a seed without a loop (Theorem 64).
+ *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
+ *       the rest of the frame is an out-seed frame (Theorem 41).
+ *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
+ *       without a loop whose class has a prescribed size.
+ *   <li>ALMOST_ABSENT: Theorem 71: the probability of a partition tends to 0 along a set of sizes
+ *       of density 1; at the other sizes nothing is known. Not counted as absent, so it is not
+ *       used for TRANSFER.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -202,7 +203,7 @@ public class CentralFrames {
   }
 
   /**
-   * The hypotheses of the sparse-frame theorem (sparse-frames-proof.md), with y = m-1 non-central
+   * The hypotheses of the sparse-frame theorem (Theorem 17), with y = m-1 non-central
    * points:
    *
    * <ul>
@@ -248,7 +249,7 @@ public class CentralFrames {
   }
 
   /**
-   * The three "merged" conditions of host-frames-proof.md. S and T range over disjoint non-empty
+   * The three "merged" conditions of Theorem 25. S and T range over disjoint non-empty
    * sets of non-central points; "rest" is every other point, the central one included. Returns 1,
    * 2 or 3 for the first that applies, 0 for none:
    *
@@ -280,7 +281,7 @@ public class CentralFrames {
   }
 
   /**
-   * The subset version of the sparse-frame theorem (sparse-frames-proof.md, Theorem 2): a
+   * The subset version of the sparse-frame theorem (Theorem 17, Theorem 2): a
    * non-empty set of non-central points, none of which has a host, with more absent arrows among
    * them (loops included) than points. Returns the set as a bit set over points, or -1.
    */
@@ -298,7 +299,7 @@ public class CentralFrames {
     return -1;
   }
 
-  /** Is there a host for the non-central point z (sparse-frames-proof.md)? */
+  /** Is there a host for the non-central point z (Theorem 17)? */
   static boolean hasHostFor(boolean[][] e, int z) {
     int m = e.length;
     for (int c = 1; c < m; c++) {
@@ -311,7 +312,7 @@ public class CentralFrames {
   }
 
   /**
-   * The hypotheses of the critical-cycle theorem (critical-frames-proof.md): a set Z of at least
+   * The hypotheses of the critical-cycle theorem (Theorem 27): a set Z of at least
    * three non-central points such that
    *
    * <ul>
@@ -353,17 +354,17 @@ public class CentralFrames {
   }
 
   /**
-   * The hypotheses of the seed theorems of seed-lemma.md. Returns 1 if Theorem A (in-seeds)
-   * applies, 3 or 4 if Theorem C or D (forests, see {@link #forest}) applies, 2 if Theorem B
+   * The hypotheses of the seed theorems of thesis/four-point-frames.md. Returns 1 if Theorem 39 (in-seeds)
+   * applies, 3 or 4 if Theorem 42 or D (forests, see {@link #forest}) applies, 2 if Theorem 41
    * (out-seed) applies, 0 if none.
    *
-   * <p>Theorem A: the non-central points are divided into seeds s_1..s_a, classes c_1..c_a and
+   * <p>Theorem 39: the non-central points are divided into seeds s_1..s_a, classes c_1..c_a and
    * bulk points so that (i) c_i has no arrow to s_i; (ii) every other arrow among non-central
    * points is present, except possibly loops at seeds and arrows from bulk points to classes;
    * (iii) at most one seed has no loop; (iv) if I is the set of classes missed by some bulk
    * point, every non-empty subset of I is the set of classes missed by some bulk point.
    *
-   * <p>Theorem B: a looped non-central point t that receives arrows from all non-central points,
+   * <p>Theorem 41: a looped non-central point t that receives arrows from all non-central points,
    * sends no arrow to at least one of them, and such that all arrows among the other non-central
    * points are present.
    */
@@ -388,8 +389,8 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem G of anchored-frames.md. Returns a point y (1-based index among all points) such that y
-   * has a host and the frame without y satisfies Theorem B (some point t has a loop, receives an
+   * Theorem 58. Returns a point y (1-based index among all points) such that y
+   * has a host and the frame without y satisfies Theorem 41 (some point t has a loop, receives an
    * arrow from every other non-central point, misses at least one point, and all other arrows are
    * present). Returns 0 if there is none. The arrows between y and the other points are arbitrary,
    * apart from those of the host.
@@ -417,7 +418,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem H of anchored-frames.md, for frames with four non-central points s, c, u, w whose
+   * Theorem 59, for frames with four non-central points s, c, u, w whose
    * absent arrows are exactly: the loop at s, c -> s, u -> c, and one of c -> w [frame 30203],
    * w -> u [frame 30653], s -> w [frame 16253].
    */
@@ -439,7 +440,7 @@ public class CentralFrames {
   }
 
   /**
-   * The fourth frame of Theorem H (30139): the absent arrows are exactly the loop at s, c -> s,
+   * The fourth frame of Theorem 59 (30139): the absent arrows are exactly the loop at s, c -> s,
    * u -> c, c -> w and w -> c.
    */
   static boolean chainSeed5(boolean[][] e) {
@@ -462,7 +463,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem J of eight-frames.md (frame 40703): four non-central points t, r, u, w, all with loops,
+   * Theorem 61 (frame 40703): four non-central points t, r, u, w, all with loops,
    * whose absent arrows are exactly t -> r, t -> u and r -> w.
    */
   static boolean outTree(boolean[][] e) {
@@ -479,7 +480,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem K of eight-frames.md: four non-central points s, c, b, w whose absent arrows are exactly
+   * Theorem 62: four non-central points s, c, b, w whose absent arrows are exactly
    * the loop at s, c -> s, and either (b -> c and b -> w) [frame 30639] or (c -> w and s -> b)
    * [frame 16239].
    */
@@ -499,7 +500,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem I of eight-frames.md: four non-central points y, h, s, c such that h is a host for y;
+   * Theorem 64: four non-central points y, h, s, c such that h is a host for y;
    * among h, s, c the only absent arrows are c -> s and the loop at s; and y has arrows to s and
    * to c. The loop at y and the arrows s -> y, c -> y are arbitrary.
    */
@@ -532,7 +533,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorems L1 to L3 of absent-frames.md. With N(t) the set of non-central points that have no
+   * Theorems 66 to 68. With N(t) the set of non-central points that have no
    * arrow to t, and s a point without a loop:
    *
    * <ul>
@@ -542,8 +543,8 @@ public class CentralFrames {
    *   <li>3: N(s) = {s, t} and N(s2) = {s2, t} for a second point s2 without a loop.
    * </ul>
    *
-   * Returns the number of the first that applies, or 0. The numbers 4 and 5 stand for Theorems M
-   * and N of remaining-frames.md, described in the code below.
+   * Returns the number of the first that applies, or 0. The numbers 4 and 5 stand for Theorems 69
+   * and 70, described in the code below.
    */
   static int cutOff(boolean[][] e) {
     int m = e.length;
@@ -565,7 +566,7 @@ public class CentralFrames {
           if (s2 != s && s2 != t && !e[s2][s2] && missers(e, s2) == (1 << s2 | 1 << t)) return 3;
       }
     }
-    // Theorem M of remaining-frames.md: r and q have loops and no arrows between them, both without
+    // Theorem 69: r and q have loops and no arrows between them, both without
     // a host; every other point with no arrow to r or to q is one point t; and at least two of the
     // four kinds of arrows between t and r, q are absent.
     for (int r = 1; r < m; r++)
@@ -579,7 +580,7 @@ public class CentralFrames {
           if (absent >= 2) return 4;
         }
       }
-    // Theorem N of remaining-frames.md: s has no loop, N(s) = {s, c}, N(c) = {y}, and s or c has no
+    // Theorem 70: s has no loop, N(s) = {s, c}, N(c) = {y}, and s or c has no
     // arrow to y.
     for (int s = 1; s < m; s++) {
       if (e[s][s]) continue;
@@ -593,7 +594,7 @@ public class CentralFrames {
   }
 
   /**
-   * The fifth frame of Theorem H (15831): the absent arrows are exactly the loops at s and t,
+   * The fifth frame of Theorem 59 (15831): the absent arrows are exactly the loops at s and t,
    * c -> s, t -> c and h -> t.
    */
   static boolean chainSeed15831(boolean[][] e) {
@@ -610,7 +611,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem O of remaining-frames.md: s has no loop, N(s) = {s, c, y}, every non-central point has
+   * Theorem 71: s has no loop, N(s) = {s, c, y}, every non-central point has
    * an arrow to c, and c has no arrow to y.
    */
   static boolean almostAbsent(boolean[][] e) {
@@ -626,7 +627,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem E of second-moment-theorem.md: there are non-central points c, s, t such that the only
+   * Theorem 52: there are non-central points c, s, t such that the only
    * absent arrows among the non-central points are c -> s, c -> t and the loop at s. (All other
    * non-central points then have all arrows.)
    */
@@ -643,7 +644,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorems C and D of seed-lemma.md. Say that c is a child of t if c != t and c has no arrow to
+   * Theorems 42 and 44. Say that c is a child of t if c != t and c has no arrow to
    * t. Returns 3 if
    *
    * <ul>

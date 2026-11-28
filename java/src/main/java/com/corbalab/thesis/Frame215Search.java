@@ -13,7 +13,7 @@ import java.util.Random;
  * arrows y1->y1, y1->y2, y1->y3, y2->y2, y3->y1, y3->y2 among its non-central points), and
  * estimates by simulation how likely that is in a random frame (p = 1/2).
  *
- * <p>The search uses the structure worked out in ../thesis/frame-215.md. In a 215-partition
+ * <p>The search uses the structure worked out in Lemma 29 (thesis/statements). In a 215-partition
  * (A, P1, P2, P3):
  *
  * <ul>
