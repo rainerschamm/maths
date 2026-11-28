@@ -52,6 +52,8 @@ The three terms are: $\ln2$ for the choice of the anchor; $\Phi_1$ for the seed 
 
 Hence $E[W^{2}]\le(1+o(1))E[W]^{2}$ and $P(W=0)\to0$. **Q.E.D.**
 
+**How fully this is written out.** The configuration, the expected number and the case $S=S'$ are written out. The other three ranges of the second moment are given in outline: they follow [Lemma 63](063-determined-few-common.md) and [Theorem 62](062-frames-30639-16239-present.md), with the anchor as the new element, and the factor $\Delta$ is taken from there. Of the second-moment proofs in this collection this is the one with the most new structure that has not been written out in full.
+
 **Simulation** (`scripts/anchor_seed_sim.py`: all independent sets $S$, all anchors $v$, and a direct test of the definition of a partition): number of frames with a partition, and mean number of partitions.
 
 | Frame | $n=64$ | $n=128$ | $n=256$ |

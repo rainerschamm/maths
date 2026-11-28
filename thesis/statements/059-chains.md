@@ -38,6 +38,8 @@ In each case the rest $A$ has at least $n/2$ points and receives an arrow from e
 
 So $E[W]\ge(1-\varepsilon_n)E[W'']$, and $P(W=0)\to0$ as in [Theorem 55](055-frame-221-every-p.md). **Q.E.D.**
 
+**How fully this is written out.** For the frames 16253, 30203, 30653 and 30139 the part of the proof that is specific to the frame (the sizes, and that a given $S$ with its class works with probability near $1$) is written out above. The second moment of $W''$ is that of [Theorem 55](055-frame-221-every-p.md) (a), which is written out there; only the listed changes are new. For frame 15831 the first moment is written out, and the second moment is given as a list of changes to [Theorem 62](062-frames-30639-16239-present.md) and [Lemma 63](063-determined-few-common.md); it has not been written out in full.
+
 **Other values of $p$.** For 30203 and 30653 the proof needs only a point of $\Lambda_n$ with $\Phi_1>0$, that is in $(0.465,5.357)$. That exists for every $n$ when $q>0.087$. For 16253 the window is $(1.6,5.357)$ and the proof as written needs $q>0.3$. Only $p=\tfrac12$ is claimed.
 
 **Simulation** (`scripts/chain_frames_sim.py`, all independent sets, $p=\tfrac12$): fraction of frames with a partition, and mean number of partitions.
@@ -58,7 +60,7 @@ $$
 S=P_4\text{ independent},\qquad Z(S)=S\cup T,\qquad Z(T)=P_1\cup Q,\qquad Z(Q)=T,\qquad Z(P_1)=\emptyset,
 $$
 
-where $T=P_3$ and $Q=P_2$. The sorting in [five-point-frames.md](../five-point-frames.md) looked at this frame with $T$ a single point, in which case $S$ would have to receive an arrow from every other point, and concluded that it is absent. But $T$ can have about $0.45L$ points:
+where $T=P_3$ and $Q=P_2$. An earlier heuristic sorting of the open frames (see [HISTORY.md](../../HISTORY.md)) looked at this frame with $T$ a single point, in which case $S$ would have to receive an arrow from every other point, and concluded that it is absent. But $T$ can have about $0.45L$ points:
 
 - an independent set $S$ whose class $T=Z(S)\setminus S$ has $0.45L$ points is not rare;
 - the points that have no arrows to or from $T$ then number about $n^{0.1}$, and $Q$ can be any $2L$ of them;

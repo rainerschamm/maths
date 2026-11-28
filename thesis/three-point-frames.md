@@ -47,7 +47,7 @@ This settles eight of the sixteen frames at once (patterns 0, 2, 3, 4, 6, 7, 12,
 
 Four of the eight (patterns 3, 7, 12, 14) have an expected number of partitions that *grows*. The reason is that in the rare frames with a kernel the other points can be divided in exponentially many ways. This was the first sign that counting partitions does not decide the question.
 
-**The frames without a kernel.** Three frames are absent for other reasons, each by bounding the expected number of partitions:
+**The frames without a kernel.** Three frames (patterns 1, 8 and 9) are absent for other reasons, by bounding the expected number of partitions. The same method also gives a direct proof for pattern 6:
 
 - [Theorem 5](statements/005-k5-absent.md): $K_5$ (pattern 1, and its mirror image pattern 8). Probability $O((\log n)^{3}/n)$.
 - [Theorem 7](statements/007-k9-absent.md): $K_9$ (pattern 9), two points with loops and no arrows between them. Probability $O(1/\log n)$; the proof needs a pairing of two Poisson-type sums.
@@ -63,7 +63,7 @@ $K_5$ and $K_9$ do not map onto a smaller absent frame, so their formulae are in
 
 - **The expected number of partitions misleads.** It grows for four absent frames. What decides is the probability that a partition exists.
 - **Loops matter.** In random digraphs without loops kernels almost surely exist (Fernandez de la Vega 1990). Here an independent set of $k$ points needs $k^{2}$ absent arrows instead of $k(k-1)$, and the extra factor $q^{k}$ turns existence into non-existence.
-- **Two sizes of cluster.** In every partition that occurs, a cluster is a single point, or has about $\log_{1/q}n$ points, or a constant fraction of all points.
+- **Three sizes of cluster.** In every partition that occurs, a cluster is a single point, or has about $\log_{1/q}n$ points, or a constant fraction of all points.
 
 ## Reproducing
 

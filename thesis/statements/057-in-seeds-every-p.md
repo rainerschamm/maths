@@ -40,4 +40,6 @@ For the other $i\in I$ (seeds with loops) let $k_i$ be the smallest integer with
 
 The check that the result is a partition is as in [Lemma 40](040-in-seeds-construction.md). So $E[W]\ge(1-\varepsilon_n)E[W'']$, and as in [Theorem 55](055-frame-221-every-p.md), $P(W=0)\to0$. **Q.E.D.**
 
+**How fully this is written out.** Part (b) is complete. Part (a) is a list of changes to the construction of [Lemma 40](040-in-seeds-construction.md) and to steps 1 and 3 of [Theorem 55](055-frame-221-every-p.md) (a), both of which are written out in full in their own files.
+
 The classes of the seeds with loops are now of size about $\sqrt L$ instead of a small multiple of $L$. This leaves the class of $s_1$ almost all of the $L$ points that the classes with index in $I$ may have together, and that is what makes the full window $(\frac1e,\gamma_+)$ usable.

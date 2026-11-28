@@ -72,7 +72,7 @@ Values are $\log_{10}$ of the first-moment sum. The 3-frame groups agree to all 
 
 **All 18 are now proved absent** by the sparse-frame theorem ([Theorem 17](statements/017-sparse-frames.md)). (Frame 20 was first proved in [Theorem 13](statements/013-frame-20-absent.md) and frame 98, the directed 3-cycle $C_3$, in [Theorem 14](statements/014-cycle-frames-absent.md).) They are minimal absent frames, so by [Corollary 12](statements/012-minimal-absent-frames.md) each $\chi_{\mathcal F}$ is a **new axiom**, independent of $ML^r$ and of the formulae of all frames that are not its images. Four of them (20, 21, 28, 29) have no smaller central image at all.
 
-**(b) 2 frames: slow, kernel-like decay.** Both are now **proved absent** in [Theorem 27](statements/027-critical-cycles.md), with rate $(\log n)^{-3/2}$. Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, so a proof would need the Poisson technique of [Theorem 6](statements/006-pattern-6-absent.md).
+**(b) 2 frames: slow, kernel-like decay.** Both are now **proved absent** in [Theorem 27](statements/027-critical-cycles.md), with rate $(\log n)^{-3/2}$. Frames 311 (11 12 13 22 23 33) and 371 (11 12 22 23 31 33) give identical values: $\log_{10}E = -2.15,\ -2.98,\ -4.24,\ -3.83,\ -4.57,\ -6.72,\ -7.08$ at $n=10^3, 10^6, 10^{12}, 10^{18}, 10^{30}, 10^{50}, 10^{100}$. All clusters are small. The non-monotone values are the same oscillation as for patterns 6 and 9, which is handled by the Poisson sums of [Lemma 2](statements/002-poisson-sum.md).
 
 **(c) 2 frames with a big cluster and a singleton or small set: both decay.** Both are now **proved absent** in [Theorem 25](statements/025-merged-hosts.md); the heuristics below are what that proof makes rigorous. In frames 93 (11 13 21 22 31) and 107 (11 12 21 23 31), the dominant terms have $x$ and $y_1$ of linear size, so neither `TruncatedSum` (all $y$-clusters small) nor `FullSum` (too slow beyond $n\approx 3000$) is enough. `HybridSum` lets clusters $0$ and $y_1$ take all sizes and enumerates $y_2,y_3$ up to $2\log_2 n+20$. The sum over $k_1$ is exact for the 2000 values at each end and uses the trapezoid rule around the single interior peak, since the terms are log-concave in $k_1$. It reproduces `FullSum` to 4 decimals at $n=300$ to $4500$ and is reliable to about $n=10^{13}$ in double precision.
 
@@ -102,7 +102,7 @@ $$
 E[X^n_{107}]\approx M(n)\le C\sum_k\pi(k;u_k)=O\!\left(\frac{1}{\sqrt{\log n}}\right)\longrightarrow 0
 $$
 
-by the lemma of [Theorem 6](statements/006-pattern-6-absent.md). The model alone continues the oscillation: $\log_{10}M=-3.20$, $-2.04$, $-3.26$ at $n=10^{20}$, $10^{30}$, $10^{50}$. **So frame 107's partitions almost surely do not exist, and frame 107 is another candidate new axiom.**
+by [Lemma 2](statements/002-poisson-sum.md). The model alone continues the oscillation: $\log_{10}M=-3.20$, $-2.04$, $-3.26$ at $n=10^{20}$, $10^{30}$, $10^{50}$. **So frame 107's partitions almost surely do not exist, and frame 107 is another candidate new axiom.**
 
 **(d) 3 frames: growing expectation.** Frames 215 (arrows 11 12 13 22 31 32), 221 (11 13 21 22 31 32) and 319 (11 12 13 21 22 23 33). For 215 and 221 all clusters are small and the sum grows roughly like $n^{1.9}$; for 319 it grows exponentially. A growing expectation decides nothing, as patterns 3, 7, 12 and 14 showed. All three turned out to be present, each for a different reason (below).
 
@@ -149,14 +149,14 @@ After the absence results three frames were open: 215, 221 and 319, the ones wit
 
 `CentralFrames.seed` checks the hypotheses of the four theorems; the classifier applies them after the anchor construction (status SEED).
 
-| Points | Classes satisfying A, B, C or D | of these, not already present by anchors |
+| Points | Classes satisfying Theorem 39, 41, 42 or 44 | of these, not already present by anchors |
 |---|---|---|
 | 3 | 3 | 0 |
-| 4 | 8 | 2: frames 221 (A) and 319 (B) |
+| 4 | 8 | 2: frames 221 (Theorem 39) and 319 (Theorem 41) |
 | 5 | 19 | 10 |
 
 - For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
-- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 70.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 5 open and 4 almost absent.
 - No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
 
 **Frame 215.** Frame 215 has no host and only three missing arrows, so none of the theorems above applies.
@@ -191,11 +191,11 @@ So all three are present, and frame 215 is the extreme case. The last row of the
 
 ## What four points showed
 
-- **The four-point classification is complete for $p=\tfrac12$**: 92 frames absent, 12 present (two of them with a restriction on $p$ that includes $p=\tfrac12$: frame 221 for $p<0.9313$ and this one for $p<0.7485$, see [Theorem 52](statements/052-type-e.md)).
+- **The four-point classification is complete for $p=\tfrac12$**: 92 frames absent, 12 present (two of them with a restriction on $p$ that includes $p=\tfrac12$: frame 221 for $p<0.9313$ and frame 215 for $p<0.7485$, see [Theorem 52](statements/052-type-e.md)).
 - **A new kind of present frame.** The nine present 4-point frames found first all come from the anchor construction, with clusters that are single points or large. In frame 215 all three clusters have about $\log_2n$ points, and no choice of sizes makes the forced sets typical: every suitable set pays for an event of probability $n^{-c}$.
 - **Numerics can mislead in both directions.** Patterns 3, 7, 12 and 14 have a growing first-moment sum and are absent. Frame 215 has a growing first-moment sum for a reason that says little about existence, a probability of a few percent at every size that can be simulated, and is nevertheless present.
 - **The right count.** The useful quantity is not the number of partitions but the number of configurations after everything forced has been removed: here the good sets.
-- **The method should carry over.** The 55 open five-point frames in which a point misses two others have the same difficulty. The scheme of this proof (count the seed sets, bound pairs with few common points crudely, dispose of the rest by counting) does not depend on the particular frame.
+- **The method carries over.** The scheme of the proof for frame 215 (count the seed sets, bound pairs with few common points crudely, dispose of the rest by counting) does not depend on the particular frame. At five points it is used again in Theorems [52](statements/052-type-e.md), [59](statements/059-chains.md), [62](statements/062-frames-30639-16239-present.md) and [64](statements/064-anchor-with-seed.md).
 - **The answer depends on $p$**, and for some $p$ there is none ([Theorem 52](statements/052-type-e.md)).
 - **The axioms.** For $p=\tfrac12$, $\chi_{215}$ is not an axiom of $ML^{as}$, although it is valid in about $95\%$ of all frames with $1000$ points.
 

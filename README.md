@@ -108,11 +108,29 @@ $$
 
 Since $|Z(S)|$ is typically $n\,q^{|S|}$, this ties the cluster sizes together. A frame is easy to realise when these equations can be solved with every set at its typical size.
 
+### How fully the proofs are written out
+
+Most proofs are written out step by step. Some later ones are written as a list of changes to an earlier proof, and a reader who wants to check them has to carry the changes through. Each of these files says so itself.
+
+| Statement | Written as changes to | What is new and written out |
+|---|---|---|
+| [Theorem 44](thesis/statements/044-precise-link.md) (precise link) | the construction of Theorems [42](thesis/statements/042-forests.md)/[43](thesis/statements/043-forests-construction.md) | the candidates, the chain, the bookkeeping for the arrows already used |
+| [Theorem 52](thesis/statements/052-type-e.md) (a) for $p\ne\tfrac12$ | the second moment of [Theorem 45](thesis/statements/045-frame-215-present.md) | the sizes and every constant that depends on $p$; part (b) is complete |
+| [Theorem 57](thesis/statements/057-in-seeds-every-p.md) (a) | [Lemma 40](thesis/statements/040-in-seeds-construction.md) and [Theorem 55](thesis/statements/055-frame-221-every-p.md) | the sizes and the changed steps; part (b) is complete |
+| [Theorem 58](thesis/statements/058-anchored-out-seed.md), [Theorem 61](thesis/statements/061-frame-40703-present.md) | the stages and constants of [Theorem 36](thesis/statements/036-frame-319-present.md) | the anchor and the pools; [Lemma 60](thesis/statements/060-covering-by-subset.md) |
+| [Theorem 59](thesis/statements/059-chains.md) | the second moment of [Theorem 55](thesis/statements/055-frame-221-every-p.md); for frame 15831 that of [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | sizes, first moments, and that a given seed works |
+| [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | the second moment of [Theorem 45](thesis/statements/045-frame-215-present.md) | configurations, sizes, and [Lemma 63](thesis/statements/063-determined-few-common.md) |
+| [Theorem 64](thesis/statements/064-anchor-with-seed.md) | [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) and [Lemma 63](thesis/statements/063-determined-few-common.md) | configuration, first moment; the second moment in outline only |
+
+All 72 statement files were re-read end to end on 28 November 2026 (by the AI): the frame conditions were re-derived from the arrow lists, and the constants recomputed. That is a consistency check, not a review.
+
 ### Computed or conjectured, not proved
 
 | Claim | Evidence | Where |
 |---|---|---|
 | Frame 15799 (five points) is absent. | The expected number of partitions, computed exactly up to $n=2^{263}$, is about $0.1/(\log_2n)^2$. | [five-point-frames.md](thesis/five-point-frames.md) |
+| The thresholds $p=0.7485$, $0.9509$ for frames of type E. | A numerical scan of the explicit exponent $\Psi$ over all positions (`thesis/scripts/frame215_exponent.py`); the theorem itself is proved for any sequence of sizes on which the exponent keeps its sign. | [Corollary 53](thesis/statements/053-type-e-present.md), [Corollary 54](thesis/statements/054-type-e-oscillating.md) |
+| Frames of type E are absent for $p>0.951$. | Proved except at one arithmetic position of $n$, where the exact sum was computed and decays like $1/\log n$. | [Theorem 52](thesis/statements/052-type-e.md) |
 | Rates and sharpness | Tables comparing every bound with exact sums. | in the statement files, under "Remarks and checks" |
 
 ### Software
@@ -150,7 +168,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 3. **Six and seven points.** A sample with the rules that are stated for every size leaves about 20% (six points) and 30% (seven points) of the frames with 4 to 6 missing arrows unsettled, and almost none elsewhere. Several five-point theorems are not yet stated for larger frames.
 4. **Is there an oscillating frame at $p=\tfrac12$?** See item 1.
 5. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
-6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$; The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
+6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
 7. **Review.** Everything here should be read by someone else. Pages 34 and 35 of the thesis are missing from the LaTeX source and the Markdown conversion (they are in the PDF).
 
 Questions for a reader who knows the area:
