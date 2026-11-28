@@ -4,15 +4,14 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.Random;
 
 /**
  * A stratified random sample of the central frames with m points, for sizes at which all classes
  * cannot be listed (m = 6, 7). For each number f of missing arrows among the m - 1 non-central
  * points, it draws frames with exactly f missing arrows uniformly at random (labelled frames, not
- * classes) and classifies each with {@link CentralFrames#status}; TRANSFER uses the absent frames
- * with at most five points. The last line weights the strata by the number of labelled frames.
+ * classes) and classifies each with {@link CentralFrames#status}. The last line weights the strata
+ * by the number of labelled frames.
  *
  * <p>Usage: SampleFrames m [frames per stratum = 300] [seed = 11]
  */
@@ -23,10 +22,6 @@ public final class SampleFrames {
     int m = Integer.parseInt(a[0]);
     int per = a.length > 1 ? Integer.parseInt(a[1]) : 300;
     long seed = a.length > 2 ? Long.parseLong(a[2]) : 11;
-    List<boolean[][]> absentSmaller = new ArrayList<>();
-    for (int k = 2; k < m && k <= 5; k++)
-      for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(k).entrySet())
-        if (en.getValue().absent()) absentSmaller.add(CentralFrames.frame(k, en.getKey()));
     int nb = (m - 1) * (m - 1);
     Random rnd = new Random(seed);
     double[] total = new double[4];
@@ -46,7 +41,7 @@ public final class SampleFrames {
         for (int i = 0; i < nb; i++) pos.add(i);
         Collections.shuffle(pos, rnd);
         for (int i = 0; i < f; i++) e[1 + pos.get(i) / (m - 1)][1 + pos.get(i) % (m - 1)] = false;
-        CentralFrames.Status st = CentralFrames.status(e, absentSmaller, false);
+        CentralFrames.Status st = CentralFrames.status(e, false);
         int group;
         switch (st) {
           case KERNEL: group = 0; how[0]++; break;

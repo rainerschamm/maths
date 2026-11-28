@@ -382,4 +382,39 @@ class CentralFramesTest {
             assertEquals(0, CentralFrames.cutOff(f));
         }
     }
+
+    @Test
+    void sixPointClassification() {
+        Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(6);
+        assertEquals(291968, cl.size());               // the number of digraphs with loops on five points
+        Map<CentralFrames.Status, Integer> c = new java.util.EnumMap<>(CentralFrames.Status.class);
+        for (CentralFrames.Status s : cl.values()) c.merge(s, 1, Integer::sum);
+        int absent = 0, present = 0;
+        for (Map.Entry<CentralFrames.Status, Integer> en : c.entrySet()) {
+            if (en.getKey().absent()) absent += en.getValue();
+            else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
+                    && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
+        }
+        assertEquals(290919, absent);
+        assertEquals(308, present);
+        assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
+        assertEquals(34, c.get(CentralFrames.Status.ALMOST_ABSENT));
+        assertEquals(691, c.get(CentralFrames.Status.OPEN));
+        // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
+        for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
+            boolean[][] e = CentralFrames.frame(6, en.getKey());
+            boolean[][] e0 = CentralFrames.withoutCompletePoints(e);
+            boolean abs = CentralFrames.hasKernel(e) || CentralFrames.hasAbsentImage(e) || CentralFrames.sparse(e)
+                    || CentralFrames.sparseSubset(e) >= 0 || CentralFrames.merged(e) > 0
+                    || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0;
+            boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
+                    || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
+                    || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
+                    || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
+                    || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e);
+            assertFalse(abs && pres, "code " + en.getKey());
+            assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
+            if (en.getValue() == CentralFrames.Status.OPEN) assertEquals(6, e0.length, "code " + en.getKey());
+        }
+    }
 }

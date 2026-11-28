@@ -57,6 +57,8 @@
 
 34. Sampled the six-point frames (`SampleFrames`, 300 random frames for each number of missing arrows; table in [classification.md](thesis/classification.md)). About 99.6% are absent and about 0.2% unsettled, all with 3 to 9 missing arrows, with a peak of about one frame in six at 5 missing arrows. The family rules of step 33 settle roughly a third of what the earlier rules left. The rule chain of the classifier was moved into one method (`CentralFrames.status`) so that the sample and the full classification use the same code.
 
+35. Classified all 291,968 six-point classes ([six-point-frames.md](thesis/six-point-frames.md)). This needed two changes to the classifier: classes are enumerated by marking orbits instead of computing a canonical form for every code, and the transfer rule goes through the quotients of a frame instead of trying every map onto every smaller absent frame. The second is equivalent to the first (it reproduces the counts for three to five points) and makes six points a matter of seconds. Result: 290,919 absent, 308 present, 16 oscillating, 34 with Theorem 71 only, 691 open. A check over all classes found no frame to which both an absence rule and a presence rule apply.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -80,6 +82,7 @@ These are recorded because they show where the reasoning was weakest.
 - **The seed theorems** were expected to settle many of the open five-point frames and settled 10 of 89. Combining anchors with seeds, announced as a next step, cannot apply below six points.
 - **Frame 15799** was briefly thought to be a candidate for a frame with no limiting probability. The estimate had dropped one factor; the exact computation shows the count tends to $0$. The script used for it also had a truncation error for $n>2^{66}$ in its first version, found when the peak values did not follow the expected pattern.
 - **Frame 30191: "exponent about $+0.02$, nothing can be said".** The estimate was wrong. The expected number of configurations grows like $n$, and like $e^{0.45L}$ after removing the overcounting of the subsets $P$; the exact sums confirm it (`thesis/scripts/frame30191_expected.py`). The frame is present (step 31).
+- **"Most unsettled six-point frames are second-moment frames with one more point."** This was a guess from the sample of step 34, and step 2 of the plan (to extend Theorems 59, 62, 77, 79) was based on it. The full list shows otherwise: for 443 of the 691 open classes every present five-point frame obtained by removing a point is present by a construction, not a second moment. The plan was changed accordingly.
 - **Bounds that are only asymptotic.** Several closed forms exceed $1$ for every $n$ one could compute with. The limit statements are unaffected, and each note has a table comparing its bound with exact values.
 
 ## What the claims rest on

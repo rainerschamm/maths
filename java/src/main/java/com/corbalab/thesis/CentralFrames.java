@@ -827,14 +827,14 @@ public class CentralFrames {
   }
 
   /**
-   * The status of one frame, by the first rule that applies. absentSmaller: the absent frames with
-   * fewer points (for TRANSFER); bespoke: whether it is one of the 3-point frames K5, K9.
+   * The status of one frame, by the first rule that applies. bespoke: whether it is one of the
+   * 3-point frames K5, K9. TRANSFER uses the classification of all smaller frames.
    */
-  static Status status(boolean[][] e, List<boolean[][]> absentSmaller, boolean bespoke) {
+  static Status status(boolean[][] e, boolean bespoke) {
     boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82
     Status st;
     if (hasKernel(e)) st = Status.KERNEL;
-    else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
+    else if (hasAbsentImage(e)) st = Status.TRANSFER;
     else if (bespoke) st = Status.BESPOKE;
     else if (sparse(e)) st = Status.SPARSE;
     else if (merged(e) > 0) st = Status.MERGED;
@@ -842,7 +842,7 @@ public class CentralFrames {
     else if (sparseSubset(e) >= 0) st = Status.SPARSE;
     else if (cutOff(e) > 0) st = Status.CUTOFF;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
-    else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
+    else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
@@ -853,20 +853,85 @@ public class CentralFrames {
     return st;
   }
 
-  /** Classification of all central frames of size m, keyed by canonical code. */
+  private static final Map<Integer, Map<Integer, Status>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
+
+  /** Classification of all central frames of size m, keyed by canonical code. Computed once. */
   static Map<Integer, Status> classify(int m) {
-    List<boolean[][]> absentSmaller = new ArrayList<>();
-    for (int k = 2; k < m; k++)
-      for (Map.Entry<Integer, Status> en : classify(k).entrySet())
-        if (en.getValue().absent()) absentSmaller.add(frame(k, en.getKey()));
+    Map<Integer, Status> known = CACHE.get(m);
+    if (known != null) return known;
+    for (int k = 2; k < m; k++) classify(k);          // the smaller sizes first (for TRANSFER)
+    int[] reps = representatives(m);
+    Status[] st = new Status[reps.length];
+    java.util.stream.IntStream.range(0, reps.length).parallel()
+        .forEach(i -> st[i] = status(frame(m, reps[i]), bespoke(m, reps[i])));
     Map<Integer, Status> out = new TreeMap<>();
-    int nbits = (m - 1) * (m - 1);
-    for (int bits = 0; bits < (1 << nbits); bits++) {
-      int c = canonical(m, bits);
-      if (c != bits) continue;
-      out.put(c, status(frame(m, c), absentSmaller, bespoke(m, c)));
-    }
+    for (int i = 0; i < reps.length; i++) out.put(reps[i], st[i]);
+    out = java.util.Collections.unmodifiableMap(out);
+    CACHE.put(m, out);
     return out;
+  }
+
+  /** The smallest code of every class of frames of size m (classes under relabelling the non-central points). */
+  static int[] representatives(int m) {
+    int k = m - 1, nbits = k * k;
+    List<int[]> perms = new ArrayList<>();
+    int[] perm = new int[k];
+    for (int i = 0; i < k; i++) perm[i] = i;
+    do perms.add(perm.clone()); while (nextPermutation(perm));
+    java.util.BitSet seen = new java.util.BitSet(1 << nbits);
+    List<Integer> reps = new ArrayList<>();
+    for (int bits = 0; bits < (1 << nbits); bits++) {
+      if (seen.get(bits)) continue;
+      reps.add(bits);                                  // codes are visited in increasing order
+      for (int[] p : perms) {
+        int c = 0;
+        for (int i = 0; i < k; i++)
+          for (int j = 0; j < k; j++)
+            if ((bits >> (i * k + j) & 1) != 0) c |= 1 << (p[i] * k + p[j]);
+        seen.set(c);
+      }
+    }
+    int[] out = new int[reps.size()];
+    for (int i = 0; i < out.length; i++) out[i] = reps.get(i);
+    return out;
+  }
+
+  /**
+   * Does e map p-morphically onto a smaller absent frame? A p-morphic image is a quotient: a division
+   * of the points into blocks such that for any two blocks B, C either every point of B has an arrow
+   * into C or none has. So it is enough to go through the divisions of the points into fewer blocks
+   * and look up the status of each quotient. (Equivalent to trying all maps onto all smaller absent
+   * frames, and much faster.)
+   */
+  static boolean hasAbsentImage(boolean[][] e) {
+    return absentQuotient(e, new int[e.length], 1, 1);
+  }
+
+  private static boolean absentQuotient(boolean[][] e, int[] block, int pos, int blocks) {
+    int m = e.length;
+    if (pos < m) {
+      for (int b = 0; b <= blocks && b < m; b++) {
+        block[pos] = b;
+        if (absentQuotient(e, block, pos + 1, Math.max(blocks, b + 1))) return true;
+      }
+      return false;
+    }
+    if (blocks < 2 || blocks == m) return false;
+    boolean[][] g = new boolean[blocks][blocks];
+    for (int b = 0; b < blocks; b++)
+      for (int c = 0; c < blocks; c++) {
+        int some = 0, all = 0;
+        for (int u = 0; u < m; u++) {
+          if (block[u] != b) continue;
+          boolean into = false;
+          for (int w = 0; w < m; w++) if (block[w] == c && e[u][w]) into = true;
+          all++;
+          if (into) some++;
+        }
+        if (some != 0 && some != all) return false;      // not a quotient
+        g[b][c] = some != 0;
+      }
+    return classify(blocks).get(canonical(blocks, encode(g))).absent();
   }
 
   /** The arrows among the non-central points, e.g. "12 22 31" (empty: "-"). */
@@ -894,6 +959,16 @@ public class CentralFrames {
     Map<Status, Integer> counts = new EnumMap<>(Status.class);
     for (Status s : cl.values()) counts.merge(s, 1, Integer::sum);
     System.out.println(cl.size() + " classes: " + counts);
+    if (a.length > 1 && a[1].equals("open")) {  // the classes that are not settled, with their absent arrows
+      for (Map.Entry<Integer, Status> en : cl.entrySet()) {
+        if (en.getValue() != Status.OPEN && en.getValue() != Status.ALMOST_ABSENT) continue;
+        boolean[][] e = frame(m, en.getKey());
+        StringBuilder sb = new StringBuilder();
+        for (int i = 1; i < m; i++) for (int j = 1; j < m; j++) if (!e[i][j]) sb.append(' ').append(i).append(j);
+        System.out.println(en.getKey() + " " + en.getValue() + sb);
+      }
+      return;
+    }
     if (a.length > 1 && a[1].equals("all")) {   // one line per class: code, status, arrows
       for (Map.Entry<Integer, Status> en : cl.entrySet())
         System.out.println(en.getKey() + " " + en.getValue() + " " + arrows(m, en.getKey()));

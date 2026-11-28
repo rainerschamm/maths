@@ -23,14 +23,15 @@ The 2002 thesis computed the expected number of partitions for the sixteen 3-poi
 
 Frames are counted up to relabelling of the non-central points.
 
-| Frames with a central point and … | 2 other points | 3 other points | 4 other points |
-|---|---|---|---|
-| number of frames | 10 | 104 | 3044 |
-| **proved absent** | 7 | 92 | 2966 |
-| **proved present** | 3 | 12 | 74 |
-| **oscillating** (no limiting probability, see below) | 0 | 0 | 4 |
-| open | 0 | 0 | 0 |
-| minimal absent frames (independent axioms) | 2 | 22 | 408 |
+| Frames with a central point and … | 2 other points | 3 other points | 4 other points | 5 other points |
+|---|---|---|---|---|
+| number of frames | 10 | 104 | 3044 | 291,968 |
+| **proved absent** | 7 | 92 | 2966 | 290,919 |
+| **proved present** | 3 | 12 | 74 | 308 |
+| **oscillating** (no limiting probability, see below) | 0 | 0 | 4 | 16 |
+| only "absent at almost all sizes" | 0 | 0 | 0 | 34 |
+| open | 0 | 0 | 0 | 691 |
+| minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,032 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
@@ -146,7 +147,7 @@ The first 72 statement files were re-read end to end on 28 November 2026 (by the
 
 ### Software
 
-[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 83 tests). It contains the 2001 programs and the new ones:
+[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 84 tests). It contains the 2001 programs and the new ones:
 
 - `CentralFrames`: the classifier for any number of points. Every theorem above is a rule in it, and the tests check that no "absent" rule and "present" rule ever apply to the same frame.
 - `FullSum`, `TruncatedSum`, `HybridSum`: first-moment sums up to $n=10^{100}$.
@@ -176,7 +177,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 1. **Checking the five-point classification.** No five-point frame is open, but statements 73 to 80 are new, long, and unreviewed; several have exponents with small margins. They are the first thing to check.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
-3. **Six points.** A random sample ([classification.md](thesis/classification.md)) finds 99.6% of the six-point frames absent and about 0.2% unsettled, all with 3 to 9 missing arrows; at 5 missing arrows about one frame in six is unsettled. The second-moment theorems for single five-point frames (Theorems 59, 62, 77, 79) are extended only by points with all arrows; most of the unsettled frames probably need them with a sixth point that is not complete.
+3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 691 are open and 34 are settled only at almost all sizes. Most of the open ones are not second-moment frames with one more point, as a sample had suggested, but frames whose five-point parts can each be built directly in ways that do not fit together; the largest group (220) has one point with a host and needs a theorem for two interacting anchors.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.
 5. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
 6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
@@ -194,6 +195,7 @@ Questions for a reader who knows the area:
 | Path | Contents |
 |---|---|
 | [thesis/three-point-frames.md](thesis/three-point-frames.md), [thesis/four-point-frames.md](thesis/four-point-frames.md), [thesis/five-point-frames.md](thesis/five-point-frames.md) | The new work, told in the order of the frame sizes. Each links to the statements it uses |
+| [thesis/six-point-frames.md](thesis/six-point-frames.md), [thesis/six-point-open.txt](thesis/six-point-open.txt) | What the theorems say about the 291,968 six-point frames, and the list of the 725 that are not settled |
 | [thesis/statements/](thesis/statements/README.md) | Every theorem, lemma, proposition and corollary in its own file, with its proof; numbered globally; with an index and the notation |
 | [thesis/classification.md](thesis/classification.md) | The categories, the figures, the numbers and the patterns |
 | [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
