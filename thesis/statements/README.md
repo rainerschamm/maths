@@ -137,3 +137,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 84 | Lemma | [Covering by a subset of a small set, with any constant](084-covering-general-constant.md) | every p | new after the renumbering |
 | 85 | Theorem | [Out-forests, with or without an anchor](085-out-forests.md) | every p | new after the renumbering |
 | 86 | Theorem | [Seeds with loops and several class points, next to an anchor](086-anchored-in-stars.md) | every p | new after the renumbering |
+| 87 | Lemma | [Clusters on a cycle of absent arrows](087-cycles-of-absent-arrows.md) | every p | new after the renumbering |
+| 88 | Theorem | [A first-moment criterion for any frame](088-first-moment-criterion.md) | every p | new after the renumbering |

@@ -33,6 +33,12 @@ import java.util.TreeMap;
  *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70), an isolated
  *       pair with an independent exception (Theorem 75), a class that would have to feed two
  *       clusters (Theorem 76).
+ *   <li>CRITERION: absent by the first-moment criterion of Theorem 88 (for every p): for every
+ *       way of dividing the clusters into small and large ones, the division is impossible, or
+ *       the number of choices of the small clusters is outweighed by the arrows that must be
+ *       absent (crudely, or sharply by Lemma 87). The rule is placed after the other absence
+ *       rules, so the status shows only the frames it alone settles; it holds for most absent
+ *       frames.
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
@@ -66,7 +72,7 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
       return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
@@ -896,6 +902,149 @@ public class CentralFrames {
     return true;
   }
 
+  // ---------------------------------------------------------------------------------------------
+  // Theorem 88: the first-moment criterion.
+  // ---------------------------------------------------------------------------------------------
+
+  /** Theorem 88: every proper set S of points is excluded, crudely bounded or sharply bounded. */
+  static boolean criterion(boolean[][] e) {
+    for (int mask = 0; mask < (1 << e.length) - 1; mask++) if (criterionRule(e, mask) == 0) return false;
+    return true;
+  }
+
+  /**
+   * Theorem 88 for one set S of small points (bit i of mask: point i is small; point 0 may be
+   * small). Returns 1, 2, 3 if S is excluded by (E1), (E2), (E3); 4 if it is crudely bounded;
+   * 5 if it is sharply bounded; 0 if none of these.
+   */
+  static int criterionRule(boolean[][] e, int mask) {
+    int m = e.length;
+    boolean[] small = new boolean[m];
+    for (int i = 0; i < m; i++) small[i] = (mask >> i & 1) != 0;
+    for (int a = 0; a < m; a++) for (int b = 0; b < m; b++) if (!small[a] && !small[b] && !e[a][b]) return 1;
+    java.util.Set<Integer> patterns = new java.util.HashSet<>();
+    for (int a = 0; a < m; a++) if (!small[a]) {
+      int pat = 0;
+      for (int t = 0; t < m; t++) if (small[t] && e[a][t]) pat |= 1 << t;
+      patterns.add(pat);
+    }
+    if (!patterns.contains(mask)) return 2;
+    boolean[] forced = new boolean[m];
+    for (int t = 0; t < m; t++) if (small[t] && !patterns.contains(mask & ~(1 << t))) {
+      forced[t] = true;
+      for (int a = 0; a < m; a++) if (!small[a] && (!e[a][t] || !e[t][a])) return 3;
+    }
+    int[] anchor = new int[m];
+    java.util.Arrays.fill(anchor, -1);
+    if (crudelyBounded(e, small, forced, anchor, new boolean[m], 0)) return 4;
+    if (sharplyBounded(e, small, forced)) return 5;
+    return 0;
+  }
+
+  /**
+   * Chooses the pendants: each small point gets no anchor, or a forced anchor to or from which it
+   * has an absent arrow (a forced point anchors at most one pendant, and following anchors never
+   * returns). Then checks the quadratic form on the points that are not pendants.
+   */
+  private static boolean crudelyBounded(boolean[][] e, boolean[] small, boolean[] forced, int[] anchor, boolean[] taken, int u) {
+    int m = e.length;
+    if (u == m) {
+      for (int x = 0; x < m; x++) {
+        int y = x, steps = 0;
+        while (anchor[y] >= 0) { y = anchor[y]; if (++steps > m) return false; }
+      }
+      boolean[] in = new boolean[m];
+      for (int x = 0; x < m; x++) in[x] = small[x] && anchor[x] < 0;
+      return formNegative(e, in, forced);
+    }
+    if (crudelyBounded(e, small, forced, anchor, taken, u + 1)) return true;
+    if (!small[u]) return false;
+    for (int t = 0; t < m; t++) if (t != u && forced[t] && !taken[t] && (!e[u][t] || !e[t][u])) {
+      anchor[u] = t; taken[t] = true;
+      boolean ok = crudelyBounded(e, small, forced, anchor, taken, u + 1);
+      anchor[u] = -1; taken[t] = false;
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  /** The form Q of Theorem 88 on the points marked in: sum of kappa_u minus kappa_c kappa_u over the absent arrows used. */
+  private static int form(boolean[][] e, boolean[] in, boolean[] forced, int[] kappa) {
+    int m = e.length, q = 0;
+    for (int u = 0; u < m; u++) if (in[u]) q += kappa[u];
+    for (int c = 0; c < m; c++) for (int u = 0; u < m; u++) if (in[c] && in[u] && !e[c][u]) {
+      if (c == u && !forced[u]) continue;
+      q -= kappa[c] * kappa[u];
+    }
+    return q;
+  }
+
+  /**
+   * For every set H of points that are not forced points without a loop: f(beta) = Q(kappa), with
+   * kappa = beta on H, 1 on the other forced points and 0 elsewhere, has f(2) <= -1, is
+   * non-increasing for beta >= 2, and is not constant unless H is empty. f is a quadratic with
+   * integer coefficients, f = -A beta^2 + C beta + D with A >= 0, so f(2), f(3), f(4) decide.
+   */
+  private static boolean formNegative(boolean[][] e, boolean[] in, boolean[] forced) {
+    int m = e.length;
+    List<Integer> free = new ArrayList<>();
+    for (int u = 0; u < m; u++) if (in[u] && !(forced[u] && !e[u][u])) free.add(u);
+    for (int h = 0; h < (1 << free.size()); h++) {
+      int[] f = new int[3];
+      for (int beta = 2; beta <= 4; beta++) {
+        int[] kappa = new int[m];
+        for (int u = 0; u < m; u++) if (in[u]) kappa[u] = forced[u] ? 1 : 0;
+        for (int i = 0; i < free.size(); i++) if ((h >> i & 1) != 0) kappa[free.get(i)] = beta;
+        f[beta - 2] = form(e, in, forced, kappa);
+      }
+      int twoA = -(f[2] - 2 * f[1] + f[0]);
+      if (f[0] > -1) return false;                              // f(2) <= -1
+      if (2 * (f[1] - f[0]) + twoA > 0) return false;           // f'(2) = C - 4A <= 0
+      if (h != 0 && f[1] >= f[0]) return false;                 // not constant
+    }
+    return true;
+  }
+
+  /**
+   * Some point is not forced; every such point has two absent arrows to or from forced points;
+   * and the forced points are covered by disjoint cycles of absent arrows (a point without a
+   * loop; two points without arrows between them; three or more points, each consecutive pair
+   * with an absent arrow in at least one direction).
+   */
+  private static boolean sharplyBounded(boolean[][] e, boolean[] small, boolean[] forced) {
+    int m = e.length;
+    boolean any = false;
+    List<Integer> r = new ArrayList<>();
+    for (int u = 0; u < m; u++) if (small[u]) {
+      if (forced[u]) { r.add(u); continue; }
+      any = true;
+      int arrows = 0;
+      for (int t = 0; t < m; t++) if (forced[t]) { if (!e[u][t]) arrows++; if (!e[t][u]) arrows++; }
+      if (arrows < 2) return false;
+    }
+    return any && cycleCover(e, r, new int[r.size()], new boolean[r.size()], 0);
+  }
+
+  /** A permutation of r each of whose cycles is a cycle of absent arrows. */
+  private static boolean cycleCover(boolean[][] e, List<Integer> r, int[] sigma, boolean[] used, int i) {
+    int n = r.size();
+    if (i == n) {
+      for (int x = 0; x < n; x++) {
+        int a = r.get(x), b = r.get(sigma[x]);
+        if (sigma[x] == x) { if (e[a][a]) return false; }
+        else if (sigma[sigma[x]] == x) { if (e[a][b] || e[b][a]) return false; }
+        else if (e[a][b] && e[b][a]) return false;
+      }
+      return true;
+    }
+    for (int j = 0; j < n; j++) if (!used[j]) {
+      used[j] = true; sigma[i] = j;
+      if (cycleCover(e, r, sigma, used, i + 1)) return true;
+      used[j] = false;
+    }
+    return false;
+  }
+
   /**
    * The status of one frame, by the first rule that applies. bespoke: whether it is one of the
    * 3-point frames K5, K9. TRANSFER uses the classification of all smaller frames.
@@ -911,6 +1060,7 @@ public class CentralFrames {
     else if (criticalCycle(e) >= 0) st = Status.CYCLE;
     else if (sparseSubset(e) >= 0) st = Status.SPARSE;
     else if (cutOff(e) > 0) st = Status.CUTOFF;
+    else if (criterion(e)) st = Status.CRITERION;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;

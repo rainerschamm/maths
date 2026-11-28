@@ -5,27 +5,28 @@ import java.util.List;
 import java.util.Map;
 
 /**
- * A first-moment bound for any frame with a central point, p = 1/2.
+ * The main terms of the first-moment sum of Theorem 88, for any frame with a central point, p = 1/2.
  *
- * <p>In a partition, call a cluster small if it has at most B points and large otherwise. For a
- * choice of the set of large clusters (the central cluster is always large), and of the small
- * clusters as sets of given sizes k_t, the probability that these sets are the small clusters of a
+ * <p>In a partition, call a cluster small if it has at most B = 1.3 log2 n + 6 points and large
+ * otherwise (the central cluster is taken to be large). For a choice S of the small clusters, and
+ * of sets of given sizes k_t for them, the probability that these sets are the small clusters of a
  * partition is at most
  *
- * <pre>   prod over small c, t of ( (1 - 2^-k_t)^k_c  or  2^-(k_c k_t) )  *  W^N,</pre>
+ * <pre>   prod over small c, t of ( (1 - 2^-k_t)^k_c  or  2^-(k_c k_t) )  *  W^N  *  (enough points),</pre>
  *
  * where N is the number of the other points and W is the probability that one of them fits some
- * large cluster: the sum, over the distinct patterns of arrows from large clusters to the small
- * ones, of prod_t ( 1 - 2^-k_t or 2^-k_t ). Summing over the choices of the small sets gives a bound
- * for the probability of a partition with that set of large clusters. A choice of large clusters is
- * possible only if all arrows among them, and from the small clusters to them, are present (the
- * program treats the other cases as impossible, which is accurate up to factors 2^-B). The bound
- * also includes the probability (by Chernoff's bound, and negative association of the counts) that
- * enough of the other points have the pattern of each large cluster for it to have more than B points.
+ * large cluster a: it sends arrows into exactly the small clusters that a has arrows to, and
+ * receives no arrow from the small clusters that have no arrow to a. The last factor bounds the
+ * probability that enough points fit each large cluster for it to have more than B points
+ * (Chernoff's bound; the counts for different patterns are negatively associated). The program
+ * sums this over the sizes and over S, leaving out the sets S that Theorem 88 excludes by (E1)
+ * (two large clusters without an arrow) and (E3) (a forced small cluster and a large cluster
+ * without an arrow between them in some direction).
  *
- * <p>Unlike the expected number of partitions, this does not count the ways of dividing the
- * remaining points among large clusters with the same pattern. It can still overcount for other
- * reasons, so a small value is evidence of absence and a large value is not evidence of presence.
+ * <p>This is a numerical evaluation, not a proof: Theorem 88 needs a gap between the sizes of small
+ * and large clusters to exclude those sets, and the program uses one threshold. A small and
+ * falling value is evidence of absence. A large value is evidence of nothing, because the sum
+ * counts choices of clusters that further conditions would rule out.
  *
  * <p>Usage: FirstMoment m code [L ...]       (log2 n = L; default 14 18 22 26)
  *        FirstMoment m open [L ...]       (all classes of size m that are not settled; default 12 16 20 24)
@@ -49,16 +50,24 @@ public final class FirstMoment {
       large.add(0);
       for (int i = 1; i < m; i++) if ((mask >> (i - 1) & 1) != 0) large.add(i); else small.add(i);
       boolean ok = true;
-      for (int a : large) { for (int b : large) if (!e[a][b]) ok = false; for (int c : small) if (!e[c][a]) ok = false; }
-      if (!ok) continue;
+      for (int a : large) for (int b : large) if (!e[a][b]) ok = false;                 // (E1) of Theorem 88
       int s = small.size();
       int[] sm = new int[s];
       for (int i = 0; i < s; i++) sm[i] = small.get(i);
-      java.util.Map<Integer, Integer> pats = new java.util.TreeMap<>();
-      for (int a : large) { int pat = 0; for (int i = 0; i < s; i++) if (e[a][sm[i]]) pat |= 1 << i; pats.merge(pat, 1, Integer::sum); }
+      java.util.Map<Integer, List<Integer>> pats = new java.util.TreeMap<>();
+      for (int a : large) { int pat = 0; for (int i = 0; i < s; i++) if (e[a][sm[i]]) pat |= 1 << i; pats.computeIfAbsent(pat, x -> new ArrayList<>()).add(a); }
+      for (int i = 0; i < s && ok; i++) if (!pats.containsKey(((1 << s) - 1) & ~(1 << i)))   // sm[i] is forced: (E3)
+        for (int a : large) if (!e[a][sm[i]] || !e[sm[i]][a]) ok = false;
+      if (!ok) continue;
       int[] pat = pats.keySet().stream().mapToInt(Integer::intValue).toArray();
       int[] need = new int[pat.length];
-      for (int i = 0; i < pat.length; i++) need[i] = pats.get(pat[i]) * (B + 1);
+      int[][] outs = new int[pat.length][];        // for each large cluster of the class: the small clusters without an arrow to it
+      for (int i = 0; i < pat.length; i++) {
+        List<Integer> cl = pats.get(pat[i]);
+        need[i] = cl.size() * (B + 1);
+        outs[i] = new int[cl.size()];
+        for (int j = 0; j < cl.size(); j++) for (int c = 0; c < s; c++) if (!e[sm[c]][cl.get(j)]) outs[i][j] |= 1 << c;
+      }
       int[] k = new int[s];
       double sum = Double.NEGATIVE_INFINITY;
       if (s == 0) sum = 0;
@@ -72,7 +81,13 @@ public final class FirstMoment {
               t += e[sm[i]][sm[j]] ? k[i] * l1[k[j]] : -k[i] * (double) k[j] * ln2;
           double w = 0;
           double[] om = new double[pat.length];
-          for (int pi = 0; pi < pat.length; pi++) { double x = 1; for (int j = 0; j < s; j++) x *= (pat[pi] >> j & 1) != 0 ? 1 - q[k[j]] : q[k[j]]; om[pi] = x; w += x; }
+          for (int pi = 0; pi < pat.length; pi++) {
+            double x = 1;
+            for (int j = 0; j < s; j++) x *= (pat[pi] >> j & 1) != 0 ? 1 - q[k[j]] : q[k[j]];
+            double fit = 0;                              // no arrow from the small clusters that do not reach the large one
+            for (int o : outs[pi]) { double y = 1; for (int j = 0; j < s; j++) if ((o >> j & 1) != 0) y *= q[k[j]]; fit += y; }
+            om[pi] = x * Math.min(1.0, fit); w += om[pi];
+          }
           w = Math.min(1.0, w);
           t += (n - tot) * Math.log(w);
           for (int pi = 0; pi < pat.length; pi++) {       // the clusters with this pattern need more than B points each

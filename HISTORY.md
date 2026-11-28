@@ -65,6 +65,16 @@
 
 38. Computed a first-moment bound for every unsettled six-point class (`FirstMoment`; [six-point-frames.md](thesis/six-point-frames.md)). The bound sorts the points outside the small clusters by the arrows they send into them, which removes the trivial multiplicity of large clusters. For 349 of the 539 classes it is below $0.1$ and falling, mostly like a power of $n$: a single-point anchor pins down two or three clusters of about $\log n$ points. So most of the unsettled classes are probably absent, where step 36 and 37 had been looking for constructions. The same program was run on all 588 five- and six-point classes that the theorems classify as present or oscillating; none of the present ones has a bound below $1$. The first version of the program gave absurdly large values because it did not require a cluster declared large to receive many points.
 
+39. A general first-moment theorem ([Theorem 88](thesis/statements/088-first-moment-criterion.md), with [Lemma 87](thesis/statements/087-cycles-of-absent-arrows.md); every $p$). It was found by trying a criterion on all classified frames and looking at the division into small and large clusters that defeated it, five times:
+    - Version 1 (each small cluster paid by an absent arrow of its own; forced clusters on cycles of absent arrows) settled none of the open classes.
+    - Version 2 added that a large cluster must find enough points: a large cluster that avoids two forced clusters cannot. Still none.
+    - Version 3 used a *gap* between the sizes of small and large clusters, which makes "a large cluster avoids a forced cluster" impossible outright. It settled 100 open classes.
+    - Version 4 defined a forced cluster by the missing pattern (no large cluster has arrows to all small clusters but this one). Same 100.
+    - Writing the proof showed two holes: the central cluster had been assumed large, and with a gap the small clusters may have any polylogarithmic size, so a cluster with exactly one absent arrow to a forced cluster is not paid by the crude count. With both repaired the criterion settled nothing. The repair of the repair is the *pendant*: the choices of such a cluster cancel exactly against the forcing of its neighbour ($\sum_k\binom nkq^{kk'}\le e^{nq^{k'}}$ against $e^{-nq^{k'}}$). That gave the 100 classes back.
+
+    The criterion holds for 281,807 of the 291,019 absent six-point classes and for none of the 510 present or oscillating ones. The 100 classes it alone settles are all in the group where removing the hosted point leaves an absent five-point frame (157 classes, 57 left). Six-point counts: 291,019 absent, 494 present, 16 oscillating, 34 with Theorem 71 only, 405 open.
+    With the corrected `FirstMoment` (see the corrections below), 235 of the 439 classes still unsettled have a falling value; 14 that the first version showed as falling do not.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -90,6 +100,7 @@ These are recorded because they show where the reasoning was weakest.
 - **Frame 30191: "exponent about $+0.02$, nothing can be said".** The estimate was wrong. The expected number of configurations grows like $n$, and like $e^{0.45L}$ after removing the overcounting of the subsets $P$; the exact sums confirm it (`thesis/scripts/frame30191_expected.py`). The frame is present (step 31).
 - **"Most unsettled six-point frames are second-moment frames with one more point."** This was a guess from the sample of step 34, and step 2 of the plan (to extend Theorems 59, 62, 77, 79) was based on it. The full list shows otherwise: for 443 of the 691 open classes every present five-point frame obtained by removing a point is present by a construction, not a second moment. The plan was changed accordingly.
 - **"The open six-point frames are probably mostly present."** Said after the first sample (step 34) and repeated when the group of 220 was taken up. The first-moment bounds of step 38 say the opposite for about two thirds of them.
+- **The first version of `FirstMoment` discarded too much.** It treated every division in which a small cluster has no arrow to a large one as impossible, "up to factors $2^{-B}$". That is true only if the small cluster is forced (rule (E3) of Theorem 88); a single point can have no arrow to a large cluster at no cost. The program now discards exactly what Theorem 88 excludes and requires the points of the large cluster to receive no arrow from the small one. It is described as a numerical evaluation of the main terms, not as a bound.
 - **Bounds that are only asymptotic.** Several closed forms exceed $1$ for every $n$ one could compute with. The limit statements are unaffected, and each note has a table comparing its bound with exact values.
 
 ## What the claims rest on

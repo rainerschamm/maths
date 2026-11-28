@@ -395,18 +395,20 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(290919, absent);
+        assertEquals(291019, absent);                  // 100 of them by Theorem 88 alone
+        assertEquals(100, c.get(CentralFrames.Status.CRITERION));
         assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
         assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
         assertEquals(34, c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(505, c.get(CentralFrames.Status.OPEN));
+        assertEquals(405, c.get(CentralFrames.Status.OPEN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
             boolean[][] e = CentralFrames.frame(6, en.getKey());
             boolean[][] e0 = CentralFrames.withoutCompletePoints(e);
             boolean abs = CentralFrames.hasKernel(e) || CentralFrames.hasAbsentImage(e) || CentralFrames.sparse(e)
                     || CentralFrames.sparseSubset(e) >= 0 || CentralFrames.merged(e) > 0
-                    || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0;
+                    || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0
+                    || CentralFrames.criterion(e);
             boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
@@ -453,5 +455,43 @@ class CentralFramesTest {
             if (st.absent() || st == CentralFrames.Status.OSCILLATING) continue;
             assertTrue(FirstMoment.bound(CentralFrames.frame(5, en.getKey()), 14)[0] > 0, "code " + en.getKey());
         }
+    }
+
+    @Test
+    void firstMomentCriterion() {
+        // Theorem 88 never holds for a frame that another theorem shows to be present or oscillating,
+        // and it holds for most frames that other theorems show to be absent
+        int[] expected = {0, 0, 0, 2, 64, 2570};
+        for (int m = 2; m <= 5; m++) {
+            int holds = 0;
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                boolean c = CentralFrames.criterion(CentralFrames.frame(m, en.getKey()));
+                if (c) {
+                    holds++;
+                    assertTrue(en.getValue().absent(), m + " points, code " + en.getKey());
+                    // the status alone would not show a conflict (the criterion comes before the presence rules)
+                    boolean[][] e1 = CentralFrames.frame(m, en.getKey());
+                    boolean[][] e0 = CentralFrames.withoutCompletePoints(e1);
+                    boolean pres = CentralFrames.anchors(e1) >= 0 || CentralFrames.seed(e1) > 0 || CentralFrames.outTree(e0)
+                            || CentralFrames.secondMoment(e1) || CentralFrames.anchoredOutSeed(e1) > 0
+                            || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
+                            || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
+                            || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e1)
+                            || CentralFrames.outForest(e1) || CentralFrames.anchoredOutForest(e1)
+                            || CentralFrames.anchoredInStar(e1) || CentralFrames.oscillating(e1);
+                    assertFalse(pres, m + " points, code " + en.getKey());
+                }
+            }
+            assertEquals(expected[m], holds, m + " points");
+        }
+        // the six-point class 1357295: the five non-central clusters small, the host as a pendant (crude);
+        // the host large (sharp: a triangle of absent arrows, and the hosted point with six absent arrows)
+        boolean[][] e = CentralFrames.frame(6, 1357295);
+        assertTrue(CentralFrames.criterion(e));
+        assertEquals(4, CentralFrames.criterionRule(e, 0b111110));
+        assertEquals(5, CentralFrames.criterionRule(e, 0b111100));
+        assertEquals(1, CentralFrames.criterionRule(e, 0));
+        // the complete frame is not settled: nothing is small
+        assertFalse(CentralFrames.criterion(CentralFrames.frame(3, 15)));
     }
 }
