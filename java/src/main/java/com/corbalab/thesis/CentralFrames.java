@@ -33,7 +33,7 @@ import java.util.TreeMap;
  *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70), an isolated
  *       pair with an independent exception (Theorem 75), a class that would have to feed two
  *       clusters (Theorem 76).
- *   <li>CRITERION: absent by the first-moment criterion of Theorem 88 (for every p): for every
+ *   <li>CRITERION: absent by the first-moment criterion of Theorem 88 (for p = 1/2): for every
  *       way of dividing the clusters into small and large ones, the division is impossible, or
  *       the number of choices of the small clusters is outweighed by the arrows that must be
  *       absent (crudely, or sharply by Lemma 87). The rule is placed after the other absence
@@ -1006,23 +1006,107 @@ public class CentralFrames {
   }
 
   /**
-   * Some point is not forced; every such point has two absent arrows to or from forced points;
-   * and the forced points are covered by disjoint cycles of absent arrows (a point without a
-   * loop; two points without arrows between them; three or more points, each consecutive pair
-   * with an absent arrow in at least one direction).
+   * Theorem 88, sharply bounded (for p = 1/2). A set of forced points, the core, is covered by
+   * disjoint cycles of absent arrows (a point without a loop; two points without arrows between
+   * them; three or more points, each consecutive pair with an absent arrow in at least one
+   * direction). Every other small point gets a role:
+   * <ul>
+   *   <li>leaf of a core point t, by an absent arrow to or from t;
+   *   <li>pendant of a forced point t outside the core, by an absent arrow to or from t (a point
+   *       has at most one pendant, and following pendants never returns);
+   *   <li>paid.
+   * </ul>
+   * Every other absent arrow among the small points (not inside the core) may be given to one of
+   * its ends: to a leaf (any such arrow, its own absent loop included), or to a paid point if the
+   * other end is forced (its own absent loop if it is forced itself). A paid point needs e >= 2
+   * arrows and gains e - 1. A leaf needs d >= 1 arrows and weakens its anchor by 2^-d; an anchor
+   * weakened by theta < 1 in all costs log2(1 / (1 - theta)). The costs must be less than the
+   * gains. Without leaves the condition does not depend on p; with leaves it is for p = 1/2.
    */
   private static boolean sharplyBounded(boolean[][] e, boolean[] small, boolean[] forced) {
     int m = e.length;
-    boolean any = false;
     List<Integer> r = new ArrayList<>();
-    for (int u = 0; u < m; u++) if (small[u]) {
-      if (forced[u]) { r.add(u); continue; }
-      any = true;
-      int arrows = 0;
-      for (int t = 0; t < m; t++) if (forced[t]) { if (!e[u][t]) arrows++; if (!e[t][u]) arrows++; }
-      if (arrows < 2) return false;
+    for (int u = 0; u < m; u++) if (small[u] && forced[u]) r.add(u);
+    for (int sub = (1 << r.size()) - 1; sub >= 0; sub--) {
+      List<Integer> core = new ArrayList<>();
+      boolean[] inCore = new boolean[m];
+      for (int i = 0; i < r.size(); i++) if ((sub >> i & 1) != 0) { core.add(r.get(i)); inCore[r.get(i)] = true; }
+      if (!cycleCover(e, core, new int[core.size()], new boolean[core.size()], 0)) continue;
+      int[] role = new int[m], anchor = new int[m];
+      java.util.Arrays.fill(anchor, -1);
+      if (sharpRoles(e, small, forced, inCore, role, anchor, new boolean[m], 0)) return true;
     }
-    return any && cycleCover(e, r, new int[r.size()], new boolean[r.size()], 0);
+    return false;
+  }
+
+  private static final int PAID = 0, LEAF = 1, PENDANT = 2;
+
+  /** With false, the sharp part uses no leaves; the criterion then does not depend on p. For tests and counts. */
+  static boolean leavesAllowed = true;
+
+  private static boolean sharpRoles(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore,
+                                    int[] role, int[] anchor, boolean[] hasPendant, int u) {
+    int m = e.length;
+    if (u == m) {
+      for (int x = 0; x < m; x++) {                    // following pendants never returns
+        int y = x, steps = 0;
+        while (role[y] == PENDANT && anchor[y] >= 0) { y = anchor[y]; if (++steps > m) return false; }
+      }
+      return sharpArrows(e, small, forced, inCore, role, anchor);
+    }
+    if (!small[u] || inCore[u]) return sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1);
+    role[u] = PAID; anchor[u] = -1;
+    if (sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1)) return true;
+    for (int t = 0; t < m; t++) if (t != u && small[t] && (!e[u][t] || !e[t][u])) {
+      if (inCore[t]) {
+        if (!leavesAllowed) continue;
+        role[u] = LEAF; anchor[u] = t;
+        if (sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1)) return true;
+      } else if (forced[t] && !hasPendant[t]) {
+        role[u] = PENDANT; anchor[u] = t; hasPendant[t] = true;
+        boolean ok = sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1);
+        hasPendant[t] = false;
+        if (ok) return true;
+      }
+    }
+    role[u] = PAID; anchor[u] = -1;
+    return false;
+  }
+
+  /** Gives the free absent arrows to their ends so that costs minus gains is least; true if negative. */
+  private static boolean sharpArrows(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor) {
+    int m = e.length;
+    boolean[][] used = new boolean[m][m];                 // the arrow that makes u a leaf or pendant
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] != PAID) {
+      int t = anchor[u];
+      if (!e[u][t]) used[u][t] = true; else used[t][u] = true;
+    }
+    List<int[]> choice = new ArrayList<>();               // arrows that can go to either end
+    int[] got = new int[m];
+    for (int c = 0; c < m; c++) for (int u = 0; u < m; u++) {
+      if (!small[c] || !small[u] || e[c][u] || used[c][u] || (inCore[c] && inCore[u])) continue;
+      boolean toC = !inCore[c] && (role[c] == LEAF || (role[c] == PAID && forced[u]));
+      boolean toU = c != u && !inCore[u] && (role[u] == LEAF || (role[u] == PAID && forced[c]));
+      if (toC && toU) choice.add(new int[] {c, u});
+      else if (toC) got[c]++;
+      else if (toU) got[u]++;
+    }
+    for (int pick = 0; pick < (1 << choice.size()); pick++) {
+      int[] g = got.clone();
+      for (int i = 0; i < choice.size(); i++) g[choice.get(i)[(pick >> i) & 1]]++;
+      double gain = 0, cost = 0;
+      double[] theta = new double[m];
+      boolean ok = true;
+      for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
+        if (role[u] == PAID) { if (g[u] < 2) ok = false; else gain += g[u] - 1; }
+        else if (role[u] == LEAF) { if (g[u] < 1) ok = false; else theta[anchor[u]] += Math.pow(0.5, g[u]); }
+      }
+      for (int t = 0; t < m && ok; t++) if (theta[t] > 0) {
+        if (theta[t] >= 1 - 1e-12) ok = false; else cost += -Math.log(1 - theta[t]) / Math.log(2);
+      }
+      if (ok && cost - gain < -1e-9) return true;
+    }
+    return false;
   }
 
   /** A permutation of r each of whose cycles is a cycle of absent arrows. */

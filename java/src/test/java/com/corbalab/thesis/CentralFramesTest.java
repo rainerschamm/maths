@@ -395,12 +395,12 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291019, absent);                  // 100 of them by Theorem 88 alone
-        assertEquals(100, c.get(CentralFrames.Status.CRITERION));
+        assertEquals(291073, absent);                  // 154 of them by Theorem 88 alone
+        assertEquals(154, c.get(CentralFrames.Status.CRITERION));
         assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
         assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
-        assertEquals(34, c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(405, c.get(CentralFrames.Status.OPEN));
+        assertEquals(25, c.get(CentralFrames.Status.ALMOST_ABSENT));
+        assertEquals(360, c.get(CentralFrames.Status.OPEN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
             boolean[][] e = CentralFrames.frame(6, en.getKey());
@@ -461,7 +461,7 @@ class CentralFramesTest {
     void firstMomentCriterion() {
         // Theorem 88 never holds for a frame that another theorem shows to be present or oscillating,
         // and it holds for most frames that other theorems show to be absent
-        int[] expected = {0, 0, 0, 2, 64, 2570};
+        int[] expected = {0, 0, 0, 2, 64, 2578};
         for (int m = 2; m <= 5; m++) {
             int holds = 0;
             for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
@@ -491,6 +491,21 @@ class CentralFramesTest {
         assertEquals(4, CentralFrames.criterionRule(e, 0b111110));
         assertEquals(5, CentralFrames.criterionRule(e, 0b111100));
         assertEquals(1, CentralFrames.criterionRule(e, 0));
+        // class 1416431: the forced points are a pair without arrows (3, 4) and a leaf (2) that hangs on 4
+        boolean[][] e2 = CentralFrames.frame(6, 1416431);
+        assertTrue(CentralFrames.criterion(e2));
+        assertEquals(5, CentralFrames.criterionRule(e2, 0b111100));
+        // without leaves the criterion does not depend on p; class 1416431 needs a leaf, 1357295 does not
+        CentralFrames.leavesAllowed = false;
+        try {
+            assertFalse(CentralFrames.criterion(e2));
+            assertTrue(CentralFrames.criterion(e));
+            int holds = 0;
+            for (int code : CentralFrames.classify(5).keySet()) if (CentralFrames.criterion(CentralFrames.frame(5, code))) holds++;
+            assertEquals(2570, holds);
+        } finally {
+            CentralFrames.leavesAllowed = true;
+        }
         // the complete frame is not settled: nothing is small
         assertFalse(CentralFrames.criterion(CentralFrames.frame(3, 15)));
     }

@@ -75,6 +75,8 @@
     The criterion holds for 281,807 of the 291,019 absent six-point classes and for none of the 510 present or oscillating ones. The 100 classes it alone settles are all in the group where removing the hosted point leaves an absent five-point frame (157 classes, 57 left). Six-point counts: 291,019 absent, 494 present, 16 oscillating, 34 with Theorem 71 only, 405 open.
     With the corrected `FirstMoment` (see the corrections below), 235 of the 439 classes still unsettled have a falling value; 14 that the first version showed as falling do not.
 
+40. Extended the sharp part of Theorem 88 (and Lemma 87, to forcing with a weight). A cluster that hangs by one absent arrow on a cluster of a cycle is a *leaf*: summing over its sizes cancels the fraction $q^{d}$ of the forcing of that cluster, where $d$ is the number of its further absent arrows, at a cost $n^{\log_{1/q}(1/(1-q^{d}))}$, which the clusters with two or more absent arrows to forced clusters must outweigh. Clusters outside the cycles may also be pendants, as in the crude part. The first attempt counted absent arrows to the cycles only and settled 26 more classes; allowing arrows to any forced cluster and pendants gave 54 (154 in all: 291,073 absent, 25 with Theorem 71 only, 360 open). The comparison of costs and gains depends on $p$; the 100 classes of step 39 need no leaves and stay absent for every $p$. A further rule for a chain of two forced clusters on a cycle (cost $n^{2}$ at $p=\tfrac12$, from $\Phi_1\le2\ln2$) settled two more classes and was left out. 181 unsettled classes still have a falling first-moment value.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
