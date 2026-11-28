@@ -10,13 +10,13 @@ A six-point frame with a central point has five non-central points and 25 possib
 
 | Status | Classes | By |
 |---|---|---|
-| absent | 291,073 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion, [Theorem 88](statements/088-first-moment-criterion.md), where nothing else applies (154) |
+| absent | 291,205 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion, [Theorem 88](statements/088-first-moment-criterion.md), where nothing else applies (286) |
 | present | 494 | the anchor construction (51); the seed theorems, [Corollary 82](statements/082-families-with-complete-points.md) for frame 40703, and out-forests, [Theorem 85](statements/085-out-forests.md) (a) (30); an anchor with an out-seed, with an out-forest ([Theorem 85](statements/085-out-forests.md) (b)) or with an in-star frame ([Theorem 86](statements/086-anchored-in-stars.md)) (376); type E, [Corollary 82](statements/082-families-with-complete-points.md) and [Theorem 83](statements/083-anchor-families.md) (a) (37) |
 | oscillating | 16 | [Theorem 83](statements/083-anchor-families.md) (b) |
-| Theorem 71 only | 25 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
-| open | 360 | |
+| Theorem 71 only | 16 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
+| open | 237 | |
 
-The 31,186 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
+The 31,318 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
 
 By the number $f$ of missing arrows among the non-central points:
 
@@ -28,36 +28,36 @@ By the number $f$ of missing arrows among the non-central points:
 | 3 | 19 | 17 | 0 | 0 | 0 |
 | 4 | 95 | 60 | 0 | 0 | 2 |
 | 5 | 394 | 97 | 1 | 0 | 57 |
-| 6 | 1466 | 128 | 4 | 2 | 92 |
-| 7 | 4136 | 107 | 6 | 9 | 116 |
-| 8 | 9485 | 57 | 4 | 9 | 71 |
-| 9 | 17832 | 18 | 1 | 4 | 19 |
-| 10 | 28366 | 3 | 0 | 1 | 3 |
+| 6 | 1487 | 128 | 4 | 1 | 72 |
+| 7 | 4194 | 107 | 6 | 4 | 63 |
+| 8 | 9528 | 57 | 4 | 6 | 31 |
+| 9 | 17841 | 18 | 1 | 4 | 10 |
+| 10 | 28367 | 3 | 0 | 1 | 2 |
 | 11 | 38486 | 0 | 0 | 0 | 0 |
 | 12–25 | 190789 | 0 | 0 | 0 | 0 |
-| **all** | **291073** | **494** | **16** | **25** | **360** |
+| **all** | **291205** | **494** | **16** | **16** | **237** |
 
-So 99.69% of the classes are absent, and everything not settled has between 4 and 10 missing arrows.
+So 99.74% of the classes are absent, and everything not settled has between 4 and 10 missing arrows.
 
 ## What makes this list trustworthy
 
 - **The rules are those of the theorems**, which are stated for frames of any size (the kernel, transfer, sparse, merged, cycle, anchor, seed and anchored rules, [Corollary 82](statements/082-families-with-complete-points.md), [Theorem 83](statements/083-anchor-families.md), [Theorem 85](statements/085-out-forests.md), [Theorem 86](statements/086-anchored-in-stars.md) and [Theorem 88](statements/088-first-moment-criterion.md)), or for particular five-point frames with complete points added.
-- **No conflict.** For all 291,968 classes it was checked that no frame satisfies both a rule for absence and a rule for presence, and that no oscillating frame satisfies either. This is a unit test. A conflict would mean that one of the general theorems is wrong. The criterion of Theorem 88 is the strongest such test so far: it holds for 282,603 of the absent classes and for none of the 510 present or oscillating ones; nor for any present frame in random samples of 300,000 frames with seven and with eight points.
+- **No conflict.** For all 291,968 classes it was checked that no frame satisfies both a rule for absence and a rule for presence, and that no oscillating frame satisfies either. This is a unit test. A conflict would mean that one of the general theorems is wrong. The criterion of Theorem 88 is the strongest such test so far: it holds for 286,713 of the absent classes and for none of the 510 present or oscillating ones; nor for any present frame in random samples of 200,000 frames with seven and with eight points.
 - **The transfer rule** is computed from the quotients of a frame (the divisions of its points into blocks that respect the arrows), which is equivalent to trying all maps onto all smaller absent frames. For three, four and five points it gives exactly the earlier counts.
 - **Theorems 66 and 67** were written with the constant $\lambda=\frac9{10}$ of five-point frames. For six points $\lambda=\frac{11}{12}$, and the proofs apply as they stand, because a cluster with at least $\frac{11}{12}L$ points has at least $\frac9{10}L$.
 
 None of this makes the underlying theorems more reviewed than they were.
 
-## The 385 classes that are not settled
+## The 253 classes that are not settled
 
 They are listed, with their absent arrows, in [six-point-open.txt](six-point-open.txt) (`CentralFrames 6 open`).
 
-**The 25 classes with Theorem 71 only** (34 before Theorem 88, which shows nine of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
+**The 16 classes with Theorem 71 only** (34 before Theorem 88, which shows eighteen of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
 
-**The 360 open classes.** Some features:
+**The 237 open classes.** Some features:
 
-- 284 have exactly one point with a host, 54 have two, and 22 have none.
-- 58 have loops everywhere, 188 have one point without a loop, 112 have two, 2 have three.
+- 161 have exactly one point with a host, 54 have two, and 22 have none.
+- 35 have loops everywhere, 121 have one point without a loop, 79 have two, 2 have three.
 - Removing one point at a time gives five-point frames, all of which are classified. Before Theorem 88, when 505 classes were open, this was counted: for 261 of the 505, every such frame that is not absent is present by a *construction* (the anchor construction, a seed theorem, or an anchor with an out-seed). For 214 there were both construction and second-moment frames among them, for 28 an oscillating one, and for 2 only second-moment frames.
 
 So the typical open six-point frame is not a second-moment frame of five points with one more point. An earlier assessment (in the README and in `classification.md`) guessed the opposite, from a sample; the full list corrected it. A second guess, that most open frames are present and only lack a construction, was also wrong: see the first-moment values below.
@@ -75,10 +75,10 @@ For the open classes that have a point with a host, remove that point (the natur
 
 | What remains | Open before Theorem 88 | Open now | Remarks |
 |---|---|---|---|
-| an absent five-point frame | 157 | 54 | 103 are absent by [Theorem 88](statements/088-first-moment-criterion.md) |
-| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 97 | 79 | 18 absent by Theorem 88; see below |
-| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 88 | 66 | 22 absent by Theorem 88; two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
-| frame 30207 (frame 215 with a complete point) | 52 | 50 | 2 absent by Theorem 88; the second moment of frame 215 with an anchor; probably too few configurations |
+| an absent five-point frame | 157 | 44 | 113 are absent by [Theorem 88](statements/088-first-moment-criterion.md) |
+| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 97 | 36 | 61 absent by Theorem 88; see below |
+| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 88 | 24 | 64 absent by Theorem 88; two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
+| frame 30207 (frame 215 with a complete point) | 52 | 22 | 30 absent by Theorem 88; the second moment of frame 215 with an anchor; probably too few configurations |
 | other anchor frames (30591, 16255, 30719, 14207) | 89 | 89 | |
 
 The 22 classes without a hosted point are of the kind of frames 215, 30191 and 46973.
@@ -95,11 +95,18 @@ with equality only if $y$ has arrows to $s$, $c$ and $b$ and the lattice has the
 
 [Theorem 88](statements/088-first-moment-criterion.md) is a condition on the arrows of a frame under which the frame is absent, for every $p$. It considers every way of calling some clusters *small* (at most a power of $\log n$ points) and the others *large*, and asks that each way is impossible or outweighed:
 
-- **Impossible:** two large clusters without an arrow between them; no large cluster with arrows to all small ones; or a large cluster without an arrow to or from a *forced* small cluster. A small cluster is forced when the points that send no arrow into it have no cluster to go to, so that it must have about $L$ points.
+- **Impossible:** two large clusters without an arrow between them; no large cluster with arrows to and from all small ones; or a large cluster without an arrow to or from a *forced* small cluster. A small cluster $P_t$ is forced when a point that receives arrows from all small clusters and sends arrows into all of them but $P_t$ has no cluster to go to; then $P_t$ must have about $L$ points.
 - **Outweighed, crudely:** a small cluster with $k$ points can be chosen in $n^{k}$ ways, and an absent arrow between clusters with $k$ and $k'$ points costs $q^{kk'}$. The condition is that the cost wins by a factor $q^{L^{2}/2}$ whatever the sizes, which is a statement about a quadratic form at finitely many points. A cluster with one absent arrow to a forced cluster (a *pendant*, typically the host) is paid for exactly by the forcing of that cluster.
-- **Outweighed, sharply:** some forced clusters, the *core*, lie on cycles of absent arrows, where count and cost cancel to leading order and a power of $\log n$ is left ([Lemma 87](statements/087-cycles-of-absent-arrows.md)). Every other small cluster has a role. A *paid* cluster has $e\ge2$ absent arrows to forced clusters; each of its points costs a factor $n^{-(e-1)}$. A *pendant* hangs by one absent arrow on a forced cluster outside the core and is paid for exactly by its forcing. A *leaf* hangs by one absent arrow on a core cluster and has $d\ge1$ further absent arrows; it uses up the fraction $q^{d}$ of the forcing of that cluster, which then costs a factor $n^{\log_{1/q}(1/(1-q^{d}))}$. The gains of the paid clusters must exceed the costs of the leaves. This last comparison depends on $p$; the classifier makes it for $p=\tfrac12$.
+- **Outweighed, sharply:** some forced clusters, the *core*, lie on cycles of absent arrows, where count and cost cancel to leading order and a power of $\log n$ is left ([Lemma 87](statements/087-cycles-of-absent-arrows.md)). Every other small cluster has a role.
+  - A *paid* cluster has $e\ge2$ absent arrows to forced clusters; each of its points costs a factor $n^{-(e-1)}$. In addition, every forced cluster with an arrow *to* it (a *pin*) must send that arrow from each of its about $L$ points; for a single-point cluster and $p=\tfrac12$ that is another factor $1/n$ per pin.
+  - A *pendant* hangs by one absent arrow on a forced cluster outside the core and is paid for exactly by its forcing.
+  - A *leaf* hangs by one absent arrow on a core cluster. With $d\ge1$ further absent arrows it uses up the fraction $q^{d}$ of the forcing of that cluster, which then costs a factor $n^{\log_{1/q}(1/(1-q^{d}))}$. If the leaf is forced and a second forced cluster hangs on it (a *chain*), the cost is at most $n^{\log_{1/q}4}$, which is $n^{2}$ for $p=\tfrac12$ ([Lemma 89](statements/089-capped-clusters-on-cycles.md)).
 
-The criterion holds for 282,603 of the 291,073 absent six-point classes, and for 154 classes that nothing else settles. Of these, 100 need no leaves and are absent for every $p$; they all lie in the first group of the table above. The other 54 need leaves; they come from four of the groups, and nine of them had Theorem 71 only. The criterion holds for none of the 510 classes that other theorems show to be present or oscillating.
+  The gains of the paid clusters must exceed the costs of the leaves. This comparison depends on $p$; the classifier makes it for $p=\tfrac12$.
+
+The criterion holds for 286,713 of the 291,205 absent six-point classes; 286 of them are settled by nothing else. Of the 286, 101 need no leaves and are absent for every $p$. The 286 come from four of the groups of the table above, and eighteen of them had Theorem 71 only. The criterion holds for none of the 510 classes that other theorems show to be present or oscillating.
+
+The chain deserves a remark. A cluster without a loop, a second that misses it and a third that misses the second is frame 221, which is present: a random frame has about $n^{1.8}$ to $n^{2}$ such chains. In the six-point classes built on it, the point with a host must be a single point with no arrows to or from two of the three clusters, or receiving an arrow from every point of them; each such condition costs a factor $1/n$, and three or more of them outweigh the chains.
 
 ## First-moment values for the classes still unsettled
 
@@ -107,26 +114,24 @@ The criterion holds for 282,603 of the 291,073 absent six-point classes, and for
 
 **Checks of the program.** For the five-point frames of Theorems [70](statements/070-cut-off-chain.md) and [75](statements/075-isolated-pair-independent-exception.md) the value is about $10^{-3}$ and falls. For the five-point oscillating frames it is between $0.1$ and $0.5$. For no class with five or six points that a theorem shows to be present is it below $1$ (checked with the first version of the program; the corrected version can only give larger values).
 
-**The result** for the 385 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
+**The result** for the 253 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
 
-| | open (360) | Theorem 71 only (25) |
+| | open (237) | Theorem 71 only (16) |
 |---|---|---|
-| below $0.1$ and falling | **172** | **9** |
+| below $0.1$ and falling | **57** | 0 |
 | small, not clearly falling | 4 | 0 |
 | growing slowly (below $10^{4}$ at $n=2^{24}$) | 11 | 0 |
-| growing fast | 173 | 16 |
+| growing fast | 165 | 16 |
 
-So **almost half of the classes still unsettled are probably absent as well.** For most of them the value falls like a power of $n$, between $n^{-1}$ and $n^{-3.5}$; for about two dozen it falls slowly.
+*How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 278 are now proved absent by Theorem 88 and 57 are left. Theorem 88 also settles 8 classes whose value grows: a large value means nothing, because the program has a single threshold between small and large clusters.
 
-*How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 154 are now proved absent by Theorem 88 (100 by its first form, 54 more with leaves), and 181 are left. Every class that Theorem 88 settles had a falling value.
-
-**Why Theorem 88 does not reach the 181.** In the cases looked at, the forced clusters form a chain that hangs on a cycle: a cluster with one absent arrow to the core, a second forced cluster hanging on it, and no further absent arrows that would limit the cancellation. An example is class 7724407 (absent 14 23 25 34 43 45 54 55). There the forcing of the last cluster of the chain limits the sizes, and the cost is of the kind of $\Phi_1$: a power of $n$ that depends on the position of $n$. A rule for that case was tried; it settled two more classes and was left out as not worth a further lemma.
+**Why Theorem 88 does not reach the 57.** For most of them the value falls slowly, like $n^{-1}$ or less. The commonest obstacle is the chain with a paid cluster whose gain is $2$ or just above: the bound $n^{2}$ for the chains is attained only at some positions of $n$ (the true number is $e^{K\Phi_1(x)}$, between $n^{1.83}$ and $n^{2}$), and these frames need the exact sum at the position of $n$, as in Theorems 66 to 70. Some of them may oscillate.
 
 ## What to do next
 
-1. Have Theorem 88 checked. It was found by experiment and its proof has several parts with different scales.
-2. The 181 classes with a falling value need the chains just described, probably one shape at a time, as for the five-point frames of Theorems 66 to 70.
-3. For the 173 open classes whose value grows, nothing is known. They are the candidates for presence, and include most of the 66 with two clusters without arrows between them and the 50 built on frame 215.
+1. Have Theorem 88 checked. It was found by experiment, in several rounds, and its proof has parts on different scales.
+2. The 57 classes with a falling value: chains at the margin, one shape at a time.
+3. For the 180 other open classes nothing is known. They are the candidates for presence: 89 on anchor frames other than the three named above, 22 without a hosted point, and the rest spread over the groups.
 
 ## Reproducing
 

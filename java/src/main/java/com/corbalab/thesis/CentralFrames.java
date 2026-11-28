@@ -923,10 +923,11 @@ public class CentralFrames {
     for (int i = 0; i < m; i++) small[i] = (mask >> i & 1) != 0;
     for (int a = 0; a < m; a++) for (int b = 0; b < m; b++) if (!small[a] && !small[b] && !e[a][b]) return 1;
     java.util.Set<Integer> patterns = new java.util.HashSet<>();
-    for (int a = 0; a < m; a++) if (!small[a]) {
+    for (int a = 0; a < m; a++) if (!small[a]) {       // the large points that every small point has an arrow to
       int pat = 0;
-      for (int t = 0; t < m; t++) if (small[t] && e[a][t]) pat |= 1 << t;
-      patterns.add(pat);
+      boolean reached = true;
+      for (int t = 0; t < m; t++) if (small[t]) { if (e[a][t]) pat |= 1 << t; if (!e[t][a]) reached = false; }
+      if (reached) patterns.add(pat);
     }
     if (!patterns.contains(mask)) return 2;
     boolean[] forced = new boolean[m];
@@ -1019,9 +1020,12 @@ public class CentralFrames {
    * Every other absent arrow among the small points (not inside the core) may be given to one of
    * its ends: to a leaf (any such arrow, its own absent loop included), or to a paid point if the
    * other end is forced (its own absent loop if it is forced itself). A paid point needs e >= 2
-   * arrows and gains e - 1. A leaf needs d >= 1 arrows and weakens its anchor by 2^-d; an anchor
-   * weakened by theta < 1 in all costs log2(1 / (1 - theta)). The costs must be less than the
-   * gains. Without leaves the condition does not depend on p; with leaves it is for p = 1/2.
+   * arrows. If i forced points have an arrow to it (pins), it gains the least value of
+   * k (e - 1) + i log2(1 / (1 - 2^-k)) over k >= 1. A leaf with d arrows weakens its anchor by
+   * 2^-d; an anchor weakened by theta < 1 in all costs log2(1 / (1 - theta)). An anchor with a
+   * single leaf that is capped (the leaf is forced and has a forced pendant) costs at most 2.
+   * The costs must be less than the gains. Without leaves the condition does not depend on p
+   * (the costs are 0 and every gain is at least 1); with leaves it is for p = 1/2.
    */
   private static boolean sharplyBounded(boolean[][] e, boolean[] small, boolean[] forced) {
     int m = e.length;
@@ -1040,6 +1044,19 @@ public class CentralFrames {
   }
 
   private static final int PAID = 0, LEAF = 1, PENDANT = 2;
+
+  /** For counts: switch off the gain from pins, or the capped leaves. */
+  static boolean pinsAllowed = true, cappedAllowed = true;
+
+  /**
+   * The gain of a paid point with e >= 2 given arrows and i pins, for p = 1/2: the least value of
+   * k (e - 1) + i log2(1 / (1 - 2^-k)) over k >= 1 (k is the number of points of its cluster).
+   */
+  static double paidGain(int e, int pins) {
+    double best = Double.POSITIVE_INFINITY;
+    for (int k = 1; k <= 64; k++) best = Math.min(best, k * (e - 1.0) - pins * Math.log(1 - Math.pow(0.5, k)) / Math.log(2));
+    return best;
+  }
 
   /** With false, the sharp part uses no leaves; the criterion then does not depend on p. For tests and counts. */
   static boolean leavesAllowed = true;
@@ -1096,13 +1113,26 @@ public class CentralFrames {
       for (int i = 0; i < choice.size(); i++) g[choice.get(i)[(pick >> i) & 1]]++;
       double gain = 0, cost = 0;
       double[] theta = new double[m];
+      int[] leaves = new int[m], capped = new int[m];
       boolean ok = true;
       for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
-        if (role[u] == PAID) { if (g[u] < 2) ok = false; else gain += g[u] - 1; }
-        else if (role[u] == LEAF) { if (g[u] < 1) ok = false; else theta[anchor[u]] += Math.pow(0.5, g[u]); }
+        if (role[u] == PAID) {
+          if (g[u] < 2) { ok = false; break; }
+          int pins = 0;                                    // forced points with an arrow to u
+          if (pinsAllowed) for (int t = 0; t < m; t++) if (t != u && small[t] && forced[t] && e[t][u]) pins++;
+          gain += paidGain(g[u], pins);
+        } else if (role[u] == LEAF) {
+          leaves[anchor[u]]++;
+          theta[anchor[u]] += Math.pow(0.5, g[u]);         // 1 if the leaf got no arrow
+          boolean cap = false;                             // a forced leaf with a forced pendant is capped
+          if (cappedAllowed && forced[u]) for (int w = 0; w < m; w++) if (small[w] && !inCore[w] && role[w] == PENDANT && anchor[w] == u && forced[w]) cap = true;
+          if (cap) capped[anchor[u]]++;
+        }
       }
-      for (int t = 0; t < m && ok; t++) if (theta[t] > 0) {
-        if (theta[t] >= 1 - 1e-12) ok = false; else cost += -Math.log(1 - theta[t]) / Math.log(2);
+      for (int t = 0; t < m && ok; t++) if (leaves[t] > 0) {
+        double c = theta[t] < 1 - 1e-12 ? -Math.log(1 - theta[t]) / Math.log(2) : Double.POSITIVE_INFINITY;
+        if (leaves[t] == 1 && capped[t] == 1) c = Math.min(c, 2.0);   // log_{1/q} 4 at q = 1/2
+        if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
       }
       if (ok && cost - gain < -1e-9) return true;
     }

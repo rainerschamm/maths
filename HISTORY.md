@@ -77,6 +77,13 @@
 
 40. Extended the sharp part of Theorem 88 (and Lemma 87, to forcing with a weight). A cluster that hangs by one absent arrow on a cluster of a cycle is a *leaf*: summing over its sizes cancels the fraction $q^{d}$ of the forcing of that cluster, where $d$ is the number of its further absent arrows, at a cost $n^{\log_{1/q}(1/(1-q^{d}))}$, which the clusters with two or more absent arrows to forced clusters must outweigh. Clusters outside the cycles may also be pendants, as in the crude part. The first attempt counted absent arrows to the cycles only and settled 26 more classes; allowing arrows to any forced cluster and pendants gave 54 (154 in all: 291,073 absent, 25 with Theorem 71 only, 360 open). The comparison of costs and gains depends on $p$; the 100 classes of step 39 need no leaves and stay absent for every $p$. A further rule for a chain of two forced clusters on a cycle (cost $n^{2}$ at $p=\tfrac12$, from $\Phi_1\le2\ln2$) settled two more classes and was left out. 181 unsettled classes still have a falling first-moment value.
 
+41. "The chain cases." A census of the divisions that still defeated Theorem 88 showed one shape in 160 of them: a cluster without a loop, a second forced cluster that misses it, a third that misses the second (the chain of frame 221), and one cluster that is not forced. Three additions to the theorem, found in this order:
+    - *Capped leaves* ([Lemma 89](thesis/statements/089-capped-clusters-on-cycles.md)): the chain costs at most $4^{K}$, that is $n^{2}$ for $p=\tfrac12$. Alone this had settled two classes (step 40).
+    - *Pins.* The numerical values fell much faster than the chain bound allowed. The reason was a factor not used so far: a forced cluster with an arrow *to* a single-point cluster must send it from each of its points. With pins: 225 classes.
+    - *Arrows from small clusters.* Divisions with two tiny clusters and no forced one were left. There a point that receives an arrow from a small cluster cannot go to a large cluster that this small cluster has no arrow to; counting only the large clusters that all small ones reach makes more clusters forced. With this: 286 classes.
+
+    Six-point counts: 291,205 absent, 494 present, 16 oscillating, 16 with Theorem 71 only, 237 open. Of the 286 classes, 101 need no leaves (every $p$). 57 unsettled classes still have a falling first-moment value, mostly a slow one.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
@@ -103,6 +110,7 @@ These are recorded because they show where the reasoning was weakest.
 - **"Most unsettled six-point frames are second-moment frames with one more point."** This was a guess from the sample of step 34, and step 2 of the plan (to extend Theorems 59, 62, 77, 79) was based on it. The full list shows otherwise: for 443 of the 691 open classes every present five-point frame obtained by removing a point is present by a construction, not a second moment. The plan was changed accordingly.
 - **"The open six-point frames are probably mostly present."** Said after the first sample (step 34) and repeated when the group of 220 was taken up. The first-moment bounds of step 38 say the opposite for about two thirds of them.
 - **The first version of `FirstMoment` discarded too much.** It treated every division in which a small cluster has no arrow to a large one as impossible, "up to factors $2^{-B}$". That is true only if the small cluster is forced (rule (E3) of Theorem 88); a single point can have no arrow to a large cluster at no cost. The program now discards exactly what Theorem 88 excludes and requires the points of the large cluster to receive no arrow from the small one. It is described as a numerical evaluation of the main terms, not as a bound.
+- **"A rule for the chain settled two more classes and was left out as not worth a further lemma"** (step 40). It was the right rule; what was missing was the gain from pins, without which the chain's cost $n^{2}$ could not be outweighed. With pins it is needed for 51 classes.
 - **Bounds that are only asymptotic.** Several closed forms exceed $1$ for every $n$ one could compute with. The limit statements are unaffected, and each note has a table comparing its bound with exact values.
 
 ## What the claims rest on

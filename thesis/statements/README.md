@@ -139,3 +139,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 86 | Theorem | [Seeds with loops and several class points, next to an anchor](086-anchored-in-stars.md) | every p | new after the renumbering |
 | 87 | Lemma | [Clusters on a cycle of absent arrows](087-cycles-of-absent-arrows.md) | every p | new after the renumbering |
 | 88 | Theorem | [A first-moment criterion for any frame](088-first-moment-criterion.md) | every p | new after the renumbering |
+| 89 | Lemma | [A cycle of absent arrows with a chain hanging on it](089-capped-clusters-on-cycles.md) | every p | new after the renumbering |

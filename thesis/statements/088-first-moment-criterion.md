@@ -1,20 +1,20 @@
 # Theorem 88: A first-moment criterion for any frame
 
-*New in November 2026 (after the renumbering; it had no earlier name). Range of $p$: every p (the sharp part with leaves depends on $p$). First needed for the six-point frames ([six-point-frames.md](../six-point-frames.md)). [Index and notation](README.md).*
+*New in November 2026 (after the renumbering; it had no earlier name). Range of $p$: every p (the sharp part with leaves depends on $p$; the classifier uses $p=\tfrac12$). First needed for the six-point frames ([six-point-frames.md](../six-point-frames.md)). [Index and notation](README.md).*
 
 Let $\mathcal F$ be a frame with a central point, and let $V$ be the set of all its points, the central one included; $M=|V|$. The criterion looks at every way of calling some points of $\mathcal F$ *small* and the others *large*, and asks that each way is either impossible or outweighed.
 
 ## Definitions
 
-Let $S\subsetneq V$ (the small points; $S=\emptyset$ is allowed) and $G=V\setminus S$ (the large points). For $a\in G$ the *pattern* of $a$ is $\pi_a=\{t\in S:a\to t\}$, and $\Pi_S=\{\pi_a:a\in G\}$.
+Let $S\subsetneq V$ (the small points; $S=\emptyset$ is allowed) and $G=V\setminus S$ (the large points). For $a\in G$ the *pattern* of $a$ is $\pi_a=\{t\in S:a\to t\}$. Let $G^{*}$ be the set of large points that every small point has an arrow to, $G^{*}=\{a\in G:\ t\to a\text{ for all }t\in S\}$, and $\Pi^{*}_S=\{\pi_a:a\in G^{*}\}$.
 
 **Excluded.** $S$ is *excluded* if one of the following holds.
 
 - (E1) There are $a,b\in G$, possibly equal, with $a\not\to b$.
-- (E2) $S\notin\Pi_S$: no large point has arrows to all small points.
-- (E3) There are $t\in S$ and $a\in G$ such that $S\setminus\{t\}\notin\Pi_S$, and $a\not\to t$ or $t\not\to a$.
+- (E2) $S\notin\Pi^{*}_S$: no large point has arrows to all small points and from all small points.
+- (E3) There are $t\in S$ and $a\in G$ such that $S\setminus\{t\}\notin\Pi^{*}_S$, and $a\not\to t$ or $t\not\to a$.
 
-**Forced points.** If $S$ is not excluded, let $R_S=\{t\in S:\ S\setminus\{t\}\notin\Pi_S\}$. Its points are called *forced*. Because (E3) fails, every large point has arrows to and from every forced point; so every pattern in $\Pi_S$ contains $R_S$.
+**Forced points.** If $S$ is not excluded, let $R_S=\{t\in S:\ S\setminus\{t\}\notin\Pi^{*}_S\}$. Its points are called *forced*. Because (E3) fails, every large point has arrows to and from every forced point; so the pattern of every large point contains $R_S$.
 
 **Crudely bounded.** $S$ is *crudely bounded* if it is not excluded and there are a set $U\subseteq S$ (the *pendants*) and a map $\alpha:U\to R_S$ with these properties:
 
@@ -47,16 +47,24 @@ $f_H$ is a polynomial $-a_H\beta^{2}+c_H\beta+d_H$ with integers $a_H\ge0$, $c_H
   For a leaf or pendant, one absent ordered pair between $u$ and $\alpha(u)$ is its *own pair*.
 - A way of *giving* some of the other ordered pairs $(c,u)\in S\times S$ with $c\not\to u$, not both in $R_0$, each to one of its ends: a pair may be given to an end that is a leaf; or to an end that is paid, if the other end is forced (for a pair $(u,u)$: if $u$ is forced).
 
-Let $d_u$ be the number of pairs given to a leaf $u$ and $e_u$ the number given to a paid point $u$. The requirements are: $e_u\ge2$ for every paid point; $d_u\ge1$ for every leaf; for every core point $t$,
+Let $d_u$ be the number of pairs given to a leaf $u$ and $e_u$ the number given to a paid point $u$. Every paid point must have $e_u\ge2$.
+
+*Gains.* For a paid point $u$ let $i_u$ be the number of its *pins*: the forced points $t\ne u$ with $t\to u$. Its gain is
 
 $$
-\Theta_t=\sum_{\text{leaves }u\text{ of }t}q^{d_u}<1 ;
+\gamma_u=\min_{k\ge1}\Big(k\,(e_u-1)+i_u\log_{1/q}\frac1{1-q^{k}}\Big)\ \ge\ e_u-1 .
 $$
 
-and
+*Costs.* For a core point $t$ let $\Theta_t=\sum q^{d_u}$ over the leaves $u$ of $t$ ($\Theta_t=0$ if it has none). A leaf $u$ is *capped* if $u$ is forced and some forced point is a pendant of $u$. The cost of $t$ is
 
 $$
-\sum_{t\in R_0}\log_{1/q}\frac1{1-\Theta_t}\ <\ \sum_{u\text{ paid}}(e_u-1). \tag{S}
+\delta_t=\begin{cases}0&\text{if }t\text{ has no leaf,}\\[2pt] \log_{1/q}\dfrac1{1-\Theta_t}&\text{if }\Theta_t<1,\\[6pt] \log_{1/q}4&\text{if }t\text{ has exactly one leaf and it is capped,}\end{cases}
+$$
+
+the smaller of the two if both of the last lines apply; if $t$ has a leaf and neither applies, the choice is not allowed. The requirement is
+
+$$
+\sum_{t\in R_0}\delta_t\ <\ \sum_{u\text{ paid}}\gamma_u. \tag{S}
 $$
 
 If there are no leaves, the left side is $0$ and the condition does not depend on $p$; it then says that some point is paid. The simplest case is: $R_0=R_S$, and every point of $S\setminus R_S$ has two absent arrows to or from forced points.
@@ -69,7 +77,7 @@ $$
 P(\mathcal G\text{ has an }\mathcal F\text{-partition})\le n^{-\varepsilon}(\log n)^{C}
 $$
 
-for all large $n$. In particular $\mathcal F$ is absent for this $p$; and for every $p$, if the sharply bounded sets need no leaves.
+for all large $n$. In particular $\mathcal F$ is absent for this $p$; and for every $p$, if the sets $S$ that are not excluded or crudely bounded are sharply bounded without leaves.
 
 The hypothesis is a finite condition on the arrows of $\mathcal F$; `CentralFrames.criterion` checks it for $p=\tfrac12$.
 
@@ -79,7 +87,7 @@ Write $\omega=\ln(1/q)$, so $n=e^{\omega L}$. All statements are for $n$ large e
 
 ### 1. A gap in the sizes
 
-Let $c_1=4e^{2}M\omega p^{-M}$ and
+Let $c_1=4e^{2}M\omega p^{-2M}$ and
 
 $$
 B_0=\lceil3L\rceil,\qquad B_{j+1}=\lceil c_1LB_j\rceil\quad(0\le j\le M).
@@ -95,30 +103,31 @@ $$
 
 Fix $j$ and $S$, write $k_t=|P_t|$, $x_t=q^{k_t}$, and call the $N=n-\sum_tk_t\ge n-Mb$ points outside the sets $P_t$ the *outside points*. The number of configurations with given sizes is at most $\prod_{t\in S}\binom n{k_t}$, and the number of all configurations is at most $n^{Mb}$ (a set of at most $b$ points can be chosen in at most $n^{b}$ ways, and $|S|<M$).
 
-### 2. Three necessary conditions
+### 2. Four necessary conditions
 
 Suppose $\mathcal E(j,S,(P_t))$ occurs, with large clusters $P_a$, $a\in G$.
 
 - (N1) For $c,u\in S$ with $c\not\to u$ there is no arrow from $P_c$ to $P_u$. This has probability $q^{k_ck_u}$, and for different ordered pairs $(c,u)$ the arrows concerned are different.
-- (N2) For an outside point $z$ let $\pi(z)=\{t\in S:z\text{ has an arrow into }P_t\}$. If $z\in P_a$ then $\pi(z)=\pi_a$. So $\pi(z)\in\Pi_S$ for every outside point. The sets $\pi(z)$ are independent, $P(\pi(z)=\rho)=\prod_{t\in\rho}(1-x_t)\prod_{t\in S\setminus\rho}x_t$, and they are independent of the arrows of (N1).
+- (N2) For an outside point $z$ let $\pi(z)=\{t\in S:z\text{ has an arrow into }P_t\}$ and $\sigma(z)=\{t\in S:\text{some point of }P_t\text{ has an arrow to }z\}$. If $z\in P_a$ then $\pi(z)=\pi_a$, and $\sigma(z)\subseteq\{t:t\to a\}$. So for every outside point: $\pi(z)$ is the pattern of a large point; and if $\sigma(z)=S$, then $z$ lies in a cluster $P_a$ with $a\in G^{*}$, so $\pi(z)\in\Pi^{*}_S$. The pairs $(\pi(z),\sigma(z))$ are independent for different $z$; $\pi(z)$ and $\sigma(z)$ are independent of each other (arrows from $z$, arrows to $z$); $P(\pi(z)=\rho)=\prod_{t\in\rho}(1-x_t)\prod_{t\in S\setminus\rho}x_t$ and $P(\sigma(z)=S)=\prod_{t\in S}(1-x_t)\ge p^{M}$; and all of them are independent of the arrows of (N1) and (N4).
 - (N3) If $a\in G$, $t\in S$ and $a\not\to t$, then no point of $P_a$ has an arrow into $P_t$. If $t\not\to a$, then no point of $P_a$ receives an arrow from $P_t$. In both cases there are more than $B'$ outside points with that property. For one outside point the property has probability $x_t$, independently for different points.
+- (N4) For $t,u\in S$ with $t\to u$, every point of $P_t$ has an arrow into $P_u$. This has probability $(1-x_u)^{k_t}$; for different ordered pairs $(t,u)$ the arrows concerned are different, and they are different from those of (N1), which belong to pairs that are not arrows of $\mathcal F$.
 
 ### 3. Excluded sets
 
 **(E1).** Let $\mathcal A$ be the event that there are sets $X,X'$ of $\lceil3L\rceil$ points each, equal or disjoint, with no arrow from $X$ to $X'$. With $m_0=\lceil3L\rceil$, $P(\mathcal A)\le n^{2m_0}q^{m_0^{2}}+n^{m_0}q^{m_0^{2}}\le2q^{m_0(m_0-2L)}\le2q^{3L^{2}}$. If $a,b\in G$ and $a\not\to b$, then $\mathcal E$ implies $\mathcal A$ (take subsets of $P_a$ and $P_b$, which have more than $B'\ge\lceil3L\rceil$ points). So all the events $\mathcal E(j,S,\cdot)$ with $S$ excluded by (E1) lie in the one event $\mathcal A$, and in (1) they contribute at most $2q^{3L^{2}}$ together.
 
-**(E2).** If $S\notin\Pi_S$, then by (N2) no outside point has $\pi(z)=S$. That pattern has probability $\prod_t(1-x_t)\ge p^{M}$. So $P(\mathcal E)\le(1-p^{M})^{N}\le e^{-p^{M}n/2}$, and the sum over the at most $n^{Mb}$ configurations is at most $\exp(Mb\omega L-p^{M}n/2)$.
+**(E2).** If $S\notin\Pi^{*}_S$, then by (N2) no outside point has $\sigma(z)=S$ and $\pi(z)=S$. That has probability at least $p^{2M}$. So $P(\mathcal E)\le(1-p^{2M})^{N}\le e^{-p^{2M}n/2}$, and the sum over the at most $n^{Mb}$ configurations is at most $\exp(Mb\omega L-p^{2M}n/2)$.
 
-**Forced points have many points.** Let $\tau=4Mb\omega L\,p^{-M}$, and let $K_1$ be the least integer $k$ with $nq^{k}\le\tau$. Let $t\in S$ with $S\setminus\{t\}\notin\Pi_S$. By (N2) no outside point has the pattern $S\setminus\{t\}$, which has probability at least $p^{M-1}x_t$. So
+**Forced points have many points.** Let $\tau=4Mb\omega L\,p^{-2M}$, and let $K_1$ be the least integer $k$ with $nq^{k}\le\tau$. Let $t\in S$ with $S\setminus\{t\}\notin\Pi^{*}_S$. By (N2) no outside point has $\sigma(z)=S$ and $\pi(z)=S\setminus\{t\}$, which has probability at least $p^{M}\cdot p^{M-1}x_t$. So
 
 $$
-P(\mathcal E)\le(1-p^{M-1}x_t)^{N}\le\exp(-\tfrac12np^{M}x_t).
+P(\mathcal E)\le(1-p^{2M-1}x_t)^{N}\le\exp(-\tfrac12np^{2M}x_t).
 $$
 
 If $k_t<K_1$ then $nx_t>\tau$ and $P(\mathcal E)\le e^{-2Mb\omega L}=n^{-2Mb}$. The configurations in which some such $t$ has $k_t<K_1$ are called *bad*; their total contribution is at most $n^{Mb}n^{-2Mb}=n^{-Mb}$. In the other configurations, the *good* ones,
 
 $$
-k_t\ge K_1\quad\text{and}\quad nx_t\le\tau\qquad\text{for every }t\text{ with }S\setminus\{t\}\notin\Pi_S . \tag{2}
+k_t\ge K_1\quad\text{and}\quad nx_t\le\tau\qquad\text{for every }t\text{ with }S\setminus\{t\}\notin\Pi^{*}_S . \tag{2}
 $$
 
 Note $K_1\ge L-\log_{1/q}\tau$, and $\tau$ is at most a fixed power of $L$.
@@ -133,7 +142,7 @@ because $B'\ge c_1Lb=e^{2}\tau$ (the third inequality uses $e\tau\le B'$, so tha
 
 ### 4. Sets that are not excluded
 
-Now let $S$ be not excluded, $R=R_S$. Every pattern of $\Pi_S$ contains $R$, so by (N2) every outside point has arrows into all $P_t$, $t\in R$:
+Now let $S$ be not excluded, $R=R_S$. The pattern of every large point contains $R$ (because (E3) fails), so by (N2) every outside point has arrows into all $P_t$, $t\in R$:
 
 $$
 P(\text{N2})\le\prod_{t\in R}(1-x_t)^{N}\le\exp\Big(-N\sum_{t\in R}x_t\Big)\le2\exp\Big(-n\sum_{t\in R}x_t\Big) \tag{3}
@@ -177,6 +186,7 @@ Let the core $R_0=\Gamma_1\cup\dots\cup\Gamma_l$, the roles, the own pairs and t
 *Bounds for single configurations.* Take a good configuration, so $k_t\ge K_1$ for every forced $t$. Then:
 
 - a pair given to a paid point $u$ has a forced other end $t$ (or is $(u,u)$ with $u$ forced), so its factor $q^{k_uk_t}$ is at most $q^{K_1k_u}$; the $e_u$ pairs of $u$ give at most $q^{e_uK_1k_u}$;
+- by (N4), each pin $t$ of a paid point $u$ gives $(1-x_u)^{k_t}\le(1-q^{k_u})^{K_1}$; the $i_u$ pins give at most $(1-q^{k_u})^{i_uK_1}$;
 - a pair given to a leaf $u$ has an other end with at least one point (or is $(u,u)$), so its factor is at most $q^{k_u}$; the $d_u$ pairs of $u$ give at most $q^{d_uk_u}$;
 - the own pair of a leaf or pendant $u$ gives $x_{\alpha(u)}^{k_u}$;
 - of the factors $e^{-nx_t}$ of (3) we keep those of the core points and of the points $\alpha(w)$, $w$ a pendant.
@@ -184,20 +194,22 @@ Let the core $R_0=\Gamma_1\cup\dots\cup\Gamma_l$, the roles, the own pairs and t
 So for a good configuration $P(\mathcal E)$ is at most twice the product of
 
 $$
-\prod_{u\text{ paid}}q^{e_uK_1k_u}\ \prod_{u\text{ leaf}}\big(q^{d_u}x_{\alpha(u)}\big)^{k_u}\ \prod_{w\text{ pendant}}x_{\alpha(w)}^{k_w}e^{-nx_{\alpha(w)}}\ \prod_{i=1}^{l}\Big(\prod_{t\in\Gamma_i}e^{-nx_t}\cdot q^{\sum k_tk_{t'}}\Big),
+\prod_{u\text{ paid}}q^{e_uK_1k_u}(1-q^{k_u})^{i_uK_1}\ \prod_{u\text{ leaf}}\big(q^{d_u}x_{\alpha(u)}\big)^{k_u}\ \prod_{w\text{ pendant}}x_{\alpha(w)}^{k_w}e^{-nx_{\alpha(w)}}\ \prod_{i=1}^{l}\Big(\prod_{t\in\Gamma_i}e^{-nx_t}\cdot q^{\sum k_tk_{t'}}\Big),
 $$
 
-where the last exponent is the sum over the pairs of the cycle $\Gamma_i$. We multiply by the number $\prod_u\binom n{k_u}$ of configurations with these sizes and sum over the sizes. The bounds above that need a good configuration ($k_t\ge K_1$ for the forced ends of the pairs given to paid points, and the factor $2$ of (3)) have been applied to each term; after that the product no longer contains those sizes in these places. All terms are non-negative, so from here on the sizes of the points outside the core may run over all $k\ge1$.
+where the last exponent is the sum over the pairs of the cycle $\Gamma_i$. We multiply by the number $\prod_u\binom n{k_u}$ of configurations with these sizes and sum over the sizes. The bounds above that need a good configuration ($k_t\ge K_1$ for the forced ends of the pairs given to paid points and for the pins, and the factor $2$ of (3)) have been applied to each term; after that the product no longer contains those sizes in these places. All terms are non-negative, so from here on the sizes of the points outside the core may run over all $k\ge1$ (for a capped leaf and its pendant we keep $k\ge K_1$).
 
-*The pendants.* As in section 5: a pendant $w$ that is not $\alpha(u)$ for another pendant $u$ has its size only in $\binom n{k_w}x_{\alpha(w)}^{k_w}$, and $\sum_{k_w\ge1}\binom n{k_w}x_{\alpha(w)}^{k_w}\le e^{nx_{\alpha(w)}}$ cancels $e^{-nx_{\alpha(w)}}$. Remove $w$ and repeat. (The point $\alpha(w)$ may be paid, a leaf or a pendant; its own factors are not touched.)
+*The pendants.* As in section 5: a pendant $w$ that is not $\alpha(u)$ for another pendant $u$ has its size only in $\binom n{k_w}x_{\alpha(w)}^{k_w}$, and $\sum_{k_w\ge1}\binom n{k_w}x_{\alpha(w)}^{k_w}\le e^{nx_{\alpha(w)}}$ cancels $e^{-nx_{\alpha(w)}}$. Remove $w$ and repeat. (The point $\alpha(w)$ may be paid, a leaf or a pendant; its own factors are not touched.) One exception: for a core point $t$ whose cost is taken from the third line of the definition, with capped leaf $\ell$, we choose one forced pendant $w$ of $\ell$ and do not remove it here; pendants of $w$ are removed as described.
 
-*The paid points.* $nq^{e K_1}\le\tau^{e}/n^{e-1}$ by the choice of $K_1$, so for $e=e_u\ge2$
+*The paid points.* Let $u$ be paid, $e=e_u\ge2$, $i=i_u$, and $\lambda_k=\log_{1/q}\frac1{1-q^{k}}$, so that $(1-q^{k})^{iK_1}=n^{-i\lambda_kK_1/L}\le n^{-i\lambda_k}\tau^{i\lambda_1}$ (as $L-K_1\le\log_{1/q}\tau$ and $\lambda_k\le\lambda_1$). With $nq^{eK_1}\le\tau^{e}/n^{e-1}$,
 
 $$
-\sum_{k\ge1}\binom nkq^{eK_1k}\le\sum_{k\ge1}\big(\tau^{e}n^{-(e-1)}\big)^{k}\le2\tau^{e_u}n^{-(e_u-1)} .
+\sum_{k\ge1}\binom nkq^{eK_1k}(1-q^{k})^{iK_1}\le\tau^{i\lambda_1}\sum_{k\ge1}\tau^{ek}\,n^{-(k(e-1)+i\lambda_k)} .
 $$
 
-*The leaves.* For a leaf $u$ of the core point $t$,
+Every exponent $k(e-1)+i\lambda_k$ is at least $\gamma_u$, and at least $k$. So the terms with $k\le\gamma_u+1$ are at most $\tau^{C}n^{-\gamma_u}$ each, and the later terms decrease geometrically from a term below $n^{-\gamma_u}$. The sum is at most $L^{C}n^{-\gamma_u}$.
+
+*The leaves that are not treated as capped.* For a leaf $u$ of the core point $t$,
 
 $$
 \sum_{k\ge1}\binom nk\big(q^{d_u}x_t\big)^{k}\le(1+q^{d_u}x_t)^{n}\le\exp(q^{d_u}nx_t).
@@ -205,36 +217,54 @@ $$
 
 The product over the leaves of $t$ is at most $\exp(\Theta_tnx_t)$. Together with the factor $e^{-nx_t}$ of $t$ this leaves $e^{-\rho_tnx_t}$ with $\rho_t=1-\Theta_t\in(0,1]$.
 
+*A capped leaf.* Let $t$ be a core point with the single leaf $\ell$, capped, and $w$ the chosen forced pendant of $\ell$. The factors that contain $k_w$ or $k_\ell$ are $\binom n{k_w}x_\ell^{k_w}$, $e^{-nx_\ell}$, and $\binom n{k_\ell}(q^{d_\ell}x_t)^{k_\ell}\le\binom n{k_\ell}x_t^{k_\ell}$, with $k_w,k_\ell\ge K_1$. Write $v=nx_\ell$ and $y=nx_t\le\tau$ (the bounds for $h$ below are for $y\le\tau$, which is all that Lemma 89 needs, since $k_t\ge K_1$).
+
+First the sum over $k_w$: $e^{-v}\sum_{k\ge K_1}\binom nkx_\ell^{k}\le e^{-v}\sum_{k\ge K_1}v^{k}/k!=:g(k_\ell)$. Always $g\le1$. If $v\le K_1/e^{2}$, the terms decrease by a factor $v/K_1\le\tfrac12$ at least, so $g\le2v^{K_1}/K_1!\le2(ev/K_1)^{K_1}$. Let $k^{*}$ be the least integer $k$ with $nq^{k}\le K_1/e^{2}$. For $k_\ell=k^{*}+j$, $j\ge0$, we get $v\le q^{j}K_1/e^{2}$ and
+
+$$
+g(k_\ell)\le2\,e^{-K_1}q^{jK_1}.
+$$
+
+Then the sum over $k_\ell$:
+
+$$
+h(y):=\sum_{k_\ell\ge K_1}\frac{y^{k_\ell}}{k_\ell!}\,g(k_\ell)\ \le\ \sum_{k\le k^{*}}\frac{y^{k}}{k!}+\frac{y^{k^{*}}}{k^{*}!}\sum_{j\ge1}2e^{-K_1}(yq^{K_1})^{j}\ \le\ 2\sum_{k\le k^{*}}\frac{y^{k}}{k!},
+$$
+
+because $yq^{K_1}\le\tau^{2}/n$. So $h(y)\le2e^{y}$; and for $y\ge k^{*}$ the terms $y^{k}/k!$ increase up to $k=k^{*}$, so $h(y)\le2(k^{*}+1)y^{k^{*}}/k^{*}!\le2(k^{*}+1)(ey/k^{*})^{k^{*}}$. This is condition (1) of [Lemma 89](089-capped-clusters-on-cycles.md). Finally $K<k^{*}\le K+c_2$ for a constant $c_2$: $nq^{K}\ge L>K_1/e^{2}$ gives $k^{*}>K$, and $nq^{K+c}<Lq^{c-1}\le K_1/e^{2}$ as soon as $q^{c-1}\le1/(2e^{2})$, because $K_1\ge L/2$. For the point $t$ the factor $e^{-nx_t}$ is thus replaced by $e^{-y}h(y)$: $t$ is a capped index of Lemma 89.
+
 *The cycles.* What remains for the cycle $\Gamma_i$ is
 
 $$
-\sum_{(k_t)_{t\in\Gamma_i},\ k_t\ge K_1}\ \prod_{t\in\Gamma_i}\frac{n^{k_t}}{k_t!}e^{-\rho_tnx_t}\cdot q^{\sum k_tk_{t'}} .
+\sum_{(k_t)_{t\in\Gamma_i},\ k_t\ge K_1}\ \prod_{t\in\Gamma_i}\frac{n^{k_t}}{k_t!}\,\phi_t(nx_t)\cdot q^{\sum k_tk_{t'}},
 $$
 
-This is at most the sum of [Lemma 87](087-cycles-of-absent-arrows.md) (which has no upper limit on the sizes) with $r=|\Gamma_i|$, the weights $\rho_t$, and $A=K-K_1$, where $K=\lfloor L-\log_{1/q}L\rfloor$. Here $0\le A\le\log_{1/q}\tau+1\le c_0\log_{1/q}L$ for a constant $c_0$, because $\tau$ is at most a power of $L$ and $\tau\ge L/q$. So the cycle contributes at most a fixed power of $L$ times $\prod_{t\in\Gamma_i}\rho_t^{-K}\le\prod_{t\in\Gamma_i}n^{\log_{1/q}(1/\rho_t)}$.
+with $\phi_t(u)=e^{-\rho_tu}$ or, for a point with a capped leaf, $\phi_t(u)=e^{-u}h(u)$. This is at most the sum of [Lemma 89](089-capped-clusters-on-cycles.md) (which has no upper limit on the sizes; without capped points it is [Lemma 87](087-cycles-of-absent-arrows.md)) with $r=|\Gamma_i|$ and $A=K-K_1$, where $K=\lfloor L-\log_{1/q}L\rfloor$. Here $0\le A\le\log_{1/q}\tau+1\le c_0\log_{1/q}L$ for a constant $c_0$, because $\tau$ is at most a power of $L$ and $\tau\ge L/q$. So the cycle contributes at most a fixed power of $L$ times the product over its points of $\rho_t^{-K}\le n^{\log_{1/q}(1/\rho_t)}$ or $4^{K}\le n^{\log_{1/q}4}$, that is, of $n^{\delta_t}$.
 
 *Together.* The sum over the good configurations is at most
 
 $$
-L^{C}\cdot n^{\,\sum_{t\in R_0}\log_{1/q}\frac1{1-\Theta_t}\ -\ \sum_{u\text{ paid}}(e_u-1)}
+L^{C}\cdot n^{\,\sum_{t\in R_0}\delta_t\ -\ \sum_{u\text{ paid}}\gamma_u}
 $$
 
 for a constant $C$, and the exponent of $n$ is negative by (S).
 
 ### 7. Conclusion
 
-In (1) there are $M+1$ values of $j$ and fewer than $2^{M}$ sets $S$. For each pair, the sum over the configurations is at most $n^{-Mb}$ (bad configurations) plus one of: $\exp(Mb\omega L-p^{M}n/2)$, $n^{-Mb}$, $2b^{M}q^{L^{2}/2}$, $L^{C}n^{-\varepsilon_S}$, where $-\varepsilon_S$ is the exponent of section 6; and the sets excluded by (E1) contribute $2q^{3L^{2}}$ in all. The largest of these is $L^{C}n^{-\varepsilon}$ with $\varepsilon$ the least $\varepsilon_S$. **Q.E.D.**
+In (1) there are $M+1$ values of $j$ and fewer than $2^{M}$ sets $S$. For each pair, the sum over the configurations is at most $n^{-Mb}$ (bad configurations) plus one of: $\exp(Mb\omega L-p^{2M}n/2)$, $n^{-Mb}$, $2b^{M}q^{L^{2}/2}$, $L^{C}n^{-\varepsilon_S}$, where $-\varepsilon_S$ is the exponent of section 6; and the sets excluded by (E1) contribute $2q^{3L^{2}}$ in all. The largest of these is $L^{C}n^{-\varepsilon}$ with $\varepsilon$ the least $\varepsilon_S$. **Q.E.D.**
 
 ## Remarks
 
-- **What each part means.** A cluster is *forced* when the points that send no arrow into it have nowhere to go, so that all but a few points must send an arrow into it; then it has at least about $L$ points. (E3) says that a large cluster cannot avoid a forced one. In the crude part, each small cluster with $k$ points can be chosen in $n^{k}$ ways, and each absent arrow between clusters with $k$ and $k'$ points costs $q^{kk'}$; the condition on $Q$ says that the cost wins by a factor $q^{L^{2}/2}$ whatever the sizes. A *pendant* is a cluster whose choices are exactly paid by the forcing of its anchor: summing $\binom nkq^{k k'}$ over $k$ gives $e^{nq^{k'}}$, and the anchor must be hit by all outside points, which has probability $e^{-nq^{k'}}$. In the sharp part the count and the cost cancel to leading order for the clusters of the core (Lemma 87). The gain comes from the *paid* clusters: with $e$ absent arrows to forced clusters, each point of such a cluster costs $n\cdot q^{eK_1}\approx n^{-(e-1)}$. A *leaf* is a cluster with a single absent arrow to a core cluster $t$. Summing over its sizes would cancel the forcing of $t$ completely, as for a pendant, and then nothing would hold the size of $t$. But if the leaf has $d$ further absent arrows, each of its points costs at least $q^{d}$ more, and only the fraction $q^{d}$ of the forcing is cancelled. A core cluster forced with weight $\rho=1-\Theta$ is counted $\rho^{-K}\approx n^{\log_{1/q}(1/\rho)}$ times more often; that is the left side of (S).
+- **What each part means.** A cluster $P_t$ is *forced* when a point that receives arrows from all small clusters, and sends arrows into all of them except $P_t$, has nowhere to go; a fixed fraction of the points that send no arrow into $P_t$ are of this kind, so all but a few points must send an arrow into it, and it has at least about $L$ points. (The arrows *from* the small clusters matter: a large cluster that some small cluster has no arrow to cannot take such a point.) (E3) says that a large cluster cannot avoid a forced one. In the crude part, each small cluster with $k$ points can be chosen in $n^{k}$ ways, and each absent arrow between clusters with $k$ and $k'$ points costs $q^{kk'}$; the condition on $Q$ says that the cost wins by a factor $q^{L^{2}/2}$ whatever the sizes. A *pendant* is a cluster whose choices are exactly paid by the forcing of its anchor: summing $\binom nkq^{k k'}$ over $k$ gives $e^{nq^{k'}}$, and the anchor must be hit by all outside points, which has probability $e^{-nq^{k'}}$. In the sharp part the count and the cost cancel to leading order for the clusters of the core (Lemma 87). The gain comes from the *paid* clusters: with $e$ absent arrows to forced clusters, each point of such a cluster costs $n\cdot q^{eK_1}\approx n^{-(e-1)}$. A *leaf* is a cluster with a single absent arrow to a core cluster $t$. Summing over its sizes would cancel the forcing of $t$ completely, as for a pendant, and then nothing would hold the size of $t$. But if the leaf has $d$ further absent arrows, each of its points costs at least $q^{d}$ more, and only the fraction $q^{d}$ of the forcing is cancelled. A core cluster forced with weight $\rho=1-\Theta$ is counted $\rho^{-K}\approx n^{\log_{1/q}(1/\rho)}$ times more often; that is the cost $\delta_t$. If the leaf is forced and a second forced cluster hangs on it (a *chain*), there is another limit: the second cluster needs about $L$ points among those that the leaf misses, so the leaf cannot be large, and the cost is at most $4^{K}$ whatever $d$ is ([Lemma 89](089-capped-clusters-on-cycles.md)). A *pin* is a forced cluster $P_t$ with an arrow to a paid cluster $P_u$: all of its about $L$ points must send an arrow into $P_u$. If $P_u$ is a single point this has probability $p^{|P_t|}$, a further factor $1/n$ for $p=\tfrac12$; if $P_u$ has $k$ points, it is $(1-q^{k})^{|P_t|}$. The gain $\gamma_u$ is the best that the two effects give together over all $k$.
 - **Why the sizes need a gap.** With a single threshold, a cluster just above it could be confined by a forced cluster (through an absent arrow) to a set of about $L$ points, and the count of the forced cluster would not be paid. With the gap, (E3) excludes this: a cluster with more than $B'$ points cannot be confined to the few points that a forced cluster misses.
 - **The central point may be small.** $S$ ranges over all proper subsets of $V$. If the central point is in $S$, then (E2) excludes $S$ unless some large point has arrows to all small points.
-- **What it settles.** For frames with at most five points the criterion (for $p=\tfrac12$) holds for 2 (three points), 64 (four points) and 2578 (five points) classes; all of them were already known to be absent, by other theorems. For six points it holds for 282,603 of the 291,073 absent classes; **154 of these are settled by no other theorem** (status CRITERION). Of these, 100 need no leaves, so they are absent for every $p$; each of the 100 has exactly one point with a host. The other 54 need leaves; nine of them were known before to be absent at almost all sizes ([Theorem 71](071-almost-absent.md)).
+- **What it settles.** For frames with at most five points the criterion (for $p=\tfrac12$) holds for 3 (three points), 72 (four points) and 2767 (five points) classes; all of them were already known to be absent, by other theorems. For six points it holds for 286,713 of the 291,205 absent classes; **286 of these are settled by no other theorem** (status CRITERION). Of the 286, 101 need no leaves and are absent for every $p$. Without pins 175 of the 286 would be settled, and without capped leaves 235. Eighteen of the 286 were known before to be absent at almost all sizes ([Theorem 71](071-almost-absent.md)).
 - **Example: class 1357295** (absent arrows 15 25 32 35 42 43 45 52 53 54 55). Of the 63 sets $S$, 48 are excluded by (E1), 7 by (E2) and 6 by (E3). $S=\{y_2,y_3,y_4,y_5\}$ (the central point and the host $y_1$ large) is sharply bounded without leaves: $R=\{y_2,y_3,y_4\}$ is one cycle of absent arrows (32, 43, 42), and $y_5$ is paid, with six absent arrows to and from it. $S=\{y_1,\dots,y_5\}$ is crudely bounded with the host $y_1$ as a pendant of $y_5$ (absent arrow 15).
-- **Example with a leaf: class 1416431** (absent arrows 15 24 25 34 35 43 45 52 53 54 55), $p=\tfrac12$, $S=\{y_2,y_3,y_4,y_5\}$. The forced points are $y_2,y_3,y_4$. The core is the pair $y_3,y_4$ (no arrows between them). $y_2$ has the single absent arrow 24 to the core: it is a leaf of $y_4$. Give it the pair 25, so $\Theta_{y_4}=\tfrac12$ and the left side of (S) is $\log_2 2=1$. $y_5$ is paid with the five pairs 52, 35, 53, 45, 54 and gains $4$. The bound is $n^{-3}$ up to powers of $\log n$; the numerical evaluation of the sum falls like $n^{-3.1}$. (Giving both 25 and 52 to the leaf gives the weaker bound $n^{-2.58}$.)
-- **What it does not settle.** For 181 of the six-point classes that remain unsettled, a numerical evaluation of the first-moment sum falls with $n$ ([six-point-frames.md](../six-point-frames.md)). In the cases looked at, the forced clusters form a chain that hangs on a cycle: a cluster with one absent arrow to the core and a second forced cluster hanging on it, with no further absent arrows to weaken the cancellation. An example is class 7724407 (absent 14 23 25 34 43 45 54 55): $y_5$ has no loop, $y_2$ hangs on $y_5$ and $y_3$ on $y_2$. There the forcing of the last cluster of the chain limits the sizes, and the cost is of the kind $n^{\Phi_1/\omega}$ with $\Phi_1\le2\ln2$. A version of the sharp part for that case settled only two more six-point classes and was left out.
-- **Consistency with the other theorems.** The criterion holds for no frame with at most six points that another theorem shows to be present or oscillating (604 classes); this is a test in `CentralFramesTest`. No such frame was found either among random frames with seven and eight points (for the version without leaves: 400,000 of each size, checked by the second session; with leaves: 300,000 of each size, of which 67,000 and 54,000 satisfy a presence rule).
+- **Example with a leaf: class 1416431** (absent arrows 15 24 25 34 35 43 45 52 53 54 55), $p=\tfrac12$, $S=\{y_2,y_3,y_4,y_5\}$. The forced points are $y_2,y_3,y_4$. The core is the pair $y_3,y_4$ (no arrows between them). $y_2$ has the single absent arrow 24 to the core: it is a leaf of $y_4$. Give it the pair 25, so $\Theta_{y_4}=\tfrac12$ and $\delta_{y_4}=1$. $y_5$ is paid with the five pairs 52, 35, 53, 45, 54 and has no pins; $\gamma_{y_5}=4$. The bound is $n^{-3}$ up to powers of $\log n$; the numerical evaluation of the sum falls like $n^{-3.1}$.
+- **Example with a chain and pins: class 3600239** (absent arrows 15 23 33 42 45 53 54 55), $p=\tfrac12$, $S=\{y_2,y_3,y_4,y_5\}$. The forced points are $y_2,y_3,y_4$. The core is $y_3$ (no loop). $y_2$ is a leaf of $y_3$ (absent arrow 23) and $y_4$ is a pendant of $y_2$ (absent arrow 42), so $y_2$ is capped and $\delta_{y_3}=2$. $y_5$ is paid with the three pairs 45, 54, 53, and has the two pins $y_2$ and $y_3$ (arrows 25 and 35): $\gamma_{y_5}=\min_k(2k+2\log_2\frac1{1-2^{-k}})=4$, at $k=1$. The bound is $n^{-2}$ up to powers of $\log n$. The chain alone is frame 221, which is present; the hosted point, which must receive an arrow from every point of two of its clusters and has no arrows to or from the others, makes the frame absent.
+- **Example where arrows from small clusters matter: class 18216815** (absent arrows 15 23 32 43 45 52 53 54), $S=\{y_3,y_5\}$. The large points are the central point, $y_1$, $y_2$, $y_4$, and their patterns are all four subsets of $S$. But $y_3\not\to y_2$ and $y_5\not\to y_4$, so $G^{*}$ is the central point and $y_1$, and $\Pi^{*}_S=\{S,\{y_3\}\}$. Hence $S\setminus\{y_3\}=\{y_5\}\notin\Pi^{*}_S$: $y_3$ is forced. As $y_2\not\to y_3$, the set is excluded by (E3).
+- **What it does not settle.** For 57 of the six-point classes that remain unsettled, a numerical evaluation of the first-moment sum falls with $n$ ([six-point-frames.md](../six-point-frames.md)), in most cases slowly. The commonest obstacle is again the chain, with a paid point whose gain does not exceed $\log_{1/q}4$: the true cost of a chain is $e^{K\Phi_1(x)}$ at the position $x$ that $n$ allows, between about $n^{1.83}$ and $n^{2}$ for $p=\tfrac12$, and those frames would need the exact sum, not a bound.
+- **Consistency with the other theorems.** The criterion holds for no frame with at most six points that another theorem shows to be present or oscillating (604 classes); this is a test in `CentralFramesTest`. No such frame was found either among random frames with seven and eight points (for the version without leaves: 400,000 of each size, checked by the second session; with leaves: 300,000 of each size; for the present version: 200,000 of each size, of which 45,000 and 36,000 satisfy a presence rule).
 - **The central point is not used.** The proof nowhere uses that $\mathcal F$ has a central point; the theorem holds for any finite frame.
-- **Dependence on $p$.** Only (S) involves $p$, and only when there are leaves. Without leaves the hypothesis does not involve $p$, so a frame that satisfies it is absent for every $p$. The classification in this repository is for $p=\tfrac12$.
-- *Checked by a second AI session, not reviewed by a person.* The first version of the theorem had a sharp part without leaves and pendants (the simplest case above). That session recomputed the proof, wrote the criterion a second time from the statement (it agrees with `CentralFrames.criterionRule` on 666,000 sets $S$), and searched small random frames for partitions; it found no error and asked for the justifications that are now in sections 1, 3 and 5. The sharp part with roles was checked by a further session in the same way (own implementation with exact arithmetic for (S), no mismatch on about a million sets $S$; no conflict with a presence rule on all classes up to six points and 300,000 random frames each with seven and eight points); it found no error either. The classifier compares the two sides of (S) in floating point with a tolerance; at these sizes an exact tie cannot be misjudged.
+- **Dependence on $p$.** Only (S) involves $p$, and only when there are leaves (pins increase the gains, which are positive without them). Without leaves the hypothesis does not involve $p$, so a frame that satisfies it is absent for every $p$. The classification in this repository is for $p=\tfrac12$.
+- *Checked by a second AI session, not reviewed by a person.* The first version of the theorem had a sharp part without leaves and pendants (the simplest case above). That session recomputed the proof, wrote the criterion a second time from the statement (it agrees with `CentralFrames.criterionRule` on 666,000 sets $S$), and searched small random frames for partitions; it found no error and asked for the justifications that are now in sections 1, 3 and 5. The sharp part with roles was checked by a further session in the same way (own implementation with exact arithmetic for (S), no mismatch on about a million sets $S$; no conflict with a presence rule on all classes up to six points and 300,000 random frames each with seven and eight points); it found no error either. The classifier compares the two sides of (S) in floating point with a tolerance; at these sizes an exact tie cannot be misjudged. The set $G^{*}$ in the definition of forced points, the pins and the capped leaves (Lemma 89) were added after that and checked by a third session, in the same way: no error; its own implementation agrees with the classifier on every set $S$ of every class with up to six points (18 million sets) and of some 27,000 random frames with six to eight points; and the criterion holds for no frame that satisfies a presence rule among 300,000 random frames each with seven and eight points.
