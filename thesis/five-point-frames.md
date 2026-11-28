@@ -6,9 +6,9 @@
 
 A five-point frame with central point $x$ has four non-central points $y_1,\dots,y_4$ and sixteen possible arrows among them. That gives $2^{16}$ frames in **3044 classes** up to relabelling. `CentralFrames` encodes a frame as an integer: bit $4(i-1)+(j-1)$ is the arrow $y_i\to y_j$, and a class is named by its smallest code. "13 24" stands for the arrows $y_1\to y_3$ and $y_2\to y_4$. Where a list of arrows is called *absent* or *missing*, it lists the arrows that the frame does not have.
 
-## The answer so far
+## The answer
 
-For $p=\tfrac12$: **2966 classes are absent, 72 are present, 4 are oscillating and 2 are open.** The categories are defined in [classification.md](classification.md).
+For $p=\tfrac12$: **2966 classes are absent, 74 are present and 4 are oscillating. None is open.** The categories are defined in [classification.md](classification.md).
 
 | Rule | Status in the classifier | Classes | Statement |
 |---|---|---|---|
@@ -20,11 +20,10 @@ For $p=\tfrac12$: **2966 classes are absent, 72 are present, 4 are oscillating a
 | first-moment theorems for a small sub-configuration | CUTOFF (absent) | 23 | [Theorem 66](statements/066-cut-off-piece.md), [Theorem 67](statements/067-cut-off-cluster.md), [Theorem 68](statements/068-two-seeds-one-class.md), [Theorem 69](statements/069-isolated-pair.md), [Theorem 70](statements/070-cut-off-chain.md), [Theorem 75](statements/075-isolated-pair-independent-exception.md), [Theorem 76](statements/076-class-feeding-two-clusters.md) |
 | anchor construction | ANCHOR (present) | 21 | [Lemma 10](statements/010-anchor-construction.md) |
 | seed theorems, and frame 40703 | SEED (present) | 11 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md), [Theorem 42](statements/042-forests.md), [Theorem 44](statements/044-precise-link.md), [Theorem 61](statements/061-frame-40703-present.md) |
-| second-moment theorems | MOMENT (present) | 9 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md), [Theorem 77](statements/077-frame-30191-present.md) |
+| second-moment theorems | MOMENT (present) | 11 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md), [Theorem 77](statements/077-frame-30191-present.md), [Theorem 79](statements/079-mutual-pair-frames-present.md) |
 | an anchor with an out-seed | ANCHORED (present) | 26 | [Theorem 58](statements/058-anchored-out-seed.md) |
 | chains from a seed without a loop | CHAIN (present) | 5 | [Theorem 59](statements/059-chains.md) |
 | absent at almost all sizes, present at the others | OSCILLATING | 4 | [Theorem 71](statements/071-almost-absent.md), [Theorem 73](statements/073-present-at-exceptional-sizes.md) |
-| none of these | OPEN | 2 | |
 
 The 408 classes with status SPARSE, MERGED, CYCLE or CUTOFF have no smaller absent image, so by [Corollary 12](statements/012-minimal-absent-frames.md) their formulae are independent axioms.
 
@@ -145,11 +144,15 @@ An earlier version of this document estimated the exponent as "about $+0.02$, no
 
 Like frame 215, the frame is present only for sizes beyond about $2^{80}$; nothing can be simulated.
 
-## The two open frames
+## The last two frames: a pair of clusters with no arrows between them
 
-Both are expected to be **present**: the expected number of configurations grows like a power of $n$. Neither is proved.
+Frames 46973 (absent arrows 12 24 34 43) and 40699 (13 31 42 43) have loops at all four points. Both contain two clusters $R$, $Q$ with no arrows between them, as in $K_9$, and a third cluster $T$ that sends nothing into $Q$: so $Z(R)=Q$ and $Z(Q)=R\cup T$. In $K_9$ the corresponding count tends to $0$ like $1/\log n$. Here $Z(Q)$ is divided into $R$ and $T$, which can be done in about $4^{L}=n^{2}$ ways, and that makes the expected number of configurations a power of $n$. ([Theorem 75](statements/075-isolated-pair-independent-exception.md) is the case where the exception set is independent and therefore small; then the frame is absent.)
 
-**40699** (13 31 42 43) and **46973** (12 24 34 43). Both contain two clusters $R$, $Q$ with loops and no arrows between them, as in $K_9$. In both, one of the two is allowed a set of exceptions (points that send no arrow into it) which is another cluster of the frame, and that cluster has a loop and is *not* cut off from the pair. The exceptions then contribute a factor that grows exponentially in $L$: the exponent is $\ln2$ for 40699 and up to about $1.3$ for 46973. ([Theorem 75](statements/075-isolated-pair-independent-exception.md) is the case where the exception set is independent and therefore small; then the frame is absent.) A proof needs a second moment for pairs of mutually isolated sets of about $L$ points each: neither set is determined by the other, and pairs of configurations that share most of both sets have to be controlled.
+- [Theorem 79](statements/079-mutual-pair-frames-present.md): both frames are present, for $p=\tfrac12$. There is no independent set to organise the count, as in all earlier second-moment proofs. What takes its place is that the set $R$ determines the whole configuration. Pairs of configurations are of three kinds. If $R'$ shares at most three quarters of its points with $R$ and with $Q$, the forbidden arrows of the two configurations coincide too rarely to matter ([Lemma 80](statements/080-coinciding-arrows-mutual-pair.md)). If $R'$ is almost $R$, or almost $Q$, counting coinciding arrows gives nothing, but then the second configuration is nearly determined by the first, and the few points in which it differs have to be cut off from a fixed set of about $L$ points.
+
+The expected number grows like $e^{1.1L}$ for frame 46973 and like $e^{0.42L}$ for frame 40699 (at the worst sizes). Neither frame can be simulated.
+
+With this, **every five-point frame is classified for $p=\tfrac12$**: 2966 absent, 74 present, 4 oscillating. Statements 73 to 80 were written within a few days and have been checked only by a second AI session. The classification is complete on paper; nobody has reviewed it.
 
 ## What five points showed
 
@@ -180,4 +183,5 @@ python3 frame15799_expected.py               # frame 15799 (Theorem 75)
 python3 frame29951_expected.py               # the bound of Theorem 76
 python3 frame30191_expected.py sizes         # Theorem 77: expected numbers with the sizes of the proof
 python3 lemma78_check.py                     # Lemma 78: direct tests of the bound
+python3 mutual_pair_frames.py                # Theorem 79: expected numbers; Lemma 80: direct test
 ```

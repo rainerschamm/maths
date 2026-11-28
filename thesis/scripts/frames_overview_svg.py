@@ -22,7 +22,7 @@ STATUS = [  # key, colour, legend text
     ("CUTOFF",   "#5D4037", "absent: first-moment theorems (Theorems 66 to 70, 75, 76)"),
     ("ANCHOR",   "#009E73", "present: anchor construction (Lemma 10)"),
     ("SEED",     "#8BC34A", "present: seed theorems (Theorems 39, 41, 42, 44)"),
-    ("MOMENT",   "#00695C", "present: second-moment theorems (Theorems 45, 52, 55, 57, 62, 64, 77)"),
+    ("MOMENT",   "#00695C", "present: second-moment theorems (Theorems 45, 52, 55, 57, 62, 64, 77, 79)"),
     ("ANCHORED", "#4DB6AC", "present: anchor with an out-seed (Theorem 58)"),
     ("CHAIN",    "#C0CA33", "present: chain from a loopless seed (Theorem 59)"),
     ("OSCILLATING", "#F0B400", "oscillating: no limiting probability (Theorems 71, 73)"),

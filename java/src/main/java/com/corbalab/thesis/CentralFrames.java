@@ -39,7 +39,8 @@ import java.util.TreeMap;
  *   <li>MOMENT: present by a second-moment theorem: frame 215 and the frames obtained from it by
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
- *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77).
+ *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
+ *       (Theorem 79).
  *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
  *       the rest of the frame is an out-seed frame (Theorem 41).
  *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
@@ -488,6 +489,24 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem 79 (frames 46973 and 40699): four non-central points r, q, t, w whose absent arrows are
+   * exactly r -> q, q -> r, t -> q, and one of w -> t (type A) and t -> w (type B). All loops are
+   * present.
+   */
+  static boolean mutualPair(boolean[][] e) {
+    int m = e.length;
+    if (m != 5 || missingCount(e) != 4) return false;
+    for (int r = 1; r < m; r++)
+      for (int q = 1; q < m; q++)
+        for (int t = 1; t < m; t++)
+          for (int w = 1; w < m; w++) {
+            if (r == q || r == t || r == w || q == t || q == w || t == w) continue;
+            if (!e[r][q] && !e[q][r] && !e[t][q] && (!e[w][t] || !e[t][w])) return true;
+          }
+    return false;
+  }
+
+  /**
    * Theorem 77 (frame 30191): four non-central points s, c, t, u whose absent arrows are exactly
    * the loop at s, c -> s, c -> t and t -> u. This is frame 215 with a point u that only t misses.
    */
@@ -821,7 +840,7 @@ public class CentralFrames {
       else if (secondMoment(e)) st = Status.MOMENT;
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
       else if (chainSeed(e) || chainSeed5(e) || chainSeed15831(e)) st = Status.CHAIN;
-      else if (determinedChain(e) || anchorSeed(e) || chainWithChoice(e)) st = Status.MOMENT;
+      else if (determinedChain(e) || anchorSeed(e) || chainWithChoice(e) || mutualPair(e)) st = Status.MOMENT;
       else if (oscillating(e)) st = Status.OSCILLATING;
       else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
       else st = Status.OPEN;
