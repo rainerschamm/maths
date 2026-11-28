@@ -14,18 +14,18 @@ m = int(sys.argv[1]); src = sys.argv[2]; out = sys.argv[3]
 y = m - 1
 
 STATUS = [  # key, colour, legend text
-    ("KERNEL",   "#0072B2", "absent: has a kernel"),
-    ("TRANSFER", "#56B4E9", "absent: maps onto a smaller absent frame (redundant axiom)"),
-    ("SPARSE",   "#7B3FA0", "absent: sparse-frame theorem"),
-    ("MERGED",   "#CC79A7", "absent: host merged into the centre"),
-    ("CYCLE",    "#8C6D1F", "absent: critical cycle"),
-    ("CUTOFF",   "#5D4037", "absent: first-moment theorems L, M, N"),
-    ("ANCHOR",   "#009E73", "present: anchor construction"),
-    ("SEED",     "#8BC34A", "present: seed theorems"),
-    ("MOMENT",   "#00695C", "present: second-moment theorem"),
-    ("ANCHORED", "#4DB6AC", "present: anchor with an out-seed"),
-    ("CHAIN",    "#C0CA33", "present: chain from a loopless seed"),
-    ("ALMOST_ABSENT", "#F0B400", "almost absent: probability tends to 0 at almost all sizes"),
+    ("KERNEL",   "#0072B2", "absent: has a kernel (Theorem 3)"),
+    ("TRANSFER", "#56B4E9", "absent: maps onto a smaller absent frame (Lemma 9)"),
+    ("SPARSE",   "#7B3FA0", "absent: sparse-frame theorem (Theorems 17, 50)"),
+    ("MERGED",   "#CC79A7", "absent: host merged into the centre (Theorem 25)"),
+    ("CYCLE",    "#8C6D1F", "absent: critical cycle (Theorem 27)"),
+    ("CUTOFF",   "#5D4037", "absent: first-moment theorems (Theorems 66 to 70)"),
+    ("ANCHOR",   "#009E73", "present: anchor construction (Lemma 10)"),
+    ("SEED",     "#8BC34A", "present: seed theorems (Theorems 39, 41, 42, 44)"),
+    ("MOMENT",   "#00695C", "present: second-moment theorems (Theorems 45, 52, 55, 57, 62, 64)"),
+    ("ANCHORED", "#4DB6AC", "present: anchor with an out-seed (Theorem 58)"),
+    ("CHAIN",    "#C0CA33", "present: chain from a loopless seed (Theorem 59)"),
+    ("ALMOST_ABSENT", "#F0B400", "almost absent: probability tends to 0 at almost all sizes (Theorem 71)"),
     ("OPEN",     "#D55E00", "open"),
 ]
 ORDER = {k: i for i, (k, _, _) in enumerate(STATUS)}
@@ -114,7 +114,7 @@ for _, st, _ in frames: counts[st] = counts.get(st, 0) + 1
 lx, ly = 20, 82
 for k, c, text in STATUS:
     if k not in counts: continue
-    label = f"{text} ({counts[k]})"
+    label = f"{text}: {counts[k]}"
     a(f'<rect x="{lx}" y="{ly}" width="18" height="14" rx="3" fill="{c}" fill-opacity="0.35" stroke="{c}" stroke-width="2"/>')
     a(f'<text x="{lx+25}" y="{ly+12}" font-size="13" fill="{INK}">{label}</text>')
     lx += 40 + 7.0 * len(label)
