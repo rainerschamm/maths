@@ -134,3 +134,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 81 | Lemma | [Adding points that have all arrows](081-adding-complete-points.md) | every p | new after the renumbering |
 | 82 | Corollary | [The second-moment frames with further complete points](082-families-with-complete-points.md) | as for the frame in question | new after the renumbering |
 | 83 | Theorem | [The anchor theorems for frames with further points](083-anchor-families.md) | p = 1/2 | new after the renumbering |
+| 84 | Lemma | [Covering by a subset of a small set, with any constant](084-covering-general-constant.md) | every p | new after the renumbering |
+| 85 | Theorem | [Out-forests, with or without an anchor](085-out-forests.md) | every p | new after the renumbering |

@@ -41,6 +41,7 @@ import java.util.TreeMap;
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
  *       (Theorem 79).
+ *   <li>(SEED and ANCHORED also cover Theorem 85: out-forests, without and with an anchor.)
  *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
  *       the rest of the frame is an out-seed frame (Theorem 41).
  *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
@@ -579,6 +580,47 @@ public class CentralFrames {
     return false;
   }
 
+  /**
+   * Theorem 85 (a): every non-central point has a loop, every non-central point is missed by at most
+   * one other (its parent), and no point is its own ancestor.
+   */
+  static boolean outForest(boolean[][] e) {
+    int m = e.length;
+    int[] parent = new int[m];
+    for (int t = 1; t < m; t++) {
+      if (!e[t][t]) return false;
+      for (int u = 1; u < m; u++)
+        if (u != t && !e[u][t]) {
+          if (parent[t] != 0) return false;
+          parent[t] = u;
+        }
+    }
+    for (int t = 1; t < m; t++) {
+      int u = t, steps = 0;
+      while (parent[u] != 0) { u = parent[u]; if (++steps > m) return false; }
+    }
+    return true;
+  }
+
+  /** Theorem 85 (b): some non-central point y has a host, and the frame without y is an out-forest. */
+  static boolean anchoredOutForest(boolean[][] e) {
+    int m = e.length;
+    for (int y = 1; y < m; y++) {
+      if (!hasHostFor(e, y)) continue;
+      boolean[][] g = new boolean[m - 1][m - 1];
+      for (int i = 0, a = 0; i < m; i++) {
+        if (i == y) continue;
+        for (int j = 0, b = 0; j < m; j++) {
+          if (j == y) continue;
+          g[a][b++] = e[i][j];
+        }
+        a++;
+      }
+      if (outForest(g)) return true;
+    }
+    return false;
+  }
+
   /** Corollary 82: the frame without its complete points (non-central points with all arrows). */
   static boolean[][] withoutCompletePoints(boolean[][] e) {
     int m = e.length;
@@ -847,6 +889,8 @@ public class CentralFrames {
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
     else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
+    else if (outForest(e)) st = Status.SEED;
+    else if (anchoredOutForest(e)) st = Status.ANCHORED;
     else if (oscillating(e)) st = Status.OSCILLATING;
     else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;

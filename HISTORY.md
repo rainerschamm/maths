@@ -59,6 +59,8 @@
 
 35. Classified all 291,968 six-point classes ([six-point-frames.md](thesis/six-point-frames.md)). This needed two changes to the classifier: classes are enumerated by marking orbits instead of computing a canonical form for every code, and the transfer rule goes through the quotients of a frame instead of trying every map onto every smaller absent frame. The second is equivalent to the first (it reproduces the counts for three to five points) and makes six points a matter of seconds. Result: 290,919 absent, 308 present, 16 oscillating, 34 with Theorem 71 only, 691 open. A check over all classes found no frame to which both an absence rule and a presence rule apply.
 
+36. Took up the largest group of open six-point classes (220: a hosted point on top of one of three five-point anchor frames). About half of them are chains of forced sets two steps deep with an anchor on top. Proved the general statement behind Theorems 36, 41, 58 and 61 ([Theorem 85](thesis/statements/085-out-forests.md)): out-forests are present, with or without an anchor, for every $p$. One covering lemma with a free constant ([Lemma 84](thesis/statements/084-covering-general-constant.md)) serves at every level, also for the roots, where Theorem 36 had used a two-step covering. It settles 125 six-point classes (open: 691 to 566). The rest of the group needs in-seeds next to an anchor, or two clusters with no arrows between them next to an anchor.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

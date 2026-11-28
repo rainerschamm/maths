@@ -396,10 +396,10 @@ class CentralFramesTest {
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
         assertEquals(290919, absent);
-        assertEquals(308, present);
+        assertEquals(433, present);                    // 125 of them by Theorem 85
         assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
         assertEquals(34, c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(691, c.get(CentralFrames.Status.OPEN));
+        assertEquals(566, c.get(CentralFrames.Status.OPEN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
             boolean[][] e = CentralFrames.frame(6, en.getKey());
@@ -411,10 +411,27 @@ class CentralFramesTest {
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
                     || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
-                    || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e);
+                    || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e)
+                    || CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e);
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
             if (en.getValue() == CentralFrames.Status.OPEN) assertEquals(6, e0.length, "code " + en.getKey());
         }
+    }
+
+    @Test
+    void outForests() {
+        // Theorem 85: for frames with at most five points the hypotheses never hold for an absent frame,
+        // and every frame that satisfies them was present by another rule already
+        for (int m = 3; m <= 5; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                boolean[][] e = CentralFrames.frame(m, en.getKey());
+                if (CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e))
+                    assertFalse(en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING, "m " + m + " code " + en.getKey());
+            }
+        assertTrue(CentralFrames.outForest(frameWithout(6, "12", "23", "34")));           // a path three steps deep
+        assertFalse(CentralFrames.outForest(frameWithout(6, "12", "23", "31")));          // a cycle
+        assertFalse(CentralFrames.outForest(frameWithout(6, "13", "23")));                // two parents
+        assertTrue(CentralFrames.anchoredOutForest(frameWithout(6, "15", "32", "43", "53", "54", "55")));
     }
 }
