@@ -548,25 +548,51 @@ public class CentralFrames {
    * among h, s, c the only absent arrows are c -> s and the loop at s; and y has arrows to s and
    * to c. The loop at y and the arrows s -> y, c -> y are arbitrary.
    */
-  static boolean anchorSeed(boolean[][] e) {
+  static boolean anchorSeed(boolean[][] e) { return anchorFamily(e, false); }
+
+  /**
+   * Theorem 83: non-central points y, h, s, c and any number of further points b. Among the points
+   * other than y the only absent arrows are c -> s and the loop at s; h has no arrow to y and y has
+   * one to h. Case (a) (oscillating = false, Theorem 64 for four points): y has arrows to s and to c.
+   * Case (b) (oscillating = true, Theorem 73 for four points): y has an arrow to c and none to s, and
+   * c has none to y. The loop at y and the other arrows between y and s, c and the points b are free.
+   */
+  static boolean anchorFamily(boolean[][] e, boolean oscillating) {
     int m = e.length;
-    if (m != 5) return false;
+    if (m < 5) return false;
     for (int y = 1; y < m; y++)
       for (int h = 1; h < m; h++)
         for (int s = 1; s < m; s++)
           for (int c = 1; c < m; c++) {
             if (y == h || y == s || y == c || h == s || h == c || s == c) continue;
-            if (e[h][y] || !e[y][h] || !e[y][s] || !e[y][c] || e[s][s] || e[c][s]) continue;
+            if (e[h][y] || !e[y][h] || !e[y][c]) continue;
+            if (oscillating ? (e[y][s] || e[c][y]) : !e[y][s]) continue;
             boolean ok = true;
-            int[] rest = {h, s, c};
-            for (int a : rest)
-              for (int b : rest) {
+            for (int a = 1; a < m && ok; a++)
+              for (int b = 1; b < m; b++) {
+                if (a == y || b == y) continue;
                 boolean absent = (a == c && b == s) || (a == s && b == s);
-                if (e[a][b] == absent) ok = false;
+                if (e[a][b] == absent) { ok = false; break; }
               }
             if (ok) return true;
           }
     return false;
+  }
+
+  /** Corollary 82: the frame without its complete points (non-central points with all arrows). */
+  static boolean[][] withoutCompletePoints(boolean[][] e) {
+    int m = e.length;
+    List<Integer> keep = new ArrayList<>();
+    keep.add(0);
+    for (int v = 1; v < m; v++) {
+      boolean complete = true;
+      for (int u = 1; u < m; u++) if (!e[v][u] || !e[u][v]) complete = false;
+      if (!complete) keep.add(v);
+    }
+    int k = keep.size();
+    boolean[][] f = new boolean[k][k];
+    for (int i = 0; i < k; i++) for (int j = 0; j < k; j++) f[i][j] = e[keep.get(i)][keep.get(j)];
+    return f;
   }
 
   /** The non-central points with no arrow to t, as a bit set (bit i for point i). */
@@ -680,21 +706,7 @@ public class CentralFrames {
    * h is a host for y; among h, s, c only c -> s and the loop at s are absent; y has an arrow to c
    * and none to s; and c has no arrow to y. The loop at y and the arrow s -> y are free.
    */
-  static boolean oscillating(boolean[][] e) {
-    int m = e.length;
-    if (m != 5) return false;
-    for (int y = 1; y < m; y++)
-      for (int h = 1; h < m; h++)
-        for (int s = 1; s < m; s++)
-          for (int c = 1; c < m; c++) {
-            if (y == h || y == s || y == c || h == s || h == c || s == c) continue;
-            boolean o1 = !e[h][y] && e[h][h] && e[h][s] && e[h][c] && e[y][h] && e[s][h] && e[c][h];
-            boolean o2 = !e[c][s] && !e[s][s] && e[s][c] && e[c][c];
-            boolean o3 = e[y][c] && !e[y][s] && !e[c][y];
-            if (o1 && o2 && o3) return true;
-          }
-    return false;
-  }
+  static boolean oscillating(boolean[][] e) { return anchorFamily(e, true); }
 
   /**
    * Theorem 71: s has no loop, N(s) = {s, c, y}, every non-central point has
@@ -826,6 +838,7 @@ public class CentralFrames {
       int c = canonical(m, bits);
       if (c != bits) continue;
       boolean[][] e = frame(m, c);
+      boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82
       Status st;
       if (hasKernel(e)) st = Status.KERNEL;
       else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
@@ -839,8 +852,8 @@ public class CentralFrames {
       else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
       else if (secondMoment(e)) st = Status.MOMENT;
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
-      else if (chainSeed(e) || chainSeed5(e) || chainSeed15831(e)) st = Status.CHAIN;
-      else if (determinedChain(e) || anchorSeed(e) || chainWithChoice(e) || mutualPair(e)) st = Status.MOMENT;
+      else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
+      else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
       else if (oscillating(e)) st = Status.OSCILLATING;
       else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
       else st = Status.OPEN;

@@ -126,3 +126,11 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 78 | Lemma | [Coinciding absent arrows of two chain configurations](078-coinciding-arrows-chain.md) | not about p | new after the renumbering |
 | 79 | Theorem | [Frames 46973 and 40699 are present](079-mutual-pair-frames-present.md) | p = 1/2 | new after the renumbering |
 | 80 | Lemma | [Coinciding forbidden arrows of two mutual-pair configurations](080-coinciding-arrows-mutual-pair.md) | not about p | new after the renumbering |
+
+### Frames of any size
+
+| No. | Kind | Statement | Range of $p$ | Earlier name |
+|---|---|---|---|---|
+| 81 | Lemma | [Adding points that have all arrows](081-adding-complete-points.md) | every p | new after the renumbering |
+| 82 | Corollary | [The second-moment frames with further complete points](082-families-with-complete-points.md) | as for the frame in question | new after the renumbering |
+| 83 | Theorem | [The anchor theorems for frames with further points](083-anchor-families.md) | p = 1/2 | new after the renumbering |

@@ -348,4 +348,38 @@ class CentralFramesTest {
         assertTrue(CentralFrames.ontoPMorphism(LargeN.pattern3(6), LargeN.pattern2(false)));
         assertFalse(CentralFrames.ontoPMorphism(LargeN.pattern3(9), LargeN.pattern2(false)));
     }
+
+    /** A frame of size m with all arrows except the given ones ("ij" = y_i -> y_j absent). */
+    private static boolean[][] frameWithout(int m, String... absent) {
+        boolean[][] e = new boolean[m][m];
+        for (boolean[] row : e) java.util.Arrays.fill(row, true);
+        for (String a : absent) e[a.charAt(0) - '0'][a.charAt(1) - '0'] = false;
+        return e;
+    }
+
+    @Test
+    void familiesWithFurtherPoints() {
+        // Corollary 82: frame 46973 (absent 12 24 34 43) with a complete fifth point
+        boolean[][] e = frameWithout(6, "12", "24", "34", "43");
+        assertEquals(5, CentralFrames.withoutCompletePoints(e).length);
+        assertTrue(CentralFrames.mutualPair(CentralFrames.withoutCompletePoints(e)));
+        assertFalse(CentralFrames.mutualPair(e));
+        // Theorem 83 (a): h = 1, y = 2, s = 3, c = 4, and b = 5 with no arrows to or from y
+        boolean[][] a = frameWithout(6, "12", "43", "33", "52", "25");
+        assertTrue(CentralFrames.anchorSeed(a));
+        assertFalse(CentralFrames.oscillating(a));
+        // Theorem 83 (b): in addition y has no arrow to s and c none to y
+        boolean[][] b = frameWithout(6, "12", "43", "33", "23", "42", "52");
+        assertTrue(CentralFrames.oscillating(b));
+        assertTrue(CentralFrames.almostAbsent(b));
+        assertFalse(CentralFrames.anchorSeed(b));
+        // a further point that has no arrow to s is not allowed
+        assertFalse(CentralFrames.anchorSeed(frameWithout(6, "12", "43", "33", "53")));
+        // no frame of these families has a kernel or satisfies an absence rule
+        for (boolean[][] f : new boolean[][][]{a, b}) {
+            assertFalse(CentralFrames.hasKernel(f));
+            assertFalse(CentralFrames.sparse(f));
+            assertEquals(0, CentralFrames.cutOff(f));
+        }
+    }
 }
