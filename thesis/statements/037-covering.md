@@ -2,6 +2,8 @@
 
 *Formerly Lemma 4 of open-frames.md. Range of $p$: every p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The integer $j$, the number $\kappa_j$ and the conditions (K1), (K2) are those of [Theorem 36](036-frame-319-present.md).
+
 **Lemma 37.** Let $R$ be a set of $r\le\frac34\,j\kappa_jL$ points and $\Pi$ a set of $N\ge n/4$ points disjoint from $R$. Suppose the arrows from $R$ to $\Pi$ are present independently with probability $p$. Let $X$ be the number of $j$-element subsets $J\subseteq\Pi$ such that every point of $R$ sends an arrow into $J$. Then $P(X=0)\le B\,n^{-1/2}$ for a constant $B$ depending only on $q$ and $j$.
 
 *Proof.* A fixed $J$ receives an arrow from a fixed point with probability $1-q^{j}$, so $E[X]=\binom Nj(1-q^{j})^{r}$. Since $(1-q^{j})^{r}\ge(1-q^{j})^{\frac34j\kappa_jL}=n^{-3j/4}$ and $\binom Nj\ge(n/4j)^{j}$,

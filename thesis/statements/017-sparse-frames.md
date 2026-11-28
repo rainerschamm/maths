@@ -29,7 +29,9 @@ Note that the theorem bounds the **probability** that a partition exists. It doe
 
 The proof has two parts. [Lemma 18](018-no-small-clusters.md) says that without a host no cluster can be small. [Lemma 19](019-not-all-large.md) says that with (S1) the clusters cannot all be large.
 
-Suppose $\mathcal G\notin E_A\cup E_B$ has an $\mathcal F$-partition $(A,P_1,\dots,P_m)$. By [Lemma 18](018-no-small-clusters.md) every $P_i$ has at least $k_0$ points. Choose $S_i\subseteq P_i$ with exactly $k_0$ points. If $y_i\not\to y_j$ there is no arrow from $P_i$ to $P_j$, so none from $S_i$ to $S_j$. Thus $\mathcal G\in E_B$, a contradiction. Therefore
+### Proof
+
+Let $E_A$ be the event of [Lemma 18](018-no-small-clusters.md) and $E_B$ the event of [Lemma 19](019-not-all-large.md); the two lemmas bound their probabilities by the two terms of the theorem. Suppose $\mathcal G\notin E_A\cup E_B$ has an $\mathcal F$-partition $(A,P_1,\dots,P_m)$. By [Lemma 18](018-no-small-clusters.md) every $P_i$ has at least $k_0$ points. Choose $S_i\subseteq P_i$ with exactly $k_0$ points. If $y_i\not\to y_j$ there is no arrow from $P_i$ to $P_j$, so none from $S_i$ to $S_j$. Thus $\mathcal G\in E_B$, a contradiction. Therefore
 
 $$
 P(\mathcal G\text{ has an }\mathcal F\text{-partition})\le P(E_A)+P(E_B).
@@ -50,7 +52,7 @@ $$
 
 **Checks.**
 
-- No frame with at most 5 points satisfies both this theorem and the anchor construction ([Lemma 10](010-anchor-construction.md), which would give opposite conclusions. This is a unit test (`CentralFramesTest`).
+- No frame with at most 5 points satisfies both this theorem and the anchor construction ([Lemma 10](010-anchor-construction.md)), which would give opposite conclusions. This is a unit test (`CentralFramesTest`).
 - The criterion selects exactly the 18 frames with fast numerical decay among the 25 that were open, and none of the 7 with slow decay or growth.
 - For the three covered 3-point frames the conclusion agrees with the existing proofs.
 

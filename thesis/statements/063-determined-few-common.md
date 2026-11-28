@@ -2,6 +2,8 @@
 
 *Formerly Lemma K1 of eight-frames.md. Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
+The frames are 30639 and 16239 with the configurations $\omega$, the events $G_\omega$ and the sizes of [Theorem 62](062-frames-30639-16239-present.md); $q=\tfrac12$. A $k$-set $S$ is *good* if it is independent and $G_\omega$ holds for some configuration $\omega$ with first set $S$; $\pi_0=P(G_\omega)$ and $N_\omega$ is the number of configurations with a given $S$, as in [Theorem 45](045-frame-215-present.md).
+
 **Lemma 63.** Let $\varepsilon=\frac1{100}$. For independent $k$-sets $S,S'$ with $|S\cap S'|=i\le\varepsilon L$, the probability that both are good is at most $(1+o(1))\,\sigma^{2}$, where $\sigma$ is the probability that one is.
 
 *Proof.* Steps 1 to 3 of the proof of [Lemma 48](048-frame-215-few-common.md) apply unchanged: for two configurations $\omega,\omega'$, keep the absent arrows and the requirements of the points outside all eight sets; then

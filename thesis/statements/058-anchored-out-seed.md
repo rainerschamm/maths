@@ -15,7 +15,7 @@ Nothing is assumed about the loop at $y$ or about the arrows between $y$ and the
 
 **The idea.** The cluster of $y$ is a single point $v$. That divides the other points into those that send an arrow to $v$ and those that do not, and into those that receive one from $v$ and those that do not. Each cluster must lie on the side that the frame prescribes. For the large clusters this is free, because the central point takes whatever sends an arrow to $v$ and the host takes whatever does not. For the small clusters (that of $t$ and those of $\Gamma$) it means that they are built inside a prescribed part of the frame, a set of linear size, and the construction of [Theorem 41](041-out-seed.md) works inside such a set just as well.
 
-The existing anchor construction ([Lemma 10](010-anchor-construction.md) does not cover these frames: there *all* small clusters are single points, which needs a large cluster for every combination of anchors. Here one cluster is a single point and the others have about $\log_{1/q}n$ points.
+The existing anchor construction ([Lemma 10](010-anchor-construction.md)) does not cover these frames: there *all* small clusters are single points, which needs a large cluster for every combination of anchors. Here one cluster is a single point and the others have about $\log_{1/q}n$ points.
 
 ### Proof
 

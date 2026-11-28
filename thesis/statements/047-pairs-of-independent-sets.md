@@ -2,6 +2,8 @@
 
 *Formerly Lemma 5 of frame-215.md. Range of $p$: every p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The size $k$ and $U=nq^{k}$ are as in [Theorem 45](045-frame-215-present.md); the proof uses only $k\le L$ and $kU^{2}\le9L^{3}$.
+
 For two $k$-sets $S,S'$ with $|S\cap S'|=i$, both are independent with probability $q^{2k^{2}-i^{2}}$. Let $h_i=\binom ki\binom{n-k}{k-i}/\binom nk$ be the proportion of $k$-sets $S'$ that meet a given $S$ in $i$ points.
 
 **Lemma 47.** For large $n$:

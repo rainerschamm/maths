@@ -2,6 +2,8 @@
 
 *Formerly Lemma 6 of frame-215.md. Range of $p$: p = 1/2. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The sizes $k,c,j$, the numbers $U,\mu,\nu$, the events $G_{S,C,P}$, the count $W$ of good sets and the quantities $\pi_0$, $N_\omega$, $\sigma$ are those defined in [Theorem 45](045-frame-215-present.md); $q=\tfrac12$ and $L=\log_2n$.
+
 **Lemma 48.** There is a sequence $\varepsilon_n\to0$ such that for all $k$-sets $S,S'$ with $|S\cap S'|=i\le L/3$,
 
 $$

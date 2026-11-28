@@ -9,6 +9,6 @@
 Two facts make this easy to use.
 
 - **Images stay central.** If $x$ is central in $\mathcal F$ and $h$ is onto, then $h(x)$ is central in $\mathcal F'$ by the forth condition. So only smaller frames *with a central point* need to be checked.
-- **The kernel result is a special case.** A frame with a central point has a kernel exactly when it maps onto the 2-point frame $F_2$ ([Theorem 1](001-no-kernels.md)).
+- **The kernel result is a special case.** A frame with a central point has a kernel exactly when it maps onto the 2-point frame $F_2$ (the remarks to [Theorem 3](003-frames-with-kernel.md)).
 
-The second half of the lemma matters for the axiomatisation programme. **A frame settled by transfer gives no new axiom**, because its $\chi_{\mathcal F}$ already follows from a smaller frame's formula. Conversely, an absent frame with no smaller absent image gives an axiom that is independent of all the others ([Corollary 12](012-minimal-absent-frames.md).
+The second half of the lemma matters for the axiomatisation programme. **A frame settled by transfer gives no new axiom**, because its $\chi_{\mathcal F}$ already follows from a smaller frame's formula. Conversely, an absent frame with no smaller absent image gives an axiom that is independent of all the others ([Corollary 12](012-minimal-absent-frames.md)).

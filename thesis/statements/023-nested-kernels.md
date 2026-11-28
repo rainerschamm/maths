@@ -28,7 +28,9 @@ $$
 
 Without $W$ this is the kernel sum of [Theorem 1](001-no-kernels.md). The new factors are $\binom{n-k}{w}q^{w^{2}+wk}(1-q^{w})^{k}$.
 
-We use, as in [Theorem 1](001-no-kernels.md),
+### Proof
+
+Throughout, $\pi(k;u)=u^{k}e^{-u}/k!$ and $u_k=nq^{k}$ as in [Lemma 2](002-poisson-sum.md), and $a_w(k,u)$, $D(k,u)$ and $k_*$ are as in [Lemma 24](024-inner-sum.md). We use, as in [Theorem 1](001-no-kernels.md),
 
 $$
 \binom nk\le\frac{n^{k}}{k!}\le n^{k},\qquad n^{k}q^{k^{2}}=q^{k(k-L)}\le n^{L/4},\qquad1-z\le e^{-z}. \tag{3}

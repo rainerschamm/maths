@@ -26,7 +26,9 @@ So $q\,u_i<U_i\le u_i$, and $\frac12L\le k_i\le L$ for large $n$. The classes wi
 
 ### The construction for given seeds
 
-Let $S_1,\dots,S_a$ be disjoint sets of points with $|S_i|=k_i$.
+Let $S_1,\dots,S_a$ be disjoint sets of points with $|S_i|=k_i$. [Lemma 40](040-in-seeds-construction.md) gives a construction that turns such sets into an $\mathcal F$-partition with probability near $1$.
+
+### Finding the seeds
 
 *Proof of Theorem 39.* If all seeds have loops, fix $S_1,\dots,S_a$ in advance and apply [Lemma 40](040-in-seeds-construction.md).
 

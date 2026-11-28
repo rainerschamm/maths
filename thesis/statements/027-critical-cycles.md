@@ -4,7 +4,7 @@
 
 Random frames $\mathcal G$ have $n$ points and each of the $n^{2}$ arrows independently with probability $p$; $q=1-p$, $L=\log_{1/q}n$, $u_k=n\,q^{k}$, $\pi(k;u)=u^{k}e^{-u}/k!$ and $\varphi(r)=r-1-\ln r$. $\mathcal F$ is a frame with central point $x$ and $m$ non-central points.
 
-Recall from [Theorem 17](017-sparse-frames.md): a non-central point $c$ is a *host for* the non-central point $z$ if $c\ne z$, the arrow $c\to z$ is absent, and all other arrows between $c$ and the non-central points are present. With $\lambda=\frac{2m+1}{2m+2}$ and $k_0=\lceil\lambda L\rceil$, that note defines an event $E_A$ with
+Recall from [Theorem 17](017-sparse-frames.md): a non-central point $c$ is a *host for* the non-central point $z$ if $c\ne z$, the arrow $c\to z$ is absent, and all other arrows between $c$ and the non-central points are present. With $\lambda=\frac{2m+1}{2m+2}$ and $k_0=\lceil\lambda L\rceil$, [Lemma 18](018-no-small-clusters.md) defines an event $E_A$ with
 
 $$
 P(E_A)\le n^{k_0+m}\exp\!\Big(-\tfrac12\,p^{2m}\,n^{\frac1{2m+2}}\Big).

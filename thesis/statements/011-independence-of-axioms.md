@@ -2,7 +2,7 @@
 
 *Formerly Theorem 1 of frame-20-proof.md (Goranko 2020, Proposition 4.4). Range of $p$: not about p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
-**Prior work.** The content of this part is in Goranko (2020): Proposition 4.4 there states that $\mathcal G\twoheadrightarrow\mathcal F$ iff $\chi_{\mathcal F}\models^{fr}_{fin}\chi_{\mathcal G}$, and the remark after Proposition 4.6 reduces the search to minimal frames. It is kept here because the rest of the notes refer to it. One caution: the independent family of Proposition 4.7 of that paper does not seem to be independent, since its frames all have kernels (see the README, section 4).
+**Prior work.** The content of this part is in Goranko (2020): Proposition 4.4 there states that $\mathcal G\twoheadrightarrow\mathcal F$ iff $\chi_{\mathcal F}\models^{fr}_{fin}\chi_{\mathcal G}$, and the remark after Proposition 4.6 reduces the search to minimal frames. It is kept here because other statements refer to it. One caution: the independent family of Proposition 4.7 of that paper does not seem to be independent, since its frames all have kernels (see the README, section 5).
 
 Theorem 3.34 gives one direction: if $\mathcal F$ maps p-morphically onto $\mathcal F_1$, then $\chi_{\mathcal F_1}\models\chi_{\mathcal F}$. Here $\models$ is frame consequence, as in the thesis: every frame that validates the left side validates the right side. The converse also holds, in a strong form.
 
@@ -17,6 +17,4 @@ Theorem 3.34 gives one direction: if $\mathcal F$ maps p-morphically onto $\math
 Two facts about p-morphic images of $\mathcal F$ are useful here.
 
 - **They are smaller or isomorphic.** An onto p-morphism between frames of the same size is a bijection, and a bijective p-morphism is an isomorphism (the back condition gives $sRt$ whenever $f(s)Rf(t)$).
-- **They have a central point.** This was shown in `four-point-frames.md`.
-
-Now call a frame $\mathcal F$ with a central point **absent** if $\mathcal F$-partitions almost surely do not exist, so that $\chi_{\mathcal F}\in ML^{as}\setminus ML^{r}$.
+- **They have a central point.** See the remark after [Lemma 9](009-transfer-down.md).

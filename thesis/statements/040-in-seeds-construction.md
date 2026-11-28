@@ -2,6 +2,8 @@
 
 *Formerly Lemma 2 of seed-lemma.md. Range of $p$: as Theorem 39. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The frame $\mathcal F$, the seeds $s_i$, classes $c_i$, bulk points, the set $I$, the conditions (A1) to (A5) and the sizes $k_i$, $U_i$, $\theta_1$, $\theta_2$, $\rho$, $\tau$ are those of [Theorem 39](039-in-seeds.md). $S_1,\dots,S_a$ are disjoint sets of points with $|S_i|=k_i$, and $m$ is the number of non-central points.
+
 **Lemma 40.** Conditionally on $S_i$ being independent for the seed $s_i$ without a loop (if there is one), the following construction yields an $\mathcal F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\mathcal F$.
 
 *Proof.* The conditioning fixes only the arrows inside that one $S_i$. Each step looks at arrows not used before. Write $\mathbf S=\bigcup_iS_i$; it has at most $aL$ points.

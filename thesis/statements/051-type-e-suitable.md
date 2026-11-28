@@ -16,7 +16,7 @@ $$
 P_s\text{ independent},\qquad Z(P_s)=P_c\cup P_s,\qquad Z(P_t)=P_c,\qquad Z(P_y)=\emptyset\ \text{ for all other }y .
 $$
 
-As in [Theorem 45](045-frame-215-present.md), call an independent set $S$ **suitable** if, with $C=Z(S)\setminus S$ and $P$ the set of points outside $S\cup C$ that receive no arrow from $C$: $C$ is non-empty, every point sends an arrow into $C$, and every point outside $C$ sends an arrow into $P$. Let $Y_n$ be the number of suitable sets.
+As in [Lemma 29](029-frame-215-determined.md), call an independent set $S$ **suitable** if, with $C=Z(S)\setminus S$ and $P$ the set of points outside $S\cup C$ that receive no arrow from $C$: $C$ is non-empty, every point sends an arrow into $C$, and every point outside $C$ sends an arrow into $P$. Let $Y_n$ be the number of suitable sets.
 
 **Lemma 51.** If a frame has a partition for a frame of type E, then $P_s$ is suitable, with $C=P_c$ and $P_t\subseteq P$.
 

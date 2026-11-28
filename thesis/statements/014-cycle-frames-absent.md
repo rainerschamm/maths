@@ -16,7 +16,7 @@ What is proved about these frames:
 - **[Theorem 15](015-cycle-frame-images.md).** The p-morphic images of $C_m$ are exactly: the single reflexive point, $C_d$ for the divisors $d$ of $m$, and (only for even $m$) the kernel frame $K_2$.
 - **[Corollary 16](016-cycle-axioms.md).** The formulae $\chi_{C_p}$, for odd primes $p$, are almost surely valid, are not in $ML^{r}$, and none of them follows from $ML^{r}$ together with all the others.
 
-[Corollary 16](016-cycle-axioms.md) is the statement of Proposition 4.7 of Goranko (2020), for a different family of frames. The family used there does not seem to be independent (README, section 4).
+[Corollary 16](016-cycle-axioms.md) is the statement of Proposition 4.7 of Goranko (2020), for a different family of frames. The family used there does not seem to be independent (README, section 5).
 
 Random frames are as in the thesis: $n$ points, each of the $n^{2}$ arrows present independently with probability $p$, $q=1-p$, and $L=\log_{1/q}n$, so that $q^{L}=1/n$.
 
@@ -73,10 +73,8 @@ since $\frac s2-L>\frac L4$. For $n\ge(2m)^{4}$ the ratio is at most $\frac12$, 
 
 ## Remarks and checks
 
-**Remarks.**
-
-- *Where $m\ge3$ is used.* Only in Step 3: the smallest of $m$ clusters with at most $\frac52L$ points in total has fewer than $L$ points, so the central cluster cannot be expected to send arrows into it. For $m=2$ the two clusters can both have about $L$ points and this argument fails. Those frames (patterns 0, 2 and 4) have kernels and are covered by [Theorem 1](001-no-kernels.md).
-- *Which frames are new.* By Richardson's theorem a finite digraph without odd directed cycles has a kernel. So among the frames covered by Theorem 14, the ones that are not already absent by [Theorem 1](001-no-kernels.md) are those whose $y$-part contains an odd directed cycle. $C_m$ for odd $m$ is the simplest example. Among the 4-point frames the only one is frame 98.
+- *Where $m\ge3$ is used.* Only in Step 3: the smallest of $m$ clusters with at most $\frac52L$ points in total has fewer than $L$ points, so the central cluster cannot be expected to send arrows into it. For $m=2$ the two clusters can both have about $L$ points and this argument fails. Those frames (patterns 0, 2 and 4) have kernels and are covered by [Theorem 3](003-frames-with-kernel.md).
+- *Which frames are new.* By Richardson's theorem a finite digraph without odd directed cycles has a kernel. So among the frames covered by Theorem 14, the ones that are not already absent by [Theorem 3](003-frames-with-kernel.md) are those whose $y$-part contains an odd directed cycle. $C_m$ for odd $m$ is the simplest example. Among the 4-point frames the only one is frame 98.
 - *The bound is crude.* For $p=\tfrac12$ the intermediate bound (2) is above the exact first-moment sum at every $n$ checked, and far from it:
 
   | | $n=20$ | $40$ | $80$ | $160$ |

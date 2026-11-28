@@ -26,7 +26,9 @@ and for a seed $t$ let $k_t$ be the smallest integer with $U_t:=nq^{k_t}\le12bmL
 
 ### The construction for given seeds
 
-Let the seeds be given as disjoint sets $S_t$ with $|S_t|=k_t$, and let $\mathbf S$ be their union.
+Let the seeds be given as disjoint sets $S_t$ with $|S_t|=k_t$, and let $\mathbf S$ be their union. [Lemma 43](043-forests-construction.md) gives a construction that turns such sets into an $\mathcal F$-partition with probability near $1$.
+
+### Finding the seeds
 
 *Proof of Theorem 42.* Divide the points into $b+1$ fixed blocks $V_0,\dots,V_b$ of at least $n/(b+1)-1$ points. Fix the seeds with a loop in advance, inside $V_0$. For the $i$-th seed $t$ without a loop let $S_t$ range over the $k_t$-subsets of $V_i$, and let $I_i$ be the number of those that are independent.
 

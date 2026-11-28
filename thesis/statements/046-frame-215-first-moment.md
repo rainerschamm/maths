@@ -2,6 +2,8 @@
 
 *Formerly Lemma 4 of frame-215.md. Range of $p$: p = 1/2. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The sizes $k,c,j$, the numbers $U,\mu,\nu$, the events $G_{S,C,P}$, the count $W$ of good sets and the quantities $\pi_0$, $N_\omega$, $\sigma$ are those defined in [Theorem 45](045-frame-215-present.md); $q=\tfrac12$ and $L=\log_2n$.
+
 **Lemma 46.** $E[W]\ge L^{-8}e^{0.49L}$ for large $n$. In particular $E[W]\to\infty$, and $\sigma\ge n^{-5}$.
 
 *Proof.* As in [Proposition 30](030-frame-215-expectation.md), $\sigma$ is the product of four factors: the binomial probability $b_1$ that exactly $c$ of the $n-k$ points outside $S$ send no arrow into $S$; $(1-q^{c})^{n}$; the binomial probability $b_2$ that exactly $j$ of the $n-k-c$ remaining points receive no arrow from $C$; and $(1-q^{j})^{n-c}$.

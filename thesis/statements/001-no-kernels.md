@@ -21,7 +21,7 @@ The formula for $E[Z_n]$ is exact: a fixed set of $k$ points is independent with
 
 ### Proof
 
-Write $T_k=\binom{n}{k}q^{k^{2}}(1-q^{k})^{n-k}$. We use
+Write $T_k=\binom{n}{k}q^{k^{2}}(1-q^{k})^{n-k}$, and, as in [Lemma 2](002-poisson-sum.md), $\pi(k;u)=u^{k}e^{-u}/k!$ and $u_k=n\,q^{k}$. We use
 
 $$
 \binom{n}{k}\leq \frac{n^{k}}{k!}\leq n^{k},\qquad n^{k}q^{k^{2}}=q^{k(k-L)},\qquad 1-z\leq e^{-z} \tag{2}

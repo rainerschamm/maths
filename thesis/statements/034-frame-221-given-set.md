@@ -2,6 +2,8 @@
 
 *Formerly Lemma 7 of open-frames.md. Range of $p$: p < 1 - 1/e. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The size $k$, $U=nq^{k}$ and the constants $\theta_1<\theta_2<1$ are those fixed in [Theorem 32](032-frame-221-present.md).
+
 **Lemma 34.** Let $S$ be a fixed set of $k$ points. Conditionally on $S$ being independent, the probability that $S$ is **not** the cluster $P_3$ of a 221-partition is at most $\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$ and $q$.
 
 *Proof.* Conditioning on $S$ being independent fixes the arrows inside $S$ and nothing else. We look at the other arrows in five steps; each step uses arrows that the earlier ones did not. Put $a=q\theta_1/8$.

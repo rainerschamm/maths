@@ -2,6 +2,8 @@
 
 *Formerly Lemma 6 of open-frames.md. Range of $p$: every p (given the lower bound on eU/k). First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The size $k$, the number $U=nq^{k}$ and the constants $\theta_1$, $\vartheta=eq\theta_1>1$ are those fixed in [Theorem 32](032-frame-221-present.md); the proof uses only $\frac12L\le k\le L$, $U\le L$ and $eU/k\ge\vartheta>1$.
+
 **Lemma 33.** Let $I$ be the number of independent sets of size $k$. Then $E[I]\ge\vartheta^{L/2}/(6\sqrt L)\to\infty$, and $P(I\le\frac12E[I])\to0$.
 
 *Proof.* $E[I]=\binom nkq^{k^{2}}$. Using $\binom nk\ge(n-k)^{k}/k!$, $k!\le e\sqrt k\,(k/e)^{k}$ and $n^{k}q^{k^{2}}=U^{k}$,

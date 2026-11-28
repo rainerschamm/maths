@@ -44,7 +44,9 @@ $$
 \sigma:=P(S\text{ good}\mid S\text{ independent})=N_\omega\,\pi_0,\qquad E[W]=\binom nkq^{k^{2}}\sigma .
 $$
 
-Write $B_i$ for the probability that $S$ and $S'$ are both good, given that both are independent, when $|S\cap S'|=i$. Then
+### Proof
+
+Let $h_i$ be the proportion of $k$-sets that meet a given $k$-set in $i$ points, as in [Lemma 47](047-pairs-of-independent-sets.md). Write $B_i$ for the probability that $S$ and $S'$ are both good, given that both are independent, when $|S\cap S'|=i$. Then
 
 $$
 \frac{E[W^{2}]}{E[W]^{2}}=\sum_{i=0}^{k}h_i\,q^{-i^{2}}\,\frac{B_i}{\sigma^{2}} .
@@ -64,7 +66,7 @@ If $W\ge1$ there is a good set $S$, which is suitable. With probability tending 
 
 ## Remarks and checks
 
-- **Other values of $p$.** Lemmas [47](047-pairs-of-independent-sets.md) to [49](049-frame-215-many-common.md) do not use $p=\tfrac12$ in an essential way; [Lemma 46](046-frame-215-first-moment.md) does. [Theorem 52](052-type-e.md) carries this out and finds that the restriction is real: the theorem holds for $p<0.7485$; for $0.7486<p<0.9509$ the probability of a 215-partition has **no limit**; and for larger $p$ the frame is probably absent. The same note extends the theorem to frame 215 with further points that have all arrows.
+- **Other values of $p$.** Lemmas [47](047-pairs-of-independent-sets.md) to [49](049-frame-215-many-common.md) do not use $p=\tfrac12$ in an essential way; [Lemma 46](046-frame-215-first-moment.md) does. [Theorem 52](052-type-e.md) carries this out and finds that the restriction is real: the theorem holds for $p<0.7485$; for $0.7486<p<0.9509$ the probability of a 215-partition has **no limit**; and for larger $p$ the frame is probably absent. That theorem also covers frame 215 with further points that have all arrows.
 - **How large $n$ must be.** For the sizes of the proof, $E[W]>1$ for all $n>2^{43}$ and $E[W]\ge n^{0.57}$ from $n=2^{300}$ on (`scripts/frame215_second_moment_sizes.py`). The count $Y_n$ of [Proposition 30](030-frame-215-expectation.md) includes all sizes and exceeds $1$ from about $n=2^{18}$. Either way, frame 215 is "present" only for frames far larger than any that can be examined.
 - **Why an earlier attempt stalled.** It counted triples $(S,C,P)$ and tried to bound all overlap patterns of two triples. Pairs with the same $S$ and different $C,P$ then appear in the sum, although they cannot both occur, and a crude bound overestimates them by a power of $n$. Counting sets $S$ removes these pairs, and the remaining large overlaps are disposed of by [Lemma 47](047-pairs-of-independent-sets.md).
 - **The constants are far from sharp**, for instance $e^{121L}$ in [Lemma 48](048-frame-215-few-common.md). They only need to be polynomial in $n$.

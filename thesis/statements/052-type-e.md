@@ -31,7 +31,9 @@ So $\Psi^{-}\le\Psi$, and both depend on $n$ only through the position $\theta_n
 
 The product is $e^{L(\Phi_1(\gamma)+\Phi_2(\beta))}$. An independent seed with its class is worth at most $e^{2\ln2\cdot L}$, and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$. What is left is at most $e^{\ln 2\cdot L}$, and only if $\gamma=2$ and $\beta=\tfrac12$ can both be taken. But $\gamma$ and $\beta$ have to be points of the lattice $\Lambda_n$. For $q$ close to $1$ the lattice is fine and nothing is lost. For small $q$ it is coarse, and at some positions every choice is bad.
 
-### Theorem 52
+### The statement
+
+Frames of type E, suitable sets and their number $Y_n$ are defined in [Lemma 51](051-type-e-suitable.md).
 
 **Theorem 52.** Let $\mathcal F$ be a frame of type E, let $0<q<1$ and $\delta>0$, and let $(n_i)$ be an increasing sequence of sizes.
 

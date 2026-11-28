@@ -25,6 +25,8 @@ So the values $c$ and $d$ alternate around the cycle, which is only possible if 
 
 So $h(y_{1+t})=\sigma^{t}(w_1)$ with $w_1=h(y_1)$, and $\sigma^{m}(w_1)=w_1$. The sequence $w_1,\sigma(w_1),\sigma^{2}(w_1),\dots$ is therefore periodic from the start. Let $d$ be its period. Then $d$ divides $m$, the points $w_1,\dots,\sigma^{d-1}(w_1)$ are distinct, and they are all of $W'$ because $h$ is onto. The arrows inside $W'$ are exactly $w\to\sigma(w)$, a directed cycle of length $d$. Together with the central point $c$ this is $C_d$, which is (b).
 
-**Converse.** Sending everything to one point gives (a). For $d\mid m$, the map $x\mapsto x$, $y_i\mapsto y_{i\bmod d}$ is an onto p-morphism $C_m\to C_d$. For even $m$, sending $x$ and the $y_i$ with odd $i$ to $x$ and the $y_i$ with even $i$ to $y$ is an onto p-morphism onto $K_2$: the even $y_i$ form a kernel (see [Theorem 1](001-no-kernels.md)). **Q.E.D.**
+**Converse.** Sending everything to one point gives (a). For $d\mid m$, the map $x\mapsto x$, $y_i\mapsto y_{i\bmod d}$ is an onto p-morphism $C_m\to C_d$. For even $m$, sending $x$ and the $y_i$ with odd $i$ to $x$ and the $y_i$ with even $i$ to $y$ is an onto p-morphism onto $K_2$: the even $y_i$ form a kernel (see the remarks to [Theorem 3](003-frames-with-kernel.md)). **Q.E.D.**
+
+## Remarks and checks
 
 **Check.** The list agrees with a brute-force enumeration of all kernel partitions of $C_m$ for $m=3,4,5,6,7,9$ (`scripts/pmorphic_images.py`): for example the images of $C_9$ are the reflexive point, $C_1$, $C_3$ and $C_9$, and those of $C_6$ are the reflexive point, $K_2$, $C_1$, $C_2$, $C_3$ and $C_6$.

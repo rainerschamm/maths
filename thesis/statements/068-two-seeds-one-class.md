@@ -12,7 +12,7 @@ $$
 a_{k'}\,q^{tk'}\,(1-q^{k'})^{n-k'-t}.
 $$
 
-These conditions concern arrows that end in $S'$, so they are independent of the conditioning. For $t\le L^{2}$ the last factor is at most $2e^{-U_{k'}}$; by [Lemma 65](065-weighted-independent-sets.md) the $k'<L-3\log_{1/q}L$ contribute a negligible amount, and for the others $q^{tk'}\le(L^{3}/n)^{t}$. So the sum over $k'$ is at most $\rho^{t}e^{O(\log^{2}L)}$ with $\rho=L^{3}/n$. For $t>L^{2}$, $a_{k'}q^{tk'}\le(nq^{L^{2}})^{k'}$ and the sum over $k'$ is at most $2n^{1-L}$, against $\sum_ka_k\le n^{L/4+1}$.
+These conditions concern arrows that end in $S'$, so they are independent of the conditioning. Let $\rho=L^{3}/n$ and $t\le L^{2}$, and note $q^{tk'}=(U_{k'}/n)^{t}$. If $U_{k'}\le L^{3}$ then $q^{tk'}\le\rho^{t}$ and the last factor is at most $2e^{-U_{k'}}$; by [Lemma 65](065-weighted-independent-sets.md) with $\theta=1$ these $k'$ contribute at most $\rho^{t}e^{O(\log^{2}L)}$ (for $k'>L$ use $a_{k'}\le1/k'!$). If $U_{k'}>L^{3}$ then $k'\le L$, the last factor is at most $e^{-\frac34U_{k'}}$, and $U_{k'}^{\,t}e^{-U_{k'}/2}\le(2t/e)^{t}\le L^{3t}$; so the term is at most $\rho^{t}\,a_{k'}e^{-U_{k'}/4}\le\rho^{t}e^{-L^{3}/5}$, since $a_{k'}\le e^{L\ln U_{k'}}$. So the sum over $k'$ is at most $\rho^{t}e^{O(\log^{2}L)}$. For $t>L^{2}$, $a_{k'}q^{tk'}\le(nq^{L^{2}})^{k'}$ and the sum over $k'$ is at most $2n^{1-L}$, against $\sum_ka_k\le n^{L/4+1}$.
 
 Hence the expected number of triples $(S,T,S')$ is at most
 

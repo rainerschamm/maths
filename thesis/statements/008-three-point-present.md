@@ -100,12 +100,12 @@ $$
 
 | Patterns | $\mathcal F$-partition | $\chi_{\mathcal F}$ | Proof |
 |---|---|---|---|
-| 0, 2, 3, 4, 6, 7, 12, 14 | almost surely absent | almost surely valid | [Theorem 1](001-no-kernels.md) |
+| 0, 2, 3, 4, 6, 7, 12, 14 | almost surely absent | almost surely valid | [Theorem 3](003-frames-with-kernel.md) |
 | 1, 8 | almost surely absent | almost surely valid | [Theorem 5](005-k5-absent.md) |
 | 9 | almost surely absent | almost surely valid | [Theorem 7](007-k9-absent.md) |
 | 5, 10, 11, 13, 15 | almost surely present | almost surely not valid | this theorem |
 
-This matches the experimental split in the Appendix: these five are exactly the patterns whose expected number of partitions does not tend to $0$ and that do not map onto $F_2$ (see [Theorem 6](006-pattern-6-absent.md)).
+This matches the experimental split in the Appendix: these five are exactly the patterns whose expected number of partitions does not tend to $0$ and that do not map onto $F_2$ (see the remarks to [Theorem 3](003-frames-with-kernel.md)).
 
 **Why a single point works.** In patterns 10 and 11 the only forbidden arrows end in $y_1$. Making $P_1$ a single point turns "no forbidden arrows" from a condition on many arrows, which is unlikely, into a definition. In the other eleven frames this fails: for example, every frame that maps onto $F_2$ forces the preimage of $y$ to be a kernel, and a kernel needs about $\log_{1/q} n$ points, so it cannot be chosen as one point.
 

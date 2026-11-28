@@ -10,4 +10,4 @@ $$
 
 So $\chi_{\mathcal F}$ has no asymptotic probability: it is valid in almost all frames of some sizes and in almost none of others.
 
-*Proof.* For such $q$ there is a position with $\Psi<0$ and a position with $\Psi^{-}>0$ (the table, and the two thresholds). As functions of the position, $\Psi$ is continuous and $\Psi^{-}$ is continuous wherever its maximising $\beta$ is not $1$. So each inequality holds on an interval of positions, with a margin $\delta$. Take sizes $n_i$ with positions in the one interval for (b) and in the other for (a). **Q.E.D.**
+*Proof.* For such $q$ there is a position with $\Psi<0$ and a position with $\Psi^{-}>0$ (the table in [Theorem 52](052-type-e.md), and the two thresholds given there). As functions of the position, $\Psi$ is continuous and $\Psi^{-}$ is continuous wherever its maximising $\beta$ is not $1$. So each inequality holds on an interval of positions, with a margin $\delta$. Take sizes $n_i$ with positions in the one interval and apply part (b) of [Theorem 52](052-type-e.md), and in the other and apply part (a). **Q.E.D.**

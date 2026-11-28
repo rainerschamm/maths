@@ -20,6 +20,6 @@ This is the right-hand side of inequality (2) of [Theorem 5](005-k5-absent.md) (
 
 For type 2, a fixed pair with sizes $k_1,k_2$ has the properties with probability $q^{2k_1k_2}(1-q^{k_1})^{a}(1-q^{k_2})^{a}$, where $a=n-k_1-k_2$. This is the middle expression of inequality (2) of [Theorem 7](007-k9-absent.md), and the number of pairs is the multinomial coefficient $M$ used there. The four cases of that proof bound the sum of $M$ times this probability by $\frac{2e}{\pi L}(1+o(1))$. (The proof there has $a\ge1$; the extra terms with $a=0$ fall under its cases A and B, whose bounds do not use $a\ge1$.)
 
-Type 3 is [Theorem 23](023-nested-kernels.md) below. **Q.E.D.**
+Type 3 is [Theorem 23](023-nested-kernels.md). **Q.E.D.**
 
 In the language of frames: type 1 is "what the $K_5$ proof really shows", type 2 is the same for $K_9$, and type 3 is new.

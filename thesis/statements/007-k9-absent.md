@@ -10,7 +10,7 @@ $$
 K_{9}=\left\langle \left\{ x,y_{1},y_{2}\right\} ,\left\{ \left\langle x,x\right\rangle ,\left\langle x,y_{1}\right\rangle ,\left\langle x,y_{2}\right\rangle ,\left\langle y_{1},x\right\rangle ,\left\langle y_{2},x\right\rangle ,\left\langle y_{1},y_{1}\right\rangle ,\left\langle y_{2},y_{2}\right\rangle \right\} \right\rangle
 $$
 
-This is $K_3$ plus a loop at each of $y_1$ and $y_2$; there are no arrows between $y_1$ and $y_2$. It is pattern 9 of the Java programs. Every point of $K_9$ has a loop, so $K_9$ has no kernel and [Theorem 1](001-no-kernels.md) does not apply to it.
+This is $K_3$ plus a loop at each of $y_1$ and $y_2$; there are no arrows between $y_1$ and $y_2$. It is pattern 9 of the Java programs. Every point of $K_9$ has a loop, so $K_9$ has no kernel and [Theorem 3](003-frames-with-kernel.md) does not apply to it.
 
 As before, a random frame of size $n$ has each of the $n^{2}$ possible arrows present independently with probability $p$; $q=1-p$, $L=\log_{1/q}n$ (so $q^{L}=1/n$), and $X_{K_9}^{n}$ is the number of $K_9$-partitions.
 
@@ -147,7 +147,7 @@ $$
 
 **What the result gives.** $K_9$ has a central point, so $\chi_{K_9}\notin ML^{r}$ by Theorem 3.30. By the theorem above and the thesis's chain of reasoning for $K_3$ and $K_4$, $\chi_{K_9}$ is almost surely valid, so $\chi_{K_9}\in ML^{as}\setminus ML^{r}$. Unlike $K_3$, $K_4$ and $K_6$, it is not a consequence of the 2-point formula $\chi_{F_2}$ by Theorem 3.34, because $K_9$ does not map p-morphically onto $F_2$. It does not follow from them in any other way either: by [Theorem 11](011-independence-of-axioms.md), $\chi_{K_9}$ is not implied by $ML^r$ together with all $\chi_{\mathcal F_1}$ for frames $\mathcal F_1$ that are not images of $K_9$.
 
-**With this, all sixteen 3-point frames are accounted for.** Partitions almost surely do not exist for patterns 0, 2, 3, 4, 6, 7, 12, 14 ([Theorem 1](001-no-kernels.md)), 1 and 8 ([Theorem 5](005-k5-absent.md)) and 9 (this theorem). For patterns 5, 10, 11, 13 and 15 they almost surely do exist ([Theorem 8](008-three-point-present.md)).
+**With this, all sixteen 3-point frames are accounted for.** Partitions almost surely do not exist for patterns 0, 2, 3, 4, 6, 7, 12, 14 ([Theorem 3](003-frames-with-kernel.md)), 1 and 8 ([Theorem 5](005-k5-absent.md)) and 9 (this theorem). For patterns 5, 10, 11, 13 and 15 they almost surely do exist ([Theorem 8](008-three-point-present.md)).
 
 **How this differs from the $K_6$ proof.** For $K_6$ the factor $q^{k_1^{2}+k_2^{2}}$ made each term a product of a function of $k_1$ and a function of $k_2$, so the double sum was a square. Here the factor is $q^{2k_1k_2}$ and the terms only split crosswise, as in (4). The diagonal $k_1=k_2$ gives the same main term as for $K_6$. Off the diagonal, the two Poisson probabilities would need $u_{k_1}\approx k_2$ and $u_{k_2}\approx k_1$ at once; but $u_{k_1}$ and $u_{k_2}$ differ by at least a factor $1/q$ while $k_1$ and $k_2$ are nearly equal, so one of the two is always exponentially small. That is Fact 2.
 

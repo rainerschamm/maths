@@ -63,4 +63,4 @@ A point of $V^{*}$ is treated like any other point as a *source* of arrows: the 
 **Remarks.**
 
 - *Where the luck is.* A given candidate succeeds with probability about $n^{-\psi}$, a negative power of $n$ and not just $1/\sqrt L$. The reason is the spacing of the possible values of $nq^{k_r}$: the mean size of $Z(S^{j})$ can be smaller than the required $k^{*}$ by a factor up to $1/q$. For $p=\tfrac12$, $\psi\approx0.28$.
-- *Why the root must have a loop.* A root without a loop is an independent set of nearly maximal size. There are only polynomially many of those and they are not disjoint, so "try many disjoint candidates" is not available. This is the case of the five-point frame 30653, which stays open.
+- *Why the root must have a loop.* A root without a loop is an independent set of nearly maximal size. There are only polynomially many of those and they are not disjoint, so "try many disjoint candidates" is not available. This is the case of the five-point frame 30653; it is settled by a second-moment argument in [Theorem 59](059-chains.md).

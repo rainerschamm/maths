@@ -2,6 +2,8 @@
 
 *Formerly Lemma A of sparse-frames-proof.md; Lemma A (per point) of critical-frames-proof.md. Range of $p$: every p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The setting is that of [Theorem 17](017-sparse-frames.md): $\mathcal F$ has $m$ non-central points, $\lambda=\frac{2m+1}{2m+2}$ and $k_0=\lceil\lambda L\rceil$; (S2) is the hypothesis that $\mathcal F$ has no host.
+
 **Lemma 18.** Let $E_A$ be the event that there are a set $P$ of points with $1\le|P|<k_0$ and a set $U$ of $m-1$ points, disjoint from $P$, for which **no** point $w\notin P\cup U$ has all of the following properties:
 
 - (a) no arrow from $w$ to a point of $P$;

@@ -2,6 +2,8 @@
 
 *Formerly Lemma 3 of seed-lemma.md. Range of $p$: every p. First needed for the four-point frames ([four-point-frames.md](../four-point-frames.md)). [Index and notation](README.md).*
 
+The frame $\mathcal F$, the notions of child, leaf, seed and inner class, the conditions (C1) to (C3) and the sizes $\kappa$, $k_t$, $U_t$ are those of [Theorem 42](042-forests.md). The seeds are given as disjoint sets $S_t$ with $|S_t|=k_t$, $\mathbf S$ is their union, and $m$ is the number of non-central points.
+
 **Lemma 43.** Conditionally on $S_t$ being independent for every seed $t$ without a loop, the following construction yields an $\mathcal F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\mathcal F$.
 
 *Proof.* Clusters are created one after another; a point is *placed* once it belongs to a cluster. Each step looks only at arrows ending in a set whose incoming arrows have not been looked at before.

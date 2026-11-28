@@ -24,6 +24,10 @@ so $\lim_{n\rightarrow\infty}E[X_{K_{6}}^{n}]=0$ and, by Theorem 3.33, the exist
 
 The rate cannot be improved: the computations in `java/` (`LargeN`) show that for $p=\tfrac12$ the expectation has peaks of height about $1/(2\pi\log_2 n)$.
 
+### Proof
+
+Throughout, $\pi(k;u)=u^{k}e^{-u}/k!$ and $u_k=n\,q^{k}$, as in [Lemma 2](002-poisson-sum.md). The equation numbers start at (2); (1) is the bound in the proof of that lemma.
+
 **Setup.** Fix non-empty disjoint clusters $P_1$, $P_2$, $P_3$ of sizes $a$, $k_1$, $k_2$ (sent to $x$, $y_1$, $y_2$), with $a+k_1+k_2=n$. By the formula for $\Phi_{\mathcal{F}}$ in section 3.3.6,
 
 $$
@@ -132,7 +136,7 @@ The list of maps was found by brute force over all maps between the frames, and 
 
 **Pattern 9 is not covered by this proof.** For the frame with loops at $y_1$ and $y_2$ and no arrows between them, the factor $q^{k_1^2+k_2^2}$ is replaced by $q^{2k_1k_2}$. That is larger when $k_1\neq k_2$ and is not a product, so Case D does not go through as written. [Theorem 7](007-k9-absent.md) handles it with an extra argument for the off-diagonal terms.
 
-**How this differs from Appendix 5.1 and from the $K_5$ proof.** Those arguments had room to spare; this one does not, because the expectation really is of order $1/\log n$ at its peaks. The step that makes it work is (1): a Poisson probability $\pi(k;u)$ is at most $1/\sqrt{2\pi k}$, and it is exponentially small unless $u$ is within a constant factor of $k$, which happens for at most two values of $k$.
+**How this differs from Appendix 5.1 and from the $K_5$ proof.** Those arguments had room to spare; this one does not, because the expectation really is of order $1/\log n$ at its peaks. The step that makes it work is (1) in the proof of [Lemma 2](002-poisson-sum.md): a Poisson probability $\pi(k;u)$ is at most $1/\sqrt{2\pi k}$, and it is exponentially small unless $u$ is within a constant factor of $k$, which happens for at most two values of $k$.
 
 **Numerical checks** ($p=\tfrac12$). "Case D sum" is the exact sum of $M\,\Phi$ over case D; it equals the full sum to the digits shown.
 

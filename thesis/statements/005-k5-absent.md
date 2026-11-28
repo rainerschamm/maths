@@ -22,6 +22,8 @@ $$
 
 so $\lim_{n\rightarrow \infty }E[X_{K_{5}}^{n}]=0$ and, by Theorem 3.33, the existence of a $K_5$-partition is almost surely false in the finite.
 
+### Proof
+
 **Setup.** Fix three non-empty disjoint clusters covering the frame: $P_1$ of size $a$ (sent to $x$), $P_2$ of size $t$ (sent to $y_1$) and $P_3$ of size $s$ (sent to $y_2$), with $a+t+s=n$. In the notation of Appendix 5.1, $a=n-m$, $t=k$ and $s=m-k$.
 
 By the formula for $\Phi_{\mathcal{F}}$ in section 3.3.6, the probability that these clusters form a $K_5$-partition is the product of one factor per ordered pair of clusters:
@@ -114,7 +116,7 @@ for all sufficiently large $n$. The middle term dominates and is $O((\log n)^{3}
 
 ## Remarks and checks
 
-**What the result gives.** $K_5$ has a central point, so by Theorem 3.30 it is a p-morphic image of $\mathcal{F}^{r}$ and $\chi_{K_5}\notin ML^{r}$. By the theorem above and the same chain of reasoning the thesis uses for $K_3$ and $K_4$ (Theorem 3.33, Theorem 3.32 and the lemma relating p-morphic images to $\chi_{\mathcal{F}}$), $\chi_{K_5}$ is almost surely valid. So $\chi_{K_5}$ is a further element of $ML^{as}\setminus ML^{r}$. It does not follow from $\chi_{K_3}$ and $\chi_{K_4}$, nor from any other $\chi_{\mathcal F_1}$ with $\mathcal F_1$ not an image of $K_5$: see [Theorem 11](011-independence-of-axioms.md). $K_5$ also does not map p-morphically onto the 2-point frame $F_2$ discussed in [Theorem 6](006-pattern-6-absent.md), so it is not made redundant by the kernel result there.
+**What the result gives.** $K_5$ has a central point, so by Theorem 3.30 it is a p-morphic image of $\mathcal{F}^{r}$ and $\chi_{K_5}\notin ML^{r}$. By the theorem above and the same chain of reasoning the thesis uses for $K_3$ and $K_4$ (Theorem 3.33, Theorem 3.32 and the lemma relating p-morphic images to $\chi_{\mathcal{F}}$), $\chi_{K_5}$ is almost surely valid. So $\chi_{K_5}$ is a further element of $ML^{as}\setminus ML^{r}$. It does not follow from $\chi_{K_3}$ and $\chi_{K_4}$, nor from any other $\chi_{\mathcal F_1}$ with $\mathcal F_1$ not an image of $K_5$: see [Theorem 11](011-independence-of-axioms.md). $K_5$ also does not map p-morphically onto the 2-point frame $F_2$ discussed in the remarks to [Theorem 3](003-frames-with-kernel.md), so it is not made redundant by the kernel result.
 
 **The same proof covers $K_3$.** Inequality (1) uses only three facts about the target frame: $y_2$ has no loop, there are no arrows between $y_1$ and $y_2$, and $x$ has an arrow to $y_2$. $K_3$ has all three, so the proof gives $E[X_{K_3}^{n}]=O((\log n)^{3}/n)$ word for word. It does not cover $K_4$, which has the arrow $y_1\to y_2$.
 
