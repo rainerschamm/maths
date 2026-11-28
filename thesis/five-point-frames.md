@@ -8,7 +8,7 @@ A five-point frame with central point $x$ has four non-central points $y_1,\dots
 
 ## The answer so far
 
-For $p=\tfrac12$: **2964 classes are absent, 71 are present, 4 are almost absent and 5 are open.** The categories are defined in [classification.md](classification.md).
+For $p=\tfrac12$: **2964 classes are absent, 71 are present, 4 are oscillating and 5 are open.** The categories are defined in [classification.md](classification.md).
 
 | Rule | Status in the classifier | Classes | Statement |
 |---|---|---|---|
@@ -23,7 +23,7 @@ For $p=\tfrac12$: **2964 classes are absent, 71 are present, 4 are almost absent
 | second-moment theorems | MOMENT (present) | 8 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md) |
 | an anchor with an out-seed | ANCHORED (present) | 26 | [Theorem 58](statements/058-anchored-out-seed.md) |
 | chains from a seed without a loop | CHAIN (present) | 5 | [Theorem 59](statements/059-chains.md) |
-| absent at almost all sizes | ALMOST_ABSENT | 4 | [Theorem 71](statements/071-almost-absent.md) |
+| absent at almost all sizes, present at the others | OSCILLATING | 4 | [Theorem 71](statements/071-almost-absent.md), [Theorem 73](statements/073-present-at-exceptional-sizes.md) |
 | none of these | OPEN | 5 | |
 
 The 406 classes with status SPARSE, MERGED, CYCLE or CUTOFF have no smaller absent image, so by [Corollary 12](statements/012-minimal-absent-frames.md) their formulae are independent axioms.
@@ -91,11 +91,15 @@ All concern a point $s$ without a loop. Its cluster $S$ is independent, and $Z(S
 
 The frames of [Theorem 70](statements/070-cut-off-chain.md) are absent only just, like $K_9$: the exact expected number is about $0.2/\log_2n$.
 
-## Absent at almost all sizes
+## Four frames without a limiting probability
 
 - [Theorem 71](statements/071-almost-absent.md): for frames 13111, 14139, 15159 and 30077 the probability of a partition is at most $e^{L\psi(n)}$ up to lower-order factors, where $\psi(n)\le0$ and $\psi(n)=0$ only at one position of $n$. [Corollary 72](statements/072-almost-absent-density.md): so the probability tends to $0$ along a set of sizes of density $1$.
+- [Theorem 73](statements/073-present-at-exceptional-sizes.md): at the remaining sizes, where the lattice $\Lambda_n$ has a point within $K/\sqrt L$ of $2$, the probability of a partition tends to $1$. There the expected number of configurations grows like $\sqrt{\log n}$ (it is $4.7$ at $n=2^{640}$): each possible size of the class contributes a number of order $1$, and about $\sqrt L$ sizes are possible. The proof is a second moment in the manner of [Theorem 64](statements/064-anchor-with-seed.md), with no room to spare.
+- [Corollary 74](statements/074-oscillating-at-half.md): so these four frames are **oscillating at $p=\tfrac12$**. Their formulae have no asymptotic probability on finite frames with the uniform distribution.
 
-At the remaining sizes the expected number of configurations grows like $\sqrt{\log n}$ (it is $4.7$ at $n=2^{640}$). Whether the probability of a partition stays away from $0$ there is not known. If it does, these frames are oscillating at $p=\tfrac12$, which would be a failure of convergence in the uniform case. They are classified as *almost absent*, not as absent.
+The configuration is the same in all four: a point $s$ without a loop gives an independent set $S$; its class $Z(S)\setminus S$ consists of a cluster $C$ that receives an arrow from every point, and of one further point $v$ that is cut off from $C$ and has a host. The four frames differ in the loop at $v$ and in the arrows from $S$ to $v$.
+
+Until Theorem 73 these frames had the label *almost absent*. The step from Theorem 71 to Theorem 73 is the largest claim in this work and the one most in need of a second reader.
 
 ## The five open frames
 
@@ -145,8 +149,8 @@ So $E_n\approx0.1/(\log_2n)^{2}$ at its largest, and frame 15799 is very probabl
 
 ## What five points showed
 
-- **The answer can depend on $p$, and need not exist.** See above and [classification.md](classification.md).
-- **Being absent has degrees**: $n^{-0.8}$ ([Theorem 69](statements/069-isolated-pair.md)), $1/\log n$ ([Theorem 70](statements/070-cut-off-chain.md)), and "at almost all sizes" ([Theorem 71](statements/071-almost-absent.md)).
+- **The answer can depend on $p$, and need not exist, not even for $p=\tfrac12$.** See above and [classification.md](classification.md).
+- **Being absent has degrees**: $n^{-0.8}$ ([Theorem 69](statements/069-isolated-pair.md)), $1/\log n$ ([Theorem 70](statements/070-cut-off-chain.md)), and "at almost all sizes" ([Theorem 71](statements/071-almost-absent.md)), which turned out not to be absence at all ([Theorem 73](statements/073-present-at-exceptional-sizes.md)).
 - **Forced or chosen.** The same single-point cluster costs a factor $1/\log n$ when it is forced ([Theorem 70](statements/070-cut-off-chain.md)) and gains $\sqrt{\log n}$ when it is chosen among about $\log n$ candidates ([Theorem 71](statements/071-almost-absent.md)). When it is not cut off at all it can be larger than one point, and the frame is present ([Theorem 59](statements/059-chains.md)).
 - **Clusters come in more sizes than expected**: one point; about $\log\log n$ points; a fraction of $\log n$; about $\log n$; a power of $n$; a constant fraction of $n$.
 - **The number of missing arrows is a poor guide.** Frame 5495 has seven missing arrows among four points and is present.
@@ -167,5 +171,6 @@ python3 chain_frames_sim.py 30203            # Theorem 59
 python3 anchor_seed_sim.py 30205             # Theorem 64
 python3 eight_frames_sizes.py                # expected counts for Theorems 62 and 64
 python3 critical_frames_expected.py          # exact counts for Theorems 70 and 71 and for frame 15831
+python3 oscillating_frames_sim.py 14139      # Theorem 73: simulation and exact expected numbers
 python3 frame15799_expected.py               # frame 15799
 ```

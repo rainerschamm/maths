@@ -28,14 +28,14 @@ Frames are counted up to relabelling of the non-central points.
 | number of frames | 10 | 104 | 3044 |
 | **proved absent** | 7 | 92 | 2964 |
 | **proved present** | 3 | 12 | 71 |
-| almost absent (see below) | 0 | 0 | 4 |
+| **oscillating** (no limiting probability, see below) | 0 | 0 | 4 |
 | open | 0 | 0 | 5 |
 | minimal absent frames (independent axioms) | 2 | 22 | 406 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
-- **Five points: 99.7% classified.** Four more frames are *almost absent*: the probability of a partition tends to $0$ along a set of sizes of density $1$, and they may have no limiting probability even at $p=\tfrac12$. Five are open.
-- **Three categories, not two.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Oscillating frames are proved to exist for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
+- **Five points: 99.8% classified.** Five frames are open.
+- **Three categories, not two, even for $p=\tfrac12$.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Four five-point frames are oscillating at $p=\tfrac12$: the probability of a partition tends to $0$ along a set of sizes of density $1$ and to $1$ along the remaining sizes ([Corollary 74](thesis/statements/074-oscillating-at-half.md)). So their formulae have no asymptotic probability on uniformly distributed finite frames. This is the newest result here and the one with the smallest margin. Frames 215 and 221 oscillate for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
 - **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence.
 
 "Proved" means there is a written proof in this repository, unreviewed. The table is for $p=\tfrac12$. Two of the twelve four-point present frames are proved for a restricted range of $p$: frame 221 for $p<0.9313$, and frame 215 for $p<0.7485$. Both restrictions are real: for larger $p$ these frames have no limiting probability, and frame 215 is probably absent for $p>0.951$ (see below).
@@ -83,7 +83,14 @@ These are observations on small frames, not theorems.
 | Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [Theorem 13](thesis/statements/013-frame-20-absent.md) |
 | **Cut-off classes** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it, if the class is cut off from a large cluster that also receives nothing from $S$, or if two such seeds share one class. Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. The first two for $p=\tfrac12$. | [Theorem 66](thesis/statements/066-cut-off-piece.md), [Theorem 67](thesis/statements/067-cut-off-cluster.md), [Theorem 68](thesis/statements/068-two-seeds-one-class.md) |
 | **Isolated pairs and cut-off chains** | Two clusters with loops and no arrows between them that share a twice cut-off exception: probability $O(n^{-0.8})$, every $p$. A chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ in which $Y$ is cut off from $S$ or $C$: probability at most $3/\log_2n$, $p=\tfrac12$. Ten five-point frames. | [Theorem 69](thesis/statements/069-isolated-pair.md), [Theorem 70](thesis/statements/070-cut-off-chain.md) |
-| **Absent at almost all sizes** | For four five-point frames the probability of a partition tends to $0$ along a set of sizes of density $1$, while at the other sizes the expected number of configurations grows like $\sqrt{\log n}$. These frames have the status *almost absent* and are not counted as absent. | [Theorem 71](thesis/statements/071-almost-absent.md) |
+
+### Oscillation: frames whose formula has no asymptotic probability
+
+| Result | Statement in brief | Where |
+|---|---|---|
+| **Absent at almost all sizes** | For four five-point frames (13111, 14139, 15159, 30077) the expected number of configurations is $e^{L\psi(n)}$ up to lower-order factors, with $\psi\le0$ and $\psi=0$ at one arithmetic position of $n$ only. So the probability of a partition tends to $0$ along a set of sizes of density $1$. $p=\tfrac12$. | [Theorem 71](thesis/statements/071-almost-absent.md), [Corollary 72](thesis/statements/072-almost-absent-density.md) |
+| **Present at the exceptional sizes** | At the sizes near that position the expected number grows like $\sqrt{\log n}$, and a second-moment argument shows that a partition exists with probability tending to $1$. Hence the four frames have **no limiting probability at $p=\tfrac12$**. The exceptional sizes are roughly one in $\sqrt{\log_2n}$. | [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md), [Corollary 74](thesis/statements/074-oscillating-at-half.md) |
+| Frames 215, 30207 and 221, 30651, 30655 for other $p$ | Present for small $p$, oscillating for larger $p$; see the presence table. | [Corollary 54](thesis/statements/054-type-e-oscillating.md), [Corollary 56](thesis/statements/056-frame-221-ranges.md) |
 
 ### Presence: frames whose formula is almost surely not valid
 
@@ -120,9 +127,10 @@ Most proofs are written out step by step. Some later ones are written as a list 
 | [Theorem 58](thesis/statements/058-anchored-out-seed.md), [Theorem 61](thesis/statements/061-frame-40703-present.md) | the stages and constants of [Theorem 36](thesis/statements/036-frame-319-present.md) | the anchor and the pools; [Lemma 60](thesis/statements/060-covering-by-subset.md) |
 | [Theorem 59](thesis/statements/059-chains.md) | the second moment of [Theorem 55](thesis/statements/055-frame-221-every-p.md); for frame 15831 that of [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | sizes, first moments, and that a given seed works |
 | [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | the second moment of [Theorem 45](thesis/statements/045-frame-215-present.md) | configurations, sizes, and [Lemma 63](thesis/statements/063-determined-few-common.md) |
-| [Theorem 64](thesis/statements/064-anchor-with-seed.md) | [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) and [Lemma 63](thesis/statements/063-determined-few-common.md) | configuration, first moment; the second moment in outline only |
 
-All 72 statement files were re-read end to end on 28 November 2026 (by the AI): the frame conditions were re-derived from the arrow lists, and the constants recomputed. That is a consistency check, not a review.
+[Theorem 64](thesis/statements/064-anchor-with-seed.md) was in this list and has since been written out in full, as a test of the method; the outline held, and the full proof is shorter than expected (three ranges of overlap instead of four). [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) is written out in full except for three steps that it takes from Theorem 64.
+
+The first 72 statement files were re-read end to end on 28 November 2026 (by the AI): the frame conditions were re-derived from the arrow lists, and the constants recomputed. That is a consistency check, not a review.
 
 ### Computed or conjectured, not proved
 
@@ -159,14 +167,14 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 2. **The redundancy criterion is in Goranko (2020)**: Proposition 4.4 and the remark on minimal frames after Proposition 4.6.
 3. **A possible problem with Proposition 4.7 of Goranko (2020).** It gives frames $F_n$ (a central point $0$ and a path $1\to2\to\dots\to n$) and states that the formulae $\chi_{F_n}$ are independent because the $F_n$ have no proper images. Unless we misread the definition, every $F_n$ has the kernel $\{n,n-2,n-4,\dots\}$, so it maps onto $K_2=F_1$, and $\chi_{F_1}\models\chi_{F_n}$ for all $n$. (Checked by brute force for $n\le7$ with `thesis/scripts/pmorphic_images.py`.) The supporting step also seems to fail: $\forall x\exists y(Rxy\wedge\neg Ryy)$ is not preserved under bounded morphic images. **The cycle frames $C_p$ give a family for which the statement does hold.**
 4. **The question "are these all the missing axioms?"** in section 4.2 of that paper seems to have the answer no. $K_5$, $K_9$, the 22 four-point frames and the cycle frames are not detected by a first-order sentence preserved under bounded morphisms; they need the probabilistic argument, as the paper anticipates.
-5. **Not every frame need be present or absent.** Le Bars's formula has no asymptotic probability. For frames with a central point we found the same for some $p\ne\tfrac12$ (frames 215 and 221, see section 3), and four five-point frames for which it is open at $p=\tfrac12$.
+5. **Not every frame is present or absent.** Le Bars's formula has no asymptotic probability. For frames with a central point we found the same: for some $p\ne\tfrac12$ (frames 215 and 221, see section 3), and for four five-point frames at $p=\tfrac12$ ([Corollary 74](thesis/statements/074-oscillating-at-half.md)). So already in the uniform case some of the formulae $\chi_{\mathcal F}$ are neither almost surely valid nor almost surely not valid.
 
 ## 6. What is open
 
-1. **The 4 almost absent and 5 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)). *Four* (13111, 14139, 15159, 30077) are almost absent; whether the probability of a partition stays away from $0$ at the remaining sizes is the most interesting open question here, since a yes would mean that $\chi_{\mathcal F}$ has no asymptotic probability in the uniform case. *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
+1. **The 5 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)). *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
 3. **Six and seven points.** A sample with the rules that are stated for every size leaves about 20% (six points) and 30% (seven points) of the frames with 4 to 6 missing arrows unsettled, and almost none elsewhere. Several five-point theorems are not yet stated for larger frames.
-4. **Is there an oscillating frame at $p=\tfrac12$?** See item 1.
+4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.
 5. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
 6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
 7. **Review.** Everything here should be read by someone else. Pages 34 and 35 of the thesis are missing from the LaTeX source and the Markdown conversion (they are in the PDF).
@@ -198,7 +206,7 @@ Questions for a reader who knows the area:
 3. [Theorem 14](thesis/statements/014-cycle-frames-absent.md) and [Corollary 16](thesis/statements/016-cycle-axioms.md): the infinite independent family.
 4. [Lemma 38](thesis/statements/038-set-equations.md): the set equations through which every later argument reads a frame.
 5. [Theorem 45](thesis/statements/045-frame-215-present.md): the hardest case, and the one frame whose behaviour no computation at accessible sizes reveals; then [Theorem 52](thesis/statements/052-type-e.md) for what happens at other $p$.
-6. [Theorem 71](thesis/statements/071-almost-absent.md): the frames that may have no limiting probability in the uniform case.
+6. [Theorem 71](thesis/statements/071-almost-absent.md) and [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md): the four frames that have no limiting probability in the uniform case.
 
 ## References
 

@@ -42,9 +42,14 @@ import java.util.TreeMap;
  *       the rest of the frame is an out-seed frame (Theorem 41).
  *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
  *       without a loop whose class has a prescribed size.
- *   <li>ALMOST_ABSENT: Theorem 71: the probability of a partition tends to 0 along a set of sizes
- *       of density 1; at the other sizes nothing is known. Not counted as absent, so it is not
- *       used for TRANSFER.
+ *   <li>OSCILLATING: Theorems 71 and 73 (Corollary 74): for p = 1/2 the probability of a partition
+ *       tends to 0 along a set of sizes of density 1 and to 1 along another infinite set of sizes,
+ *       so it has no limit. The 5-point frames 13111, 14139, 15159, 30077. Neither absent nor
+ *       present; not used for TRANSFER.
+ *   <li>ALMOST_ABSENT: Theorem 71 only: the probability of a partition tends to 0 along a set of
+ *       sizes of density 1; at the other sizes nothing is known. No frame with at most 5 points
+ *       has this status any more (the four that had it are OSCILLATING); it can occur for larger
+ *       frames. Not counted as absent, so it is not used for TRANSFER.
  *   <li>OPEN: none of the above.
  * </ol>
  *
@@ -56,10 +61,11 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, ALMOST_ABSENT, OPEN;
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    ALMOST_ABSENT, OPEN;
     public boolean absent() {
       return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
-          && this != ALMOST_ABSENT && this != OPEN;
+          && this != OSCILLATING && this != ALMOST_ABSENT && this != OPEN;
     }
   }
 
@@ -611,6 +617,27 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem 73 (with Theorem 71: Corollary 74): the non-central points are exactly y, h, s, c, where
+   * h is a host for y; among h, s, c only c -> s and the loop at s are absent; y has an arrow to c
+   * and none to s; and c has no arrow to y. The loop at y and the arrow s -> y are free.
+   */
+  static boolean oscillating(boolean[][] e) {
+    int m = e.length;
+    if (m != 5) return false;
+    for (int y = 1; y < m; y++)
+      for (int h = 1; h < m; h++)
+        for (int s = 1; s < m; s++)
+          for (int c = 1; c < m; c++) {
+            if (y == h || y == s || y == c || h == s || h == c || s == c) continue;
+            boolean o1 = !e[h][y] && e[h][h] && e[h][s] && e[h][c] && e[y][h] && e[s][h] && e[c][h];
+            boolean o2 = !e[c][s] && !e[s][s] && e[s][c] && e[c][c];
+            boolean o3 = e[y][c] && !e[y][s] && !e[c][y];
+            if (o1 && o2 && o3) return true;
+          }
+    return false;
+  }
+
+  /**
    * Theorem 71: s has no loop, N(s) = {s, c, y}, every non-central point has
    * an arrow to c, and c has no arrow to y.
    */
@@ -755,6 +782,7 @@ public class CentralFrames {
       else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
       else if (chainSeed(e) || chainSeed5(e) || chainSeed15831(e)) st = Status.CHAIN;
       else if (determinedChain(e) || anchorSeed(e)) st = Status.MOMENT;
+      else if (oscillating(e)) st = Status.OSCILLATING;
       else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
       else st = Status.OPEN;
       out.put(c, st);

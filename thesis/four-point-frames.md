@@ -156,7 +156,7 @@ After the absence results three frames were open: 215, 221 and 319, the ones wit
 | 5 | 19 | 10 |
 
 - For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
-- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 5 open and 4 almost absent.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 5 open, after finding 4 that are oscillating.
 - No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
 
 **Frame 215.** Frame 215 has no host and only three missing arrows, so none of the theorems above applies.

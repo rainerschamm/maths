@@ -2,6 +2,7 @@ package com.corbalab.thesis;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.EnumMap;
@@ -202,7 +203,8 @@ class CentralFramesTest {
         assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem 58
         assertEquals(5, c.get(CentralFrames.Status.CHAIN));      // Theorem 59: 15831, 16253, 30139, 30203 and 30653
         assertEquals(21, c.get(CentralFrames.Status.CUTOFF));    // Theorems 66 to 68 (11), 69 (4) and 70 (6)
-        assertEquals(4, c.get(CentralFrames.Status.ALMOST_ABSENT));  // Theorem 71: 13111, 14139, 15159, 30077
+        assertEquals(4, c.get(CentralFrames.Status.OSCILLATING));  // Theorems 71 and 73: 13111, 14139, 15159, 30077
+        assertNull(c.get(CentralFrames.Status.ALMOST_ABSENT));
         assertEquals(5, c.get(CentralFrames.Status.OPEN));
     }
 
@@ -243,13 +245,22 @@ class CentralFramesTest {
         assertEquals(CentralFrames.Status.CHAIN, cl.get(30139));
         assertEquals(CentralFrames.Status.CHAIN, cl.get(15831));
         for (int code : new int[]{13111, 14139, 15159, 30077}) {
-            assertEquals(CentralFrames.Status.ALMOST_ABSENT, cl.get(code), "code " + code);
+            assertEquals(CentralFrames.Status.OSCILLATING, cl.get(code), "code " + code);
             assertFalse(cl.get(code).absent());
+            // the hypotheses of Theorem 73 imply those of Theorem 71
+            assertTrue(CentralFrames.almostAbsent(CentralFrames.frame(5, code)), "code " + code);
         }
         for (int code : new int[]{15799, 29951, 30191, 40699, 46973})
             assertEquals(CentralFrames.Status.OPEN, cl.get(code), "code " + code);
         for (int m = 3; m <= 4; m++)
+{
             assertFalse(CentralFrames.classify(m).containsValue(CentralFrames.Status.ALMOST_ABSENT));
+            assertFalse(CentralFrames.classify(m).containsValue(CentralFrames.Status.OSCILLATING));
+        }
+        // Theorem 73 applies to exactly four 5-point classes, whatever the other rules say
+        int osc = 0;
+        for (int code : cl.keySet()) if (CentralFrames.oscillating(CentralFrames.frame(5, code))) osc++;
+        assertEquals(4, osc);
         for (int m = 3; m <= 5; m++)
             for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
                 if (CentralFrames.cutOff(CentralFrames.frame(m, en.getKey())) > 0)

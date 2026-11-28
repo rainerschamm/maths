@@ -25,7 +25,8 @@ STATUS = [  # key, colour, legend text
     ("MOMENT",   "#00695C", "present: second-moment theorems (Theorems 45, 52, 55, 57, 62, 64)"),
     ("ANCHORED", "#4DB6AC", "present: anchor with an out-seed (Theorem 58)"),
     ("CHAIN",    "#C0CA33", "present: chain from a loopless seed (Theorem 59)"),
-    ("ALMOST_ABSENT", "#F0B400", "almost absent: probability tends to 0 at almost all sizes (Theorem 71)"),
+    ("OSCILLATING", "#F0B400", "oscillating: no limiting probability (Theorems 71, 73)"),
+    ("ALMOST_ABSENT", "#B8860B", "almost absent: probability tends to 0 at almost all sizes (Theorem 71)"),
     ("OPEN",     "#D55E00", "open"),
 ]
 ORDER = {k: i for i, (k, _, _) in enumerate(STATUS)}

@@ -118,3 +118,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 70 | Theorem | [A chain whose last cluster is cut off](070-cut-off-chain.md) | p = 1/2 | Theorem N of remaining-frames.md |
 | 71 | Theorem | [Absent at almost all sizes](071-almost-absent.md) | p = 1/2 | Theorem O of remaining-frames.md |
 | 72 | Corollary | [The exceptional sizes have density zero](072-almost-absent-density.md) | p = 1/2 | Corollary of remaining-frames.md (to Theorem O) |
+| 73 | Theorem | [Present at the exceptional sizes](073-present-at-exceptional-sizes.md) | p = 1/2 | new after the renumbering |
+| 74 | Corollary | [Four frames without a limiting probability at p = 1/2](074-oscillating-at-half.md) | p = 1/2 | new after the renumbering |
