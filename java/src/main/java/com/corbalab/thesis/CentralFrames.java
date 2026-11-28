@@ -826,6 +826,33 @@ public class CentralFrames {
     return true;
   }
 
+  /**
+   * The status of one frame, by the first rule that applies. absentSmaller: the absent frames with
+   * fewer points (for TRANSFER); bespoke: whether it is one of the 3-point frames K5, K9.
+   */
+  static Status status(boolean[][] e, List<boolean[][]> absentSmaller, boolean bespoke) {
+    boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82
+    Status st;
+    if (hasKernel(e)) st = Status.KERNEL;
+    else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
+    else if (bespoke) st = Status.BESPOKE;
+    else if (sparse(e)) st = Status.SPARSE;
+    else if (merged(e) > 0) st = Status.MERGED;
+    else if (criticalCycle(e) >= 0) st = Status.CYCLE;
+    else if (sparseSubset(e) >= 0) st = Status.SPARSE;
+    else if (cutOff(e) > 0) st = Status.CUTOFF;
+    else if (anchors(e) >= 0) st = Status.ANCHOR;
+    else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
+    else if (secondMoment(e)) st = Status.MOMENT;
+    else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
+    else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
+    else if (oscillating(e)) st = Status.OSCILLATING;
+    else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
+    else st = Status.OPEN;
+    return st;
+  }
+
   /** Classification of all central frames of size m, keyed by canonical code. */
   static Map<Integer, Status> classify(int m) {
     List<boolean[][]> absentSmaller = new ArrayList<>();
@@ -837,27 +864,7 @@ public class CentralFrames {
     for (int bits = 0; bits < (1 << nbits); bits++) {
       int c = canonical(m, bits);
       if (c != bits) continue;
-      boolean[][] e = frame(m, c);
-      boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82
-      Status st;
-      if (hasKernel(e)) st = Status.KERNEL;
-      else if (absentSmaller.stream().anyMatch(g -> ontoPMorphism(e, g))) st = Status.TRANSFER;
-      else if (bespoke(m, c)) st = Status.BESPOKE;
-      else if (sparse(e)) st = Status.SPARSE;
-      else if (merged(e) > 0) st = Status.MERGED;
-      else if (criticalCycle(e) >= 0) st = Status.CYCLE;
-      else if (sparseSubset(e) >= 0) st = Status.SPARSE;
-      else if (cutOff(e) > 0) st = Status.CUTOFF;
-      else if (anchors(e) >= 0) st = Status.ANCHOR;
-      else if (seed(e) > 0 || outTree(e)) st = Status.SEED;
-      else if (secondMoment(e)) st = Status.MOMENT;
-      else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
-      else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-      else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
-      else if (oscillating(e)) st = Status.OSCILLATING;
-      else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
-      else st = Status.OPEN;
-      out.put(c, st);
+      out.put(c, status(frame(m, c), absentSmaller, bespoke(m, c)));
     }
     return out;
   }

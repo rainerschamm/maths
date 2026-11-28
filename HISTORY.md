@@ -55,6 +55,8 @@
 
 33. Stated the second-moment results for families, with a view to six points. A point with all arrows can be added to any of the second-moment frames ([Lemma 81](thesis/statements/081-adding-complete-points.md), [Corollary 82](thesis/statements/082-families-with-complete-points.md)): the central cluster is divided by blocks fixed in advance, which works because the other clusters are small. The two theorems with a single-point anchor hold with further points whose arrows to and from the anchor are arbitrary ([Theorem 83](thesis/statements/083-anchor-families.md)); the count is unchanged and only the passage from a configuration to a partition is new, checked by simulation at six points. The classifier applies these rules at every size; nothing changes for frames with at most five points.
 
+34. Sampled the six-point frames (`SampleFrames`, 300 random frames for each number of missing arrows; table in [classification.md](thesis/classification.md)). About 99.6% are absent and about 0.2% unsettled, all with 3 to 9 missing arrows, with a peak of about one frame in six at 5 missing arrows. The family rules of step 33 settle roughly a third of what the earlier rules left. The rule chain of the classifier was moved into one method (`CentralFrames.status`) so that the sample and the full classification use the same code.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

@@ -128,6 +128,32 @@ So the presence of a host is the best single indicator. It separates the "easy a
 - **With enough points without a loop, every frame is absent**: two or more for $m=2$ and $m=3$, three or more for $m=4$. A cluster of a point without a loop is an independent set, which can have at most about $\log_{1/q}n$ points, and the frames cannot accommodate that many small clusters.
 - Present frames have at most one point without a loop, with five exceptions at five points (three from [Theorem 64](statements/064-anchor-with-seed.md), where one of the two is a single-point anchor, and frame 15831).
 
+## Six points: a sample
+
+With five non-central points there are $2^{25}$ frames in about 280,000 classes, too many for the classifier to list in its present form. `SampleFrames` (in `java/`) draws, for each number $f$ of missing arrows, 300 frames with exactly $f$ missing arrows at random and classifies them with the same rules, using the absent frames with at most five points for the transfer rule. The frames are labelled frames, not classes, and every percentage is good to about $\pm2$ points.
+
+| $f$ | absent | present | oscillating, or [Theorem 71](statements/071-almost-absent.md) only | unsettled | present by the family rules (of 300) |
+|---|---|---|---|---|---|
+| 0 | 0% | 100% | 0% | 0% | |
+| 1 | 32% | 68% | 0% | 0% | |
+| 2 | 36.3% | 63.7% | 0% | 0% | |
+| 3 | 44.7% | 49.0% | 0% | 6.3% | |
+| 4 | 57.0% | 37.3% | 0% | 5.7% | 24 |
+| 5 | 69.0% | 15.3% | 0% | **15.7%** | 10 |
+| 6 | 83.3% | 4.7% | 0.7% | 11.3% | 1 |
+| 7 | 93.3% | 1.0% | 0.7% | 5.0% | |
+| 8 | 97.0% | 1.0% | 0.3% | 1.7% | |
+| 9 | 99.3% | 0% | 0.3% | 0.3% | |
+| 10–25 | 100% | 0% | 0% | 0% | |
+
+Weighted by the number of frames with each $f$: **99.61% absent, 0.11% present, 0.04% oscillating or Theorem 71 only, 0.23% unsettled.** That is on the order of 600 to 700 unsettled classes.
+
+- **Absence** comes almost entirely from kernels and from maps onto smaller absent frames; the sparse-frame theorem takes most of the rest. From ten missing arrows on, every sampled frame is absent.
+- **The family rules** ([Corollary 82](statements/082-families-with-complete-points.md), [Theorem 83](statements/083-anchor-families.md)) account for the last column. Without them the unsettled share at $f=4$ would be about 14% and at $f=5$ about 19%.
+- **Oscillating frames occur** in a random sample: of the six frames in the fourth column, one is oscillating by Theorem 83 (b); for the other five only Theorem 71 applies, and their behaviour at the exceptional sizes is not known.
+- **What is unsettled** is concentrated at 3 to 7 missing arrows. These frames are probably mostly present. Many should be one of the second-moment structures (Theorems [59](statements/059-chains.md), [62](statements/062-frames-30639-16239-present.md), [77](statements/077-frame-30191-present.md), [79](statements/079-mutual-pair-frames-present.md)) with a sixth point that is not complete, which those theorems do not cover.
+- **Other runs** with a different seed give the same picture, with differences of a few points in single rows (for instance 13% to 16% unsettled at $f=5$).
+
 ## What the patterns suggest
 
 1. **Absence is the rule, and it has a simple cause in most cases**: no host, and more missing arrows than a few logarithmic clusters can pay for. This is the sparse-frame theorem and its subset version.
@@ -158,4 +184,5 @@ java -cp target/classes com.corbalab.thesis.CentralFrames 4 all > /tmp/classes4.
 java -cp target/classes com.corbalab.thesis.CentralFrames 5 all > /tmp/classes5.txt
 cd .. && python3 thesis/scripts/frames_overview_svg.py 4 /tmp/classes4.txt thesis/four-point-frames.svg
 python3 thesis/scripts/frames_overview_svg.py 5 /tmp/classes5.txt thesis/five-point-frames.svg
+cd java && java -cp target/classes com.corbalab.thesis.SampleFrames 6 300 11   # the six-point sample (about 8 minutes)
 ```
