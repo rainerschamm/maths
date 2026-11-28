@@ -19,7 +19,7 @@ STATUS = [  # key, colour, legend text
     ("SPARSE",   "#7B3FA0", "absent: sparse-frame theorem (Theorems 17, 50)"),
     ("MERGED",   "#CC79A7", "absent: host merged into the centre (Theorem 25)"),
     ("CYCLE",    "#8C6D1F", "absent: critical cycle (Theorem 27)"),
-    ("CUTOFF",   "#5D4037", "absent: first-moment theorems (Theorems 66 to 70)"),
+    ("CUTOFF",   "#5D4037", "absent: first-moment theorems (Theorems 66 to 70, 75, 76)"),
     ("ANCHOR",   "#009E73", "present: anchor construction (Lemma 10)"),
     ("SEED",     "#8BC34A", "present: seed theorems (Theorems 39, 41, 42, 44)"),
     ("MOMENT",   "#00695C", "present: second-moment theorems (Theorems 45, 52, 55, 57, 62, 64)"),

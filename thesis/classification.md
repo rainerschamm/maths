@@ -43,7 +43,7 @@ The colours:
 | purple | absent: sparse-frame theorem | [Theorem 17](statements/017-sparse-frames.md), [Theorem 50](statements/050-sparse-subset.md) |
 | pink | absent: host merged into the centre | [Theorem 25](statements/025-merged-hosts.md) |
 | ochre | absent: critical cycle | [Theorem 27](statements/027-critical-cycles.md) |
-| brown | absent: first-moment theorems for a small sub-configuration | Theorems [66](statements/066-cut-off-piece.md) to [70](statements/070-cut-off-chain.md) |
+| brown | absent: first-moment theorems for a small sub-configuration | Theorems [66](statements/066-cut-off-piece.md) to [70](statements/070-cut-off-chain.md), [75](statements/075-isolated-pair-independent-exception.md), [76](statements/076-class-feeding-two-clusters.md) |
 | green | present: anchor construction | [Lemma 10](statements/010-anchor-construction.md) |
 | light green | present: seed theorems, and frame 40703 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md), [Theorem 42](statements/042-forests.md), [Theorem 44](statements/044-precise-link.md), [Theorem 61](statements/061-frame-40703-present.md) |
 | dark teal | present: second-moment theorems (215, 30207 and seven more) | [Theorem 45](statements/045-frame-215-present.md), [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md) |
@@ -59,12 +59,12 @@ The purple, pink and ochre frames are the ones that give **new independent axiom
 | Non-central points | 2 | 3 | 4 |
 |---|---|---|---|
 | frames up to relabelling | 10 | 104 | 3044 |
-| absent | 7 | 92 | 2964 |
+| absent | 7 | 92 | 2966 |
 | present | 3 | 12 | 71 |
 | oscillating | 0 | 0 | 4 |
 | almost absent | 0 | 0 | 0 |
-| open | 0 | 0 | 5 |
-| absent with no smaller absent image | 2 | 22 | 406 |
+| open | 0 | 0 | 3 |
+| absent with no smaller absent image | 2 | 22 | 408 |
 
 ## Pattern 1: the number of missing arrows
 
@@ -81,16 +81,16 @@ Let $f$ be the number of missing arrows among the $m$ non-central points, out of
 
 | $f$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14–16 |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| absent | 0 | 1 | 4 | 18 | 67 | 183 | 364 | 513 | 584 | 515 | 373 | 203 | 95 | 32 | 12 |
+| absent | 0 | 1 | 4 | 18 | 68 | 184 | 364 | 513 | 584 | 515 | 373 | 203 | 95 | 32 | 12 |
 | present | 1 | 1 | 5 | 14 | 24 | 18 | 7 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | oscillating | 0 | 0 | 0 | 0 | 0 | 1 | 2 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| open | 0 | 0 | 0 | 0 | 4 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| open | 0 | 0 | 0 | 0 | 3 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 
 What this shows:
 
 - **Many missing arrows force absence.** With $m=2,3,4$, every frame with at least $3$, $5$, $8$ missing arrows is proved absent. The sparse-frame theorem explains the bulk of this: $m+1$ missing arrows suffice when there is no host.
 - **Present frames have fewer missing arrows, but not as few as it first seemed.** The largest $f$ of a frame proved present is $2$, $4$, $7$ for $m=2,3,4$. Before [Theorem 58](statements/058-anchored-out-seed.md) it was $6$ for $m=4$, and the pattern $2m-2$ suggested itself; frame 5495, with seven missing arrows, ended that.
-- **The frames not yet settled sit in between**: the open ones at $f=4$ and $5$, for $m=4$. The oscillating ones have $f=5$ to $7$.
+- **The frames not yet settled sit in between**: the open ones at $f=4$, for $m=4$. The oscillating ones have $f=5$ to $7$.
 
 So $f\ge2m-1$ does not force absence: it fails for $m=4$.
 
@@ -102,12 +102,12 @@ A non-central point $c$ is a *host* for $y$ if $c$ has every arrow to and from t
 |---|---|---|---|
 | **four points:** none | 85 | 3 | 0 |
 | one | 7 | 9 | 0 |
-| **five points:** none | 2768 | 7 | 0 + 3 |
-| one | 195 | 55 | 4 + 2 |
+| **five points:** none | 2769 | 7 | 0 + 2 |
+| one | 196 | 55 | 4 + 1 |
 | two | 1 | 9 | 0 |
 
-- **Without a host a frame is almost always absent**: 2768 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of [Theorem 41](statements/041-out-seed.md), where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
-- **Almost all present and open frames have a host.** A host is what allows a cluster to be small, and every construction of a partition so far uses a small cluster.
+- **Without a host a frame is almost always absent**: 2769 of 2778 at five points. The four present exceptions are the complete frame, two frames of the kind of [Theorem 41](statements/041-out-seed.md), where one cluster receives arrows from everybody, and frame 30207, which is frame 215 with one more point. At four points the three are the complete frame, frame 319 and frame 215.
+- **Almost all present frames have a host** (64 of 71 at five points; of the three open frames, one). A host is what allows a cluster to be small, and every construction of a partition so far uses a small cluster.
 
 So the presence of a host is the best single indicator. It separates the "easy absent" frames from the rest much more sharply than the number of missing arrows does.
 
@@ -120,7 +120,7 @@ So the presence of a host is the best single indicator. It separates the "easy a
 | 2 | 36 | 0 | 0 |
 | 3 | 16 | 0 | 0 |
 | **five points:** 0 | 187 | 29 | 0 + 2 |
-| 1 | 710 | 37 | 2 + 3 |
+| 1 | 712 | 37 | 2 + 1 |
 | 2 | 1097 | 5 | 2 + 0 |
 | 3 | 752 | 0 | 0 |
 | 4 | 218 | 0 | 0 |
@@ -146,7 +146,7 @@ Most of the proofs hold for every fixed $p$, and then so does the category. Wher
 | 221 | $p<0.9313$ | $p>0.9314$ | never | [Theorem 55](statements/055-frame-221-every-p.md) |
 | 30651, 30655 ([Theorem 39](statements/039-in-seeds.md) with a seed without a loop that a bulk point misses) | $p<0.9313$ | $p>0.9314$ | never | [Theorem 57](statements/057-in-seeds-every-p.md) |
 
-For the following results only $p=\tfrac12$ is claimed; their exponents depend on $p$ and the category may change: Theorems [59](statements/059-chains.md), [62](statements/062-frames-30639-16239-present.md) and [64](statements/064-anchor-with-seed.md) (present), [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md) and [70](statements/070-cut-off-chain.md) (absent), [71](statements/071-almost-absent.md) and [73](statements/073-present-at-exceptional-sizes.md) (oscillating). Proved for every $p$: the kernel, sparse, merged-host and cycle results and Theorems [68](statements/068-two-seeds-one-class.md) and [69](statements/069-isolated-pair.md) (absent); the anchor construction and Theorems [41](statements/041-out-seed.md), [42](statements/042-forests.md), [44](statements/044-precise-link.md), [58](statements/058-anchored-out-seed.md) and [61](statements/061-frame-40703-present.md) (present).
+For the following results only $p=\tfrac12$ is claimed; their exponents depend on $p$ and the category may change: Theorems [59](statements/059-chains.md), [62](statements/062-frames-30639-16239-present.md) and [64](statements/064-anchor-with-seed.md) (present), [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md), [70](statements/070-cut-off-chain.md) and [76](statements/076-class-feeding-two-clusters.md) (absent), [71](statements/071-almost-absent.md) and [73](statements/073-present-at-exceptional-sizes.md) (oscillating). Proved for every $p$: the kernel, sparse, merged-host and cycle results and Theorems [68](statements/068-two-seeds-one-class.md), [69](statements/069-isolated-pair.md) and [75](statements/075-isolated-pair-independent-exception.md) (absent); the anchor construction and Theorems [41](statements/041-out-seed.md), [42](statements/042-forests.md), [44](statements/044-precise-link.md), [58](statements/058-anchored-out-seed.md) and [61](statements/061-frame-40703-present.md) (present).
 
 So the picture above, and with it the set of axioms, belongs to $p=\tfrac12$.
 

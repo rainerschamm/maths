@@ -26,15 +26,15 @@ Frames are counted up to relabelling of the non-central points.
 | Frames with a central point and … | 2 other points | 3 other points | 4 other points |
 |---|---|---|---|
 | number of frames | 10 | 104 | 3044 |
-| **proved absent** | 7 | 92 | 2964 |
+| **proved absent** | 7 | 92 | 2966 |
 | **proved present** | 3 | 12 | 71 |
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 |
-| open | 0 | 0 | 5 |
-| minimal absent frames (independent axioms) | 2 | 22 | 406 |
+| open | 0 | 0 | 3 |
+| minimal absent frames (independent axioms) | 2 | 22 | 408 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
-- **Five points: 99.8% classified.** Five frames are open.
+- **Five points: 99.9% classified.** Three frames are open; all three are expected to be present.
 - **Three categories, not two, even for $p=\tfrac12$.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Four five-point frames are oscillating at $p=\tfrac12$: the probability of a partition tends to $0$ along a set of sizes of density $1$ and to $1$ along the remaining sizes ([Corollary 74](thesis/statements/074-oscillating-at-half.md)). So their formulae have no asymptotic probability on uniformly distributed finite frames. This is the newest result here and the one with the smallest margin. Frames 215 and 221 oscillate for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
 - **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence.
 
@@ -54,7 +54,7 @@ From [classification.md](thesis/classification.md), with $m$ the number of non-c
 
 - **Many missing arrows force absence.** Every frame with $f\ge3,5,8$ (for $m=2,3,4$) is proved absent.
 - **Present frames have fewer, but there is no sharp bound.** The largest $f$ of a present frame is $2,4,7$; the pattern $2m-2$ that the first results suggested is false.
-- **Hosts are the dividing line.** A *host* is a non-central point with every arrow except one that leads out of it. Of the 2778 five-point frames in which no point has a host, 2768 are absent. Almost all present and open frames have one.
+- **Hosts are the dividing line.** A *host* is a non-central point with every arrow except one that leads out of it. Of the 2778 five-point frames in which no point has a host, 2769 are absent. Almost all present frames have one (64 of 71).
 - **Loops.** With three or more points without a loop ($m=4$), every frame is absent.
 
 These are observations on small frames, not theorems.
@@ -83,6 +83,7 @@ These are observations on small frames, not theorems.
 | Frame 20 | The first four-point axiom that was proved (now a case of the sparse-frame theorem). | [Theorem 13](thesis/statements/013-frame-20-absent.md) |
 | **Cut-off classes** | A point without a loop gives an independent cluster $S$, and $Z(S)\setminus S$ is the union of the clusters that miss it. The frame is absent if a piece of that class is cut off from the rest of it, if the class is cut off from a large cluster that also receives nothing from $S$, or if two such seeds share one class. Each proof bounds the expected number of a small sub-configuration, with no assumption on cluster sizes. Settles 11 five-point frames, all minimal. The first two for $p=\tfrac12$. | [Theorem 66](thesis/statements/066-cut-off-piece.md), [Theorem 67](thesis/statements/067-cut-off-cluster.md), [Theorem 68](thesis/statements/068-two-seeds-one-class.md) |
 | **Isolated pairs and cut-off chains** | Two clusters with loops and no arrows between them that share a twice cut-off exception: probability $O(n^{-0.8})$, every $p$. A chain $S$, $C=Z(S)\setminus S$, $Y=Z(C)$ in which $Y$ is cut off from $S$ or $C$: probability at most $3/\log_2n$, $p=\tfrac12$. Ten five-point frames. | [Theorem 69](thesis/statements/069-isolated-pair.md), [Theorem 70](thesis/statements/070-cut-off-chain.md) |
+| **Absent by a power of $\log n$** | Frame 15799: two clusters without arrows between them whose common exception is cut off once, is independent and receives arrows from both; the $K_9$ sum with one more factor, every $p$. Frame 29951: the class of a seed would have to supply about $2\log_2n$ points that it does not reach, where $\log_2n$ are affordable; the exponent is $0$ and the count is of order $(\log n)^{-3/2}$; $p=\tfrac12$. | [Theorem 75](thesis/statements/075-isolated-pair-independent-exception.md), [Theorem 76](thesis/statements/076-class-feeding-two-clusters.md) |
 
 ### Oscillation: frames whose formula has no asymptotic probability
 
@@ -136,7 +137,7 @@ The first 72 statement files were re-read end to end on 28 November 2026 (by the
 
 | Claim | Evidence | Where |
 |---|---|---|
-| Frame 15799 (five points) is absent. | The expected number of partitions, computed exactly up to $n=2^{263}$, is about $0.1/(\log_2n)^2$. | [five-point-frames.md](thesis/five-point-frames.md) |
+| The open frames 30191, 40699 and 46973 (five points) are present. | The expected number of configurations grows like a power of $n$ for each, also after overcounting is removed (for 30191: `thesis/scripts/frame30191_expected.py`). No proof. | [five-point-frames.md](thesis/five-point-frames.md) |
 | The thresholds $p=0.7485$, $0.9509$ for frames of type E. | A numerical scan of the explicit exponent $\Psi$ over all positions (`thesis/scripts/frame215_exponent.py`); the theorem itself is proved for any sequence of sizes on which the exponent keeps its sign. | [Corollary 53](thesis/statements/053-type-e-present.md), [Corollary 54](thesis/statements/054-type-e-oscillating.md) |
 | Frames of type E are absent for $p>0.951$. | Proved except at one arithmetic position of $n$, where the exact sum was computed and decays like $1/\log n$. | [Theorem 52](thesis/statements/052-type-e.md) |
 | Rates and sharpness | Tables comparing every bound with exact sums. | in the statement files, under "Remarks and checks" |
@@ -171,7 +172,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 ## 6. What is open
 
-1. **The 5 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)). *Two* (15799, 29951) are expected absent with a slow decay and need sharp first-moment bounds. *Two* (40699, 46973) are expected present and need a second moment for pairs of mutually isolated sets. *One* (30191) is too close to call.
+1. **The 3 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)): 30191, 40699 and 46973. All three are expected present. Two need a second moment for pairs of mutually isolated sets; the third a second moment in which the event for one seed is the existence of a subset of a small set.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
 3. **Six and seven points.** A sample with the rules that are stated for every size leaves about 20% (six points) and 30% (seven points) of the frames with 4 to 6 missing arrows unsettled, and almost none elsewhere. Several five-point theorems are not yet stated for larger frames.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.

@@ -18,7 +18,7 @@ So the **irredundant candidate axioms** are exactly the absent frames with no sm
 | 2 | $F_2$ ($y$ without loop) | proved ([Theorem 1](001-no-kernels.md)) |
 | 3 | pattern 1 ($K_5$), pattern 9 ($K_9$) | proved ([Theorem 5](005-k5-absent.md), [Theorem 7](007-k9-absent.md)) |
 | 4 | the 18 "fast decayers" of [four-point-frames.md](../four-point-frames.md), and frames 93, 107, 311 and 371: 22 in all | the 18 by [Theorem 17](017-sparse-frames.md) (frame 20 also by [Theorem 13](013-frame-20-absent.md)), 93 and 107 by [Theorem 25](025-merged-hosts.md), 311 and 371 by [Theorem 27](027-critical-cycles.md) |
-| 5 | 406 frames (for $p=\tfrac12$) | the frames with status SPARSE, MERGED, CYCLE or CUTOFF in [five-point-frames.md](../five-point-frames.md) |
+| 5 | 408 frames (for $p=\tfrac12$) | the frames with status SPARSE, MERGED, CYCLE or CUTOFF in [five-point-frames.md](../five-point-frames.md) |
 | $p+1$, $p$ an odd prime | the cycle frame $C_p$ | proved ([Theorem 14](014-cycle-frames-absent.md)) |
 
 The 3-point frames $K_3$, $K_4$ and $K_6$ (patterns 0, 2, 6) are redundant, since they all map onto $F_2$. The 23 TRANSFER frames at 4 points are redundant as well.

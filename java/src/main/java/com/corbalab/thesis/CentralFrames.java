@@ -30,7 +30,9 @@ import java.util.TreeMap;
  *   <li>CYCLE: the critical-cycle theorem applies (Theorem 27). Partition absent.
  *   <li>CUTOFF: absent by a first-moment theorem about a small sub-configuration: a seed without
  *       a loop whose class is cut off (Theorems 66 to 68), an isolated pair with a common
- *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70).
+ *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70), an isolated
+ *       pair with an independent exception (Theorem 75), a class that would have to feed two
+ *       clusters (Theorem 76).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
@@ -594,6 +596,27 @@ public class CentralFrames {
         if (c == s || missers(e, s) != (1 << s | 1 << c)) continue;
         for (int y = 1; y < m; y++)
           if (y != s && y != c && missers(e, c) == 1 << y && (!e[s][y] || !e[c][y])) return 5;
+      }
+    }
+    // Theorem 75: r and q have no arrows between them; every other point with no arrow to r or to
+    // q is one point t; t has no loop and no arrow to q; r and q have arrows to t.
+    for (int r = 1; r < m; r++)
+      for (int q = 1; q < m; q++) {
+        if (r == q || e[r][q] || e[q][r]) continue;
+        for (int t = 1; t < m; t++) {
+          if (t == r || t == q || e[t][t] || e[t][q] || !e[r][t] || !e[q][t]) continue;
+          if ((missers(e, r) & ~(1 << q | 1 << t)) == 0 && (missers(e, q) & ~(1 << r | 1 << t)) == 0) return 6;
+        }
+      }
+    // Theorem 76: s has no loop, N(s) = {s, c}, N(c) is empty, and two further points a, b have
+    // N(a) = N(b) = {c}.
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      for (int c = 1; c < m; c++) {
+        if (c == s || missers(e, s) != (1 << s | 1 << c) || missers(e, c) != 0) continue;
+        int cnt = 0;
+        for (int a = 1; a < m; a++) if (a != s && a != c && missers(e, a) == 1 << c) cnt++;
+        if (cnt >= 2) return 7;
       }
     }
     return 0;

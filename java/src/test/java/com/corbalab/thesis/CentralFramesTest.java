@@ -202,10 +202,10 @@ class CentralFramesTest {
         assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem 52), 30639 and 16239 (Theorem 62), five by Theorem 64
         assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem 58
         assertEquals(5, c.get(CentralFrames.Status.CHAIN));      // Theorem 59: 15831, 16253, 30139, 30203 and 30653
-        assertEquals(21, c.get(CentralFrames.Status.CUTOFF));    // Theorems 66 to 68 (11), 69 (4) and 70 (6)
+        assertEquals(23, c.get(CentralFrames.Status.CUTOFF));    // Theorems 66 to 68 (11), 69 (4), 70 (6), 75 (1) and 76 (1)
         assertEquals(4, c.get(CentralFrames.Status.OSCILLATING));  // Theorems 71 and 73: 13111, 14139, 15159, 30077
         assertNull(c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(5, c.get(CentralFrames.Status.OPEN));
+        assertEquals(3, c.get(CentralFrames.Status.OPEN));
     }
 
     /** Theorems 58 and 59: no frame classified absent satisfies them. */
@@ -237,7 +237,8 @@ class CentralFramesTest {
         int[][] expected = {{4919, 1}, {5591, 1}, {7095, 1}, {13627, 1}, {13691, 1}, {30011, 1}, {30075, 1},
                             {15677, 2}, {15741, 2}, {16189, 2}, {30171, 3},
                             {7607, 4}, {40375, 4}, {15671, 4}, {38845, 4},
-                            {15739, 5}, {15675, 5}, {13655, 5}, {13783, 5}, {14715, 5}, {30141, 5}};
+                            {15739, 5}, {15675, 5}, {13655, 5}, {13783, 5}, {14715, 5}, {30141, 5},
+                            {15799, 6}, {29951, 7}};
         for (int[] x : expected) {
             assertEquals(CentralFrames.Status.CUTOFF, cl.get(x[0]), "code " + x[0]);
             assertEquals(x[1], CentralFrames.cutOff(CentralFrames.frame(5, x[0])), "code " + x[0]);
@@ -250,7 +251,7 @@ class CentralFramesTest {
             // the hypotheses of Theorem 73 imply those of Theorem 71
             assertTrue(CentralFrames.almostAbsent(CentralFrames.frame(5, code)), "code " + code);
         }
-        for (int code : new int[]{15799, 29951, 30191, 40699, 46973})
+        for (int code : new int[]{30191, 40699, 46973})
             assertEquals(CentralFrames.Status.OPEN, cl.get(code), "code " + code);
         for (int m = 3; m <= 4; m++)
 {
