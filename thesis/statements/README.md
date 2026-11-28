@@ -136,3 +136,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 83 | Theorem | [The anchor theorems for frames with further points](083-anchor-families.md) | p = 1/2 | new after the renumbering |
 | 84 | Lemma | [Covering by a subset of a small set, with any constant](084-covering-general-constant.md) | every p | new after the renumbering |
 | 85 | Theorem | [Out-forests, with or without an anchor](085-out-forests.md) | every p | new after the renumbering |
+| 86 | Theorem | [Seeds with loops and several class points, next to an anchor](086-anchored-in-stars.md) | every p | new after the renumbering |

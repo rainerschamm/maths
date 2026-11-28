@@ -130,7 +130,7 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 ## Six points
 
-With five non-central points there are 291,968 classes. All of them are classified by the same rules ([six-point-frames.md](six-point-frames.md)): **290,919 absent, 433 present, 16 oscillating, 34 with only [Theorem 71](statements/071-almost-absent.md), and 566 open.** The classes not settled have between 4 and 11 missing arrows. There is no figure for six points.
+With five non-central points there are 291,968 classes. All of them are classified by the same rules ([six-point-frames.md](six-point-frames.md)): **290,919 absent, 494 present, 16 oscillating, 34 with only [Theorem 71](statements/071-almost-absent.md), and 505 open.** The classes not settled have between 4 and 11 missing arrows. There is no figure for six points.
 
 For seven points the classes cannot be listed in this way; `SampleFrames` (in `java/`) classifies a random sample instead.
 

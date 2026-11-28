@@ -27,10 +27,10 @@ Frames are counted up to relabelling of the non-central points.
 |---|---|---|---|---|
 | number of frames | 10 | 104 | 3044 | 291,968 |
 | **proved absent** | 7 | 92 | 2966 | 290,919 |
-| **proved present** | 3 | 12 | 74 | 433 |
+| **proved present** | 3 | 12 | 74 | 494 |
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 | 16 |
 | only "absent at almost all sizes" | 0 | 0 | 0 | 34 |
-| open | 0 | 0 | 0 | 566 |
+| open | 0 | 0 | 0 | 505 |
 | minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,032 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
@@ -112,6 +112,7 @@ These are observations on small frames, not theorems.
 | **Families** | The frames of the second-moment theorems stay present when points with all arrows are added. The two theorems with a single-point anchor (five present frames, four oscillating ones) hold for frames with further points that are complete except for their arrows to and from the anchor, which may be anything. So the oscillating frames are an infinite family. | [Lemma 81](thesis/statements/081-adding-complete-points.md), [Corollary 82](thesis/statements/082-families-with-complete-points.md), [Theorem 83](thesis/statements/083-anchor-families.md) |
 | **Seed theorems** | General sufficient conditions built on *seed* clusters of about $\log n$ points, chosen so that every set they force has its typical size: in-seeds, an out-seed, forests, and one forced set of precise size (found by trying many disjoint seeds). | [Theorem 39](thesis/statements/039-in-seeds.md), [Theorem 41](thesis/statements/041-out-seed.md), [Theorem 42](thesis/statements/042-forests.md), [Theorem 44](thesis/statements/044-precise-link.md) |
 | **Out-forests** | A frame is present, for every $p$, if every non-central point has a loop, each is missed by at most one other, and these misses form a forest; also with one further point that has a host. Contains the theorems for frames 319 and 40703, the out-seed theorem and the anchor with an out-seed. Settles 125 six-point classes. | [Theorem 85](thesis/statements/085-out-forests.md), [Lemma 84](thesis/statements/084-covering-general-constant.md) |
+| **Seeds with several class points, next to an anchor** | A frame is present, for every $p$, if a point with a host is added to a frame in which all points have loops, each misses at most one other, and missed points miss nobody. Settles 61 six-point classes. | [Theorem 86](thesis/statements/086-anchored-in-stars.md) |
 
 A useful reformulation ([Lemma 38](thesis/statements/038-set-equations.md)): for a set $S$ of points let $Z(S)$ be the points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when
 
@@ -148,10 +149,11 @@ The first 72 statement files were re-read end to end on 28 November 2026 (by the
 
 ### Software
 
-[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 85 tests). It contains the 2001 programs and the new ones:
+[java/](java/) is a Maven project (JDK 21, `./mvnw verify`, 86 tests). It contains the 2001 programs and the new ones:
 
 - `CentralFrames`: the classifier for any number of points. Every theorem above is a rule in it, and the tests check that no "absent" rule and "present" rule ever apply to the same frame.
 - `FullSum`, `TruncatedSum`, `HybridSum`: first-moment sums up to $n=10^{100}$.
+- `FirstMoment`: a first-moment bound for any frame (clusters are small or large; the points outside the small clusters are sorted by the arrows they send into them). A small value is evidence of absence. It is also a test of the presence theorems: no frame they classify as present has a bound below $1$.
 - `Frame215Search`, `OpenFrameSearch`: exact searches for partitions in a given frame, and simulation.
 
 See [java/README.md](java/README.md).
@@ -178,7 +180,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 1. **Checking the five-point classification.** No five-point frame is open, but statements 73 to 80 are new, long, and unreviewed; several have exponents with small margins. They are the first thing to check.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
-3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 566 are open and 34 are settled only at almost all sizes. Most of the open ones are not second-moment frames with one more point, as a sample had suggested, but frames whose five-point parts can each be built directly in ways that do not fit together. Nearly all have a point with a host; what remains without it is an absent frame (157 classes), an in-seed frame (145), or two clusters with no arrows between them (88).
+3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 505 are open and 34 are settled only at almost all sizes. A first-moment bound computed for each of these 539 classes is small and falling for 349 of them, in most cases like a power of $n$, so about two thirds are very probably absent; the mechanism is a single-point anchor that pins down clusters of about $\log n$ points. This is numerical evidence at $n\le2^{24}$, not a proof. A general first-moment theorem that would cover them is the next step. For the remaining 174 classes nothing is known.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.
 5. **The logic side is untouched**: derivability, Kripke completeness, recursive axiomatisability of $ML^{as}$.
 6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
@@ -196,7 +198,7 @@ Questions for a reader who knows the area:
 | Path | Contents |
 |---|---|
 | [thesis/three-point-frames.md](thesis/three-point-frames.md), [thesis/four-point-frames.md](thesis/four-point-frames.md), [thesis/five-point-frames.md](thesis/five-point-frames.md) | The new work, told in the order of the frame sizes. Each links to the statements it uses |
-| [thesis/six-point-frames.md](thesis/six-point-frames.md), [thesis/six-point-open.txt](thesis/six-point-open.txt) | What the theorems say about the 291,968 six-point frames, and the list of the 600 that are not settled |
+| [thesis/six-point-frames.md](thesis/six-point-frames.md), [thesis/six-point-open.txt](thesis/six-point-open.txt) | What the theorems say about the 291,968 six-point frames, and the list of the 539 that are not settled |
 | [thesis/statements/](thesis/statements/README.md) | Every theorem, lemma, proposition and corollary in its own file, with its proof; numbered globally; with an index and the notation |
 | [thesis/classification.md](thesis/classification.md) | The categories, the figures, the numbers and the patterns |
 | [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
