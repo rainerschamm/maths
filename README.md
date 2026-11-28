@@ -27,14 +27,14 @@ Frames are counted up to relabelling of the non-central points.
 |---|---|---|---|
 | number of frames | 10 | 104 | 3044 |
 | **proved absent** | 7 | 92 | 2966 |
-| **proved present** | 3 | 12 | 71 |
+| **proved present** | 3 | 12 | 72 |
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 |
-| open | 0 | 0 | 3 |
+| open | 0 | 0 | 2 |
 | minimal absent frames (independent axioms) | 2 | 22 | 408 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
-- **Five points: 99.9% classified.** Three frames are open; all three are expected to be present.
+- **Five points: 3042 of 3044 classified.** Two frames are open; both are expected to be present.
 - **Three categories, not two, even for $p=\tfrac12$.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Four five-point frames are oscillating at $p=\tfrac12$: the probability of a partition tends to $0$ along a set of sizes of density $1$ and to $1$ along the remaining sizes ([Corollary 74](thesis/statements/074-oscillating-at-half.md)). So their formulae have no asymptotic probability on uniformly distributed finite frames. This is the newest result here and the one with the smallest margin. Frames 215 and 221 oscillate for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
 - **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence.
 
@@ -54,7 +54,7 @@ From [classification.md](thesis/classification.md), with $m$ the number of non-c
 
 - **Many missing arrows force absence.** Every frame with $f\ge3,5,8$ (for $m=2,3,4$) is proved absent.
 - **Present frames have fewer, but there is no sharp bound.** The largest $f$ of a present frame is $2,4,7$; the pattern $2m-2$ that the first results suggested is false.
-- **Hosts are the dividing line.** A *host* is a non-central point with every arrow except one that leads out of it. Of the 2778 five-point frames in which no point has a host, 2769 are absent. Almost all present frames have one (64 of 71).
+- **Hosts are the dividing line.** A *host* is a non-central point with every arrow except one that leads out of it. Of the 2778 five-point frames in which no point has a host, 2769 are absent. Almost all present frames have one (64 of 72).
 - **Loops.** With three or more points without a loop ($m=4$), every frame is absent.
 
 These are observations on small frames, not theorems.
@@ -106,6 +106,7 @@ These are observations on small frames, not theorems.
 | **An anchor with an out-seed** | If a point has a host and the rest of the frame is an out-seed frame, the frame is present, for every $p$ and whatever the other arrows of that point are. The hosted point becomes a single-point cluster and the out-seed is built on the prescribed side of it. Settles 26 five-point frames, among them one with seven missing arrows. | [Theorem 58](thesis/statements/058-anchored-out-seed.md) |
 | **Five chains** | Frames 16253, 30203, 30653, 30139 and 15831 are present for $p=\tfrac12$: a seed without a loop whose class has a prescribed size, after which everything is typical. 30139 had been expected to be absent; it uses a class of about $0.45\log_2n$ points. 15831 has a forced independent cluster of about $2\log_2\log_2n$ points. | [Theorem 59](thesis/statements/059-chains.md) |
 | **Eight more five-point frames** | Frame 40703: the out-seed construction applied twice, every $p$. Frames 30639 and 16239: a second moment as for frame 215. Five frames with a single-point anchor and a seed without a loop: a second moment over pairs (anchor, seed). The last two for $p=\tfrac12$. | [Theorem 61](thesis/statements/061-frame-40703-present.md), [Theorem 62](thesis/statements/062-frames-30639-16239-present.md), [Theorem 64](thesis/statements/064-anchor-with-seed.md) |
+| **Frame 30191** | Frame 215 with a point that only its cluster $P$ misses. $P$ is then a choice inside a set determined by the seed, and a seed can have many partitions or none. Present for $p=\tfrac12$, by a second moment over pairs (seed, $P$) with the size of that set prescribed; like frame 215, only for sizes beyond any that can be examined. | [Theorem 77](thesis/statements/077-frame-30191-present.md), [Lemma 78](thesis/statements/078-coinciding-arrows-chain.md) |
 | **Seed theorems** | General sufficient conditions built on *seed* clusters of about $\log n$ points, chosen so that every set they force has its typical size: in-seeds, an out-seed, forests, and one forced set of precise size (found by trying many disjoint seeds). | [Theorem 39](thesis/statements/039-in-seeds.md), [Theorem 41](thesis/statements/041-out-seed.md), [Theorem 42](thesis/statements/042-forests.md), [Theorem 44](thesis/statements/044-precise-link.md) |
 
 A useful reformulation ([Lemma 38](thesis/statements/038-set-equations.md)): for a set $S$ of points let $Z(S)$ be the points that send no arrow into $S$, and for a point $t$ of the frame let $N_t$ be the points with no arrow to $t$. Then clusters $(P_t)$ form a partition exactly when
@@ -129,7 +130,7 @@ Most proofs are written out step by step. Some later ones are written as a list 
 | [Theorem 59](thesis/statements/059-chains.md) | the second moment of [Theorem 55](thesis/statements/055-frame-221-every-p.md); for frame 15831 that of [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | sizes, first moments, and that a given seed works |
 | [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | the second moment of [Theorem 45](thesis/statements/045-frame-215-present.md) | configurations, sizes, and [Lemma 63](thesis/statements/063-determined-few-common.md) |
 
-[Theorem 64](thesis/statements/064-anchor-with-seed.md) was in this list and has since been written out in full, as a test of the method; the outline held, and the full proof is shorter than expected (three ranges of overlap instead of four). [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) is written out in full except for three steps that it takes from Theorem 64.
+[Theorem 64](thesis/statements/064-anchor-with-seed.md) was in this list and has since been written out in full, as a test of the method; the outline held, and the full proof is shorter than expected (three ranges of overlap instead of four). [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) is written out in full except for three steps that it takes from Theorem 64. [Theorem 77](thesis/statements/077-frame-30191-present.md) is written out in full except for the single-pair bound of its first range, which it takes from [Lemma 48](thesis/statements/048-frame-215-few-common.md).
 
 The first 72 statement files were re-read end to end on 28 November 2026 (by the AI): the frame conditions were re-derived from the arrow lists, and the constants recomputed. That is a consistency check, not a review.
 
@@ -137,7 +138,7 @@ The first 72 statement files were re-read end to end on 28 November 2026 (by the
 
 | Claim | Evidence | Where |
 |---|---|---|
-| The open frames 30191, 40699 and 46973 (five points) are present. | The expected number of configurations grows like a power of $n$ for each, also after overcounting is removed (for 30191: `thesis/scripts/frame30191_expected.py`). No proof. | [five-point-frames.md](thesis/five-point-frames.md) |
+| The open frames 40699 and 46973 (five points) are present. | The expected number of configurations grows like a power of $n$ for each. No proof. | [five-point-frames.md](thesis/five-point-frames.md) |
 | The thresholds $p=0.7485$, $0.9509$ for frames of type E. | A numerical scan of the explicit exponent $\Psi$ over all positions (`thesis/scripts/frame215_exponent.py`); the theorem itself is proved for any sequence of sizes on which the exponent keeps its sign. | [Corollary 53](thesis/statements/053-type-e-present.md), [Corollary 54](thesis/statements/054-type-e-oscillating.md) |
 | Frames of type E are absent for $p>0.951$. | Proved except at one arithmetic position of $n$, where the exact sum was computed and decays like $1/\log n$. | [Theorem 52](thesis/statements/052-type-e.md) |
 | Rates and sharpness | Tables comparing every bound with exact sums. | in the statement files, under "Remarks and checks" |
@@ -172,7 +173,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 ## 6. What is open
 
-1. **The 3 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)): 30191, 40699 and 46973. All three are expected present. Two need a second moment for pairs of mutually isolated sets; the third a second moment in which the event for one seed is the existence of a subset of a small set.
+1. **The 2 open five-point frames** ([five-point-frames.md](thesis/five-point-frames.md)): 40699 and 46973. Both are expected present, and both need a second moment for pairs of mutually isolated sets of about $\log n$ points each.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
 3. **Six and seven points.** A sample with the rules that are stated for every size leaves about 20% (six points) and 30% (seven points) of the frames with 4 to 6 missing arrows unsettled, and almost none elsewhere. Several five-point theorems are not yet stated for larger frames.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.

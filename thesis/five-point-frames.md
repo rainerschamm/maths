@@ -8,7 +8,7 @@ A five-point frame with central point $x$ has four non-central points $y_1,\dots
 
 ## The answer so far
 
-For $p=\tfrac12$: **2966 classes are absent, 71 are present, 4 are oscillating and 3 are open.** The categories are defined in [classification.md](classification.md).
+For $p=\tfrac12$: **2966 classes are absent, 72 are present, 4 are oscillating and 2 are open.** The categories are defined in [classification.md](classification.md).
 
 | Rule | Status in the classifier | Classes | Statement |
 |---|---|---|---|
@@ -20,11 +20,11 @@ For $p=\tfrac12$: **2966 classes are absent, 71 are present, 4 are oscillating a
 | first-moment theorems for a small sub-configuration | CUTOFF (absent) | 23 | [Theorem 66](statements/066-cut-off-piece.md), [Theorem 67](statements/067-cut-off-cluster.md), [Theorem 68](statements/068-two-seeds-one-class.md), [Theorem 69](statements/069-isolated-pair.md), [Theorem 70](statements/070-cut-off-chain.md), [Theorem 75](statements/075-isolated-pair-independent-exception.md), [Theorem 76](statements/076-class-feeding-two-clusters.md) |
 | anchor construction | ANCHOR (present) | 21 | [Lemma 10](statements/010-anchor-construction.md) |
 | seed theorems, and frame 40703 | SEED (present) | 11 | [Theorem 39](statements/039-in-seeds.md), [Theorem 41](statements/041-out-seed.md), [Theorem 42](statements/042-forests.md), [Theorem 44](statements/044-precise-link.md), [Theorem 61](statements/061-frame-40703-present.md) |
-| second-moment theorems | MOMENT (present) | 8 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md) |
+| second-moment theorems | MOMENT (present) | 9 | [Theorem 52](statements/052-type-e.md), [Theorem 62](statements/062-frames-30639-16239-present.md), [Theorem 64](statements/064-anchor-with-seed.md), [Theorem 77](statements/077-frame-30191-present.md) |
 | an anchor with an out-seed | ANCHORED (present) | 26 | [Theorem 58](statements/058-anchored-out-seed.md) |
 | chains from a seed without a loop | CHAIN (present) | 5 | [Theorem 59](statements/059-chains.md) |
 | absent at almost all sizes, present at the others | OSCILLATING | 4 | [Theorem 71](statements/071-almost-absent.md), [Theorem 73](statements/073-present-at-exceptional-sizes.md) |
-| none of these | OPEN | 3 | |
+| none of these | OPEN | 2 | |
 
 The 408 classes with status SPARSE, MERGED, CYCLE or CUTOFF have no smaller absent image, so by [Corollary 12](statements/012-minimal-absent-frames.md) their formulae are independent axioms.
 
@@ -135,11 +135,19 @@ The configuration is the same in all four: a point $s$ without a loop gives an i
 
 Until Theorem 73 these frames had the label *almost absent*. The step from Theorem 71 to Theorem 73 is the largest claim in this work and the one most in need of a second reader.
 
-## The three open frames
+## Frame 30191: a cluster that has to be chosen
 
-All three are expected to be **present**: for each, the expected number of configurations grows like a power of $n$, also after the obvious overcounting is removed. None is proved. The exponents below are of first moments; the earlier sorting by such exponents was wrong once out of twenty, and for frame 30191 an earlier estimate in this document ("about $+0.02$, nothing can be said") was wrong and is corrected here.
+Frame 30191 (absent arrows 21 32 34 44) is frame 215 with one more point $u$ that only the point $t$ of frame 215 misses. As there, $S=P_4$ is independent, $C=Z(S)\setminus S$ receives an arrow from every point, and the cluster $P$ of $t$ consists of points that receive no arrow from $C$ and receives an arrow from every point outside $C$. In addition $P$ must leave about $L$ points that receive no arrow from it, the cluster of $u$. So $P$ cannot be taken as large as possible, as in frame 215; it is a subset of the set $B$ of points that receive no arrow from $C$, and has to be chosen.
 
-**30191** (absent arrows 21 32 34 44). As frame 215: $S=P_4$ is independent, $C=Z(S)\setminus S$ receives an arrow from every point, and the cluster $P$ of $y_2$ is a set of points that receive no arrow from $C$ and receives an arrow from every point outside $C$. In addition $P$ must leave about $L$ points that receive no arrow from it (the cluster of $y_1$), so $P$ cannot be taken as large as possible, as in frame 215; it is a subset of the set $B$ of points that receive no arrow from $C$, and the choice matters. The expected number of pairs $(S,P)$ grows like $e^{L\ln2}=n$. Counting each $S$ at most once (with the smaller of $1$ and the expected number of its sets $P$) the count still grows, like $e^{0.45L}$ at the best positions; it exceeds $1$ from about $n=2^{32}$ (`scripts/frame30191_expected.py`). A proof needs a second moment for the sets $S$ in which the event for one $S$ is itself the existence of a subset $P$ of a set of about $1.3L$ points; neither the proof for frame 215 nor [Lemma 60](statements/060-covering-by-subset.md) covers that.
+- [Theorem 77](statements/077-frame-30191-present.md): frame 30191 is present, for $p=\tfrac12$. The count is of the pairs $(S,P)$ with $|B|$ prescribed as $1.4\,L$. With that size a seed has at most polynomially many candidates $P$, and there are still exponentially many eligible seeds. (At $|B|=2L$, where the expected number of pairs is largest, the count sits on a few seeds with about $n$ sets $P$ each, and a second moment fails.) The second moment has a new range, two configurations with the same seed, and uses [Lemma 78](statements/078-coinciding-arrows-chain.md) for pairs with different seeds: two overlapping configurations share at most $0.92\,L$ forbidden arrows per overlapping point, where $L$ would cancel the cost.
+
+An earlier version of this document estimated the exponent as "about $+0.02$, nothing can be said". That estimate had taken $P$ to be all of $B$.
+
+Like frame 215, the frame is present only for sizes beyond about $2^{80}$; nothing can be simulated.
+
+## The two open frames
+
+Both are expected to be **present**: the expected number of configurations grows like a power of $n$. Neither is proved.
 
 **40699** (13 31 42 43) and **46973** (12 24 34 43). Both contain two clusters $R$, $Q$ with loops and no arrows between them, as in $K_9$. In both, one of the two is allowed a set of exceptions (points that send no arrow into it) which is another cluster of the frame, and that cluster has a loop and is *not* cut off from the pair. The exceptions then contribute a factor that grows exponentially in $L$: the exponent is $\ln2$ for 40699 and up to about $1.3$ for 46973. ([Theorem 75](statements/075-isolated-pair-independent-exception.md) is the case where the exception set is independent and therefore small; then the frame is absent.) A proof needs a second moment for pairs of mutually isolated sets of about $L$ points each: neither set is determined by the other, and pairs of configurations that share most of both sets have to be controlled.
 
@@ -170,5 +178,6 @@ python3 critical_frames_expected.py          # exact counts for Theorems 70 and 
 python3 oscillating_frames_sim.py 14139      # Theorem 73: simulation and exact expected numbers
 python3 frame15799_expected.py               # frame 15799 (Theorem 75)
 python3 frame29951_expected.py               # the bound of Theorem 76
-python3 frame30191_expected.py               # first-moment numbers for the open frame 30191
+python3 frame30191_expected.py sizes         # Theorem 77: expected numbers with the sizes of the proof
+python3 lemma78_check.py                     # Lemma 78: direct tests of the bound
 ```

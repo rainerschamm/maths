@@ -199,13 +199,13 @@ class CentralFramesTest {
         assertEquals(4, c.get(CentralFrames.Status.CYCLE));
         assertEquals(21, c.get(CentralFrames.Status.ANCHOR));
         assertEquals(11, c.get(CentralFrames.Status.SEED));      // ten by Theorems 39, 41, 42 and 44, and 40703 by Theorem 61
-        assertEquals(8, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem 52), 30639 and 16239 (Theorem 62), five by Theorem 64
+        assertEquals(9, c.get(CentralFrames.Status.MOMENT));     // 30207 (Theorem 52), 30639 and 16239 (Theorem 62), five by Theorem 64, 30191 (Theorem 77)
         assertEquals(26, c.get(CentralFrames.Status.ANCHORED));  // Theorem 58
         assertEquals(5, c.get(CentralFrames.Status.CHAIN));      // Theorem 59: 15831, 16253, 30139, 30203 and 30653
         assertEquals(23, c.get(CentralFrames.Status.CUTOFF));    // Theorems 66 to 68 (11), 69 (4), 70 (6), 75 (1) and 76 (1)
         assertEquals(4, c.get(CentralFrames.Status.OSCILLATING));  // Theorems 71 and 73: 13111, 14139, 15159, 30077
         assertNull(c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(3, c.get(CentralFrames.Status.OPEN));
+        assertEquals(2, c.get(CentralFrames.Status.OPEN));
     }
 
     /** Theorems 58 and 59: no frame classified absent satisfies them. */
@@ -251,7 +251,8 @@ class CentralFramesTest {
             // the hypotheses of Theorem 73 imply those of Theorem 71
             assertTrue(CentralFrames.almostAbsent(CentralFrames.frame(5, code)), "code " + code);
         }
-        for (int code : new int[]{30191, 40699, 46973})
+        assertEquals(CentralFrames.Status.MOMENT, cl.get(30191));
+        for (int code : new int[]{40699, 46973})
             assertEquals(CentralFrames.Status.OPEN, cl.get(code), "code " + code);
         for (int m = 3; m <= 4; m++)
 {

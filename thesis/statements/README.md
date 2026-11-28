@@ -122,3 +122,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 74 | Corollary | [Four frames without a limiting probability at p = 1/2](074-oscillating-at-half.md) | p = 1/2 | new after the renumbering |
 | 75 | Theorem | [An isolated pair with an independent exception](075-isolated-pair-independent-exception.md) | every p | new after the renumbering |
 | 76 | Theorem | [A class that would have to feed two clusters](076-class-feeding-two-clusters.md) | p = 1/2 | new after the renumbering |
+| 77 | Theorem | [Frame 30191 is present](077-frame-30191-present.md) | p = 1/2 | new after the renumbering |
+| 78 | Lemma | [Coinciding absent arrows of two chain configurations](078-coinciding-arrows-chain.md) | not about p | new after the renumbering |
