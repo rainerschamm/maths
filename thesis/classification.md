@@ -132,7 +132,17 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 With five non-central points there are 291,968 classes. All of them are classified by the same rules ([six-point-frames.md](six-point-frames.md)): **291,251 absent, 494 present, 22 oscillating (16 with upper limit $1$, by [Theorem 83](statements/083-anchor-families.md); 6 by [Corollary 94](statements/094-no-limit-below-one.md), where only a positive lower bound for the upper limit is proved and the numbers point to about $0.08$), 16 absent at almost all sizes only ([Theorem 71](statements/071-almost-absent.md)), and 185 open.** Of the absent ones, 318 are settled only by the first-moment criterion, which is stated for frames of any size: 101 by [Theorem 88](statements/088-first-moment-criterion.md) for every $p$ (classifier status CRITERION), the other 217 by [Theorem 90](statements/090-criterion-with-leaves.md) for $p=\tfrac12$ (status LEAVES). A further 14 are absent by [Theorem 91](statements/091-chain-with-hosted-point.md) (status TIE). The classes not settled have between 4 and 10 missing arrows. There is no figure for six points.
 
-For seven points the classes cannot be listed in this way; `SampleFrames` (in `java/`) classifies a random sample instead.
+For seven or more points the classes cannot be listed in this way; `SampleFrames` (in `java/`) classifies a stratified random sample of labelled frames instead (1,000 per number of missing arrows; seed 11; November 2026, with all rules up to Theorem 94 and Corollary 94). Images with more than six points are classified on the fly.
+
+| Points | Arrows among non-central points | Unsettled, share of all labelled frames | Largest unsettled share in one stratum (missing arrows) |
+|---|---|---|---|
+| 6 (exact) | 25 | $0.067\%$ | $11.5\%$ (5) |
+| 7 | 36 | $0.005\%\pm0.002\%$ | $14.6\%$ (6) |
+| 8 | 49 | about $6\times10^{-5}\%$, at most $2\times10^{-4}\%$ | $20.4\%$ (6) |
+| 9 | 64 | about $10^{-6}\%$, at most $3\times10^{-5}\%$ | $24.5\%$ (7) |
+| 10 | 81 | about $3\times10^{-9}\%$, at most $10^{-7}\%$ | $25.7\%$ (8) |
+
+The two columns go in opposite directions. Almost all frames have about half of their arrows missing, and those are all absent (mostly by a kernel or a smaller absent image), so the unsettled share of *all* frames falls very fast. Among frames with few missing arrows, where the present and oscillating frames are, the unsettled share grows with the size: with ten points, a quarter of the frames with 7 to 9 missing arrows are unsettled. The "at most" values include a $95\%$ bound for strata next to the last one in which unsettled frames were found; the estimates for nine and ten points rest on the few strata with large weight that contain unsettled frames, and are rough.
 
 ## What the patterns suggest
 

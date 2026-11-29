@@ -105,6 +105,8 @@
 
 49. The logic side, second round. A check of statements 95 to 97 found that Lemma 3.26 of the thesis, with $\mathbf A$ read as $\Box\Box$, needs *2-step complete* frames (any two points, equal or not, joined by a path of length two); the thesis's "diameter 2" is too weak (two points $a\leftrightarrow b$ without loops validate their own $\chi$). Nothing about frames with a central point changes. It also found an overclaim and a false question in [logic.md](thesis/logic.md), both corrected. New: the derivability form of "only minimal absent frames matter"; Theorem 88 holds for all cycle frames (three lines), so the formulae of the frames satisfying it give a recursively axiomatised logic inside $ML^{as}$ that is not finitely axiomatisable, without any conjecture; and [Proposition 98](thesis/statements/098-complexity.md): $ML^{as}$ and the set of absent frames are $\Pi^0_3$, absence reduces to $ML^{as}$, and finite axiomatisability of $ML^{as}$ would make absence decidable.
 
+50. Samples for seven to ten points ([classification.md](thesis/classification.md), last section). The unsettled share of all labelled frames falls from $0.067\%$ (six points, exact) to about $0.005\%$, $6\times10^{-5}\%$, $10^{-6}\%$ and $3\times10^{-9}\%$ for seven to ten points, because almost all frames have about half their arrows missing and are absent. Among frames with few missing arrows the unsettled share grows: its largest value in one stratum is $11.5\%$, $14.6\%$, $20.4\%$, $24.5\%$, $25.7\%$. `SampleFrames` now classifies images with more than six points on the fly.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

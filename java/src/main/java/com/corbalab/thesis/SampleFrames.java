@@ -8,7 +8,8 @@ import java.util.Random;
 
 /**
  * A stratified random sample of the central frames with m points, for sizes at which all classes
- * cannot be listed (m = 6, 7). For each number f of missing arrows among the m - 1 non-central
+ * cannot be listed (m = 7 to 10; for m >= 8 the images with more than six points are classified on
+ * the fly, so a run takes longer). For each number f of missing arrows among the m - 1 non-central
  * points, it draws frames with exactly f missing arrows uniformly at random (labelled frames, not
  * classes) and classifies each with {@link CentralFrames#status}. The last line weights the strata
  * by the number of labelled frames.
@@ -50,7 +51,7 @@ public final class SampleFrames {
           case MERGED: case CYCLE: case CUTOFF: case BESPOKE: group = 0; how[3]++; break;
           case OSCILLATING: group = 2; how[5]++; break;
           case ALMOST_ABSENT: group = 2; how[6]++; break;
-          case OPEN: group = 3; if (examples.size() < 10 && t % 7 == 0) examples.add(f + " missing; present: " + CentralFrames.arrows(m, CentralFrames.encode(e))); break;
+          case OPEN: group = 3; if (examples.size() < 10 && t % 7 == 0) examples.add(f + " missing; absent: " + absentArrows(e)); break;
           default:
             group = 1;
             if ((st == CentralFrames.Status.MOMENT && !CentralFrames.secondMoment(e)) || st == CentralFrames.Status.CHAIN) how[4]++;
@@ -66,5 +67,11 @@ public final class SampleFrames {
         100 * total[0] / all, 100 * total[1] / all, 100 * total[2] / all, 100 * total[3] / all);
     System.out.println("some unsettled frames:");
     for (String s : examples) System.out.println("  " + s);
+  }
+
+  private static String absentArrows(boolean[][] e) {
+    StringBuilder sb = new StringBuilder();
+    for (int i = 1; i < e.length; i++) for (int j = 1; j < e.length; j++) if (!e[i][j]) sb.append(sb.length() > 0 ? " " : "").append(i).append(j);
+    return sb.toString();
   }
 }

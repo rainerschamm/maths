@@ -1395,6 +1395,9 @@ public class CentralFrames {
     return st;
   }
 
+  /** Statuses of quotients with more than six points, computed on demand (not canonical: keyed by the matrix). */
+  private static final Map<String, Status> LARGE = new java.util.concurrent.ConcurrentHashMap<>();
+
   private static final Map<Integer, Map<Integer, Status>> CACHE = new java.util.concurrent.ConcurrentHashMap<>();
 
   /** Classification of all central frames of size m, keyed by canonical code. Computed once. */
@@ -1483,7 +1486,12 @@ public class CentralFrames {
         if (some != 0 && some != all) return false;      // not a quotient
         g[b][c] = some != 0;
       }
-    return wanted.test(classify(blocks).get(canonical(blocks, encode(g))));
+    if (blocks <= 6) return wanted.test(classify(blocks).get(canonical(blocks, encode(g))));
+    // larger images (frames with 8 or more points, for SampleFrames): classify the image itself
+    String key = java.util.Arrays.deepToString(g);
+    Status st = LARGE.get(key);
+    if (st == null) { st = status(g, false); LARGE.put(key, st); }
+    return wanted.test(st);
   }
 
   /** The arrows among the non-central points, e.g. "12 22 31" (empty: "-"). */
