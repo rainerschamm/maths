@@ -131,6 +131,8 @@
 
 62. The remaining open classes sorted by shape. The 11 host-free ones are heterogeneous (mutual pairs with extra points, points with two or three parents, a 3-cycle); most of the other open classes have a point with two parents and a host, which puts them in anchor territory. For the largest group (13 classes: a hosted point with two parents) an exponent model for anchored tree frames (`scripts/anchored_tree_check.py`) agrees with all known five-point cases of that shape (positive only for frames proved present) and is positive for two of the 13, 8369917 and 8370173; the latter is frame 30205 (Theorem 64) with a source missed by the seed. No proofs yet.
 
+63. 8370173 and four related classes are present ([Theorem 107](thesis/statements/107-anchor-seed-source.md)). The frame is Theorem 64's anchor with a seed plus a source missed only by the seed. Lemma 103 does not apply (the new cluster must lie among the senders to the anchor), so the new cluster is taken to be all its candidates with a prescribed size, and Theorem 64's second moment is repeated with one more determined level (expected number at least $n^{0.6}$; first range split at $i=L/100$ because of new cross terms). The check found a false claim in the last range (fixed, at a cost $O(L)E[W]$) and three further open classes covered by the theorem (no loop at the hosted point), which the classifier rule had missed. Six-point counts: 291,253 absent, 521 present, 22 oscillating, 16 absent at almost all sizes only, 156 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

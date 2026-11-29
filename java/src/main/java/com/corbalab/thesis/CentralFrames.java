@@ -1092,6 +1092,40 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem 107: a point z with arrows to every point and from every point except s, where s has no
+   * loop, and points y, h, c with (I1)-(I3) of Theorem 64 for this s (h a host for y; among h, s, c
+   * only c -> s and the loop at s absent; y -> s and y -> c). The loop at y is arbitrary.
+   */
+  static boolean anchorSeedSource(boolean[][] e) {
+    int m = e.length;
+    if (m < 6) return false;
+    for (int z = 1; z < m; z++) {
+      boolean src = true;
+      for (int j = 0; j < m; j++) if (!e[z][j]) src = false;
+      if (!src) continue;
+      int s = -1, miss = 0;
+      for (int j = 1; j < m; j++) if (!e[j][z]) { miss++; s = j; }
+      if (miss != 1 || s == z || e[s][s]) continue;
+      // (I1)-(I3) with this s: points y, h, c (other than s, z)
+      for (int y = 1; y < m; y++) for (int h = 1; h < m; h++) for (int c = 1; c < m; c++) {
+        if (y == z || h == z || c == z || y == s || h == s || c == s || y == h || y == c || h == c) continue;
+        boolean host = !e[h][y];
+        for (int w = 1; w < m && host; w++) { if (!e[w][h]) host = false; if (w != y && !e[h][w]) host = false; }
+        if (!host) continue;
+        // among h, s, c the only absent arrows are c -> s and the loop at s
+        int[] hs = {h, s, c};
+        boolean ok = true;
+        for (int u : hs) for (int w : hs) {
+          boolean shouldBeAbsent = (u == c && w == s) || (u == s && w == s);
+          if (e[u][w] == shouldBeAbsent) ok = false;
+        }
+        if (ok && e[y][s] && e[y][c]) return true;
+      }
+    }
+    return false;
+  }
+
+  /**
    * Lemma 103 (p = 1/2): qualifying (frame, point) pairs, as (number of points, canonical code,
    * point): frame 5 point 2 (the seed), 215 point 3, 30191 point 4, 30639 its point without a loop,
    * 40699 point 3 and 46973 point 4 (the cluster Q of Theorem 79).
@@ -1539,7 +1573,7 @@ public class CentralFrames {
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
-    else if (sourceAdded(e)) st = Status.SOURCE;
+    else if (sourceAdded(e) || anchorSeedSource(e)) st = Status.SOURCE;
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;

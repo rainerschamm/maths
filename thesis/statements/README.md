@@ -167,3 +167,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 104 | Theorem | [Frame 16119775 is present](104-frame-16119775-present.md) | p = 1/2 | new after the renumbering |
 | 105 | Theorem and Corollary | [Tree frames](105-tree-frames.md) | p = 1/2 | new after the renumbering |
 | 106 | Theorem and Corollary | [Two leaves in one region, at the margin of the criterion](106-two-leaves-tie.md) | p = 1/2 | new after the renumbering |
+| 107 | Theorem and Corollary | [An anchor with a seed and a source](107-anchor-seed-source.md) | p = 1/2 | new after the renumbering |
