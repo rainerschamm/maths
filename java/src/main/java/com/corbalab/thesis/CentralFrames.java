@@ -1245,6 +1245,17 @@ public class CentralFrames {
     int[] anchor = new int[m];
     java.util.Arrays.fill(anchor, -1);
     if (crudelyBounded(e, small, forced, anchor, new boolean[m], 0)) return 4;
+    boolean[] largeCap = new boolean[m], joint = new boolean[m];     // Theorem 108
+    boolean jointOn = jointAllowed && JOINT_ON.get() && LEAVES.get();
+    if (jointOn) for (int u = 0; u < m; u++) if (small[u]) {
+      for (int a = 0; a < m; a++) if (!small[a] && !e[a][u]) largeCap[u] = true;
+    }
+    if (jointOn) for (int u = 0; u < m; u++) if (small[u]) for (int t = 0; t < m; t++) if (t != u && largeCap[t]) {
+      boolean missed = false;                          // some pattern of a large point in G* omits both t and u
+      for (int pat : patterns) if ((pat >> t & 1) == 0 && (pat >> u & 1) == 0) missed = true;
+      if (!missed) joint[u] = true;
+    }
+    LARGE_CAP.set(largeCap); JOINT.set(joint);
     if (sharplyBounded(e, small, forced)) return 5;
     return 0;
   }
@@ -1356,8 +1367,32 @@ public class CentralFrames {
 
   private static final int PAID = 0, LEAF = 1, PENDANT = 2;
 
-  /** For counts: switch off the gain from pins, or the capped leaves. */
-  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true;
+  /** For counts: switch off the gain from pins, the capped leaves of Theorem 90, tied or merged leaves, or Theorem 108. */
+  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true, jointAllowed = true;
+
+  /**
+   * Theorem 108, for the current set S (set by criterionRule): LARGE_CAP[u] if some large point has
+   * no arrow to u (so more than B' outside points miss P_u, and |P_u| < K); JOINT[u] if there is a
+   * small t != u with LARGE_CAP[t] such that no pattern of a large point of G* omits both t and u
+   * (then |P_u| exceeds any fixed J, and a paid u gains any fixed amount).
+   */
+  private static final ThreadLocal<boolean[]> LARGE_CAP = new ThreadLocal<>(), JOINT = new ThreadLocal<>();
+
+  /** Whether Theorem 108 is used in the current thread (see criterionWithoutJoint). */
+  private static final ThreadLocal<Boolean> JOINT_ON = ThreadLocal.withInitial(() -> true);
+
+  /** criterion(e, true) without the changes of Theorem 108 (thread-safe; for labelling). */
+  static boolean criterionWithoutJoint(boolean[][] e) {
+    JOINT_ON.set(false);
+    try {
+      return criterion(e, true);
+    } finally {
+      JOINT_ON.set(true);
+    }
+  }
+
+  /** The gain given to a jointly forced paid point: any fixed amount works; this exceeds every sum of costs. */
+  private static final double JOINT_GAIN = 1000;
 
   /** For analysis only (not thread-safe): the least value of costs minus gains seen since it was last reset. */
   static double sharpBest = Double.POSITIVE_INFINITY;
@@ -1494,7 +1529,7 @@ public class CentralFrames {
       double gain = 0, cost = 0;
       boolean lattice = false;                             // some cost is that of a capped or tied leaf
       double[] theta = new double[m];
-      int[] leaves = new int[m], capped = new int[m];
+      int[] leaves = new int[m], capped = new int[m], cappedLarge = new int[m];
       double[] selfCap = new double[m];                    // cost of an anchor whose single leaf is forced and tied: 2 - d
       boolean ok = true;
       for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
@@ -1502,12 +1537,15 @@ public class CentralFrames {
           if (g[u] < 2) { ok = false; break; }
           int pins = 0;                                    // forced points with an arrow to u
           if (pinsAllowed) for (int t = 0; t < m; t++) if (t != u && small[t] && forced[t] && e[t][u]) pins++;
-          gain += paidGain(g[u], pins);
+          boolean[] jt = JOINT.get();
+          gain += jt != null && jt[u] ? JOINT_GAIN : paidGain(g[u], pins);
         } else if (role[u] == LEAF) {
           leaves[anchor[u]]++;
           theta[anchor[u]] += Math.pow(0.5, g[u]);         // 1 if the leaf got no arrow
           boolean cap = false;                             // a forced leaf with a forced pendant is capped
           if (cappedAllowed && forced[u]) for (int w = 0; w < m; w++) if (small[w] && !inCore[w] && role[w] == PENDANT && anchor[w] == u && forced[w]) cap = true;
+          boolean[] lc = LARGE_CAP.get();
+          if (!cap && lc != null && lc[u]) { cap = true; cappedLarge[anchor[u]]++; }   // Theorem 108: a leaf capped by a large point
           if (cap) capped[anchor[u]]++;
           selfCap[anchor[u]] = tiedAllowed && forced[u] && g[u] + shared[u] >= 1 ? 2.0 - g[u] : Double.POSITIVE_INFINITY;
         }
@@ -1517,7 +1555,9 @@ public class CentralFrames {
         double c4 = Double.POSITIVE_INFINITY;                         // the costs that come from Lemma 89
         if (leaves[t] == 1 && capped[t] == 1) c4 = 2.0;               // log_{1/q} 4 at q = 1/2
         if (leaves[t] == 1) c4 = Math.min(c4, selfCap[t]);            // log_{1/q} 4 - d
-        if (c4 <= c && c4 < Double.POSITIVE_INFINITY) lattice = true;
+        // Theorem 92 accepts equality only for the costs of Lemma 89 that it states (not for Theorem 108)
+        boolean only108 = leaves[t] == 1 && cappedLarge[t] == 1 && !(selfCap[t] <= 2.0);
+        if (c4 <= c && c4 < Double.POSITIVE_INFINITY && !only108) lattice = true;
         c = Math.min(c, c4);
         if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
       }

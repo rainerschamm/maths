@@ -26,18 +26,18 @@ Frames are counted up to relabelling of the non-central points.
 | Frames with a central point and … | 2 other points | 3 other points | 4 other points | 5 other points |
 |---|---|---|---|---|
 | number of frames | 10 | 104 | 3044 | 291,968 |
-| **proved absent** | 7 | 92 | 2966 | 291,253 |
+| **proved absent** | 7 | 92 | 2966 | 291,258 |
 | **proved present** | 3 | 12 | 74 | 527 |
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 | 22 |
 | only "absent at almost all sizes" | 0 | 0 | 0 | 16 |
-| open | 0 | 0 | 0 | 150 |
-| minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,366 |
+| open | 0 | 0 | 0 | 145 |
+| minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,371 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
 - **Five points: complete on paper** (for $p=\tfrac12$): every one of the 3044 frames is absent, present or oscillating. The last proofs (statements 73 to 80) were written in a few days and checked only by a second AI session.
 - **Three categories, not two, even for $p=\tfrac12$.** A frame is *absent*, *present* or *oscillating* (no limiting probability). Four five-point frames are oscillating at $p=\tfrac12$: the probability of a partition tends to $0$ along a set of sizes of density $1$ and to $1$ along the remaining sizes ([Corollary 74](thesis/statements/074-oscillating-at-half.md)). So their formulae have no asymptotic probability on uniformly distributed finite frames. This is the newest result here and the one with the smallest margin. Frames 215 and 221 oscillate for some $p\ne\tfrac12$; [classification.md](thesis/classification.md) has the definitions and the ranges of $p$.
-- **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence. The independent axioms found so far are listed in [thesis/axioms.md](thesis/axioms.md): 1, 2, 22, 408 and 31,366 with 1 to 5 non-central points. Patterns among them are in [thesis/axiom-patterns.md](thesis/axiom-patterns.md); the main one is a theorem: **every frame that is not absent has a *sink***, a non-central point that every non-central point (itself included) has an arrow to ([Theorem 99](thesis/statements/099-frames-without-a-sink.md)). A second pattern, that joins of present frames are present, is proved for joins whose parts have partitions with clusters of about $\log n$ points ([Lemma 100](thesis/statements/100-join-lemma.md)), which settles three more six-point classes.
+- **Every size:** an infinite family of independent axioms (odd prime cycles), and general theorems for absence and for presence. The independent axioms found so far are listed in [thesis/axioms.md](thesis/axioms.md): 1, 2, 22, 408 and 31,371 with 1 to 5 non-central points. Patterns among them are in [thesis/axiom-patterns.md](thesis/axiom-patterns.md); the main one is a theorem: **every frame that is not absent has a *sink***, a non-central point that every non-central point (itself included) has an arrow to ([Theorem 99](thesis/statements/099-frames-without-a-sink.md)). A second pattern, that joins of present frames are present, is proved for joins whose parts have partitions with clusters of about $\log n$ points ([Lemma 100](thesis/statements/100-join-lemma.md)), which settles three more six-point classes.
 
 "Proved" means there is a written proof in this repository, unreviewed. The table is for $p=\tfrac12$. Two of the twelve four-point present frames are proved for a restricted range of $p$: frame 221 for $p<0.9313$, and frame 215 for $p<0.7485$. Both restrictions are real: for larger $p$ these frames have no limiting probability, and frame 215 is probably absent for $p>0.951$ (see below).
 
@@ -115,6 +115,7 @@ These are observations on small frames, not theorems.
 | **Seeds with several class points, next to an anchor** | A frame is present, for every $p$, if a point with a host is added to a frame in which all points have loops, each misses at most one other, and missed points miss nobody. Settles 61 six-point classes. | [Theorem 86](thesis/statements/086-anchored-in-stars.md) |
 | **A first-moment criterion** | A condition on the arrows of a frame, checked by a program, under which the frame is absent. For every way of calling some clusters small and the others large, either the division is impossible, or the number of ways to choose the small clusters is outweighed by the arrows that have to be absent: crudely, or with the count and the cost cancelling to leading order for clusters on cycles of absent arrows and a factor $1/n$ left from another cluster. This form does not depend on $p$; it holds for 286,025 of the 291,253 absent six-point classes, among them 101 that no other theorem settles, and for no frame known to be present. | [Theorem 88](thesis/statements/088-first-moment-criterion.md), [Lemma 87](thesis/statements/087-cycles-of-absent-arrows.md) |
 | **The criterion with leaves** | The same, with clusters that hang on a cycle of absent arrows by one arrow; these cost a power of $n$, which other clusters must outweigh. The comparison depends on $p$. For $p=\tfrac12$ it settles 217 further six-point classes, among them frames built on the chain of frame 221, which is itself present: a point with a host that is tied to two or three of the chain's clusters makes them absent. | [Theorem 90](thesis/statements/090-criterion-with-leaves.md), [Lemma 89](thesis/statements/089-capped-clusters-on-cycles.md) |
+| **Jointly forced clusters** | A large cluster has far more than $\log n$ points. If it sends no arrow into a small cluster, that cluster is capped below $\log_2 n$; and if no large cluster can take a point that misses two small clusters, a paid cluster among them cannot stay bounded and gains as much as needed. Two further roles in the criterion with leaves; settles five six-point classes, all new axioms. | [Theorem 108](thesis/statements/108-jointly-forced-clusters.md) |
 | **A chain with a hosted point** | Where the criterion with leaves gives a tie (the chains of frame 221 cost $n^{2}$, the hosted point gains $n^{-2}$), the powers of $\log n$ decide: the expected number of configurations is of order $(\log n)^{-3/2}$, and the frame is absent for $p=\tfrac12$. 14 six-point classes. In [Theorem 71](thesis/statements/071-almost-absent.md) the same kind of tie goes the other way and the frames oscillate. | [Theorem 91](thesis/statements/091-chain-with-hosted-point.md) |
 | **Equality in the criterion** | In general a tie gives absence at almost all sizes: the probability of a partition tends to $0$ outside a set of sizes of density $0$, where the lattice $\{n2^{-k}\}$ has a point near $2\log_2n$. The four oscillating five-point frames (Theorem 71) are ties of this kind. At the exceptional sizes three behaviours occur: oscillation between $0$ and $1$ (Theorem 73), absence (Theorem 91), and a probability that is bounded away from $0$ while the expected number of configurations stays below $1$ (next row). | [Theorem 92](thesis/statements/092-ties-almost-absent.md) |
 | **No limit, and probably no approach to $1$** | Six six-point frames: two clusters without arrows between them, a third hanging on one of them, and a hosted point tied to all three. The probability of a partition tends to $0$ at almost all sizes, and at infinitely many sizes it is at least a positive constant (a second moment at an expected number of order $1$). Numerically the expected number there tends to about $0.09$, so the probability would tend to about $0.08$, not to $1$; only the lower bound is proved. | [Theorem 93](thesis/statements/093-mutual-pair-with-anchor.md), [Corollary 94](thesis/statements/094-no-limit-below-one.md) |
@@ -185,7 +186,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 1. **Checking the five-point classification.** No five-point frame is open, but statements 73 to 80 are new, long, and unreviewed; several have exponents with small margins. They are the first thing to check.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
-3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 150 are open and 16 are settled only at almost all sizes. The first-moment criterion (Theorems [88](thesis/statements/088-first-moment-criterion.md), [90](thesis/statements/090-criterion-with-leaves.md), [91](thesis/statements/091-chain-with-hosted-point.md)) settled 332 classes and needs checking. Six classes have no limiting probability in a new way ([Corollary 94](thesis/statements/094-no-limit-below-one.md)): the probability is at least a positive constant at infinitely many sizes, and numerically it stays near $0.08$ there; an upper bound below $1$ is not proved. For 127 classes nothing is known.
+3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 145 are open and 16 are settled only at almost all sizes. The first-moment criterion (Theorems [88](thesis/statements/088-first-moment-criterion.md), [90](thesis/statements/090-criterion-with-leaves.md), [91](thesis/statements/091-chain-with-hosted-point.md), [108](thesis/statements/108-jointly-forced-clusters.md)) settled 337 classes and needs checking. Six classes have no limiting probability in a new way ([Corollary 94](thesis/statements/094-no-limit-below-one.md)): the probability is at least a positive constant at infinitely many sizes, and numerically it stays near $0.08$ there; an upper bound below $1$ is not proved. For 127 classes nothing is known.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.
 5. **The logic side** has only its first consequences drawn ([thesis/logic.md](thesis/logic.md)): the frames of $ML^{as}$ with a central point are exactly the frames that are not absent; with oscillating frames there are several "almost sure" logics, and validity at almost all sizes gives a strictly larger one; the conjectured axiomatisation is not finite (so Goranko's Conjecture 4.5 implies his Conjecture 4.8); a large decidable part of it, the formulae of the frames that satisfy Theorem 88, is unconditionally not finite; and if $ML^{as}$ were finitely axiomatisable, absence would be decidable. Kripke completeness, the conjecture itself and the recursive axiomatisability of $ML^{as}$ are untouched.
 6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
@@ -206,17 +207,17 @@ The axioms found so far, in the order of the classification and only those that 
 
 | Absent | Present | Oscillating | Absent at almost all sizes only | Open |
 |---|---|---|---|---|
-| 291,253 | 527 | 22 | 16 | 150 |
+| 291,258 | 527 | 22 | 16 | 145 |
 
-Of the 150 open classes, 17 have first-moment sums that fall like a power of $n$ at every position of $n$ (very probably absent, not proved), and five look like ties ([six-point-frames.md](thesis/six-point-frames.md)).
+Of the 145 open classes, 12 have first-moment sums that fall like a power of $n$ at every position of $n$ (very probably absent, not proved; five more of this kind are now proved absent by Theorem 108), and five look like ties ([six-point-frames.md](thesis/six-point-frames.md)).
 
-The irredundant axioms (minimal absent frames), 31,799 for up to five non-central points:
+The irredundant axioms (minimal absent frames), 31,804 for up to five non-central points:
 
 | Non-central points | 1 | 2 | 3 | 4 | 5 | Total |
 |---|---|---|---|---|---|---|
-| Axioms | 1 | 2 | 22 | 408 | 31,366 | 31,799 |
+| Axioms | 1 | 2 | 22 | 408 | 31,371 | 31,804 |
 
-Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more for every odd prime ([Corollary 16](thesis/statements/016-cycle-axioms.md)), and some of the 166 unsettled six-point classes may be further axioms. The five-point axioms by the statement that proves them:
+Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more for every odd prime ([Corollary 16](thesis/statements/016-cycle-axioms.md)), and some of the 161 unsettled six-point classes may be further axioms. The five-point axioms by the statement that proves them:
 
 | Statement | Axioms |
 |---|---|
@@ -228,6 +229,7 @@ Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more
 | [Theorems 66](thesis/statements/066-cut-off-piece.md) and [67](thesis/statements/067-cut-off-cluster.md) (cutoff) | 30 |
 | [Theorem 91](thesis/statements/091-chain-with-hosted-point.md) (tie) | 14 |
 | [Theorem 27](thesis/statements/027-critical-cycles.md) (cycle) | 4 |
+| [Theorem 108](thesis/statements/108-jointly-forced-clusters.md) (jointly forced) | 5 |
 | [Theorem 106](thesis/statements/106-two-leaves-tie.md) (tie) | 2 |
 
 [Theorem 99](thesis/statements/099-frames-without-a-sink.md) (no sink, so absent) explains about 85% of them.

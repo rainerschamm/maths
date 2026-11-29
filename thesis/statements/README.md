@@ -168,3 +168,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 105 | Theorem and Corollary | [Tree frames](105-tree-frames.md) | p = 1/2 | new after the renumbering |
 | 106 | Theorem and Corollary | [Two leaves in one region, at the margin of the criterion](106-two-leaves-tie.md) | p = 1/2 | new after the renumbering |
 | 107 | Theorem and Corollary | [An anchor with a seed and a source](107-anchor-seed-source.md) | p = 1/2 | new after the renumbering |
+| 108 | Theorem and Corollary | [The criterion with jointly forced clusters](108-jointly-forced-clusters.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |

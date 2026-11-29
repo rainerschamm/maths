@@ -26,9 +26,9 @@ and $N_i$ says which variables a $p_i$-point sees: $N_i=\big(p_i\to\Diamond p_0\
 
 | Non-central points | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Irredundant axioms | 1 | 2 | 22 | 408 | 31,366 |
+| Irredundant axioms | 1 | 2 | 22 | 408 | 31,371 |
 
-The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 166 classes are not settled; some of them may be further axioms.
+The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 161 classes are not settled; some of them may be further axioms.
 
 **Patterns.** [axiom-patterns.md](axiom-patterns.md) looks at the list for regularities. The main one is proved ([Theorem 99](statements/099-frames-without-a-sink.md)): a frame in which no non-central point receives arrows from all non-central points (itself included) is absent. That explains 85% of the axioms with five non-central points.
 
@@ -522,7 +522,7 @@ Twenty-two frames ([four-point-frames.md](four-point-frames.md) tells their stor
 
 ## Five non-central points
 
-31,366 frames, listed in [axioms-six-points.txt](axioms-six-points.txt) (one line per frame: code, absent arrows, classifier status, statement). By the statement that proves absence:
+31,371 frames, listed in [axioms-six-points.txt](axioms-six-points.txt) (one line per frame: code, absent arrows, classifier status, statement). By the statement that proves absence:
 
 | Proved by | Frames |
 |---|---|
@@ -536,8 +536,9 @@ Twenty-two frames ([four-point-frames.md](four-point-frames.md) tells their stor
 | [90](statements/090-criterion-with-leaves.md) (criterion with leaves) | 217 |
 | [91](statements/091-chain-with-hosted-point.md) (chain with hosted point) | 14 |
 | [106](statements/106-two-leaves-tie.md) (two leaves in one region) | 2 |
+| [108](statements/108-jointly-forced-clusters.md) (jointly forced clusters) | 5 |
 
-Of these, 263 are proved absent only for $p=\tfrac12$ (Theorems 66, 67, 90, 91 and 106; 233 of them by Theorems 90, 91 and 106, the newest and least checked statements of this work). For the other 31,103 the statement that proves absence holds for every $p$.
+Of these, 268 are proved absent only for $p=\tfrac12$ (Theorems 66, 67, 90, 91, 106 and 108; 238 of them by Theorems 90, 91, 106 and 108, the newest and least checked statements of this work). For the other 31,103 the statement that proves absence holds for every $p$.
 
 ## Reproducing
 
