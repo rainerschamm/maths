@@ -1023,7 +1023,10 @@ public class CentralFrames {
    * arrows. If i forced points have an arrow to it (pins), it gains the least value of
    * k (e - 1) + i log2(1 / (1 - 2^-k)) over k >= 1. A leaf with d arrows weakens its anchor by
    * 2^-d; an anchor weakened by theta < 1 in all costs log2(1 / (1 - theta)). An anchor with a
-   * single leaf that is capped (the leaf is forced and has a forced pendant) costs at most 2.
+   * single leaf that is capped (the leaf is forced and has a forced pendant) costs at most 2. An
+   * anchor with a single leaf that is tied (the leaf is forced, and it was given d >= 1 arrows or
+   * has an absent arrow to or from a paid point that was given to the paid point) costs at most
+   * 2 - d.
    * The costs must be less than the gains. Without leaves the condition does not depend on p
    * (the costs are 0 and every gain is at least 1); with leaves it is for p = 1/2.
    */
@@ -1046,7 +1049,7 @@ public class CentralFrames {
   private static final int PAID = 0, LEAF = 1, PENDANT = 2;
 
   /** For counts: switch off the gain from pins, or the capped leaves. */
-  static boolean pinsAllowed = true, cappedAllowed = true;
+  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true;
 
   /**
    * The gain of a paid point with e >= 2 given arrows and i pins, for p = 1/2: the least value of
@@ -1110,10 +1113,16 @@ public class CentralFrames {
     }
     for (int pick = 0; pick < (1 << choice.size()); pick++) {
       int[] g = got.clone();
-      for (int i = 0; i < choice.size(); i++) g[choice.get(i)[(pick >> i) & 1]]++;
+      int[] shared = new int[m];                           // arrows between a forced leaf and a paid point, given to the paid point
+      for (int i = 0; i < choice.size(); i++) {
+        int to = choice.get(i)[(pick >> i) & 1], other = choice.get(i)[1 - ((pick >> i) & 1)];
+        g[to]++;
+        if (role[to] == PAID && role[other] == LEAF && !inCore[other]) shared[other]++;
+      }
       double gain = 0, cost = 0;
       double[] theta = new double[m];
       int[] leaves = new int[m], capped = new int[m];
+      double[] selfCap = new double[m];                    // cost of an anchor whose single leaf is forced and tied: 2 - d
       boolean ok = true;
       for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
         if (role[u] == PAID) {
@@ -1127,11 +1136,13 @@ public class CentralFrames {
           boolean cap = false;                             // a forced leaf with a forced pendant is capped
           if (cappedAllowed && forced[u]) for (int w = 0; w < m; w++) if (small[w] && !inCore[w] && role[w] == PENDANT && anchor[w] == u && forced[w]) cap = true;
           if (cap) capped[anchor[u]]++;
+          selfCap[anchor[u]] = tiedAllowed && forced[u] && g[u] + shared[u] >= 1 ? 2.0 - g[u] : Double.POSITIVE_INFINITY;
         }
       }
       for (int t = 0; t < m && ok; t++) if (leaves[t] > 0) {
         double c = theta[t] < 1 - 1e-12 ? -Math.log(1 - theta[t]) / Math.log(2) : Double.POSITIVE_INFINITY;
         if (leaves[t] == 1 && capped[t] == 1) c = Math.min(c, 2.0);   // log_{1/q} 4 at q = 1/2
+        if (leaves[t] == 1) c = Math.min(c, selfCap[t]);              // log_{1/q} 4 - d
         if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
       }
       if (ok && cost - gain < -1e-9) return true;

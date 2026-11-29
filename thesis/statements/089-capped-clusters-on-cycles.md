@@ -1,8 +1,8 @@
-# Lemma 89: A cycle of absent arrows with a chain hanging on it
+# Lemma 89: A cycle of absent arrows with forced clusters hanging on it
 
 *New in November 2026 (after the renumbering; it had no earlier name). Range of $p$: every p. First needed for the six-point frames ([six-point-frames.md](../six-point-frames.md)). [Index and notation](README.md).*
 
-This is [Lemma 87](087-cycles-of-absent-arrows.md) for a cycle some of whose clusters carry, instead of their forcing $e^{-nq^{k}}$, a factor that comes from a chain of two further clusters ([Theorem 88](088-first-moment-criterion.md), section 6). Such a cluster is called *capped*.
+This is [Lemma 87](087-cycles-of-absent-arrows.md) for a cycle some of whose clusters carry, instead of their forcing $e^{-nq^{k}}$, a factor that comes from a chain of two further clusters ([Theorem 88](088-first-moment-criterion.md), section 6). Such a cluster is called *capped*. A second variant, a *tied* cluster, carries a factor that comes from one forced cluster hanging on it whose points are tied to further clusters.
 
 Write $\omega=\ln(1/q)$. Let $r\ge1$, $c_0>0$ and $c_2\ge1$ be fixed, $K=\lfloor L-\log_{1/q}L\rfloor$, and let $A$ be an integer with $0\le A\le c_0\log_{1/q}L$. Let $k^{*}$ be an integer with $K<k^{*}\le K+c_2$, and let $h$ be a function with
 
@@ -12,20 +12,26 @@ $$
 
 (Only these $u$ occur below, because the sizes are at least $K-A$.)
 
-Each index $i\in\{1,\dots,r\}$ is either *weighted*, with a fixed weight $\rho_i\in(0,1]$, or *capped*. For integers $k_1,\dots,k_r\ge1$ put $k_{r+1}=k_1$, $u_i=nq^{k_i}$ and
+For $0<\theta\le\tfrac12$ let
+
+$$
+h_\theta(u)=\sum_{k\ge K-A}\frac{(\theta u)^{k}}{k!} .
+$$
+
+Each index $i\in\{1,\dots,r\}$ is *weighted*, with a fixed weight $\rho_i\in(0,1]$, or *capped*, or *tied* with a number $\theta_i\in(0,\tfrac12]$ (which need not be fixed: it may depend on $n$). For integers $k_1,\dots,k_r\ge1$ put $k_{r+1}=k_1$, $u_i=nq^{k_i}$ and
 
 $$
 T(k_1,\dots,k_r)=\prod_{i=1}^{r}\frac{n^{k_i}}{k_i!}\,\phi_i(u_i)\cdot q^{\,k_1k_2+\dots+k_rk_{r+1}},\qquad
-\phi_i(u)=\begin{cases}e^{-\rho_iu}&i\text{ weighted}\\ e^{-u}h(u)&i\text{ capped.}\end{cases}
+\phi_i(u)=\begin{cases}e^{-\rho_iu}&i\text{ weighted}\\ e^{-u}h(u)&i\text{ capped}\\ e^{-u}h_{\theta_i}(u)&i\text{ tied.}\end{cases}
 $$
 
-**Lemma 89.** There are constants $C$ and $n_0$, depending on $q,r,c_0,c_2$ and the weights, such that for $n\ge n_0$
+**Lemma 89.** There are constants $C$ and $n_0$, depending on $q,r,c_0,c_2$ and the weights but not on the numbers $\theta_i$, such that for $n\ge n_0$
 
 $$
-\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^{C}\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^{K}.
+\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^{C}\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^{K}\ \prod_{i\text{ tied}}4^{K}\theta_i^{K-A}.
 $$
 
-So a capped cluster costs at most a factor $4^{K}\le n^{\log_{1/q}4}$; for $p=\tfrac12$ this is $n^{2}$.
+So a capped cluster costs at most a factor $4^{K}\le n^{\log_{1/q}4}$; for $p=\tfrac12$ this is $n^{2}$. A tied cluster costs the same, and returns the factor $\theta_i^{K-A}$.
 
 *Proof.* We follow the proof of Lemma 87 and use its notation: $\Lambda=nq^{K}\in[L,L/q)$, $\mu=\Lambda/K\in[1,2/q]$, $k_i=K+a_i$ with $a_i\ge-A$. As there,
 
@@ -33,7 +39,7 @@ $$
 T\le\prod_{i=1}^{r}\ \exp\!\Big(K(1+\ln\mu)+a_i\ln\mu-a_iK\omega+2\omega A|a_i|\Big)\ \phi_i(\Lambda q^{a_i}).
 $$
 
-(The first three terms come from $n^{k_i}/k_i!$ and from the part $rK^{2}+2K\sum a_i$ of the exponent of $q$; the term $2\omega A|a_i|$ bounds the part $\sum a_ia_{i+1}$.) For a weighted index the factor is $\rho_i^{-K}g_i(a_i)$ with the function $g_i$ of Lemma 87, and $\sum_{a\ge-A}g_i(a)\le L^{C}$. So it is enough to show, for a capped index, that
+(The first three terms come from $n^{k_i}/k_i!$ and from the part $rK^{2}+2K\sum a_i$ of the exponent of $q$; the term $2\omega A|a_i|$ bounds the part $\sum a_ia_{i+1}$.) For a weighted index the factor is $\rho_i^{-K}g_i(a_i)$ with the function $g_i$ of Lemma 87, and $\sum_{a\ge-A}g_i(a)\le L^{C}$. So it is enough to bound $\sum_{a\ge-A}G(a)$ for a capped and for a tied index. First, for a capped index we show that
 
 $$
 \sum_{a\ge-A}G(a)\le4^{K}L^{C},\qquad G(a)=\exp\!\Big(K(1+\ln\mu)+a\ln\mu-aK\omega+2\omega A|a|-u\Big)\,h(u),\quad u=\Lambda q^{a}.
@@ -73,11 +79,55 @@ $$
 G(a)\le4^{K}\,(2k^{*}+2)\,\exp\!\Big(c_2\big(2+\ln(2/q)+a_8\omega\big)+(\ln(2/q)+2\omega A)a_8\Big),
 $$
 
-in case A because $e^{K}\le4^{K}$. The last factor is at most a constant times $q^{-2Aa_8}\le L^{2c_0a_8}$, and $2k^{*}+2\le3L$. **Q.E.D.**
+in case A because $e^{K}\le4^{K}$. The last factor is at most a constant times $q^{-2Aa_8}\le L^{2c_0a_8}$, and $2k^{*}+2\le3L$. This settles the capped indices.
+
+*A tied index.* Let $0<\theta\le\tfrac12$, $s=1/\theta\ge2$, $K_1=K-A$, and now
+
+$$
+G(a)=\exp\!\Big(K(1+\ln x)+a\ln\mu+2\omega A|a|-u\Big)\,h_\theta(u),\qquad u=Kx,\ x=\mu q^{a}.
+$$
+
+We show $\sum_{a\ge-A}G(a)\le4^{K}\theta^{K_1}L^{C}$ with $C$ not depending on $\theta$. Two bounds for $h_\theta$: always $h_\theta(u)\le e^{\theta u}$; and if $\theta u\le K_1$, then $h_\theta(u)\le(e\theta u/K_1)^{K_1}$, because for $z\le K_1$, $\sum_{k\ge K_1}z^{k}/k!\le\sum_{k\ge0}(z^{k}/k!)(K_1/z)^{k-K_1}=(ez/K_1)^{K_1}$.
+
+*Case 1: $\theta u\le K_1$.* Then
+
+$$
+\ln h_\theta(u)\le K_1\ln\theta+K_1\Big(1+\ln x+\ln\frac K{K_1}\Big)\le K_1\ln\theta+K(1+\ln x)+A\,|1+\ln x|+A,
+$$
+
+using $K_1\ln(K/K_1)\le A$. With $|1+\ln x|\le1+\ln(2/q)+|a|\omega$,
+
+$$
+G(a)\le\theta^{K_1}\exp\!\Big(K\Phi_1(x)+A\big(2+\ln(2/q)\big)+(\ln\mu+3\omega A)|a|\Big).
+$$
+
+As for the capped index: $\Phi_1\le2\ln2$; for $a\le-a_7$, $\Phi_1(x)\le-\tfrac12|a|\omega$; and for $a\ge a_9=\lceil(2+2\ln(2/q))/\omega\rceil$, $\Phi_1(x)\le2+2\ln(2/q)-2a\omega\le-a\omega$. So the terms of case 1 add up to at most $\theta^{K_1}4^{K}L^{C}$.
+
+*Case 2: $\theta u>K_1$,* that is $x>x_0:=sK_1/K=s(1-A/K)$; note $x_0\ge1.9$. Here $e^{-u}h_\theta(u)\le e^{-(1-\theta)u}$, so with $f(x)=1+\ln x-(1-\theta)x$,
+
+$$
+G(a)\le\exp\!\Big(Kf(x)+(\ln\mu+2\omega A)|a|\Big).
+$$
+
+We compare $f$ with $2\ln2+\ln\theta=2\ln2-\ln s$. The function $f$ increases up to $x=1/(1-\theta)=s/(s-1)\le2$ and decreases after it.
+
+- If $s/(s-1)\le x_0$: for $x\ge x_0$, $f(x)\le f(x_0)\le1+\ln s-(s-1)(1-A/K)=\Phi_1(s)-\ln s+(s-1)A/K$. So $f(x)-(2\ln2-\ln s)\le(s-1)A/K-(2\ln2-\Phi_1(s))$. For $s\le16$ this is at most $15A/K$. For $s>16$, $2\ln2-\Phi_1(s)\ge s/2$, and the difference is at most $-s/4$.
+- If $s/(s-1)>x_0$: then $(s-1)(1-A/K)<1$, so $s<2+2A/K$; and $f(x)\le f(s/(s-1))=\ln\frac s{s-1}\le\ln2$, while $2\ln2-\ln s\ge\ln2-A/K$. So $f(x)-(2\ln2-\ln s)\le A/K$.
+
+So in all cases $Kf(x)\le K(2\ln2+\ln\theta)+15A$, and for $s>16$ even $Kf(x)\le K(2\ln2+\ln\theta)-Ks/4$. Moreover, for $x\ge x_1:=\max(x_0,4)$ we have $f'\le\tfrac14-\tfrac12$, so $f(x)\le f(x_1)-\tfrac14(x-x_1)$.
+
+It remains to absorb $(\ln\mu+2\omega A)|a|$. In case 2, $x>1$ gives $a\le a_6$, and $|a|\le a_6+\log_{1/q}x$, so this term is at most $c_3(A+1)(1+\ln x)$ for a constant $c_3$, and $\ln x\le\ln x_1+(x-x_1)^{+}$. The part $c_3(A+1)(x-x_1)^{+}$ is at most $\tfrac18K(x-x_1)^{+}$. The part $c_3(A+1)(1+\ln x_1)\le c_3(A+1)(1+\ln(4s))$ is at most a constant times $A+1$ for $s\le16$, and at most $Ks/8$ for $s>16$. Hence, with $\theta^{K}\le\theta^{K_1}$,
+
+$$
+G(a)\le4^{K}\theta^{K_1}\exp\!\Big(c_4(A+1)-\tfrac18K(x-x_1)^{+}\Big).
+$$
+
+The values $x=\mu q^{a}$ of case 2 grow by the factor $1/q$ from one $a$ to the next. So at most $\log_{1/q}(5/1.9)+2$ of them lie below $x_1+1$, and the others contribute less than $1$ in all. The terms of case 2 add up to at most $4^{K}\theta^{K_1}L^{C}$. **Q.E.D.**
 
 **Remarks.**
 
 - *Where $h$ comes from.* In Theorem 88 a cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and a third forced cluster $P_w$ hangs on $P_\ell$. Summing over the sizes of $P_w$ cancels the forcing of $P_\ell$, but $P_w$ needs about $L$ points, which are found among the $nq^{|P_\ell|}$ points that $P_\ell$ misses; so $P_\ell$ cannot have many more than $K$ points ($k^{*}$ is that limit). Summing over the sizes of $P_\ell$ up to $k^{*}$ gives $h(u)\approx\sum_{k\le k^{*}}u^{k}/k!$ with $u=nq^{|P_t|}$: all of $e^{u}$ if $u\le k^{*}$, and only its part up to $k^{*}$ otherwise.
 - *The exponent $\Phi_1$.* The cost $e^{K\Phi_1(x)}$ with $\Phi_1(x)=2+2\ln x-x$ is the expected number of chains: it is the first exponent of [Theorem 52](052-type-e.md). It is largest, $4^{K}$, when $nq^{|P_t|}=2K$. Frame 221 is this chain alone, and it is present.
-- *Lemma 87 is the case without capped indices.*
-- *Checked by a second AI session, not reviewed by a person.* It recomputed the proof and evaluated the sum for the chain numerically ($q=\tfrac12$, $n=2^{12}$ to $2^{40}$): it stays below $2^{-5.9}\,n^{2}/L^{2}$, and grows on average like $n^{1.5}$ to $n^{2}$ depending on the position of $n$.
+- *Where $h_\theta$ comes from.* In Theorem 88 a forced cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and each point of $P_\ell$ must in addition have no arrows to or from certain other clusters, which has probability at most $\theta$ for each point. Then $h_\theta(u)$, $u=nq^{|P_t|}$, bounds the sum over the sizes of $P_\ell$, which are at least $K-A$ because $P_\ell$ is forced. If $P_t$ is small, $P_\ell$ can be large and $h_\theta\approx e^{\theta u}$ uses up only the fraction $\theta$ of the forcing of $P_t$. If $P_t$ is large, the at least $K-A$ points of $P_\ell$ must be found among the about $u$ points that $P_t$ misses, each at the price $\theta$: that is the factor $\theta^{K-A}$. In both regimes the count of the configurations is at most $4^{K}\theta^{K-A}$, as for a chain.
+- *Lemma 87 is the case without capped and tied indices.*
+- *Checked by a second AI session, not reviewed by a person* (the tied indices in a later session than the rest; that session also found the sum with tied indices to stay below $4^{K}\theta^{K-A}$ numerically for $\theta$ from $\tfrac12$ down to $2^{-L^{2}}$, and pointed out that the restriction $\theta\le\tfrac12$ cannot be dropped). It recomputed the proof and evaluated the sum for the chain numerically ($q=\tfrac12$, $n=2^{12}$ to $2^{40}$): it stays below $2^{-5.9}\,n^{2}/L^{2}$, and grows on average like $n^{1.5}$ to $n^{2}$ depending on the position of $n$.

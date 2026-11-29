@@ -84,6 +84,8 @@
 
     Six-point counts: 291,205 absent, 494 present, 16 oscillating, 16 with Theorem 71 only, 237 open. Of the 286 classes, 101 need no leaves (every $p$). 57 unsettled classes still have a falling first-moment value, mostly a slow one.
 
+42. The 57 classes with a falling value. A census showed two kinds besides exact ties. (a) A forced cluster hanging on a cycle whose absent arrows to the paid cluster had to be divided between the two, with neither division working. They need not be divided: the leaf's own size (it is forced) limits the count as for a chain, and the same arrows still count for the paid cluster (*tied* leaves; [Lemma 89](thesis/statements/089-capped-clusters-on-cycles.md) extended, uniformly in the price $\theta$ per point of the leaf). This settled 20 classes: 306 by Theorem 88 in all, 217 open. (b) Two clusters that are forced only jointly. A rule for the crude part (one of them has half the size) was written and tested; it settled three classes and was taken out again. Left with a falling value: 43, about half of them exact ties between a chain (cost $n^{2}$) and a gain of $2$.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
