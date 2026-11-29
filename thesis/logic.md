@@ -22,9 +22,9 @@ So the classification of frames as absent or not is a description of the finite 
 | 2 | 10 | 3 | 7 | 0 |
 | 3 | 104 | 12 | 92 | 0 |
 | 4 | 3,044 | 78 | 2,966 | 0 |
-| 5 | 291,968 | 521 | 291,251 | 196 |
+| 5 | 291,968 | 524 | 291,251 | 193 |
 
-($p=\tfrac12$. The 78 are 74 present and 4 oscillating frames; the 521 are 494 present, 22 oscillating and 5 that are known only to be not absent.)
+($p=\tfrac12$. The 78 are 74 present and 4 oscillating frames; the 524 are 497 present, 22 oscillating and 5 that are known only to be not absent.)
 
 ## 2. Not one almost sure logic, but several
 

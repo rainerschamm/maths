@@ -399,10 +399,11 @@ class CentralFramesTest {
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(217, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
         assertEquals(14, c.get(CentralFrames.Status.TIE));          // Theorem 91: p = 1/2
-        assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
+        assertEquals(497, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101)
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(185, c.get(CentralFrames.Status.OPEN));
+        assertEquals(182, c.get(CentralFrames.Status.OPEN));
+        assertEquals(3, c.get(CentralFrames.Status.JOIN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
             boolean[][] e = CentralFrames.frame(6, en.getKey());
@@ -417,7 +418,7 @@ class CentralFramesTest {
                     || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
                     || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e)
                     || CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e)
-                    || CentralFrames.anchoredInStar(e);
+                    || CentralFrames.anchoredInStar(e) || CentralFrames.joinPresent(e);
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
             assertFalse(pres && CentralFrames.criterionWithTies(e), "code " + en.getKey());   // Theorem 92

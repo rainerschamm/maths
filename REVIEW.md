@@ -13,7 +13,7 @@ For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* i
 | 2 | 10 | 7 | 3 | 0 | 0 |
 | 3 | 104 | 92 | 12 | 0 | 0 |
 | 4 | 3,044 | 2,966 | 74 | 4 | 0 |
-| 5 | 291,968 | 291,251 | 494 | 22 | 201 (16 of them absent at almost all sizes) |
+| 5 | 291,968 | 291,251 | 497 | 22 | 198 (16 of them absent at almost all sizes) |
 
 The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
 
@@ -76,6 +76,10 @@ Only section 6 differs from Theorem 88, but it has five kinds of bookkeeping (le
 ### Fourth: group D (second moments for single frames)
 
 These decide the last frames with three and four non-central points. They are long, each has its own sizes and constants, and several have margins of a few hundredths in an exponent ([Theorem 77](thesis/statements/077-frame-30191-present.md) lists its margins in its last remarks). Their conclusions take effect only for sizes far beyond anything that can be computed, so no numerical experiment supports the limit; the scripts ([frame215_expected.py](thesis/scripts/frame215_expected.py), [frame30191_expected.py](thesis/scripts/frame30191_expected.py), [mutual_pair_frames.py](thesis/scripts/mutual_pair_frames.py), [lemma78_check.py](thesis/scripts/lemma78_check.py)) check the exact expected numbers and the combinatorial lemmas. If one of these proofs fails, one frame (and the classes that map onto it or contain it with complete points) moves from "present" to "open"; nothing else depends on them.
+
+### Also: joins
+
+[Lemma 100](thesis/statements/100-join-lemma.md) (joins of present frames, via Harris's inequality) and [Lemma 101/Theorem 101](thesis/statements/101-three-joins-present.md) are short and self-contained; the point to check is the claim that every condition tying the two parts together asks for arrows to be present (step 2 of Lemma 100).
 
 ### Fifth: group E (constructions)
 

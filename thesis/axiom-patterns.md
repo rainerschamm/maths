@@ -29,12 +29,14 @@ If the absent graph is disconnected, with components $X_1,\dots,X_r$, then every
 |---|---|---|
 | some part absent | absent | 2, 15, 211, 6,490 |
 | all parts present | present | 1, 3, 15, 89 |
-| all parts present | **open** | 0, 0, 0, **3** |
+| all parts present | open before Theorem 101, now present | 0, 0, 0, 3 |
 | oscillating and present | oscillating | 0, 0, 0, 4 |
 
 **Conjecture (joins).** A join of present frames is present.
 
-It would explain why no axiom frame has a disconnected absent graph (this holds for all 31,797 axiom frames with up to five non-central points). It predicts that the three open six-point classes 16121789, 16121823 and 16244669 are present. In each of them one part is a frame with two non-central points, one of which has a host (codes 5 and 11, both anchor frames), and the other is frame 215 (in 16121789 and 16121823) or frame 221 (in 16244669), with three non-central points. The prediction is for $p=\tfrac12$ (frame 215 is proved present only for $p<0.7485$). A proof is not immediate: anchor constructions put a single point in a cluster, and joining forces every point of the other part's clusters to send an arrow to that single point, which costs a factor $p$ per point.
+**What is proved** ([Lemma 100](statements/100-join-lemma.md), [Lemma 101](statements/101-three-joins-present.md)). The join of two present frames is present if one part has *plentiful small partitions* (a count of partitions with polylogarithmic clusters that is concentrated, as in every second-moment proof) and the other has *partitions that avoid any given small set of points*. The proof uses Harris's inequality: the conditions that tie the two parts together are all of the form "these arrows are present". This covers the frames proved present by a second moment over small configurations (215, 46973, 40699) and frames 5, 11 and 221, and it proves the three predictions below ([Theorem 101](statements/101-three-joins-present.md)). What it does not cover is a part that is present only through the anchor construction, with a single-point cluster and a host cluster of about $n/2$ points; that is the remaining gap.
+
+It would explain why no axiom frame has a disconnected absent graph (this holds for all 31,797 axiom frames with up to five non-central points). It predicted that the three open six-point classes 16121789, 16121823 and 16244669 are present, and this is now proved (Theorem 101). In each of them one part is a frame with two non-central points, one of which has a host (codes 5 and 11, both anchor frames), and the other is frame 215 (in 16121789 and 16121823) or frame 221 (in 16244669), with three non-central points. The prediction is for $p=\tfrac12$ (frame 215 is proved present only for $p<0.7485$). Their anchor parts are not joined through the anchor construction (a single-point cluster would have to receive arrows from every point of the other part's clusters, at a cost $p$ per point) but through seed partitions with clusters of about $\log n$ points, which frames 5 and 11 also have.
 
 ## 3. Observation: converses
 

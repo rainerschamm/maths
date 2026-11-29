@@ -46,6 +46,9 @@ import java.util.TreeMap;
  *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
  *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
+ *   <li>JOIN: present by Lemma 100 and Lemma 101 (p = 1/2): the absent graph has two components, one
+ *       part satisfies condition (X) (frames 5, 215, 46973, 40699) and the other condition (Y)
+ *       (frames 5, 11, 215, 221, 46973, 40699).
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
  *   <li>MOMENT: present by a second-moment theorem: frame 215 and the frames obtained from it by
@@ -81,10 +84,10 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, JOIN, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
-      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
+      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != JOIN
           && this != OSCILLATING && this != ALMOST_ABSENT && this != OPEN;
     }
   }
@@ -992,6 +995,43 @@ public class CentralFrames {
     return false;
   }
 
+  /** Frames that satisfy (X), resp. (Y), of Lemma 100 at p = 1/2, as (number of points, canonical code). */
+  private static final long[] JOIN_X = {3L << 32 | 5, 4L << 32 | 215, 5L << 32 | 46973, 5L << 32 | 40699};
+  private static final long[] JOIN_Y = {3L << 32 | 5, 3L << 32 | 11, 4L << 32 | 215, 4L << 32 | 221, 5L << 32 | 46973, 5L << 32 | 40699};
+
+  /**
+   * Lemma 100 with Lemmas 100 (a) and 101 (p = 1/2): the absent graph (absent arrows between distinct
+   * non-central points) has exactly two components, and the two parts (the central point with the
+   * points of one component) are frames from JOIN_X and JOIN_Y respectively.
+   */
+  static boolean joinPresent(boolean[][] e) {
+    int m = e.length;
+    int[] comp = new int[m];
+    java.util.Arrays.fill(comp, -1);
+    int nc = 0;
+    for (int s0 = 1; s0 < m; s0++) if (comp[s0] < 0) {
+      java.util.ArrayDeque<Integer> st = new java.util.ArrayDeque<>();
+      st.push(s0); comp[s0] = nc;
+      while (!st.isEmpty()) { int x = st.pop(); for (int y = 1; y < m; y++) if (comp[y] < 0 && y != x && (!e[x][y] || !e[y][x])) { comp[y] = nc; st.push(y); } }
+      nc++;
+    }
+    if (nc != 2) return false;
+    long[] part = new long[2];
+    for (int c = 0; c < 2; c++) {
+      List<Integer> pts = new ArrayList<>();
+      pts.add(0);
+      for (int i = 1; i < m; i++) if (comp[i] == c) pts.add(i);
+      int k = pts.size();
+      if (k > 6) return false;
+      boolean[][] g = new boolean[k][k];
+      for (int i = 0; i < k; i++) for (int j = 0; j < k; j++) g[i][j] = e[pts.get(i)][pts.get(j)];
+      part[c] = (long) k << 32 | canonical(k, encode(g));
+    }
+    return (contains(JOIN_X, part[0]) && contains(JOIN_Y, part[1])) || (contains(JOIN_X, part[1]) && contains(JOIN_Y, part[0]));
+  }
+
+  private static boolean contains(long[] a, long x) { for (long y : a) if (y == x) return true; return false; }
+
   /** The forced points of the set S (Theorem 88), or null if S is excluded. */
   static boolean[] forcedPoints(boolean[][] e, int mask) {
     int m = e.length;
@@ -1389,6 +1429,7 @@ public class CentralFrames {
     else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
+    else if (joinPresent(e)) st = Status.JOIN;
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
