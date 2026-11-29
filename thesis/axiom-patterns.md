@@ -55,7 +55,29 @@ The **converse** of a frame reverses all arrows. Being absent is not closed unde
 
 A remark on the asymmetry: a source can be collapsed into the central point (an onto p-morphism), a sink cannot. That is why "no sink" forces absence and "no source" does not.
 
-## 4. Smaller observations
+## 4. The axioms with a sink: hosts are the frontier
+
+By Theorem 102, in an axiom frame every initial strong component of the absent graph is a single sink. So the 10, 124 and 4,603 axiom frames with a sink (three, four and five non-central points) have sinks "on top". Inspecting them:
+
+- **Every host is a sink** (proved, trivially: a host $h$ for $y$ receives arrows from all non-central points and has a loop). So the frames with a host are among those with a sink.
+- **No axiom frame has a complete point** (a sink that also sends arrows to everything): 0 of 4,737. A complete point can be collapsed into the central point, so an axiom frame with one would be absent although the frame without it is not. That this never happens is the special case of the join conjecture in which one part is the complete two-point frame $C_1$; [Lemma 100](statements/100-join-lemma.md) proves it whenever the rest satisfies (X) or (Y), because $C_1$ satisfies both (remark there).
+
+Splitting all axiom frames by whether they have a host and by the number $f$ of absent arrows among the $k$ non-central points:
+
+| | $k=2$ | $k=3$ | $k=4$ | $k=5$ | explained by |
+|---|---|---|---|---|---|
+| no host, $f\ge k+1$ | 1 | 18 | 361 | 29,836 | the sparse-frame theorem ([Theorem 17](statements/017-sparse-frames.md)) |
+| no host, $f=k$ | 1 ($K_9$) | 2 | 5 | 4 | critical cycles ([Theorem 27](statements/027-critical-cycles.md)), $K_9$, and frame 29951 ([Theorem 76](statements/076-class-feeding-two-clusters.md)) |
+| no host, $f<k$ | 0 | 0 | 0 | 0 | |
+| with a host | 0 | 2 | 42 | 1,524 | merged hosts, cut-offs, Theorems 88 to 91, the sparse-subset theorem |
+
+(With one non-central point, $K_2$ has no host and $f=k=1$.) So **95% of the axioms with five non-central points are host-free sparse frames**, explained by one theorem, and the rest have a host. All the specialised absence theorems of this work are about frames with a host. Deleting the hosted point from an axiom frame with a host gives an absent frame in 1,210 of the 1,524 cases, a present one in 312, and (for two different hosted points) both in 2; no further pattern was found there.
+
+**The open classes split the same way.** Of the 182 open six-point classes, 160 have a host. The other 22 are host-free with $f=k$ (21 of them) or $f=k-1$ (1): the *critical* regime, where the sparse-frame theorem just fails and the probability of a partition, when it tends to $0$, does so only like a power of $\log n$ (as for the critical cycles).
+
+**Observed, not proved:** a host-free frame with fewer than $k$ absent arrows is never an axiom frame (it has a kernel, maps onto a smaller absent frame, or is present; one six-point class is open).
+
+## 5. Smaller observations
 
 - **Twins are rare.** Two non-central points with the same arrows to and from every point other than the two (loops and the arrows between them not compared) occur in 12% of the axiom frames with four non-central points, against 40% of the other absent frames and 42% of the present ones.
 - **No proper images at all.** Some axiom frames have no proper p-morphic image except the single reflexive point (4 of 22, 64 of 408, 4,296 of 31,364). (The cycle frames are not among them: every $C_r$ maps onto the complete two-point frame $C_1$.)

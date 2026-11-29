@@ -115,6 +115,8 @@
 
 54. The converse observation. The converse of a frame has a sink exactly when the frame has a source, so by Theorem 99 the converse of any frame without a source is absent; that covers 31,043 of the 31,364 six-point axiom frames. [Theorem 102](thesis/statements/102-initial-components.md) strengthens Theorem 99 (it suffices that one initial strong component of the absent graph is not a single sink) and covers 62 more. For the remaining 259 (and 14, 2 at smaller sizes) the converses are absent by assorted theorems, without a common reason found. Theorem 102 settles 256,865 six-point classes uniformly, against 248,436 for Theorem 99.
 
+55. The axiom frames with a sink. Every host is a sink, and splitting all axiom frames by host and by the number $f$ of absent arrows gives a clean picture ([axiom-patterns.md](thesis/axiom-patterns.md), section 4): with five non-central points, 29,836 axioms (95%) are host-free with $f\ge k+1$ and explained by the sparse-frame theorem alone; 4 are host-free critical cycles with $f=k$; the other 1,524 have a host, and all specialised absence theorems of this work are about them. No axiom frame has a complete point; Lemma 100 now shows that adding a complete point preserves presence for frames that satisfy its conditions. Of the 182 open classes, 160 have a host and 22 are host-free in the critical regime $f=k$ (or $k-1$).
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
