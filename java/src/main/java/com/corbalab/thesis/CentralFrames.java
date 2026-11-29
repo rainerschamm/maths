@@ -42,6 +42,9 @@ import java.util.TreeMap;
  *   <li>LEAVES: absent by Theorem 90 (for p = 1/2), the same criterion in which a cluster may hang
  *       on a cycle of absent arrows by a single arrow (leaves, pins, capped and tied leaves;
  *       Lemma 89).
+ *   <li>TIE: absent by Theorem 91 (for p = 1/2): the criterion of Theorem 90 fails for one set only,
+ *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
+ *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
@@ -75,7 +78,7 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
       return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
@@ -927,6 +930,75 @@ public class CentralFrames {
     }
   }
 
+  /**
+   * Theorem 91 (p = 1/2): the criterion of Theorem 90 fails for exactly one set S0, and S0 is a
+   * tie of the following kind. Its forced points are s, c, b: s has no loop; exactly one arrow
+   * between c and s is absent; exactly one arrow between c and b is absent; all other arrows among
+   * s, c, b are present. The fourth point y of S0 is not forced, and at least two of s, c, b have
+   * no arrow to y.
+   */
+  static boolean chainTie(boolean[][] e) {
+    int m = e.length, s0 = -1;
+    for (int mask = 0; mask < (1 << m) - 1; mask++) if (criterionRule(e, mask) == 0) { if (s0 >= 0) return false; s0 = mask; }
+    if (s0 < 0 || Integer.bitCount(s0) != 4) return false;
+    boolean[] forced = forcedPoints(e, s0);
+    if (forced == null) return false;
+    List<Integer> r = new ArrayList<>();
+    int y = -1;
+    for (int t = 0; t < m; t++) if ((s0 >> t & 1) != 0) { if (forced[t]) r.add(t); else y = t; }
+    if (r.size() != 3 || y < 0) return false;
+    int[][] perms = {{0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}};
+    for (int[] pm : perms) {
+      int ps = r.get(pm[0]), pc = r.get(pm[1]), pb = r.get(pm[2]);
+      if (e[ps][ps] || !e[pc][pc] || !e[pb][pb]) continue;
+      if ((e[pc][ps] ? 0 : 1) + (e[ps][pc] ? 0 : 1) != 1) continue;
+      if ((e[pc][pb] ? 0 : 1) + (e[pb][pc] ? 0 : 1) != 1) continue;
+      if (!e[ps][pb] || !e[pb][ps]) continue;
+      int absent = (e[ps][y] ? 0 : 1) + (e[pc][y] ? 0 : 1) + (e[pb][y] ? 0 : 1);
+      if (absent >= 2) return true;
+    }
+    return false;
+  }
+
+  /** The forced points of the set S (Theorem 88), or null if S is excluded. */
+  static boolean[] forcedPoints(boolean[][] e, int mask) {
+    int m = e.length;
+    boolean[] small = new boolean[m];
+    for (int i = 0; i < m; i++) small[i] = (mask >> i & 1) != 0;
+    for (int a = 0; a < m; a++) for (int b = 0; b < m; b++) if (!small[a] && !small[b] && !e[a][b]) return null;
+    java.util.Set<Integer> patterns = new java.util.HashSet<>();
+    for (int a = 0; a < m; a++) if (!small[a]) {
+      int pat = 0;
+      boolean reached = true;
+      for (int t = 0; t < m; t++) if (small[t]) { if (e[a][t]) pat |= 1 << t; if (!e[t][a]) reached = false; }
+      if (reached) patterns.add(pat);
+    }
+    if (!patterns.contains(mask)) return null;
+    boolean[] forced = new boolean[m];
+    for (int t = 0; t < m; t++) if (small[t] && !patterns.contains(mask & ~(1 << t))) {
+      forced[t] = true;
+      for (int a = 0; a < m; a++) if (!small[a] && (!e[a][t] || !e[t][a])) return null;
+    }
+    return forced;
+  }
+
+  /** Whether equality is accepted in (S) when a cost comes from a capped or tied leaf (Theorem 92). */
+  private static final ThreadLocal<Boolean> TIES = ThreadLocal.withInitial(() -> false);
+
+  /**
+   * Theorem 92 (p = 1/2): every set S is excluded, crudely bounded, or sharply bounded with leaves
+   * where the costs may equal the gains if one of the costs is that of a capped or tied leaf. Then
+   * the probability of a partition tends to 0 along all sizes outside a set of density 0.
+   */
+  static boolean criterionWithTies(boolean[][] e) {
+    TIES.set(true);
+    try {
+      return criterion(e, true);
+    } finally {
+      TIES.set(false);
+    }
+  }
+
   /** Whether the sharp part may use leaves (Theorem 90) in the current thread. */
   private static final ThreadLocal<Boolean> LEAVES = ThreadLocal.withInitial(() -> true);
 
@@ -1069,6 +1141,9 @@ public class CentralFrames {
   /** For counts: switch off the gain from pins, or the capped leaves. */
   static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true;
 
+  /** For analysis only (not thread-safe): the least value of costs minus gains seen since it was last reset. */
+  static double sharpBest = Double.POSITIVE_INFINITY;
+
   /**
    * The gain of a paid point with e >= 2 given arrows and i pins, for p = 1/2: the least value of
    * k (e - 1) + i log2(1 / (1 - 2^-k)) over k >= 1 (k is the number of points of its cluster).
@@ -1135,6 +1210,7 @@ public class CentralFrames {
         if (role[to] == PAID && role[other] == LEAF && !inCore[other]) shared[other]++;
       }
       double gain = 0, cost = 0;
+      boolean lattice = false;                             // some cost is that of a capped or tied leaf
       double[] theta = new double[m];
       int[] leaves = new int[m], capped = new int[m];
       double[] selfCap = new double[m];                    // cost of an anchor whose single leaf is forced and tied: 2 - d
@@ -1156,11 +1232,16 @@ public class CentralFrames {
       }
       for (int t = 0; t < m && ok; t++) if (leaves[t] > 0) {
         double c = theta[t] < 1 - 1e-12 ? -Math.log(1 - theta[t]) / Math.log(2) : Double.POSITIVE_INFINITY;
-        if (leaves[t] == 1 && capped[t] == 1) c = Math.min(c, 2.0);   // log_{1/q} 4 at q = 1/2
-        if (leaves[t] == 1) c = Math.min(c, selfCap[t]);              // log_{1/q} 4 - d
+        double c4 = Double.POSITIVE_INFINITY;                         // the costs that come from Lemma 89
+        if (leaves[t] == 1 && capped[t] == 1) c4 = 2.0;               // log_{1/q} 4 at q = 1/2
+        if (leaves[t] == 1) c4 = Math.min(c4, selfCap[t]);            // log_{1/q} 4 - d
+        if (c4 <= c && c4 < Double.POSITIVE_INFINITY) lattice = true;
+        c = Math.min(c, c4);
         if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
       }
+      if (ok && cost - gain < sharpBest) sharpBest = cost - gain;
       if (ok && cost - gain < -1e-9) return true;
+      if (ok && TIES.get() && lattice && cost - gain < 1e-9) return true;   // Theorem 92: equality
     }
     return false;
   }
@@ -1202,6 +1283,7 @@ public class CentralFrames {
     else if (cutOff(e) > 0) st = Status.CUTOFF;
     else if (criterion(e, false)) st = Status.CRITERION;
     else if (criterion(e, true)) st = Status.LEAVES;
+    else if (chainTie(e)) st = Status.TIE;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;
@@ -1211,7 +1293,7 @@ public class CentralFrames {
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (oscillating(e)) st = Status.OSCILLATING;
-    else if (almostAbsent(e)) st = Status.ALMOST_ABSENT;
+    else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
     return st;
   }

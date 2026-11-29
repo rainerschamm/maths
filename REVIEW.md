@@ -13,7 +13,7 @@ For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* i
 | 2 | 10 | 7 | 3 | 0 | 0 |
 | 3 | 104 | 92 | 12 | 0 | 0 |
 | 4 | 3,044 | 2,966 | 74 | 4 | 0 |
-| 5 | 291,968 | 291,225 | 494 | 16 | 233 |
+| 5 | 291,968 | 291,239 | 494 | 16 | 219 (22 of them absent at almost all sizes) |
 
 The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
 
@@ -28,12 +28,12 @@ After that the results fall into five groups that can be checked independently o
 | Group | Statements | What it gives | Method | Length |
 |---|---|---|---|---|
 | A | [88](thesis/statements/088-first-moment-criterion.md), [87](thesis/statements/087-cycles-of-absent-arrows.md) | absence for every $p$, by a condition on the arrows that a program checks; 286,025 of the absent six-point classes, 101 of them settled by nothing else | first moment (union bound) | 210 + 100 lines |
-| B | [90](thesis/statements/090-criterion-with-leaves.md), [89](thesis/statements/089-capped-clusters-on-cycles.md) | the same with a hypothesis that depends on $p$; 205 further six-point classes at $p=\tfrac12$ | first moment | 160 + 130 lines |
+| B | [90](thesis/statements/090-criterion-with-leaves.md), [89](thesis/statements/089-capped-clusters-on-cycles.md), [91](thesis/statements/091-chain-with-hosted-point.md) | the same with a hypothesis that depends on $p$; 205 further six-point classes at $p=\tfrac12$, and 14 more where gain and cost tie | first moment | 160 + 130 + 140 lines |
 | C | [71](thesis/statements/071-almost-absent.md), [72](thesis/statements/072-almost-absent-density.md), [73](thesis/statements/073-present-at-exceptional-sizes.md), [74](thesis/statements/074-oscillating-at-half.md), [83](thesis/statements/083-anchor-families.md) | frames with **no limiting probability at $p=\tfrac12$**: four with four non-central points, an infinite family | first moment for most sizes, second moment for the exceptional sizes | 240 lines for Theorem 73, the others short |
 | D | [45](thesis/statements/045-frame-215-present.md), [52](thesis/statements/052-type-e.md), [62](thesis/statements/062-frames-30639-16239-present.md), [64](thesis/statements/064-anchor-with-seed.md), [77](thesis/statements/077-frame-30191-present.md)/[78](thesis/statements/078-coinciding-arrows-chain.md), [79](thesis/statements/079-mutual-pair-frames-present.md)/[80](thesis/statements/080-coinciding-arrows-mutual-pair.md) | presence of single frames by a second moment | second moment over seeds | 200 to 270 lines each for 77 and 79 |
 | E | [10](thesis/statements/010-anchor-construction.md), [36](thesis/statements/036-frame-319-present.md), [39](thesis/statements/039-in-seeds.md)–[44](thesis/statements/044-precise-link.md), [58](thesis/statements/058-anchored-out-seed.md)–[61](thesis/statements/061-frame-40703-present.md), [84](thesis/statements/084-covering-general-constant.md)–[86](thesis/statements/086-anchored-in-stars.md) | presence of families, for every $p$ | explicit constructions with covering lemmas | 70 to 90 lines each for 85 and 86 |
 
-The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,225 absent classes at the four sizes. So checking group A checks most of the absence side at once.
+The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,239 absent classes at the four sizes. So checking group A checks most of the absence side at once.
 
 ## 3. Suggested order
 
@@ -66,6 +66,10 @@ The older absence results (kernel, transfer, sparse frames, merged hosts, critic
 ### Third: group B (Theorem 90 with Lemma 89)
 
 Only section 6 differs from Theorem 88, but it has four kinds of bookkeeping (leaves, pins, capped leaves, tied leaves) and the hypothesis depends on $p$. Three of the four rounds of checking were about this part. The comparison (S) of gains and costs is exact at $p=\tfrac12$ only in the sense that the classifier evaluates it in floating point with a tolerance; the checking sessions evaluated it in exact arithmetic and agreed.
+
+[Theorem 91](thesis/statements/091-chain-with-hosted-point.md) belongs here too. It treats one shape where gain and cost in (S) are equal, and gets absence from the powers of $\log n$: the bound is $C/\sqrt{\log n}$. A sign error in a power of $\log n$ would turn "absent" into "unknown", so its claim (three Stirling factors $K^{-1/2}$ against one factor $L$) is the thing to check; the exact sum was evaluated up to $n=2^{640}$ and falls like $(\log n)^{-3/2}$.
+
+[Theorem 92](thesis/statements/092-ties-almost-absent.md) says what a tie gives in general: absence outside a set of sizes of density $0$. It is short, and rests on an addendum to Lemma 89. It covers the four five-point frames of Theorem 71 (group C) by a different proof, which is a check on both.
 
 ### Fourth: group D (second moments for single frames)
 

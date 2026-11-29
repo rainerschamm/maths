@@ -124,6 +124,16 @@ $$
 
 The values $x=\mu q^{a}$ of case 2 grow by the factor $1/q$ from one $a$ to the next. So at most $\log_{1/q}(5/1.9)+2$ of them lie below $x_1+1$, and the others contribute less than $1$ in all. The terms of case 2 add up to at most $4^{K}\theta^{K_1}L^{C}$. **Q.E.D.**
 
+**Addendum: the bound in terms of the position of $n$.** For a capped or tied index the factor $4^{K}$ is attained only when $nq^{k}$ is close to $2K$ for some integer $k$. Let
+
+$$
+g(n)=\min\Big(c_5,\ \min_{k\in\mathbb Z}\chi\Big(\frac{nq^{k}}{2K}\Big)\Big),\qquad\chi(t)=t-1-\ln t ,
+$$
+
+where $c_5>0$ is a constant depending on $q$ (specified below). Then, if at least one index is capped or tied, the bound of the lemma holds with the additional factor $e^{-Kg(n)}$, provided that the numbers $\theta_i$ of the tied indices are powers $q^{m}$ with integers $m\ge1$.
+
+*Proof.* In the proof above, $x=\mu q^{a}=nq^{K+a}/K$, so $x/2$ runs through the numbers $nq^{k}/(2K)$, and $2\ln2-\Phi_1(x)=2\chi(x/2)$. For a capped index: in case B each term has the factor $e^{K\Phi_1(x)}=4^{K}e^{-2K\chi(x/2)}$; in case A each term is at most a constant times $e^{K}=4^{K}e^{-K(2\ln2-1)}$; and the terms that were bounded by $e^{-|a|}$ are at most $4^{K}e^{-K}e^{-|a|}$. For a tied index: in case 1 each term has the factor $\theta^{K_1}e^{K\Phi_1(x)}$, as before. In case 2 with $\theta=\tfrac12$: $f(x)=1+\ln x-\tfrac x2=\ln2-\chi(x/2)$, and $4^{K}\theta^{K}=e^{K\ln2}$, so each term has the factor $4^{K}\theta^{K}e^{-K\chi(x/2)}$; the term $(\ln\mu+2\omega A)|a|$ is absorbed as before for $x\le5$, and for $x\ge5$ by $\chi(x/2)\ge c_5+0.19+0.3(x-5)$ (convexity of $\chi$). In case 2 with $\theta<\tfrac12$: $s=1/\theta$ is one of the numbers $q^{-m}$ and is not $2$, so $2\ln2-\Phi_1(s)=2\chi(s/2)\ge c_6>0$ for a constant $c_6$ depending on $q$; for large $n$ the first sub-case applies and gives $Kf(x)\le K(2\ln2+\ln\theta)+15A-Kc_6$. So the statement holds with $c_5=\min(2\ln2-1,\,c_6,\,1)$. **Q.E.D.**
+
 **Remarks.**
 
 - *Where $h$ comes from.* In Theorem 90 a cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and a third forced cluster $P_w$ hangs on $P_\ell$. Summing over the sizes of $P_w$ cancels the forcing of $P_\ell$, but $P_w$ needs about $L$ points, which are found among the $nq^{|P_\ell|}$ points that $P_\ell$ misses; so $P_\ell$ cannot have many more than $K$ points ($k^{*}$ is that limit). Summing over the sizes of $P_\ell$ up to $k^{*}$ gives $h(u)\approx\sum_{k\le k^{*}}u^{k}/k!$ with $u=nq^{|P_t|}$: all of $e^{u}$ if $u\le k^{*}$, and only its part up to $k^{*}$ otherwise.

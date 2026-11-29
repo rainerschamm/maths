@@ -88,6 +88,13 @@
 
 43. Taking stock. Theorem 88 had grown in four rounds into one statement with seven kinds of bookkeeping. It was split, without changing any mathematics: [Theorem 88](thesis/statements/088-first-moment-criterion.md) is now the form that does not depend on $p$ (excluded sets, the crude bound with pendants, and cycles of absent arrows with pendants and paid clusters; 101 six-point classes, classifier status CRITERION), and [Theorem 90](thesis/statements/090-criterion-with-leaves.md) has the leaves, pins, capped and tied leaves (205 classes at $p=\tfrac12$, status LEAVES). [REVIEW.md](REVIEW.md) was written for a reader who wants to check the work: five groups of results that are independent of each other, the order to read them in, and what the evidence for each does not show.
 
+44. The ties. In 26 six-point classes the only obstacle was a division where the costs of Theorem 90 equal the gains. Exact expected numbers up to $n=2^{640}$ showed that a tie can go three ways.
+    - The chain with a hosted point: the expected number at the best sizes falls like $L^{-3/2}$. [Theorem 91](thesis/statements/091-chain-with-hosted-point.md) proves absence (bound $C/\sqrt{\log n}$) by keeping three Stirling factors $K^{-1/2}$ against the factor $L=n2^{-K}$. 14 classes.
+    - A general statement, [Theorem 92](thesis/statements/092-ties-almost-absent.md): with equality at a chain or a tied leaf, the probability tends to $0$ outside a set of sizes of density $0$ (Lemma 89 in terms of the position of $n$). Its hypothesis turned out to hold for exactly the four oscillating five-point frames among the frames with at most five points that are not absent, so it covers the four frames of Theorem 71 by another proof (not all frames that satisfy the hypotheses of Theorem 71, as the check of the theorem pointed out). 6 further six-point classes.
+    - For those six (for example class 16103279) the expected number at the best sizes is $0.049$, $0.039$, $0.046$, $0.054$, $0.061$, $0.067$ at $L\approx20,\dots,640$: apparently a constant below $1$ in the limit. If so, they are neither absent nor present nor oscillating between $0$ and $1$.
+
+    Six-point counts: 291,239 absent, 494 present, 16 oscillating, 22 absent at almost all sizes only, 197 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

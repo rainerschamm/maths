@@ -395,13 +395,14 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291225, absent);                  // 306 of them by Theorems 88 and 90 alone
+        assertEquals(291239, absent);                  // 306 of them by Theorems 88 and 90 alone, 14 by Theorem 91
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(205, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
+        assertEquals(14, c.get(CentralFrames.Status.TIE));          // Theorem 91: p = 1/2
         assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
         assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
-        assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));
-        assertEquals(217, c.get(CentralFrames.Status.OPEN));
+        assertEquals(22, c.get(CentralFrames.Status.ALMOST_ABSENT));   // 16 by Theorem 71, 6 by Theorem 92
+        assertEquals(197, c.get(CentralFrames.Status.OPEN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
             boolean[][] e = CentralFrames.frame(6, en.getKey());
@@ -409,7 +410,7 @@ class CentralFramesTest {
             boolean abs = CentralFrames.hasKernel(e) || CentralFrames.hasAbsentImage(e) || CentralFrames.sparse(e)
                     || CentralFrames.sparseSubset(e) >= 0 || CentralFrames.merged(e) > 0
                     || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0
-                    || CentralFrames.criterion(e);
+                    || CentralFrames.criterion(e) || CentralFrames.chainTie(e);
             boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
@@ -419,6 +420,7 @@ class CentralFramesTest {
                     || CentralFrames.anchoredInStar(e);
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
+            assertFalse(pres && CentralFrames.criterionWithTies(e), "code " + en.getKey());   // Theorem 92
             if (en.getValue() == CentralFrames.Status.OPEN) assertEquals(6, e0.length, "code " + en.getKey());
         }
     }
@@ -518,6 +520,18 @@ class CentralFramesTest {
         int holds5 = 0;
         for (int code : CentralFrames.classify(5).keySet()) if (CentralFrames.criterion(CentralFrames.frame(5, code), false)) holds5++;
         assertEquals(2755, holds5);
+        // Theorem 91: class 8361975 is a chain (5 without loop, 3 misses 5, 3 misses 2) with the hosted point 4
+        assertTrue(CentralFrames.chainTie(CentralFrames.frame(6, 8361975)));
+        assertFalse(CentralFrames.chainTie(e3));           // settled by Theorem 90: no failing set
+        for (int m = 3; m <= 5; m++) for (int code : CentralFrames.classify(m).keySet()) assertFalse(CentralFrames.chainTie(CentralFrames.frame(m, code)));
+        // Theorem 92 contains Theorem 71: the four oscillating five-point frames satisfy the criterion with ties,
+        // and so does no present frame with at most five points
+        for (int code : new int[]{13111, 14139, 15159, 30077}) assertTrue(CentralFrames.criterionWithTies(CentralFrames.frame(5, code)), "code " + code);
+        for (int m = 3; m <= 5; m++) for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+            if (CentralFrames.criterionWithTies(CentralFrames.frame(m, en.getKey())))
+                assertTrue(en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING, m + " points, code " + en.getKey());
+        assertTrue(CentralFrames.criterionWithTies(CentralFrames.frame(6, 16103279)));
+        assertFalse(CentralFrames.criterion(CentralFrames.frame(6, 16103279)));
         // the complete frame is not settled: nothing is small
         assertFalse(CentralFrames.criterion(CentralFrames.frame(3, 15)));
     }
