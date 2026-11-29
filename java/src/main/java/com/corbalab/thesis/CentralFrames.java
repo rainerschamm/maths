@@ -59,6 +59,9 @@ import java.util.TreeMap;
  *       the rest of the frame is an out-seed frame (Theorem 41).
  *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
  *       without a loop whose class has a prescribed size.
+ *   <li>OSCILLATING also covers Corollary 94 (Theorems 92 and 93): the probability tends to 0 at
+ *       almost all sizes and is at least a positive constant at infinitely many; the upper limit
+ *       is not known to be 1 (numerically it is about 0.08).
  *   <li>OSCILLATING: Theorems 71 and 73 (Corollary 74): for p = 1/2 the probability of a partition
  *       tends to 0 along a set of sizes of density 1 and to 1 along another infinite set of sizes,
  *       so it has no limit. The 5-point frames 13111, 14139, 15159, 30077. Neither absent nor
@@ -960,6 +963,35 @@ public class CentralFrames {
     return false;
   }
 
+  /**
+   * Theorem 93 (p = 1/2): the non-central points are h, y, r, q, t, where h is a host for y; among
+   * h, r, q, t the only absent arrows are r -> q, q -> r and t -> q; and y has arrows to r, q and t.
+   * (The loop at y and the arrows from r, q, t to y are free.) Then a partition exists with
+   * probability at least a positive constant at infinitely many sizes.
+   */
+  static boolean anchoredMutualPair(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    for (int h = 1; h < m; h++) for (int y = 1; y < m; y++) {
+      if (y == h || e[h][y]) continue;
+      int[] rest = new int[3];
+      int k = 0;
+      for (int x = 1; x < m; x++) if (x != h && x != y) rest[k++] = x;
+      int[][] perms = {{0, 1, 2}, {0, 2, 1}, {1, 0, 2}, {1, 2, 0}, {2, 0, 1}, {2, 1, 0}};
+      for (int[] pm : perms) {
+        int r = rest[pm[0]], q = rest[pm[1]], t = rest[pm[2]];
+        boolean ok = e[y][h] && e[y][r] && e[y][q] && e[y][t];
+        int[] four = {h, r, q, t};
+        for (int a : four) for (int b : four) {
+          boolean absent = (a == r && b == q) || (a == q && b == r) || (a == t && b == q);
+          if (e[a][b] == absent) ok = false;
+        }
+        if (ok) return true;
+      }
+    }
+    return false;
+  }
+
   /** The forced points of the set S (Theorem 88), or null if S is excluded. */
   static boolean[] forcedPoints(boolean[][] e, int mask) {
     int m = e.length;
@@ -1292,7 +1324,7 @@ public class CentralFrames {
     else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
-    else if (oscillating(e)) st = Status.OSCILLATING;
+    else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
     return st;

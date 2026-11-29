@@ -143,3 +143,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 90 | Theorem | [The first-moment criterion with leaves](090-criterion-with-leaves.md) | every p (hypothesis depends on p) | new after the renumbering |
 | 91 | Theorem | [A chain with a hosted point, at the margin of the criterion](091-chain-with-hosted-point.md) | p = 1/2 | new after the renumbering |
 | 92 | Theorem | [Equality in the criterion: absent at almost all sizes](092-ties-almost-absent.md) | every p (hypothesis depends on p) | new after the renumbering |
+| 93 | Theorem | [A mutual pair with a hosted point: not absent](093-mutual-pair-with-anchor.md) | p = 1/2 | new after the renumbering |
+| 94 | Corollary | [Six frames without a limiting probability, of a different kind](094-no-limit-below-one.md) | p = 1/2 | new after the renumbering |

@@ -400,8 +400,8 @@ class CentralFramesTest {
         assertEquals(205, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
         assertEquals(14, c.get(CentralFrames.Status.TIE));          // Theorem 91: p = 1/2
         assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
-        assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
-        assertEquals(22, c.get(CentralFrames.Status.ALMOST_ABSENT));   // 16 by Theorem 71, 6 by Theorem 92
+        assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
+        assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
         assertEquals(197, c.get(CentralFrames.Status.OPEN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {
@@ -421,6 +421,7 @@ class CentralFramesTest {
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
             assertFalse(pres && CentralFrames.criterionWithTies(e), "code " + en.getKey());   // Theorem 92
+            assertFalse(abs && CentralFrames.anchoredMutualPair(e), "code " + en.getKey());   // Theorem 93: not absent
             if (en.getValue() == CentralFrames.Status.OPEN) assertEquals(6, e0.length, "code " + en.getKey());
         }
     }

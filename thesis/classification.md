@@ -10,7 +10,7 @@ A frame with a central point and $m$ other points is determined by the arrows am
 |---|---|---|
 | **absent** | $P_n\to0$ | almost surely valid: an axiom candidate for $ML^{as}$ |
 | **present** | $P_n\to1$ | almost surely not valid |
-| **oscillating** | $P_n$ has no limit: $\liminf P_n=0$ and $\limsup P_n=1$ | no asymptotic probability; neither of the above |
+| **oscillating** | $P_n$ has no limit. In all cases found, $\liminf P_n=0$. For the frames of [Corollary 74](statements/074-oscillating-at-half.md) and of [Theorem 83](statements/083-anchor-families.md), $\limsup P_n=1$. For the six frames of [Corollary 94](statements/094-no-limit-below-one.md) only $\limsup P_n\ge c_*>0$ is proved, and the numbers point to an upper limit of about $0.08$ | no asymptotic probability; neither of the above |
 | *almost absent* | $P_n\to0$ along a set of sizes of density $1$; nothing known at the other sizes | a holding label: such a frame is absent or oscillating (or has some other behaviour at the exceptional sizes), and which is not known. No frame with at most five points has this label now |
 | *open* | none of these is proved | |
 
@@ -130,7 +130,7 @@ So the presence of a host is the best single indicator. It separates the "easy a
 
 ## Six points
 
-With five non-central points there are 291,968 classes. All of them are classified by the same rules ([six-point-frames.md](six-point-frames.md)): **291,239 absent, 494 present, 16 oscillating, 22 absent at almost all sizes only (16 by [Theorem 71](statements/071-almost-absent.md), 6 by [Theorem 92](statements/092-ties-almost-absent.md)), and 197 open.** Of the absent ones, 306 are settled only by the first-moment criterion, which is stated for frames of any size: 101 by [Theorem 88](statements/088-first-moment-criterion.md) for every $p$ (classifier status CRITERION), the other 205 by [Theorem 90](statements/090-criterion-with-leaves.md) for $p=\tfrac12$ (status LEAVES). A further 14 are absent by [Theorem 91](statements/091-chain-with-hosted-point.md) (status TIE). The classes not settled have between 4 and 10 missing arrows. There is no figure for six points.
+With five non-central points there are 291,968 classes. All of them are classified by the same rules ([six-point-frames.md](six-point-frames.md)): **291,239 absent, 494 present, 22 oscillating (16 with upper limit $1$, by [Theorem 83](statements/083-anchor-families.md); 6 by [Corollary 94](statements/094-no-limit-below-one.md), where only a positive lower bound for the upper limit is proved and the numbers point to about $0.08$), 16 absent at almost all sizes only ([Theorem 71](statements/071-almost-absent.md)), and 197 open.** Of the absent ones, 306 are settled only by the first-moment criterion, which is stated for frames of any size: 101 by [Theorem 88](statements/088-first-moment-criterion.md) for every $p$ (classifier status CRITERION), the other 205 by [Theorem 90](statements/090-criterion-with-leaves.md) for $p=\tfrac12$ (status LEAVES). A further 14 are absent by [Theorem 91](statements/091-chain-with-hosted-point.md) (status TIE). The classes not settled have between 4 and 10 missing arrows. There is no figure for six points.
 
 For seven points the classes cannot be listed in this way; `SampleFrames` (in `java/`) classifies a random sample instead.
 

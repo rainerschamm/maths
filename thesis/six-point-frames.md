@@ -12,8 +12,8 @@ A six-point frame with a central point has five non-central points and 25 possib
 |---|---|---|
 | absent | 291,239 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion where nothing else applies: [Theorem 88](statements/088-first-moment-criterion.md), every $p$ (101), [Theorem 90](statements/090-criterion-with-leaves.md), $p=\tfrac12$ (205), and [Theorem 91](statements/091-chain-with-hosted-point.md), $p=\tfrac12$ (14) |
 | present | 494 | the anchor construction (51); the seed theorems, [Corollary 82](statements/082-families-with-complete-points.md) for frame 40703, and out-forests, [Theorem 85](statements/085-out-forests.md) (a) (30); an anchor with an out-seed, with an out-forest ([Theorem 85](statements/085-out-forests.md) (b)) or with an in-star frame ([Theorem 86](statements/086-anchored-in-stars.md)) (376); type E, [Corollary 82](statements/082-families-with-complete-points.md) and [Theorem 83](statements/083-anchor-families.md) (a) (37) |
-| oscillating | 16 | [Theorem 83](statements/083-anchor-families.md) (b) |
-| absent at almost all sizes only | 22 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
+| oscillating (no limiting probability) | 22 | [Theorem 83](statements/083-anchor-families.md) (b) (16: upper limit $1$); [Corollary 94](statements/094-no-limit-below-one.md) (6: upper limit at least a positive constant, numerically about $0.08$) |
+| absent at almost all sizes only | 16 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
 | open | 197 | |
 
 The 31,352 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
@@ -28,14 +28,14 @@ By the number $f$ of missing arrows among the non-central points:
 | 3 | 19 | 17 | 0 | 0 | 0 |
 | 4 | 95 | 60 | 0 | 0 | 2 |
 | 5 | 394 | 97 | 1 | 0 | 57 |
-| 6 | 1505 | 128 | 4 | 3 | 52 |
-| 7 | 4208 | 107 | 6 | 7 | 46 |
-| 8 | 9530 | 57 | 4 | 7 | 28 |
+| 6 | 1505 | 128 | 6 | 1 | 52 |
+| 7 | 4208 | 107 | 9 | 4 | 46 |
+| 8 | 9530 | 57 | 5 | 6 | 28 |
 | 9 | 17841 | 18 | 1 | 4 | 10 |
 | 10 | 28367 | 3 | 0 | 1 | 2 |
 | 11 | 38486 | 0 | 0 | 0 | 0 |
 | 12–25 | 190789 | 0 | 0 | 0 | 0 |
-| **all** | **291239** | **494** | **16** | **22** | **197** |
+| **all** | **291239** | **494** | **22** | **16** | **197** |
 
 So 99.75% of the classes are absent, and everything not settled has between 4 and 10 missing arrows.
 
@@ -48,11 +48,9 @@ So 99.75% of the classes are absent, and everything not settled has between 4 an
 
 None of this makes the underlying theorems more reviewed than they were.
 
-## The 219 classes that are not settled
+## The 213 classes that are not settled
 
 They are listed, with their absent arrows, in [six-point-open.txt](six-point-open.txt) (`CentralFrames 6 open`).
-
-**The 22 classes that are absent at almost all sizes only.** Six of them satisfy [Theorem 92](statements/092-ties-almost-absent.md) (see the ties below). The other 16 are the classes with Theorem 71 only:
 
 **The 16 classes with Theorem 71 only** (34 before Theorem 90, which shows eighteen of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
 
@@ -79,7 +77,7 @@ For the open classes that have a point with a host, remove that point (the natur
 |---|---|---|---|
 | an absent five-point frame | 157 | 38 | 119 are absent by Theorems [88](statements/088-first-moment-criterion.md) (101) and [90](statements/090-criterion-with-leaves.md) (18) |
 | frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 97 | 30 | 61 absent by Theorem 90, 6 by [Theorem 91](statements/091-chain-with-hosted-point.md); see below |
-| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 88 | 4 | 78 absent by Theorem 90, 6 absent at almost all sizes by [Theorem 92](statements/092-ties-almost-absent.md); two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
+| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 88 | 4 | 78 absent by Theorem 90, 6 without a limiting probability by [Corollary 94](statements/094-no-limit-below-one.md); two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
 | frame 30207 (frame 215 with a complete point) | 52 | 14 | 30 absent by Theorem 90, 8 by Theorem 91; the second moment of frame 215 with an anchor; probably too few configurations |
 | other anchor frames (30591, 16255, 30719, 14207) | 89 | 89 | |
 
@@ -116,16 +114,16 @@ The chain deserves a remark. A cluster without a loop, a second that misses it a
 
 **Checks of the program.** For the five-point frames of Theorems [70](statements/070-cut-off-chain.md) and [75](statements/075-isolated-pair-independent-exception.md) the value is about $10^{-3}$ and falls. For the five-point oscillating frames it is between $0.1$ and $0.5$. For no class with five or six points that a theorem shows to be present is it below $1$ (checked with the first version of the program; the corrected version can only give larger values).
 
-**The result** for the 219 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
+**The result** for the 213 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
 
-| | open (197) | absent at almost all sizes only (22) |
+| | open (197) | Theorem 71 only (16) |
 |---|---|---|
-| below $0.1$ and falling | **23** | 6 |
+| below $0.1$ and falling | **23** | 0 |
 | small, not clearly falling | 4 | 0 |
 | growing slowly (below $10^{4}$ at $n=2^{24}$) | 11 | 0 |
 | growing fast | 159 | 16 |
 
-*How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 306 are now proved absent (292 by Theorems 88 and 90, 14 by Theorem 91), 6 are absent at almost all sizes (Theorem 92), and 23 are left. Theorems 88 and 90 also settle 14 classes whose value grows: a large value means nothing, because the program has a single threshold between small and large clusters.
+*How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 306 are now proved absent (292 by Theorems 88 and 90, 14 by Theorem 91), 6 have no limiting probability (Corollary 94), and 23 are left. Theorems 88 and 90 also settle 14 classes whose value grows: a large value means nothing, because the program has a single threshold between small and large clusters.
 
 ## The ties
 
@@ -134,12 +132,12 @@ In 26 classes the only obstacle was a division in which the costs of Theorem 90 
 | Classes | Shape | Exact expected number at the best sizes, $L\approx20,\dots,640$ | Result |
 |---|---|---|---|
 | 14 | a chain (a cluster without a loop, a second that misses it, a third that misses the second) and a hosted point tied to all three | $1.7\times10^{-3}$ falling to $1.1\times10^{-5}$, like $L^{-3/2}$ | **absent** ([Theorem 91](statements/091-chain-with-hosted-point.md)) |
-| 6 | for example two clusters without arrows between them, a forced cluster hanging on one of them, and a hosted point tied to all three (class 16103279) | $0.049,\ 0.039,\ 0.046,\ 0.054,\ 0.061,\ 0.067$, and $0.085$ at $L\approx40960$: apparently approaching a constant near $0.09$ | **absent at almost all sizes** ([Theorem 92](statements/092-ties-almost-absent.md)); at the other sizes open |
+| 6 | two clusters without arrows between them, a forced cluster hanging on one of them, and a hosted point tied to all three (class 16103279) | $0.049,\ 0.039,\ 0.046,\ 0.054,\ 0.061,\ 0.067$, and $0.085$ at $L\approx40960$: apparently approaching a constant near $0.09$ | **no limiting probability**: it tends to $0$ at almost all sizes ([Theorem 92](statements/092-ties-almost-absent.md)) and is at least a positive constant at infinitely many ([Theorem 93](statements/093-mutual-pair-with-anchor.md), [Corollary 94](statements/094-no-limit-below-one.md)) |
 | 6 | equality without a chain or tied leaf | the numerical value, maximised over a period, falls like a power of $n$ for all six | open, very probably absent; the criterion is not sharp here |
 
 For comparison, the four oscillating five-point frames are ties of the same kind (they satisfy Theorem 92), and their expected number at the best sizes grows like $0.18\sqrt L$.
 
-The middle row is the interesting one. If the expected number at the best sizes really tends to a constant $\lambda<1$, those frames are not present, and they are absent only if the configurations cluster so strongly that most frames have none. The natural guess is a Poisson limit: at the best sizes a partition exists with probability about $1-e^{-\lambda}$, strictly between $0$ and $1$. That would be a fourth kind of behaviour, beside absent, present and oscillating between $0$ and $1$. It is not proved, and the numbers are for one class and for the main contribution only.
+The middle row is the interesting one. Theorem 93 proves, by a second moment at an expected number of order $1$, that at suitable sizes a partition exists with probability at least a constant $c_*>0$. So these six frames have no limiting probability. The upper limit is not known. The numbers suggest that the expected number of configurations at the best sizes tends to a constant $\lambda\approx0.09$; with a Poisson limit the probability of a partition there would tend to $1-e^{-\lambda}\approx0.08$. That would be a kind of behaviour not seen before in this work: no limit, with the upper limit strictly between $0$ and $1$. Five further classes satisfy Theorem 93 but not Theorem 92; they are still open, but they are not absent.
 
 **Why the 23 others with a falling value are not reached.** Besides the six ties of the last row: in most of them two clusters are not forced singly, but their sizes must add up to about $L$. A rule for this in the crude part settled three classes and was left out; the others would need it in the sharp part.
 
@@ -156,7 +154,7 @@ Every open class looked at so far needs an argument of this size (a second momen
 ## What to do next
 
 1. Have Theorems 88, 90 and 91 checked, in that order ([REVIEW.md](../REVIEW.md)).
-2. The six classes of Theorem 92: a second moment at the exceptional sizes, to see whether a partition exists there with a probability strictly between $0$ and $1$.
+2. The six classes of Corollary 94: an upper bound below $1$ for the probability at the exceptional sizes (the first moment with its constant), and the Poisson limit.
 3. Frame 215 with an anchor (up to 54 classes): the expected number for each pattern of arrows at the hosted point, then the second moment.
 4. For the other open classes nothing is known beyond the first-moment values.
 

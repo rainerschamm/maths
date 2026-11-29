@@ -97,6 +97,8 @@
 
 45. Presence among the open six-point classes: a census, no theorem. Interchangeable points give no reduction (the clusters that would have to be divided have about $\log n$ points). The largest group is frame 215 with an anchor; for one of its classes the exact expected number of configurations grows like $n^{0.85}$ to $n^{1.0}$ at every position of $n$, so a second moment in the manner of Theorems 45 and 64 is the way, and it is a proof of that length. A first estimate by hand had suggested that the expected number tends to $0$ at a quarter of the positions; the exact sum says otherwise.
 
+46. The six classes of Theorem 92 are the mutual-pair core of Theorem 79 with a hosted point tied to all three clusters. [Theorem 93](thesis/statements/093-mutual-pair-with-anchor.md): the second moment of Theorem 79 with an anchor, at sizes where the lattice is aligned and over a window of $\sqrt L$ sizes of the third cluster, where the expected number is of order $1$; it gives a partition with probability at least a constant $c_*>0$. With Theorem 92: no limiting probability ([Corollary 94](thesis/statements/094-no-limit-below-one.md)), and by the numbers the probability at the best sizes stays near $0.08$. Six-point counts: 291,239 absent, 494 present, 22 oscillating, 16 absent at almost all sizes only, 197 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
