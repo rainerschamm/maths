@@ -151,6 +151,18 @@ The two open tree frames that fail condition (C2) of [Theorem 105](statements/10
 
 (The expected numbers of the two frames agree to the digits shown.) The expected number grows like $n^{2.5}$: a seed that has one suitable $R$ has very many pairs $(P_1,P_2)$ in it. The capped count falls at every position: like a power of $n$ at most positions (about $n^{-0.33}$ at the worst), and at the best positions only like a power of $\log n$ (the maximum over 32 positions is $-13.7$ at $L=64$ and $-15.2$ at $L=128$, roughly $L^{-2}$). So both frames are **probably absent** (now proved: [Theorem 106](statements/106-two-leaves-tie.md)), with the slow, position-dependent decay of the ties of Theorems 91 and 92: two leaves need a region of about $2L$ points, which the cluster $X$ provides only if it is reached at a cost that just balances the choices. This is evidence, not a proof; the absence rules of the classifier (in particular the criterion of [Theorem 90](statements/090-criterion-with-leaves.md) with ties) do not reach them.
 
+## The largest remaining group: a hosted point with two parents
+
+The largest group of open classes with one shape has 13 members (8257011, 8369917, 8370167, 8370173, 8372091, 16056315, 16119805, 16121463, 16121591, 16121725, 16242679, 16242685, 16244603): one seed, a point $y$ with a host $h$ and one further parent $a$, two roots. The natural construction is an anchor: $P_y=\{v\}$, $P_h$ the points that send no arrow to $v$ (except $P_a$), and every other cluster inside a half or a quarter of the points fixed by its arrows to and from $v$. Restricting a cluster to a half costs nothing by itself (the sizes adjust), but a cluster that is determined exactly (all non-senders into its child) must have *all* its members in its half, which costs $e^{-(1-d)mL}$, against the gain $n$ from the choice of $v$.
+
+`scripts/anchored_tree_check.py` evaluates this as an exponent model when the frame without $y$ and $h$ is a tree frame ([Theorem 105](statements/105-tree-frames.md)). It is consistent with all known cases of the same shape with five points: it is positive only for frames already proved present (15227, 16251, 30167, 30205, 30685, 30703), and negative for all absent and oscillating ones (it is also negative for some present frames, which are present by other constructions, so a negative value decides nothing). On the 13 classes:
+
+- positive: 8369917 ($+0.27$) and 8370173 ($+0.51$). The second is frame 30205 of [Theorem 64](statements/064-anchor-with-seed.md) with a source missed only by the seed; [Lemma 103](statements/103-adding-a-source.md) does not apply directly, because the new cluster must lie among the senders to $v$ and so has only about $U/2$ candidates, less than $(1+\delta)L$ at some positions; a version of Theorem 64 with a larger window for $U$ should give it;
+- negative: 8370167, 16056315, 16119805 ($-0.53$), 16121725 ($-1.05$), 16242685 ($-0.18$);
+- not of this shape (the frame without $y$ and $h$ is not a tree frame): the other six.
+
+No proof has been written for any of them.
+
 ## The ties
 
 In 26 classes the only obstacle was a division in which the costs of Theorem 90 *equal* the gains. The powers of $n$ cancel, and what happens depends on the powers of $\log n$ and on the position of $n$. Three behaviours were found.

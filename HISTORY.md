@@ -129,6 +129,8 @@
 
 61. Frames 16118783 and 16241663 are absent ([Theorem 106](thesis/statements/106-two-leaves-tie.md)). For both, the criterion of Theorems 88 and 90 fails only for the set of all five non-central points, and that case leads to the same sum: a chain of three clusters whose last cluster must leave room for two leaves. Conditioning on the three clusters, the leaves fit only if the set of non-receivers of the last cluster has at least $2K-1$ points; the exponent is $-K(2\chi(x/2)+\chi(w)+2\chi(y))$, zero at one lattice point, so the probability of a partition is at most $C/(\log n)^{2}$ (a tie like Theorem 91). The check found that the general statement needed all five points forced and that one independence step needed restating; fixed and confirmed. The two classes are new irredundant axioms: the list now has 31,366 with five non-central points. Six-point counts: 291,253 absent, 516 present, 22 oscillating, 16 absent at almost all sizes only, 161 open.
 
+62. The remaining open classes sorted by shape. The 11 host-free ones are heterogeneous (mutual pairs with extra points, points with two or three parents, a 3-cycle); most of the other open classes have a point with two parents and a host, which puts them in anchor territory. For the largest group (13 classes: a hosted point with two parents) an exponent model for anchored tree frames (`scripts/anchored_tree_check.py`) agrees with all known five-point cases of that shape (positive only for frames proved present) and is positive for two of the 13, 8369917 and 8370173; the latter is frame 30205 (Theorem 64) with a source missed by the seed. No proofs yet.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
