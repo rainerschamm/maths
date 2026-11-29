@@ -145,3 +145,12 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 92 | Theorem | [Equality in the criterion: absent at almost all sizes](092-ties-almost-absent.md) | every p (hypothesis depends on p) | new after the renumbering |
 | 93 | Theorem | [A mutual pair with a hosted point: not absent](093-mutual-pair-with-anchor.md) | p = 1/2 | new after the renumbering |
 | 94 | Corollary | [Six frames without a limiting probability, of a different kind](094-no-limit-below-one.md) | p = 1/2 | new after the renumbering |
+
+### The logic ([logic.md](../logic.md))
+
+| No. | Kind | Statement | Range of $p$ | Earlier name |
+|---|---|---|---|---|
+| 95 | Proposition | [The finite frames of the almost sure logic](095-finite-frames-of-mlas.md) | every p | new after the renumbering |
+| 96 | Proposition | [There is more than one almost sure logic](096-almost-sure-logics-along-sizes.md) | every p; p = 1/2 | new after the renumbering |
+| 97 | Corollary | [The axiomatisation by absent frames is not finite](097-not-finitely-axiomatisable.md) | every p | new after the renumbering |
+| 98 | Proposition | [Absence, axiomatisability and the arithmetical hierarchy](098-complexity.md) | every computable p | new after the renumbering |

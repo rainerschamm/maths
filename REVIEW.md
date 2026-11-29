@@ -98,7 +98,7 @@ Explicit constructions, for every $p$, with constants that are towers of exponen
 - **Proofs written as changes to other proofs.** Listed in the README under "How fully the proofs are written out". Groups A and B and Theorems 71 and 73 are written out in full; Theorem 83 is written as changes to Theorems 64 and 73.
 - **Bounds that hold only for astronomically large $n$.** Most of group D and all of group E.
 - **Only $p=\tfrac12$** for the classification. Theorem 88 and the constructions of group E hold for every $p$; Theorem 90, groups C and D are for $p=\tfrac12$ or for ranges of $p$ stated in each file.
-- **The logic side is untouched.** Nothing here addresses derivability or completeness for $ML^{as}$; the results are about which $\chi_{\mathcal F}$ are almost surely valid, and (through [Corollary 12](thesis/statements/012-minimal-absent-frames.md)) which of them are independent.
+- **The logic side is barely touched.** [thesis/logic.md](thesis/logic.md) and statements 95 to 98 draw the elementary consequences (the finite frames of $ML^{as}$; several almost sure logics; the conjectured axiomatisation is not finite; finite axiomatisability of $ML^{as}$ would make absence decidable). One point to check against the thesis: $\chi_{\mathcal F}$ is read with $\mathbf A=\Box\Box$, and Lemma 3.26 of the thesis then needs frames that are 2-step complete (any two points, equal or not, joined by a path of length exactly two), not merely of diameter 2 as stated there. They are short and worth a logician's five minutes, in particular the claim that $ML^{as}$ and the logic of validity at almost all sizes differ. Nothing addresses derivability, completeness or the conjecture of Goranko (2020).
 
 ## 6. What need not be read
 
