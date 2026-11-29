@@ -137,6 +137,20 @@ One of the 19 host-free open classes (absent arrows 21 32 43 45 55): frame 30191
 
 Both grow like a power of $n$ at every position (the capped count like $n^{0.11}$ to $n^{0.18}$ at $L=128$), so the first moment gives no evidence of absence. The largest terms have the shape of the configurations of Theorem 77: about $L-\log_2(2L)$ points in $S$, a set $B$ of points receiving no arrow from $C$ that is about one and a half times its expected size, and a set $R_3$ of non-receivers of $P_3$ more than twice its expected size, with about one chain per such seed. This pointed to presence, and the second-moment argument has now been carried out: [Theorem 104](statements/104-frame-16119775-present.md) (frame 16119775 is present at $p=\tfrac12$). (A growing count is not proof of presence; see the remarks on frame 215 with an anchor, which turned out absent.)
 
+## Frames 16118783 and 16241663: exact counts
+
+The two open tree frames that fail condition (C2) of [Theorem 105](statements/105-tree-frames.md). In both, a cluster $X$ (the cluster of $y_3$) must leave room for two leaf clusters $P_1,P_2$: both lie in the set $R$ of points that receive no arrow from $X$, and every point outside $X$ sends an arrow into each. In 16118783, $X$ is chosen inside the non-receivers of the root cluster; in 16241663, $X$ is the root cluster, determined by the seed.
+
+`scripts/two_leaves_expected.py` computes the expected number of partitions and the capped count $\sum P(\text{seed part ok})\min\big(1,\sum_XP(X\text{ ok})\min(1,E[\#(P_1,P_2)\mid R])\big)$, an upper bound for the probability of a partition under the usual independence approximation. Natural logarithms, minimum and maximum over 8 positions of $n$ in a period of $L=\log_2n$:
+
+| $L$ | 16 | 32 | 64 | 96 | 128 | 192 |
+|---|---|---|---|---|---|---|
+| 16118783, expected number | $41$ to $45$ | $80$ to $84$ | $162$ to $168$ | $241$ to $256$ | $320$ to $343$ | $477$ to $519$ |
+| 16118783, capped count | $-11.6$ to $-10.4$ | $-17.6$ to $-12.3$ | $-28.3$ to $-13.7$ | $-37.2$ to $-14.6$ | $-47.4$ to $-15.6$ | $-68.5$ to $-16.2$ |
+| 16241663, capped count | $-11.6$ to $-10.4$ | $-17.5$ to $-12.3$ | $-28.1$ to $-13.6$ | $-37.1$ to $-14.5$ | $-46.9$ to $-15.6$ | $-68.1$ to $-16.1$ |
+
+(The expected numbers of the two frames agree to the digits shown.) The expected number grows like $n^{2.5}$: a seed that has one suitable $R$ has very many pairs $(P_1,P_2)$ in it. The capped count falls at every position: like a power of $n$ at most positions (about $n^{-0.33}$ at the worst), and at the best positions only like a power of $\log n$ (the maximum over 32 positions is $-13.7$ at $L=64$ and $-15.2$ at $L=128$, roughly $L^{-2}$). So both frames are **probably absent**, with the slow, position-dependent decay of the ties of Theorems 91 and 92: two leaves need a region of about $2L$ points, which the cluster $X$ provides only if it is reached at a cost that just balances the choices. This is evidence, not a proof; the absence rules of the classifier (in particular the criterion of [Theorem 90](statements/090-criterion-with-leaves.md) with ties) do not reach them.
+
 ## The ties
 
 In 26 classes the only obstacle was a division in which the costs of Theorem 90 *equal* the gains. The powers of $n$ cancel, and what happens depends on the powers of $\log n$ and on the position of $n$. Three behaviours were found.
