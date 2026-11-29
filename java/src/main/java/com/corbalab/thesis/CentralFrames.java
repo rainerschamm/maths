@@ -54,7 +54,7 @@ import java.util.TreeMap;
  *       (frames 5, 11, 215, 221, 46973, 40699).
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
- *   <li>MOMENT (includes frame 16119775, Theorem 104): present by a second-moment theorem: frame 215 and the frames obtained from it by
+ *   <li>MOMENT (includes frame 16119775, Theorem 104, and the tree frames of Corollary 105): present by a second-moment theorem: frame 215 and the frames obtained from it by
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
@@ -544,6 +544,17 @@ public class CentralFrames {
             if (!e[s][s] && !e[c][s] && !e[c][t] && !e[t][u]) return true;
           }
     return false;
+  }
+
+  /**
+   * Corollary 105 (tree frames): the six-point classes for which scripts/tree_frames_check.py finds
+   * parameters satisfying conditions (C1) to (C4) of Theorem 105.
+   */
+  private static final java.util.Set<Integer> TREE_FRAMES = java.util.Set.of(4193759, 4193789, 8256991, 8257021,
+      8370171, 8372093, 16056311, 16119799, 16121567, 16121597, 16242655, 16242683, 16244575, 16244605);
+
+  static boolean treeFrame(boolean[][] e) {
+    return e.length == 6 && TREE_FRAMES.contains(canonical(6, encode(e)));
   }
 
   /**
@@ -1496,7 +1507,7 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
