@@ -202,6 +202,36 @@ Questions for a reader who knows the area:
 
 The axioms found so far, in the order of the classification and only those that do not follow from the others, with their formulae: [thesis/axioms.md](thesis/axioms.md).
 
+**Where things stand (p = 1/2).** The six-point frames (five non-central points), 291,968 classes:
+
+| Absent | Present | Oscillating | Absent at almost all sizes only | Open |
+|---|---|---|---|---|
+| 291,253 | 527 | 22 | 16 | 150 |
+
+Of the 150 open classes, 17 have first-moment sums that fall like a power of $n$ at every position of $n$ (very probably absent, not proved), and five look like ties ([six-point-frames.md](thesis/six-point-frames.md)).
+
+The irredundant axioms (minimal absent frames), 31,799 for up to five non-central points:
+
+| Non-central points | 1 | 2 | 3 | 4 | 5 | Total |
+|---|---|---|---|---|---|---|
+| Axioms | 1 | 2 | 22 | 408 | 31,366 | 31,799 |
+
+Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more for every odd prime ([Corollary 16](thesis/statements/016-cycle-axioms.md)), and some of the 166 unsettled six-point classes may be further axioms. The five-point axioms by the statement that proves them:
+
+| Statement | Axioms |
+|---|---|
+| [Theorem 17](thesis/statements/017-sparse-frames.md) (sparse) | 29,836 |
+| [Theorem 50](thesis/statements/050-sparse-subset.md) (sparse) | 851 |
+| [Theorem 25](thesis/statements/025-merged-hosts.md) (merged) | 311 |
+| [Theorem 90](thesis/statements/090-criterion-with-leaves.md) (leaves) | 217 |
+| [Theorem 88](thesis/statements/088-first-moment-criterion.md) (criterion) | 101 |
+| [Theorems 66](thesis/statements/066-cut-off-piece.md) and [67](thesis/statements/067-cut-off-cluster.md) (cutoff) | 30 |
+| [Theorem 91](thesis/statements/091-chain-with-hosted-point.md) (tie) | 14 |
+| [Theorem 27](thesis/statements/027-critical-cycles.md) (cycle) | 4 |
+| [Theorem 106](thesis/statements/106-two-leaves-tie.md) (tie) | 2 |
+
+[Theorem 99](thesis/statements/099-frames-without-a-sink.md) (no sink, so absent) explains about 85% of them.
+
 For what the results mean for the logic $ML^{as}$, see [thesis/logic.md](thesis/logic.md).
 
 A reader who wants to check the new work should start with [REVIEW.md](REVIEW.md): what the claims rest on, which proofs to read first, what has been tested and what the tests do not show.
