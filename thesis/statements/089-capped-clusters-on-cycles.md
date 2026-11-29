@@ -18,20 +18,26 @@ $$
 h_\theta(u)=\sum_{k\ge K-A}\frac{(\theta u)^{k}}{k!} .
 $$
 
-Each index $i\in\{1,\dots,r\}$ is *weighted*, with a fixed weight $\rho_i\in(0,1]$, or *capped*, or *tied* with a number $\theta_i\in(0,\tfrac12]$ (which need not be fixed: it may depend on $n$). For integers $k_1,\dots,k_r\ge1$ put $k_{r+1}=k_1$, $u_i=nq^{k_i}$ and
+More generally, for an integer $m\ge1$ let
+
+$$
+h_{\theta,m}(u)=\sum_{k\ge m(K-A)}\frac{(\theta u)^{k}}{k!},\qquad\kappa_m=\frac{(1+m)^{1+m}}{m^{m}}\quad(\kappa_1=4,\ \kappa_2=\tfrac{27}4,\ \kappa_3=\tfrac{256}{27}).
+$$
+
+Each index $i\in\{1,\dots,r\}$ is *weighted*, with a fixed weight $\rho_i\in(0,1]$, or *capped*, or *tied* with a number $\theta_i\in(0,\tfrac12]$ (which need not be fixed: it may depend on $n$) and a fixed multiplicity $m_i\ge1$. For integers $k_1,\dots,k_r\ge1$ put $k_{r+1}=k_1$, $u_i=nq^{k_i}$ and
 
 $$
 T(k_1,\dots,k_r)=\prod_{i=1}^{r}\frac{n^{k_i}}{k_i!}\,\phi_i(u_i)\cdot q^{\,k_1k_2+\dots+k_rk_{r+1}},\qquad
-\phi_i(u)=\begin{cases}e^{-\rho_iu}&i\text{ weighted}\\ e^{-u}h(u)&i\text{ capped}\\ e^{-u}h_{\theta_i}(u)&i\text{ tied.}\end{cases}
+\phi_i(u)=\begin{cases}e^{-\rho_iu}&i\text{ weighted}\\ e^{-u}h(u)&i\text{ capped}\\ e^{-u}h_{\theta_i,m_i}(u)&i\text{ tied.}\end{cases}
 $$
 
-**Lemma 89.** There are constants $C$ and $n_0$, depending on $q,r,c_0,c_2$ and the weights but not on the numbers $\theta_i$, such that for $n\ge n_0$
+**Lemma 89.** There are constants $C$ and $n_0$, depending on $q,r,c_0,c_2$, the weights and the multiplicities but not on the numbers $\theta_i$, such that for $n\ge n_0$
 
 $$
-\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^{C}\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^{K}\ \prod_{i\text{ tied}}4^{K}\theta_i^{K-A}.
+\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^{C}\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^{K}\ \prod_{i\text{ tied}}\kappa_{m_i}^{K}\,\theta_i^{m_i(K-A)}.
 $$
 
-So a capped cluster costs at most a factor $4^{K}\le n^{\log_{1/q}4}$; for $p=\tfrac12$ this is $n^{2}$. A tied cluster costs the same, and returns the factor $\theta_i^{K-A}$.
+So a capped cluster costs at most a factor $4^{K}\le n^{\log_{1/q}4}$; for $p=\tfrac12$ this is $n^{2}$. A tied cluster with multiplicity $1$ costs the same, and returns the factor $\theta_i^{K-A}$; with multiplicity $m$ it costs $\kappa_m^{K}$ and returns $\theta_i^{m(K-A)}$.
 
 *Proof.* We follow the proof of Lemma 87 and use its notation: $\Lambda=nq^{K}\in[L,L/q)$, $\mu=\Lambda/K\in[1,2/q]$, $k_i=K+a_i$ with $a_i\ge-A$. As there,
 
@@ -81,7 +87,7 @@ $$
 
 in case A because $e^{K}\le4^{K}$. The last factor is at most a constant times $q^{-2Aa_8}\le L^{2c_0a_8}$, and $2k^{*}+2\le3L$. This settles the capped indices.
 
-*A tied index.* Let $0<\theta\le\tfrac12$, $s=1/\theta\ge2$, $K_1=K-A$, and now
+*A tied index of multiplicity $1$.* Let $0<\theta\le\tfrac12$, $s=1/\theta\ge2$, $K_1=K-A$, and now
 
 $$
 G(a)=\exp\!\Big(K(1+\ln x)+a\ln\mu+2\omega A|a|-u\Big)\,h_\theta(u),\qquad u=Kx,\ x=\mu q^{a}.
@@ -122,7 +128,31 @@ $$
 G(a)\le4^{K}\theta^{K_1}\exp\!\Big(c_4(A+1)-\tfrac18K(x-x_1)^{+}\Big).
 $$
 
-The values $x=\mu q^{a}$ of case 2 grow by the factor $1/q$ from one $a$ to the next. So at most $\log_{1/q}(5/1.9)+2$ of them lie below $x_1+1$, and the others contribute less than $1$ in all. The terms of case 2 add up to at most $4^{K}\theta^{K_1}L^{C}$. **Q.E.D.**
+The values $x=\mu q^{a}$ of case 2 grow by the factor $1/q$ from one $a$ to the next. So at most $\log_{1/q}(5/1.9)+2$ of them lie below $x_1+1$, and the others contribute less than $1$ in all. The terms of case 2 add up to at most $4^{K}\theta^{K_1}L^{C}$.
+
+*A tied index of multiplicity $m\ge2$.* The same two cases, with $mK_1$ in place of $K_1$ in the lower limit of $h$. Write $\Phi_m(x)=1+m+(1+m)\ln x-x-m\ln m$; it has its maximum $\ln\kappa_m$ at $x=1+m$.
+
+*Case 1: $\theta u\le mK_1$.* Now $h_{\theta,m}(u)\le(e\theta u/(mK_1))^{mK_1}$, so
+
+$$
+\ln h_{\theta,m}(u)\le mK_1\ln\theta+mK_1\Big(1+\ln\frac xm+\ln\frac K{K_1}\Big)\le mK_1\ln\theta+mK\Big(1+\ln\frac xm\Big)+mA\Big(2+\Big|\ln\frac xm\Big|\Big),
+$$
+
+and $K(1+\ln x)-Kx+mK(1+\ln\frac xm)=K\Phi_m(x)$. So $G(a)\le\theta^{mK_1}\exp\big(K\Phi_m(x)+mA(2+|\ln\frac xm|)+(\ln\mu+2\omega A)|a|\big)$. For $x\ge x_m$ (a constant depending on $m$) $\Phi_m(x)\le-x/2$, and for $a\to\infty$, $\Phi_m(x)\le1+m+(1+m)(\ln\frac2q-a\omega)$; so, as for multiplicity $1$, the terms of case 1 add up to at most $\theta^{mK_1}\kappa_m^{K}L^{C}$.
+
+*Case 2: $\theta u>mK_1$,* that is $x>x_0:=ms(1-A/K)$, where $x_0\ge3.8$ because $m\ge2$ and $s\ge2$. Again $e^{-u}h\le e^{-(1-\theta)u}$ and $G(a)\le\exp(Kf(x)+(\ln\mu+2\omega A)|a|)$ with $f(x)=1+\ln x-(1-\theta)x$, which decreases for $x\ge x_0$ (as $1/(1-\theta)\le2$). So
+
+$$
+f(x)\le f(x_0)\le1+\ln(ms)-(s-1)m+(s-1)m\frac AK .
+$$
+
+The target is $\ln\kappa_m+m\ln\theta=(1+m)\ln(1+m)-m\ln m-m\ln s$, and
+
+$$
+\ln\kappa_m-m\ln s-\big(1+\ln(ms)-(s-1)m\big)=(1+m)\,\chi\Big(\frac{ms}{1+m}\Big),
+$$
+
+where $\frac{ms}{1+m}\ge\frac43$. Since $\chi(t)/t$ increases for $t>1$ and is $0.0456$ at $\frac43$, $\chi(t)\ge0.034\,t$ for $t\ge\frac43$; so this is at least $0.034\,ms$, which exceeds $2(s-1)mA/K$ for large $n$, uniformly in $s$. So $Kf(x)\le K(\ln\kappa_m+m\ln\theta)-0.017\,Kms$ for all $x\ge x_0$, and $\theta^{mK}\le\theta^{mK_1}$. The term $(\ln\mu+2\omega A)|a|$ is absorbed as for multiplicity $1$ (with $x_1=\max(x_0,4)$ and $f(x)\le f(x_1)-\frac14(x-x_1)$), and the terms of case 2 add up to at most $\kappa_m^{K}\theta^{mK_1}L^{C}$. **Q.E.D.**
 
 **Addendum: the bound in terms of the position of $n$.** For a capped or tied index the factor $4^{K}$ is attained only when $nq^{k}$ is close to $2K$ for some integer $k$. Let
 
@@ -130,7 +160,9 @@ $$
 g(n)=\min\Big(c_5,\ \min_{k\in\mathbb Z}\chi\Big(\frac{nq^{k}}{2K}\Big)\Big),\qquad\chi(t)=t-1-\ln t ,
 $$
 
-where $c_5>0$ is a constant depending on $q$ (specified below). Then, if at least one index is capped or tied, the bound of the lemma holds with the additional factor $e^{-Kg(n)}$, provided that the numbers $\theta_i$ of the tied indices are powers $q^{m}$ with integers $m\ge1$.
+where $c_5>0$ is a constant depending on $q$ (specified below). Then, if at least one index is capped or tied with multiplicity $1$, the bound of the lemma holds with the additional factor $e^{-Kg(n)}$, provided that the numbers $\theta_i$ of the tied indices are powers $q^{m}$ with integers $m\ge1$.
+
+(A tied index of multiplicity $m\ge2$ has its maximum at $nq^{k}=(1+m)K$, not at $2K$; the addendum does not apply to it.)
 
 *Proof.* In the proof above, $x=\mu q^{a}=nq^{K+a}/K$, so $x/2$ runs through the numbers $nq^{k}/(2K)$, and $2\ln2-\Phi_1(x)=2\chi(x/2)$. For a capped index: in case B each term has the factor $e^{K\Phi_1(x)}=4^{K}e^{-2K\chi(x/2)}$; in case A each term is at most a constant times $e^{K}=4^{K}e^{-K(2\ln2-1)}$; and the terms that were bounded by $e^{-|a|}$ are at most $4^{K}e^{-K}e^{-|a|}$. For a tied index: in case 1 each term has the factor $\theta^{K_1}e^{K\Phi_1(x)}$, as before. In case 2 with $\theta=\tfrac12$: $f(x)=1+\ln x-\tfrac x2=\ln2-\chi(x/2)$, and $4^{K}\theta^{K}=e^{K\ln2}$, so each term has the factor $4^{K}\theta^{K}e^{-K\chi(x/2)}$; the term $(\ln\mu+2\omega A)|a|$ is absorbed as before for $x\le5$, and for $x\ge5$ by $\chi(x/2)\ge c_5+0.19+0.3(x-5)$ (convexity of $\chi$). In case 2 with $\theta<\tfrac12$: $s=1/\theta$ is one of the numbers $q^{-m}$ and is not $2$, so $2\ln2-\Phi_1(s)=2\chi(s/2)\ge c_6>0$ for a constant $c_6$ depending on $q$; for large $n$ the first sub-case applies and gives $Kf(x)\le K(2\ln2+\ln\theta)+15A-Kc_6$. So the statement holds with $c_5=\min(2\ln2-1,\,c_6,\,1)$. **Q.E.D.**
 
@@ -139,5 +171,6 @@ where $c_5>0$ is a constant depending on $q$ (specified below). Then, if at leas
 - *Where $h$ comes from.* In Theorem 90 a cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and a third forced cluster $P_w$ hangs on $P_\ell$. Summing over the sizes of $P_w$ cancels the forcing of $P_\ell$, but $P_w$ needs about $L$ points, which are found among the $nq^{|P_\ell|}$ points that $P_\ell$ misses; so $P_\ell$ cannot have many more than $K$ points ($k^{*}$ is that limit). Summing over the sizes of $P_\ell$ up to $k^{*}$ gives $h(u)\approx\sum_{k\le k^{*}}u^{k}/k!$ with $u=nq^{|P_t|}$: all of $e^{u}$ if $u\le k^{*}$, and only its part up to $k^{*}$ otherwise.
 - *The exponent $\Phi_1$.* The cost $e^{K\Phi_1(x)}$ with $\Phi_1(x)=2+2\ln x-x$ is the expected number of chains: it is the first exponent of [Theorem 52](052-type-e.md). It is largest, $4^{K}$, when $nq^{|P_t|}=2K$. Frame 221 is this chain alone, and it is present.
 - *Where $h_\theta$ comes from.* In Theorem 90 a forced cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and each point of $P_\ell$ must in addition have no arrows to or from certain other clusters, which has probability at most $\theta$ for each point. Then $h_\theta(u)$, $u=nq^{|P_t|}$, bounds the sum over the sizes of $P_\ell$, which are at least $K-A$ because $P_\ell$ is forced. If $P_t$ is small, $P_\ell$ can be large and $h_\theta\approx e^{\theta u}$ uses up only the fraction $\theta$ of the forcing of $P_t$. If $P_t$ is large, the at least $K-A$ points of $P_\ell$ must be found among the about $u$ points that $P_t$ misses, each at the price $\theta$: that is the factor $\theta^{K-A}$. In both regimes the count of the configurations is at most $4^{K}\theta^{K-A}$, as for a chain.
+- *Where multiplicity $m$ comes from.* In Theorem 90, $m$ forced clusters hang on the same cycle cluster $P_t$. Their union is a set of at least $m(K-A)$ points that $P_t$ misses, and it is counted once, not once for every way of dividing it. The count is largest, $\kappa_m^{K}$, when $P_t$ misses about $(1+m)K$ points.
 - *Lemma 87 is the case without capped and tied indices.*
-- *Checked by a second AI session, not reviewed by a person* (the tied indices in a later session than the rest; that session also found the sum with tied indices to stay below $4^{K}\theta^{K-A}$ numerically for $\theta$ from $\tfrac12$ down to $2^{-L^{2}}$, and pointed out that the restriction $\theta\le\tfrac12$ cannot be dropped). It recomputed the proof and evaluated the sum for the chain numerically ($q=\tfrac12$, $n=2^{12}$ to $2^{40}$): it stays below $2^{-5.9}\,n^{2}/L^{2}$, and grows on average like $n^{1.5}$ to $n^{2}$ depending on the position of $n$.
+- *Checked by a second AI session, not reviewed by a person* (the tied indices of multiplicity $1$ in a later session than the rest, and those of multiplicity $m\ge2$ later again; that session also found the sum with tied indices to stay below $4^{K}\theta^{K-A}$ numerically for $\theta$ from $\tfrac12$ down to $2^{-L^{2}}$, and pointed out that the restriction $\theta\le\tfrac12$ cannot be dropped). It recomputed the proof and evaluated the sum for the chain numerically ($q=\tfrac12$, $n=2^{12}$ to $2^{40}$): it stays below $2^{-5.9}\,n^{2}/L^{2}$, and grows on average like $n^{1.5}$ to $n^{2}$ depending on the position of $n$.

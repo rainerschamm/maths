@@ -1149,6 +1149,7 @@ public class CentralFrames {
    * anchor with a single leaf that is tied (the leaf is forced, and it was given d >= 1 arrows or
    * has an absent arrow to or from a paid point that was given to the paid point) costs at most
    * 2 - d.
+   * Several leaves of the same core point may be merged instead (see sharpMerged).
    * The costs must be less than the gains. Without leaves the condition does not depend on p
    * (the costs are 0 and every gain is at least 1); with leaves it is for p = 1/2.
    */
@@ -1171,7 +1172,7 @@ public class CentralFrames {
   private static final int PAID = 0, LEAF = 1, PENDANT = 2;
 
   /** For counts: switch off the gain from pins, or the capped leaves. */
-  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true;
+  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true;
 
   /** For analysis only (not thread-safe): the least value of costs minus gains seen since it was last reset. */
   static double sharpBest = Double.POSITIVE_INFINITY;
@@ -1215,7 +1216,70 @@ public class CentralFrames {
     return false;
   }
 
-  /** Gives the free absent arrows to their ends so that costs minus gains is least; true if negative. */
+  /**
+   * Theorem 90, merged leaves (p = 1/2). The m >= 2 leaves of a core point t are counted through
+   * their union: they must all be forced, have their absent arrow to t in the same direction and
+   * carry no pendants, and some paid point u must have an absent arrow to all of them or from all
+   * of them. Such a direction counts as m arrows for u; the other arrows between u and these
+   * leaves are not used. The core point then costs log2((1+m)^(1+m) / m^m). A core point with a
+   * single leaf costs 2 if the leaf is forced and is capped or has an absent arrow to or from a
+   * paid point. All other absent arrows between a paid point and a forced point go to the paid point.
+   */
+  private static boolean sharpMerged(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor, boolean[][] used) {
+    int m = e.length;
+    int[] leaves = new int[m];
+    boolean anyMerged = false;
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == LEAF) { leaves[anchor[u]]++; if (!forced[u]) return false; }
+    boolean[] merged = new boolean[m];
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == LEAF && leaves[anchor[u]] >= 2) { merged[u] = true; anyMerged = true; }
+    if (!anyMerged) return false;
+    for (int w = 0; w < m; w++) if (small[w] && !inCore[w] && role[w] == PENDANT && merged[anchor[w]]) return false;
+    int[] given = new int[m];
+    double cost = 0;
+    for (int t = 0; t < m; t++) if (leaves[t] >= 2) {
+      boolean allTo = true, allFrom = true;
+      for (int l = 0; l < m; l++) if (merged[l] && anchor[l] == t) { if (e[l][t]) allTo = false; if (e[t][l]) allFrom = false; }
+      if (!allTo && !allFrom) return false;
+      int common = 0;
+      for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == PAID) {
+        boolean out = true, in = true;
+        for (int l = 0; l < m; l++) if (merged[l] && anchor[l] == t) { if (e[l][u]) out = false; if (e[u][l]) in = false; }
+        int c = (out ? 1 : 0) + (in ? 1 : 0);
+        common += c;
+        given[u] += leaves[t] * c;
+      }
+      if (common == 0) return false;
+      int k = leaves[t];
+      cost += ((k + 1) * Math.log(k + 1) - k * Math.log(k)) / Math.log(2);
+    } else if (leaves[t] == 1) {
+      int l = -1;
+      for (int x = 0; x < m; x++) if (small[x] && !inCore[x] && role[x] == LEAF && anchor[x] == t) l = x;
+      boolean ok = false;
+      for (int w = 0; w < m; w++) if (small[w] && !inCore[w]) {
+        if (role[w] == PENDANT && anchor[w] == l && forced[w]) ok = true;
+        if (role[w] == PAID && (!e[l][w] || !e[w][l])) ok = true;
+      }
+      if (!ok) return false;
+      cost += 2;
+    }
+    double gain = 0;
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == PAID) {
+      int g = given[u], pins = 0;
+      if (forced[u] && !e[u][u]) g++;
+      for (int x = 0; x < m; x++) if (x != u && small[x] && forced[x] && !merged[x]) {
+        // an arrow between two forced paid points is given to the one with the smaller number
+        boolean mine = !(role[x] == PAID && !inCore[x] && forced[u] && x < u);
+        if (mine && !e[u][x] && !used[u][x]) g++;
+        if (mine && !e[x][u] && !used[x][u]) g++;
+        if (e[x][u]) pins++;
+      }
+      if (g < 2) return false;
+      gain += paidGain(g, pinsAllowed ? pins : 0);
+    }
+    return cost - gain < -1e-9;
+  }
+
+  /** Gives the free absent arrows to their ends so that costs minus gains is least; true if negative. Tries merged leaves first. */
   private static boolean sharpArrows(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor) {
     int m = e.length;
     boolean[][] used = new boolean[m][m];                 // the arrow that makes u a leaf or pendant
@@ -1223,6 +1287,7 @@ public class CentralFrames {
       int t = anchor[u];
       if (!e[u][t]) used[u][t] = true; else used[t][u] = true;
     }
+    if (mergedAllowed && sharpMerged(e, small, forced, inCore, role, anchor, used)) return true;
     List<int[]> choice = new ArrayList<>();               // arrows that can go to either end
     int[] got = new int[m];
     for (int c = 0; c < m; c++) for (int u = 0; u < m; u++) {
@@ -1381,15 +1446,25 @@ public class CentralFrames {
    * frames, and much faster.)
    */
   static boolean hasAbsentImage(boolean[][] e) {
-    return absentQuotient(e, new int[e.length], 1, 1);
+    return absentQuotient(e, new int[e.length], 1, 1, Status::absent);
   }
 
-  private static boolean absentQuotient(boolean[][] e, int[] block, int pos, int blocks) {
+  /**
+   * Whether the frame maps p-morphically onto a smaller frame with a central point whose
+   * probability of a partition tends to 0 along a set of sizes of density 1 without being absent:
+   * an oscillating frame or one that is absent at almost all sizes only. Then the same holds for
+   * the frame itself, or it is absent (a partition of the frame gives one of the image, Lemma 9).
+   */
+  static boolean hasAlmostAbsentImage(boolean[][] e) {
+    return absentQuotient(e, new int[e.length], 1, 1, st -> st == Status.OSCILLATING || st == Status.ALMOST_ABSENT);
+  }
+
+  private static boolean absentQuotient(boolean[][] e, int[] block, int pos, int blocks, java.util.function.Predicate<Status> wanted) {
     int m = e.length;
     if (pos < m) {
       for (int b = 0; b <= blocks && b < m; b++) {
         block[pos] = b;
-        if (absentQuotient(e, block, pos + 1, Math.max(blocks, b + 1))) return true;
+        if (absentQuotient(e, block, pos + 1, Math.max(blocks, b + 1), wanted)) return true;
       }
       return false;
     }
@@ -1408,7 +1483,7 @@ public class CentralFrames {
         if (some != 0 && some != all) return false;      // not a quotient
         g[b][c] = some != 0;
       }
-    return classify(blocks).get(canonical(blocks, encode(g))).absent();
+    return wanted.test(classify(blocks).get(canonical(blocks, encode(g))));
   }
 
   /** The arrows among the non-central points, e.g. "12 22 31" (empty: "-"). */
