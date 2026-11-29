@@ -163,6 +163,16 @@ The largest group of open classes with one shape has 13 members (8257011, 836991
 
 8370173 is now proved present ([Theorem 107](statements/107-anchor-seed-source.md): Theorem 64 with a source missed by the seed, the new cluster taken as all its candidates with a prescribed size), together with four further classes of the same form (4193527, 8370109, 3931383, 3931639); and 8369917 by the same theorem extended to $y\not\to z$, together with five further classes (8369839, 8371901, 4062455, 3800311, 3800567). No proof has been written for the others.
 
+## The open classes with a falling first-moment value
+
+Of the 150 open classes, 23 have a first-moment value (`six-point-bounds.txt`, sizes up to $L=24$) that is small and falling. For each of them the criterion of Theorems 88 and 90 fails for exactly one or two sets $S$:
+
+- 15 fail only for a set of three points (for example $\{y_3,y_4,y_5\}$ with $y_5$ forced and a mutual pair $y_4\leftrightarrow y_5$, as in 7847675), and three more (7728631, 8101627, 8363771) also for a set of four;
+- 1 (8109757) fails for $\{y_2,y_4,y_5\}$;
+- 4 (8189935, 8255215, 8257011, 8371927, all with the same first-moment values) fail for a set of four points, three of them forced and the seed not: the seed's parent is a root whose cluster can be large, so the seed may be tiny, and the three forced clusters form a chain in which the last must avoid the arrows of the other two.
+
+For the last four the exact first moment of that case (seed of any size, three forced clusters) is not falling at all sizes: at the position $\tau=0$ of $n$ (the fractional part of $L-\log_2L$) its logarithm is $-4.2$, $-3.3$, $-2.1$ at $L=64,128,256$, rising slowly, while at other positions it falls like a power of $n$ ($-32.8$ at $L=192$, $-37.0$ at $L=256.5$). That is the pattern of [Theorem 71](statements/071-almost-absent.md) and [Theorem 92](statements/092-ties-almost-absent.md): absent at almost all sizes, and possibly without a limit. So "small and falling" at $L\le24$ does not mean absent for these four.
+
 ## The ties
 
 In 26 classes the only obstacle was a division in which the costs of Theorem 90 *equal* the gains. The powers of $n$ cancel, and what happens depends on the powers of $\log n$ and on the position of $n$. Three behaviours were found.
