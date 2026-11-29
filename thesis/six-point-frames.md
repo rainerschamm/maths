@@ -124,6 +124,19 @@ The chain deserves a remark. A cluster without a loop, a second that misses it a
 
 *How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 306 are now proved absent (292 by Theorems 88 and 90, 14 by Theorem 91), 6 have no limiting probability (Corollary 94), and 23 are left. Theorems 88 and 90 also settle 26 classes whose value was not falling (12 of them by merged leaves, see below): a large value means nothing, because the program has a single threshold between small and large clusters.
 
+## Frame 16119775: exact counts
+
+One of the 19 host-free open classes (absent arrows 21 32 43 45 55): frame 30191 with a source $y_1$ that only $y_2$ misses, where $y_2$ plays the cluster $D$ of [Theorem 77](statements/077-frame-30191-present.md). [Lemma 103](statements/103-adding-a-source.md) does not apply because $D$ has about $L$ points in that proof, too many to leave room for the new cluster. A partition is a chain $S$, $C=Z(S)\setminus S$, $P_3$, $P_2$, $P_1$, each cluster inside the set of points that receive no arrow from the previous one and reached by every other point; the last can be taken maximal. Each step of the chain is break-even to leading order, so the outcome is decided by smaller terms.
+
+`scripts/frame16119775_expected.py` computes, under the usual independence approximation, the expected number of partitions and a *capped* count, $\sum_S P(S,C\text{ ok})\min\big(1,\sum_{P_3}P(P_3\text{ ok})\min(1,E[\#P_2\mid R_3])\big)$, which bounds the probability of a partition from above. Natural logarithms, minimum and maximum over 8 positions of $n$ in a period of $L=\log_2n$:
+
+| $L$ | 16 | 32 | 48 | 64 | 96 | 128 |
+|---|---|---|---|---|---|---|
+| expected number | $-6.1$ to $-5.2$ | $-2.3$ to $2.2$ | $3.1$ to $11.2$ | $8.2$ to $21.2$ | $20.0$ to $41.4$ | $31.8$ to $61.9$ |
+| capped count | $-7.9$ to $-6.4$ | $-6.1$ to $-3.3$ | $-3.0$ to $0.6$ | $1.0$ to $4.8$ | $8.3$ to $13.9$ | $14.2$ to $23.0$ |
+
+Both grow like a power of $n$ at every position (the capped count like $n^{0.11}$ to $n^{0.18}$ at $L=128$), so the first moment gives no evidence of absence. The largest terms have the shape of the configurations of Theorem 77: about $L-\log_2(2L)$ points in $S$, a set $B$ of points receiving no arrow from $C$ that is about one and a half times its expected size, and a set $R_3$ of non-receivers of $P_3$ more than twice its expected size, with about one chain per such seed. This points to presence, by a second-moment argument like Theorem 77 with one more level of the chain; that argument has not been carried out. (A growing count is not proof of presence; see the remarks on frame 215 with an anchor, which turned out absent.)
+
 ## The ties
 
 In 26 classes the only obstacle was a division in which the costs of Theorem 90 *equal* the gains. The powers of $n$ cancel, and what happens depends on the powers of $\log n$ and on the position of $n$. Three behaviours were found.

@@ -119,6 +119,8 @@
 
 56. The 22 host-free open classes. Each has a source missed by exactly one point $t$, and collapsing the source gives a present frame. [Lemma 103](thesis/statements/103-adding-a-source.md): adding such a source keeps a frame present if the cluster of $t$ in a second-moment partition leaves at least $(1+\delta)L$ points that receive no arrow from it and the proof places no condition on its outgoing arrows; the new cluster is simply the set of all such points. This holds for the seeds of frames 215, 30191, 30639 and frame 5, and for the cluster $Q$ of frames 40699 and 46973. It settles four six-point classes (three host-free, one with a host) and checks out on two smaller frames already known to be present (123 and 16239). Six-point counts: 291,251 absent, 501 present, 22 oscillating, 16 absent at almost all sizes only, 178 open.
 
+57. Exact counts for frame 16119775, one of the 19 host-free open classes ([six-point-frames.md](thesis/six-point-frames.md), `scripts/frame16119775_expected.py`). Each step of its chain of clusters is break-even to leading order. The expected number of partitions and a capped count that bounds the probability from above both grow like a power of $n$ at every position (capped: $n^{0.11}$ to $n^{0.18}$ at $L=128$), with the largest terms shaped like the configurations of Theorem 77. So there is no first-moment evidence of absence, and the frame probably needs Theorem 77 extended by one level; not carried out. (My guess before the computation was that classes of this kind might be absent.)
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
