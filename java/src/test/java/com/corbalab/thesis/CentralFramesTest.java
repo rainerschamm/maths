@@ -399,12 +399,12 @@ class CentralFramesTest {
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(217, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
         assertEquals(16, c.get(CentralFrames.Status.TIE));          // Theorems 91 and 106: p = 1/2
-        assertEquals(521, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 5 by Theorem 107
+        assertEquals(527, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(156, c.get(CentralFrames.Status.OPEN));
+        assertEquals(150, c.get(CentralFrames.Status.OPEN));
         assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
-        assertEquals(9, c.get(CentralFrames.Status.SOURCE));
+        assertEquals(15, c.get(CentralFrames.Status.SOURCE));
         assertEquals(3, c.get(CentralFrames.Status.JOIN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
         for (Map.Entry<Integer, CentralFrames.Status> en : cl.entrySet()) {

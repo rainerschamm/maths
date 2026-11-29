@@ -133,6 +133,8 @@
 
 63. 8370173 and four related classes are present ([Theorem 107](thesis/statements/107-anchor-seed-source.md)). The frame is Theorem 64's anchor with a seed plus a source missed only by the seed. Lemma 103 does not apply (the new cluster must lie among the senders to the anchor), so the new cluster is taken to be all its candidates with a prescribed size, and Theorem 64's second moment is repeated with one more determined level (expected number at least $n^{0.6}$; first range split at $i=L/100$ because of new cross terms). The check found a false claim in the last range (fixed, at a cost $O(L)E[W]$) and three further open classes covered by the theorem (no loop at the hosted point), which the classifier rule had missed. Six-point counts: 291,253 absent, 521 present, 22 oscillating, 16 absent at almost all sizes only, 156 open.
 
+64. 8369917 and five related classes are present: Theorem 107 extended to the case where the hosted point has no arrow to the source ([Theorem 107](thesis/statements/107-anchor-seed-source.md)). The new cluster must then also receive no arrow from the anchor, which leaves about $U/4$ candidates and lowers the exponent of the expected number to $0.193L$; this suffices because the range of seeds that share all but a few points needs only that the expected number grows faster than a power of $L$. Checked by an independent session (no mathematical error; a missing term and wrong numbers in a remark, fixed). The classifier rule is now restricted to frames with five non-central points. Six-point counts: 291,253 absent, 527 present, 22 oscillating, 16 absent at almost all sizes only, 150 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
