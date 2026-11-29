@@ -117,6 +117,8 @@
 
 55. The axiom frames with a sink. Every host is a sink, and splitting all axiom frames by host and by the number $f$ of absent arrows gives a clean picture ([axiom-patterns.md](thesis/axiom-patterns.md), section 4): with five non-central points, 29,836 axioms (95%) are host-free with $f\ge k+1$ and explained by the sparse-frame theorem alone; 4 are host-free critical cycles with $f=k$; the other 1,524 have a host, and all specialised absence theorems of this work are about them. No axiom frame has a complete point; Lemma 100 now shows that adding a complete point preserves presence for frames that satisfy its conditions. Of the 182 open classes, 160 have a host and 22 are host-free in the critical regime $f=k$ (or $k-1$).
 
+56. The 22 host-free open classes. Each has a source missed by exactly one point $t$, and collapsing the source gives a present frame. [Lemma 103](thesis/statements/103-adding-a-source.md): adding such a source keeps a frame present if the cluster of $t$ in a second-moment partition leaves at least $(1+\delta)L$ points that receive no arrow from it and the proof places no condition on its outgoing arrows; the new cluster is simply the set of all such points. This holds for the seeds of frames 215, 30191, 30639 and frame 5, and for the cluster $Q$ of frames 40699 and 46973. It settles four six-point classes (three host-free, one with a host) and checks out on two smaller frames already known to be present (123 and 16239). Six-point counts: 291,251 absent, 501 present, 22 oscillating, 16 absent at almost all sizes only, 178 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

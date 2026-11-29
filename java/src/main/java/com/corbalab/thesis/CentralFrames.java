@@ -46,6 +46,9 @@ import java.util.TreeMap;
  *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
  *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
+ *   <li>SOURCE: present by Lemma 103 (p = 1/2): a source missed by a single point t, such that
+ *       collapsing the source gives frame 5, 215, 30191, 30639, 40699 or 46973 with t in a qualifying
+ *       role (a seed, or the cluster Q of Theorem 79).
  *   <li>JOIN: present by Lemma 100 and Lemma 101 (p = 1/2): the absent graph has two components, one
  *       part satisfies condition (X) (frames 5, 215, 46973, 40699) and the other condition (Y)
  *       (frames 5, 11, 215, 221, 46973, 40699).
@@ -84,10 +87,10 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, JOIN, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, JOIN, SOURCE, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
-      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != JOIN
+      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != JOIN && this != SOURCE
           && this != OSCILLATING && this != ALMOST_ABSENT && this != OPEN;
     }
   }
@@ -1030,6 +1033,54 @@ public class CentralFrames {
     return (contains(JOIN_X, part[0]) && contains(JOIN_Y, part[1])) || (contains(JOIN_X, part[1]) && contains(JOIN_Y, part[0]));
   }
 
+  /**
+   * Lemma 103 (p = 1/2): qualifying (frame, point) pairs, as (number of points, canonical code,
+   * point): frame 5 point 2 (the seed), 215 point 3, 30191 point 4, 30639 its point without a loop,
+   * 40699 point 3 and 46973 point 4 (the cluster Q of Theorem 79).
+   */
+  private static final int[][] SOURCE_ROLES = {{3, 5, 2}, {4, 215, 3}, {5, 30191, 4}, {5, 30639, -1}, {5, 40699, 3}, {5, 46973, 4}};
+
+  /** Lemma 103: some source s, missed only by t, collapses to a frame of SOURCE_ROLES with t in the listed role. */
+  static boolean sourceAdded(boolean[][] e) {
+    int m = e.length;
+    if (m < 4 || m > 7) return false;
+    for (int s = 1; s < m; s++) {
+      boolean src = true;
+      for (int j = 0; j < m; j++) if (!e[s][j]) src = false;
+      if (!src) continue;
+      int t = -1, miss = 0;
+      for (int j = 1; j < m; j++) if (!e[j][s]) { miss++; t = j; }
+      if (miss != 1 || t == s) continue;
+      boolean[][] g = without(e, s);
+      int ti = t < s ? t : t - 1;                         // index of t in g
+      int code = canonical(m - 1, encode(g));
+      for (int[] r : SOURCE_ROLES) {
+        if (r[0] != m - 1 || r[1] != code) continue;
+        boolean[][] h = frame(m - 1, code);
+        int point = r[2];
+        if (point < 0) for (int i = 1; i < m - 1; i++) if (!h[i][i]) point = i;
+        // is there an isomorphism g -> h sending ti to point?
+        int[] perm = new int[m - 1];
+        if (isoWith(g, h, perm, new boolean[m - 1], 1, ti, point)) return true;
+      }
+    }
+    return false;
+  }
+
+  private static boolean isoWith(boolean[][] g, boolean[][] h, int[] p, boolean[] used, int i, int a, int b) {
+    int m = g.length;
+    if (i == m) {
+      for (int x = 0; x < m; x++) for (int y = 0; y < m; y++) if (g[x][y] != h[p[x]][p[y]]) return false;
+      return p[a] == b;
+    }
+    for (int j = 1; j < m; j++) if (!used[j]) {
+      used[j] = true; p[i] = j;
+      if (isoWith(g, h, p, used, i + 1, a, b)) return true;
+      used[j] = false;
+    }
+    return false;
+  }
+
   private static boolean contains(long[] a, long x) { for (long y : a) if (y == x) return true; return false; }
 
   /** The forced points of the set S (Theorem 88), or null if S is excluded. */
@@ -1430,6 +1481,7 @@ public class CentralFrames {
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
+    else if (sourceAdded(e)) st = Status.SOURCE;
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;

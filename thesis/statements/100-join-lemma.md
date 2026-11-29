@@ -10,10 +10,10 @@ For $t\in X$ the set $N_t$ of [Lemma 38](038-set-equations.md) is the same in $\
 
 Write $V$ for the points of the random frame $\mathcal G$, $L=\log_{1/q}n$, $Z(\cdot)$ as in Lemma 38 (always computed in $\mathcal G$), and let $D$ be the event that every point has more than $pn/2$ successors; $P(D)\to1$ by Chernoff's bound. Let $s_n=(\log n)^{C}$ for a constant $C>1$, say $C=2$ (the configurations used below have up to a constant times $\log n$ points).
 
-**(X) Plentiful small partitions.** There are a family $\Omega$ of *configurations* $\omega=(P_t)_{t\in X}$ (disjoint non-empty sets of points with union $U_\omega$ of at most $s_n$ points) and events $G_\omega$ such that
+**(X) Plentiful small partitions.** There are a family $\Omega$ of *configurations* $\omega$, each consisting of disjoint non-empty sets $P_t$, $t\in X$, and possibly some further auxiliary sets, all disjoint, with union $U_\omega$ of at most $s_n$ points, and events $G_\omega$ such that
 
 - (X1) $G_\omega$ is the intersection of an event determined by the arrows with both ends in $U_\omega$ and an event determined by the arrows with exactly one end in $U_\omega$ that is increasing in those arrows;
-- (X2) on $G_\omega\cap D$, the sets $P_t$ together with the central cluster $V\setminus U_\omega$ form an $\mathcal F_X$-partition;
+- (X2) on $G_\omega\cap D$, the sets $P_t$ together with the central cluster $V\setminus\bigcup_tP_t$ form an $\mathcal F_X$-partition (the auxiliary sets, as in [Theorem 77](077-frame-30191-present.md), lie in the central cluster);
 - (X3) the number $W=\sum_{\omega\in\Omega}\mathbf 1[G_\omega]$ satisfies $E[W]\le M_n$ and $P(W\ge c\,M_n)\to1$ for some numbers $M_n>0$ and a constant $c>0$.
 
 **(Y) Partitions that avoid a small set.** For a set $U$ of points let $H_U$ be the event that there are disjoint non-empty sets $Q_u\subseteq V\setminus U$, $u\in Y$, of total size at most $pn/8$, with $Z(Q_u)=\bigcup_{c\in N_u}Q_c$ for every $u\in Y$. Suppose
@@ -26,11 +26,11 @@ $$
 
 ## Proof
 
-*Step 1: compatible pieces give a partition.* Suppose $D$ holds, $G_\omega$ holds for some $\omega\in\Omega$, and $H_{U_\omega}$ holds with sets $(Q_u)_{u\in Y}$. Put $A=V\setminus(U_\omega\cup\bigcup_uQ_u)$. The clusters $P_t$ ($t\in X$), $Q_u$ ($u\in Y$) and $A$ are disjoint and cover $V$; $A$ is non-empty. Check Lemma 38 for $\mathcal F$:
+*Step 1: compatible pieces give a partition.* Suppose $D$ holds, $G_\omega$ holds for some $\omega\in\Omega$, and $H_{U_\omega}$ holds with sets $(Q_u)_{u\in Y}$. Put $A=V\setminus(\bigcup_tP_t\cup\bigcup_uQ_u)$. The clusters $P_t$ ($t\in X$), $Q_u$ ($u\in Y$) and $A$ are disjoint and cover $V$; $A$ is non-empty. Check Lemma 38 for $\mathcal F$:
 
 - for $t\in X$: $Z(P_t)=\bigcup_{c\in N_t}P_c$, because by (X2) the $P$'s form an $\mathcal F_X$-partition of $\mathcal G$ and $N_t$ is the same in $\mathcal F$;
 - for $u\in Y$: $Z(Q_u)=\bigcup_{c\in N_u}Q_c$ by the definition of $H_{U_\omega}$;
-- for the central point: $Z(A)=\emptyset$, because $|V\setminus A|\le s_n+pn/8<pn/2$ and every point has more than $pn/2$ successors.
+- for the central point: $Z(A)=\emptyset$, because $|V\setminus A|\le s_n+pn/8<pn/2$ (the $Q_u$ lie outside $U_\omega$, so the sets are disjoint) and every point has more than $pn/2$ successors.
 
 So $\mathcal G$ has an $\mathcal F$-partition.
 
@@ -72,7 +72,7 @@ $$
 P(\neg H_U)\le P(\neg D)+P(W^{U}=0)\le P(\neg D)+\frac{E[(W^{U})^{2}]}{E[W^{U}]^{2}}-1\le P(\neg D)+\frac{1+o(1)}{(1-s_n^{2}/n)^{2}}-1,
 $$
 
-uniformly in $|U|\le s_n$ (a configuration disjoint from $U$ with $G_\omega$ and $D$ gives sets as in $H_U$). This applies to frame 215 at $p=\tfrac12$ ([Theorem 45](045-frame-215-present.md): the configurations $(S,C,P)$ and the requirements (g1) to (g5) with "$S$ independent" have the form (X1): (g1) and independence concern arrows inside $S\cup C\cup P$; each of (g2), (g3), (g5) splits into requirements for points of $S\cup C\cup P$ (arrows inside) and for points outside, which must send arrows into $S$, $C$, $P$; and (g4) asks $C$ to send arrows to the points outside; all the cross requirements ask for arrows to be present. (X2) is the last paragraph of that proof), and to frames 46973 and 40699 ([Theorem 79](079-mutual-pair-frames-present.md)): there (f) concerns arrows inside the configuration; (d1) to (d4), for points outside it, ask for arrows into the four sets, and (d5) for arrows from $T$ to the points outside, all present; the probability of a configuration depends only on the sizes; $E[W^{2}]\le(1+o(1))E[W]^{2}+O(E[W])$ with $E[W]\to\infty$; and (X2) is the paragraph "A good configuration gives a partition" there.
+uniformly in $|U|\le s_n$ (a configuration disjoint from $U$ with $G_\omega$ and $D$ gives sets as in $H_U$). This applies to frames 30191 and 30639 ([Lemma 103](103-adding-a-source.md), where this is checked), to frame 215 at $p=\tfrac12$ ([Theorem 45](045-frame-215-present.md): the configurations $(S,C,P)$ and the requirements (g1) to (g5) with "$S$ independent" have the form (X1): (g1) and independence concern arrows inside $S\cup C\cup P$; each of (g2), (g3), (g5) splits into requirements for points of $S\cup C\cup P$ (arrows inside) and for points outside, which must send arrows into $S$, $C$, $P$; and (g4) asks $C$ to send arrows to the points outside; all the cross requirements ask for arrows to be present. (X2) is the last paragraph of that proof), and to frames 46973 and 40699 ([Theorem 79](079-mutual-pair-frames-present.md)): there (f) concerns arrows inside the configuration; (d1) to (d4), for points outside it, ask for arrows into the four sets, and (d5) for arrows from $T$ to the points outside, all present; the probability of a configuration depends only on the sizes; $E[W^{2}]\le(1+o(1))E[W]^{2}+O(E[W])$ with $E[W]\to\infty$; and (X2) is the paragraph "A good configuration gives a partition" there.
 
 **(b) Seeds that extend.** [Lemma 101](101-three-joins-present.md) checks (X) and (Y) directly for some frames whose presence proofs are of the kind "a typical seed extends to a partition": frames 5, 11 and 221.
 

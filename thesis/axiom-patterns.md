@@ -73,7 +73,9 @@ Splitting all axiom frames by whether they have a host and by the number $f$ of 
 
 (With one non-central point, $K_2$ has no host and $f=k=1$.) So **95% of the axioms with five non-central points are host-free sparse frames**, explained by one theorem, and the rest have a host. All the specialised absence theorems of this work are about frames with a host. Deleting the hosted point from an axiom frame with a host gives an absent frame in 1,210 of the 1,524 cases, a present one in 312, and (for two different hosted points) both in 2; no further pattern was found there.
 
-**The open classes split the same way.** Of the 182 open six-point classes, 160 have a host. The other 22 are host-free with $f=k$ (21 of them) or $f=k-1$ (1): the *critical* regime, where the sparse-frame theorem just fails and the probability of a partition, when it tends to $0$, does so only like a power of $\log n$ (as for the critical cycles).
+**The open classes split the same way.** Of the 182 open six-point classes (before Theorem 103), 160 had a host. The other 22 were host-free with $f=k$ (21 of them) or $f=k-1$ (1): the *critical* regime, where the sparse-frame theorem just fails and the probability of a partition, when it tends to $0$, does so only like a power of $\log n$ (as for the critical cycles).
+
+**The 22 host-free open classes** all have a *source* (a point with arrows to everything) that exactly one point misses; collapsing the source gives a present frame. [Lemma 103](statements/103-adding-a-source.md) shows that adding such a source keeps a frame present when the missed point's cluster leaves at least $(1+\delta)\log_{1/q}n$ points that receive no arrow from it and the presence proof places no condition on arrows out of that cluster; this settles three of the 22 (and one class with a host). For the others the missed point's cluster is too large, often because the missed point is a sink.
 
 **Observed, not proved:** a host-free frame with fewer than $k$ absent arrows is never an axiom frame (it has a kernel, maps onto a smaller absent frame, or is present; one six-point class is open).
 
