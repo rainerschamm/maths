@@ -42,7 +42,7 @@ import java.util.TreeMap;
  *   <li>LEAVES: absent by Theorem 90 (for p = 1/2), the same criterion in which a cluster may hang
  *       on a cycle of absent arrows by a single arrow (leaves, pins, capped and tied leaves;
  *       Lemma 89).
- *   <li>TIE: absent by Theorem 91 (for p = 1/2): the criterion of Theorem 90 fails for one set only,
+ *   <li>TIE: absent by Theorem 91 (chainTie) or Theorem 106 (twoLeafTie), for p = 1/2: for Theorem 91, the criterion of Theorem 90 fails for one set only,
  *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
  *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
@@ -1028,6 +1028,34 @@ public class CentralFrames {
     return false;
   }
 
+  /**
+   * Theorem 106: five non-central points s, c, b, l1, l2 with s -> s absent, an absent arrow between c
+   * and s and between b and c (in some direction), b -> l1 and b -> l2 absent; the set S0 of these
+   * five points has all five among its forced points; and every other proper set of points is covered by
+   * Theorems 88 and 90 (criterionRule != 0). Only frames with exactly five non-central points.
+   */
+  static boolean twoLeafTie(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    int s0 = (1 << m) - 2;                                // all non-central points
+    for (int mask = 1; mask < (1 << m) - 1; mask++) if (mask != s0 && criterionRule(e, mask) == 0) return false;
+    boolean[] forced = forcedPoints(e, s0);
+    if (forced == null) return false;
+    for (int s = 1; s < m; s++) {
+      if (e[s][s] || !forced[s]) continue;
+      for (int c = 1; c < m; c++) {
+        if (c == s || !forced[c] || (e[c][s] && e[s][c])) continue;
+        for (int b = 1; b < m; b++) {
+          if (b == s || b == c || !forced[b] || (e[b][c] && e[c][b])) continue;
+          int leaves = 0;
+          for (int l = 1; l < m; l++) if (l != s && l != c && l != b && !e[b][l] && forced[l]) leaves++;
+          if (leaves == 2) return true;
+        }
+      }
+    }
+    return false;
+  }
+
   /** Frames that satisfy (X), resp. (Y), of Lemma 100 at p = 1/2, as (number of points, canonical code). */
   private static final long[] JOIN_X = {3L << 32 | 5, 4L << 32 | 215, 5L << 32 | 46973, 5L << 32 | 40699};
   private static final long[] JOIN_Y = {3L << 32 | 5, 3L << 32 | 11, 4L << 32 | 215, 4L << 32 | 221, 5L << 32 | 46973, 5L << 32 | 40699};
@@ -1501,7 +1529,7 @@ public class CentralFrames {
     else if (cutOff(e) > 0) st = Status.CUTOFF;
     else if (criterion(e, false)) st = Status.CRITERION;
     else if (criterion(e, true)) st = Status.LEAVES;
-    else if (chainTie(e)) st = Status.TIE;
+    else if (chainTie(e) || twoLeafTie(e)) st = Status.TIE;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;

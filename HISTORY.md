@@ -127,6 +127,8 @@
 
 60. Exact counts for 16118783 and 16241663, the two open tree frames that fail condition (C2) of Theorem 105 ([six-point-frames.md](thesis/six-point-frames.md), `scripts/two_leaves_expected.py`). The expected number of partitions grows like $n^{2.5}$, but the capped count, an upper bound for the probability under the independence approximation, falls at every position: like a power of $n$ at most positions and like a power of $\log n$ (about $L^{-2}$) at the best. So both are probably absent, in the tie-like regime of Theorems 91 and 92; no proof, and no new axiom yet.
 
+61. Frames 16118783 and 16241663 are absent ([Theorem 106](thesis/statements/106-two-leaves-tie.md)). For both, the criterion of Theorems 88 and 90 fails only for the set of all five non-central points, and that case leads to the same sum: a chain of three clusters whose last cluster must leave room for two leaves. Conditioning on the three clusters, the leaves fit only if the set of non-receivers of the last cluster has at least $2K-1$ points; the exponent is $-K(2\chi(x/2)+\chi(w)+2\chi(y))$, zero at one lattice point, so the probability of a partition is at most $C/(\log n)^{2}$ (a tie like Theorem 91). The check found that the general statement needed all five points forced and that one independence step needed restating; fixed and confirmed. The two classes are new irredundant axioms: the list now has 31,366 with five non-central points. Six-point counts: 291,253 absent, 516 present, 22 oscillating, 16 absent at almost all sizes only, 161 open.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

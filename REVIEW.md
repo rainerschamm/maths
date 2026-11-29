@@ -13,7 +13,7 @@ For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* i
 | 2 | 10 | 7 | 3 | 0 | 0 |
 | 3 | 104 | 92 | 12 | 0 | 0 |
 | 4 | 3,044 | 2,966 | 74 | 4 | 0 |
-| 5 | 291,968 | 291,251 | 516 | 22 | 179 (16 of them absent at almost all sizes) |
+| 5 | 291,968 | 291,253 | 516 | 22 | 177 (16 of them absent at almost all sizes) |
 
 The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
 
@@ -33,7 +33,7 @@ After that the results fall into five groups that can be checked independently o
 | D | [45](thesis/statements/045-frame-215-present.md), [52](thesis/statements/052-type-e.md), [62](thesis/statements/062-frames-30639-16239-present.md), [64](thesis/statements/064-anchor-with-seed.md), [77](thesis/statements/077-frame-30191-present.md)/[78](thesis/statements/078-coinciding-arrows-chain.md), [79](thesis/statements/079-mutual-pair-frames-present.md)/[80](thesis/statements/080-coinciding-arrows-mutual-pair.md) | presence of single frames by a second moment | second moment over seeds | 200 to 270 lines each for 77 and 79 |
 | E | [10](thesis/statements/010-anchor-construction.md), [36](thesis/statements/036-frame-319-present.md), [39](thesis/statements/039-in-seeds.md)–[44](thesis/statements/044-precise-link.md), [58](thesis/statements/058-anchored-out-seed.md)–[61](thesis/statements/061-frame-40703-present.md), [84](thesis/statements/084-covering-general-constant.md)–[86](thesis/statements/086-anchored-in-stars.md) | presence of families, for every $p$ | explicit constructions with covering lemmas | 70 to 90 lines each for 85 and 86 |
 
-The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,251 absent classes at the four sizes. So checking group A checks most of the absence side at once.
+The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,253 absent classes at the four sizes. So checking group A checks most of the absence side at once.
 
 ## 3. Suggested order
 

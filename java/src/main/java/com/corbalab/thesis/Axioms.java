@@ -48,7 +48,7 @@ public final class Axioms {
       case CUTOFF: return new String[] {"", "66", "67", "68", "69", "70", "75", "76"}[CentralFrames.cutOff(e)];
       case CRITERION: return "88";
       case LEAVES: return "90";
-      case TIE: return "91";
+      case TIE: return CentralFrames.chainTie(e) ? "91" : "106";
       default: return "?";
     }
   }
