@@ -54,7 +54,7 @@ import java.util.TreeMap;
  *       (frames 5, 11, 215, 221, 46973, 40699).
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
- *   <li>MOMENT: present by a second-moment theorem: frame 215 and the frames obtained from it by
+ *   <li>MOMENT (includes frame 16119775, Theorem 104): present by a second-moment theorem: frame 215 and the frames obtained from it by
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
@@ -543,6 +543,25 @@ public class CentralFrames {
             if (s == c || s == t || s == u || c == t || c == u || t == u) continue;
             if (!e[s][s] && !e[c][s] && !e[c][t] && !e[t][u]) return true;
           }
+    return false;
+  }
+
+  /**
+   * Theorem 104 (frame 16119775): five non-central points s, c, t, u, v whose absent arrows are
+   * exactly the loop at s, c -> s, c -> t, t -> u and u -> v. This is frame 30191 with a point v
+   * that only u misses.
+   */
+  static boolean chainWithTwoChoices(boolean[][] e) {
+    int m = e.length;
+    if (m != 6 || missingCount(e) != 5) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int t = 1; t < m; t++)
+          for (int u = 1; u < m; u++)
+            for (int v = 1; v < m; v++) {
+              if (s == c || s == t || s == u || s == v || c == t || c == u || c == v || t == u || t == v || u == v) continue;
+              if (!e[s][s] && !e[c][s] && !e[c][t] && !e[t][u] && !e[u][v]) return true;
+            }
     return false;
   }
 
@@ -1477,7 +1496,7 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;

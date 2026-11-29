@@ -399,10 +399,11 @@ class CentralFramesTest {
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(217, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
         assertEquals(14, c.get(CentralFrames.Status.TIE));          // Theorem 91: p = 1/2
-        assertEquals(501, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103
+        assertEquals(502, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(178, c.get(CentralFrames.Status.OPEN));
+        assertEquals(177, c.get(CentralFrames.Status.OPEN));
+        assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
         assertEquals(4, c.get(CentralFrames.Status.SOURCE));
         assertEquals(3, c.get(CentralFrames.Status.JOIN));
         // no frame satisfies both an absence rule and a presence rule; no open frame has a complete point
@@ -416,7 +417,7 @@ class CentralFramesTest {
             boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
-                    || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
+                    || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0) || CentralFrames.chainWithTwoChoices(e0)
                     || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e)
                     || CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e)
                     || CentralFrames.anchoredInStar(e) || CentralFrames.joinPresent(e) || CentralFrames.sourceAdded(e);
@@ -481,7 +482,7 @@ class CentralFramesTest {
                     boolean pres = CentralFrames.anchors(e1) >= 0 || CentralFrames.seed(e1) > 0 || CentralFrames.outTree(e0)
                             || CentralFrames.secondMoment(e1) || CentralFrames.anchoredOutSeed(e1) > 0
                             || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
-                            || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0)
+                            || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0) || CentralFrames.chainWithTwoChoices(e0)
                             || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e1)
                             || CentralFrames.outForest(e1) || CentralFrames.anchoredOutForest(e1)
                             || CentralFrames.anchoredInStar(e1) || CentralFrames.oscillating(e1);
