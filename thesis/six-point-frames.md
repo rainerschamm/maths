@@ -173,6 +173,26 @@ Of the 150 open classes, 23 have a first-moment value (`six-point-bounds.txt`, s
 
 For the last four the exact first moment of that case (seed of any size, three forced clusters) is not falling at all sizes: at the position $\tau=0$ of $n$ (the fractional part of $L-\log_2L$) its logarithm is $-4.2$, $-3.3$, $-2.1$ at $L=64,128,256$, rising slowly, while at other positions it falls like a power of $n$ ($-32.8$ at $L=192$, $-37.0$ at $L=256.5$). That is the pattern of [Theorem 71](statements/071-almost-absent.md) and [Theorem 92](statements/092-ties-almost-absent.md): absent at almost all sizes, and possibly without a limit. So "small and falling" at $L\le24$ does not mean absent for these four.
 
+**The sums for the uncovered sets alone.** `FirstMoment` with `-Dfirstmoment.uncovered=true -Dfirstmoment.masks=true` sums only the sets $S$ that the criterion leaves uncovered, one line per set (named by its large clusters). Over eight positions of $n$ in each period, near $L=32,64,96$, the largest value of $\log_{10}$ of the sum (8255215, 8257011 and 8371927 have the same values as 8189935 in `six-point-bounds.txt` and were not rerun):
+
+| Classes | Uncovered set (large clusters) | $L\approx32$ | $L\approx64$ | $L\approx96$ | Rate |
+|---|---|---|---|---|---|
+| 7847675, 16105211 | $\{1,2\}$ | $-9.0$ | $-18.5$ | $-28.1$ | $n^{-1.0}$ |
+| 7978747, 8101371 | $\{1,2\}$ | $-10.0$ | $-19.4$ | $-29.1$ | $n^{-1.0}$ |
+| 8240891 | $\{1,2\}$ | $-8.7$ | $-18.2$ | $-27.8$ | $n^{-1.0}$ |
+| 3923451 | $\{1,2\}$ | $-13.3$ | $-26.7$ | $-40.2$ | $n^{-1.4}$ |
+| 7577083, 7712247, 7839483, 8232699 | $\{1,2\}$ | $-15.9$ | $-29.2$ | $-42.4$ | $n^{-1.4}$ |
+| 3534327, 7716603, 16097019 | $\{1,2\}$ | $-24.0$ | $-46.6$ | $-69.1$ | $n^{-2.35}$ |
+| 3796471, 7843579 | $\{1,2\}$ | $-158$ | $-739$ | $-1771$ | faster than any power |
+| 8109757 | $\{1,3\}$ | $-103$ | $-486$ | $-1174$ | faster than any power |
+| 7728631 | $\{1,2\}$; $\{1\}$ | $-10.0$; $-17.8$ | $-19.4$; $-36.3$ | $-29.1$; $-55.6$ | $n^{-1.0}$; $n^{-2.0}$ |
+| 8101627, 8363771 | $\{1,2\}$; $\{2\}$ | $-6.6$; $-3.7$ | $-11.6$; $-4.2$ | $-15.6$; $-4.4$ | $n^{-0.45}$; slow |
+| 8189935 (group D) | $\{1\}$ | $-6.0$ | $-7.0$ | $-7.5$ | slow |
+
+So 17 classes look absent with room to spare: every uncovered set falls like a power of $n$ at every position, and the smallest rate is $n^{-1}$. The smallest value over the positions falls much faster in every class, so a slow fall of the largest value at a single position is the sign of a tie. In 8101627 and 8363771 the four-point set (small $y_1,y_3,y_4,y_5$) is a tie of that kind, and so is the seed set of group D; the largest value falls only by a factor 3 to 5 from $L=32$ to $96$, like a power of $L$. These five classes need an exact computation as for Theorems 91 and 92 before anything can be said. All of this is numerical: `FirstMoment` uses one threshold between small and large clusters and does not bound the medium sizes, which is the gap that Theorem 88 closes with its crude bounds.
+
+(Before this, `FirstMoment` computed the factor $W^N$ in double precision with $W$ within about $2^{-L}$ of 1, which rounds to 1 from about $L=50$ on; it now sums the deficit $1-W$ as positive terms. The values for $L\le48$, and so `six-point-bounds.txt`, are unchanged.)
+
 ## The ties
 
 In 26 classes the only obstacle was a division in which the costs of Theorem 90 *equal* the gains. The powers of $n$ cancel, and what happens depends on the powers of $\log n$ and on the position of $n$. Three behaviours were found.

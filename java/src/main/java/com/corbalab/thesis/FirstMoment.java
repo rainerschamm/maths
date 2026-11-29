@@ -28,11 +28,19 @@ import java.util.Map;
  * falling value is evidence of absence. A large value is evidence of nothing, because the sum
  * counts choices of clusters that further conditions would rule out.
  *
- * <p>Usage: FirstMoment m code [L ...]       (log2 n = L; default 14 18 22 26)
+ * <p>Usage: FirstMoment m code [L ...]       (log2 n = L; default 14 18 22 26; with
+ *        -Dfirstmoment.masks=true also the contribution of each set of large clusters; with
+ *        -Dfirstmoment.uncovered=true only the sets of small clusters that Theorems 88 and 90 leave uncovered)
  *        FirstMoment m open [L ...]       (all classes of size m that are not settled; default 12 16 20 24)
  */
 public final class FirstMoment {
   private FirstMoment() {}
+
+  /** With -Dfirstmoment.masks=true, print the contribution of every set of large clusters. */
+  static final boolean PER_MASK = Boolean.getBoolean("firstmoment.masks");
+
+  /** With -Dfirstmoment.uncovered=true, sum only the sets that Theorems 88 and 90 leave uncovered. */
+  static final boolean UNCOVERED = Boolean.getBoolean("firstmoment.uncovered");
 
   /** log10 of the bound, and the set of large clusters (bit mask) that contributes most. */
   static double[] bound(boolean[][] e, double L) {
@@ -49,7 +57,7 @@ public final class FirstMoment {
       List<Integer> small = new ArrayList<>(), large = new ArrayList<>();
       large.add(0);
       for (int i = 1; i < m; i++) if ((mask >> (i - 1) & 1) != 0) large.add(i); else small.add(i);
-      boolean ok = true;
+      boolean ok = !UNCOVERED || CentralFrames.criterionRule(e, ~(mask << 1) & ((1 << m) - 2)) == 0;
       for (int a : large) for (int b : large) if (!e[a][b]) ok = false;                 // (E1) of Theorem 88
       int s = small.size();
       int[] sm = new int[s];
@@ -79,17 +87,26 @@ public final class FirstMoment {
           for (int i = 0; i < s && t > -1e300; i++)
             for (int j = 0; j < s; j++)
               t += e[sm[i]][sm[j]] ? k[i] * l1[k[j]] : -k[i] * (double) k[j] * ln2;
-          double w = 0;
+          // W = sum of om[pi]. For large n, W is within about 2^-L of 1 and double precision would
+          // round it to 1 from about log2 n = 50 on, so the deficit 1 - W is summed as positive terms:
+          // the patterns of arrows into the small clusters are disjoint events of total probability 1,
+          // so 1 - W = sum of P(pattern) over the patterns of no large cluster, plus
+          // P(pattern) (1 - min(1, fit)) over the patterns of the large clusters.
           double[] om = new double[pat.length];
-          for (int pi = 0; pi < pat.length; pi++) {
+          double deficit = 0;
+          for (int pt = 0, pi = 0; pt < (1 << s); pt++) {
             double x = 1;
-            for (int j = 0; j < s; j++) x *= (pat[pi] >> j & 1) != 0 ? 1 - q[k[j]] : q[k[j]];
-            double fit = 0;                              // no arrow from the small clusters that do not reach the large one
-            for (int o : outs[pi]) { double y = 1; for (int j = 0; j < s; j++) if ((o >> j & 1) != 0) y *= q[k[j]]; fit += y; }
-            om[pi] = x * Math.min(1.0, fit); w += om[pi];
+            for (int j = 0; j < s; j++) x *= (pt >> j & 1) != 0 ? 1 - q[k[j]] : q[k[j]];
+            if (pi < pat.length && pat[pi] == pt) {
+              double fit = 0;                            // no arrow from the small clusters that do not reach the large one
+              for (int o : outs[pi]) { double y = 1; for (int j = 0; j < s; j++) if ((o >> j & 1) != 0) y *= q[k[j]]; fit += y; }
+              om[pi] = x * Math.min(1.0, fit);
+              if (fit < 1) deficit += x * (1 - fit);
+              pi++;
+            } else deficit += x;
           }
-          w = Math.min(1.0, w);
-          t += (n - tot) * Math.log(w);
+          double w = 1.0 - deficit;
+          t += (n - tot) * Math.log1p(-deficit);
           for (int pi = 0; pi < pat.length; pi++) {       // the clusters with this pattern need more than B points each
             double mu = (n - tot) * om[pi] / w;
             if (mu < need[pi]) t += need[pi] - mu + need[pi] * Math.log(mu / need[pi]);
@@ -100,6 +117,11 @@ public final class FirstMoment {
           if (i == s) break;
           k[i]++;
         }
+      }
+      if (PER_MASK && sum > Double.NEGATIVE_INFINITY) {
+        StringBuilder lg = new StringBuilder();
+        for (int i = 1; i < m; i++) if ((mask >> (i - 1) & 1) != 0) lg.append(i);
+        System.out.printf("    large clusters {%s}: log10 %.2f%n", lg, sum / Math.log(10));
       }
       if (sum > best) { best = sum; bestMask = mask; }
       total = total == Double.NEGATIVE_INFINITY ? sum : Math.max(total, sum) + Math.log1p(Math.exp(-Math.abs(total - sum)));
