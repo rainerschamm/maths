@@ -95,6 +95,8 @@
 
     Six-point counts: 291,239 absent, 494 present, 16 oscillating, 22 absent at almost all sizes only, 197 open.
 
+45. Presence among the open six-point classes: a census, no theorem. Interchangeable points give no reduction (the clusters that would have to be divided have about $\log n$ points). The largest group is frame 215 with an anchor; for one of its classes the exact expected number of configurations grows like $n^{0.85}$ to $n^{1.0}$ at every position of $n$, so a second moment in the manner of Theorems 45 and 64 is the way, and it is a proof of that length. A first estimate by hand had suggested that the expected number tends to $0$ at a quarter of the positions; the exact sum says otherwise.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

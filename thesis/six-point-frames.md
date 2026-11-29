@@ -143,11 +143,22 @@ The middle row is the interesting one. If the expected number at the best sizes 
 
 **Why the 23 others with a falling value are not reached.** Besides the six ties of the last row: in most of them two clusters are not forced singly, but their sizes must add up to about $L$. A rule for this in the crude part settled three classes and was left out; the others would need it in the sharp part.
 
+## Presence: what the open classes would need
+
+A census of the 197 open classes, looking for ways to reduce them to frames that are already known to be present.
+
+- **No reduction by interchangeable points.** 155 classes have no two points with the same arrows to and from all others. In 24 classes two points are interchangeable and joined by all four arrows, and merging them gives a frame that is present (20) or oscillating (4). But in the known partitions of those frames the cluster concerned has about $\log n$ points, so it cannot simply be divided in two as in [Lemma 81](statements/081-adding-complete-points.md); the construction would have to be redone with two such clusters.
+- **By the frame that remains without the hosted point** (the table above): 40 on frame 30591 and 14 on frame 30207, which are both frame 215 with a further point; 34 on 16255, 8 on 30719, 7 on 14207; 30 on 30655; 4 on 46975; 38 where the remainder is absent; 22 without a hosted point.
+- **Frame 215 with an anchor looks present.** For class 3382511 (absent arrows 15 24 25 34 35 44 45 53 54 55) the natural configuration is: a single point $v$ for the hosted point; an independent set $S$ with no arrows to or from $v$, into which every in-neighbour of $v$ sends an arrow; and a division of the other points that send no arrow into $S$ into two clusters, as in frame 215. The exact expected number of such configurations (`scripts/frame215_anchor_expected.py`) grows like $n^{0.85}$ to $n^{1.0}$ at every position of $n$, for $L$ from $20$ to $320$. So a second moment over $(v,S)$ has room, at all sizes. The proof would combine [Theorem 64](statements/064-anchor-with-seed.md) (an anchor with a seed) with the divided class of [Theorem 45](statements/045-frame-215-present.md); it has not been written. The classes of this group differ in the arrows between the hosted point and the other three clusters, and the expected number has to be computed for each pattern.
+
+Every open class looked at so far needs an argument of this size (a second moment of the length of Theorems 64 or 77). There is no general presence criterion corresponding to Theorem 88.
+
 ## What to do next
 
 1. Have Theorems 88, 90 and 91 checked, in that order ([REVIEW.md](../REVIEW.md)).
 2. The six classes of Theorem 92: a second moment at the exceptional sizes, to see whether a partition exists there with a probability strictly between $0$ and $1$.
-3. For the 174 other open classes nothing is known. They are the candidates for presence: 89 on anchor frames other than the three named above, 22 without a hosted point, and the rest spread over the groups.
+3. Frame 215 with an anchor (up to 54 classes): the expected number for each pattern of arrows at the hosted point, then the second moment.
+4. For the other open classes nothing is known beyond the first-moment values.
 
 ## Reproducing
 
