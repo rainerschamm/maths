@@ -1,6 +1,6 @@
 # Patterns among the axioms
 
-*November 2026. An inspection of the irredundant axiom frames of [axioms.md](axioms.md) (the minimal absent frames) for regularities, at $p=\tfrac12$, with up to five non-central points. One regularity is proved ([Theorem 99](statements/099-frames-without-a-sink.md)); the others are observations or conjectures, marked as such.*
+*November 2026. An inspection of the irredundant axiom frames of [axioms.md](axioms.md) (the minimal absent frames) for regularities, at $p=\tfrac12$, with up to five non-central points. Proved: [Theorem 99](statements/099-frames-without-a-sink.md) and its strengthening [Theorem 102](statements/102-initial-components.md), which also explains most of section 3; joins in part ([Lemma 100](statements/100-join-lemma.md)). The rest are observations or conjectures, marked as such.*
 
 Throughout, the frames have a central point $x$ and non-central points $y_1,\dots,y_k$. The **absent graph** of a frame is the digraph on $y_1,\dots,y_k$ whose arcs are the absent arrows $y_i\not\to y_j$ with $i\ne j$.
 
@@ -38,9 +38,9 @@ If the absent graph is disconnected, with components $X_1,\dots,X_r$, then every
 
 It would explain why no axiom frame has a disconnected absent graph (this holds for all 31,797 axiom frames with up to five non-central points). It predicted that the three open six-point classes 16121789, 16121823 and 16244669 are present, and this is now proved (Theorem 101). In each of them one part is a frame with two non-central points, one of which has a host (codes 5 and 11, both anchor frames), and the other is frame 215 (in 16121789 and 16121823) or frame 221 (in 16244669), with three non-central points. The prediction is for $p=\tfrac12$ (frame 215 is proved present only for $p<0.7485$). Their anchor parts are not joined through the anchor construction (a single-point cluster would have to receive arrows from every point of the other part's clusters, at a cost $p$ per point) but through seed partitions with clusters of about $\log n$ points, which frames 5 and 11 also have.
 
-## 3. Observation: converses
+## 3. Converses: mostly explained
 
-The **converse** of a frame reverses all arrows. Being absent is not closed under converse: among the absent frames that are not axiom frames, 6 of 70, 54 of 2,558 and 578 of 259,887 (three, four and five non-central points) have a converse that is not absent. But **the converse of every axiom frame is absent** (2, 22, 408 and 31,364 cases), though often not minimal:
+The **converse** of a frame reverses all arrows. Being absent is not closed under converse: among the absent frames that are not axiom frames, 6 of 70, 54 of 2,558 and 578 of 259,887 (three, four and five non-central points) have a converse that is not absent. But **the converse of every axiom frame is absent** (1, 2, 22, 408 and 31,364 cases), though often not minimal:
 
 | Non-central points | converse is the same class | converse is an axiom frame | converse absent, not an axiom frame | converse not absent |
 |---|---|---|---|---|
@@ -49,7 +49,11 @@ The **converse** of a frame reverses all arrows. Being absent is not closed unde
 | 4 | 60 | 104 | 244 | 0 |
 | 5 | 883 | 8,516 | 21,965 | 0 |
 
-There is no obvious reason for this. A random frame and its converse have the same distribution, but $\mathcal G$ maps onto $\mathcal F$ and $\mathcal G^{-1}$ onto $\mathcal F^{-1}$ are different events, because the back condition of a p-morphism looks only at successors.
+**Why, for almost all of them** ([Theorem 102](statements/102-initial-components.md), proved). The converse of a frame has a sink exactly when the frame has a *source* (a non-central point with arrows to all non-central points, itself included). So the converse of a frame without a source has no sink and is absent by Theorem 99. More generally, it is absent if some terminal strong component of the absent graph is not a single source. This explains 1, 2, 20, 394 and 31,105 of the axiom frames with 1 to 5 non-central points; 31,043 of the last have no source at all.
+
+**The rest.** 2, 14 and 259 axiom frames have one or two sources, and every terminal component of their absent graph is a single source. Their converses are absent too, but by different theorems case by case (kernel, transfer, sparse frames, critical cycles, Theorem 91), and nothing common was found: removing the sources and reversing gives a present frame in some cases and an absent one in others. So for these the observation remains an observation.
+
+A remark on the asymmetry: a source can be collapsed into the central point (an onto p-morphism), a sink cannot. That is why "no sink" forces absence and "no source" does not.
 
 ## 4. Smaller observations
 

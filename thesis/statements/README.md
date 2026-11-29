@@ -162,3 +162,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 99 | Theorem | [Frames without a sink are absent](099-frames-without-a-sink.md) | every p | new after the renumbering |
 | 100 | Lemma | [Joins of present frames](100-join-lemma.md) | every p | new after the renumbering |
 | 101 | Lemma and Theorem | [Three joins are present](101-three-joins-present.md) | every p; p < 1 - 1/e; p = 1/2 | new after the renumbering |
+| 102 | Theorem | [The initial components of the absent graph](102-initial-components.md) | every p | new after the renumbering |

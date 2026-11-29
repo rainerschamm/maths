@@ -113,6 +113,8 @@
 
 53. The join conjecture, partly proved. A partition of a join is a partition of each part with disjoint clusters inside the same random frame, and every condition that ties the two together asks for arrows to be present. So Harris's inequality lets one combine a part with a concentrated count of small partitions and a part whose partitions can avoid any given small set ([Lemma 100](thesis/statements/100-join-lemma.md)). Frames proved present by a second moment satisfy both conditions; frames 5, 11 and 221 satisfy what is needed by a typical-seed argument ([Lemma 101](thesis/statements/101-three-joins-present.md)). This proves the three predictions of the conjecture: the open six-point classes 16121789, 16121823 and 16244669 are present ([Theorem 101](thesis/statements/101-three-joins-present.md)). Not covered: parts present only through a single-point anchor. Six-point counts: 291,251 absent, 497 present, 22 oscillating, 16 absent at almost all sizes only, 182 open.
 
+54. The converse observation. The converse of a frame has a sink exactly when the frame has a source, so by Theorem 99 the converse of any frame without a source is absent; that covers 31,043 of the 31,364 six-point axiom frames. [Theorem 102](thesis/statements/102-initial-components.md) strengthens Theorem 99 (it suffices that one initial strong component of the absent graph is not a single sink) and covers 62 more. For the remaining 259 (and 14, 2 at smaller sizes) the converses are absent by assorted theorems, without a common reason found. Theorem 102 settles 256,865 six-point classes uniformly, against 248,436 for Theorem 99.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

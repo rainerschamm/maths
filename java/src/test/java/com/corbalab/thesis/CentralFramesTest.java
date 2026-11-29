@@ -563,4 +563,34 @@ class CentralFramesTest {
             assertEquals(expected[m], count, m + " points");
         }
     }
+
+    @Test
+    void initialComponentsOfTheAbsentGraph() {
+        // Theorem 102: if some initial strong component of the absent graph is not a single sink, the frame
+        // is absent; every such class is classified absent
+        int[] expected = {0, 0, 1, 7, 81, 2535, 256865};
+        for (int m = 2; m <= 6; m++) {
+            int count = 0;
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                boolean[][] e = CentralFrames.frame(m, en.getKey());
+                // reachability along absent arrows between distinct non-central points
+                boolean[][] r = new boolean[m][m];
+                for (int i = 1; i < m; i++) {
+                    r[i][i] = true;
+                    java.util.ArrayDeque<Integer> st = new java.util.ArrayDeque<>();
+                    st.push(i);
+                    while (!st.isEmpty()) { int x = st.pop(); for (int y = 1; y < m; y++) if (y != x && !e[x][y] && !r[i][y]) { r[i][y] = true; st.push(y); } }
+                }
+                boolean covered = false;
+                for (int i = 1; i < m && !covered; i++) {
+                    // the component of i is initial if every point that reaches it lies in it
+                    boolean initial = true; int size = 0;
+                    for (int j = 1; j < m; j++) { if (r[j][i] && !r[i][j]) initial = false; if (r[i][j] && r[j][i]) size++; }
+                    if (initial && (size >= 2 || !e[i][i])) covered = true;
+                }
+                if (covered) { count++; assertTrue(en.getValue().absent(), m + " points, code " + en.getKey()); }
+            }
+            assertEquals(expected[m], count, m + " points");
+        }
+    }
 }
