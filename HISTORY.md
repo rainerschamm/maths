@@ -107,6 +107,8 @@
 
 50. Samples for seven to ten points ([classification.md](thesis/classification.md), last section). The unsettled share of all labelled frames falls from $0.067\%$ (six points, exact) to about $0.005\%$, $6\times10^{-5}\%$, $10^{-6}\%$ and $3\times10^{-9}\%$ for seven to ten points, because almost all frames have about half their arrows missing and are absent. Among frames with few missing arrows the unsettled share grows: its largest value in one stratum is $11.5\%$, $14.6\%$, $20.4\%$, $24.5\%$, $25.7\%$. `SampleFrames` now classifies images with more than six points on the fly.
 
+51. The axioms found so far listed ([thesis/axioms.md](thesis/axioms.md), `Axioms.java`): the minimal absent frames by size and code, each with the statement that proves it, and the formulae written out up to three non-central points. 1, 2, 22, 408 and 31,364 with 1 to 5 non-central points.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.
