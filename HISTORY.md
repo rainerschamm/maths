@@ -86,6 +86,8 @@
 
 42. The 57 classes with a falling value. A census showed two kinds besides exact ties. (a) A forced cluster hanging on a cycle whose absent arrows to the paid cluster had to be divided between the two, with neither division working. They need not be divided: the leaf's own size (it is forced) limits the count as for a chain, and the same arrows still count for the paid cluster (*tied* leaves; [Lemma 89](thesis/statements/089-capped-clusters-on-cycles.md) extended, uniformly in the price $\theta$ per point of the leaf). This settled 20 classes: 306 by Theorem 88 in all, 217 open. (b) Two clusters that are forced only jointly. A rule for the crude part (one of them has half the size) was written and tested; it settled three classes and was taken out again. Left with a falling value: 43, about half of them exact ties between a chain (cost $n^{2}$) and a gain of $2$.
 
+43. Taking stock. Theorem 88 had grown in four rounds into one statement with seven kinds of bookkeeping. It was split, without changing any mathematics: [Theorem 88](thesis/statements/088-first-moment-criterion.md) is now the form that does not depend on $p$ (excluded sets, the crude bound with pendants, and cycles of absent arrows with pendants and paid clusters; 101 six-point classes, classifier status CRITERION), and [Theorem 90](thesis/statements/090-criterion-with-leaves.md) has the leaves, pins, capped and tied leaves (205 classes at $p=\tfrac12$, status LEAVES). [REVIEW.md](REVIEW.md) was written for a reader who wants to check the work: five groups of results that are independent of each other, the order to read them in, and what the evidence for each does not show.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

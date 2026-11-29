@@ -1,0 +1,99 @@
+# What to check, and in what order
+
+This is a guide for a reader who wants to check the new work (November 2026) and has limited time. [README.md](README.md) says what is claimed; this file says what the claims rest on, which proofs to read first, what has been done to test them, and where they are most likely to be wrong.
+
+**Status of everything below: not reviewed by a person.** The proofs were written by an AI assistant in conversation with the author. Each proof from statement 73 onwards was afterwards given to a second, independent AI session with the instruction to find errors, to recompute every formula, and to test the statement numerically. That is a useful filter and it found real mistakes, but it is not a review.
+
+## 1. The claims in one table
+
+For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* if a random frame almost surely has no $\mathcal F$-partition (then $\chi_{\mathcal F}$ is almost surely valid), *present* if it almost surely has one, and *oscillating* if the probability has no limit. Classes are counted up to relabelling; $p=\tfrac12$.
+
+| Non-central points | Classes | Absent | Present | Oscillating | Not settled |
+|---|---|---|---|---|---|
+| 2 | 10 | 7 | 3 | 0 | 0 |
+| 3 | 104 | 92 | 12 | 0 | 0 |
+| 4 | 3,044 | 2,966 | 74 | 4 | 0 |
+| 5 | 291,968 | 291,225 | 494 | 16 | 233 |
+
+The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
+
+## 2. What rests on what
+
+Almost everything uses one reformulation:
+
+- [Lemma 38](thesis/statements/038-set-equations.md): clusters $(P_t)$ form an $\mathcal F$-partition iff $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every $t$, where $Z(X)$ is the set of points sending no arrow into $X$. Half a page. **Read this first.**
+
+After that the results fall into five groups that can be checked independently of each other.
+
+| Group | Statements | What it gives | Method | Length |
+|---|---|---|---|---|
+| A | [88](thesis/statements/088-first-moment-criterion.md), [87](thesis/statements/087-cycles-of-absent-arrows.md) | absence for every $p$, by a condition on the arrows that a program checks; 286,025 of the absent six-point classes, 101 of them settled by nothing else | first moment (union bound) | 210 + 100 lines |
+| B | [90](thesis/statements/090-criterion-with-leaves.md), [89](thesis/statements/089-capped-clusters-on-cycles.md) | the same with a hypothesis that depends on $p$; 205 further six-point classes at $p=\tfrac12$ | first moment | 160 + 130 lines |
+| C | [71](thesis/statements/071-almost-absent.md), [72](thesis/statements/072-almost-absent-density.md), [73](thesis/statements/073-present-at-exceptional-sizes.md), [74](thesis/statements/074-oscillating-at-half.md), [83](thesis/statements/083-anchor-families.md) | frames with **no limiting probability at $p=\tfrac12$**: four with four non-central points, an infinite family | first moment for most sizes, second moment for the exceptional sizes | 240 lines for Theorem 73, the others short |
+| D | [45](thesis/statements/045-frame-215-present.md), [52](thesis/statements/052-type-e.md), [62](thesis/statements/062-frames-30639-16239-present.md), [64](thesis/statements/064-anchor-with-seed.md), [77](thesis/statements/077-frame-30191-present.md)/[78](thesis/statements/078-coinciding-arrows-chain.md), [79](thesis/statements/079-mutual-pair-frames-present.md)/[80](thesis/statements/080-coinciding-arrows-mutual-pair.md) | presence of single frames by a second moment | second moment over seeds | 200 to 270 lines each for 77 and 79 |
+| E | [10](thesis/statements/010-anchor-construction.md), [36](thesis/statements/036-frame-319-present.md), [39](thesis/statements/039-in-seeds.md)–[44](thesis/statements/044-precise-link.md), [58](thesis/statements/058-anchored-out-seed.md)–[61](thesis/statements/061-frame-40703-present.md), [84](thesis/statements/084-covering-general-constant.md)–[86](thesis/statements/086-anchored-in-stars.md) | presence of families, for every $p$ | explicit constructions with covering lemmas | 70 to 90 lines each for 85 and 86 |
+
+The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,225 absent classes at the four sizes. So checking group A checks most of the absence side at once.
+
+## 3. Suggested order
+
+### First: group A (Theorem 88 with Lemma 87)
+
+*Why first.* It is self-contained (it uses nothing but the definition of a partition), elementary (a union bound, binomial sums, and one calculus lemma), it holds for every $p$, and it carries the largest number of classes.
+
+*What to check.*
+
+1. Section 1 of the proof: the gap in the cluster sizes. Is it legitimate to sum over $M+1$ thresholds and over all sets $S$ of small clusters?
+2. Section 2: the three necessary conditions and their independence.
+3. Section 3: the excluded sets, in particular (E3), which is where the gap is used, and the notion of a *forced* cluster.
+4. Section 5: the crude bound. The claim is that a quadratic form is negative on a box whose side may be a power of $\log n$; the proof reduces this to finitely many corner values.
+5. Lemma 87 and section 6: clusters on a cycle of absent arrows, where the number of choices and the cost of the absent arrows cancel to leading order.
+
+*What has been done.* Four rounds of checking by independent AI sessions as the theorem grew. Each recomputed the proof and wrote the criterion again from the statement; the last two compared their program with the classifier on every division of every class with up to six points (18 million) with no disagreement. The criterion holds for none of the 604 classes that other theorems show to be present or oscillating, and for none of the frames satisfying a presence rule in random samples of 200,000 to 400,000 frames with seven and with eight points.
+
+*Where it could be wrong.* The test "never holds for a present frame" would catch a criterion that is too generous only where the presence theorems reach. A shared misunderstanding in statement and program would not show in the comparison of programs. And the theorem was found by experiment: its hypotheses were adjusted until they worked, which is how one finds a true statement and also how one fits a false one.
+
+### Second: group C (the oscillating frames)
+
+*Why second.* It is the most surprising claim: for the uniform distribution, some formulae $\chi_{\mathcal F}$ are neither almost surely valid nor almost surely refuted, already for frames with four non-central points. It also has the smallest margins.
+
+*What to check.* [Theorem 71](thesis/statements/071-almost-absent.md) (the probability tends to $0$ along sizes of density $1$) is a first-moment bound and short. [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) (the probability tends to $1$ along the other sizes) is a second-moment argument of 240 lines with the same plan as [Theorem 64](thesis/statements/064-anchor-with-seed.md); the difference is that the expected number of configurations is only a power of $\log n$, so the estimates of the overlapping pairs have no room. [Corollary 74](thesis/statements/074-oscillating-at-half.md) puts the two together.
+
+*What has been done.* One round of independent checking for Theorem 73 (four imprecisions found and corrected, no error). An exact computation and a simulation ([oscillating_frames_sim.py](thesis/scripts/oscillating_frames_sim.py)); at the sizes that can be simulated the expected number of configurations is below $1$, so the simulation tests the formulas, not the limit.
+
+*Where it could be wrong.* In the second moment of Theorem 73. If it fails, the four frames (and the family of Theorem 83) are not oscillating but "absent along a set of sizes of density $1$, unknown elsewhere". Theorem 71 does not depend on it.
+
+### Third: group B (Theorem 90 with Lemma 89)
+
+Only section 6 differs from Theorem 88, but it has four kinds of bookkeeping (leaves, pins, capped leaves, tied leaves) and the hypothesis depends on $p$. Three of the four rounds of checking were about this part. The comparison (S) of gains and costs is exact at $p=\tfrac12$ only in the sense that the classifier evaluates it in floating point with a tolerance; the checking sessions evaluated it in exact arithmetic and agreed.
+
+### Fourth: group D (second moments for single frames)
+
+These decide the last frames with three and four non-central points. They are long, each has its own sizes and constants, and several have margins of a few hundredths in an exponent ([Theorem 77](thesis/statements/077-frame-30191-present.md) lists its margins in its last remarks). Their conclusions take effect only for sizes far beyond anything that can be computed, so no numerical experiment supports the limit; the scripts ([frame215_expected.py](thesis/scripts/frame215_expected.py), [frame30191_expected.py](thesis/scripts/frame30191_expected.py), [mutual_pair_frames.py](thesis/scripts/mutual_pair_frames.py), [lemma78_check.py](thesis/scripts/lemma78_check.py)) check the exact expected numbers and the combinatorial lemmas. If one of these proofs fails, one frame (and the classes that map onto it or contain it with complete points) moves from "present" to "open"; nothing else depends on them.
+
+### Fifth: group E (constructions)
+
+Explicit constructions, for every $p$, with constants that are towers of exponentials ([Theorem 85](thesis/statements/085-out-forests.md) says so in its remarks). They cannot be simulated. The anchor construction ([Lemma 10](thesis/statements/010-anchor-construction.md)) and the early seed theorems were simulated at small sizes ([anchored_frames_sim.py](thesis/scripts/anchored_frames_sim.py), [chain_frames_sim.py](thesis/scripts/chain_frames_sim.py), [anchor_seed_sim.py](thesis/scripts/anchor_seed_sim.py)).
+
+## 4. Kinds of evidence, and what each does not show
+
+| Evidence | Where | What it does not show |
+|---|---|---|
+| Independent AI session recomputes a proof | statements 73 to 90 | that a person would accept the proof; two sessions of the same model can share a blind spot |
+| Independent re-implementation of a hypothesis | Theorems 88, 90 | that the hypothesis implies the conclusion |
+| No class satisfies a rule for absence and a rule for presence (unit test, all classes up to six points) | all rules of the classifier | anything about classes that only one side reaches |
+| Exact expected numbers of partitions or configurations | scripts, `FirstMoment`, the thesis programs | existence: a large expected number is compatible with absence (frame 29951), and the limits are far beyond computable sizes |
+| Simulation with a direct test of the definition of a partition | constructions and anchors at $n\le$ a few hundred | the limit |
+| `FirstMoment` values for the unsettled six-point classes | [six-point-bounds.txt](thesis/six-point-bounds.txt) | it is a numerical evaluation with a single size threshold, not a bound; it was wrong once ([HISTORY.md](HISTORY.md), corrections) |
+
+## 5. Known weak points
+
+- **Reversed forecasts.** [HISTORY.md](HISTORY.md) records several confident statements that were later reversed (frame 30139 "absent", the open six-point frames "mostly present", a rule "not worth a lemma"). The proofs were not affected, but the commentary around them should be read with that in mind.
+- **Proofs written as changes to other proofs.** Listed in the README under "How fully the proofs are written out". Groups A and B and Theorems 71 and 73 are written out in full; Theorem 83 is written as changes to Theorems 64 and 73.
+- **Bounds that hold only for astronomically large $n$.** Most of group D and all of group E.
+- **Only $p=\tfrac12$** for the classification. Theorem 88 and the constructions of group E hold for every $p$; Theorem 90, groups C and D are for $p=\tfrac12$ or for ranges of $p$ stated in each file.
+- **The logic side is untouched.** Nothing here addresses derivability or completeness for $ML^{as}$; the results are about which $\chi_{\mathcal F}$ are almost surely valid, and (through [Corollary 12](thesis/statements/012-minimal-absent-frames.md)) which of them are independent.
+
+## 6. What need not be read
+
+[HISTORY.md](HISTORY.md) (the order in which things were found), [thesis/classification.md](thesis/classification.md) and the frame-size narratives (tables and examples; no proofs), the Java sources (the hypotheses they check are stated in the theorems), and the original thesis files in `thesis/original/`.

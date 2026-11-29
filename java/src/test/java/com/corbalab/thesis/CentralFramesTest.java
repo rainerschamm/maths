@@ -395,8 +395,9 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291225, absent);                  // 306 of them by Theorem 88 alone
-        assertEquals(306, c.get(CentralFrames.Status.CRITERION));
+        assertEquals(291225, absent);                  // 306 of them by Theorems 88 and 90 alone
+        assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
+        assertEquals(205, c.get(CentralFrames.Status.LEAVES));      // Theorem 90: p = 1/2
         assertEquals(494, present);                    // 125 of them by Theorem 85, 61 by Theorem 86
         assertEquals(16, c.get(CentralFrames.Status.OSCILLATING));
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));
@@ -459,7 +460,7 @@ class CentralFramesTest {
 
     @Test
     void firstMomentCriterion() {
-        // Theorem 88 never holds for a frame that another theorem shows to be present or oscillating,
+        // Theorems 88 and 90: the criterion never holds for a frame that another theorem shows to be present or oscillating,
         // and it holds for most frames that other theorems show to be absent
         int[] expected = {0, 0, 0, 3, 72, 2771};
         for (int m = 2; m <= 5; m++) {
@@ -512,16 +513,11 @@ class CentralFramesTest {
         // class 18216815: with S = {3, 5} the point 3 is forced only because 3 has no arrow to 2 and 5 none to 4
         assertEquals(3, CentralFrames.criterionRule(CentralFrames.frame(6, 18216815), 0b101000));
         // without leaves the criterion does not depend on p; class 1416431 needs a leaf, 1357295 does not
-        CentralFrames.leavesAllowed = false;
-        try {
-            assertFalse(CentralFrames.criterion(e2));
-            assertTrue(CentralFrames.criterion(e));
-            int holds = 0;
-            for (int code : CentralFrames.classify(5).keySet()) if (CentralFrames.criterion(CentralFrames.frame(5, code))) holds++;
-            assertEquals(2755, holds);
-        } finally {
-            CentralFrames.leavesAllowed = true;
-        }
+        assertFalse(CentralFrames.criterion(e2, false));
+        assertTrue(CentralFrames.criterion(e, false));
+        int holds5 = 0;
+        for (int code : CentralFrames.classify(5).keySet()) if (CentralFrames.criterion(CentralFrames.frame(5, code), false)) holds5++;
+        assertEquals(2755, holds5);
         // the complete frame is not settled: nothing is small
         assertFalse(CentralFrames.criterion(CentralFrames.frame(3, 15)));
     }

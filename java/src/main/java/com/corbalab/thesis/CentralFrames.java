@@ -33,12 +33,15 @@ import java.util.TreeMap;
  *       exception (Theorem 69), a chain whose last cluster is cut off (Theorem 70), an isolated
  *       pair with an independent exception (Theorem 75), a class that would have to feed two
  *       clusters (Theorem 76).
- *   <li>CRITERION: absent by the first-moment criterion of Theorem 88 (for p = 1/2): for every
+ *   <li>CRITERION: absent by the first-moment criterion of Theorem 88 (for every p): for every
  *       way of dividing the clusters into small and large ones, the division is impossible, or
  *       the number of choices of the small clusters is outweighed by the arrows that must be
  *       absent (crudely, or sharply by Lemma 87). The rule is placed after the other absence
  *       rules, so the status shows only the frames it alone settles; it holds for most absent
  *       frames.
+ *   <li>LEAVES: absent by Theorem 90 (for p = 1/2), the same criterion in which a cluster may hang
+ *       on a cycle of absent arrows by a single arrow (leaves, pins, capped and tied leaves;
+ *       Lemma 89).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
@@ -72,7 +75,7 @@ import java.util.TreeMap;
 public class CentralFrames {
 
   public enum Status {
-    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
+    KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, ANCHOR, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
       return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN
@@ -907,10 +910,25 @@ public class CentralFrames {
   // ---------------------------------------------------------------------------------------------
 
   /** Theorem 88: every proper set S of points is excluded, crudely bounded or sharply bounded. */
-  static boolean criterion(boolean[][] e) {
-    for (int mask = 0; mask < (1 << e.length) - 1; mask++) if (criterionRule(e, mask) == 0) return false;
-    return true;
+  static boolean criterion(boolean[][] e) { return criterion(e, true); }
+
+  /**
+   * leaves = false: Theorem 88, a condition that does not depend on p. leaves = true: Theorem 90,
+   * where a cluster may hang on a cycle of absent arrows by one arrow; for p = 1/2.
+   */
+  static boolean criterion(boolean[][] e, boolean leaves) {
+    boolean old = LEAVES.get();
+    LEAVES.set(leaves);
+    try {
+      for (int mask = 0; mask < (1 << e.length) - 1; mask++) if (criterionRule(e, mask) == 0) return false;
+      return true;
+    } finally {
+      LEAVES.set(old);
+    }
   }
+
+  /** Whether the sharp part may use leaves (Theorem 90) in the current thread. */
+  private static final ThreadLocal<Boolean> LEAVES = ThreadLocal.withInitial(() -> true);
 
   /**
    * Theorem 88 for one set S of small points (bit i of mask: point i is small; point 0 may be
@@ -1007,7 +1025,7 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem 88, sharply bounded (for p = 1/2). A set of forced points, the core, is covered by
+   * Theorems 88 and 90, sharply bounded (for p = 1/2; without leaves this is Theorem 88). A set of forced points, the core, is covered by
    * disjoint cycles of absent arrows (a point without a loop; two points without arrows between
    * them; three or more points, each consecutive pair with an absent arrow in at least one
    * direction). Every other small point gets a role:
@@ -1061,9 +1079,6 @@ public class CentralFrames {
     return best;
   }
 
-  /** With false, the sharp part uses no leaves; the criterion then does not depend on p. For tests and counts. */
-  static boolean leavesAllowed = true;
-
   private static boolean sharpRoles(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore,
                                     int[] role, int[] anchor, boolean[] hasPendant, int u) {
     int m = e.length;
@@ -1079,7 +1094,7 @@ public class CentralFrames {
     if (sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1)) return true;
     for (int t = 0; t < m; t++) if (t != u && small[t] && (!e[u][t] || !e[t][u])) {
       if (inCore[t]) {
-        if (!leavesAllowed) continue;
+        if (!LEAVES.get()) continue;
         role[u] = LEAF; anchor[u] = t;
         if (sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1)) return true;
       } else if (forced[t] && !hasPendant[t]) {
@@ -1185,7 +1200,8 @@ public class CentralFrames {
     else if (criticalCycle(e) >= 0) st = Status.CYCLE;
     else if (sparseSubset(e) >= 0) st = Status.SPARSE;
     else if (cutOff(e) > 0) st = Status.CUTOFF;
-    else if (criterion(e)) st = Status.CRITERION;
+    else if (criterion(e, false)) st = Status.CRITERION;
+    else if (criterion(e, true)) st = Status.LEAVES;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;
