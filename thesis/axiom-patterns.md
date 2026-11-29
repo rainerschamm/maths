@@ -1,0 +1,61 @@
+# Patterns among the axioms
+
+*November 2026. An inspection of the irredundant axiom frames of [axioms.md](axioms.md) (the minimal absent frames) for regularities, at $p=\tfrac12$, with up to five non-central points. One regularity is proved ([Theorem 99](statements/099-frames-without-a-sink.md)); the others are observations or conjectures, marked as such.*
+
+Throughout, the frames have a central point $x$ and non-central points $y_1,\dots,y_k$. The **absent graph** of a frame is the digraph on $y_1,\dots,y_k$ whose arcs are the absent arrows $y_i\not\to y_j$ with $i\ne j$.
+
+## 1. Proved: every frame that is not absent has a sink
+
+A **sink** is a non-central point that receives an arrow from every non-central point, itself included. [Theorem 99](statements/099-frames-without-a-sink.md): a frame without a sink is absent, for every $p$. The proof is short and uses only the kernel theorem, the sparse-frame theorem, the critical-cycle theorem and $K_9$.
+
+So the axioms fall into two kinds:
+
+| Non-central points | 1 | 2 | 3 | 4 | 5 |
+|---|---|---|---|---|---|
+| axiom frames without a sink | 1 | 2 | 12 | 284 | 26,761 |
+| axiom frames with a sink | 0 | 0 | 10 | 124 | 4,603 |
+
+The first kind is explained by Theorem 99 together with minimality. More precisely (the corollary of Theorem 99, proved): with at least two non-central points, an axiom frame without a sink has a **strongly connected absent graph**, because a strong component that nothing enters would already give a smaller absent image. So the first kind consists exactly of the axiom frames with a strongly connected absent graph (12, 284, 26,761). The second kind is where the work is: every present, oscillating and open frame is of this kind too. With five non-central points, the axiom frames with sinks have one sink (3,904), two (695) or three (4).
+
+Deleting a sink gives no pattern in either direction: there are frames whose sink-deleted frame is absent while the frame is present, and the other way round.
+
+## 2. Conjecture: joins
+
+If the absent graph is disconnected, with components $X_1,\dots,X_r$, then every arrow between different components is present, and the frame is the *join* of the frames $\mathcal F_{X_i}$ (the central point with the points of one component). Each $\mathcal F_{X_i}$ is an image of $\mathcal F$: send the other components to the central point. So if one part is absent, so is $\mathcal F$ ([Lemma 9](statements/009-transfer-down.md)).
+
+**Observed:** in every case with at most five non-central points, the converse holds as far as it has been decided.
+
+| Parts | Frame | Cases with 2, 3, 4, 5 non-central points |
+|---|---|---|
+| some part absent | absent | 2, 15, 211, 6,490 |
+| all parts present | present | 1, 3, 15, 89 |
+| all parts present | **open** | 0, 0, 0, **3** |
+| oscillating and present | oscillating | 0, 0, 0, 4 |
+
+**Conjecture (joins).** A join of present frames is present.
+
+It would explain why no axiom frame has a disconnected absent graph (this holds for all 31,797 axiom frames with up to five non-central points). It predicts that the three open six-point classes 16121789, 16121823 and 16244669 are present. In each of them one part is a frame with two non-central points, one of which has a host (codes 5 and 11, both anchor frames), and the other is frame 215 (in 16121789 and 16121823) or frame 221 (in 16244669), with three non-central points. The prediction is for $p=\tfrac12$ (frame 215 is proved present only for $p<0.7485$). A proof is not immediate: anchor constructions put a single point in a cluster, and joining forces every point of the other part's clusters to send an arrow to that single point, which costs a factor $p$ per point.
+
+## 3. Observation: converses
+
+The **converse** of a frame reverses all arrows. Being absent is not closed under converse: among the absent frames that are not axiom frames, 6 of 70, 54 of 2,558 and 578 of 259,887 (three, four and five non-central points) have a converse that is not absent. But **the converse of every axiom frame is absent** (2, 22, 408 and 31,364 cases), though often not minimal:
+
+| Non-central points | converse is the same class | converse is an axiom frame | converse absent, not an axiom frame | converse not absent |
+|---|---|---|---|---|
+| 2 | 2 | 0 | 0 | 0 |
+| 3 | 9 | 4 | 9 | 0 |
+| 4 | 60 | 104 | 244 | 0 |
+| 5 | 883 | 8,516 | 21,965 | 0 |
+
+There is no obvious reason for this. A random frame and its converse have the same distribution, but $\mathcal G$ maps onto $\mathcal F$ and $\mathcal G^{-1}$ onto $\mathcal F^{-1}$ are different events, because the back condition of a p-morphism looks only at successors.
+
+## 4. Smaller observations
+
+- **Twins are rare.** Two non-central points with the same arrows to and from every point other than the two (loops and the arrows between them not compared) occur in 12% of the axiom frames with four non-central points, against 40% of the other absent frames and 42% of the present ones.
+- **No proper images at all.** Some axiom frames have no proper p-morphic image except the single reflexive point (4 of 22, 64 of 408, 4,296 of 31,364). (The cycle frames are not among them: every $C_r$ maps onto the complete two-point frame $C_1$.)
+- **With at least two non-central points, the absent graph of a present frame is never strongly connected** (special case of Theorem 99), while that of 70% of the axiom frames with four non-central points is.
+- **Number of absent arrows.** The axiom frames with three and four non-central points have between 3 and 7, respectively between 4 and 13, absent arrows among the non-central points; the present frames have at most 4 and 7. The ranges overlap substantially (with four non-central points, 45% of the axiom frames and 72% of the present frames have between 4 and 7), so the number of absent arrows does not decide.
+
+## Reproducing
+
+The counts come from short programs run against `CentralFrames.classify`, `Axioms.minimalAbsent` and `CentralFrames.status`; Theorem 99 is checked by a unit test.

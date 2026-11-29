@@ -541,4 +541,25 @@ class CentralFramesTest {
         // the complete frame is not settled: nothing is small
         assertFalse(CentralFrames.criterion(CentralFrames.frame(3, 15)));
     }
+
+    @Test
+    void framesWithoutASinkAreAbsent() {
+        // Theorem 99: a frame in which no non-central point receives arrows from all non-central points
+        // (itself included) is absent; every such class is classified absent
+        int[] expected = {0, 0, 1, 6, 70, 2340, 248436};
+        for (int m = 2; m <= 6; m++) {
+            int count = 0;
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                boolean[][] e = CentralFrames.frame(m, en.getKey());
+                boolean sink = false;
+                for (int s = 1; s < m; s++) {
+                    boolean all = true;
+                    for (int j = 1; j < m; j++) if (!e[j][s]) all = false;
+                    if (all) sink = true;
+                }
+                if (!sink) { count++; assertTrue(en.getValue().absent(), m + " points, code " + en.getKey()); }
+            }
+            assertEquals(expected[m], count, m + " points");
+        }
+    }
 }

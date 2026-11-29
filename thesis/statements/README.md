@@ -154,3 +154,9 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 96 | Proposition | [There is more than one almost sure logic](096-almost-sure-logics-along-sizes.md) | every p; p = 1/2 | new after the renumbering |
 | 97 | Corollary | [The axiomatisation by absent frames is not finite](097-not-finitely-axiomatisable.md) | every p | new after the renumbering |
 | 98 | Proposition | [Absence, axiomatisability and the arithmetical hierarchy](098-complexity.md) | every computable p | new after the renumbering |
+
+### Patterns among the axioms ([axiom-patterns.md](../axiom-patterns.md))
+
+| No. | Kind | Statement | Range of $p$ | Earlier name |
+|---|---|---|---|---|
+| 99 | Theorem | [Frames without a sink are absent](099-frames-without-a-sink.md) | every p | new after the renumbering |

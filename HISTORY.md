@@ -109,6 +109,8 @@
 
 51. The axioms found so far listed ([thesis/axioms.md](thesis/axioms.md), `Axioms.java`): the minimal absent frames by size and code, each with the statement that proves it, and the formulae written out up to three non-central points. 1, 2, 22, 408 and 31,364 with 1 to 5 non-central points.
 
+52. Patterns among the axioms ([axiom-patterns.md](thesis/axiom-patterns.md)). Comparing the minimal absent frames with the other absent and the present frames showed several regularities. One is a theorem with a short proof from existing results ([Theorem 99](thesis/statements/099-frames-without-a-sink.md)): a frame without a *sink* (a non-central point that every non-central point, itself included, has an arrow to) is absent, for every $p$; so every frame that is not absent has a sink. It covers 85% of the six-point classes and of the six-point axioms, uniformly. Further: a conjecture that joins of present frames are present (no counterexample; it predicts three open classes to be present); the unexplained observation that the converse of every axiom frame is absent; twins are rare among axioms.
+
 ## Wrong turns and corrections
 
 These are recorded because they show where the reasoning was weakest.

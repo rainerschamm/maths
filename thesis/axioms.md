@@ -30,6 +30,8 @@ and $N_i$ says which variables a $p_i$-point sees: $N_i=\big(p_i\to\Diamond p_0\
 
 The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 201 classes are not settled; some of them may be further axioms.
 
+**Patterns.** [axiom-patterns.md](axiom-patterns.md) looks at the list for regularities. The main one is proved ([Theorem 99](statements/099-frames-without-a-sink.md)): a frame in which no non-central point receives arrows from all non-central points (itself included) is absent. That explains 85% of the axioms with five non-central points.
+
 **Which are new.** $\chi_{K_2}$ is Le Bars's (2002), as reported by Goranko (2020). All the others were found in this work (the 2002 thesis and the follow-up of November 2026), and none of the follow-up has been reviewed by a person ([REVIEW.md](../REVIEW.md)).
 
 ## One non-central point
