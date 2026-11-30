@@ -186,3 +186,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 123 | Theorem | [A triangle of absent arrows with a hosted point (classes 20839933, 20840189, 20840317)](123-triangle-with-pendant.md) | p = 1/2 | new after the renumbering |
 | 124 | Theorem | [A seed without a loop, its class, and a point missed by the seed and by one other point (class 8371963)](124-seed-class-and-a-missed-point.md) | p = 1/2 | new after the renumbering |
 | 125 | Theorem | [Frame 15831 is present, with the second moment written out](125-frame-15831-second-moment.md) | p = 1/2 | new after the renumbering |
+| 126 | Theorem | [A seed without a loop, its class, and a kernel among the points that miss the class (class 8252919)](126-seed-class-and-a-kernel.md) | p = 1/2 | new after the renumbering |
