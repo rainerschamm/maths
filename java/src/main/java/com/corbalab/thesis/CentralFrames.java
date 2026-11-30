@@ -1371,10 +1371,10 @@ public class CentralFrames {
     return false;
   }
 
-  private static final int PAID = 0, LEAF = 1, PENDANT = 2;
+  private static final int PAID = 0, LEAF = 1, PENDANT = 2, FREE = 3;
 
   /** For counts: switch off the gain from pins, the capped leaves of Theorem 90, tied or merged leaves, or Theorem 108. */
-  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true, jointAllowed = true;
+  static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true, jointAllowed = true, pinnedAllowed = true;
 
   /**
    * Theorem 108, for the current set S (set by criterionRule): LARGE_CAP[u] if some large point has
@@ -1393,13 +1393,26 @@ public class CentralFrames {
   /** Whether Theorem 109 (joint pairs) is used in the current thread (see criterionWithoutPairs). */
   private static final ThreadLocal<Boolean> PAIR_ON = ThreadLocal.withInitial(() -> true);
 
-  /** criterion(e, true) with Theorem 108 but without Theorem 109 (thread-safe; for labelling). */
-  static boolean criterionWithoutPairs(boolean[][] e) {
-    PAIR_ON.set(false);
+  /** Whether Theorem 110 (pinned leaves, free partners) is used in the current thread. */
+  private static final ThreadLocal<Boolean> PINNED_ON = ThreadLocal.withInitial(() -> true);
+
+  /** criterion(e, true) with Theorems 108 and 109 but without Theorem 110 (thread-safe; for labelling). */
+  static boolean criterionWithoutPinned(boolean[][] e) {
+    PINNED_ON.set(false);
     try {
       return criterion(e, true);
     } finally {
-      PAIR_ON.set(true);
+      PINNED_ON.set(true);
+    }
+  }
+
+  /** criterion(e, true) with Theorem 108 but without Theorems 109 and 110 (thread-safe; for labelling). */
+  static boolean criterionWithoutPairs(boolean[][] e) {
+    PAIR_ON.set(false); PINNED_ON.set(false);
+    try {
+      return criterion(e, true);
+    } finally {
+      PAIR_ON.set(true); PINNED_ON.set(true);
     }
   }
 
@@ -1454,6 +1467,12 @@ public class CentralFrames {
         if (ok) return true;
       }
     }
+    boolean[][] pr = PAIR.get();                       // Theorem 110: a free partner of a joint pair
+    if (pinnedAllowed && JOINT_ON.get() && PINNED_ON.get() && pr != null) for (int t = 0; t < m; t++)
+      if (pr[t][u] && !inCore[t] && !e[t][u] && !e[u][t] && !e[u][u]) {
+        role[u] = FREE; anchor[u] = t;
+        if (sharpRoles(e, small, forced, inCore, role, anchor, hasPendant, u + 1)) return true;
+      }
     role[u] = PAID; anchor[u] = -1;
     return false;
   }
@@ -1530,13 +1549,21 @@ public class CentralFrames {
    */
   private static boolean sharpArrows(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor) {
     int m = e.length;
-    boolean[][] used = new boolean[m][m];                 // the arrow that makes u a leaf or pendant
-    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] != PAID) {
+    boolean[][] used = new boolean[m][m];                 // the arrow that makes u a leaf or pendant; the arrows of a free partner
+    boolean free = false;
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == FREE) {
+      int t = anchor[u];
+      if (role[t] == FREE) return false;                 // the partner of a free point has a role of its own
+      used[t][u] = used[u][t] = used[u][u] = true;
+      free = true;
+    }
+    for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] != PAID && role[u] != FREE) {
       int t = anchor[u];
       if (!e[u][t]) used[u][t] = true; else used[t][u] = true;
     }
-    if (mergedAllowed && sharpMerged(e, small, forced, inCore, role, anchor, used)) return true;
-    if (sharpPick(e, small, forced, inCore, role, anchor, used, 0)) return true;
+    if (!free && mergedAllowed && sharpMerged(e, small, forced, inCore, role, anchor, used)) return true;
+    if (sharpPick(e, small, forced, inCore, role, anchor, used, free ? JOINT_GAIN : 0)) return true;
+    if (free) return false;
     boolean[][] pair = PAIR.get();
     if (pair == null) return false;
     for (int t = 0; t < m; t++) for (int u = t + 1; u < m; u++) {
@@ -1584,11 +1611,13 @@ public class CentralFrames {
       boolean[] ownCycles = new boolean[m];                // core points that take the cost of Theorem 109 and must be cycles by themselves
       double[] selfCap = new double[m];                    // cost of an anchor whose single leaf is forced and tied: 2 - d
       boolean ok = true;
+      int[] pinsOf = new int[m];
       for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
         if (role[u] == PAID) {
           if (g[u] < 2) { ok = false; break; }
           int pins = 0;                                    // forced points with an arrow to u
           if (pinsAllowed) for (int t = 0; t < m; t++) if (t != u && small[t] && forced[t] && e[t][u]) pins++;
+          pinsOf[u] = pins;
           boolean[] jt = JOINT.get();
           gain += jt != null && jt[u] ? JOINT_GAIN : paidGain(g[u], pins);
         } else if (role[u] == LEAF) {
@@ -1602,7 +1631,9 @@ public class CentralFrames {
           selfCap[anchor[u]] = tiedAllowed && forced[u] && g[u] + shared[u] >= 1 ? 2.0 - g[u] : Double.POSITIVE_INFINITY;
         }
       }
-      for (int t = 0; t < m && ok; t++) if (leaves[t] > 0) {
+      if (!ok) continue;
+      double[] stdCost = new double[m];
+      for (int t = 0; t < m; t++) if (leaves[t] > 0) {
         double c = theta[t] < 1 - 1e-12 ? -Math.log(1 - theta[t]) / Math.log(2) : Double.POSITIVE_INFINITY;
         double c4 = Double.POSITIVE_INFINITY;                         // the costs that come from Lemma 89
         if (leaves[t] == 1 && capped[t] == 1) c4 = 2.0;               // log_{1/q} 4 at q = 1/2
@@ -1614,15 +1645,73 @@ public class CentralFrames {
         // Theorem 92 accepts equality only for the costs of Lemma 89 that it states (not for Theorem 108)
         boolean only108 = cappedLarge[t] >= 1 && !(leaves[t] == 1 && selfCap[t] <= 2.0);
         if (c4 <= c && c4 < Double.POSITIVE_INFINITY && !only108) lattice = true;
-        c = Math.min(c, c4);
-        if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
+        stdCost[t] = Math.min(c, c4);
+        if (stdCost[t] == Double.POSITIVE_INFINITY) ok = false; else cost += stdCost[t];
       }
       if (ok && !ownCycle(e, inCore, ownCycles)) ok = false;   // one cycle decomposition with all of them as single points
       if (ok && cost - gain < sharpBest) sharpBest = cost - gain;
       if (ok && cost - gain < -1e-9) return true;
       if (ok && TIES.get() && lattice && cost - gain < 1e-9) return true;   // Theorem 92: equality
+      if (pinnedAllowed && JOINT_ON.get() && PINNED_ON.get() && sharpPinned(e, small, forced, inCore, role, anchor, g, leaves, stdCost, ownCycles, pinsOf, extraGain))
+        return true;
     }
     return false;
+  }
+
+  /**
+   * Theorem 110: a core point t without a loop, a cycle by itself, whose only leaf l has an arrow to a paid point u. Every
+   * point of P_l must send an arrow into P_u, which thins the leaf to the weight 1 - 2^-|P_u|; t then costs at most
+   * n^|P_u|, which is paid for by counting u with one absent arrow fewer and without l as a pin. Tries every such
+   * assignment (each core point with a single leaf either keeps its cost or is coupled to one paid point).
+   */
+  private static boolean sharpPinned(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor,
+                                     int[] g, int[] leaves, double[] stdCost, boolean[] ownCycles, int[] pinsOf, double extraGain) {
+    int m = e.length;
+    List<Integer> ts = new ArrayList<>();
+    List<List<Integer>> cands = new ArrayList<>();
+    int[] leafOf = new int[m];
+    for (int x = 0; x < m; x++) if (small[x] && !inCore[x] && role[x] == LEAF) leafOf[anchor[x]] = x;
+    for (int t = 0; t < m; t++) if (leaves[t] == 1 && !e[t][t]) {
+      List<Integer> c = new ArrayList<>();
+      for (int u = 0; u < m; u++) if (small[u] && !inCore[u] && role[u] == PAID && e[leafOf[t]][u]) c.add(u);
+      if (!c.isEmpty()) { ts.add(t); cands.add(c); }
+    }
+    if (ts.isEmpty()) return false;
+    int[] pick = new int[ts.size()];                     // 0: keep the cost; i: coupled to the i-th candidate
+    while (true) {
+      boolean any = false;
+      for (int p : pick) if (p > 0) any = true;
+      if (any) {
+        double cost = 0, gain = extraGain;
+        boolean ok = true;
+        boolean[] own = ownCycles.clone();
+        int[] coupled = new int[m], lostPins = new int[m];
+        for (int i = 0; i < ts.size(); i++) {
+          int t = ts.get(i);
+          if (pick[i] == 0) continue;
+          int u = cands.get(i).get(pick[i] - 1), l = leafOf[t];
+          coupled[u]++;
+          if (pinsAllowed && forced[l]) lostPins[u]++;      // l was counted as a pin of u
+          own[t] = true;
+        }
+        for (int t = 0; t < m && ok; t++) if (leaves[t] > 0) {
+          int i = ts.indexOf(t);
+          if (i >= 0 && pick[i] > 0) continue;
+          if (stdCost[t] == Double.POSITIVE_INFINITY) ok = false; else cost += stdCost[t];
+        }
+        boolean[] jt = JOINT.get();
+        for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u] && role[u] == PAID) {
+          int eu = g[u] - coupled[u];
+          if (eu < 2) { ok = false; break; }
+          gain += jt != null && jt[u] ? JOINT_GAIN : paidGain(eu, pinsOf[u] - lostPins[u]);
+        }
+        if (ok && ownCycle(e, inCore, own) && cost - gain < -1e-9) return true;
+      }
+      int i = 0;
+      while (i < pick.length && pick[i] == cands.get(i).size()) { pick[i] = 0; i++; }
+      if (i == pick.length) return false;
+      pick[i]++;
+    }
   }
 
   /** Whether the core minus the marked points has a cycle cover, so that the marked points (without loops) can be cycles by themselves. */

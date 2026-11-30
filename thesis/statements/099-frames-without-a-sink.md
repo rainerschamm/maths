@@ -34,7 +34,7 @@ Call a non-central point $s$ of a frame with a central point a **sink** if every
 | 2 | 6 | 6 of 10 | 2 of 2 |
 | 3 | 70 | 70 of 104 | 12 of 22 |
 | 4 | 2,340 | 2,340 of 3,044 | 284 of 408 |
-| 5 | 248,436 | 248,436 of 291,968 | 26,761 of 31,384 |
+| 5 | 248,436 | 248,436 of 291,968 | 26,761 of 31,385 |
 
   All of these were already classified absent by the rules of the classifier (by a kernel, by transfer, by the sparse-frame theorem, by critical cycles, or as $K_5$, $K_9$); the theorem gives one uniform reason. Among labelled frames the share without a sink tends to $1$ as the number of points grows, since a given point is a sink only if all $k$ arrows into it among the non-central points are present; for classes the same holds because almost all frames have no symmetry.
 - **Which step of the proof applies,** checked by machine for every class without a sink: with $k=1,\dots,5$ non-central points, case A in 1, 3, 26, 576 and 38,186 classes; the sparse-frame theorem in 0, 2, 42, 1,758 and 210,237; a critical cycle in 0, 0, 1, 2 and 6 (in 6 of these the cycle does not contain all points); $K_9$ in 0, 1, 1, 4 and 7.
