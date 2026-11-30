@@ -58,7 +58,7 @@ import java.util.TreeMap;
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
- *       (Theorem 79), class 24625019 (Theorem 115), class 20905711 (Theorem 117).
+ *       (Theorem 79), class 24625019 (Theorem 115), class 20905711 (Theorem 117), a mutual pair with typed further points (Theorem 118, mutualPairTyped).
  *   <li>(SEED and ANCHORED also cover Theorem 85: out-forests, without and with an anchor; and
  *       ANCHORED covers Theorem 86: in-star frames with an anchor.)
  *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
@@ -565,6 +565,33 @@ public class CentralFrames {
               if (r == q || r == t || r == w || r == b || q == t || q == w || q == b || t == w || t == b || w == b) continue;
               if (!e[r][q] && !e[q][r] && !e[t][q] && !e[t][w] && !e[b][t]) return true;
             }
+    return false;
+  }
+
+  /**
+   * Theorem 118: all loops are present; non-central points r, q, t with no arrows between r and q and none from t to
+   * q; every other absent arrow joins t and a further point (not r, q); and some further point has no arrow to t
+   * and receives one from t. Contains frame 46973 and the classes of Theorems 115 and 117.
+   */
+  static boolean mutualPairTyped(boolean[][] e) {
+    int m = e.length;
+    for (int t = 1; t < m; t++) if (!e[t][t]) return false;
+    for (int r = 1; r < m; r++)
+      for (int q = 1; q < m; q++)
+        for (int t = 1; t < m; t++) {
+          if (r == q || r == t || q == t || e[r][q] || e[q][r] || e[t][q]) continue;
+          boolean ok = true, z = false;
+          for (int a = 1; a < m && ok; a++)
+            for (int b = 1; b < m && ok; b++) {
+              if (e[a][b]) continue;
+              if ((a == r && b == q) || (a == q && b == r) || (a == t && b == q)) continue;
+              if ((a == t) != (b == t) && a != r && a != q && b != r && b != q) continue;
+              ok = false;
+            }
+          if (!ok) continue;
+          for (int u = 1; u < m; u++) if (u != r && u != q && u != t && !e[u][t] && e[t][u]) z = true;
+          if (z) return true;
+        }
     return false;
   }
 
@@ -1825,7 +1852,7 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
