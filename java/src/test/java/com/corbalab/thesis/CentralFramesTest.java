@@ -455,11 +455,13 @@ class CentralFramesTest {
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(234, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11), Theorem 110 (1): p = 1/2
         assertEquals(22, c.get(CentralFrames.Status.TIE));          // Theorems 91 (16), 106 (2) and 111 (4): p = 1/2
-        assertEquals(548, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107, 6 by Theorem 112, 14 by Theorem 114, 1 by Theorem 115
+        assertEquals(549, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107, 6 by Theorem 112, 14 by Theorem 114, 1 by Theorem 115, 1 by Theorem 117
         assertEquals(25, c.get(CentralFrames.Status.CHAIN));   // 5 of Theorem 59 with a complete point, 20 by Theorems 112 and 114
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(106, c.get(CentralFrames.Status.OPEN));
+        assertEquals(105, c.get(CentralFrames.Status.OPEN));
+        assertEquals(CentralFrames.Status.MOMENT, cl.get(20905711));   // Theorem 117
+        assertTrue(CentralFrames.mutualPairBoth(CentralFrames.frame(6, 20905711)));
         assertEquals(CentralFrames.Status.MOMENT, cl.get(24625019));   // Theorem 115
         assertTrue(CentralFrames.mutualPairDoubled(CentralFrames.frame(6, 24625019)));
         assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
@@ -477,7 +479,7 @@ class CentralFramesTest {
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
                     || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0) || CentralFrames.chainWithTwoChoices(e0) || CentralFrames.treeFrame(e0)
-                    || CentralFrames.mutualPair(e0) || CentralFrames.mutualPairDoubled(e0) || CentralFrames.anchorSeed(e)
+                    || CentralFrames.mutualPair(e0) || CentralFrames.mutualPairDoubled(e0) || CentralFrames.mutualPairBoth(e0) || CentralFrames.anchorSeed(e)
                     || CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e)
                     || CentralFrames.anchoredInStar(e) || CentralFrames.joinPresent(e) || CentralFrames.sourceAdded(e) || CentralFrames.anchorSeedSource(e)
                     || CentralFrames.seedClass(e) > 0;

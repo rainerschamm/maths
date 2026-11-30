@@ -28,7 +28,7 @@ and $N_i$ says which variables a $p_i$-point sees: $N_i=\big(p_i\to\Diamond p_0\
 |---|---|---|---|---|---|
 | Irredundant axioms | 1 | 2 | 22 | 408 | 31,389 |
 
-The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 122 classes are not settled; some of them may be further axioms.
+The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 121 classes are not settled; some of them may be further axioms.
 
 **Patterns.** [axiom-patterns.md](axiom-patterns.md) looks at the list for regularities. The main one is proved ([Theorem 99](statements/099-frames-without-a-sink.md)): a frame in which no non-central point receives arrows from all non-central points (itself included) is absent. That explains 85% of the axioms with five non-central points.
 

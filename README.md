@@ -27,10 +27,10 @@ Frames are counted up to relabelling of the non-central points.
 |---|---|---|---|---|
 | number of frames | 10 | 104 | 3044 | 291,968 |
 | **proved absent** | 7 | 92 | 2966 | 291,276 |
-| **proved present** | 3 | 12 | 74 | 548 |
+| **proved present** | 3 | 12 | 74 | 549 |
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 | 22 |
 | only "absent at almost all sizes" | 0 | 0 | 0 | 16 |
-| open | 0 | 0 | 0 | 106 |
+| open | 0 | 0 | 0 | 105 |
 | minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,389 |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
@@ -141,7 +141,7 @@ Most proofs are written out step by step. Some later ones are written as a list 
 | [Theorem 58](thesis/statements/058-anchored-out-seed.md), [Theorem 61](thesis/statements/061-frame-40703-present.md) | the stages and constants of [Theorem 36](thesis/statements/036-frame-319-present.md) | the anchor and the pools; [Lemma 60](thesis/statements/060-covering-by-subset.md) |
 | [Theorem 59](thesis/statements/059-chains.md) | the second moment of [Theorem 55](thesis/statements/055-frame-221-every-p.md); for frame 15831 that of [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | sizes, first moments, and that a given seed works |
 | [Theorem 112](thesis/statements/112-seed-class-and-typed-points.md), [Theorem 114](thesis/statements/114-seed-class-and-a-pair.md) | the second moment of [Theorem 55](thesis/statements/055-frame-221-every-p.md) (a) for the seed, as in Theorem 59 | the sizes, the construction given the seed and its class, and [Lemma 113](thesis/statements/113-confined-covering.md), which is complete |
-| [Theorem 115](thesis/statements/115-mutual-pair-doubled.md) | [Theorem 79](thesis/statements/079-mutual-pair-frames-present.md), type A | the sizes, the first moment, and each change to the second moment |
+| [Theorem 115](thesis/statements/115-mutual-pair-doubled.md), [Theorem 117](thesis/statements/117-mutual-pair-both-types.md) | [Theorem 79](thesis/statements/079-mutual-pair-frames-present.md) (for 117 with [Lemma 116](thesis/statements/116-coinciding-arrows-five-sets.md), which is complete) | the sizes, the first moment, and each change to the second moment |
 | [Theorem 62](thesis/statements/062-frames-30639-16239-present.md) | the second moment of [Theorem 45](thesis/statements/045-frame-215-present.md) | configurations, sizes, and [Lemma 63](thesis/statements/063-determined-few-common.md) |
 
 [Theorem 64](thesis/statements/064-anchor-with-seed.md) was in this list and has since been written out in full, as a test of the method; the outline held, and the full proof is shorter than expected (three ranges of overlap instead of four). [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) is written out in full except for three steps that it takes from Theorem 64. [Theorem 77](thesis/statements/077-frame-30191-present.md) is written out in full except for the single-pair bound of its first range, which it takes from [Lemma 48](thesis/statements/048-frame-215-few-common.md); the same holds for [Theorem 79](thesis/statements/079-mutual-pair-frames-present.md).
@@ -189,7 +189,7 @@ We compared our notes with Goranko and Kapron (2003), Le Bars (2002) and Goranko
 
 1. **Checking the five-point classification.** No five-point frame is open, but statements 73 to 80 are new, long, and unreviewed; several have exponents with small margins. They are the first thing to check.
 2. **A general rule.** There is none yet. Whether a frame is present depends on the growth rate of the number of forced sub-configurations, and at rate zero on powers of $\log n$; attempts to read this off the frame failed (see [HISTORY.md](HISTORY.md)).
-3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 106 are open and 16 are settled only at almost all sizes. The first-moment criterion (Theorems [88](thesis/statements/088-first-moment-criterion.md), [90](thesis/statements/090-criterion-with-leaves.md), [91](thesis/statements/091-chain-with-hosted-point.md), [108](thesis/statements/108-jointly-forced-clusters.md), [109](thesis/statements/109-joint-pairs.md), [110](thesis/statements/110-pinned-leaves.md), [111](thesis/statements/111-seed-on-forced-cycles.md)) settled 355 classes and needs checking. Six classes have no limiting probability in a new way ([Corollary 94](thesis/statements/094-no-limit-below-one.md)): the probability is at least a positive constant at infinitely many sizes, and numerically it stays near $0.08$ there; an upper bound below $1$ is not proved. Twenty classes in which a seed without a loop has a class of prescribed size are present (Theorems [112](thesis/statements/112-seed-class-and-typed-points.md) and [114](thesis/statements/114-seed-class-and-a-pair.md), with [Lemma 113](thesis/statements/113-confined-covering.md)). One more is frame 46973 with a doubled point ([Theorem 115](thesis/statements/115-mutual-pair-doubled.md)). For 106 classes nothing is known.
+3. **Six points.** All 291,968 classes have been run through the theorems ([six-point-frames.md](thesis/six-point-frames.md)): 105 are open and 16 are settled only at almost all sizes. The first-moment criterion (Theorems [88](thesis/statements/088-first-moment-criterion.md), [90](thesis/statements/090-criterion-with-leaves.md), [91](thesis/statements/091-chain-with-hosted-point.md), [108](thesis/statements/108-jointly-forced-clusters.md), [109](thesis/statements/109-joint-pairs.md), [110](thesis/statements/110-pinned-leaves.md), [111](thesis/statements/111-seed-on-forced-cycles.md)) settled 355 classes and needs checking. Six classes have no limiting probability in a new way ([Corollary 94](thesis/statements/094-no-limit-below-one.md)): the probability is at least a positive constant at infinitely many sizes, and numerically it stays near $0.08$ there; an upper bound below $1$ is not proved. Twenty classes in which a seed without a loop has a class of prescribed size are present (Theorems [112](thesis/statements/112-seed-class-and-typed-points.md) and [114](thesis/statements/114-seed-class-and-a-pair.md), with [Lemma 113](thesis/statements/113-confined-covering.md)). Two more are variants of the frames of Theorem 79: frame 46973 with a doubled point ([Theorem 115](thesis/statements/115-mutual-pair-doubled.md)), and frames 46973 and 40699 combined ([Theorem 117](thesis/statements/117-mutual-pair-both-types.md), with [Lemma 116](thesis/statements/116-coinciding-arrows-five-sets.md)). For 105 classes nothing is known.
 4. **The oscillating frames.** [Theorem 73](thesis/statements/073-present-at-exceptional-sizes.md) needs an independent check. Between the sizes it covers and those of [Corollary 72](thesis/statements/072-almost-absent-density.md) there is a gap (lattice point within $L^{-1/2}$ of $2$, respectively outside $L^{-1/2}\log L$). And what oscillating frames mean for $ML^{as}$ is a question for the logic side: their formulae are not axioms, but they are not refuted almost surely either.
 5. **The logic side** has only its first consequences drawn ([thesis/logic.md](thesis/logic.md)): the frames of $ML^{as}$ with a central point are exactly the frames that are not absent; with oscillating frames there are several "almost sure" logics, and validity at almost all sizes gives a strictly larger one; the conjectured axiomatisation is not finite (so Goranko's Conjecture 4.5 implies his Conjecture 4.8); a large decidable part of it, the formulae of the frames that satisfy Theorem 88, is unconditionally not finite; and if $ML^{as}$ were finitely axiomatisable, absence would be decidable. Kripke completeness, the conjecture itself and the recursive axiomatisability of $ML^{as}$ are untouched.
 6. **Effective bounds and all $p$.** Several closed-form bounds only take effect for astronomically large $n$. The condition $p<1-1/e$ in [Theorem 39](thesis/statements/039-in-seeds.md) of the seed theorems has been relaxed to $p<0.9313$ (Theorems [55](thesis/statements/055-frame-221-every-p.md) and [57](thesis/statements/057-in-seeds-every-p.md)), and beyond that value the frames concerned have no limiting probability. The last step for frame 215 at $p>0.951$ (absence at one arithmetic position of $n$) is computed, not proved.
@@ -210,9 +210,9 @@ The axioms found so far, in the order of the classification and only those that 
 
 | Absent | Present | Oscillating | Absent at almost all sizes only | Open |
 |---|---|---|---|---|
-| 291,276 | 548 | 22 | 16 | 106 |
+| 291,276 | 549 | 22 | 16 | 105 |
 
-All 23 open classes whose first-moment sums fell are now proved absent (Theorems 108 to 111, and 91 with the addendum of 109; [six-point-frames.md](thesis/six-point-frames.md)). No open class has a falling first-moment value any more. Twenty-one further open classes are proved present (Theorems 112, 114 and 115).
+All 23 open classes whose first-moment sums fell are now proved absent (Theorems 108 to 111, and 91 with the addendum of 109; [six-point-frames.md](thesis/six-point-frames.md)). No open class has a falling first-moment value any more. Twenty-two further open classes are proved present (Theorems 112, 114, 115 and 117).
 
 The irredundant axioms (minimal absent frames), 31,822 for up to five non-central points:
 
@@ -220,7 +220,7 @@ The irredundant axioms (minimal absent frames), 31,822 for up to five non-centra
 |---|---|---|---|---|---|---|
 | Axioms | 1 | 2 | 22 | 408 | 31,389 | 31,822 |
 
-Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more for every odd prime ([Corollary 16](thesis/statements/016-cycle-axioms.md)), and some of the 122 unsettled six-point classes may be further axioms. The five-point axioms by the statement that proves them:
+Only $\chi_{K_2}$ was known before (Le Bars 2002); the cycle frames add one more for every odd prime ([Corollary 16](thesis/statements/016-cycle-axioms.md)), and some of the 121 unsettled six-point classes may be further axioms. The five-point axioms by the statement that proves them:
 
 | Statement | Axioms |
 |---|---|

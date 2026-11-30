@@ -58,7 +58,7 @@ import java.util.TreeMap;
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
- *       (Theorem 79), class 24625019 (Theorem 115).
+ *       (Theorem 79), class 24625019 (Theorem 115), class 20905711 (Theorem 117).
  *   <li>(SEED and ANCHORED also cover Theorem 85: out-forests, without and with an anchor; and
  *       ANCHORED covers Theorem 86: in-star frames with an anchor.)
  *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
@@ -547,6 +547,24 @@ public class CentralFrames {
           for (int u = 1; u < m; u++) if (u != r && u != q && u != t && !e[u][t]) w++;
           if (w == 2) return true;
         }
+    return false;
+  }
+
+  /**
+   * Theorem 117 (class 20905711): five non-central points r, q, t, w, b whose absent arrows are exactly
+   * r -> q, q -> r, t -> q, t -> w and b -> t. All loops are present. Frames 46973 and 40699 combined.
+   */
+  static boolean mutualPairBoth(boolean[][] e) {
+    int m = e.length;
+    if (m != 6 || missingCount(e) != 5) return false;
+    for (int r = 1; r < m; r++)
+      for (int q = 1; q < m; q++)
+        for (int t = 1; t < m; t++)
+          for (int w = 1; w < m; w++)
+            for (int b = 1; b < m; b++) {
+              if (r == q || r == t || r == w || r == b || q == t || q == w || q == b || t == w || t == b || w == b) continue;
+              if (!e[r][q] && !e[q][r] && !e[t][q] && !e[t][w] && !e[b][t]) return true;
+            }
     return false;
   }
 
@@ -1807,7 +1825,7 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;

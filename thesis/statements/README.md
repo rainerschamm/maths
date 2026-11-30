@@ -176,3 +176,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 113 | Lemma | [A covering set whose missing points all lie in a thin set](113-confined-covering.md) | every p | new after the renumbering |
 | 114 | Theorem | [A seed without a loop, its class, and one absent arrow among the other points](114-seed-class-and-a-pair.md) | p = 1/2 | new after the renumbering |
 | 115 | Theorem | [Frame 46973 with its last point doubled (class 24625019)](115-mutual-pair-doubled.md) | p = 1/2 | new after the renumbering |
+| 116 | Lemma | [Coinciding forbidden arrows of two mutual-pair configurations with five sets](116-coinciding-arrows-five-sets.md) | not about p | new after the renumbering |
+| 117 | Theorem | [A mutual pair with both fourth points (class 20905711)](117-mutual-pair-both-types.md) | p = 1/2 | new after the renumbering |
