@@ -1912,7 +1912,7 @@ public class CentralFrames {
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
     else if (sourceAdded(e) || anchorSeedSource(e)) st = Status.SOURCE;
-    else if (seedClass(e) > 0) st = Status.CHAIN;   // Theorems 112 and 114
+    else if (seedClass(e) > 0 || seedClassMissed(e)) st = Status.CHAIN;   // Theorems 112, 114 and 124
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
@@ -1948,6 +1948,27 @@ public class CentralFrames {
         if (free) return extra == 0 ? 1 : 2;
       }
     return 0;
+  }
+
+  /**
+   * Theorem 124 (class 8371963): five non-central points s, c, f, r, g whose absent arrows are exactly the loop at s,
+   * c -> s, f -> c, s -> r and g -> r.
+   */
+  static boolean seedClassMissed(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    int missing = 0;
+    for (int a = 1; a < m; a++) for (int b = 1; b < m; b++) if (!e[a][b]) missing++;
+    if (missing != 5) return false;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int f = 1; f < m; f++)
+          for (int r = 1; r < m; r++)
+            for (int g = 1; g < m; g++) {
+              if (s == c || s == f || s == r || s == g || c == f || c == r || c == g || f == r || f == g || r == g) continue;
+              if (!e[s][s] && !e[c][s] && !e[f][c] && !e[s][r] && !e[g][r]) return true;
+            }
+    return false;
   }
 
   /** Statuses of quotients with more than six points, computed on demand (not canonical: keyed by the matrix). */
