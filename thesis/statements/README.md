@@ -171,3 +171,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 108 | Theorem and Corollary | [The criterion with jointly forced clusters](108-jointly-forced-clusters.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |
 | 109 | Theorem, Addendum and Corollary | [The criterion with joint pairs](109-joint-pairs.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |
 | 110 | Theorem and Corollary | [Pinned leaves and free partners](110-pinned-leaves.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |
+| 111 | Theorem and Corollary | [A seed pinned to forced cycles, at the margin of the criterion](111-seed-on-forced-cycles.md) | p = 1/2 | new after the renumbering |

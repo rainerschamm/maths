@@ -26,9 +26,9 @@ and $N_i$ says which variables a $p_i$-point sees: $N_i=\big(p_i\to\Diamond p_0\
 
 | Non-central points | 1 | 2 | 3 | 4 | 5 |
 |---|---|---|---|---|---|
-| Irredundant axioms | 1 | 2 | 22 | 408 | 31,385 |
+| Irredundant axioms | 1 | 2 | 22 | 408 | 31,389 |
 
-The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 147 classes are not settled; some of them may be further axioms.
+The list continues without end: the cycle frames $C_r$, $r$ an odd prime, give one more for every $r$ ([Corollary 16](statements/016-cycle-axioms.md)). With five non-central points 143 classes are not settled; some of them may be further axioms.
 
 **Patterns.** [axiom-patterns.md](axiom-patterns.md) looks at the list for regularities. The main one is proved ([Theorem 99](statements/099-frames-without-a-sink.md)): a frame in which no non-central point receives arrows from all non-central points (itself included) is absent. That explains 85% of the axioms with five non-central points.
 
@@ -522,7 +522,7 @@ Twenty-two frames ([four-point-frames.md](four-point-frames.md) tells their stor
 
 ## Five non-central points
 
-31,385 frames, listed in [axioms-six-points.txt](axioms-six-points.txt) (one line per frame: code, absent arrows, classifier status, statement). By the statement that proves absence:
+31,389 frames, listed in [axioms-six-points.txt](axioms-six-points.txt) (one line per frame: code, absent arrows, classifier status, statement). By the statement that proves absence:
 
 | Proved by | Frames |
 |---|---|
@@ -536,11 +536,12 @@ Twenty-two frames ([four-point-frames.md](four-point-frames.md) tells their stor
 | [90](statements/090-criterion-with-leaves.md) (criterion with leaves) | 217 |
 | [91](statements/091-chain-with-hosted-point.md) (chain with hosted point) | 16 |
 | [106](statements/106-two-leaves-tie.md) (two leaves in one region) | 2 |
+| [111](statements/111-seed-on-forced-cycles.md) (seed pinned to forced cycles) | 4 |
 | [108](statements/108-jointly-forced-clusters.md) (jointly forced clusters) | 5 |
 | [109](statements/109-joint-pairs.md) (joint pairs) | 11 |
 | [110](statements/110-pinned-leaves.md) (pinned leaf, free partner) | 1 |
 
-Of these, 282 are proved absent only for $p=\tfrac12$ (Theorems 66, 67, 90, 91, 106, 108, 109 and 110; 252 of them by Theorems 90, 91, 106, 108, 109 and 110, the newest and least checked statements of this work). For the other 31,103 the statement that proves absence holds for every $p$.
+Of these, 286 are proved absent only for $p=\tfrac12$ (Theorems 66, 67, 90, 91, 106, 108, 109, 110 and 111; 256 of them by Theorems 90, 91, 106, 108, 109, 110 and 111, the newest and least checked statements of this work). For the other 31,103 the statement that proves absence holds for every $p$.
 
 ## Reproducing
 

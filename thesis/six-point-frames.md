@@ -10,13 +10,13 @@ A six-point frame with a central point has five non-central points and 25 possib
 
 | Status | Classes | By |
 |---|---|---|
-| absent | 291,272 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion where nothing else applies: [Theorem 88](statements/088-first-moment-criterion.md), every $p$ (101), [Theorem 90](statements/090-criterion-with-leaves.md), $p=\tfrac12$ (217), [Theorem 108](statements/108-jointly-forced-clusters.md), $p=\tfrac12$ (5), [Theorem 109](statements/109-joint-pairs.md), $p=\tfrac12$ (11), [Theorem 110](statements/110-pinned-leaves.md), $p=\tfrac12$ (1), and [Theorem 91](statements/091-chain-with-hosted-point.md), $p=\tfrac12$ (16) |
+| absent | 291,276 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion where nothing else applies: [Theorem 88](statements/088-first-moment-criterion.md), every $p$ (101), [Theorem 90](statements/090-criterion-with-leaves.md), $p=\tfrac12$ (217), [Theorem 108](statements/108-jointly-forced-clusters.md), $p=\tfrac12$ (5), [Theorem 109](statements/109-joint-pairs.md), $p=\tfrac12$ (11), [Theorem 110](statements/110-pinned-leaves.md), $p=\tfrac12$ (1), [Theorem 91](statements/091-chain-with-hosted-point.md), $p=\tfrac12$ (16), and [Theorem 111](statements/111-seed-on-forced-cycles.md), $p=\tfrac12$ (4) |
 | present | 527 | the anchor construction (51); the seed theorems, [Corollary 82](statements/082-families-with-complete-points.md) for frame 40703, and out-forests, [Theorem 85](statements/085-out-forests.md) (a) (30); an anchor with an out-seed, with an out-forest ([Theorem 85](statements/085-out-forests.md) (b)) or with an in-star frame ([Theorem 86](statements/086-anchored-in-stars.md)) (376); type E, [Corollary 82](statements/082-families-with-complete-points.md) and [Theorem 83](statements/083-anchor-families.md) (a) (37) ; joins, [Theorem 101](statements/101-three-joins-present.md) (3); an added source, [Theorem 103](statements/103-adding-a-source.md) (4); frame 16119775, [Theorem 104](statements/104-frame-16119775-present.md) (1); tree frames, [Corollary 105](statements/105-tree-frames.md) (14); an anchor with a seed and a source, [Theorem 107](statements/107-anchor-seed-source.md) (11) |
 | oscillating (no limiting probability) | 22 | [Theorem 83](statements/083-anchor-families.md) (b) (16: upper limit $1$); [Corollary 94](statements/094-no-limit-below-one.md) (6: upper limit at least a positive constant, numerically about $0.08$) |
 | absent at almost all sizes only | 16 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
-| open | 131 | |
+| open | 127 | |
 
-The 31,385 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
+The 31,389 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
 
 By the number $f$ of missing arrows among the non-central points:
 
@@ -28,14 +28,14 @@ By the number $f$ of missing arrows among the non-central points:
 | 3 | 19 | 17 | 0 | 0 | 0 |
 | 4 | 95 | 61 | 0 | 0 | 1 |
 | 5 | 396 | 119 | 1 | 0 | 33 |
-| 6 | 1509 | 133 | 6 | 1 | 43 |
+| 6 | 1513 | 133 | 6 | 1 | 39 |
 | 7 | 4220 | 111 | 9 | 4 | 30 |
 | 8 | 9538 | 58 | 5 | 6 | 19 |
 | 9 | 17846 | 18 | 1 | 4 | 5 |
 | 10 | 28369 | 3 | 0 | 1 | 0 |
 | 11 | 38486 | 0 | 0 | 0 | 0 |
 | 12–25 | 190789 | 0 | 0 | 0 | 0 |
-| **all** | **291272** | **527** | **22** | **16** | **131** |
+| **all** | **291276** | **527** | **22** | **16** | **127** |
 
 So 99.75% of the classes are absent, and everything not settled has between 4 and 9 missing arrows (one class with Theorem 71 only has 10).
 
@@ -48,16 +48,16 @@ So 99.75% of the classes are absent, and everything not settled has between 4 an
 
 None of this makes the underlying theorems more reviewed than they were.
 
-## The 147 classes that are not settled
+## The 143 classes that are not settled
 
 They are listed, with their absent arrows, in [six-point-open.txt](six-point-open.txt) (`CentralFrames 6 open`).
 
 **The 16 classes with Theorem 71 only** (34 before Theorem 90, which shows eighteen of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
 
-**The 131 open classes.** Some features:
+**The 127 open classes.** Some features:
 
-- 89 have exactly one point with a host, 31 have two, and 11 have none.
-- 19 have loops everywhere, 66 have one point without a loop, 46 have two.
+- 85 have exactly one point with a host, 31 have two, and 11 have none.
+- 19 have loops everywhere, 62 have one point without a loop, 46 have two.
 - Removing one point at a time gives five-point frames, all of which are classified. Before Theorems 88 and 90, when 505 classes were open, this was counted: for 261 of the 505, every such frame that is not absent is present by a *construction* (the anchor construction, a seed theorem, or an anchor with an out-seed). For 214 there were both construction and second-moment frames among them, for 28 an oscillating one, and for 2 only second-moment frames.
 
 So the typical open six-point frame is not a second-moment frame of five points with one more point. An earlier assessment (in the README and in `classification.md`) guessed the opposite, from a sample; the full list corrected it. A second guess, that most open frames are present and only lack a construction, was also wrong: see the first-moment values below.
@@ -114,11 +114,11 @@ The chain deserves a remark. A cluster without a loop, a second that misses it a
 
 **Checks of the program.** For the five-point frames of Theorems [70](statements/070-cut-off-chain.md) and [75](statements/075-isolated-pair-independent-exception.md) the value is about $10^{-3}$ and falls. For the five-point oscillating frames it is between $0.1$ and $0.5$. For no class with five or six points that a theorem shows to be present is it below $1$ (checked with the first version of the program; the corrected version can only give larger values).
 
-**The result** for the 147 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
+**The result** for the 143 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
 
-| | open (131) | Theorem 71 only (16) |
+| | open (127) | Theorem 71 only (16) |
 |---|---|---|
-| below $0.1$ and falling | **4** | 0 |
+| below $0.1$ and falling | **0** | 0 |
 | growing slowly (below $10^{4}$ at $n=2^{24}$) | 11 | 0 |
 | growing fast | 116 | 16 |
 
@@ -171,7 +171,7 @@ Of the 150 classes that were open before [Theorem 108](statements/108-jointly-fo
 - 1 (8109757) fails for $\{y_2,y_4,y_5\}$;
 - 4 (8189935, 8255215, 8257011, 8371927, all with the same first-moment values) fail for a set of four points, three of them forced and the seed not: the seed's parent is a root whose cluster can be large, so the seed may be tiny, and the three forced clusters form a chain in which the last must avoid the arrows of the other two.
 
-For the last four the exact first moment of that case (seed of any size, three forced clusters) is not falling at all sizes: at the position $\tau=0$ of $n$ (the fractional part of $L-\log_2L$) its logarithm is $-4.2$, $-3.3$, $-2.1$ at $L=64,128,256$, rising slowly, while at other positions it falls like a power of $n$ ($-32.8$ at $L=192$, $-37.0$ at $L=256.5$). That is the pattern of [Theorem 71](statements/071-almost-absent.md) and [Theorem 92](statements/092-ties-almost-absent.md): absent at almost all sizes, and possibly without a limit. So "small and falling" at $L\le24$ does not mean absent for these four.
+For the last four the exact first moment of that case is a tie, but one that goes the way of absence: its largest value over the positions of $n$ is $e^{-13.8}$, $e^{-16.0}$, $e^{-18.1}$, $e^{-20.4}$, $e^{-22.4}$ at $L=32,64,128,256,512$ (`scripts/group_d_expected.py`), and all four are absent by [Theorem 111](statements/111-seed-on-forced-cycles.md), with a bound $C/(\log n)^{3/2}$. (An earlier version of this paragraph said that the sum rises at one position of $n$, $\ln$ $-4.2$, $-3.3$, $-2.1$ at $L=64,128,256$; that computation was not kept and was wrong.)
 
 **The sums for the uncovered sets alone.** `FirstMoment` with `-Dfirstmoment.uncovered=true -Dfirstmoment.masks=true` sums only the sets $S$ that the criterion leaves uncovered, one line per set (named by its large clusters). Over eight positions of $n$ in each period, near $L=32,64,96$, the largest value of $\log_{10}$ of the sum (8255215, 8257011 and 8371927 have the same values as 8189935 in `six-point-bounds.txt` and were not rerun):
 
@@ -189,7 +189,7 @@ For the last four the exact first moment of that case (seed of any size, three f
 | 8101627, 8363771 | $\{1,2\}$; $\{2\}$ | $-6.6$; $-3.7$ | $-11.6$; $-4.2$ | $-15.6$; $-4.4$ | $n^{-0.45}$; slow |
 | 8189935 (group D) | $\{1\}$ | $-6.0$ | $-7.0$ | $-7.5$ | slow |
 
-So 17 classes look absent with room to spare (five of them, 7577083, 7716603, 7839483, 7843579 and 7847675, are now proved absent by [Theorem 108](statements/108-jointly-forced-clusters.md); eleven more by [Theorem 109](statements/109-joint-pairs.md), and 7728631 by [Theorem 110](statements/110-pinned-leaves.md)): every uncovered set falls like a power of $n$ at every position, and the smallest rate is $n^{-1}$. The smallest value over the positions falls much faster in every class, so a slow fall of the largest value at a single position is the sign of a tie. In 8101627 and 8363771 the four-point set (small $y_1,y_3,y_4,y_5$) is a tie of that kind, and so is the seed set of group D; the largest value falls only by a factor 3 to 5 from $L=32$ to $96$, like a power of $L$. 8101627 and 8363771 are now proved absent: their four-point set satisfies Theorem 91, and their three-point set is settled by Theorem 109 (its addendum lets Theorem 91 use it). The four group D classes still need an exact computation as for Theorem 92. All of this is numerical: `FirstMoment` uses one threshold between small and large clusters and does not bound the medium sizes, which is the gap that Theorem 88 closes with its crude bounds.
+So 17 classes look absent with room to spare (five of them, 7577083, 7716603, 7839483, 7843579 and 7847675, are now proved absent by [Theorem 108](statements/108-jointly-forced-clusters.md); eleven more by [Theorem 109](statements/109-joint-pairs.md), and 7728631 by [Theorem 110](statements/110-pinned-leaves.md)): every uncovered set falls like a power of $n$ at every position, and the smallest rate is $n^{-1}$. The smallest value over the positions falls much faster in every class, so a slow fall of the largest value at a single position is the sign of a tie. In 8101627 and 8363771 the four-point set (small $y_1,y_3,y_4,y_5$) is a tie of that kind, and so is the seed set of group D; the largest value falls only by a factor 3 to 5 from $L=32$ to $96$, like a power of $L$. 8101627 and 8363771 are now proved absent: their four-point set satisfies Theorem 91, and their three-point set is settled by Theorem 109 (its addendum lets Theorem 91 use it). The four group D classes are absent by [Theorem 111](statements/111-seed-on-forced-cycles.md), a tie of the kind of Theorem 91. All of this is numerical: `FirstMoment` uses one threshold between small and large clusters and does not bound the medium sizes, which is the gap that Theorem 88 closes with its crude bounds.
 
 (Before this, `FirstMoment` computed the factor $W^N$ in double precision with $W$ within about $2^{-L}$ of 1, which rounds to 1 from about $L=50$ on; it now sums the deficit $1-W$ as positive terms. The values for $L\le48$, and so `six-point-bounds.txt`, are unchanged.)
 

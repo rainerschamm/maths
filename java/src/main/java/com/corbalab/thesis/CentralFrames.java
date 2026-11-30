@@ -42,7 +42,7 @@ import java.util.TreeMap;
  *   <li>LEAVES: absent by Theorem 90 (for p = 1/2), the same criterion in which a cluster may hang
  *       on a cycle of absent arrows by a single arrow (leaves, pins, capped and tied leaves;
  *       Lemma 89).
- *   <li>TIE: absent by Theorem 91 (chainTie) or Theorem 106 (twoLeafTie), for p = 1/2: for Theorem 91, the criterion of Theorem 90 fails for one set only,
+ *   <li>TIE: absent by Theorem 91 (chainTie), Theorem 106 (twoLeafTie) or Theorem 111 (seedTie), for p = 1/2: for Theorem 91, the criterion of Theorem 90 fails for one set only,
  *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
  *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
@@ -1029,6 +1029,28 @@ public class CentralFrames {
   }
 
   /**
+   * Theorem 111 (p = 1/2): the criterion (Theorems 88 to 110) fails for exactly one set S0 of four points;
+   * three of them are forced and have a cover by cycles of absent arrows; the fourth, z, has no loop, an
+   * absent arrow to or from a forced point of S0, and at least two forced points of S0 have an arrow to z.
+   */
+  static boolean seedTie(boolean[][] e) {
+    int m = e.length, s0 = -1;
+    for (int mask = 0; mask < (1 << m) - 1; mask++) if (criterionRule(e, mask) == 0) { if (s0 >= 0) return false; s0 = mask; }
+    if (s0 < 0 || Integer.bitCount(s0) != 4) return false;
+    boolean[] forced = forcedPoints(e, s0);
+    if (forced == null) return false;
+    List<Integer> core = new ArrayList<>();
+    int z = -1;
+    for (int t = 0; t < m; t++) if ((s0 >> t & 1) != 0) { if (forced[t]) core.add(t); else z = t; }
+    if (core.size() != 3 || z < 0 || e[z][z]) return false;
+    if (!cycleCover(e, core, new int[3], new boolean[3], 0)) return false;
+    boolean tied = false;
+    int pins = 0;
+    for (int t : core) { if (!e[z][t] || !e[t][z]) tied = true; if (e[t][z]) pins++; }
+    return tied && pins >= 2;
+  }
+
+  /**
    * Theorem 106: five non-central points s, c, b, l1, l2 with s -> s absent, an absent arrow between c
    * and s and between b and c (in some direction), b -> l1 and b -> l2 absent; the set S0 of these
    * five points has all five among its forced points; and every other proper set of points is covered by
@@ -1758,7 +1780,7 @@ public class CentralFrames {
     else if (cutOff(e) > 0) st = Status.CUTOFF;
     else if (criterion(e, false)) st = Status.CRITERION;
     else if (criterion(e, true)) st = Status.LEAVES;
-    else if (chainTie(e) || twoLeafTie(e)) st = Status.TIE;
+    else if (chainTie(e) || twoLeafTie(e) || seedTie(e)) st = Status.TIE;
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;

@@ -49,7 +49,7 @@ public final class Axioms {
       case CRITERION: return "88";
       case LEAVES: return CentralFrames.criterionWithoutJoint(e) ? "90" : CentralFrames.criterionWithoutPairs(e) ? "108"
           : CentralFrames.criterionWithoutPinned(e) ? "109" : "110";
-      case TIE: return CentralFrames.chainTie(e) ? "91" : "106";
+      case TIE: return CentralFrames.chainTie(e) ? "91" : CentralFrames.twoLeafTie(e) ? "106" : "111";
       default: return "?";
     }
   }

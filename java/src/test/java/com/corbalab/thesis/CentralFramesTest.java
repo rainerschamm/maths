@@ -423,14 +423,14 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291272, absent);                  // 335 of them by Theorems 88, 90, 108, 109 and 110 alone, 18 by Theorems 91 and 106
+        assertEquals(291276, absent);                  // 335 of them by Theorems 88, 90, 108, 109 and 110 alone, 22 by Theorems 91, 106 and 111
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(234, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11), Theorem 110 (1): p = 1/2
-        assertEquals(18, c.get(CentralFrames.Status.TIE));          // Theorems 91 and 106, the other sets with Theorem 109 for two: p = 1/2
+        assertEquals(22, c.get(CentralFrames.Status.TIE));          // Theorems 91 (16), 106 (2) and 111 (4): p = 1/2
         assertEquals(527, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(131, c.get(CentralFrames.Status.OPEN));
+        assertEquals(127, c.get(CentralFrames.Status.OPEN));
         assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
         assertEquals(15, c.get(CentralFrames.Status.SOURCE));
         assertEquals(3, c.get(CentralFrames.Status.JOIN));
@@ -441,7 +441,7 @@ class CentralFramesTest {
             boolean abs = CentralFrames.hasKernel(e) || CentralFrames.hasAbsentImage(e) || CentralFrames.sparse(e)
                     || CentralFrames.sparseSubset(e) >= 0 || CentralFrames.merged(e) > 0
                     || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0
-                    || CentralFrames.criterion(e) || CentralFrames.chainTie(e);
+                    || CentralFrames.criterion(e) || CentralFrames.chainTie(e) || CentralFrames.twoLeafTie(e) || CentralFrames.seedTie(e);
             boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
@@ -560,6 +560,9 @@ class CentralFramesTest {
         assertEquals(2755, holds5);
         // Theorem 91: class 8361975 is a chain (5 without loop, 3 misses 5, 3 misses 2) with the hosted point 4
         assertTrue(CentralFrames.chainTie(CentralFrames.frame(6, 8361975)));
+        // Theorem 111: the four classes of group D
+        for (int code : new int[] {8189935, 8255215, 8257011, 8371927}) assertTrue(CentralFrames.seedTie(CentralFrames.frame(6, code)), "code " + code);
+        for (int m = 3; m <= 5; m++) for (int code : CentralFrames.classify(m).keySet()) assertFalse(CentralFrames.seedTie(CentralFrames.frame(m, code)));
         assertFalse(CentralFrames.chainTie(e3));           // settled by Theorem 90: no failing set
         for (int m = 3; m <= 5; m++) for (int code : CentralFrames.classify(m).keySet()) assertFalse(CentralFrames.chainTie(CentralFrames.frame(m, code)));
         // Theorem 92 contains Theorem 71: the four oscillating five-point frames satisfy the criterion with ties,
