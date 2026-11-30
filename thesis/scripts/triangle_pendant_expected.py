@@ -1,4 +1,4 @@
-"""Four six-point classes (20839933, 20840189, 20840317: open; 25017853: present by Theorem 121), p = 1/2: the exact expected
+"""Four six-point classes (20839933, 20840189, 20840317: present by Theorem 123; 25017853: present by Theorem 121), p = 1/2: the exact expected
 number of configurations in which the clusters of y2, y3, y4, y5 are small.
 
 In each class y1 is a host for y2 (the only absent arrow at y1 is y1 -> y2), all loops are present, and

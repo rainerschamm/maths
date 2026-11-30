@@ -182,3 +182,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 119 | Theorem | [Frame 46973 with a point that only r misses (class 20446973)](119-mutual-pair-with-a-point-missed-by-r.md) | p = 1/2 | new after the renumbering |
 | 120 | Lemma | [Coinciding forbidden arrows of two three-cycle configurations](120-coinciding-arrows-three-cycle.md) | not about p | new after the renumbering |
 | 121 | Theorem | [A cycle of three absent arrows with a hosted point (class 25017853)](121-three-cycle-with-pendant.md) | p = 1/2 | new after the renumbering |
+| 122 | Lemma | [Coinciding forbidden arrows of two triangle configurations](122-coinciding-arrows-triangle.md) | not about p | new after the renumbering |
+| 123 | Theorem | [A triangle of absent arrows with a hosted point (classes 20839933, 20840189, 20840317)](123-triangle-with-pendant.md) | p = 1/2 | new after the renumbering |

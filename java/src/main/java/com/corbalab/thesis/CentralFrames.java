@@ -58,7 +58,7 @@ import java.util.TreeMap;
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
- *       (Theorem 79), class 24625019 (Theorem 115), class 20905711 (Theorem 117), a mutual pair with typed further points (Theorem 118, mutualPairTyped), class 20446973 (Theorem 119), class 25017853 (Theorem 121, a cycle of three absent arrows).
+ *       (Theorem 79), class 24625019 (Theorem 115), class 20905711 (Theorem 117), a mutual pair with typed further points (Theorem 118, mutualPairTyped), class 20446973 (Theorem 119), class 25017853 (Theorem 121, a cycle of three absent arrows), classes 20839933, 20840189, 20840317 (Theorem 123, a triangle).
  *   <li>(SEED and ANCHORED also cover Theorem 85: out-forests, without and with an anchor; and
  *       ANCHORED covers Theorem 86: in-star frames with an anchor.)
  *   <li>ANCHORED: present by Theorem 58: a point with a host serves as a single-point anchor and
@@ -627,6 +627,25 @@ public class CentralFrames {
             for (int w = 1; w < m; w++) {
               if (r == q || r == s || r == t || r == w || q == s || q == t || q == w || s == t || s == w || t == w) continue;
               if (!e[q][r] && !e[s][q] && !e[r][s] && !e[t][s] && !e[w][t]) return true;
+            }
+    return false;
+  }
+
+  /**
+   * Theorem 123 (classes 20839933, 20840189, 20840317): five non-central points a, b, c, t, v whose absent arrows
+   * are exactly b -> a, c -> a, c -> b (a triangle that is not a cycle), v -> t, and one arrow from t to a, b or c.
+   * All loops are present.
+   */
+  static boolean trianglePendant(boolean[][] e) {
+    int m = e.length;
+    if (m != 6 || missingCount(e) != 5) return false;
+    for (int a = 1; a < m; a++)
+      for (int b = 1; b < m; b++)
+        for (int c = 1; c < m; c++)
+          for (int t = 1; t < m; t++)
+            for (int v = 1; v < m; v++) {
+              if (a == b || a == c || a == t || a == v || b == c || b == t || b == v || c == t || c == v || t == v) continue;
+              if (!e[b][a] && !e[c][a] && !e[c][b] && !e[v][t] && (!e[t][a] || !e[t][b] || !e[t][c])) return true;
             }
     return false;
   }
@@ -1888,7 +1907,7 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e) || mutualPairMissed(e0) || threeCyclePendant(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e) || mutualPairMissed(e0) || threeCyclePendant(e0) || trianglePendant(e0)) st = Status.MOMENT;
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
