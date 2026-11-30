@@ -38,7 +38,7 @@ In each case the rest $A$ has at least $n/2$ points and receives an arrow from e
 
 So $E[W]\ge(1-\varepsilon_n)E[W'']$, and $P(W=0)\to0$ as in [Theorem 55](055-frame-221-every-p.md). **Q.E.D.**
 
-**How fully this is written out.** For the frames 16253, 30203, 30653 and 30139 the part of the proof that is specific to the frame (the sizes, and that a given $S$ with its class works with probability near $1$) is written out above. The second moment of $W''$ is that of [Theorem 55](055-frame-221-every-p.md) (a), which is written out there; only the listed changes are new. For frame 15831 the first moment is written out, and the second moment is given as a list of changes to [Theorem 62](062-frames-30639-16239-present.md) and [Lemma 63](063-determined-few-common.md); it has not been written out in full.
+**How fully this is written out.** For the frames 16253, 30203, 30653 and 30139 the part of the proof that is specific to the frame (the sizes, and that a given $S$ with its class works with probability near $1$) is written out above. The second moment of $W''$ is that of [Theorem 55](055-frame-221-every-p.md) (a), which is written out there; only the listed changes are new. For frame 15831 the first moment is written out here, and the second moment only as a list of changes to [Theorem 62](062-frames-30639-16239-present.md) and [Lemma 63](063-determined-few-common.md); the complete proof is [Theorem 125](125-frame-15831-second-moment.md).
 
 **Other values of $p$.** For 30203 and 30653 the proof needs only a point of $\Lambda_n$ with $\Phi_1>0$, that is in $(0.465,5.357)$. That exists for every $n$ when $q>0.087$. For 16253 the window is $(1.6,5.357)$ and the proof as written needs $q>0.3$. Only $p=\tfrac12$ is claimed.
 
@@ -110,7 +110,7 @@ $$
 
 `scripts/critical_frames_expected.py` evaluates the exact expected number of partitions (all sizes): it passes $1$ near $n=2^{11.5}$ and is $e^{28}$ at $n=2^{40}$.
 
-*The second moment.* As in [Theorem 62](062-frames-30639-16239-present.md). In the analogue of [Lemma 63](063-determined-few-common.md), the pairs of clusters without arrows are $C\to S$, $T\to C$, $T\to T$ and $S\to S$. Every product in $\Lambda$ other than those with the factor $i=|S\cap S'|$ contains a factor that counts points of $T$ or of $T'$, at most $y$ of them:
+*The second moment.* It is written out in full, by another method, in [Theorem 125](125-frame-15831-second-moment.md). The sketch that stood here first: as in [Theorem 62](062-frames-30639-16239-present.md). In the analogue of [Lemma 63](063-determined-few-common.md), the pairs of clusters without arrows are $C\to S$, $T\to C$, $T\to T$ and $S\to S$. Every product in $\Lambda$ other than those with the factor $i=|S\cap S'|$ contains a factor that counts points of $T$ or of $T'$, at most $y$ of them:
 
 $$
 \Lambda\le i\,(x_{CC'}+x_{CS'}+x_{SC'})+12y\,a .
