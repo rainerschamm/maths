@@ -189,3 +189,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 126 | Theorem | [A seed without a loop, its class, and a kernel among the points that miss the class (class 8252919)](126-seed-class-and-a-kernel.md) | p = 1/2 | new after the renumbering |
 | 127 | Theorem | [A seed without a loop, its class, and an independent set that the class avoids (class 16117239)](127-seed-class-and-an-avoided-set.md) | p = 1/2 | new after the renumbering |
 | 128 | Theorem | [A seed without a loop, its class, and an independent set that the seed avoids (class 8109819)](128-seed-class-and-an-independent-missed-set.md) | p = 1/2 | new after the renumbering |
+| 129 | Theorem | [A seed without a loop whose class contains a second independent set (class 8109821)](129-seed-with-an-independent-set-in-its-class.md) | p = 1/2 | new after the renumbering |

@@ -1912,7 +1912,7 @@ public class CentralFrames {
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
     else if (sourceAdded(e) || anchorSeedSource(e)) st = Status.SOURCE;
-    else if (seedClass(e) > 0 || seedClassMissed(e) || seedClassKernel(e) || seedClassAvoided(e) || seedClassIndependentMissed(e)) st = Status.CHAIN;   // Theorems 112, 114, 124, 126, 127 and 128
+    else if (seedClass(e) > 0 || seedClassMissed(e) || seedClassKernel(e) || seedClassAvoided(e) || seedClassIndependentMissed(e) || seedClassInnerSet(e)) st = Status.CHAIN;   // Theorems 112, 114, 124 and 126 to 129
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
@@ -2030,6 +2030,27 @@ public class CentralFrames {
             for (int w2 = 1; w2 < m; w2++) {
               if (s == c || s == t || s == w1 || s == w2 || c == t || c == w1 || c == w2 || t == w1 || t == w2 || w1 == w2) continue;
               if (!e[s][s] && !e[t][t] && !e[c][s] && !e[s][t] && !e[w1][c] && !e[w2][t]) return true;
+            }
+    return false;
+  }
+
+  /**
+   * Theorem 129 (class 8109821): five non-central points s, x, t, w1, w2 whose absent arrows are exactly the loops at
+   * s and t, x -> s, t -> s, w1 -> x and w2 -> t.
+   */
+  static boolean seedClassInnerSet(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    int missing = 0;
+    for (int a = 1; a < m; a++) for (int b = 1; b < m; b++) if (!e[a][b]) missing++;
+    if (missing != 6) return false;
+    for (int s = 1; s < m; s++)
+      for (int x = 1; x < m; x++)
+        for (int t = 1; t < m; t++)
+          for (int w1 = 1; w1 < m; w1++)
+            for (int w2 = 1; w2 < m; w2++) {
+              if (s == x || s == t || s == w1 || s == w2 || x == t || x == w1 || x == w2 || t == w1 || t == w2 || w1 == w2) continue;
+              if (!e[s][s] && !e[t][t] && !e[x][s] && !e[t][s] && !e[w1][x] && !e[w2][t]) return true;
             }
     return false;
   }
