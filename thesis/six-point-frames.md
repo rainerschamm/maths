@@ -73,15 +73,36 @@ The first list of open classes had 691 entries. Its largest group, 220 classes, 
 
 For the open classes that have a point with a host, remove that point (the natural anchor) and look at what remains:
 
-| What remains | Open before Theorems 88 and 90 | Open now | Remarks |
-|---|---|---|---|
-| an absent five-point frame | 157 | 38 | 119 are absent by Theorems [88](statements/088-first-moment-criterion.md) (101) and [90](statements/090-criterion-with-leaves.md) (18) |
-| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 97 | 30 | 61 absent by Theorem 90, 6 by [Theorem 91](statements/091-chain-with-hosted-point.md); see below |
-| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 88 | 4 | 78 absent by Theorem 90, 6 without a limiting probability by [Corollary 94](statements/094-no-limit-below-one.md); two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
-| frame 30207 (frame 215 with a complete point) | 52 | 14 | 30 absent by Theorem 90, 8 by Theorem 91; the second moment of frame 215 with an anchor; probably too few configurations |
-| other anchor frames (30591, 16255, 30719, 14207) | 89 | 89 | |
+**The 85 open classes with exactly one hosted point:**
 
-The 22 classes without a hosted point are of the kind of frames 215, 30191 and 46973.
+| What remains | Open now | Remarks |
+|---|---|---|
+| an absent five-point frame | 25 | |
+| frame 30591 (frame 215 with a further point) | 22 | the second moment of frame 215 with an anchor; see "Presence" below |
+| frame 16255 | 15 | the 16 classes with Theorem 71 only are also of this kind |
+| frame 30207 (frame 215 with a complete point) | 11 | the second moment of frame 215 with an anchor; probably too few configurations |
+| frame 30719 | 5 | 3667887, 4128687, 8252911, 16242555, 16244603 |
+| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 4 | 8255343, 16119663, 20905723, 24625021; two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
+| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 3 | 8255407, 16119727, 16242685; see below |
+
+**The 31 open classes with two hosted points.** The remainder depends on which of the two is removed:
+
+| The two remainders | Open now | Classes |
+|---|---|---|
+| frame 30655 and an absent frame | 8 | 8109819, 8109821, 8252919, 8371963, 16113403, 16117239, 16121595, 16244475 |
+| frames 14207 and 30591 | 4 | 3382775, 3534331, 7712251, 7728635 |
+| frames 16255 and 46975 | 4 | 3530231, 4054519, 8232443, 8248827 |
+| frames 30591 and 46975 | 4 | 7708151, 8232439, 16096759, 16113147 |
+| frames 14207 and 16255 | 3 | 3657211, 3792375, 7847613 |
+| frames 16255 and 30591 | 3 | 3923447, 7978487, 8252923 |
+| frames 30719 and 46975 | 2 | 7724535, 16113143 |
+| frames 14207 and 30719 | 1 | 3665403 |
+| frames 30591 and 30719 | 1 | 8109559 |
+| frame 30655 both ways | 1 | 16236283 |
+
+The 11 classes without a hosted point are of the kind of frames 215, 30191 and 46973.
+
+*Earlier counts.* Before Theorems 88 and 90, with 505 classes open and each class with two hosted points counted in one row only, the rows were: an absent remainder 157, frame 30655 97, frame 46975 88, frame 30207 52, the other anchor frames (30591, 16255, 30719, 14207) 89, and 22 without a hosted point. Of these, Theorems [88](statements/088-first-moment-criterion.md) and [90](statements/090-criterion-with-leaves.md) settled 119, 61, 78 and 30 in the first four rows, [Theorem 91](statements/091-chain-with-hosted-point.md) 6 on frame 30655 and 8 on frame 30207, and [Corollary 94](statements/094-no-limit-below-one.md) shows 6 on frame 46975 to have no limiting probability. The counts in the two tables above are of the current list.
 
 **Why a seed without a loop is different.** In [Theorem 86](statements/086-anchored-in-stars.md) the cluster of a seed is chosen thin by Lemma 84, among the subsets of a set of $KL$ points. An independent set cannot be found that way (a subset of $KL$ points is independent with probability $q^{\rho^{2}}$), so the cluster $S$ of a seed without a loop is a typical independent set, and its class $C=Z(S)\setminus S$, and the set $B=Z(C)$ in frame 30655, are typical too: they fall on all sides of an anchor. If the anchor is a single point $v$, every point of $S$, $C$ and $B$ must have the prescribed arrow to $v$, and must receive none from $v$ where $y$ has no arrow to its point. With $\sigma_s,\sigma_c,\sigma_b\in\{1,2\}$ counting these conditions, the expected number of such configurations has exponent
 
