@@ -180,3 +180,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 117 | Theorem | [A mutual pair with both fourth points (class 20905711)](117-mutual-pair-both-types.md) | p = 1/2 | new after the renumbering |
 | 118 | Theorem | [A mutual pair, a third point, and points that differ only at the third point](118-mutual-pair-and-typed-points.md) | p = 1/2 | new after the renumbering |
 | 119 | Theorem | [Frame 46973 with a point that only r misses (class 20446973)](119-mutual-pair-with-a-point-missed-by-r.md) | p = 1/2 | new after the renumbering |
+| 120 | Lemma | [Coinciding forbidden arrows of two three-cycle configurations](120-coinciding-arrows-three-cycle.md) | not about p | new after the renumbering |
+| 121 | Theorem | [A cycle of three absent arrows with a hosted point (class 25017853)](121-three-cycle-with-pendant.md) | p = 1/2 | new after the renumbering |
