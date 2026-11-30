@@ -65,6 +65,9 @@ import java.util.TreeMap;
  *       the rest of the frame is an out-seed frame (Theorem 41).
  *   <li>CHAIN: present by Theorem 59 (5-point frames 15831, 16253, 30139, 30203, 30653): a seed
  *       without a loop whose class has a prescribed size.
+ *       Also Theorems 112 and 114 (seedClass, p = 1/2; placed after the other presence rules): such a seed and
+ *       class with further points that differ from complete points only at the class, with at most one
+ *       absent arrow from the seed (Theorem 112) or one absent arrow among them (Theorem 114, with Lemma 113).
  *   <li>OSCILLATING also covers Corollary 94 (Theorems 92 and 93): the probability tends to 0 at
  *       almost all sizes and is at least a positive constant at infinitely many; the upper limit
  *       is not known to be 1 (numerically it is about 0.08).
@@ -1791,10 +1794,42 @@ public class CentralFrames {
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
     else if (sourceAdded(e) || anchorSeedSource(e)) st = Status.SOURCE;
+    else if (seedClass(e) > 0) st = Status.CHAIN;   // Theorems 112 and 114
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
     return st;
+  }
+
+  /**
+   * Theorems 112 and 114: a seed s without a loop, its class point c (the only other point with no arrow to s; c has a
+   * loop and receives an arrow from s) and third points with loops, such that some third point f (not a, b, r below) has
+   * no arrow to c and receives one from c, and either
+   * (1, Theorem 112) all arrows among the third points are present, and s has arrows to all of them except possibly one
+   * point r that has arrows to and from c; or
+   * (2, Theorem 114) s has arrows to all third points and exactly one arrow a -> b between different third points is absent.
+   * The arrows between c and the third points are otherwise free. Returns 1 or 2, or 0 if neither holds.
+   */
+  static int seedClass(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++) {
+        if (s == c || e[s][s] || e[c][s] || !e[c][c] || !e[s][c]) continue;
+        boolean ok = true;
+        int r = 0, a = 0, b = 0, extra = 0;
+        for (int t = 1; t < m && ok; t++) {
+          if (t == s || t == c) continue;
+          if (!e[t][t] || !e[t][s]) ok = false;
+          if (!e[s][t]) { if (r != 0) ok = false; r = t; }
+          for (int u = 1; u < m; u++) if (u != s && u != c && u != t && !e[t][u]) { extra++; a = t; b = u; }
+        }
+        if (!ok || extra > 1) continue;
+        if (r != 0 && (extra > 0 || !e[r][c] || !e[c][r])) continue;
+        boolean free = false;
+        for (int t = 1; t < m; t++) if (t != s && t != c && t != a && t != b && t != r && !e[t][c] && e[c][t]) free = true;
+        if (free) return extra == 0 ? 1 : 2;
+      }
+    return 0;
   }
 
   /** Statuses of quotients with more than six points, computed on demand (not canonical: keyed by the matrix). */

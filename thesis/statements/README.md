@@ -172,3 +172,6 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 109 | Theorem, Addendum and Corollary | [The criterion with joint pairs](109-joint-pairs.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |
 | 110 | Theorem and Corollary | [Pinned leaves and free partners](110-pinned-leaves.md) | every p (with a hypothesis that depends on p); p = 1/2 | new after the renumbering |
 | 111 | Theorem and Corollary | [A seed pinned to forced cycles, at the margin of the criterion](111-seed-on-forced-cycles.md) | p = 1/2 | new after the renumbering |
+| 112 | Theorem | [A seed without a loop, its class, and points that differ only at the class](112-seed-class-and-typed-points.md) | p = 1/2 | new after the renumbering |
+| 113 | Lemma | [A covering set whose missing points all lie in a thin set](113-confined-covering.md) | every p | new after the renumbering |
+| 114 | Theorem | [A seed without a loop, its class, and one absent arrow among the other points](114-seed-class-and-a-pair.md) | p = 1/2 | new after the renumbering |

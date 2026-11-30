@@ -412,6 +412,34 @@ class CentralFramesTest {
     }
 
     @Test
+    void seedClassFrames() {
+        // Theorems 112 and 114: the frames known before, and the six-point classes that were open
+        for (int[] f : new int[][] {{4, 221}, {5, 30139}, {5, 30203}, {5, 16253}, {5, 30651}, {5, 30655},
+                {6, 16047863}, {6, 16048119}, {6, 16113399}, {6, 16121591}, {6, 8370043}, {6, 8372091}})
+            assertEquals(1, CentralFrames.seedClass(CentralFrames.frame(f[0], f[1])), "code " + f[1]);
+        for (int code : new int[] {16119799, 16244703, 16045815, 16046071, 16047991, 16054263, 16111351, 16111607, 16113271,
+                16113403, 16119543, 16121463, 16121595, 16242423, 16242679, 16244475})
+            assertEquals(2, CentralFrames.seedClass(CentralFrames.frame(6, code)), "code " + code);
+        // without a free point of type Z the frames are absent: 213, 29883, 29951
+        assertEquals(0, CentralFrames.seedClass(CentralFrames.frame(4, 213)));
+        assertEquals(0, CentralFrames.seedClass(CentralFrames.frame(5, 29883)));
+        assertEquals(0, CentralFrames.seedClass(CentralFrames.frame(5, 29951)));
+        // no frame with at most six points that satisfies them is absent, oscillating or absent at almost all sizes
+        int[] count = new int[3];
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                int r = CentralFrames.seedClass(CentralFrames.frame(m, en.getKey()));
+                if (r == 0) continue;
+                count[r]++;
+                CentralFrames.Status st = en.getValue();
+                assertFalse(st.absent() || st == CentralFrames.Status.OSCILLATING || st == CentralFrames.Status.ALMOST_ABSENT
+                        || st == CentralFrames.Status.OPEN, m + " points, code " + en.getKey());
+            }
+        assertEquals(20, count[1]);
+        assertEquals(16, count[2]);
+    }
+
+    @Test
     void sixPointClassification() {
         Map<Integer, CentralFrames.Status> cl = CentralFrames.classify(6);
         assertEquals(291968, cl.size());               // the number of digraphs with loops on five points
@@ -427,10 +455,11 @@ class CentralFramesTest {
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
         assertEquals(234, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11), Theorem 110 (1): p = 1/2
         assertEquals(22, c.get(CentralFrames.Status.TIE));          // Theorems 91 (16), 106 (2) and 111 (4): p = 1/2
-        assertEquals(527, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107
+        assertEquals(547, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107, 6 by Theorem 112, 14 by Theorem 114
+        assertEquals(25, c.get(CentralFrames.Status.CHAIN));   // 5 of Theorem 59 with a complete point, 20 by Theorems 112 and 114
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(127, c.get(CentralFrames.Status.OPEN));
+        assertEquals(107, c.get(CentralFrames.Status.OPEN));
         assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
         assertEquals(15, c.get(CentralFrames.Status.SOURCE));
         assertEquals(3, c.get(CentralFrames.Status.JOIN));
@@ -448,7 +477,8 @@ class CentralFramesTest {
                     || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0) || CentralFrames.chainWithTwoChoices(e0) || CentralFrames.treeFrame(e0)
                     || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e)
                     || CentralFrames.outForest(e) || CentralFrames.anchoredOutForest(e)
-                    || CentralFrames.anchoredInStar(e) || CentralFrames.joinPresent(e) || CentralFrames.sourceAdded(e) || CentralFrames.anchorSeedSource(e);
+                    || CentralFrames.anchoredInStar(e) || CentralFrames.joinPresent(e) || CentralFrames.sourceAdded(e) || CentralFrames.anchorSeedSource(e)
+                    || CentralFrames.seedClass(e) > 0;
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
             assertFalse(pres && CentralFrames.criterionWithTies(e), "code " + en.getKey());   // Theorem 92
@@ -513,7 +543,7 @@ class CentralFramesTest {
                             || CentralFrames.determinedChain(e0) || CentralFrames.chainWithChoice(e0) || CentralFrames.chainWithTwoChoices(e0) || CentralFrames.treeFrame(e0)
                             || CentralFrames.mutualPair(e0) || CentralFrames.anchorSeed(e1)
                             || CentralFrames.outForest(e1) || CentralFrames.anchoredOutForest(e1)
-                            || CentralFrames.anchoredInStar(e1) || CentralFrames.oscillating(e1);
+                            || CentralFrames.anchoredInStar(e1) || CentralFrames.oscillating(e1) || CentralFrames.seedClass(e1) > 0;
                     assertFalse(pres, m + " points, code " + en.getKey());
                 }
             }
