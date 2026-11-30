@@ -179,3 +179,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 116 | Lemma | [Coinciding forbidden arrows of two mutual-pair configurations with five sets](116-coinciding-arrows-five-sets.md) | not about p | new after the renumbering |
 | 117 | Theorem | [A mutual pair with both fourth points (class 20905711)](117-mutual-pair-both-types.md) | p = 1/2 | new after the renumbering |
 | 118 | Theorem | [A mutual pair, a third point, and points that differ only at the third point](118-mutual-pair-and-typed-points.md) | p = 1/2 | new after the renumbering |
+| 119 | Theorem | [Frame 46973 with a point that only r misses (class 20446973)](119-mutual-pair-with-a-point-missed-by-r.md) | p = 1/2 | new after the renumbering |
