@@ -386,7 +386,9 @@ class CentralFramesTest {
     @Test
     void jointlyForcedPaidPoints() {
         // Theorem 108: a leaf capped by a large cluster and a jointly forced paid point settle five classes
-        int[] codes = {7577083, 7716603, 7839483, 7843579, 7847675};
+        // Theorem 109: joint pairs settle eleven more
+        int[] codes = {7577083, 7716603, 7839483, 7843579, 7847675, 3534327, 3796471, 3923451, 7712247, 7978747, 8101371,
+                8109757, 8232699, 8240891, 16097019, 16105211};
         for (int code : codes) assertTrue(CentralFrames.criterion(CentralFrames.frame(6, code), true), "code " + code);
         CentralFrames.jointAllowed = false;
         try {
@@ -408,14 +410,14 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291258, absent);                  // 323 of them by Theorems 88, 90 and 108 alone, 14 by Theorem 91, 2 by Theorem 106
+        assertEquals(291271, absent);                  // 334 of them by Theorems 88, 90, 108 and 109 alone, 18 by Theorems 91 and 106
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
-        assertEquals(222, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217) and Theorem 108 (5): p = 1/2
-        assertEquals(16, c.get(CentralFrames.Status.TIE));          // Theorems 91 and 106: p = 1/2
+        assertEquals(233, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11): p = 1/2
+        assertEquals(18, c.get(CentralFrames.Status.TIE));          // Theorems 91 and 106, the other sets with Theorem 109 for two: p = 1/2
         assertEquals(527, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107
         assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
         assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(145, c.get(CentralFrames.Status.OPEN));
+        assertEquals(132, c.get(CentralFrames.Status.OPEN));
         assertEquals(CentralFrames.Status.MOMENT, CentralFrames.classify(6).get(16119775));
         assertEquals(15, c.get(CentralFrames.Status.SOURCE));
         assertEquals(3, c.get(CentralFrames.Status.JOIN));

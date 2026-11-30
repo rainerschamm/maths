@@ -1255,7 +1255,13 @@ public class CentralFrames {
       for (int pat : patterns) if ((pat >> t & 1) == 0 && (pat >> u & 1) == 0) missed = true;
       if (!missed) joint[u] = true;
     }
-    LARGE_CAP.set(largeCap); JOINT.set(joint);
+    boolean[][] pairs = new boolean[m][m];
+    if (jointOn && PAIR_ON.get()) for (int t = 0; t < m; t++) for (int u = 0; u < m; u++) if (t != u && largeCap[t] && largeCap[u]) {
+      boolean missed = false;
+      for (int pat : patterns) if ((pat >> t & 1) == 0 && (pat >> u & 1) == 0) missed = true;
+      pairs[t][u] = !missed;
+    }
+    LARGE_CAP.set(largeCap); JOINT.set(joint); PAIR.set(pairs);
     if (sharplyBounded(e, small, forced)) return 5;
     return 0;
   }
@@ -1378,10 +1384,26 @@ public class CentralFrames {
    */
   private static final ThreadLocal<boolean[]> LARGE_CAP = new ThreadLocal<>(), JOINT = new ThreadLocal<>();
 
+  /** Theorem 109: PAIR[t][u] if t != u are both capped by a large point and no pattern of G* omits both (a joint pair). */
+  private static final ThreadLocal<boolean[][]> PAIR = new ThreadLocal<>();
+
   /** Whether Theorem 108 is used in the current thread (see criterionWithoutJoint). */
   private static final ThreadLocal<Boolean> JOINT_ON = ThreadLocal.withInitial(() -> true);
 
-  /** criterion(e, true) without the changes of Theorem 108 (thread-safe; for labelling). */
+  /** Whether Theorem 109 (joint pairs) is used in the current thread (see criterionWithoutPairs). */
+  private static final ThreadLocal<Boolean> PAIR_ON = ThreadLocal.withInitial(() -> true);
+
+  /** criterion(e, true) with Theorem 108 but without Theorem 109 (thread-safe; for labelling). */
+  static boolean criterionWithoutPairs(boolean[][] e) {
+    PAIR_ON.set(false);
+    try {
+      return criterion(e, true);
+    } finally {
+      PAIR_ON.set(true);
+    }
+  }
+
+  /** criterion(e, true) without the changes of Theorems 108 and 109 (thread-safe; for labelling). */
   static boolean criterionWithoutJoint(boolean[][] e) {
     JOINT_ON.set(false);
     try {
@@ -1499,7 +1521,13 @@ public class CentralFrames {
     return cost - gain < -1e-9;
   }
 
-  /** Gives the free absent arrows to their ends so that costs minus gains is least; true if negative. Tries merged leaves first. */
+  /**
+   * Gives the free absent arrows to their ends so that costs minus gains is least; true if negative. Tries merged leaves first.
+   * Theorem 109: a joint pair (two small points, each capped by a large point, missed together by no pattern of G*) gains
+   * as much as needed through an absent arrow between them or through two absent loops; the arrows used for that gain are
+   * reserved and given to nobody. A core point that is a cycle by itself and whose m >= 2 leaves are all capped by large
+   * points costs (m + 1) log2(m + 1).
+   */
   private static boolean sharpArrows(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor) {
     int m = e.length;
     boolean[][] used = new boolean[m][m];                 // the arrow that makes u a leaf or pendant
@@ -1508,6 +1536,29 @@ public class CentralFrames {
       if (!e[u][t]) used[u][t] = true; else used[t][u] = true;
     }
     if (mergedAllowed && sharpMerged(e, small, forced, inCore, role, anchor, used)) return true;
+    if (sharpPick(e, small, forced, inCore, role, anchor, used, 0)) return true;
+    boolean[][] pair = PAIR.get();
+    if (pair == null) return false;
+    for (int t = 0; t < m; t++) for (int u = t + 1; u < m; u++) {
+      if (!pair[t][u] || inCore[t] || inCore[u]) continue;
+      List<int[][]> options = new ArrayList<>();          // the reserved arrows of each way to gain
+      if (!e[t][u] && !used[t][u]) options.add(new int[][] {{t, u}});
+      if (!e[u][t] && !used[u][t]) options.add(new int[][] {{u, t}});
+      if (!e[t][t] && !e[u][u]) options.add(new int[][] {{t, t}, {u, u}});
+      for (int[][] opt : options) {
+        boolean[][] res = new boolean[m][];
+        for (int i = 0; i < m; i++) res[i] = used[i].clone();
+        for (int[] a : opt) res[a[0]][a[1]] = true;
+        if (sharpPick(e, small, forced, inCore, role, anchor, res, JOINT_GAIN)) return true;
+      }
+    }
+    return false;
+  }
+
+  /** The choice of the given arrows for fixed roles and reserved arrows; extraGain is added to the gains. */
+  private static boolean sharpPick(boolean[][] e, boolean[] small, boolean[] forced, boolean[] inCore, int[] role, int[] anchor,
+                                   boolean[][] used, double extraGain) {
+    int m = e.length;
     List<int[]> choice = new ArrayList<>();               // arrows that can go to either end
     int[] got = new int[m];
     for (int c = 0; c < m; c++) for (int u = 0; u < m; u++) {
@@ -1526,10 +1577,11 @@ public class CentralFrames {
         g[to]++;
         if (role[to] == PAID && role[other] == LEAF && !inCore[other]) shared[other]++;
       }
-      double gain = 0, cost = 0;
+      double gain = extraGain, cost = 0;
       boolean lattice = false;                             // some cost is that of a capped or tied leaf
       double[] theta = new double[m];
       int[] leaves = new int[m], capped = new int[m], cappedLarge = new int[m];
+      boolean[] ownCycles = new boolean[m];                // core points that take the cost of Theorem 109 and must be cycles by themselves
       double[] selfCap = new double[m];                    // cost of an anchor whose single leaf is forced and tied: 2 - d
       boolean ok = true;
       for (int u = 0; u < m && ok; u++) if (small[u] && !inCore[u]) {
@@ -1555,17 +1607,29 @@ public class CentralFrames {
         double c4 = Double.POSITIVE_INFINITY;                         // the costs that come from Lemma 89
         if (leaves[t] == 1 && capped[t] == 1) c4 = 2.0;               // log_{1/q} 4 at q = 1/2
         if (leaves[t] == 1) c4 = Math.min(c4, selfCap[t]);            // log_{1/q} 4 - d
+        double c5 = Double.POSITIVE_INFINITY;                         // Theorem 109: (m+1)^((m+1)L)
+        if (jointAllowed && JOINT_ON.get() && PAIR_ON.get() && leaves[t] >= 2 && cappedLarge[t] == leaves[t] && !e[t][t])
+          c5 = (leaves[t] + 1) * Math.log(leaves[t] + 1) / Math.log(2);
+        if (c5 < Math.min(c, c4)) { c4 = c5; ownCycles[t] = true; }
         // Theorem 92 accepts equality only for the costs of Lemma 89 that it states (not for Theorem 108)
-        boolean only108 = leaves[t] == 1 && cappedLarge[t] == 1 && !(selfCap[t] <= 2.0);
+        boolean only108 = cappedLarge[t] >= 1 && !(leaves[t] == 1 && selfCap[t] <= 2.0);
         if (c4 <= c && c4 < Double.POSITIVE_INFINITY && !only108) lattice = true;
         c = Math.min(c, c4);
         if (c == Double.POSITIVE_INFINITY) ok = false; else cost += c;
       }
+      if (ok && !ownCycle(e, inCore, ownCycles)) ok = false;   // one cycle decomposition with all of them as single points
       if (ok && cost - gain < sharpBest) sharpBest = cost - gain;
       if (ok && cost - gain < -1e-9) return true;
       if (ok && TIES.get() && lattice && cost - gain < 1e-9) return true;   // Theorem 92: equality
     }
     return false;
+  }
+
+  /** Whether the core minus the marked points has a cycle cover, so that the marked points (without loops) can be cycles by themselves. */
+  private static boolean ownCycle(boolean[][] e, boolean[] inCore, boolean[] single) {
+    List<Integer> rest = new ArrayList<>();
+    for (int x = 0; x < e.length; x++) if (inCore[x] && !single[x]) rest.add(x);
+    return cycleCover(e, rest, new int[rest.size()], new boolean[rest.size()], 0);
   }
 
   /** A permutation of r each of whose cycles is a cycle of absent arrows. */
