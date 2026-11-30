@@ -175,3 +175,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 112 | Theorem | [A seed without a loop, its class, and points that differ only at the class](112-seed-class-and-typed-points.md) | p = 1/2 | new after the renumbering |
 | 113 | Lemma | [A covering set whose missing points all lie in a thin set](113-confined-covering.md) | every p | new after the renumbering |
 | 114 | Theorem | [A seed without a loop, its class, and one absent arrow among the other points](114-seed-class-and-a-pair.md) | p = 1/2 | new after the renumbering |
+| 115 | Theorem | [Frame 46973 with its last point doubled (class 24625019)](115-mutual-pair-doubled.md) | p = 1/2 | new after the renumbering |
