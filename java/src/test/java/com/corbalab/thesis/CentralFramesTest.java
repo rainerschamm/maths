@@ -451,15 +451,17 @@ class CentralFramesTest {
             else if (en.getKey() != CentralFrames.Status.OPEN && en.getKey() != CentralFrames.Status.ALMOST_ABSENT
                     && en.getKey() != CentralFrames.Status.OSCILLATING) present += en.getValue();
         }
-        assertEquals(291276, absent);                  // 335 of them by Theorems 88, 90, 108, 109 and 110 alone, 22 by Theorems 91, 106 and 111
+        assertEquals(291290, absent);                  // 14 more by Theorems 144 (2), 145 (1), 146 (8), 148 (2), 151 (1)
+        assertEquals(41, c.get(CentralFrames.Status.CUTOFF));       // 30 before, 8 by Theorem 146, 2 by Theorem 148, 1 by Theorem 151
         assertEquals(101, c.get(CentralFrames.Status.CRITERION));   // Theorem 88: every p
-        assertEquals(234, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11), Theorem 110 (1): p = 1/2
-        assertEquals(22, c.get(CentralFrames.Status.TIE));          // Theorems 91 (16), 106 (2) and 111 (4): p = 1/2
-        assertEquals(600, present);                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107, 6 by Theorem 112, 14 by Theorem 114, 1 by Theorem 115, 1 by Theorem 117, 1 by Theorem 118, 1 by Theorem 119, 1 by Theorem 121, 3 by Theorem 123, 1 by Theorem 124, 1 by Theorem 126, 1 by Theorem 127, 1 by Theorem 128, 1 by Theorem 129, 2 by Theorem 130, 4 by Theorem 131, 5 by Theorem 132, 3 by Theorem 133, 2 by Theorem 135, 1 by Theorem 136, 4 by Theorem 138, 14 by Theorem 139, 4 by Theorem 140, 1 by Theorem 141
-        assertEquals(40, c.get(CentralFrames.Status.CHAIN));   // 5 of Theorem 59 with a complete point, 20 by Theorems 112 and 114, 1 by Theorem 124, 1 by Theorem 126, 1 by Theorem 127, 1 by Theorem 128, 1 by Theorem 129, 2 by Theorem 130, 4 by Theorem 131, 5 by Theorem 132, 3 by Theorem 133, 2 by Theorem 135, 1 by Theorem 136, 4 by Theorem 138, 14 by Theorem 139, 4 by Theorem 140, 1 by Theorem 141
-        assertEquals(22, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94
-        assertEquals(16, c.get(CentralFrames.Status.ALMOST_ABSENT));   // Theorem 71 (the six of Theorem 92 are oscillating)
-        assertEquals(54, c.get(CentralFrames.Status.OPEN));
+        assertEquals(236, c.get(CentralFrames.Status.LEAVES));      // Theorem 90 (217), Theorem 108 (5), Theorem 109 (11), Theorem 110 (1), Theorem 144 (2): p = 1/2
+        assertEquals(0, c.getOrDefault(CentralFrames.Status.ALMOST_ABSENT, 0));
+        assertEquals(23, c.get(CentralFrames.Status.TIE));          // Theorems 91 (16), 106 (2), 111 (4) and 145 (1): p = 1/2
+        assertEquals(646, present);                    // 600 before, 26 by Theorem 142, 11 by Theorem 143, 5 by Theorem 149, 3 by Theorem 150, 1 by Theorem 153
+                    // 125 by Theorem 85, 61 by Theorem 86, 3 joins (Theorem 101), 4 by Theorem 103, 1 by Theorem 104, 14 by Corollary 105, 11 by Theorem 107, 6 by Theorem 112, 14 by Theorem 114, 1 by Theorem 115, 1 by Theorem 117, 1 by Theorem 118, 1 by Theorem 119, 1 by Theorem 121, 3 by Theorem 123, 1 by Theorem 124, 1 by Theorem 126, 1 by Theorem 127, 1 by Theorem 128, 1 by Theorem 129, 2 by Theorem 130, 4 by Theorem 131, 5 by Theorem 132, 3 by Theorem 133, 2 by Theorem 135, 1 by Theorem 136, 4 by Theorem 138, 14 by Theorem 139, 4 by Theorem 140, 1 by Theorem 141
+        assertEquals(46, c.get(CentralFrames.Status.CHAIN));   // 5 of Theorem 59 with a complete point, 20 by Theorems 112 and 114, 1 by Theorem 124, 1 by Theorem 126, 1 by Theorem 127, 1 by Theorem 128, 1 by Theorem 129, 2 by Theorem 130, 4 by Theorem 131, 5 by Theorem 132, 3 by Theorem 133, 2 by Theorem 135, 1 by Theorem 136, 4 by Theorem 138, 14 by Theorem 139, 4 by Theorem 140, 1 by Theorem 141
+        assertEquals(30, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94, 8 by Theorem 147
+        assertEquals(2, c.get(CentralFrames.Status.OPEN));
         assertEquals(CentralFrames.Status.MOMENT, cl.get(7724535));   // Theorem 141
         for (int code : new int[] {4054519, 8248827, 3792119, 3792375, 3923191, 3923447, 4054263, 4062587, 7845551, 7847613, 8248699, 8252795, 8252923, 8256891})
             assertEquals(CentralFrames.Status.SOURCE, cl.get(code), "code " + code);   // Theorem 139
@@ -519,7 +521,8 @@ class CentralFramesTest {
             boolean abs = CentralFrames.hasKernel(e) || CentralFrames.hasAbsentImage(e) || CentralFrames.sparse(e)
                     || CentralFrames.sparseSubset(e) >= 0 || CentralFrames.merged(e) > 0
                     || CentralFrames.criticalCycle(e) >= 0 || CentralFrames.cutOff(e) > 0
-                    || CentralFrames.criterion(e) || CentralFrames.chainTie(e) || CentralFrames.twoLeafTie(e) || CentralFrames.seedTie(e);
+                    || CentralFrames.criterion(e) || CentralFrames.chainTie(e) || CentralFrames.twoLeafTie(e) || CentralFrames.seedTie(e)
+                    || CentralFrames.pairTwoLeafTie(e) || CentralFrames.cutOffMissedByAnchor(e) || CentralFrames.chainSourceAbsent(e) || CentralFrames.missedAnchorAndSeed(e);
             boolean pres = CentralFrames.anchors(e) >= 0 || CentralFrames.seed(e) > 0 || CentralFrames.outTree(e0)
                     || CentralFrames.secondMoment(e) || CentralFrames.anchoredOutSeed(e) > 0
                     || CentralFrames.chainSeed(e0) || CentralFrames.chainSeed5(e0) || CentralFrames.chainSeed15831(e0)
@@ -530,9 +533,11 @@ class CentralFramesTest {
                     || CentralFrames.seedClass(e) > 0 || CentralFrames.seedClassMissed(e) || CentralFrames.seedClassKernel(e) || CentralFrames.seedClassAvoided(e) || CentralFrames.seedClassIndependentMissed(e) || CentralFrames.seedClassInnerSet(e) || CentralFrames.seedSplitClass(e)
                     || CentralFrames.seedClassTypedAtT(e) || CentralFrames.seedThreeLevelChain(e0) || CentralFrames.mutualPairMissedFourth(e0)
                     || CentralFrames.mutualPairPendantMissed(e0) || CentralFrames.bipartitePath(e0) || CentralFrames.coreWithLeaf(e0)
-                    || CentralFrames.anchorSeedSourceFree(e) || CentralFrames.anchorSeedSplitClass(e) || CentralFrames.mutualPairSeedHosts(e);
+                    || CentralFrames.anchorSeedSourceFree(e) || CentralFrames.anchorSeedSplitClass(e) || CentralFrames.mutualPairSeedHosts(e)
+                    || CentralFrames.anchorSeedTwoParts(e) || CentralFrames.thinAnchor215(e) || CentralFrames.chainSourcePresent(e) || CentralFrames.anchorSetInSeedClass(e) || CentralFrames.seedTwoPartsTwoLeaves(e);
             assertFalse(abs && pres, "code " + en.getKey());
             assertFalse(CentralFrames.oscillating(e) && (abs || pres), "code " + en.getKey());
+            assertFalse(CentralFrames.cutOffReachedByAnchor(e) && (abs || pres), "code " + en.getKey());   // Theorem 147
             assertFalse(pres && CentralFrames.criterionWithTies(e), "code " + en.getKey());   // Theorem 92
             assertFalse(abs && CentralFrames.anchoredMutualPair(e), "code " + en.getKey());   // Theorem 93: not absent
             if (en.getValue() == CentralFrames.Status.OPEN) assertEquals(6, e0.length, "code " + en.getKey());

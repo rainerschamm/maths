@@ -202,3 +202,15 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 139 | Theorem | [An anchor with a seed and a source that need not send an arrow to the anchor](139-anchor-seed-source-without-arrow-to-anchor.md) | p = 1/2 | new after the renumbering |
 | 140 | Theorem | [An anchor with a seed whose class is split by the anchor](140-anchor-seed-split-class.md) | p = 1/2 | new after the renumbering |
 | 141 | Theorem | [A mutual pair, a seed without a loop and two hosts, by a second moment with a quadratic margin](141-mutual-pair-and-seed-quadratic-margin.md) | p = 1/2 | new after the renumbering |
+| 142 | Theorem | [An anchor with a seed whose class has two parts](142-anchor-seed-two-parts.md) | p = 1/2 | new after the renumbering |
+| 143 | Theorem | [Frame 215 with a complete point and a thin anchor that has one absent arrow to frame 215](143-thin-anchor-on-frame-215.md) | p = 1/2 | new after the renumbering |
+| 144 | Theorem | [Merged leaves that send arrows to a paid cluster](144-merged-leaves-as-pins.md) | p = 1/2 | new after the renumbering |
+| 145 | Theorem | [A mutual pair, a node and two leaves, at the margin of the criterion](145-mutual-pair-two-leaves-tie.md) | p = 1/2 | new after the renumbering |
+| 146 | Theorem | [Theorem 71 with a cluster that neither the seed nor the anchor reaches](146-cut-off-cluster-missed-by-the-anchor.md) | p = 1/2 | new after the renumbering |
+| 147 | Theorem | [Theorem 73 with a cluster that the seed does not reach](147-cut-off-cluster-reached-by-the-anchor.md) | p = 1/2 | new after the renumbering |
+| 148 | Theorem | [A seed, the points that miss its class, and a source cut off from them: absent](148-seed-chain-with-cut-off-source.md) | p = 1/2 | new after the renumbering |
+| 149 | Theorem | [A seed, its class, three points that miss the class, and a source](149-seed-chain-with-source.md) | p = 1/2 | new after the renumbering |
+| 150 | Theorem | [An anchor of three points inside the class of a seed](150-anchor-set-in-the-class-of-a-seed.md) | p = 1/2 | new after the renumbering |
+| 151 | Theorem | [A seed and a point with no arrows between them, and a cluster that both miss, is absent](151-mutually-missed-anchor-and-seed-absent.md) | p = 1/2 | new after the renumbering |
+| 152 | Lemma | [Coinciding forbidden arrows for a seed with two reached parts and two leaves](152-coinciding-arrows-two-parts-two-leaves.md) | any p | new after the renumbering |
+| 153 | Theorem | [A seed without a loop whose class has two parts that everybody reaches, each with a leaf (class 16121311)](153-seed-with-two-reached-parts-and-leaves.md) | p = 1/2 | new after the renumbering |

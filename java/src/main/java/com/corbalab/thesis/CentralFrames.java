@@ -1518,6 +1518,8 @@ public class CentralFrames {
 
   /** For counts: switch off the gain from pins, the capped leaves of Theorem 90, tied or merged leaves, or Theorem 108. */
   static boolean pinsAllowed = true, cappedAllowed = true, tiedAllowed = true, mergedAllowed = true, jointAllowed = true, pinnedAllowed = true;
+  /** Theorem 144: merged leaves that all send an arrow to a paid point u count as pins of u (switch off for counts). */
+  static boolean pinFamilyAllowed = true;
 
   /**
    * Theorem 108, for the current set S (set by criterionRule): LARGE_CAP[u] if some large point has
@@ -1540,6 +1542,19 @@ public class CentralFrames {
   private static final ThreadLocal<Boolean> PINNED_ON = ThreadLocal.withInitial(() -> true);
 
   /** criterion(e, true) with Theorems 108 and 109 but without Theorem 110 (thread-safe; for labelling). */
+  /** Whether Theorem 144 (pinning families of merged leaves) is used in the current thread (for labelling). */
+  private static final ThreadLocal<Boolean> PIN_FAMILY_ON = ThreadLocal.withInitial(() -> true);
+
+  /** criterion(e, true) without Theorem 144 (thread-safe; for labelling). */
+  static boolean criterionWithoutPinFamily(boolean[][] e) {
+    PIN_FAMILY_ON.set(false);
+    try {
+      return criterion(e, true);
+    } finally {
+      PIN_FAMILY_ON.set(true);
+    }
+  }
+
   static boolean criterionWithoutPinned(boolean[][] e) {
     PINNED_ON.set(false);
     try {
@@ -1678,6 +1693,11 @@ public class CentralFrames {
         if (e[x][u]) pins++;
       }
       if (g < 2) return false;
+      if (pinFamilyAllowed && PIN_FAMILY_ON.get()) for (int t = 0; t < m; t++) if (leaves[t] >= 2) {   // Theorem 144: a pinning family
+        boolean all = true;
+        for (int l = 0; l < m; l++) if (merged[l] && anchor[l] == t && !e[l][u]) all = false;
+        if (all) pins += leaves[t];
+      }
       gain += paidGain(g, pinsAllowed ? pins : 0);
     }
     return cost - gain < -1e-9;
@@ -1901,7 +1921,8 @@ public class CentralFrames {
     else if (cutOff(e) > 0) st = Status.CUTOFF;
     else if (criterion(e, false)) st = Status.CRITERION;
     else if (criterion(e, true)) st = Status.LEAVES;
-    else if (chainTie(e) || twoLeafTie(e) || seedTie(e)) st = Status.TIE;
+    else if (chainTie(e) || twoLeafTie(e) || seedTie(e) || pairTwoLeafTie(e)) st = Status.TIE;   // ... Theorem 145
+    else if (cutOffMissedByAnchor(e) || chainSourceAbsent(e) || missedAnchorAndSeed(e)) st = Status.CUTOFF;   // Theorems 146, 148, 151
     else if (anchors(e) >= 0) st = Status.ANCHOR;
     else if (seed(e) > 0 || outTree(e0)) st = Status.SEED;
     else if (secondMoment(e)) st = Status.MOMENT;
@@ -1917,7 +1938,12 @@ public class CentralFrames {
         || seedClassTypedAtT(e) || seedThreeLevelChain(e0)) st = Status.CHAIN;   // Theorems 112, 114, 124, 126 to 130, 132, 133
     else if (anchorSeedSplitClass(e)) st = Status.ANCHORED;   // Theorem 140
     else if (mutualPairSeedHosts(e)) st = Status.MOMENT;   // Theorem 141 (placed last, so that its other classes keep their earlier statuses)
-    else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
+    else if (anchorSeedTwoParts(e)) st = Status.ANCHORED;   // Theorem 142
+    else if (thinAnchor215(e)) st = Status.MOMENT;   // Theorem 143
+    else if (chainSourcePresent(e)) st = Status.CHAIN;   // Theorem 149
+    else if (anchorSetInSeedClass(e)) st = Status.ANCHORED;   // Theorem 150
+    else if (seedTwoPartsTwoLeaves(e)) st = Status.CHAIN;   // Theorem 153
+    else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e)) || cutOffReachedByAnchor(e)) st = Status.OSCILLATING;   // ... Theorem 147   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
     return st;
@@ -2313,6 +2339,198 @@ public class CentralFrames {
       int sr = e[s][r] ? 0 : 1, rs = e[r][s] ? 0 : 1, sq = e[s][q] ? 0 : 1, qs = e[q][s] ? 0 : 1;
       if (sr + rs > 1 || (sr + rs == 1 && sq + qs > 0)) continue;
       return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 142: six points y, h, s, c1, c2; h a host for y; s has no loop and the points with no arrow to s are c1,
+   * c2 and possibly y; every point other than y has arrows to c1 and c2; and either the anchor tells c1 and c2 apart
+   * ((c1 -> y, y -> c1) differs from (c2 -> y, y -> c2)) and iota + rho1 + rho2 <= 2 (iota = 1 if y does not reach s,
+   * rho_i = 1 if y does not reach c_i or c1 -> y and c2 -> y agree), or c1 and c2 are twins with y -> c_i and y -> s.
+   */
+  static boolean anchorSeedTwoParts(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], h = p[1], s = p[2], c1 = p[3], c2 = p[4];
+      if (!isHostOf(e, h, y)) continue;
+      if (e[s][s] || e[c1][s] || e[c2][s]) continue;
+      if (!allArrowsTo(e, s, s, c1, c2, y) || !allArrowsTo(e, c1, y) || !allArrowsTo(e, c2, y)) continue;
+      int iota = e[y][s] ? 0 : 1;
+      int a1 = e[c1][y] ? 1 : 0, a2 = e[c2][y] ? 1 : 0, b1 = e[y][c1] ? 1 : 0, b2 = e[y][c2] ? 1 : 0;
+      if (a1 != a2 || b1 != b2) {
+        int rho1 = (b1 == 0 || a1 == a2) ? 1 : 0, rho2 = (b2 == 0 || a1 == a2) ? 1 : 0;
+        if (iota + rho1 + rho2 <= 2) return true;
+      } else if (b1 == 1 && iota == 0) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 143: six points K, S, C, P, y; among K, S, C, P exactly S -> S, C -> S, C -> P absent; K -> y absent and
+   * every other arrow at K present; exactly one absent arrow between y and {S, C, P}; the loop at y free.
+   */
+  static boolean thinAnchor215(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], k = p[1], s = p[2], c = p[3], q = p[4];
+      if (!isHostOf(e, k, y)) continue;
+      boolean ok = true;
+      for (int a : new int[] {s, c, q}) for (int b : new int[] {s, c, q}) {
+        boolean absent = (a == s && b == s) || (a == c && b == s) || (a == c && b == q);
+        if (e[a][b] == absent) ok = false;
+      }
+      if (!ok) continue;
+      int atY = 0;
+      for (int a : new int[] {s, c, q}) { if (!e[a][y]) atY++; if (!e[y][a]) atY++; }
+      if (atY == 1) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 145: five non-central points r, q, b, l1, l2; no arrows between r and q; an arrow between q and b absent;
+   * b -> l1 and b -> l2 absent; the set of all five points is not excluded by the criterion and all its points are
+   * forced; every other proper set is covered (criterionRule != 0). Theorem 106 with the head replaced by a mutual pair.
+   */
+  static boolean pairTwoLeafTie(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    int s0 = (1 << m) - 2;
+    for (int mask = 1; mask < (1 << m) - 1; mask++) if (mask != s0 && criterionRule(e, mask) == 0) return false;
+    if (criterionRule(e, 0) == 0) return false;
+    boolean[] forced = forcedPoints(e, s0);
+    if (forced == null) return false;
+    for (int t = 1; t < m; t++) if (!forced[t]) return false;
+    for (int r = 1; r < m; r++) for (int q = 1; q < m; q++) {
+      if (q == r || e[r][q] || e[q][r]) continue;
+      for (int b = 1; b < m; b++) {
+        if (b == r || b == q || (e[b][q] && e[q][b])) continue;
+        int leaves = 0;
+        for (int l = 1; l < m; l++) if (l != r && l != q && l != b && !e[b][l]) leaves++;
+        if (leaves == 2) return true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Theorem 146: the hypotheses of Theorem 71 (s without a loop, N_s = {s, c, y}, N_c empty, c -/-> y) and a further
+   * point b that receives no arrow from s and none from y, with N_b a subset of {s, c, y} containing s and y.
+   */
+  static boolean cutOffMissedByAnchor(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      for (int c = 1; c < m; c++)
+        for (int y = 1; y < m; y++) {
+          if (c == s || y == s || c == y) continue;
+          if (missers(e, s) != (1 << s | 1 << c | 1 << y) || missers(e, c) != 0 || e[c][y]) continue;
+          for (int b = 1; b < m; b++)
+            if (b != s && b != c && b != y && !e[s][b] && !e[y][b] && (missers(e, b) & ~(1 << c)) == (1 << s | 1 << y)) return true;
+        }
+    }
+    return false;
+  }
+
+  /**
+   * Theorem 147: six points y, a, s, c, b with absent arrows exactly a -> y, c -> s, c -> y, s -> s, s -> b, y -> s and
+   * any of b -> y, s -> y, y -> y.
+   */
+  static boolean cutOffReachedByAnchor(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], a = p[1], s = p[2], c = p[3], b = p[4];
+      for (int f = 0; f < 8; f++) {
+        List<int[]> arrows = new ArrayList<>(List.of(new int[] {a, y}, new int[] {c, s}, new int[] {c, y}, new int[] {s, s},
+            new int[] {s, b}, new int[] {y, s}));
+        if ((f & 1) != 0) arrows.add(new int[] {b, y});
+        if ((f & 2) != 0) arrows.add(new int[] {s, y});
+        if ((f & 4) != 0) arrows.add(new int[] {y, y});
+        if (absentExactly(e, arrows.toArray(new int[0][]))) return true;
+      }
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /** Theorem 148: points s, c, y, z with N_s = {s, c}, N_c = {y}, N_z = {s, y}, s -> y, c -> y, z -/-> y; others free. */
+  static boolean chainSourceAbsent(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++) for (int c = 1; c < m; c++) for (int y = 1; y < m; y++) for (int z = 1; z < m; z++) {
+      if (s == c || s == y || s == z || c == y || c == z || y == z) continue;
+      if (e[s][s] || e[c][s] || !allArrowsTo(e, s, s, c)) continue;
+      if (e[y][c] || !allArrowsTo(e, c, y)) continue;
+      if (e[s][z] || e[y][z] || !allArrowsTo(e, z, s, y)) continue;
+      if (!e[s][y] || !e[c][y] || e[z][y]) continue;
+      return true;
+    }
+    return false;
+  }
+
+  /**
+   * Theorem 149: six points s, c, y, h, z with N_s = {s, c}, N_c = {y}, h a host for y, s -> y, c -> y, s -/-> z and
+   * every point other than s and y -> z, z -> s, c, h, z, and at most one of y -> z, z -> y absent; the loop at y free.
+   */
+  static boolean chainSourcePresent(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int s = p[0], c = p[1], y = p[2], h = p[3], z = p[4];
+      if (e[s][s] || e[c][s] || !allArrowsTo(e, s, s, c)) continue;
+      if (e[y][c] || !allArrowsTo(e, c, y)) continue;
+      if (!isHostOf(e, h, y) || !e[s][y] || !e[c][y]) continue;
+      if (e[s][z] || !allArrowsTo(e, z, s, y)) continue;
+      if (!e[z][s] || !e[z][c] || !e[z][h] || !e[z][z]) continue;
+      if (!e[y][z] && !e[z][y]) continue;
+      return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 150: six points y, h, s, c, z; h a host for y and c a host for s; s without a loop; y -/-> s, z -> s,
+   * s -> y, z -/-> y, y -/-> z, z -> z; the loop at y and s -> z free.
+   */
+  static boolean anchorSetInSeedClass(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], h = p[1], s = p[2], c = p[3], z = p[4];
+      if (isHostOf(e, h, y) && isHostOf(e, c, s) && !e[s][s] && !e[y][s] && e[z][s] && e[s][y] && !e[z][y] && !e[y][z] && e[z][z])
+        return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 151 (any size): points y, s, z with s without a loop, no arrows between y and s or between y and z,
+   * s -/-> z, every point other than y, s with an arrow to y or to s, and every point other than y, s with an arrow to z.
+   */
+  static boolean missedAnchorAndSeed(boolean[][] e) {
+    int m = e.length;
+    for (int y = 1; y < m; y++) for (int s = 1; s < m; s++) for (int z = 1; z < m; z++) {
+      if (y == s || y == z || s == z) continue;
+      if (e[s][s] || e[y][s] || e[s][y] || e[y][z] || e[z][y] || e[s][z]) continue;
+      boolean ok = true;
+      for (int w = 0; w < m && ok; w++) if (w != y && w != s && ((!e[w][y] && !e[w][s]) || !e[w][z])) ok = false;
+      if (ok) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Theorem 153: six points whose non-central points can be labelled s, c1, c2, l1, l2 so that the absent arrows among
+   * them are exactly s -> s, c1 -> s, c2 -> s, c1 -> l1, c2 -> l2 (class 16121311).
+   */
+  static boolean seedTwoPartsTwoLeaves(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int s = p[0], c1 = p[1], c2 = p[2], l1 = p[3], l2 = p[4];
+      if (absentExactly(e, new int[][] {{s, s}, {c1, s}, {c2, s}, {c1, l1}, {c2, l2}})) return true;
     } while (nextPermutation(p));
     return false;
   }

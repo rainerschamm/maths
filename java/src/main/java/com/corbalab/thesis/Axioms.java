@@ -45,11 +45,12 @@ public final class Axioms {
       case SPARSE: return CentralFrames.sparse(e) ? "17" : "50";
       case MERGED: return "25";
       case CYCLE: return "27";
-      case CUTOFF: return new String[] {"", "66", "67", "68", "69", "70", "75", "76"}[CentralFrames.cutOff(e)];
+      case CUTOFF: return CentralFrames.cutOff(e) > 0 ? new String[] {"", "66", "67", "68", "69", "70", "75", "76"}[CentralFrames.cutOff(e)]
+          : CentralFrames.cutOffMissedByAnchor(e) ? "146" : CentralFrames.chainSourceAbsent(e) ? "148" : "151";
       case CRITERION: return "88";
-      case LEAVES: return CentralFrames.criterionWithoutJoint(e) ? "90" : CentralFrames.criterionWithoutPairs(e) ? "108"
+      case LEAVES: return !CentralFrames.criterionWithoutPinFamily(e) ? "144" : CentralFrames.criterionWithoutJoint(e) ? "90" : CentralFrames.criterionWithoutPairs(e) ? "108"
           : CentralFrames.criterionWithoutPinned(e) ? "109" : "110";
-      case TIE: return CentralFrames.chainTie(e) ? "91" : CentralFrames.twoLeafTie(e) ? "106" : "111";
+      case TIE: return CentralFrames.chainTie(e) ? "91" : CentralFrames.twoLeafTie(e) ? "106" : CentralFrames.seedTie(e) ? "111" : "145";
       default: return "?";
     }
   }
