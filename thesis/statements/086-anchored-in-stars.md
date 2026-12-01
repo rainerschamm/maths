@@ -66,3 +66,5 @@ It remains to note that the requirements include all the arrows that must be pre
 - **Seeds without loops are excluded**, and not for convenience. An independent set cannot be chosen thin by Lemma 84 (a subset of $KL$ points is independent with probability $q^{\rho^{2}}$), so its class is typical and lies on all sides of the anchor. A count shows that for the five-point in-seed frame 30655 with an anchor on top, the expected number of configurations with a single-point anchor has exponent at most $0$; see [six-point-frames.md](../six-point-frames.md).
 - **In the classifier.** `CentralFrames.anchoredInStar` checks the hypotheses. No frame with at most six points that is classified absent or oscillating satisfies them. At six points the theorem settles 61 open classes.
 - **Not simulated:** the constants are as large as in Theorem 85.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$ and any number of points. `CentralFrames.anchoredInStar` tests exactly the hypotheses.

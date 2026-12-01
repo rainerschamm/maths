@@ -30,3 +30,5 @@ where the $h_i$ are probabilities adding up to $1$. Hence $E[I^{2}]/E[I]^{2}-1\l
   This is $1$ for $m=0$ and at most $L^{3}/\sqrt n$ for $m\ge1$. So these terms add up to at most $(1+L^{4}/\sqrt n)/E[I]$.
 
 Both bounds tend to $0$, and Chebyshev's inequality gives $P(I\le\frac12E[I])\le4\,(E[I^{2}]/E[I]^{2}-1)\to0$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct, for large $n$. (The bound $h_i\le\binom ki(k/(n-k))^i$ follows from $\binom{n-k}{k-i}/\binom nk\le k^i(n-k)^{-i}$.)

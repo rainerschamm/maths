@@ -2,7 +2,7 @@
 
 *New in November 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 76.** Let $p=\tfrac12$. Let $\mathcal F$ have non-central points $s,c,a,b$ such that
+**Theorem 76.** Let $p=\tfrac12$. Let $\mathcal F$ have distinct non-central points $s,c,a,b$ such that
 
 - $s$ has no loop and $N_s=\{s,c\}$;
 - $N_c=\emptyset$;
@@ -106,3 +106,5 @@ for large $n$. **Q.E.D.**
 - **Absent, but only by powers of $L$.** As for [Theorem 70](070-cut-off-chain.md) and $K_9$, the exponent of the count is $0$ at the best sizes ($U=2L$, $\mu=L$, $|B|\approx2L-2\log_2L$), and the frame is absent because of the polynomial factors. Unlike the four frames of [Theorem 73](073-present-at-exceptional-sizes.md), there is no choice that would bring in a growing factor: $B$ is forced by $S$.
 - **Which frames.** `CentralFrames.cutOff` returns 7 for this theorem. Among the frames with at most five points it applies only to 29951.
 - **One cluster instead of two.** With a single point $a$ with $N_a=\{c\}$ the frame is frame 215 ([Theorem 45](045-frame-215-present.md)), which is present: there $B$ needs only about $L$ points, and the exponent is positive.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for $p=\frac12$ after a correction to the statement, made above: $s,c,a,b$ must be **distinct**, in particular $a\ne b$ (with $a=b$ the hypotheses would hold for present frames such as 215 and 30191; the remark "One cluster instead of two" says so, and the classifier always counted two different points). The bound $158/L$ holds at every $n$.

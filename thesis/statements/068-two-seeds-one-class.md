@@ -25,3 +25,5 @@ using $E[\rho^{X};X\ge1]\le\rho\,(n-k)q^{k}\,(1-q^{k}(1-\rho))^{n-k-1}$ and [Lem
 **Frame 30171** has the absent arrows 13, 22, 32, 34, 44. So $y_2$ and $y_4$ have no loops, $N_{y_2}=\{y_2,y_3\}$ and $N_{y_4}=\{y_4,y_3\}$.
 
 **Why.** For one seed, an independent set that receives an arrow from all but a few points is not unusual: it exists with about the probability of a kernel times the number of exceptions allowed. Two disjoint ones with the *same* non-empty set of exceptions need that set to avoid the second seed as well, and each of its points does so with probability about $1/n$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every $p$, with probability $n^{-1+o(1)}$ at every $n$; the points are meant distinct, as the classifier requires.

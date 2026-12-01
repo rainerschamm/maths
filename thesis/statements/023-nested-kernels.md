@@ -94,3 +94,5 @@ The first two columns agree because, given $U$ and $W$, the rest of a 107-partit
 - No frame with at most 5 points satisfies both [Theorem 25](025-merged-hosts.md) and the anchor construction, which would give opposite conclusions (unit test).
 - The exact expectation was computed by direct summation and compared with the frame-107 values from `HybridSum`, which were obtained from the full partition formula by different code.
 - [Lemma 24](024-inner-sum.md) (b) was checked numerically for $20\le k<400$ and $k<u<2k$ at $p=\tfrac12$: the largest value of $\sqrt k\,D(k,u)$ found was $0.16$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$, with Lemma 24.

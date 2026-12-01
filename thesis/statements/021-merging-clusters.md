@@ -10,3 +10,5 @@
 *Proof.* Both are immediate from the definition of an $\mathcal F$-partition: an absent arrow $s\not\to t$ forbids all arrows from the cluster of $s$ to the cluster of $t$, and a present arrow $s\to t$ gives every point of the cluster of $s$ a successor in the cluster of $t$. **Q.E.D.**
 
 So unions of clusters inherit some conditions. If the conditions inherited by two unions $P_S$, $P_T$ almost surely cannot be met by any two sets of points, then $\mathcal F$ is absent. This is weaker than a p-morphism onto a smaller frame ([Lemma 9](009-transfer-down.md)), because only some of the conditions have to carry over.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct.

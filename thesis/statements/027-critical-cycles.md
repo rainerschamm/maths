@@ -151,7 +151,7 @@ The first two columns agree from $n=10^{6}$ on: the conditions of a partition th
 
 **Why [Lemma 18](018-no-small-clusters.md) is needed.** The sum over triples of *all* sizes is small, as the table shows, but we did not find a direct bound for triples with a small set. If $Q_1$ is small, the other points split into those with a successor in $Q_1$ and those without, and the second kind can go to $Q_2$ or to $Q_3$; bounding each choice separately overcounts. [Lemma 18](018-no-small-clusters.md) removes these cases before any counting is done.
 
-**The bound is asymptotic in two ways.** $P(E_A)$ is below $1$ only for $n$ beyond about $10^{60}$ (for $m=3$, $p=\tfrac12$). And the sets counted by $N_n$ have at least $k_0=\lceil\frac78L\rceil$ points, while the typical size is about $L-\log_{1/q}L$, which exceeds $\frac78L$ only from about $n=10^{13}$ on. For smaller $n$ the restricted count is far below the true one; the theorem is still correct there, because $P(E_A)$ is not small.
+**The bound is asymptotic in two ways.** $P(E_A)$ is below $1$ only for $n$ beyond about $10^{51}$ (for $m=3$, $p=\tfrac12$; recomputed in December 2026, before: $10^{60}$). And the sets counted by $N_n$ have at least $k_0=\lceil\frac78L\rceil$ points, while the typical size is about $L-\log_{1/q}L$, which exceeds $\frac78L$ only from about $n=10^{13}$ on. For smaller $n$ the restricted count is far below the true one; the theorem is still correct there, because $P(E_A)$ is not small.
 
 **Other cycle lengths.** For $\ell=1$ the statement would be about kernels and for $\ell=2$ about the pairs of [Theorem 7](007-k9-absent.md); those cases are proved in [Theorem 1](001-no-kernels.md) and [Theorem 7](007-k9-absent.md) without the help of [Lemma 18](018-no-small-clusters.md). Theorem 27 holds for every $\ell\ge3$, but at four points only $\ell=3$ occurs.
 
@@ -162,3 +162,5 @@ The first two columns agree from $n=10^{6}$ on: the conditions of a partition th
 - Fact 2 is the same argument as Fact 2 of [Theorem 7](007-k9-absent.md), extended from two factors to a cycle.
 
 **What the proof rests on.** [Lemma 18](018-no-small-clusters.md), the Poisson bound (2), and independence of the arrows. [Corollary 28](028-frames-311-371.md) also uses [Corollary 12](012-minimal-absent-frames.md).
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$ and every cycle length $\ell\ge3$: the reduction, both ranges and Facts 1 and 2 were checked. `CentralFrames.criticalCycle` tests exactly (C1) to (C3) (compared with an independent search for Hamiltonian cycles of absent arrows).

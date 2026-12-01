@@ -47,15 +47,15 @@ The smallest and largest value of $\Psi$ over all positions, computed by `script
 | $0.9$ | $0.1$ | $0.690$ | $0.693$ |
 | $0.7$ | $0.3$ | $0.652$ | $0.693$ |
 | $0.5$ | $0.5$ | $0.514$ | $0.693$ |
-| $0.3$ | $0.7$ | $0.240$ | $0.682$ |
-| $0.26$ | $0.74$ | $0.050$ | $0.693$ |
+| $0.3$ | $0.7$ | $0.239$ | $0.682$ |
+| $0.26$ | $0.74$ | $0.049$ | $0.693$ |
 | $0.25$ | $0.75$ | $-0.009$ | $0.693$ |
 | $0.2$ | $0.8$ | $-0.066$ | $0.677$ |
 | $0.1$ | $0.9$ | $-0.545$ | $0.446$ |
-| $0.05$ | $0.95$ | $-1.407$ | $0.014$ |
-| $0.03$ | $0.97$ | $-2.233$ | $0$ |
+| $0.05$ | $0.95$ | $-1.408$ | $0.014$ |
+| $0.03$ | $0.97$ | $-2.236$ | $0$ |
 
-In every row $\Psi^{-}$ has the same smallest and largest value as $\Psi$. The smallest value passes through $0$ at $q^{*}\approx0.25146$ and the largest at $q_0\approx0.04904$.
+In every row $\Psi^{-}$ has the same smallest and largest value as $\Psi$. The smallest value passes through $0$ at $q^{*}=0.2514976$ (corrected in December 2026 from $0.25146$) and the largest at $q_0\approx0.04904$.
 
 ### Proof of (b): the first moment
 
@@ -175,3 +175,5 @@ The exact sum of [Proposition 30](030-frame-215-expectation.md), evaluated at $4
 | $0.03$ | $30$, $60$, $120$ | $-6.1$, $-6.6$, $-7.3$ | $-74.0$, $-140.1$, $-273.4$ |
 
 This shows the three ranges directly. For $q=0.1$ and $n=10^{60.475}$ the probability of a partition is at most $e^{-41}$, while at $n=10^{60.175}$ the expected number of suitable sets is $e^{14}$. The slopes agree with the exponents: for $q=0.1$ the smallest value falls by about $0.47$ per unit of $L$ against a predicted $0.545$, the difference being the $O(\log^{2}L)$ term.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Part (b) is correct, and part (a) is correct with a complete list of changes to Theorem 45 (every use of $q=\frac12$ there is covered). The threshold and four entries of the table were corrected above: the scan of `scripts/frame215_exponent.py` uses a grid of positions, but the minimum over the position sits at a downward kink (a tie $\Phi_1(\gamma)=\Phi_1(\gamma/q)$), which a grid overestimates; on each piece between kinks $\Psi^-$ is concave, so the minimum is attained at a kink ($\gamma_t=2\ell q/(1-q)$, $\beta_t=\ell q/(2(1-q))$ with $\ell=\ln(1/q)$, the tie $\Phi_2(\beta)=-\beta/q$, and the end of the period), and evaluating there gives $q^*=0.2514976$. So frame 215 is proved present for $p<0.7485024$; at $q=0.2515$ the margin is $1.4\cdot10^{-5}$. `CentralFrames.secondMoment` tests exactly the definition of type E.

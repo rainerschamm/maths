@@ -7,7 +7,7 @@
 Let
 
 $$
-K_{5}=\left\langle \left\{ x,y_{1},y_{2}\right\} ,\left\{ \left\langle x,x\right\rangle ,\left\langle x,y_{1}\right\rangle ,\left\langle x,y_{2}\right\rangle ,\left\langle y_{1},x\right\rangle ,\left\langle y_{2},x\right\rangle ,\left\langle y_{1},y_{1}\right\rangle \right\rangle \right\rangle
+K_{5}=\left\langle \left\{ x,y_{1},y_{2}\right\} ,\left\{ \left\langle x,x\right\rangle ,\left\langle x,y_{1}\right\rangle ,\left\langle x,y_{2}\right\rangle ,\left\langle y_{1},x\right\rangle ,\left\langle y_{2},x\right\rangle ,\left\langle y_{1},y_{1}\right\rangle \right\} \right\rangle
 $$
 
 This is $K_3$ plus a loop at $y_1$. In the numbering of the Java programs it is pattern 1 (pattern 8 is its mirror image). The name $K_5$ just continues the thesis's $K_3$, $K_4$; it does not mean "five points".
@@ -136,3 +136,5 @@ for all sufficiently large $n$. The middle term dominates and is $O((\log n)^{3}
 | $10^{6}$ | $1.1\times 10^{-71}$ | $2.4\times 10^{-5}$ |
 
 **Checks.** For $p=\tfrac12$ and $n=6,10,20,40$ the chain "exact expectation $\leq$ binomial bound $(x+y)^N-y^N$ $\leq$ mean-value bound $Nx(x+y)^{N-1}$" was verified in exact rational arithmetic, and the last of these was checked to be below $\sum_s T_s$ in floating point. The exact sums in the table come from `GeneralMorphismFrame` ($n\le 1000$) and `LargeN` in `java/`.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. The proof is correct for every $p$, with probability $O(L^3/n)$ at every $n$. (A bracket in the display of $K_5$ was corrected.)

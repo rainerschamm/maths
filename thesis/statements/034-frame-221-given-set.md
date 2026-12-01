@@ -29,3 +29,5 @@ $$
 *Step 5: the rest.* Let $A=R\setminus Q$. By (1) and (2), $|A|\ge n/2$ for large $n$. Look at the arrows from all points into $A$; they are new. Outside an event of probability $n\,q^{n/2}$, every point sends an arrow into $A$.
 
 Outside the five exceptional events, $(A,Q,C,S)$ satisfies the conditions of [Lemma 31](031-frame-221-partitions.md): $S$ is independent; $C=Z(S)\setminus S$ and $Q=Z(C)$ are non-empty and $Q$ is disjoint from $S\cup C$; every point sends an arrow into $Q$ and into $A$. The sum of the five probabilities is $\varepsilon_n$, and every term tends to $0$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct, with Lemma 33.

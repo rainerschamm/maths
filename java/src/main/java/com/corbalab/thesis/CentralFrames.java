@@ -93,8 +93,9 @@ public class CentralFrames {
     KERNEL, TRANSFER, BESPOKE, SPARSE, MERGED, CYCLE, CUTOFF, CRITERION, LEAVES, TIE, ANCHOR, JOIN, SOURCE, SEED, MOMENT, ANCHORED, CHAIN, OSCILLATING,
     ALMOST_ABSENT, OPEN;
     public boolean absent() {
-      return this != ANCHOR && this != SEED && this != MOMENT && this != ANCHORED && this != CHAIN && this != JOIN && this != SOURCE
-          && this != OSCILLATING && this != ALMOST_ABSENT && this != OPEN;
+      // a positive list, so that a status added later is not absent by default (the transfer rule uses this)
+      return this == KERNEL || this == TRANSFER || this == BESPOKE || this == SPARSE || this == MERGED || this == CYCLE
+          || this == CUTOFF || this == CRITERION || this == LEAVES || this == TIE;
     }
   }
 
@@ -316,7 +317,7 @@ public class CentralFrames {
   }
 
   /**
-   * The subset version of the sparse-frame theorem (Theorem 17, Theorem 2): a
+   * The subset version of the sparse-frame theorem (Theorem 50): a
    * non-empty set of non-central points, none of which has a host, with more absent arrows among
    * them (loops included) than points. Returns the set as a bit set over points, or -1.
    */
@@ -718,7 +719,8 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem 64: four non-central points y, h, s, c such that h is a host for y;
+   * Theorem 64, and for further points Theorem 83 (a) (the method is anchorFamily for any number of points):
+   * four non-central points y, h, s, c such that h is a host for y;
    * among h, s, c the only absent arrows are c -> s and the loop at s; and y has arrows to s and
    * to c. The loop at y and the arrows s -> y, c -> y are arbitrary.
    */
@@ -855,8 +857,9 @@ public class CentralFrames {
    *   <li>3: N(s) = {s, t} and N(s2) = {s2, t} for a second point s2 without a loop.
    * </ul>
    *
-   * Returns the number of the first that applies, or 0. The numbers 4 and 5 stand for Theorems 69
-   * and 70, described in the code below.
+   * Returns the number of one that applies (1 to 7 for Theorems 66, 67, 68, 69, 70, 75, 76), or 0. Rules 2 and 3
+   * share a loop, so 3 can be returned where 2 also applies with a later s; only "greater than 0" matters for the
+   * status. The numbers 4 to 7 are described in the code below. All points named in a rule are distinct.
    */
   static int cutOff(boolean[][] e) {
     int m = e.length;
@@ -944,7 +947,8 @@ public class CentralFrames {
   }
 
   /**
-   * Theorem 73 (with Theorem 71: Corollary 74): the non-central points are exactly y, h, s, c, where
+   * Theorem 73 (with Theorem 71: Corollary 74), and for further points Theorem 83 (b) (the method is anchorFamily
+   * for any number of points): the non-central points y, h, s, c, where
    * h is a host for y; among h, s, c only c -> s and the loop at s are absent; y has an arrow to c
    * and none to s; and c has no arrow to y. The loop at y and the arrow s -> y are free.
    */
@@ -1909,7 +1913,7 @@ public class CentralFrames {
    * 3-point frames K5, K9. TRANSFER uses the classification of all smaller frames.
    */
   static Status status(boolean[][] e, boolean bespoke) {
-    boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82
+    boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82: only for the rules of the theorems in its table (59, 61, 62, 77, 79)
     Status st;
     if (hasKernel(e)) st = Status.KERNEL;
     else if (hasAbsentImage(e)) st = Status.TRANSFER;
@@ -1928,14 +1932,14 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e) || mutualPairMissed(e0) || threeCyclePendant(e0) || trianglePendant(e0)
-        || mutualPairMissedFourth(e0) || mutualPairPendantMissed(e0) || bipartitePath(e0) || coreWithLeaf(e0)) st = Status.MOMENT;   // ... Theorems 131, 135, 136, 138
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e) || treeFrame(e) || mutualPairDoubled(e) || mutualPairBoth(e) || mutualPairTyped(e) || mutualPairMissed(e) || threeCyclePendant(e) || trianglePendant(e)
+        || mutualPairMissedFourth(e) || mutualPairPendantMissed(e) || bipartitePath(e) || coreWithLeaf(e)) st = Status.MOMENT;   // ... Theorems 131, 135, 136, 138
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
     else if (sourceAdded(e) || anchorSeedSource(e) || anchorSeedSourceFree(e)) st = Status.SOURCE;   // Lemma 103, Theorems 107, 139
     else if (seedClass(e) > 0 || seedClassMissed(e) || seedClassKernel(e) || seedClassAvoided(e) || seedClassIndependentMissed(e) || seedClassInnerSet(e) || seedSplitClass(e)
-        || seedClassTypedAtT(e) || seedThreeLevelChain(e0)) st = Status.CHAIN;   // Theorems 112, 114, 124, 126 to 130, 132, 133
+        || seedClassTypedAtT(e) || seedThreeLevelChain(e)) st = Status.CHAIN;   // Theorems 112, 114, 124, 126 to 130, 132, 133
     else if (anchorSeedSplitClass(e)) st = Status.ANCHORED;   // Theorem 140
     else if (mutualPairSeedHosts(e)) st = Status.MOMENT;   // Theorem 141 (placed last, so that its other classes keep their earlier statuses)
     else if (anchorSeedTwoParts(e)) st = Status.ANCHORED;   // Theorem 142

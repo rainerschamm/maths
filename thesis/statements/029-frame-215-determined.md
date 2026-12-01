@@ -40,3 +40,5 @@ For a set $S$ of points of a frame $\mathcal G$ write $Z(S)$ for the set of poin
 The assumption on $A$ in (2) matters only for small frames. If every point has more than $|S\cup C\cup P|$ successors it holds automatically, and in a random frame all out-degrees are about $pn$ while the three sets have $O(\log n)$ points. For small frames a subset of $P$ may be needed as $P_1$; the program `Frame215Search` tries all subsets, and it is this exact version that was tested against brute force.
 
 **What the lemma shows.** The cluster of $y_3$ determines the cluster of $y_2$ completely and the cluster of $y_1$ up to a choice of subset. The first-moment sum counts every such subset. That is why it is large: there are few frames with a partition, and each has many.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct; both directions were also tested by brute force on random frames.

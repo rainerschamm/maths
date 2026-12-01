@@ -17,3 +17,5 @@ P(S\text{ good})\le(1+o(1))\,\sigma\sum_{x_1=0}^{m}\Big(\frac{mc}{U}\Big)^{x_1}\
 $$
 
 because $mc/U\le m$ and so the first sum is at most $(m+1)m^{m}\le(2m)^{m}$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct, for large $n$.

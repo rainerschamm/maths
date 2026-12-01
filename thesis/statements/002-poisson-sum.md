@@ -24,3 +24,5 @@ Take $r_k=u_k/k=n\,q^{k}/k$. Since $r_{k+1}/r_k=q\,k/(k+1)<q$, the sequence shri
 - For all other $k>L/2$, (1) gives $\pi(k;u_k)\leq e^{-\delta k}$, and $\sum_{k>L/2}e^{-\delta k}\leq e^{-\delta L/2}/(1-e^{-\delta})$.
 
 **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$ and every $n$; the bounds were also checked numerically for $q=0.1,0.5,0.9$ and $n$ up to $10^{15}$.

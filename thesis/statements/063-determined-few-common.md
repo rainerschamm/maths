@@ -41,3 +41,5 @@ $$
 If two sets nearly coincide then $a\ge L/3$ (the pair $S,S'$ does not, since $i\le\varepsilon L$), and $e^{CL}$ is absorbed. Summing over the at most $(a+1)^{15}$ patterns with a given $a$ and over $a\ge1$ gives $o(\sigma^{2})$; the pairs with $a=0$ give $(1+o(1))\sigma^{2}$. **Q.E.D.**
 
 The reason this works: an arrow counted in $\Lambda$ ends in a point that both configurations place in a cluster that is *missed*, and starts in a point that both place in a cluster that *misses*. In these frames (and in 215) every point of the first kind, apart from those of $S\cap S'$, gets such arrows only from points of clusters that are themselves never missed. So the points that pay and the points that gain are different, and a third of the cost is always left.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct: both formulae for $\Lambda$ were derived again (all 15 combinations) and confirmed by brute force on 100,000 random pairs each.

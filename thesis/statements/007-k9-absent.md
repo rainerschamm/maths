@@ -164,3 +164,5 @@ $$
 | $10^{15}$ | 0.000205 | 0.000205 | 0.000423 | 0.000133 | 0.0347 |
 
 At these $n$ it was also checked, over all off-diagonal pairs in case D, that $r'/r''\geq q^{-1/2}$ and that the larger of $\varphi(r')$, $\varphi(r'')$ is at least $\delta'$ (the smallest value found was $0.083$). The case analysis itself was checked by hand only.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. The proof is correct for every $p$; the bound holds at every $n$.

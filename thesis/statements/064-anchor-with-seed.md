@@ -2,7 +2,7 @@
 
 *Formerly Theorem I of eight-frames.md. Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 64.** Let $p=\tfrac12$. Let $\mathcal F$ have the non-central points $y,h,s,c$ such that
+**Theorem 64.** Let $p=\tfrac12$. Let $\mathcal F$ have exactly the non-central points $y,h,s,c$, such that
 
 - **(I1)** $h$ is a host for $y$;
 - **(I2)** among $h,s,c$ the only absent arrows are $c\to s$ and the loop at $s$;
@@ -243,3 +243,5 @@ For $m=1$ this is $112\,L^{4}\sqrt n/E[W]$, and the sum over $m\ge2$ is at most 
 For frame 30205 the exact expected number of pairs $(v,S)$, summed over all sizes, is $1.16$, $1.91$, $3.71$, $7.34$ at $n=64,\dots,512$, against observed means $1.01$, $1.66$, $3.20$, $6.50$ (the observed ones also require the conditions on the two large clusters); at $n=512$ all of 12 frames had a partition.
 
 **Other values of $p$.** The exponent is $\ln\frac1q+\Phi_1(\gamma)+\ln\pi_s+\ln\pi_c$, where $\pi_s$ and $\pi_c$ are $p$ or $q$ according to the sides of $s$ and $c$. So for $p\ne\tfrac12$ the five frames differ from each other. Only $p=\tfrac12$ is claimed.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for $p=\frac12$, fully written out; the bound for $\Lambda$ was confirmed by brute force on 200,000 pairs. The classifier rule `anchorSeed` accepts further points and then applies [Theorem 83](083-anchor-families.md) (a), not this theorem.

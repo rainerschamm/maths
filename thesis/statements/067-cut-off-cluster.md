@@ -2,7 +2,7 @@
 
 *Formerly Theorem L2 of absent-frames.md. Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 67.** Let $p=\tfrac12$. Let $\mathcal F$ have non-central points $s,t,w$ such that
+**Theorem 67.** Let $p=\tfrac12$. Let $\mathcal F$ have distinct non-central points $s,t,w$ such that
 
 - $s$ has no loop and $N_s=\{s,t\}$;
 - $w$ has no host and receives no arrow from $s$;
@@ -15,7 +15,7 @@ Then $\mathcal F$-partitions almost surely do not exist.
 Given $S$ independent and $Z(S)\setminus S=T$ with $|T|=t$, call a point outside $S\cup T$ *eligible* if it receives no arrow from $S$ and none from $T$ (respectively sends none to $T$). Each point is eligible with probability $2^{-k-t}$, independently, and independently of the conditioning. There must be at least $k_0$ eligible points. By Chernoff's bound the probability of that is at most
 
 $$
-R(k,t)=\min\Big(1,\ e^{-\mu}\Big(\frac{e\mu}{k_0}\Big)^{k_0}\Big),\qquad\mu=n2^{-k-t}=U_k2^{-t},
+R(k,t)=\begin{cases}e^{-\mu}\big(\frac{e\mu}{k_0}\big)^{k_0}&\mu<k_0\\ 1&\mu\ge k_0\end{cases},\qquad\mu=n2^{-k-t}=U_k2^{-t},
 $$
 
 and it decreases as $t$ grows. If $t=1$, the condition on the arrows from $S$ to $T$ has probability $2^{-k}=U_k/n$. So the expected number of such configurations is at most
@@ -42,3 +42,5 @@ So the expected number tends to $0$. **Q.E.D.**
 | 16189 | 12 23 24 43 44 | $y_4$ | $y_2$ | $y_3$ | $t\not\to w$ |
 
 **Why.** The cluster $Q$ of $w$ has to lie among the points that receive no arrow from $S$. There are about $U$ of those, where $U$ is also the expected size of the class $T$. The cut between $T$ and $Q$ halves the candidates for $Q$ with every point of $T$. So $T$ must be very small, which is unlikely unless $U$ is small, and then there are not enough candidates for $Q$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for $p=\frac12$ after two corrections to the statement, made above: $s,t,w$ must be **distinct** (with $w=s$ the hypotheses would hold literally for frames that are not absent, such as 215 and 221; the proof uses that $Q$ lies outside $S\cup T$, and the classifier always required distinct points), and $R(k,t)$ is $1$ for $\mu\ge k_0$ (the Chernoff expression is not a bound there; the proof used $r_1=0$, $r_2=0$ in that range, which is right). Precisions: in the case $t=1$ the constant in $P(X=1)\le eUe^{-U}$ is $e$, not $2$; the suprema, recomputed, are $-0.0799$, $-0.3573$ and $-0.297$ at $\lambda=\frac9{10}$ ($-0.071$, $-0.336$, $-0.276$ at $\lambda=\frac78$, so the theorem also holds with three non-central points; for more points run the proof with $\lceil0.9L\rceil$). The bound holds at every $n$. `CentralFrames.cutOff` (value 2) tests exactly these hypotheses.

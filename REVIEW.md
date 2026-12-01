@@ -19,7 +19,7 @@ The classifier ([java/](java/), `CentralFrames`) assigns each class to the first
 
 ## 2. What rests on what
 
-A statement-by-statement map, generated from the files, is in [thesis/dependencies.md](thesis/dependencies.md): which statements lie under each rule of the classifier, how many six-point classes rest on each statement (and on it alone), which record a check, and the longest chains of reference. In short: by number of classes the classification rests on short general results (Lemma 38, the kernel and transfer results, the sparse-frame theorems), none of which records a check; the classes that rest on a single proof rest mostly on the second moment of frame 215 (Theorem 45 with Lemmas 29, 30, 46 to 49), Theorem 52, and the first-moment criterion (Theorems 88 and 90).
+A statement-by-statement map, generated from the files, is in [thesis/dependencies.md](thesis/dependencies.md): which statements lie under each rule of the classifier, how many six-point classes rest on each statement (and on it alone), which record a check, and the longest chains of reference. In short: by number of classes the classification rests on short general results (Lemma 38, the kernel and transfer results, the sparse-frame theorems), which were refereed in December 2026 with the classifier rules that apply them (HISTORY step 90); the classes that rest on a single proof rest mostly on the second moment of frame 215 (Theorem 45 with Lemmas 29, 30, 46 to 49), Theorem 52, and the first-moment criterion (Theorems 88 and 90).
 
 Almost everything uses one reformulation:
 

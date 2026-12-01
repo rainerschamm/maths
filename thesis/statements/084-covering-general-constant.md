@@ -23,3 +23,5 @@ where the $w_i$ are hypergeometric probabilities. Write $m=\rho-i$; then $n\,q^{
 So $E[X^{2}]/E[X]^{2}\to1$. None of the bounds depends on $d$ or $|M|$ beyond $KL\le d\le L^{2}$ and $|M|\le n$. **Q.E.D.**
 
 For $c_1=16$ this is Lemma 60.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$, for large $n$; the uniformity claim is right. In Theorems 85 and 86 it is applied finitely often, each time conditionally on a set fixed by other arrows.

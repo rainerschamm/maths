@@ -121,3 +121,5 @@ This matches the experimental split in the Appendix: these five are exactly the 
 | 80 | 0.000 / $4.7\times10^{-4}$ | 0.000 / $4.7\times10^{-4}$ | 0.000 / $4\times10^{-6}$ |
 
 At $n=1000$ the bounds are $1.2\times10^{-54}$ for patterns 10 and 11 and $1.7\times10^{-97}$ for pattern 15. The simulated construction is deliberately crude (it uses a single partition out of very many), so its failure rate at small $n$ is only an upper bound on the true probability that no partition exists.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$.

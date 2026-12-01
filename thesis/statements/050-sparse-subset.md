@@ -20,3 +20,5 @@ $$
 where $f\ge m'+1$ is the number of absent arrows among the points of $Y'$. Now $fk_0\ge(m'+1)\frac{2m+1}{2m+2}L\ge m'L+\frac L2$, because $(m'+1)(2m+1)\ge(2m'+1)(m+1)$ is the same as $m\ge m'$. So the probability is at most $n^{-k_0/2}$. **Q.E.D.**
 
 [Theorem 17](017-sparse-frames.md) is the case $Y'=$ all non-central points. The subset version allows the frame to have hosts, as long as some set of points without hosts is already too sparse. It adds nothing at three and four points, and settles 9 further five-point frames ([five-point-frames.md](../five-point-frames.md)).
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$. "No point of $Y'$ has a host" is read with hosts anywhere in the frame, relative to all $m$ non-central points, as the proof and `CentralFrames.sparseSubset` do; the rule tests exactly (S1′) and (S2′).

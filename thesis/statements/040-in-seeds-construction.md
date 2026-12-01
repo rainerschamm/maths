@@ -42,3 +42,5 @@ with $\beta=\min(q\tau/4,\,q\theta_1/4)>0$.
 - *Into a bulk point or $x$.* Required from every point: step 5.
 
 **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct (see Theorem 39).

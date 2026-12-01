@@ -7,85 +7,85 @@
 - **Edges.** A statement depends on every statement cited in its statement or proof: links to statement files, and phrases such as "Theorem 93", "Lemmas 84 and 113", "Theorems 126 to 129". The introduction before the statement and the remarks are not read. A citation of a statement with a larger number counts only if that statement is a lemma (a lemma introduced for a proof is numbered after it); other forward citations are cross-references. The map **over-approximates**: a statement cited in passing in a proof counts as a dependency.
 - **Roots.** Each rule of `CentralFrames.status` is attached to the statements that justify it (the table below). The transfer rule (a frame that maps onto a smaller absent frame) rests on [Lemma 9](statements/009-transfer-down.md) and on the absence results used for three to five points. The rules applied to the frame without its complete points also use [Corollary 82](statements/082-families-with-complete-points.md).
 - **Counts.** For each rule: the number of six-point classes for which it is the first rule that applies, and the number for which it is the only rule of its side (absence or presence) that applies. A class with a single rule depends on that rule alone; a class with several stays settled if one of them fails.
-- **Checks.** "Refereed" means that the file records a check by a second AI session. Statements 73 to 80 were also checked by a second AI session (README), but their files do not say so. For the other statements up to 86 no check is recorded. **No statement has been reviewed by a person.**
+- **Checks.** "Refereed" means that the file records a check by a second AI session. Statements 73 to 80 were also checked by a second AI session (README), but their files do not say so. The older statements were refereed in a separate pass in December 2026 (HISTORY step 90). **No statement has been reviewed by a person.**
 
 ## Summary
 
 - **138 of the 161 statements** are in the closure of the rules used for the six-point frames. The 23 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 95, 96, 97, 98, 99, 102, 159, 160, 161) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
-- Of the 138, **67 record a referee check** by a second AI session and 71 record none.
-- **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and none of their statements records a check.
+- Of the 138, **138 record a referee check** by a second AI session and 0 record none.
+- **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
 - **By fragility**, the risk lies in the long tail: most present classes and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
 
 ## The rules
 
 | Rule (status) | Statements | Six-point classes: first rule / only rule | Statements in the closure | of them refereed |
 |---|---|---|---|---|
-| `hasAbsentImage` (TRANSFER) | [3](statements/003-frames-with-kernel.md), [5](statements/005-k5-absent.md), [7](statements/007-k9-absent.md), [9](statements/009-transfer-down.md), [17](statements/017-sparse-frames.md), [25](statements/025-merged-hosts.md), [27](statements/027-critical-cycles.md), [50](statements/050-sparse-subset.md), [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md), [68](statements/068-two-seeds-one-class.md), [69](statements/069-isolated-pair.md), [70](statements/070-cut-off-chain.md), [75](statements/075-isolated-pair-independent-exception.md), [76](statements/076-class-feeding-two-clusters.md) | 151,733 / 0 | 33 | 0 |
-| `hasKernel` (KERNEL) | [3](statements/003-frames-with-kernel.md) | 108,154 / 0 | 3 | 0 |
-| `sparse` (SPARSE) | [17](statements/017-sparse-frames.md) | 29,836 / 0 | 3 | 0 |
-| `sparseSubset` (SPARSE) | [50](statements/050-sparse-subset.md) | 851 / 0 | 4 | 0 |
-| `merged` (MERGED) | [25](statements/025-merged-hosts.md) | 311 / 3 | 8 | 0 |
-| `criterion(true)` (LEAVES) | [90](statements/090-criterion-with-leaves.md), [108](statements/108-jointly-forced-clusters.md), [109](statements/109-joint-pairs.md), [110](statements/110-pinned-leaves.md), [144](statements/144-merged-leaves-as-pins.md) | 236 / 235 | 37 | 13 |
-| `anchoredOutSeed` (ANCHORED) | [58](statements/058-anchored-out-seed.md) | 195 / 0 | 7 | 0 |
-| `anchoredOutForest` (ANCHORED) | [85](statements/085-out-forests.md) | 120 / 111 | 11 | 0 |
+| `hasAbsentImage` (TRANSFER) | [3](statements/003-frames-with-kernel.md), [5](statements/005-k5-absent.md), [7](statements/007-k9-absent.md), [9](statements/009-transfer-down.md), [17](statements/017-sparse-frames.md), [25](statements/025-merged-hosts.md), [27](statements/027-critical-cycles.md), [50](statements/050-sparse-subset.md), [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md), [68](statements/068-two-seeds-one-class.md), [69](statements/069-isolated-pair.md), [70](statements/070-cut-off-chain.md), [75](statements/075-isolated-pair-independent-exception.md), [76](statements/076-class-feeding-two-clusters.md) | 151,733 / 0 | 33 | 33 |
+| `hasKernel` (KERNEL) | [3](statements/003-frames-with-kernel.md) | 108,154 / 0 | 3 | 3 |
+| `sparse` (SPARSE) | [17](statements/017-sparse-frames.md) | 29,836 / 0 | 3 | 3 |
+| `sparseSubset` (SPARSE) | [50](statements/050-sparse-subset.md) | 851 / 0 | 4 | 4 |
+| `merged` (MERGED) | [25](statements/025-merged-hosts.md) | 311 / 3 | 8 | 8 |
+| `criterion(true)` (LEAVES) | [90](statements/090-criterion-with-leaves.md), [108](statements/108-jointly-forced-clusters.md), [109](statements/109-joint-pairs.md), [110](statements/110-pinned-leaves.md), [144](statements/144-merged-leaves-as-pins.md) | 236 / 235 | 37 | 37 |
+| `anchoredOutSeed` (ANCHORED) | [58](statements/058-anchored-out-seed.md) | 195 / 0 | 7 | 7 |
+| `anchoredOutForest` (ANCHORED) | [85](statements/085-out-forests.md) | 120 / 111 | 11 | 11 |
 | `criterion(false)` (CRITERION) | [88](statements/088-first-moment-criterion.md) | 101 / 0 | 2 | 2 |
-| `anchoredInStar` (ANCHORED) | [86](statements/086-anchored-in-stars.md) | 61 / 59 | 12 | 0 |
-| `anchors` (ANCHOR) | [10](statements/010-anchor-construction.md) | 51 / 0 | 1 | 0 |
-| `cutOff` (CUTOFF) | [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md), [68](statements/068-two-seeds-one-class.md), [69](statements/069-isolated-pair.md), [70](statements/070-cut-off-chain.md), [75](statements/075-isolated-pair-independent-exception.md), [76](statements/076-class-feeding-two-clusters.md) | 30 / 0 | 26 | 0 |
-| `anchorSeed` (MOMENT) | [64](statements/064-anchor-with-seed.md) | 26 / 21 | 2 | 0 |
-| `anchorSeedTwoParts` (ANCHORED) | [142](statements/142-anchor-seed-two-parts.md) | 26 / 26 | 4 | 2 |
-| `seed` (SEED) | [39](statements/039-in-seeds.md), [41](statements/041-out-seed.md), [42](statements/042-forests.md) | 24 / 0 | 10 | 0 |
-| `seedClass` (CHAIN) | [112](statements/112-seed-class-and-typed-points.md), [114](statements/114-seed-class-and-a-pair.md) | 20 / 14 | 22 | 3 |
+| `anchoredInStar` (ANCHORED) | [86](statements/086-anchored-in-stars.md) | 61 / 59 | 12 | 12 |
+| `anchors` (ANCHOR) | [10](statements/010-anchor-construction.md) | 51 / 0 | 1 | 1 |
+| `cutOff` (CUTOFF) | [66](statements/066-cut-off-piece.md), [67](statements/067-cut-off-cluster.md), [68](statements/068-two-seeds-one-class.md), [69](statements/069-isolated-pair.md), [70](statements/070-cut-off-chain.md), [75](statements/075-isolated-pair-independent-exception.md), [76](statements/076-class-feeding-two-clusters.md) | 30 / 0 | 26 | 26 |
+| `anchorSeed` (MOMENT) | [64](statements/064-anchor-with-seed.md), [83](statements/083-anchor-families.md) | 26 / 21 | 19 | 19 |
+| `anchorSeedTwoParts` (ANCHORED) | [142](statements/142-anchor-seed-two-parts.md) | 26 / 26 | 4 | 4 |
+| `seed` (SEED) | [39](statements/039-in-seeds.md), [41](statements/041-out-seed.md), [42](statements/042-forests.md) | 24 / 0 | 10 | 10 |
+| `seedClass` (CHAIN) | [112](statements/112-seed-class-and-typed-points.md), [114](statements/114-seed-class-and-a-pair.md) | 20 / 14 | 22 | 22 |
 | `chainTie` (TIE) | [91](statements/091-chain-with-hosted-point.md) | 16 / 16 | 5 | 5 |
-| `oscillating` (OSCILLATING) | [71](statements/071-almost-absent.md), [72](statements/072-almost-absent-density.md), [73](statements/073-present-at-exceptional-sizes.md), [74](statements/074-oscillating-at-half.md), [83](statements/083-anchor-families.md) | 16 / – | 19 | 1 |
-| `treeFrame` (MOMENT) | [105](statements/105-tree-frames.md), [82](statements/082-families-with-complete-points.md) | 14 / 7 | 41 | 2 |
-| `anchorSeedSourceFree` (SOURCE) | [139](statements/139-anchor-seed-source-without-arrow-to-anchor.md) | 14 / 12 | 6 | 2 |
-| `anchorSeedSource` (SOURCE) | [107](statements/107-anchor-seed-source.md) | 11 / 0 | 5 | 1 |
-| `thinAnchor215` (MOMENT) | [143](statements/143-thin-anchor-on-frame-215.md) | 11 / 11 | 10 | 1 |
-| `cutOffMissedByAnchor` (CUTOFF) | [146](statements/146-cut-off-cluster-missed-by-the-anchor.md) | 8 / 8 | 15 | 1 |
-| `cutOffReachedByAnchor` (OSCILLATING) | [147](statements/147-cut-off-cluster-reached-by-the-anchor.md) | 8 / – | 19 | 2 |
-| `anchoredMutualPair && criterionWithTies` (OSCILLATING) | [92](statements/092-ties-almost-absent.md), [93](statements/093-mutual-pair-with-anchor.md), [94](statements/094-no-limit-below-one.md) | 6 / – | 25 | 7 |
-| `chainSeed, chainSeed5, chainSeed15831` (CHAIN) | [59](statements/059-chains.md), [82](statements/082-families-with-complete-points.md) | 5 / 0 | 33 | 0 |
-| `outForest` (SEED) | [85](statements/085-out-forests.md) | 5 / 4 | 11 | 0 |
-| `seedClassTypedAtT` (CHAIN) | [132](statements/132-frame-15831-with-typed-points.md) | 5 / 5 | 21 | 2 |
-| `chainSourcePresent` (CHAIN) | [149](statements/149-seed-chain-with-source.md) | 5 / 5 | 5 | 1 |
-| `criticalCycle` (CYCLE) | [27](statements/027-critical-cycles.md) | 4 / 4 | 3 | 0 |
-| `seedTie` (TIE) | [111](statements/111-seed-on-forced-cycles.md) | 4 / 4 | 34 | 13 |
-| `mutualPairMissedFourth` (MOMENT) | [131](statements/131-mutual-pair-with-a-missed-fourth-point.md), [82](statements/082-families-with-complete-points.md) | 4 / 4 | 38 | 5 |
-| `coreWithLeaf` (MOMENT) | [138](statements/138-core-with-leaf.md), [82](statements/082-families-with-complete-points.md) | 4 / 4 | 39 | 6 |
-| `sourceAdded` (SOURCE) | [103](statements/103-adding-a-source.md) | 4 / 4 | 33 | 3 |
-| `anchorSeedSplitClass` (ANCHORED) | [140](statements/140-anchor-seed-split-class.md) | 4 / 0 | 3 | 1 |
-| `trianglePendant` (MOMENT) | [123](statements/123-triangle-with-pendant.md), [82](statements/082-families-with-complete-points.md) | 3 / 3 | 37 | 4 |
-| `joinPresent` (JOIN) | [100](statements/100-join-lemma.md), [101](statements/101-three-joins-present.md) | 3 / 3 | 33 | 3 |
-| `seedThreeLevelChain` (CHAIN) | [133](statements/133-three-level-chain.md), [82](statements/082-families-with-complete-points.md) | 3 / 3 | 35 | 2 |
-| `anchorSetInSeedClass` (ANCHORED) | [150](statements/150-anchor-set-in-the-class-of-a-seed.md) | 3 / 3 | 24 | 4 |
-| `twoLeafTie` (TIE) | [106](statements/106-two-leaves-tie.md) | 2 / 2 | 27 | 8 |
-| `chainSourceAbsent` (CUTOFF) | [148](statements/148-seed-chain-with-cut-off-source.md) | 2 / 2 | 3 | 1 |
-| `determinedChain` (MOMENT) | [62](statements/062-frames-30639-16239-present.md), [82](statements/082-families-with-complete-points.md) | 2 / 2 | 33 | 0 |
-| `mutualPair` (MOMENT) | [79](statements/079-mutual-pair-frames-present.md), [82](statements/082-families-with-complete-points.md) | 2 / 1 | 33 | 0 |
-| `mutualPairPendantMissed` (MOMENT) | [135](statements/135-mutual-pair-pendant-missed.md), [82](statements/082-families-with-complete-points.md) | 2 / 2 | 37 | 4 |
-| `seedSplitClass` (CHAIN) | [130](statements/130-seed-with-a-split-class.md) | 2 / 1 | 21 | 2 |
-| `pairTwoLeafTie` (TIE) | [145](statements/145-mutual-pair-two-leaves-tie.md) | 1 / 1 | 30 | 9 |
-| `missedAnchorAndSeed` (CUTOFF) | [151](statements/151-mutually-missed-anchor-and-seed-absent.md) | 1 / 1 | 9 | 1 |
-| `outTree` (SEED) | [61](statements/061-frame-40703-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 33 | 0 |
-| `secondMoment` (MOMENT) | [52](statements/052-type-e.md) | 1 / 1 | 11 | 0 |
-| `chainWithChoice` (MOMENT) | [77](statements/077-frame-30191-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 33 | 0 |
-| `chainWithTwoChoices` (MOMENT) | [104](statements/104-frame-16119775-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 34 | 1 |
-| `mutualPairDoubled` (MOMENT) | [115](statements/115-mutual-pair-doubled.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 34 | 1 |
-| `mutualPairBoth` (MOMENT) | [117](statements/117-mutual-pair-both-types.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 35 | 2 |
-| `mutualPairTyped` (MOMENT) | [118](statements/118-mutual-pair-and-typed-points.md) | 1 / 1 | 12 | 4 |
-| `mutualPairMissed` (MOMENT) | [119](statements/119-mutual-pair-with-a-point-missed-by-r.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 39 | 6 |
-| `threeCyclePendant` (MOMENT) | [121](statements/121-three-cycle-with-pendant.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 35 | 2 |
-| `bipartitePath` (MOMENT) | [136](statements/136-bipartite-path.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 46 | 7 |
-| `seedClassMissed` (CHAIN) | [124](statements/124-seed-class-and-a-missed-point.md) | 1 / 1 | 21 | 2 |
-| `seedClassKernel` (CHAIN) | [126](statements/126-seed-class-and-a-kernel.md) | 1 / 1 | 21 | 2 |
-| `seedClassAvoided` (CHAIN) | [127](statements/127-seed-class-and-an-avoided-set.md) | 1 / 1 | 22 | 3 |
-| `seedClassIndependentMissed` (CHAIN) | [128](statements/128-seed-class-and-an-independent-missed-set.md) | 1 / 1 | 23 | 4 |
-| `seedClassInnerSet` (CHAIN) | [129](statements/129-seed-with-an-independent-set-in-its-class.md) | 1 / 1 | 24 | 5 |
-| `mutualPairSeedHosts` (MOMENT) | [141](statements/141-mutual-pair-and-seed-quadratic-margin.md) | 1 / 1 | 15 | 4 |
-| `seedTwoPartsTwoLeaves` (CHAIN) | [153](statements/153-seed-with-two-reached-parts-and-leaves.md) | 1 / 1 | 33 | 11 |
-| `pairRegionLeaf` (MOMENT) | [155](statements/155-frame-40699-with-a-leaf.md) | 1 / 1 | 10 | 2 |
-| `seedClassSharedLeaf` (CHAIN) | [158](statements/158-seed-class-shared-leaf.md) | 1 / 1 | 4 | 3 |
+| `oscillating` (OSCILLATING) | [71](statements/071-almost-absent.md), [72](statements/072-almost-absent-density.md), [73](statements/073-present-at-exceptional-sizes.md), [74](statements/074-oscillating-at-half.md), [83](statements/083-anchor-families.md) | 16 / – | 19 | 19 |
+| `treeFrame` (MOMENT) | [105](statements/105-tree-frames.md), [82](statements/082-families-with-complete-points.md) | 14 / 7 | 41 | 41 |
+| `anchorSeedSourceFree` (SOURCE) | [139](statements/139-anchor-seed-source-without-arrow-to-anchor.md) | 14 / 12 | 6 | 6 |
+| `anchorSeedSource` (SOURCE) | [107](statements/107-anchor-seed-source.md) | 11 / 0 | 5 | 5 |
+| `thinAnchor215` (MOMENT) | [143](statements/143-thin-anchor-on-frame-215.md) | 11 / 11 | 10 | 10 |
+| `cutOffMissedByAnchor` (CUTOFF) | [146](statements/146-cut-off-cluster-missed-by-the-anchor.md) | 8 / 8 | 15 | 15 |
+| `cutOffReachedByAnchor` (OSCILLATING) | [147](statements/147-cut-off-cluster-reached-by-the-anchor.md) | 8 / – | 19 | 19 |
+| `anchoredMutualPair && criterionWithTies` (OSCILLATING) | [92](statements/092-ties-almost-absent.md), [93](statements/093-mutual-pair-with-anchor.md), [94](statements/094-no-limit-below-one.md) | 6 / – | 25 | 25 |
+| `chainSeed, chainSeed5, chainSeed15831` (CHAIN) | [59](statements/059-chains.md), [82](statements/082-families-with-complete-points.md) | 5 / 0 | 33 | 33 |
+| `outForest` (SEED) | [85](statements/085-out-forests.md) | 5 / 4 | 11 | 11 |
+| `seedClassTypedAtT` (CHAIN) | [132](statements/132-frame-15831-with-typed-points.md) | 5 / 5 | 21 | 21 |
+| `chainSourcePresent` (CHAIN) | [149](statements/149-seed-chain-with-source.md) | 5 / 5 | 5 | 5 |
+| `criticalCycle` (CYCLE) | [27](statements/027-critical-cycles.md) | 4 / 4 | 3 | 3 |
+| `seedTie` (TIE) | [111](statements/111-seed-on-forced-cycles.md) | 4 / 4 | 34 | 34 |
+| `mutualPairMissedFourth` (MOMENT) | [131](statements/131-mutual-pair-with-a-missed-fourth-point.md), [82](statements/082-families-with-complete-points.md) | 4 / 4 | 38 | 38 |
+| `coreWithLeaf` (MOMENT) | [138](statements/138-core-with-leaf.md), [82](statements/082-families-with-complete-points.md) | 4 / 4 | 39 | 39 |
+| `sourceAdded` (SOURCE) | [103](statements/103-adding-a-source.md) | 4 / 4 | 33 | 33 |
+| `anchorSeedSplitClass` (ANCHORED) | [140](statements/140-anchor-seed-split-class.md) | 4 / 0 | 3 | 3 |
+| `trianglePendant` (MOMENT) | [123](statements/123-triangle-with-pendant.md), [82](statements/082-families-with-complete-points.md) | 3 / 3 | 37 | 37 |
+| `joinPresent` (JOIN) | [100](statements/100-join-lemma.md), [101](statements/101-three-joins-present.md) | 3 / 3 | 33 | 33 |
+| `seedThreeLevelChain` (CHAIN) | [133](statements/133-three-level-chain.md), [82](statements/082-families-with-complete-points.md) | 3 / 3 | 35 | 35 |
+| `anchorSetInSeedClass` (ANCHORED) | [150](statements/150-anchor-set-in-the-class-of-a-seed.md) | 3 / 3 | 24 | 24 |
+| `twoLeafTie` (TIE) | [106](statements/106-two-leaves-tie.md) | 2 / 2 | 27 | 27 |
+| `chainSourceAbsent` (CUTOFF) | [148](statements/148-seed-chain-with-cut-off-source.md) | 2 / 2 | 3 | 3 |
+| `determinedChain` (MOMENT) | [62](statements/062-frames-30639-16239-present.md), [82](statements/082-families-with-complete-points.md) | 2 / 2 | 33 | 33 |
+| `mutualPair` (MOMENT) | [79](statements/079-mutual-pair-frames-present.md), [82](statements/082-families-with-complete-points.md) | 2 / 1 | 33 | 33 |
+| `mutualPairPendantMissed` (MOMENT) | [135](statements/135-mutual-pair-pendant-missed.md), [82](statements/082-families-with-complete-points.md) | 2 / 2 | 37 | 37 |
+| `seedSplitClass` (CHAIN) | [130](statements/130-seed-with-a-split-class.md) | 2 / 1 | 21 | 21 |
+| `pairTwoLeafTie` (TIE) | [145](statements/145-mutual-pair-two-leaves-tie.md) | 1 / 1 | 30 | 30 |
+| `missedAnchorAndSeed` (CUTOFF) | [151](statements/151-mutually-missed-anchor-and-seed-absent.md) | 1 / 1 | 9 | 9 |
+| `outTree` (SEED) | [61](statements/061-frame-40703-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 33 | 33 |
+| `secondMoment` (MOMENT) | [52](statements/052-type-e.md) | 1 / 1 | 11 | 11 |
+| `chainWithChoice` (MOMENT) | [77](statements/077-frame-30191-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 33 | 33 |
+| `chainWithTwoChoices` (MOMENT) | [104](statements/104-frame-16119775-present.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 34 | 34 |
+| `mutualPairDoubled` (MOMENT) | [115](statements/115-mutual-pair-doubled.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 34 | 34 |
+| `mutualPairBoth` (MOMENT) | [117](statements/117-mutual-pair-both-types.md), [82](statements/082-families-with-complete-points.md) | 1 / 0 | 35 | 35 |
+| `mutualPairTyped` (MOMENT) | [118](statements/118-mutual-pair-and-typed-points.md) | 1 / 1 | 12 | 12 |
+| `mutualPairMissed` (MOMENT) | [119](statements/119-mutual-pair-with-a-point-missed-by-r.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 39 | 39 |
+| `threeCyclePendant` (MOMENT) | [121](statements/121-three-cycle-with-pendant.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 35 | 35 |
+| `bipartitePath` (MOMENT) | [136](statements/136-bipartite-path.md), [82](statements/082-families-with-complete-points.md) | 1 / 1 | 46 | 46 |
+| `seedClassMissed` (CHAIN) | [124](statements/124-seed-class-and-a-missed-point.md) | 1 / 1 | 21 | 21 |
+| `seedClassKernel` (CHAIN) | [126](statements/126-seed-class-and-a-kernel.md) | 1 / 1 | 21 | 21 |
+| `seedClassAvoided` (CHAIN) | [127](statements/127-seed-class-and-an-avoided-set.md) | 1 / 1 | 22 | 22 |
+| `seedClassIndependentMissed` (CHAIN) | [128](statements/128-seed-class-and-an-independent-missed-set.md) | 1 / 1 | 23 | 23 |
+| `seedClassInnerSet` (CHAIN) | [129](statements/129-seed-with-an-independent-set-in-its-class.md) | 1 / 1 | 24 | 24 |
+| `mutualPairSeedHosts` (MOMENT) | [141](statements/141-mutual-pair-and-seed-quadratic-margin.md) | 1 / 1 | 15 | 15 |
+| `seedTwoPartsTwoLeaves` (CHAIN) | [153](statements/153-seed-with-two-reached-parts-and-leaves.md) | 1 / 1 | 33 | 33 |
+| `pairRegionLeaf` (MOMENT) | [155](statements/155-frame-40699-with-a-leaf.md) | 1 / 1 | 10 | 10 |
+| `seedClassSharedLeaf` (CHAIN) | [158](statements/158-seed-class-shared-leaf.md) | 1 / 1 | 4 | 4 |
 
 OSCILLATING has no "only rule" count, since there is no rule on the other side to compare with.
 
@@ -95,56 +95,56 @@ Number of six-point classes whose first rule has the statement in its closure:
 
 | Statement | Classes | Refereed |
 |---|---|---|
-| Lemma [2](statements/002-poisson-sum.md): A sum of Poisson probabilities | 260,491 | no |
-| Theorem [1](statements/001-no-kernels.md): Random frames almost surely have no kernel | 260,487 | no |
-| Theorem [3](statements/003-frames-with-kernel.md): A frame with a kernel is absent | 260,487 | no |
-| Lemma [18](statements/018-no-small-clusters.md): A cluster of a point without a host is not small | 182,454 | no |
-| Theorem [17](statements/017-sparse-frames.md): The sparse-frame theorem | 182,420 | no |
-| Lemma [19](statements/019-not-all-large.md): Not all clusters can be large | 182,420 | no |
-| Lemma [38](statements/038-set-equations.md): A partition is a solution of a system of set equations | 152,644 | no |
-| Theorem [50](statements/050-sparse-subset.md): The sparse-frame theorem for a subset of the points | 152,584 | no |
-| Theorem [7](statements/007-k9-absent.md): The frame K9 (pattern 9) is absent | 152,333 | no |
-| Theorem [5](statements/005-k5-absent.md): The frame K5 (patterns 1 and 8) is absent | 152,311 | no |
-| Lemma [33](statements/033-independent-sets-exist.md): Independent sets of a suitable size exist | 152,201 | no |
-| Lemma [47](statements/047-pairs-of-independent-sets.md): Pairs of independent sets by the size of their intersection | 152,177 | no |
-| Lemma [29](statements/029-frame-215-determined.md): A 215-partition is determined by one independent set | 152,149 | no |
-| Proposition [30](statements/030-frame-215-expectation.md): The expected number of suitable sets for frame 215 | 152,149 | no |
-| Lemma [46](statements/046-frame-215-first-moment.md): The expected number of good sets tends to infinity | 152,149 | no |
-| Lemma [48](statements/048-frame-215-few-common.md): Two good sets that share few points | 152,149 | no |
-| Theorem [45](statements/045-frame-215-present.md): Frame 215 is present | 152,146 | no |
-| Lemma [49](statements/049-frame-215-many-common.md): Two good sets that share many points | 152,146 | no |
-| Lemma [51](statements/051-type-e-suitable.md): Partitions of frames of type E give suitable sets | 152,128 | no |
-| Theorem [52](statements/052-type-e.md): Frames of type E: an exponent decides | 152,128 | no |
+| Lemma [2](statements/002-poisson-sum.md): A sum of Poisson probabilities | 260,491 | yes |
+| Theorem [1](statements/001-no-kernels.md): Random frames almost surely have no kernel | 260,487 | yes |
+| Theorem [3](statements/003-frames-with-kernel.md): A frame with a kernel is absent | 260,487 | yes |
+| Lemma [18](statements/018-no-small-clusters.md): A cluster of a point without a host is not small | 182,454 | yes |
+| Theorem [17](statements/017-sparse-frames.md): The sparse-frame theorem | 182,420 | yes |
+| Lemma [19](statements/019-not-all-large.md): Not all clusters can be large | 182,420 | yes |
+| Lemma [38](statements/038-set-equations.md): A partition is a solution of a system of set equations | 152,644 | yes |
+| Theorem [50](statements/050-sparse-subset.md): The sparse-frame theorem for a subset of the points | 152,584 | yes |
+| Theorem [7](statements/007-k9-absent.md): The frame K9 (pattern 9) is absent | 152,333 | yes |
+| Theorem [5](statements/005-k5-absent.md): The frame K5 (patterns 1 and 8) is absent | 152,311 | yes |
+| Lemma [33](statements/033-independent-sets-exist.md): Independent sets of a suitable size exist | 152,227 | yes |
+| Lemma [47](statements/047-pairs-of-independent-sets.md): Pairs of independent sets by the size of their intersection | 152,203 | yes |
+| Lemma [29](statements/029-frame-215-determined.md): A 215-partition is determined by one independent set | 152,175 | yes |
+| Proposition [30](statements/030-frame-215-expectation.md): The expected number of suitable sets for frame 215 | 152,175 | yes |
+| Lemma [46](statements/046-frame-215-first-moment.md): The expected number of good sets tends to infinity | 152,175 | yes |
+| Lemma [48](statements/048-frame-215-few-common.md): Two good sets that share few points | 152,175 | yes |
+| Theorem [45](statements/045-frame-215-present.md): Frame 215 is present | 152,172 | yes |
+| Lemma [49](statements/049-frame-215-many-common.md): Two good sets that share many points | 152,172 | yes |
+| Lemma [51](statements/051-type-e-suitable.md): Partitions of frames of type E give suitable sets | 152,154 | yes |
+| Theorem [52](statements/052-type-e.md): Frames of type E: an exponent decides | 152,154 | yes |
 
 Number of six-point classes that depend on the statement **alone** (their only rule has it in its closure). A mistake in one of these would change a status:
 
 | Statement | Classes | Refereed |
 |---|---|---|
-| Lemma [38](statements/038-set-equations.md): A partition is a solution of a system of set equations | 574 | no |
-| Lemma [33](statements/033-independent-sets-exist.md): Independent sets of a suitable size exist | 347 | no |
-| Lemma [47](statements/047-pairs-of-independent-sets.md): Pairs of independent sets by the size of their intersection | 347 | no |
-| Lemma [29](statements/029-frame-215-determined.md): A 215-partition is determined by one independent set | 332 | no |
-| Proposition [30](statements/030-frame-215-expectation.md): The expected number of suitable sets for frame 215 | 332 | no |
-| Lemma [46](statements/046-frame-215-first-moment.md): The expected number of good sets tends to infinity | 332 | no |
-| Lemma [48](statements/048-frame-215-few-common.md): Two good sets that share few points | 332 | no |
-| Theorem [45](statements/045-frame-215-present.md): Frame 215 is present | 329 | no |
-| Lemma [49](statements/049-frame-215-many-common.md): Two good sets that share many points | 329 | no |
-| Lemma [51](statements/051-type-e-suitable.md): Partitions of frames of type E give suitable sets | 311 | no |
-| Theorem [52](statements/052-type-e.md): Frames of type E: an exponent decides | 311 | no |
-| Lemma [78](statements/078-coinciding-arrows-chain.md): Coinciding absent arrows of two chain configurations | 284 | no |
-| Theorem [77](statements/077-frame-30191-present.md): Frame 30191 is present | 280 | no |
-| Lemma [2](statements/002-poisson-sum.md): A sum of Poisson probabilities | 258 | no |
-| Lemma [65](statements/065-weighted-independent-sets.md): Weighted sums over independent sets | 258 | no |
+| Lemma [38](statements/038-set-equations.md): A partition is a solution of a system of set equations | 574 | yes |
+| Lemma [33](statements/033-independent-sets-exist.md): Independent sets of a suitable size exist | 368 | yes |
+| Lemma [47](statements/047-pairs-of-independent-sets.md): Pairs of independent sets by the size of their intersection | 368 | yes |
+| Lemma [29](statements/029-frame-215-determined.md): A 215-partition is determined by one independent set | 353 | yes |
+| Proposition [30](statements/030-frame-215-expectation.md): The expected number of suitable sets for frame 215 | 353 | yes |
+| Lemma [46](statements/046-frame-215-first-moment.md): The expected number of good sets tends to infinity | 353 | yes |
+| Lemma [48](statements/048-frame-215-few-common.md): Two good sets that share few points | 353 | yes |
+| Theorem [45](statements/045-frame-215-present.md): Frame 215 is present | 350 | yes |
+| Lemma [49](statements/049-frame-215-many-common.md): Two good sets that share many points | 350 | yes |
+| Lemma [51](statements/051-type-e-suitable.md): Partitions of frames of type E give suitable sets | 332 | yes |
+| Theorem [52](statements/052-type-e.md): Frames of type E: an exponent decides | 332 | yes |
+| Lemma [78](statements/078-coinciding-arrows-chain.md): Coinciding absent arrows of two chain configurations | 284 | yes |
+| Theorem [77](statements/077-frame-30191-present.md): Frame 30191 is present | 280 | yes |
+| Lemma [65](statements/065-weighted-independent-sets.md): Weighted sums over independent sets | 279 | yes |
+| Theorem [66](statements/066-cut-off-piece.md): A piece of the class is cut off | 268 | yes |
+| Theorem [71](statements/071-almost-absent.md): Absent at almost all sizes | 268 | yes |
+| Lemma [2](statements/002-poisson-sum.md): A sum of Poisson probabilities | 258 | yes |
 | Lemma [87](statements/087-cycles-of-absent-arrows.md): Clusters on a cycle of absent arrows | 258 | yes |
 | Theorem [88](statements/088-first-moment-criterion.md): A first-moment criterion for any frame | 258 | yes |
 | Lemma [89](statements/089-capped-clusters-on-cycles.md): A cycle of absent arrows with forced clusters hanging on it | 258 | yes |
 | Theorem [90](statements/090-criterion-with-leaves.md): The first-moment criterion with leaves | 258 | yes |
 | Theorem [91](statements/091-chain-with-hosted-point.md): A chain with a hosted point, at the margin of the criterion | 258 | yes |
-| Theorem [1](statements/001-no-kernels.md): Random frames almost surely have no kernel | 254 | no |
-| Theorem [3](statements/003-frames-with-kernel.md): A frame with a kernel is absent | 254 | no |
-| Theorem [7](statements/007-k9-absent.md): The frame K9 (pattern 9) is absent | 254 | no |
-| Theorem [104](statements/104-frame-16119775-present.md): Frame 16119775 is present | 251 | yes |
-| Theorem [76](statements/076-class-feeding-two-clusters.md): A class that would have to feed two clusters | 250 | no |
+| Theorem [1](statements/001-no-kernels.md): Random frames almost surely have no kernel | 254 | yes |
+| Theorem [3](statements/003-frames-with-kernel.md): A frame with a kernel is absent | 254 | yes |
+| Theorem [7](statements/007-k9-absent.md): The frame K9 (pattern 9) is absent | 254 | yes |
 
 ## Chains of reference
 
@@ -167,8 +167,8 @@ The longest chains (each step goes to the cited statement with the deepest chain
 
 ## What this suggests for a review
 
-1. **Lemma 38 and the general absence results** (Theorem 3 with Theorem 1 and Lemma 2; Lemma 9; Theorems 17 and 50 with Lemmas 18 and 19): short and general, under almost all the classes; checking them checks most of the classification by number. None records a check.
-2. **The second moment of frame 215** (Lemmas 29, 30, 33, Theorem 45 with Lemmas 46 to 49) and **Theorem 52** (with Lemma 51): about 300 to 350 classes rest on them alone, through the second-moment and chain theorems built on them. None records a check.
+1. **Lemma 38 and the general absence results** (Theorem 3 with Theorem 1 and Lemma 2; Lemma 9; Theorems 17 and 50 with Lemmas 18 and 19): short and general, under almost all the classes; checking them checks most of the classification by number. Refereed in December 2026 (HISTORY step 90).
+2. **The second moment of frame 215** (Lemmas 29, 30, 33, Theorem 45 with Lemmas 46 to 49) and **Theorem 52** (with Lemma 51): about 300 to 350 classes rest on them alone, through the second-moment and chain theorems built on them. Refereed in December 2026 (HISTORY step 90).
 3. **The first-moment criterion** (Lemmas 65, 87, 89, Theorems 88, 90, 91): 258 classes rest on it alone; refereed by an AI session.
 4. **The chain and mutual-pair second moments** (Theorem 77 with Lemma 78, Theorem 79 with Lemma 80): under most of the newer presence proofs.
 5. **The single-class theorems at the end of long chains** (for example 129, 144, 158): each settles one or a few classes, so a mistake costs few classes, but they are the least checked. Theorems 155 and 158 and Corollary 160 were rewritten as self-contained proofs in December 2026 (HISTORY step 89).

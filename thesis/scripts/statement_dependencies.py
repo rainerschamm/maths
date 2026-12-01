@@ -75,7 +75,7 @@ ROOTS = {
     'chainSourceAbsent (CUTOFF)': [148], 'missedAnchorAndSeed (CUTOFF)': [151],
     'anchors (ANCHOR)': [10], 'seed (SEED)': [39, 41, 42], 'outTree (SEED)': [61, 82], 'secondMoment (MOMENT)': [52],
     'anchoredOutSeed (ANCHORED)': [58], 'chainSeed, chainSeed5, chainSeed15831 (CHAIN)': [59, 82],
-    'determinedChain (MOMENT)': [62, 82], 'anchorSeed (MOMENT)': [64], 'chainWithChoice (MOMENT)': [77, 82],
+    'determinedChain (MOMENT)': [62, 82], 'anchorSeed (MOMENT)': [64, 83], 'chainWithChoice (MOMENT)': [77, 82],
     'mutualPair (MOMENT)': [79, 82], 'chainWithTwoChoices (MOMENT)': [104, 82], 'treeFrame (MOMENT)': [105, 82],
     'mutualPairDoubled (MOMENT)': [115, 82], 'mutualPairBoth (MOMENT)': [117, 82], 'mutualPairTyped (MOMENT)': [118],
     'mutualPairMissed (MOMENT)': [119, 82], 'threeCyclePendant (MOMENT)': [121, 82], 'trianglePendant (MOMENT)': [123, 82],
@@ -198,12 +198,12 @@ HEADER = """# Dependencies of the statements
 - **Edges.** A statement depends on every statement cited in its statement or proof: links to statement files, and phrases such as "Theorem 93", "Lemmas 84 and 113", "Theorems 126 to 129". The introduction before the statement and the remarks are not read. A citation of a statement with a larger number counts only if that statement is a lemma (a lemma introduced for a proof is numbered after it); other forward citations are cross-references. The map **over-approximates**: a statement cited in passing in a proof counts as a dependency.
 - **Roots.** Each rule of `CentralFrames.status` is attached to the statements that justify it (the table below). The transfer rule (a frame that maps onto a smaller absent frame) rests on [Lemma 9](statements/009-transfer-down.md) and on the absence results used for three to five points. The rules applied to the frame without its complete points also use [Corollary 82](statements/082-families-with-complete-points.md).
 - **Counts.** For each rule: the number of six-point classes for which it is the first rule that applies, and the number for which it is the only rule of its side (absence or presence) that applies. A class with a single rule depends on that rule alone; a class with several stays settled if one of them fails.
-- **Checks.** "Refereed" means that the file records a check by a second AI session. Statements 73 to 80 were also checked by a second AI session (README), but their files do not say so. For the other statements up to 86 no check is recorded. **No statement has been reviewed by a person.**
+- **Checks.** "Refereed" means that the file records a check by a second AI session. Statements 73 to 80 were also checked by a second AI session (README), but their files do not say so. The older statements were refereed in a separate pass in December 2026 (HISTORY step 90). **No statement has been reviewed by a person.**
 
 ## Summary
 
 """
-SUMMARY = """- **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and none of their statements records a check.
+SUMMARY = """- **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
 - **By fragility**, the risk lies in the long tail: most present classes and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
 
 """
@@ -212,8 +212,8 @@ TAIL = """
 
 ## What this suggests for a review
 
-1. **Lemma 38 and the general absence results** (Theorem 3 with Theorem 1 and Lemma 2; Lemma 9; Theorems 17 and 50 with Lemmas 18 and 19): short and general, under almost all the classes; checking them checks most of the classification by number. None records a check.
-2. **The second moment of frame 215** (Lemmas 29, 30, 33, Theorem 45 with Lemmas 46 to 49) and **Theorem 52** (with Lemma 51): about 300 to 350 classes rest on them alone, through the second-moment and chain theorems built on them. None records a check.
+1. **Lemma 38 and the general absence results** (Theorem 3 with Theorem 1 and Lemma 2; Lemma 9; Theorems 17 and 50 with Lemmas 18 and 19): short and general, under almost all the classes; checking them checks most of the classification by number. Refereed in December 2026 (HISTORY step 90).
+2. **The second moment of frame 215** (Lemmas 29, 30, 33, Theorem 45 with Lemmas 46 to 49) and **Theorem 52** (with Lemma 51): about 300 to 350 classes rest on them alone, through the second-moment and chain theorems built on them. Refereed in December 2026 (HISTORY step 90).
 3. **The first-moment criterion** (Lemmas 65, 87, 89, Theorems 88, 90, 91): 258 classes rest on it alone; refereed by an AI session.
 4. **The chain and mutual-pair second moments** (Theorem 77 with Lemma 78, Theorem 79 with Lemma 80): under most of the newer presence proofs.
 5. **The single-class theorems at the end of long chains** (for example 129, 144, 158): each settles one or a few classes, so a mistake costs few classes, but they are the least checked. Theorems 155 and 158 and Corollary 160 were rewritten as self-contained proofs in December 2026 (HISTORY step 89).

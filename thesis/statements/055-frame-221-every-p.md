@@ -79,8 +79,10 @@ All ranges but the first add up to $o(1)$.
 |---|---|---|---|---|
 | $0.5$ | $1.27$ | $20$, $40$, $80$ | $18.3$, $43.5$, $95.9$ | $16.4$, $39.9$, $88.8$ |
 | $0.3$ | $1.03$ | $20$, $40$, $80$ | $20.9$, $46.5$, $99.9$ | $14.8$, $33.9$, $74.8$ |
-| $0.1$ | $0.29$ | $20$, $40$, $80$ | $22.2$, $49.2$, $102.6$ | $2.6$, $7.9$, $19.6$ |
+| $0.1$ | $0.28$ | $20$, $40$, $80$ | $22.2$, $49.2$, $102.6$ | $2.6$, $7.9$, $19.6$ |
 | $0.05$ | $-0.25$ | $40$, $80$, $160$ | $49.2$, $103.9$, $214.2$ | $-12.1$, $-20.8$, $-43.1$ |
 | $0.02$ | $-0.99$ | $20$, $40$, $80$ | $23.5$, $49.2$, $103.9$ | $-22.9$, $-41.8$, $-78.1$ |
 
 A simulation at $p=0.75$ (where [Theorem 32](032-frame-221-present.md) does not apply) with $n=40,80,160$ found a mean number of partitions of $0.54$, $0.81$, $0.85$ against the exact $0.49$, $0.90$, $0.87$, which confirms the formula for $q\ne\frac12$. At these sizes $L=\log_4n$ is below $4$, and about half the frames have a partition.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Parts (a) and (b) are correct, at every position of $n$. One table entry was corrected: for $q=0.1$ the smallest $\psi$ is $0.2846$, at the tie $1+\ln\gamma=\Phi_1(\gamma/q)$ ($\gamma\approx0.489$), which the grid of the scan misses.

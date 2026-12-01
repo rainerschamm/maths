@@ -70,3 +70,5 @@ Outside the exceptional events, whose probabilities tend to $0$, this is an $\ma
 | 5495 | 2 of 60 | 13 of 40 | 9 of 25 | 15 of 16 at $n=80$; 10 of 10 at $n=110$ |
 
 Frame 5495 is slower because both small clusters must lie in the cell $\mathrm{Zv}\cap\mathrm{Dv}$, a quarter of the points.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$ after one precision in stage 0: the fixed sets must be chosen before any arrow is looked at, by splitting the indices into $g+2$ fixed ranges and taking $T_0\cup\Pi_J$ and each $\Pi^\Pi_D$ inside its own range (the pools overlap, so choosing one set by index and the next from the remainder would make the second depend on arrows leaving $v$; the factor $g+2$ in $\varepsilon_0$ leaves room for this, and the bias would only favour arrows from $v$). The changes to Theorem 36 are complete and every equation of Lemma 38 holds. `CentralFrames.anchoredOutSeed` tests exactly (G1) and (G2).

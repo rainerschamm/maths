@@ -43,3 +43,5 @@ $$
 A union bound over the $n$ points and $m$ clusters gives the last term. **Q.E.D.**
 
 **Checks against the 3-point case.** For pattern 15, $S=\emptyset$ and (A2) is trivial. For pattern 10, $S=\{y_1\}$: the covering points are $x$ (for $a=1$) and $y_2$ (for $a=0$). Patterns 5, 11 and 13 work the same way. Lemma 10 reproduces exactly the five "present" 3-point frames and none of the others.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$. Precisions: in stage 3 the union bound runs over the points that are not anchors (the arrows from an anchor were revealed in stage 2; the requirements of the anchors are covered by the bullet on required arrows $s\to c$); in the explicit bound for $p\ne\frac12$ the factor $4^r$ becomes $\min(p,q)^{-2r}$ in the last term too, and $c$ depends on $p$; $m$ here counts all points of the frame. `CentralFrames.anchors` tests exactly (A1) and (A2).

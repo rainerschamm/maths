@@ -11,10 +11,12 @@ Theorem 3.34 gives one direction: if $\mathcal F$ maps p-morphically onto $\math
 *Proof.* The frame $\mathcal F$ itself is a counter-model.
 
 - $\mathcal F\models ML^{r}$. By Theorem 3.30, $\mathcal F$ is a p-morphic image of $\mathcal F^{r}$. Validity of modal formulae, including those with the universal modality $\mathbf A$, is preserved under onto p-morphisms. So every formula valid in $\mathcal F^{r}$ is valid in $\mathcal F$.
-- $\mathcal F\models\chi_{\mathcal F_1}$ for every $\mathcal F_1$ in $\Gamma$. $\mathcal F$ has diameter $2$, since every point reaches every other through the central point. So Lemma 3.26 applies: $\mathcal F\nvDash\chi_{\mathcal F_1}$ would mean $\mathcal F_1$ is a p-morphic image of $\mathcal F$, which is excluded.
+- $\mathcal F\models\chi_{\mathcal F_1}$ for every $\mathcal F_1$ in $\Gamma$. $\mathcal F$ is 2-step complete: $s\to x\to t$ for all points $s,t$, including $s=t$ (this, and not the thesis's "diameter 2", is what Lemma 3.26 needs when $\mathbf A$ is read as $\Box\Box$; see [Proposition 95](095-finite-frames-of-mlas.md)). So Lemma 3.26 applies: $\mathcal F\nvDash\chi_{\mathcal F_1}$ would mean $\mathcal F_1$ is a p-morphic image of $\mathcal F$, which is excluded.
 - $\mathcal F\nvDash\chi_{\mathcal F}$. Again by Lemma 3.26, since the identity is an onto p-morphism. **Q.E.D.**
 
 Two facts about p-morphic images of $\mathcal F$ are useful here.
 
 - **They are smaller or isomorphic.** An onto p-morphism between frames of the same size is a bijection, and a bijective p-morphism is an isomorphism (the back condition gives $sRt$ whenever $f(s)Rf(t)$).
 - **They have a central point.** See the remark after [Lemma 9](009-transfer-down.md).
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. The statement is correct; the hypothesis of Lemma 3.26 was restated (2-step completeness) on its suggestion.

@@ -6,7 +6,7 @@ Call a frame $\mathcal F$ with a central point **absent** if $\mathcal F$-partit
 
 **Corollary 12.** Let $\mathcal A$ be the set of formulae $\chi_{\mathcal F}$ with $\mathcal F$ absent. For an absent frame $\mathcal F$, the following are equivalent:
 
-- (a) $\chi_{\mathcal F}$ follows from $ML^{r}$ together with the other members of $\mathcal A$;
+- (a) $\chi_{\mathcal F}$ follows from $ML^{r}$ together with the other members of $\mathcal A$ (the formulae of absent frames not isomorphic to $\mathcal F$);
 - (b) $\mathcal F$ maps p-morphically onto a smaller absent frame.
 
 *Proof.* (b)⇒(a) is Theorem 3.34. For (a)⇒(b), suppose $\mathcal F$ has no smaller absent image. Its only other images are isomorphic to $\mathcal F$, and they give the same formula up to renaming the variables. So no other member of $\mathcal A$ comes from an image of $\mathcal F$, and [Theorem 11](011-independence-of-axioms.md) shows that $\chi_{\mathcal F}$ does not follow from them. **Q.E.D.**
@@ -15,7 +15,7 @@ So the **irredundant candidate axioms** are exactly the absent frames with no sm
 
 | Points | Irredundant absent frames | Status |
 |---|---|---|
-| 2 | $F_2$ ($y$ without loop) | proved ([Theorem 1](001-no-kernels.md)) |
+| 2 | $F_2$ ($y$ without loop) | proved ([Theorem 3](003-frames-with-kernel.md), with [Theorem 1](001-no-kernels.md)) |
 | 3 | pattern 1 ($K_5$), pattern 9 ($K_9$) | proved ([Theorem 5](005-k5-absent.md), [Theorem 7](007-k9-absent.md)) |
 | 4 | the 18 "fast decayers" of [four-point-frames.md](../four-point-frames.md), and frames 93, 107, 311 and 371: 22 in all | the 18 by [Theorem 17](017-sparse-frames.md) (frame 20 also by [Theorem 13](013-frame-20-absent.md)), 93 and 107 by [Theorem 25](025-merged-hosts.md), 311 and 371 by [Theorem 27](027-critical-cycles.md) |
 | 5 | 408 frames (for $p=\tfrac12$) | the frames with status SPARSE, MERGED, CYCLE or CUTOFF in [five-point-frames.md](../five-point-frames.md) |
@@ -28,3 +28,5 @@ This also answers the question left open in [Theorem 5](005-k5-absent.md) and [T
 ## Remarks and checks
 
 **What is still unproved.** [Theorem 11](011-independence-of-axioms.md) and Corollary 12 rest on the thesis's Theorem 3.30, Lemma 3.26 and Theorem 3.34, and on the standard fact that onto p-morphisms preserve validity in the language with $\mathbf A$. They do not depend on any of the new numerics. [Theorem 13](013-frame-20-absent.md) is self-contained.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. The equivalence is correct (it does not depend on $p$; the set $\mathcal A$ and the table do). It recounted the minimal absent frames: 22 at four points and 408 at five, as in the table.

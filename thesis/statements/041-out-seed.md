@@ -23,3 +23,5 @@ In terms of [Lemma 38](038-set-equations.md): $N_t=\emptyset$, $N_c=\{t\}$ for $
 *Stage 5.* Before looking at any arrow, fix a division of the $n$ points into $r+1$ blocks $W_0,\dots,W_r$ of nearly equal size. Put $A=W_0\setminus(T\cup D)$ and $P_{b_i}=W_i\setminus(T\cup D)$. Outside an event of probability $n(r+1)e^{-pn/(8(r+1))}$, every point of $\mathcal G$ has at least $\frac{pn}{2(r+1)}$ successors in every block. Since $|T\cup D|=O(L)$, every point then sends an arrow into $A$ and into every $P_{b_i}$.
 
 *It is a partition.* With $P_t=T$: every point sends an arrow into $T$ (stage 2), as (B1) requires. No point of $T$ sends an arrow into a $P_c$, $c\in\Gamma$ (definition of $D$), and every other point does (stage 4), as (B2) and (B3) require. Every point, including those of $T$, sends an arrow into $A$ and into every $P_{b_i}$ (stage 5); these arrows are all required, because $t\to b_i$ by the definition of $\Gamma$ and the rest by (B3). **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$.

@@ -16,3 +16,5 @@ Let $(P_y)$ be an $\mathcal F$-partition with central cluster $A$, as in the lem
 
 - **Why a condition on the sizes.** A partition in which the central cluster is small, or is a set that some point reaches only through one or two arrows, cannot be divided in this way. In all the second-moment proofs of this collection the non-central clusters have $O(\log n)$ points, or at most $n^{1-\delta}$, so the condition holds. The anchor construction ([Lemma 10](010-anchor-construction.md)) and the seed theorems produce partitions with several large clusters; their hypotheses already allow complete points, which simply become further large clusters.
 - **Oscillating frames.** If $\mathcal F$ is oscillating and its partitions at the good sizes satisfy the condition, then $\mathcal F^{+r}$ is oscillating: at the other sizes it has no partition because $\mathcal F$ has none.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$.

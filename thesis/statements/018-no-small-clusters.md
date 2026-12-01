@@ -46,3 +46,5 @@ In words: a small set $P$ leaves many points that send no arrow into it. In a ra
 **Per point.** Let $\mathcal G\notin E_A$ and let $(A,P_1,\dots,P_m)$ be an $\mathcal F$-partition of $\mathcal G$. If the non-central point $y_j$ has no host, then $|P_j|\ge k_0$.
 
 *Proof.* The second part of the proof above assumes $|P_j|<k_0$ and produces a host for $y_j$. It uses no other hypothesis on $\mathcal F$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$, also in its form for a single point. The event $E_A$ depends only on $m$, $p$ and $n$, not on the frame; Theorems 27 and 50 rely on this.

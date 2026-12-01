@@ -13,3 +13,5 @@ P(E_B)\le n^{mk_0}q^{fk_0^{2}}=q^{\,k_0(fk_0-mL)}.
 $$
 
 Now $fk_0\ge(m+1)\lambda L=\frac{2m+1}{2}L=mL+\frac L2$. Hence $P(E_B)\le q^{k_0L/2}=n^{-k_0/2}$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every $p$ and for all $n$, not only large $n$.

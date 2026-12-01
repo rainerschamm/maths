@@ -19,3 +19,5 @@ where the $w_i$ are hypergeometric probabilities. Write $m=\rho-i$, so $q^{-i}=q
 - If $m=0$, the term is $1/E[X]$.
 
 So $E[X^{2}]/E[X]^{2}\to1$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$, for large $n$.

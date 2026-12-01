@@ -83,3 +83,5 @@ $$
 $$
 
 Steps 3 and 4 together prove the lemma. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct: the formula for $\Lambda$ (no triple counting, since $C'$ is disjoint from $S'$), the ten same-direction and six mixed pairs of failures, and the constants $120/L$ and $e^{121L}$.

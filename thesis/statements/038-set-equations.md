@@ -12,7 +12,7 @@ $$
 Z(P_t)=\bigcup_{c\in N_t}P_c\qquad\text{for every point }t\text{ of }\mathcal F. \tag{1}
 $$
 
-*Proof.* By Definition 3.31 of the thesis, the cover is a partition iff for all points $c,t$ of $\mathcal F$: if $c\to t$, every point of $P_c$ sends an arrow into $P_t$; if $c\not\to t$, no point of $P_c$ does. In other words, $P_c\cap Z(P_t)=\emptyset$ when $c\to t$ and $P_c\subseteq Z(P_t)$ when $c\not\to t$. Since the $P_c$ cover $\mathcal G$, this says exactly that $Z(P_t)$ is the union of the $P_c$ with $c\in N_t$. **Q.E.D.**
+*Proof.* By Definition 3.31 of the thesis (read with an *onto* p-morphism, as in the [notation](README.md): every part non-empty), the cover is a partition iff for all points $c,t$ of $\mathcal F$: if $c\to t$, every point of $P_c$ sends an arrow into $P_t$; if $c\not\to t$, no point of $P_c$ does. In other words, $P_c\cap Z(P_t)=\emptyset$ when $c\to t$ and $P_c\subseteq Z(P_t)$ when $c\not\to t$. Since the $P_c$ are disjoint and cover $\mathcal G$, this says exactly that $Z(P_t)$ is the union of the $P_c$ with $c\in N_t$. **Q.E.D.**
 
 **Reading a frame with Lemma 38.** In a random frame a set $P$ of $k$ points typically has $|Z(P)|\approx n\,q^{k}$. So the sizes in (1) are tied together, and four ranges of $k$ behave differently:
 
@@ -26,3 +26,5 @@ $$
 A frame is easy to realise when (1) can be solved with sizes from this table, each set having its typical size. The third row is the delicate one: it requires $k$ to be right up to a bounded error, which can be arranged only for a set whose size we choose, not for a set that is itself defined as some $Z(\cdot)$. Such a chosen set is a *seed*.
 
 Examples: for frame 221, $N_{y_3}=\{y_2,y_3\}$, $N_{y_2}=\{y_1\}$, $N_{y_1}=\emptyset$. So $P_3$ is independent with $Z(P_3)\setminus P_3=P_2$, $Z(P_2)=P_1$ and $Z(P_1)=\emptyset$: take $P_3$ in the third row with $a<1$, then $P_2$ is in the second row and $P_1$ in the fourth. For frame 215, $N_{y_1}=\{y_2\}$, $N_{y_3}=\{y_2,y_3\}$, $N_{y_2}=\emptyset$: the same set $P_2$ has to be $Z(P_1)$ and $Z(P_3)\setminus P_3$, and be in the fourth row. No choice of typical sizes does that, which is why frame 215 is hard.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. It found both directions correct (disjointness is needed for the converse, now said in the proof), and confirmed the lemma by brute force on 340,032 pairs of an onto map and random frames. The central point plays no role: the lemma holds for any finite frame.

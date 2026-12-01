@@ -28,3 +28,5 @@ So the cluster of $y_3$ determines the whole partition, with no freedom left. Th
 | 256 | $1.000$ | $21.6$ | $21.5$ |
 
 Here the first-moment sum tells the truth: it counts partitions, they are not bunched, and they exist.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct.

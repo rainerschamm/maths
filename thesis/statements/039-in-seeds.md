@@ -38,3 +38,5 @@ Otherwise let $s_1$ be the seed without a loop. Fix the other seeds $S_2,\dots,S
 - Let $B^{*}$ be the number of independent $k_1$-subsets for which the construction of [Lemma 40](040-in-seeds-construction.md) fails. By [Lemma 40](040-in-seeds-construction.md), $E[B^{*}]\le\varepsilon_nE[I^{*}]$, so $P(B^{*}\ge\frac12E[I^{*}])\le2\varepsilon_n$.
 
 Outside these two events $I^{*}>B^{*}$, so the construction succeeds for some $S_1$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct with Lemma 40 for every $p$, and for $q>1/e$ when the class of the seed without a loop is missed by a bulk point (hypothesis (A5), which the classifier does not test, rightly for $p=\frac12$). The use of Lemma 33 with $U=O(L)$ is valid, and the super-polynomially many seeds are handled by an expectation and Markov's inequality, not a union bound. `CentralFrames.seed` tests exactly the hypotheses of Theorems 39, 41, 42 and 44.

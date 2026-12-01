@@ -23,3 +23,5 @@ As in [Lemma 29](029-frame-215-determined.md), call an independent set $S$ **sui
 *Proof.* As [Lemma 29](029-frame-215-determined.md) (1). The points of the clusters $A$, $P_t$ and $P_{b_i}$ send an arrow into $P_s$, those of $P_c$ and $P_s$ do not; every point sends an arrow into $P_c$; no point of $P_c$ sends an arrow into $P_t$; and every point outside $P_c$ sends one into $P_t$. **Q.E.D.**
 
 So $P(\text{partition})\le E[Y_n]$ for every frame of type E, with $E[Y_n]$ given by [Proposition 30](030-frame-215-expectation.md) (whose proof does not use $q=\tfrac12$).
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct.

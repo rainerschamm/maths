@@ -12,3 +12,5 @@ For two $k$-sets $S,S'$ with $|S\cap S'|=i$, both are independent with probabili
 - (b) with $m=k-i$ and $1\le m<L/2$: $\ \binom nkq^{k^{2}}\cdot h_i\,q^{-i^{2}}\le\big(9L^{3}q^{-m}/n\big)^{m}$.
 
 *Proof.* As in [Lemma 33](033-independent-sets-exist.md). For (a): $h_i\le\binom ki\big(\frac k{n-k}\big)^{i}\le(2k^{2}/n)^{i}$ and $q^{-i^{2}}\le(\sqrt n)^{i}$. For (b): the left-hand side equals $\binom km\binom{n-k}{m}q^{m(2k-m)}\le(k\,n\,q^{2k}q^{-m})^{m}=(kU^{2}q^{-m}/n)^{m}$, and $kU^{2}\le9L^{3}$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct.

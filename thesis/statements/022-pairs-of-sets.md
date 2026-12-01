@@ -23,3 +23,5 @@ For type 2, a fixed pair with sizes $k_1,k_2$ has the properties with probabilit
 Type 3 is [Theorem 23](023-nested-kernels.md). **Q.E.D.**
 
 In the language of frames: type 1 is "what the $K_5$ proof really shows", type 2 is the same for $K_9$, and type 3 is new.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$ (types 1, 2 and 3; the extra terms of type 1 and the terms $a=0$ of type 2 are covered by the proofs of Theorems 5 and 7).

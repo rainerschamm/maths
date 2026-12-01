@@ -4,7 +4,7 @@
 
 [Theorem 69](069-isolated-pair.md) treats two clusters without arrows between them whose common set of exceptions is cut off from them twice; each point of that set then costs a power of $n$. Here the set of exceptions is cut off only once, so it can have about $\log_{1/q}L$ points. But it has to be independent and to receive an arrow from every point of the pair, and that costs a power of $L$, which is enough because the pair alone already has probability $O(1/L)$ ([Theorem 7](007-k9-absent.md)).
 
-**Theorem 75.** Let $\mathcal F$ have non-central points $r,q',t$ such that
+**Theorem 75.** Let $\mathcal F$ have distinct non-central points $r,q',t$ such that
 
 - there are no arrows between $r$ and $q'$, in either direction;
 - $N_r\subseteq\{q',t\}$ and $N_{q'}\subseteq\{r,t\}$;
@@ -103,3 +103,5 @@ $$
 - **Which frames.** `CentralFrames.cutOff` returns 6 for this theorem. Among the frames with at most five points it applies to 15799 and to two frames that are absent already by the sparse-frame theorem (6121 and 15783); it applies to no frame that is proved present (a unit test).
 - **Compared with Theorem 69.** There both $r$ and $q'$ must be without a host, because the proof needs the clusters to be large. Here nothing of the kind is assumed: the sum is over all sizes.
 - **Why the exception set must be independent.** If $t$ had a loop, the factor $q^{j^{2}}$ would be missing, $T$ could have about $L$ points, and the weight would be exponentially large. That is the situation of frames 40699 and 46973, which are present ([Theorem 79](079-mutual-pair-frames-present.md)).
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every $p$, at every $n$; the proof gives $O(L^{-1-2\eta})$, slightly more than stated.

@@ -30,3 +30,5 @@ $$
 Put $m=j-i\in[1,j-1]$ and $h(m)=i-e_i=j-m-\dfrac{j\,q^{m}}{(1-q^{j})^{2}}$. The function $h$ is concave in $m$, so on $[1,j-1]$ it is at least $\min(h(1),h(j-1))$. By (K1), $h(1)\ge\frac12$; by (K2), $h(j-1)\ge\frac12$. Hence $w_ig_i^{\,r}\le A\,n^{-1/2}$.
 
 By Chebyshev's inequality, $P(X=0)\le E[X^{2}]/E[X]^{2}-1\le(j-1)A\,n^{-1/2}+(4j)^{j}n^{-j/4}$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$, for large $n$; it holds for $N\ge cn$ with any constant $c>0$, which Theorems 58 and 61 use.

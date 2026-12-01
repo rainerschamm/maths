@@ -2,7 +2,7 @@
 
 *Formerly Theorem N of remaining-frames.md. Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 70.** Let $p=\tfrac12$. Let $\mathcal F$ have non-central points $s,c,y$ such that
+**Theorem 70.** Let $p=\tfrac12$. Let $\mathcal F$ have distinct non-central points $s,c,y$ such that
 
 - $s$ has no loop and $N_s=\{s,c\}$;
 - $N_c=\{y\}$;
@@ -60,3 +60,5 @@ Together $E[N]\le\frac{9}{2\pi L}(1+o(1))<\frac3L$. **Q.E.D.**
 **Numerical check** (`scripts/critical_frames_expected.py`, the exact sum for frame 15739): the largest value of $L\cdot E[N]$ over a period of $L$ is $0.16$, $0.17$, $0.19$, $0.20$, $0.21$, $0.21$ at $L\approx20,40,\dots,640$. So $E[N]\approx0.2/\log_2n$, within the bound $3/L$.
 
 **Why.** $Y=Z(C)$ is a forced set, and the cut makes every one of its points cost a factor $1/n$. So $Y$ is a single point, and then $S$, $C$ and that point are tied together in the way of $K_9$: the count is of order $1$ at the level of powers of $n$, and a factor $1/\log n$ is left from the two cluster sizes having to match. Like $K_5$ and $K_9$, these frames are absent, but only just.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for $p=\frac12$, with probability at most $\frac9{2\pi L}(1+o(1))$ at every $n$. Precisions: the bound $P(X=c)\le(1+o(1))U^ce^{-U}/c!$ needs $c=o(n/L^3)$; for $c>\sqrt n$ use $P(X=c)\le U^c/c!$. The terms with $y\ge3$ are at most $U_k^{y-1}n2^{-(y-1)c}$, which is $n^{-1+o(1)}$ for $y=3$. The displayed $E[N]$ is an upper bound ($\le$). The lattice sum $\sum\mu_ce^{-\mu_c}$ is at most $1.4427$ at every position, against the $3$ used.

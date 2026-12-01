@@ -28,3 +28,5 @@ Without $y_1$ this is frame 319 ([Theorem 41](041-out-seed.md)): $T$ receives an
 
 - The same proof gives any frame with loops everywhere whose absent arrows form a tree directed away from a root: each point is missed by at most one other. Stage 5 is then repeated down the tree, with [Lemma 60](060-covering-by-subset.md) at every point that itself misses others. Only the five-point case is claimed here.
 - This theorem was not simulated. The construction needs $|T|$, $|R|$, $|P_1|$ and $|P_2|$ all near $\log_{1/q}n$ with $T$ and $R$ thinner than typical, and at sizes where an exhaustive search is possible such sets do not exist yet. The constants in the proof are large ($K>e^{34}$ for $p=\tfrac12$).
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$. Precisions: $\Pi_J\setminus R$ has slightly fewer than $n/4$ points, so Lemma 37 is used for $N\ge cn$; $E|D|\ge(1-o(1))(2K+4)L$, still enough; Lemma 60 needs $d\le L^2$, which holds since $|D|=O(L)$; $\rho$ denotes two things.

@@ -30,3 +30,5 @@ This is case 1. The probability of a partition is $O((\log n)^{3}/n)$. The numer
 This is case 3. The probability of a partition is $O(1/\sqrt{\log n})$.
 
 In both frames $y_1$ is the host, and it ends up in $R$ with the central point: that is the merging. The cluster that the host has no arrow into ($y_2$ in frame 93, $y_3$ in frame 107) becomes $T$, the set on which no domination from outside is required.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$; `CentralFrames.merged` tests exactly the three cases. (That $\chi_{\mathcal F}\in ML^{as}\setminus ML^{r}$ uses Theorem 3.30 of the thesis.)

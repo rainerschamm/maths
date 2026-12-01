@@ -26,3 +26,5 @@ Frame 319 has the arrows $y_1\to y_1,y_2,y_3$, $y_2\to y_1,y_2,y_3$ and $y_3\to 
 | 32 | 300 | 5 | $74.0\%$ |
 | 48 | 200 | 5 | $100\%$ |
 | 64 | 100 | 5 | $100\%$ |
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct.

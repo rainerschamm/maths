@@ -33,3 +33,5 @@ for large $n$ (because $k=L-\log_{1/q}U$ and $1\le U\le L$).
   | $\sigma$ | $0.42$ | $0.47$ | $0.97$ | $0.68$ | $0.9998$ | $0.9997$ |
 
   $\sigma$ tends to $1$ slowly when $U/L$ is close to $\theta_1$, because $|C|$ then has to stay below $L-\log_{1/q}L$ and its fluctuations are of order $\sqrt L$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for $q>1/e$.

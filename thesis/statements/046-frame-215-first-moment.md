@@ -25,3 +25,5 @@ Each bracket is a concave function, so on the given intervals it is smallest at 
 For the last claim, $\binom nkq^{k^{2}}\le U^{k}/k!\le e^{U}\le e^{3L}\le n^{4.4}$, so $\sigma=E[W]/\binom nkq^{k^2}\ge n^{-5}$. **Q.E.D.**
 
 The intervals for $\gamma$ and $\beta$ are forced by the fact that $nq^{k}$ can only take values that differ by factors of $2$. The best values would be $\gamma=2$, $\beta=\frac12$, where $\Phi=\ln2$; the proof needs $\Phi>0$ at the worst position.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct: each inequality was checked, and $E[W]\ge L^{-8}e^{0.49L}$ numerically at every $L$ from 20 to 1000.

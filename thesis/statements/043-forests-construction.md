@@ -30,3 +30,5 @@ The frame $\mathcal F$, the notions of child, leaf, seed and inner class, the co
 - *A leaf, or a root without children, or $x$.* Arrows are required from every point: step 3.
 
 By (C1) and (C2) these are all the requirements. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct (Lemma 33 is used with $|V_i|\approx n/(b+1)$ in place of $n$; only constants change).

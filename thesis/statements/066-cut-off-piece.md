@@ -2,7 +2,7 @@
 
 *Formerly Theorem L1 of absent-frames.md. Range of $p$: p = 1/2. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 66.** Let $p=\tfrac12$. Let $\mathcal F$ have non-central points $s,c,t$ such that
+**Theorem 66.** Let $p=\tfrac12$. Let $\mathcal F$ have distinct non-central points $s,c,t$ such that
 
 - $s$ has no loop and $N_s=\{s,c,t\}$;
 - $c$ has no host;
@@ -45,3 +45,5 @@ So $E[N]\to0$, and with $P(E_A)\to0$ the theorem follows. **Q.E.D.**
 ("14" stands for $y_1\to y_4$.) In every row $t$ is the point with a host, $y_1$ is that host, and $c$ has no host because the only point with no arrow to $c$ besides possibly $c$ itself is $t$, which misses other points as well.
 
 **Why the cut matters.** The class $Z(S)\setminus S$ is a random set of about $U$ points. For it to split into a part $C$ of at least $0.9L$ points and a part $T$ that sends nothing into $C$, each point of $T$ has to avoid $0.9L$ given points, which has probability $n^{-0.9}$, and there are only about $L$ candidates for it.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for $p=\frac12$; the bound holds at every $n$. Precisions: the proof computes with $\lambda=\frac9{10}$, i.e. at least four non-central points; for three ($\lambda=\frac78$) the three parts have exponents $-0.875$, $-0.653$, $-0.75$, so the theorem holds there too; for more points one runs the proof with $\lceil0.9L\rceil$ in place of $k_0$, since $k_0$ is used only as a lower bound on cluster sizes. In the case $t\ge3$, the bound $\sum_{u\ge3}X^u2^{-u(X-u)}\le CX^32^{-3X}$ uses the convexity of the exponent in $u$ and a factor $2$ ($t$ and $X-t$ give the same $u$). `CentralFrames.cutOff` (value 1) tests exactly these hypotheses; an independent implementation agreed on all classes with up to six points.

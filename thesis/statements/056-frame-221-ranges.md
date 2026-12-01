@@ -7,3 +7,5 @@
 *Proof.* By [Theorem 55](055-frame-221-every-p.md), with its exponent $\psi$ and the number $\gamma_+\approx5.357$ defined there. For $q>1/(e\gamma_+)$ every $\Lambda_n$ has a point in a closed subinterval of $(\frac1e,\gamma_+)$ that depends only on $q$, so $\psi\ge\delta$ throughout. For smaller $q$ there are positions where $\Lambda_n$ has no point in $[\frac1e,\gamma_+]$, so $\psi<0$; and positions where it contains $2$, so $\psi=2\ln2$. **Q.E.D.**
 
 Unlike type E, frame 221 is never absent: the best position always has exponent $2\ln2$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct: present for $q>1/(e\gamma_+)=0.068677$ ($\gamma_+=5.35669$).

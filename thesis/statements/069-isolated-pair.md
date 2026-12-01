@@ -2,7 +2,7 @@
 
 *Formerly Theorem M of remaining-frames.md. Range of $p$: every p. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Theorem 69.** Let $\mathcal F$ have non-central points $r,q',t$ such that
+**Theorem 69.** Let $\mathcal F$ have distinct non-central points $r,q',t$ such that
 
 - $r$ and $q'$ have loops, no arrows between them in either direction, and no hosts;
 - $N_r\subseteq\{q',t\}$ and $N_{q'}\subseteq\{r,t\}$;
@@ -26,3 +26,5 @@ Since $(1-q^{k})^{-1}\le1/p$, the sum over $t\ge1$ of $\binom at(q^{2k_0}/p^{2})
 | 38845 | 12 23 34 42 43 | $y_3,y_4$ | $y_2$ | $t\to r$, $q'\to t$ |
 
 Two clusters with loops and no arrows between them are the situation of $K_9$, which is absent with probability about $1/\log n$. Here the two clusters also have to agree on a non-empty set of exceptions that is cut off from them twice, and each point of that set costs a factor $n^{-0.8}$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every $p$ and every number of points, at every $n$.

@@ -8,7 +8,7 @@ The five frames are treated in three groups. In each, one independent set $S$ de
 
 ### Frames 16253, 30203 and 30653
 
-In all three, $y_4=s$ has no loop and $c$ is the only other point with no arrow to $s$; so $S=P_s$ is independent and $C=P_c=Z(S)\setminus S$. The remaining clusters are determined by $S$ as well:
+In all three, $y_4=s$ has no loop and $c$ is the only other point with no arrow to $s$; so $S=P_s$ is independent and $C=P_c=Z(S)\setminus S$. The remaining clusters are chosen as follows:
 
 | Frame | absent arrows | $c$ | the other clusters | prescribed $\mu=nq^{|C|}$ |
 |---|---|---|---|---|
@@ -119,3 +119,5 @@ $$
 So $q^{-\Lambda}\le n^{\varepsilon a}L^{24a}$, and the pairs with overlaps summing to $a\ge1$ contribute $o(\sigma^{2})$. The requirements dropped for the points inside the configurations cost a factor $1+o(1)$, because $y$ was chosen with $2^{-y}\le L^{-2}$. The other ranges of $i$ are as in [Theorem 62](062-frames-30639-16239-present.md), with $3(4mL^{2})^{m}$ in place of $3(4m)^{m}$ (a point of $T$ in $S'\setminus S$ can also gain $2^{y}$ from the arrows inside $T$). **Q.E.D.**
 
 **Simulation** (`scripts/chain_frames_sim.py 15831`): a partition in 3 of 200 frames at $n=40$, 8 of 120 at $n=80$, 8 of 60 at $n=160$, 2 of 24 at $n=320$. The exact expected number at these sizes is between $0.07$ and $0.15$, in agreement; it exceeds $1$ only from about $n=3000$.
+
+- Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for $p=\frac12$; the changes to Theorem 55 are complete for 16253, 30203, 30653 and 30139 (the sizes exist at every position of $n$). For 15831 the second moment here is a sketch; the full proof is [Theorem 125](125-frame-15831-second-moment.md). Precisions: the clusters $P_2$ in 30203 and $P_3$ in 16253 are the largest choice, not forced (a point that receives no arrow from $C$, resp. $S$, may also go into $A$); this is harmless, since $W$ counts the sets $S$. A point of $C$ (resp. $S$) sends an arrow into $A$ as soon as it has a successor outside $S\cup C\cup P_1$, because such a successor is by definition not in $P_2$ (resp. $P_3$); the phrase "new arrows" does not apply to these points. `CentralFrames.chainSeed`, `chainSeed5` and `chainSeed15831` test exactly the hypotheses.

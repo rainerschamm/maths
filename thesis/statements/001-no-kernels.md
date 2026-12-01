@@ -74,6 +74,8 @@ $$
 | $10^{3}$ | 0.173 | 0.285 | 0.589 |
 | $10^{6}$ | 0.0996 | 0.164 | 0.417 |
 | $10^{9}$ | 0.0555 | 0.0915 | 0.340 |
-| $10^{12}$ | 0.0386 | 0.0636 | 0.295 |
+| $10^{12}$ | 0.0387 | 0.0636 | 0.295 |
 
-The condition $4L\leq\sqrt n$ holds from about $n=2\times10^{4}$ for $p=\tfrac12$. The list of patterns with a kernel agrees with a brute-force search for p-morphisms onto $F_2$, and for $n=4$ it was checked over all $65{,}536$ frames that every frame with a partition of one of the eight types has an $F_2$-partition.
+The condition $4L\leq\sqrt n$ holds from $n=1898$ on for $p=\tfrac12$ (the first row of the table is below this; it is computed, not derived). The list of patterns with a kernel agrees with a brute-force search for p-morphisms onto $F_2$, and for $n=4$ it was checked over all $65{,}536$ frames that every frame with a partition of one of the eight types has an $F_2$-partition.
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. It checked every inequality of this proof and of Lemma 2 and found no gap (every fixed $p$); it corrected two numbers in the remarks (the threshold $n=1898$, and $0.0387$ in the table).

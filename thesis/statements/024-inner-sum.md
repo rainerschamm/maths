@@ -72,3 +72,5 @@ $$
 $$
 
 for $k\ge k_*$. With (1), $D(k,u)\le e^{-k\varphi(\rho)}B(u)\le e^{-k\varphi(\rho)/2}\le e^{-\delta k/2}$. **Q.E.D.**
+
+- Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct; the constants at $p=\frac12$ ($\delta\approx0.193$, $C_1\approx6.7$) were recomputed. (The symbol $a_w$ here is not the $a_k$ of the notation table.)
