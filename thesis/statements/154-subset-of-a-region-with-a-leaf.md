@@ -38,9 +38,9 @@ $$
   $$
   \alpha\beta\ge\frac{\nu^{x}e^{-2\nu}}{8\,x!}\ge\frac1{8e\sqrt x}\exp\big(x\,\Phi(\theta)\big),\qquad\Phi(\theta)=1+\ln\theta-2\theta .
   $$
-  $\Phi$ is concave, $\Phi(\frac1{2\sqrt2})=-0.74683$ and $\Phi(\frac1{\sqrt2})=-0.76078$, so $\Phi(\theta)\ge-0.76078$; and $x\le L+2\log_2L+1$. (This is the function $\Phi_2$ of [Lemma 46](046-frame-215-first-moment.md).)
+  $\Phi$ is concave, $\Phi(\frac1{2\sqrt2})=-0.74683$ and $\Phi(\frac1{\sqrt2})=-0.760787$, so $\Phi(\theta)\ge-0.76079$; and $x\le L+2\log_2L+1$. (This is the function $\Phi_2$ of [Lemma 46](046-frame-215-first-moment.md).)
 
-So $\binom mv\alpha\beta\ge L^{-C_1}\exp\big((0.86229-0.76078)L\big)\ge L^{-C_1}e^{0.1015L}$, and by (1) $E[N]\ge\frac12L^{-C_1}e^{0.1015L}$.
+So $\binom mv\alpha\beta\ge L^{-C_1}\exp\big((0.86228-0.76079)L\big)\ge L^{-C_1}e^{0.1014L}$, and by (1) $E[N]\ge\frac12L^{-C_1}e^{0.1014L}$.
 
 **Step 2: $E[N^{2}]\le(1+o(1))E[N]^{2}$.** Group the ordered pairs $(V,V')$ by $i=|V'\setminus V|$; there are $\binom mv\binom vi\binom{m-v}i$ of them for each $i$. Let $w_i=\binom vi\binom{m-v}i/\binom mv$ (hypergeometric probabilities, $\sum_iw_i=1$) and $P_i$ the largest value of $P(H_V\wedge H_{V'})$ over the pairs with $|V'\setminus V|=i$. By (1),
 
@@ -49,7 +49,7 @@ $$
 $$
 
 - *$i=0$*: $w_0P_0/(\alpha\beta)^{2}\le1/\big(\binom mv\alpha\beta\big)$.
-- *$1\le i<i_0:=\lceil3\log_2L\rceil$*: $P_i\le P(H_V)\le\alpha\beta$, so the term is at most $\binom vi\binom{m-v}i/\big(\binom mv\alpha\beta\big)\le(2L)^{2i}/\big(\binom mv\alpha\beta\big)$. These terms add up to at most $i_0(2L)^{2i_0}L^{C_1}e^{-0.1015L}=e^{O(\log^{2}L)-0.1015L}\to0$.
+- *$1\le i<i_0:=\lceil3\log_2L\rceil$*: $P_i\le P(H_V)\le\alpha\beta$, so the term is at most $\binom vi\binom{m-v}i/\big(\binom mv\alpha\beta\big)\le(2L)^{2i}/\big(\binom mv\alpha\beta\big)$. These terms add up to at most $i_0(2L)^{2i_0}L^{C_1}e^{-0.1014L}=e^{O(\log^{2}L)-0.1014L}\to0$.
 - *$i\ge i_0$*: drop (C) for both sets. (A) and (A$'$) concern the arrows into $V\cup V'\subseteq D$, (B) and (B$'$) the arrows from $V\cup V'$ to $O$; so $P(H_V\wedge H_{V'})\le P(A\wedge A')\,P(B\wedge B')$. Write $g=2^{-i}$ and $\lambda=\nu g\le L\cdot L^{-3}=L^{-2}$.
 
   *The covering part.* A point misses $V$ with probability $p_v$, $V'$ with probability $p_v$, and both with probability $2^{-|V\cup V'|}=p_vg$. So
@@ -66,7 +66,7 @@ $$
   $$
   So $P_i/(\alpha\beta)^{2}\le1+C_3L^{-2}$ for $i\ge i_0$, and these terms add up to at most $1+C_3L^{-2}$.
 
-Altogether $E[N^{2}]/E[N]^{2}\le(1-\delta)^{-2}\big(1+C_3L^{-2}+e^{O(\log^{2}L)-0.1015L}\big)=1+O(L^{-2})$. By Chebyshev's inequality $P(N=0)\le E[N^{2}]/E[N]^{2}-1=:\varepsilon_n\to0$; no bound used anything about the sets beyond $|D|=m\in[1.42L,2L]$, $|T|\le2L$, $|O|\in[n-6L,n]$ and (i), (ii). **Q.E.D.**
+Altogether $E[N^{2}]/E[N]^{2}\le(1-\delta)^{-2}\big(1+C_3L^{-2}+e^{O(\log^{2}L)-0.1014L}\big)=1+O(L^{-2})$. By Chebyshev's inequality $P(N=0)\le E[N^{2}]/E[N]^{2}-1=:\varepsilon_n\to0$; no bound used anything about the sets beyond $|D|=m\in[1.42L,2L]$, $|T|\le2L$, $|O|\in[n-6L,n]$ and (i), (ii). **Q.E.D.**
 
 ## Remarks and checks
 
@@ -76,5 +76,6 @@ Altogether $E[N^{2}]/E[N]^{2}\le(1-\delta)^{-2}\big(1+C_3L^{-2}+e^{O(\log^{2}L)-
 - **The exact ratio.** `scripts/thm155_two_stage.py cheb` evaluates $\sum_iw_i\min\big(P(A\wedge A')P(B\wedge B')/(\alpha\beta)^{2},\,1/(\alpha\beta)\big)/(1-\delta)^{2}$ exactly (the leaf part summed over $a$), with the sizes of Theorem 155 ($m=\lceil1.42L\rceil$). Smallest and largest value over four positions of $n$ per period: $L_0=64$: $1.32$, $41.9$; $L_0=128$: $1.00009$, $1.0055$; $L_0=256$: $1.00002$, $1.00003$; $L_0=512$: both below $1.00001$ (output `two-stage-cheb.txt`). At the eight positions $L=64,64.25,\dots,128.75$ checked one by one, the value exceeds $1+1/E[N]$ (with the lower bound (1) for $E[N]$) by less than $0.009$, and by less than $1.3\cdot10^{-4}$ at the four positions with $L\ge128$ (`cheb-vs-EN.txt`): the pairs $V\ne V'$ contribute almost exactly $E[N]^{2}$ already at moderate $L$, and the bound is governed by $E[N]$ itself (the crude bound for $1\le i<i_0$ in the proof takes effect only for much larger $L$). $E[N]\ge1$ at all sizes from $L\approx112.5$ on and $E[N]\ge20$ from $L\approx144.8$ on (see Theorem 155).
 - **Use elsewhere.** The lemma needs only the independence structure (i), (ii) and the sizes. It applies whenever a configuration that is determined by one of its sets leaves a region $D$ of at least $1.42L$ fresh points (fresh: no arrow ending in $D$ or in the outside points has been looked at, except from a small set $T$), and the cluster to be chosen inside $D$ must be reached by all but $T$ and have a leaf. The constant $1.42$ can be lowered to about $1.34$ at the price of a smaller exponent.
 
-- **Precisions from the check.** The threshold for stage 2 is $h(s)>0.76078$ from $s\approx1.341$ on (not $1.36$; corrected above). The bound $\varepsilon_n$ of the statement is the uniform one, $\varepsilon_n=(1-\delta)^{-2}\big(1+C_3L^{-2}+e^{O(\log^2L)-0.1015L}\big)-1$, which depends only on $L$, not on $m$, $|T|$, $|O|$. In the remark on $\lambda(\kappa-1)^2$ the letter $\kappa$ means $x/\nu$, not a core. The written bound for the pairs with $1\le i<3\log_2L$ takes effect only for $L$ in the thousands; the statement is asymptotic.
+- **Precisions from the check.** The threshold for stage 2 is $h(s)>0.76079$ from $s\approx1.341$ on (not $1.36$; corrected above). The bound $\varepsilon_n$ of the statement is the uniform one, $\varepsilon_n=(1-\delta)^{-2}\big(1+C_3L^{-2}+e^{O(\log^2L)-0.1014L}\big)-1$, which depends only on $L$, not on $m$, $|T|$, $|O|$. In the remark on $\lambda(\kappa-1)^2$ the letter $\kappa$ means $x/\nu$, not a core. The written bound for the pairs with $1\le i<3\log_2L$ takes effect only for $L$ in the thousands; the statement is asymptotic.
 - Checked by a second AI session, not reviewed by a person. It found no error: it checked the hypergeometric weights, the independence of the requirements (A), (B) on arrows into $D$ and into $O$, the covering ratio, the multinomial bound for the leaves, the small-overlap pairs, the conditioning (the arrows from $T$ into $O$ enter only per point and only lower the probabilities used) and the uniformity in the core.
+- *Corrected in December 2026* (found by the referee of the self-contained Theorem 155): $\Phi(1/\sqrt2)=-0.760787$, so the bound is $-0.76079$, not $-0.76078$, and the exponent of $E[N]$ is $0.86228-0.76079=0.10149$, stated now as $0.1014$ (before $0.1015$). Nothing else changes.
