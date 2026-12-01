@@ -1943,6 +1943,8 @@ public class CentralFrames {
     else if (chainSourcePresent(e)) st = Status.CHAIN;   // Theorem 149
     else if (anchorSetInSeedClass(e)) st = Status.ANCHORED;   // Theorem 150
     else if (seedTwoPartsTwoLeaves(e)) st = Status.CHAIN;   // Theorem 153
+    else if (pairRegionLeaf(e)) st = Status.MOMENT;   // Theorem 155
+    else if (seedClassSharedLeaf(e)) st = Status.CHAIN;   // Theorem 158
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e)) || cutOffReachedByAnchor(e)) st = Status.OSCILLATING;   // ... Theorem 147   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
@@ -2531,6 +2533,34 @@ public class CentralFrames {
     do {
       int s = p[0], c1 = p[1], c2 = p[2], l1 = p[3], l2 = p[4];
       if (absentExactly(e, new int[][] {{s, s}, {c1, s}, {c2, s}, {c1, l1}, {c2, l2}})) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 155: six points whose non-central points can be labelled r, q, t, w, u so that the absent arrows among them
+   * are exactly r -> q, q -> r, t -> q, t -> w, w -> u (class 20904703: frame 40699 with a leaf below its last cluster).
+   */
+  static boolean pairRegionLeaf(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int r = p[0], q = p[1], t = p[2], w = p[3], u = p[4];
+      if (absentExactly(e, new int[][] {{r, q}, {q, r}, {t, q}, {t, w}, {w, u}})) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 158: six points whose non-central points can be labelled s, c, t, b, v so that the absent arrows among them
+   * are exactly s -> s, c -> s, c -> t, b -> t, b -> v (class 16121695).
+   */
+  static boolean seedClassSharedLeaf(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int s = p[0], c = p[1], t = p[2], b = p[3], v = p[4];
+      if (absentExactly(e, new int[][] {{s, s}, {c, s}, {c, t}, {b, t}, {b, v}})) return true;
     } while (nextPermutation(p));
     return false;
   }

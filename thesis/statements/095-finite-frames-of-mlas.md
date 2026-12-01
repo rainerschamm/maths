@@ -35,6 +35,6 @@ Let $\mathcal F$ be absent. By (i), $P_n(\chi_{\mathcal F})\ge1-P(\mathcal G_n\t
 | 2 | 3 | 7 | 0 |
 | 3 | 12 | 92 | 0 |
 | 4 | 78 (74 present, 4 oscillating) | 2,966 | 0 |
-| 5 | 676 (646 present, 30 oscillating) | 291,290 | 2 |
+| 5 | 678 (648 present, 30 oscillating) | 291,290 | 0 |
 
 - *Elementary; checked by a second AI session, not reviewed by a person.* That session pointed out the need for 2-step completeness in place of the thesis's "diameter 2".

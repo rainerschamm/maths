@@ -214,3 +214,8 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 151 | Theorem | [A seed and a point with no arrows between them, and a cluster that both miss, is absent](151-mutually-missed-anchor-and-seed-absent.md) | p = 1/2 | new after the renumbering |
 | 152 | Lemma | [Coinciding forbidden arrows for a seed with two reached parts and two leaves](152-coinciding-arrows-two-parts-two-leaves.md) | any p | new after the renumbering |
 | 153 | Theorem | [A seed without a loop whose class has two parts that everybody reaches, each with a leaf (class 16121311)](153-seed-with-two-reached-parts-and-leaves.md) | p = 1/2 | new after the renumbering |
+| 154 | Lemma | [A forced subset of a given region, with its whole leaf](154-subset-of-a-region-with-a-leaf.md) | p = 1/2 | new after the renumbering |
+| 155 | Theorem | [Frame 40699 with a leaf below its last cluster (class 20904703) is present](155-frame-40699-with-a-leaf.md) | p = 1/2 | new after the renumbering |
+| 156 | Lemma | [Coinciding forbidden arrows of a seed, its class and the region of the class](156-coinciding-arrows-seed-class-region.md) | any p | new after the renumbering |
+| 157 | Lemma | [Completions of a core by a subset of its region](157-completions-inside-a-region.md) | p = 1/2 | new after the renumbering |
+| 158 | Theorem | [A seed, its class, and a common leaf of the class and of a reached set (class 16121695)](158-seed-class-shared-leaf.md) | p = 1/2 | new after the renumbering |
