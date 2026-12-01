@@ -2565,6 +2565,38 @@ public class CentralFrames {
     return false;
   }
 
+  /**
+   * Theorem 159 (not a status rule; the status stays OSCILLATING): the non-central points are h, y, r, q, t with h a
+   * host for y; among h, r, q, t exactly r -> q, q -> r, t -> q absent; y -> r, y -> q, y -> t; t -/-> y, and r -/-> y
+   * or q -/-> y; and every set of small points other than {y, r, q, t} excluded or crudely bounded by Theorem 88.
+   * Then the upper limit of the probability of a partition is at most 0.0899.
+   */
+  static boolean limsupBelowOne(boolean[][] e) {
+    int m = e.length;
+    if (m != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int h = p[0], y = p[1], r = p[2], q = p[3], t = p[4];
+      if (!isHostOf(e, h, y)) continue;
+      boolean ok = e[y][r] && e[y][q] && e[y][t];
+      int[] four = {h, r, q, t};
+      for (int a : four) for (int b : four) {
+        boolean absent = (a == r && b == q) || (a == q && b == r) || (a == t && b == q);
+        if (e[a][b] == absent) ok = false;
+      }
+      if (!ok || e[t][y] || (e[r][y] && e[q][y])) continue;
+      int s0 = (1 << y) | (1 << r) | (1 << q) | (1 << t);
+      boolean others = true;
+      for (int mask = 0; mask < (1 << m) - 1 && others; mask++) {
+        if (mask == s0) continue;
+        int rule = criterionRule(e, mask);
+        if (rule < 1 || rule > 4) others = false;
+      }
+      if (others) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
   /** Statuses of quotients with more than six points, computed on demand (not canonical: keyed by the matrix). */
   private static final Map<String, Status> LARGE = new java.util.concurrent.ConcurrentHashMap<>();
 

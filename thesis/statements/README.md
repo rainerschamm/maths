@@ -219,3 +219,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 156 | Lemma | [Coinciding forbidden arrows of a seed, its class and the region of the class](156-coinciding-arrows-seed-class-region.md) | any p | new after the renumbering |
 | 157 | Lemma | [Completions of a core by a subset of its region](157-completions-inside-a-region.md) | p = 1/2 | new after the renumbering |
 | 158 | Theorem | [A seed, its class, and a common leaf of the class and of a reached set (class 16121695)](158-seed-class-shared-leaf.md) | p = 1/2 | new after the renumbering |
+| 159 | Theorem | [The six frames of Corollary 94: the upper limit is at most 0.0899](159-upper-limit-below-one.md) | p = 1/2 | new after the renumbering |
+| 160 | Corollary | [The six frames of Corollary 94: the upper limit is at least 0.0825](160-upper-limit-lower-bound.md) | p = 1/2 | new after the renumbering |

@@ -462,6 +462,10 @@ class CentralFramesTest {
         assertEquals(47, c.get(CentralFrames.Status.CHAIN));   // 5 of Theorem 59 with a complete point, 20 by Theorems 112 and 114, 1 by Theorem 124, 1 by Theorem 126, 1 by Theorem 127, 1 by Theorem 128, 1 by Theorem 129, 2 by Theorem 130, 4 by Theorem 131, 5 by Theorem 132, 3 by Theorem 133, 2 by Theorem 135, 1 by Theorem 136, 4 by Theorem 138, 14 by Theorem 139, 4 by Theorem 140, 1 by Theorem 141
         assertEquals(30, c.get(CentralFrames.Status.OSCILLATING));     // 16 by Corollary 74, 6 by Corollary 94, 8 by Theorem 147
         assertNull(c.get(CentralFrames.Status.OPEN));   // the six-point classification is complete
+        java.util.Set<Integer> limsup = new java.util.TreeSet<>();   // Theorem 159: exactly the six classes of Corollary 94
+        for (int code : cl.keySet()) if (CentralFrames.limsupBelowOne(CentralFrames.frame(6, code))) limsup.add(code);
+        assertEquals(java.util.Set.of(16096495, 16103279, 16113007, 20315515, 20446587, 20446843), limsup);
+        for (int code : limsup) assertEquals(CentralFrames.Status.OSCILLATING, cl.get(code), "code " + code);
         assertEquals(CentralFrames.Status.MOMENT, cl.get(7724535));   // Theorem 141
         for (int code : new int[] {4054519, 8248827, 3792119, 3792375, 3923191, 3923447, 4054263, 4062587, 7845551, 7847613, 8248699, 8252795, 8252923, 8256891})
             assertEquals(CentralFrames.Status.SOURCE, cl.get(code), "code " + code);   // Theorem 139
