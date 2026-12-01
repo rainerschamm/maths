@@ -221,3 +221,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 158 | Theorem | [A seed, its class, and a common leaf of the class and of a reached set (class 16121695)](158-seed-class-shared-leaf.md) | p = 1/2 | new after the renumbering |
 | 159 | Theorem | [The six frames of Corollary 94: the upper limit is at most 0.0899](159-upper-limit-below-one.md) | p = 1/2 | new after the renumbering |
 | 160 | Corollary | [The six frames of Corollary 94: the upper limit is at least 0.0825](160-upper-limit-lower-bound.md) | p = 1/2 | new after the renumbering |
+| 161 | Theorem | [The six frames of Corollary 94: the number of partitions is asymptotically Poisson, and the upper limit is 1 − e^{−λ*} = 0.0860](161-poisson-limit.md) | p = 1/2 | new after the renumbering |
