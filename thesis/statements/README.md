@@ -190,3 +190,15 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 127 | Theorem | [A seed without a loop, its class, and an independent set that the class avoids (class 16117239)](127-seed-class-and-an-avoided-set.md) | p = 1/2 | new after the renumbering |
 | 128 | Theorem | [A seed without a loop, its class, and an independent set that the seed avoids (class 8109819)](128-seed-class-and-an-independent-missed-set.md) | p = 1/2 | new after the renumbering |
 | 129 | Theorem | [A seed without a loop whose class contains a second independent set (class 8109821)](129-seed-with-an-independent-set-in-its-class.md) | p = 1/2 | new after the renumbering |
+| 130 | Theorem | [A seed without a loop whose class is split into parts by size](130-seed-with-a-split-class.md) | p = 1/2 | new after the renumbering |
+| 131 | Theorem | [A mutual pair whose fourth point is missed by a fifth point](131-mutual-pair-with-a-missed-fourth-point.md) | p = 1/2 | new after the renumbering |
+| 132 | Theorem | [Frame 15831 and frame 30653 with further points that differ only at the third point](132-frame-15831-with-typed-points.md) | p = 1/2 | new after the renumbering |
+| 133 | Theorem | [A seed, its class, a third level of about $L$ points and a small fourth set](133-three-level-chain.md) | p = 1/2 | new after the renumbering |
+| 134 | Lemma | [Coinciding forbidden arrows of two mutual-pair configurations with a missed fifth set](134-coinciding-arrows-pendant-missed.md) | not about p | new after the renumbering |
+| 135 | Theorem | [A mutual pair with a point that only one cluster misses (classes 20446943 and 20905949)](135-mutual-pair-pendant-missed.md) | p = 1/2 | new after the renumbering |
+| 136 | Theorem | [Absent arrows that form a path from two sources (class 20971231)](136-bipartite-path.md) | p = 1/2 | new after the renumbering |
+| 137 | Lemma | [Coinciding forbidden arrows of a triangle or a 3-cycle with a leaf](137-coinciding-arrows-core-with-leaf.md) | not about p | new after the renumbering |
+| 138 | Theorem | [A triangle or a 3-cycle of absent arrows, a cluster hit by all, and its leaf (classes 20839903, 20840159, 20840287, 20905943)](138-core-with-leaf.md) | p = 1/2 | new after the renumbering |
+| 139 | Theorem | [An anchor with a seed and a source that need not send an arrow to the anchor](139-anchor-seed-source-without-arrow-to-anchor.md) | p = 1/2 | new after the renumbering |
+| 140 | Theorem | [An anchor with a seed whose class is split by the anchor](140-anchor-seed-split-class.md) | p = 1/2 | new after the renumbering |
+| 141 | Theorem | [A mutual pair, a seed without a loop and two hosts, by a second moment with a quadratic margin](141-mutual-pair-and-seed-quadratic-margin.md) | p = 1/2 | new after the renumbering |

@@ -11,10 +11,10 @@ A six-point frame with a central point has five non-central points and 25 possib
 | Status | Classes | By |
 |---|---|---|
 | absent | 291,276 | a kernel (108,154); a map onto a smaller absent frame (151,733); the sparse-frame theorem (30,687); merged hosts (311); critical cycles (4); Theorems [66](statements/066-cut-off-piece.md) and [67](statements/067-cut-off-cluster.md) (30); the first-moment criterion where nothing else applies: [Theorem 88](statements/088-first-moment-criterion.md), every $p$ (101), [Theorem 90](statements/090-criterion-with-leaves.md), $p=\tfrac12$ (217), [Theorem 108](statements/108-jointly-forced-clusters.md), $p=\tfrac12$ (5), [Theorem 109](statements/109-joint-pairs.md), $p=\tfrac12$ (11), [Theorem 110](statements/110-pinned-leaves.md), $p=\tfrac12$ (1), [Theorem 91](statements/091-chain-with-hosted-point.md), $p=\tfrac12$ (16), and [Theorem 111](statements/111-seed-on-forced-cycles.md), $p=\tfrac12$ (4) |
-| present | 560 | the anchor construction (51); the seed theorems, [Corollary 82](statements/082-families-with-complete-points.md) for frame 40703, and out-forests, [Theorem 85](statements/085-out-forests.md) (a) (30); an anchor with an out-seed, with an out-forest ([Theorem 85](statements/085-out-forests.md) (b)) or with an in-star frame ([Theorem 86](statements/086-anchored-in-stars.md)) (376); type E, [Corollary 82](statements/082-families-with-complete-points.md) and [Theorem 83](statements/083-anchor-families.md) (a) (37) ; joins, [Theorem 101](statements/101-three-joins-present.md) (3); an added source, [Theorem 103](statements/103-adding-a-source.md) (4); frame 16119775, [Theorem 104](statements/104-frame-16119775-present.md) (1); tree frames, [Corollary 105](statements/105-tree-frames.md) (14); an anchor with a seed and a source, [Theorem 107](statements/107-anchor-seed-source.md) (11); a seed without a loop with a class of prescribed size, [Theorem 59](statements/059-chains.md) with a complete point (5), [Theorem 112](statements/112-seed-class-and-typed-points.md) (6) and [Theorem 114](statements/114-seed-class-and-a-pair.md) (14) [Theorem 124](statements/124-seed-class-and-a-missed-point.md) (1), [Theorem 126](statements/126-seed-class-and-a-kernel.md) (1), [Theorem 127](statements/127-seed-class-and-an-avoided-set.md) (1), [Theorem 128](statements/128-seed-class-and-an-independent-missed-set.md) (1) and [Theorem 129](statements/129-seed-with-an-independent-set-in-its-class.md) (1); frame 46973 with a doubled point, [Theorem 115](statements/115-mutual-pair-doubled.md) (1); frames 46973 and 40699 combined, [Theorem 117](statements/117-mutual-pair-both-types.md) (1); a mutual pair with typed further points, [Theorem 118](statements/118-mutual-pair-and-typed-points.md) (1; it also covers the last two); frame 46973 with a point that only $r$ misses, [Theorem 119](statements/119-mutual-pair-with-a-point-missed-by-r.md) (1); a cycle of three absent arrows with a hosted point, [Theorem 121](statements/121-three-cycle-with-pendant.md) (1); a triangle of absent arrows with a hosted point, [Theorem 123](statements/123-triangle-with-pendant.md) (3) |
+| present | 600 | the anchor construction (51); the seed theorems, [Corollary 82](statements/082-families-with-complete-points.md) for frame 40703, and out-forests, [Theorem 85](statements/085-out-forests.md) (a) (30); an anchor with an out-seed, with an out-forest ([Theorem 85](statements/085-out-forests.md) (b)) or with an in-star frame ([Theorem 86](statements/086-anchored-in-stars.md)) (376); type E, [Corollary 82](statements/082-families-with-complete-points.md) and [Theorem 83](statements/083-anchor-families.md) (a) (37) ; joins, [Theorem 101](statements/101-three-joins-present.md) (3); an added source, [Theorem 103](statements/103-adding-a-source.md) (4); frame 16119775, [Theorem 104](statements/104-frame-16119775-present.md) (1); tree frames, [Corollary 105](statements/105-tree-frames.md) (14); an anchor with a seed and a source, [Theorem 107](statements/107-anchor-seed-source.md) (11); a seed without a loop with a class of prescribed size, [Theorem 59](statements/059-chains.md) with a complete point (5), [Theorem 112](statements/112-seed-class-and-typed-points.md) (6) and [Theorem 114](statements/114-seed-class-and-a-pair.md) (14) [Theorem 124](statements/124-seed-class-and-a-missed-point.md) (1), [Theorem 126](statements/126-seed-class-and-a-kernel.md) (1), [Theorem 127](statements/127-seed-class-and-an-avoided-set.md) (1), [Theorem 128](statements/128-seed-class-and-an-independent-missed-set.md) (1) and [Theorem 129](statements/129-seed-with-an-independent-set-in-its-class.md) (1); frame 46973 with a doubled point, [Theorem 115](statements/115-mutual-pair-doubled.md) (1); frames 46973 and 40699 combined, [Theorem 117](statements/117-mutual-pair-both-types.md) (1); a mutual pair with typed further points, [Theorem 118](statements/118-mutual-pair-and-typed-points.md) (1; it also covers the last two); frame 46973 with a point that only $r$ misses, [Theorem 119](statements/119-mutual-pair-with-a-point-missed-by-r.md) (1); a cycle of three absent arrows with a hosted point, [Theorem 121](statements/121-three-cycle-with-pendant.md) (1); a triangle of absent arrows with a hosted point, [Theorem 123](statements/123-triangle-with-pendant.md) (3); one round of Theorems [130](statements/130-seed-with-a-split-class.md) to [141](statements/141-mutual-pair-and-seed-quadratic-margin.md) (40: 2, 4, 5, 3, 2, 1, 4, 14, 4 and 1 by Theorems 130, 131, 132, 133, 135, 136, 138, 139, 140, 141) |
 | oscillating (no limiting probability) | 22 | [Theorem 83](statements/083-anchor-families.md) (b) (16: upper limit $1$); [Corollary 94](statements/094-no-limit-below-one.md) (6: upper limit at least a positive constant, numerically about $0.08$) |
 | absent at almost all sizes only | 16 | [Theorem 71](statements/071-almost-absent.md): the probability tends to $0$ at almost all sizes; nothing is known at the others |
-| open | 94 | |
+| open | 54 | |
 
 The 31,389 absent classes that have no kernel and no smaller absent image are minimal: by [Corollary 12](statements/012-minimal-absent-frames.md) each gives an axiom that does not follow from the others.
 
@@ -26,18 +26,18 @@ By the number $f$ of missing arrows among the non-central points:
 | 1 | 1 | 1 | 0 | 0 | 0 |
 | 2 | 4 | 5 | 0 | 0 | 0 |
 | 3 | 19 | 17 | 0 | 0 | 0 |
-| 4 | 95 | 61 | 0 | 0 | 1 |
-| 5 | 396 | 132 | 1 | 0 | 20 |
-| 6 | 1513 | 147 | 6 | 1 | 25 |
-| 7 | 4220 | 116 | 9 | 4 | 25 |
-| 8 | 9538 | 59 | 5 | 6 | 18 |
-| 9 | 17846 | 18 | 1 | 4 | 5 |
+| 4 | 95 | 62 | 0 | 0 | 0 |
+| 5 | 396 | 143 | 1 | 0 | 9 |
+| 6 | 1513 | 159 | 6 | 1 | 13 |
+| 7 | 4220 | 126 | 9 | 4 | 15 |
+| 8 | 9538 | 64 | 5 | 6 | 13 |
+| 9 | 17846 | 19 | 1 | 4 | 4 |
 | 10 | 28369 | 3 | 0 | 1 | 0 |
 | 11 | 38486 | 0 | 0 | 0 | 0 |
 | 12–25 | 190789 | 0 | 0 | 0 | 0 |
-| **all** | **291276** | **560** | **22** | **16** | **94** |
+| **all** | **291276** | **600** | **22** | **16** | **54** |
 
-So 99.75% of the classes are absent, and everything not settled has between 4 and 9 missing arrows (one class with Theorem 71 only has 10).
+So 99.75% of the classes are absent, and everything not settled has between 5 and 9 missing arrows (one class with Theorem 71 only has 10).
 
 ## What makes this list trustworthy
 
@@ -48,16 +48,16 @@ So 99.75% of the classes are absent, and everything not settled has between 4 an
 
 None of this makes the underlying theorems more reviewed than they were.
 
-## The 110 classes that are not settled
+## The 70 classes that are not settled
 
 They are listed, with their absent arrows, in [six-point-open.txt](six-point-open.txt) (`CentralFrames 6 open`).
 
 **The 16 classes with Theorem 71 only** (34 before Theorem 90, which shows eighteen of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
 
-**The 94 open classes.** Some features:
+**The 54 open classes.** Some features:
 
-- 60 have exactly one point with a host, 23 have two, and 11 have none.
-- 11 have loops everywhere, 41 have one point without a loop, 42 have two.
+- 40 have exactly one point with a host, 10 have two, and 4 have none.
+- 2 have loops everywhere, 23 have one point without a loop, 29 have two.
 - Removing one point at a time gives five-point frames, all of which are classified. Before Theorems 88 and 90, when 505 classes were open, this was counted: for 261 of the 505, every such frame that is not absent is present by a *construction* (the anchor construction, a seed theorem, or an anchor with an out-seed). For 214 there were both construction and second-moment frames among them, for 28 an oscillating one, and for 2 only second-moment frames.
 
 So the typical open six-point frame is not a second-moment frame of five points with one more point. An earlier assessment (in the README and in `classification.md`) guessed the opposite, from a sample; the full list corrected it. A second guess, that most open frames are present and only lack a construction, was also wrong: see the first-moment values below.
@@ -73,34 +73,34 @@ The first list of open classes had 691 entries. Its largest group, 220 classes, 
 
 For the open classes that have a point with a host, remove that point (the natural anchor) and look at what remains:
 
-**The 60 open classes with exactly one hosted point:**
+**The 40 open classes with exactly one hosted point:**
 
 | What remains | Open now | Remarks |
 |---|---|---|
 | an absent five-point frame | 0 | All 25 classes that were here are now present: 20839933, 20840189 and 20840317 by [Theorem 123](statements/123-triangle-with-pendant.md), 25017853 by [Theorem 121](statements/121-three-cycle-with-pendant.md), 20446973 by [Theorem 119](statements/119-mutual-pair-with-a-point-missed-by-r.md), 24625019 by [Theorem 115](statements/115-mutual-pair-doubled.md), 20905711 by [Theorem 117](statements/117-mutual-pair-both-types.md), 20445039 by [Theorem 118](statements/118-mutual-pair-and-typed-points.md), and 17 by Theorems [112](statements/112-seed-class-and-typed-points.md) (6) and [114](statements/114-seed-class-and-a-pair.md) (11): see "A seed without a loop and its class" below |
 | frame 30591 (frame 215 with a further point) | 22 | the second moment of frame 215 with an anchor; see "Presence" below |
-| frame 16255 | 15 | the 16 classes with Theorem 71 only are also of this kind |
+| frame 16255 | 7 | 3667631, 4128559, 8246779, 8250863, 8251375, 8254971, 8371837 (eight more are present by [Theorem 139](statements/139-anchor-seed-source-without-arrow-to-anchor.md)); the 16 classes with Theorem 71 only are also of this kind |
 | frame 30207 (frame 215 with a complete point) | 11 | the second moment of frame 215 with an anchor; probably too few configurations |
-| frame 30719 | 5 | 3667887, 4128687, 8252911, 16242555, 16244603 |
-| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 4 | 8255343, 16119663, 20905723, 24625021; two anchors, or the second moment of [Theorem 79](statements/079-mutual-pair-frames-present.md) with an anchor |
-| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 3 | 8255407, 16119727, 16242685; see below |
+| frame 30719 | 0 | all five present by [Theorem 132](statements/132-frame-15831-with-typed-points.md) |
+| frame 46975: two clusters with no arrows between them, and a third that misses one of them | 0 | all four present by [Theorem 131](statements/131-mutual-pair-with-a-missed-fourth-point.md) |
+| frame 30655: an in-seed *without a loop*, its class, and a point that misses the class (frame 221 with a complete point) | 0 | all three present by [Theorem 133](statements/133-three-level-chain.md) |
 
-**The 23 open classes with two hosted points.** The remainder depends on which of the two is removed:
+**The 10 open classes with two hosted points.** The remainder depends on which of the two is removed:
 
 | The two remainders | Open now | Classes |
 |---|---|---|
 | frame 30655 and an absent frame | 0 | All eight classes that were here are present; see "Classes with a second, small independent set" below: 8109821 by [Theorem 129](statements/129-seed-with-an-independent-set-in-its-class.md); 8109819 by [Theorem 128](statements/128-seed-class-and-an-independent-missed-set.md); 8252919 by [Theorem 126](statements/126-seed-class-and-a-kernel.md); 16117239 by [Theorem 127](statements/127-seed-class-and-an-avoided-set.md); 8371963 by [Theorem 124](statements/124-seed-class-and-a-missed-point.md); 16113403, 16121595 and 16244475 by Theorem 114.) |
 | frames 14207 and 30591 | 4 | 3382775, 3534331, 7712251, 7728635 |
-| frames 16255 and 46975 | 4 | 3530231, 4054519, 8232443, 8248827 |
-| frames 30591 and 46975 | 4 | 7708151, 8232439, 16096759, 16113147 |
-| frames 14207 and 16255 | 3 | 3657211, 3792375, 7847613 |
-| frames 16255 and 30591 | 3 | 3923447, 7978487, 8252923 |
-| frames 30719 and 46975 | 2 | 7724535, 16113143 |
+| frames 16255 and 46975 | 2 | 3530231, 8232443 (4054519 and 8248827 present by Theorem 139); 3530231 looks absent |
+| frames 30591 and 46975 | 0 | all four present by [Theorem 140](statements/140-anchor-seed-split-class.md) |
+| frames 14207 and 16255 | 1 | 3657211 (3792375, 7847613 present by Theorem 139) |
+| frames 16255 and 30591 | 1 | 7978487 (3923447, 8252923 present by Theorem 139) |
+| frames 30719 and 46975 | 0 | 7724535 present by [Theorem 141](statements/141-mutual-pair-and-seed-quadratic-margin.md), 16113143 by [Theorem 130](statements/130-seed-with-a-split-class.md) |
 | frames 14207 and 30719 | 1 | 3665403 |
 | frames 30591 and 30719 | 1 | 8109559 |
-| frame 30655 both ways | 1 | 16236283 |
+| frame 30655 both ways | 0 | 16236283 present by Theorem 130 |
 
-The 11 classes without a hosted point are of the kind of frames 215, 30191 and 46973.
+The 4 classes without a hosted point are 16121311, 16121695 (seed classes), 18841591 and 20904703 (mutual pairs; they look absent); the other seven of that group are present by Theorems 136 and 138 and Theorem 135.
 
 *Earlier counts.* Before Theorems 88 and 90, with 505 classes open and each class with two hosted points counted in one row only, the rows were: an absent remainder 157, frame 30655 97, frame 46975 88, frame 30207 52, the other anchor frames (30591, 16255, 30719, 14207) 89, and 22 without a hosted point. Of these, Theorems [88](statements/088-first-moment-criterion.md) and [90](statements/090-criterion-with-leaves.md) settled 119, 61, 78 and 30 in the first four rows, [Theorem 91](statements/091-chain-with-hosted-point.md) 6 on frame 30655 and 8 on frame 30207, and [Corollary 94](statements/094-no-limit-below-one.md) shows 6 on frame 46975 to have no limiting probability. The counts in the two tables above are of the current list.
 
@@ -162,6 +162,29 @@ In each, the second independent set has only about $\log_2L$ to $2\log_2L$ point
 
 So all four classes of the table are settled by one method: a second moment over configurations (seed, class, small independent set) in which no point misses both the class and the small set, with sizes $L-\log_2L$, $L-\log_2L$ and $2\log_2L$; the expected number is $e^{1.25L-C\log^{2}L}$ in each, and exceeds $1$ from about $L=98$.
 
+## One round of 40 classes: Theorems 130 to 141
+
+These were drafted in parallel by separate AI sessions, one group of open classes each, and every draft was checked by a further session before it was taken in (see HISTORY step 84). All 40 classes are present; each theorem is a variant of an earlier construction.
+
+| Theorem | Idea | Classes |
+|---|---|---|
+| [130](statements/130-seed-with-a-split-class.md) | a seed whose class is split into parts by size; only the patterns of missed parts that have a free point occur | 16236283, 16113143 |
+| [131](statements/131-mutual-pair-with-a-missed-fourth-point.md) | Theorem 79's mutual pair, a fourth point $v$ and a fifth point that misses $v$; $Z(T)$ of typical size, or a small independent $V$ | 24625021, 20905723, 8255343, 16119663 |
+| [132](statements/132-frame-15831-with-typed-points.md) | frames 15831 and 30653 with further points cut out of pools at the third cluster | 3667887, 4128687, 8252911, 16242555, 16244603 |
+| [133](statements/133-three-level-chain.md) | a seed, its class, a third level $T=Z(C)$ of about $L$ points and a small fourth set; a new lemma on coinciding arrows | 8255407, 16119727, 16242685 |
+| [135](statements/135-mutual-pair-pendant-missed.md), [Lemma 134](statements/134-coinciding-arrows-pendant-missed.md) | a mutual pair with a point that only one cluster misses (a fifth set of the configuration) | 20446943, 20905949 |
+| [136](statements/136-bipartite-path.md) | a path of absent arrows from two sources; the expected number is $2^{\Theta(L^{2})}$ and every pair of configurations shares at most $\frac45$ of its forbidden arrows | 20971231 |
+| [138](statements/138-core-with-leaf.md), [Lemma 137](statements/137-coinciding-arrows-core-with-leaf.md) | the mirror images of Theorems 121 and 123: a triangle or 3-cycle, a cluster hit by all, and its leaf (the whole set of points without an arrow from it) | 20839903, 20840159, 20840287, 20905943 |
+| [139](statements/139-anchor-seed-source-without-arrow-to-anchor.md) | Theorem 107 without the arrow from the source to the anchor | 4054519, 8248827, 3792119, 3792375, 3923191, 3923447, 4054263, 4062587, 7845551, 7847613, 8248699, 8252795, 8252923, 8256891 |
+| [140](statements/140-anchor-seed-split-class.md) | an anchor that splits the class of a seed into a part that sends to it and a part with no arrows to or from it | 7708151, 8232439, 16096759, 16113147 |
+| [141](statements/141-mutual-pair-and-seed-quadratic-margin.md) | a mutual pair, a seed and two hosts, with sizes proportional to $L$; the expected number is $2^{\Theta(L^{2})}$ and one bound on the common forbidden arrows covers all pairs of configurations | 7724535 (and 8248827, 16113147 again) |
+
+Classes of the round that were **not** settled:
+
+- 18841591, 20904703 (no hosted point) and 3530231 (two hosted points): every construction tried has a falling expected number of configurations; they look absent, at least at almost all sizes. Not proved. (For 18841591, frame 40699 with its last point doubled, a first count that treated the divisions of one set between the two doubled points as separate configurations was wrong.)
+- 16121311, 16121695: seed classes in which the seed determines neither the division of its class nor a further cluster; the counts of configurations grow. A proof would need the machinery of Theorems 126 to 129 together with leaves.
+- 8232443: a single-point anchor gives a falling count; an anchor of a few points gives about $e^{1.2L}$, but its second moment is not written.
+
 ## The first-moment criterion
 
 [Theorem 88](statements/088-first-moment-criterion.md) is a condition on the arrows of a frame under which the frame is absent, for every $p$; [Theorem 90](statements/090-criterion-with-leaves.md) extends its last part, with a condition that depends on $p$. Both consider every way of calling some clusters *small* (at most a power of $\log n$ points) and the others *large*, and ask that each way is impossible or outweighed:
@@ -185,13 +208,13 @@ The chain deserves a remark. A cluster without a loop, a second that misses it a
 
 **Checks of the program.** For the five-point frames of Theorems [70](statements/070-cut-off-chain.md) and [75](statements/075-isolated-pair-independent-exception.md) the value is about $10^{-3}$ and falls. For the five-point oscillating frames it is between $0.1$ and $0.5$. For no class with five or six points that a theorem shows to be present is it below $1$ (checked with the first version of the program; the corrected version can only give larger values).
 
-**The result** for the 110 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
+**The result** for the 70 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
 
-| | open (94) | Theorem 71 only (16) |
+| | open (54) | Theorem 71 only (16) |
 |---|---|---|
 | below $0.1$ and falling | **0** | 0 |
-| growing slowly (below $10^{4}$ at $n=2^{24}$) | 11 | 0 |
-| growing fast | 83 | 16 |
+| growing slowly (below $10^{4}$ at $n=2^{24}$) | 8 | 0 |
+| growing fast | 46 | 16 |
 
 *How the numbers moved.* The first version of the program left out every division in which a small cluster has no arrow to a large one, which is justified only when the small cluster is forced. With it, 349 of the then 539 unsettled classes had a falling value. The corrected program shows 14 of them as growing. Of the other 335, 306 are now proved absent (292 by Theorems 88 and 90, 14 by Theorem 91), 6 have no limiting probability (Corollary 94), and 23 are left. Theorems 88 and 90 also settle 26 classes whose value was not falling (12 of them by merged leaves, see below): a large value means nothing, because the program has a single threshold between small and large clusters.
 
@@ -297,7 +320,8 @@ There is no general presence criterion corresponding to Theorem 88. Twenty open 
 3. The remaining classes on frames 30591 and 30207 (42): the expected number of pairs (anchor, seed) that admit a division, for each pattern of arrows at the hosted point; only where that grows is a second moment worth trying.
 4. The method of Theorems 121 and 123 (a second moment over configurations with a small hosted cluster, a lemma on coinciding forbidden arrows, and a count of the arrows that cost for the close pairs) for other open classes in which every small cluster but one is forced to about $\log_2n$ points and the expected number grows; which classes these are has not been looked at. (Four more classes with an absent remainder were settled by the method of [Theorem 79](statements/079-mutual-pair-frames-present.md): 24625019, 20905711, 20445039 and, with other sizes, 20446973 ([Theorem 119](statements/119-mutual-pair-with-a-point-missed-by-r.md)). [Theorem 118](statements/118-mutual-pair-and-typed-points.md) covers the first three: the cluster $T$ of Theorem 79 is given only $0.4\log_2n$ points, and the further clusters are cut out of pools as in Theorem 112. Theorems [115](statements/115-mutual-pair-doubled.md) and [117](statements/117-mutual-pair-both-types.md), with [Lemma 116](statements/116-coinciding-arrows-five-sets.md), are other constructions for the first two, with a larger expected number.)
 5. Theorem 114 with more than one absent arrow among the further points (a forest of them), and Lemma 113 for thinner pools: not needed at six points.
-6. For the other open classes nothing is known beyond the first-moment values.
+6. The six classes left from the round of Theorems 130 to 141 (above): an absence proof for 18841591, 20904703, 3530231; Theorems 126 to 129 with leaves for 16121311, 16121695; an anchor of a few points for 8232443.
+7. The groups on frames 16255, 14207 and 30719 not reached by Theorems 139 to 141; for the other open classes nothing is known beyond the first-moment values.
 
 ## Reproducing
 

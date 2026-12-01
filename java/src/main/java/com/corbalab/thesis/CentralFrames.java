@@ -1907,12 +1907,16 @@ public class CentralFrames {
     else if (secondMoment(e)) st = Status.MOMENT;
     else if (anchoredOutSeed(e) > 0) st = Status.ANCHORED;
     else if (chainSeed(e0) || chainSeed5(e0) || chainSeed15831(e0)) st = Status.CHAIN;
-    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e) || mutualPairMissed(e0) || threeCyclePendant(e0) || trianglePendant(e0)) st = Status.MOMENT;
+    else if (determinedChain(e0) || anchorSeed(e) || chainWithChoice(e0) || mutualPair(e0) || chainWithTwoChoices(e0) || treeFrame(e0) || mutualPairDoubled(e0) || mutualPairBoth(e0) || mutualPairTyped(e) || mutualPairMissed(e0) || threeCyclePendant(e0) || trianglePendant(e0)
+        || mutualPairMissedFourth(e0) || mutualPairPendantMissed(e0) || bipartitePath(e0) || coreWithLeaf(e0)) st = Status.MOMENT;   // ... Theorems 131, 135, 136, 138
     else if (outForest(e)) st = Status.SEED;
     else if (anchoredOutForest(e) || anchoredInStar(e)) st = Status.ANCHORED;
     else if (joinPresent(e)) st = Status.JOIN;
-    else if (sourceAdded(e) || anchorSeedSource(e)) st = Status.SOURCE;
-    else if (seedClass(e) > 0 || seedClassMissed(e) || seedClassKernel(e) || seedClassAvoided(e) || seedClassIndependentMissed(e) || seedClassInnerSet(e)) st = Status.CHAIN;   // Theorems 112, 114, 124 and 126 to 129
+    else if (sourceAdded(e) || anchorSeedSource(e) || anchorSeedSourceFree(e)) st = Status.SOURCE;   // Lemma 103, Theorems 107, 139
+    else if (seedClass(e) > 0 || seedClassMissed(e) || seedClassKernel(e) || seedClassAvoided(e) || seedClassIndependentMissed(e) || seedClassInnerSet(e) || seedSplitClass(e)
+        || seedClassTypedAtT(e) || seedThreeLevelChain(e0)) st = Status.CHAIN;   // Theorems 112, 114, 124, 126 to 130, 132, 133
+    else if (anchorSeedSplitClass(e)) st = Status.ANCHORED;   // Theorem 140
+    else if (mutualPairSeedHosts(e)) st = Status.MOMENT;   // Theorem 141 (placed last, so that its other classes keep their earlier statuses)
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e))) st = Status.OSCILLATING;   // Corollary 74; Corollary 94
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
@@ -2052,6 +2056,264 @@ public class CentralFrames {
               if (s == x || s == t || s == w1 || s == w2 || x == t || x == w1 || x == w2 || t == w1 || t == w2 || w1 == w2) continue;
               if (!e[s][s] && !e[t][t] && !e[x][s] && !e[t][s] && !e[w1][x] && !e[w2][t]) return true;
             }
+    return false;
+  }
+
+  /**
+   * Theorem 130: a seed s without a loop, the class points K (the points other than s with no arrow to s; loops, all
+   * arrows among them, s -> K), further points Y (loops, all arrows among them, s -> Y except possibly one point r with
+   * arrows to and from all of K), and sizes theta_c (searched in steps of 1/20, total in [0.4, 2.5], margin 1/20 from 1)
+   * such that every pattern P of missed class points with theta(P) < 1 has a free point (pattern P, receives from all of
+   * K) and every other further point u has theta(P_u) + theta(R_u) < 1.
+   */
+  static boolean seedSplitClass(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++) {
+      if (e[s][s]) continue;
+      List<Integer> kk = new ArrayList<>(), yy = new ArrayList<>();
+      for (int t = 1; t < m; t++) if (t != s) { if (!e[t][s]) kk.add(t); else yy.add(t); }
+      if (kk.isEmpty()) continue;
+      boolean ok = true;
+      for (int c : kk) { if (!e[s][c]) ok = false; for (int d : kk) if (!e[c][d]) ok = false; }
+      int r = 0;
+      for (int t : yy) {
+        if (!e[t][t]) ok = false;
+        for (int u : yy) if (u != t && !e[t][u]) ok = false;
+        if (!e[s][t]) { if (r != 0) ok = false; r = t; }
+      }
+      if (!ok) continue;
+      if (r != 0) for (int c : kk) if (!e[r][c] || !e[c][r]) ok = false;
+      if (ok && splitSizes(e, kk, yy, r, new int[kk.size()], 0)) return true;
+    }
+    return false;
+  }
+
+  private static boolean splitSizes(boolean[][] e, List<Integer> kk, List<Integer> yy, int r, int[] th, int i) {
+    int k = kk.size();
+    if (i < k) {
+      for (int v = 1; v <= 30; v++) { th[i] = v; if (splitSizes(e, kk, yy, r, th, i + 1)) return true; }
+      return false;
+    }
+    int tot = 0;
+    for (int v : th) tot += v;
+    if (tot < 8 || tot > 50) return false;
+    for (int mask = 1; mask < (1 << k); mask++) {
+      int sum = 0;
+      for (int j = 0; j < k; j++) if ((mask >> j & 1) != 0) sum += th[j];
+      if (sum == 20) return false;
+      if (sum < 20) {
+        boolean found = false;
+        for (int f : yy) {
+          if (f == r) continue;
+          boolean good = true;
+          for (int j = 0; j < k; j++) { int c = kk.get(j); if (!e[f][c] != ((mask >> j & 1) != 0) || !e[c][f]) good = false; }
+          if (good) found = true;
+        }
+        if (!found) return false;
+      }
+    }
+    for (int u : yy) {
+      if (u == r) continue;
+      int sum = 0;
+      for (int j = 0; j < k; j++) { int c = kk.get(j); if (!e[u][c]) sum += th[j]; if (!e[c][u]) sum += th[j]; }
+      if (sum >= 20) return false;
+    }
+    return true;
+  }
+
+  /** The absent arrows among the non-central points match exactly the given list of pairs (index pairs into p). */
+  private static boolean absentExactly(boolean[][] e, int[][] arrows) {
+    int m = e.length;
+    boolean[][] absent = new boolean[m][m];
+    for (int[] a : arrows) absent[a[0]][a[1]] = true;
+    for (int i = 1; i < m; i++) for (int j = 1; j < m; j++) if (e[i][j] == absent[i][j]) return false;
+    return true;
+  }
+
+  /**
+   * Theorem 131: six points r, q, t, v, w with absent arrows exactly r -> q, q -> r, t -> q, w -> v, one of v -> t or
+   * t -> v, and possibly the loop at v.
+   */
+  static boolean mutualPairMissedFourth(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int r = p[0], q = p[1], t = p[2], v = p[3], w = p[4];
+      for (int type = 0; type < 2; type++)
+        for (int loop = 0; loop < 2; loop++) {
+          int[] fourth = type == 0 ? new int[] {v, t} : new int[] {t, v};
+          int[][] a = loop == 0 ? new int[][] {{r, q}, {q, r}, {t, q}, {w, v}, fourth}
+              : new int[][] {{r, q}, {q, r}, {t, q}, {w, v}, fourth, {v, v}};
+          if (absentExactly(e, a)) return true;
+        }
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 132: s, c, t and third points R: s has no loop, c has no arrow to s and every other point has one; c has a
+   * loop and s -> c; t has no arrow to c and every point of R has one; s -> t, c -> t; the loop at t is free; every point
+   * of R has a loop, all arrows among R and between {s, c} and R are present; the arrows between t and R are free, and
+   * some point of R has no arrow to t and receives one from t.
+   */
+  static boolean seedClassTypedAtT(boolean[][] e) {
+    int m = e.length;
+    for (int s = 1; s < m; s++)
+      for (int c = 1; c < m; c++)
+        for (int t = 1; t < m; t++) {
+          if (s == c || s == t || c == t) continue;
+          if (e[s][s] || e[c][s] || !e[t][s] || !e[c][c] || !e[s][c] || e[t][c] || !e[s][t] || !e[c][t]) continue;
+          boolean ok = true, z = false;
+          for (int r = 1; r < m && ok; r++) {
+            if (r == s || r == c || r == t) continue;
+            if (!e[r][s] || !e[r][c] || !e[s][r] || !e[c][r]) ok = false;
+            for (int u = 1; u < m; u++) if (u != s && u != c && u != t && !e[r][u]) ok = false;
+            if (!e[r][t] && e[t][r]) z = true;
+          }
+          if (ok && z) return true;
+        }
+    return false;
+  }
+
+  /**
+   * Theorem 133: six points s, c, t, u, w with absent arrows exactly the loop at s, c -> s, t -> c, w -> u, one of
+   * u -> t or t -> u, and possibly the loop at u.
+   */
+  static boolean seedThreeLevelChain(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int s = p[0], c = p[1], t = p[2], u = p[3], w = p[4];
+      for (int type = 0; type < 2; type++)
+        for (int loop = 0; loop < 2; loop++) {
+          int[] fifth = type == 0 ? new int[] {u, t} : new int[] {t, u};
+          int[][] a = loop == 0 ? new int[][] {{s, s}, {c, s}, {t, c}, {w, u}, fifth}
+              : new int[][] {{s, s}, {c, s}, {t, c}, {w, u}, fifth, {u, u}};
+          if (absentExactly(e, a)) return true;
+        }
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 135: six points r, q, t, w, u with absent arrows exactly r -> q, q -> r, t -> q and either t -> w and
+   * r -> u (case I) or w -> t and w -> u (case II).
+   */
+  static boolean mutualPairPendantMissed(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int r = p[0], q = p[1], t = p[2], w = p[3], u = p[4];
+      if (absentExactly(e, new int[][] {{r, q}, {q, r}, {t, q}, {t, w}, {r, u}})) return true;
+      if (absentExactly(e, new int[][] {{r, q}, {q, r}, {t, q}, {w, t}, {w, u}})) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /** Theorem 136: all loops; the absent arrows are exactly b -> a, b -> c, d -> c, d -> f (a path a <- b -> c <- d -> f). */
+  static boolean bipartitePath(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int a = p[0], b = p[1], c = p[2], d = p[3], f = p[4];
+      if (absentExactly(e, new int[][] {{b, a}, {b, c}, {d, c}, {d, f}})) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 138: all loops; the absent arrows are exactly y -> x, w -> y, t -> v and either w -> x and t -> j for one j
+   * in {x, y, w} (a triangle), or x -> w and t -> w (a 3-cycle x <- y <- w <- x).
+   */
+  static boolean coreWithLeaf(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int x = p[0], y = p[1], w = p[2], t = p[3], v = p[4];
+      for (int j : new int[] {x, y, w})
+        if (absentExactly(e, new int[][] {{y, x}, {w, y}, {t, v}, {w, x}, {t, j}})) return true;
+      if (absentExactly(e, new int[][] {{y, x}, {w, y}, {t, v}, {x, w}, {t, w}})) return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /** Every point other than those in except has an arrow to t. */
+  private static boolean allArrowsTo(boolean[][] e, int t, int... except) {
+    outer:
+    for (int w = 0; w < e.length; w++) {
+      for (int x : except) if (w == x) continue outer;
+      if (!e[w][t]) return false;
+    }
+    return true;
+  }
+
+  /** h is a host for y: no arrow h -> y, h -> every other point, every point -> h. */
+  private static boolean isHostOf(boolean[][] e, int h, int y) {
+    if (e[h][y]) return false;
+    for (int w = 0; w < e.length; w++) { if (!e[w][h]) return false; if (w != y && !e[h][w]) return false; }
+    return true;
+  }
+
+  /**
+   * Theorem 139: Theorem 107 (anchorSeedSource) with the arrow z -> y also arbitrary: z has arrows to every point
+   * except possibly y, and from every point except s and possibly y; s has no loop; h is a host for y; among h, s, c only
+   * c -> s and the loop at s are absent; y -> s and y -> c.
+   */
+  static boolean anchorSeedSourceFree(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], h = p[1], s = p[2], c = p[3], z = p[4];
+      if (!isHostOf(e, h, y)) continue;
+      boolean ok = true;
+      for (int u : new int[] {h, s, c}) for (int w : new int[] {h, s, c}) {
+        boolean absent = (u == c && w == s) || (u == s && w == s);
+        if (e[u][w] == absent) ok = false;
+      }
+      if (!ok || !e[y][s] || !e[y][c]) continue;
+      for (int w = 0; w < 6; w++) if (w != y && !e[z][w]) ok = false;
+      if (!ok || e[s][z] || !allArrowsTo(e, z, s, y)) continue;
+      return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 140: points y, h, s, c, z: h a host for y; y has a loop; s has no loop and the points with no arrow to s
+   * are s, c, z and possibly y; every point has an arrow to c; every point except y has an arrow to z, and y has none;
+   * z has no arrow to y and c has one; the arrow s -> y is arbitrary.
+   */
+  static boolean anchorSeedSplitClass(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int y = p[0], h = p[1], s = p[2], c = p[3], z = p[4];
+      if (!isHostOf(e, h, y) || !e[y][y]) continue;
+      if (e[s][s] || e[c][s] || e[z][s]) continue;
+      if (!allArrowsTo(e, s, s, c, z, y) || !allArrowsTo(e, c)) continue;
+      if (e[y][z] || !allArrowsTo(e, z, y)) continue;
+      if (e[z][y] || !e[c][y]) continue;
+      return true;
+    } while (nextPermutation(p));
+    return false;
+  }
+
+  /**
+   * Theorem 141: points r, q, s, h1, h2; r, q have loops, s has none; no arrows between r and q; h1 is a host for q and
+   * h2 a host for s; the only further absent arrows are among s -> r, r -> s, s -> q, q -> s, at most one of the first
+   * two, and none of the last two if one of the first two is absent.
+   */
+  static boolean mutualPairSeedHosts(boolean[][] e) {
+    if (e.length != 6) return false;
+    int[] p = {1, 2, 3, 4, 5};
+    do {
+      int r = p[0], q = p[1], s = p[2], h1 = p[3], h2 = p[4];
+      if (!e[r][r] || !e[q][q] || e[s][s] || e[r][q] || e[q][r]) continue;
+      if (!isHostOf(e, h1, q) || !isHostOf(e, h2, s)) continue;
+      int sr = e[s][r] ? 0 : 1, rs = e[r][s] ? 0 : 1, sq = e[s][q] ? 0 : 1, qs = e[q][s] ? 0 : 1;
+      if (sr + rs > 1 || (sr + rs == 1 && sq + qs > 0)) continue;
+      return true;
+    } while (nextPermutation(p));
     return false;
   }
 
