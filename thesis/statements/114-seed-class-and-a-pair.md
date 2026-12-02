@@ -82,3 +82,5 @@ So $E[W]\ge(1-\varepsilon_n)E[W'']$ and $P(W=0)\to0$, as in [Theorem 55](055-fra
 - **The first-moment value** of these classes in `six-point-bounds.txt` grows fast, as it must.
 - **The classifier.** `CentralFrames.seedClass` returns 2 for these frames. None of the 16 six-point classes is absent by any rule (`CentralFramesTest`).
 - Checked by a second AI session, not reviewed by a person. It found no error (fixed: wording of the citation of Theorem 55, a rounded value). It tested (P1) to (P4) with a program of its own and found the same 16 six-point classes and none with fewer points; none is absent or oscillating by any rule.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: Theorem 55's step 3 applies, the bracket has end values $0.068$ and $0.330$, and Lemma 113 is applied legitimately (with $\beta=0.21$, to pools of at least $n^{0.79}$ points, on arrows not yet examined). In all of these, $W$ counts seeds or configurations for which one fixed construction succeeds, and only $W\ge1$ is used, so nothing is overcounted.

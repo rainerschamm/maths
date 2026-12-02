@@ -19,3 +19,5 @@ So $\chi_{\mathcal F}$ has no asymptotic probability. This holds for the six-poi
 - **In the classifier** these classes have the status OSCILLATING, which means "no limiting probability". The sixteen classes that have it by Theorems 71 and 73 have upper limit $1$.
 - **In terms of the formula.** $\chi_{\mathcal F}$ is valid in almost all frames of most sizes; at the sizes of $\mathcal N_q$ it fails in a positive proportion of the frames, at least $c_*$ and, numerically, about one in twelve.
 - *Rests on Theorems 92 and 93, which have been checked by a second AI session only.*
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: both halves, and their consistency (the sizes $\mathcal N_q$ lie in the exceptional set of Theorem 92). For each of the six frames, built again from (P1) to (P3), $S_0$ is the only proper subset that is neither excluded nor crudely bounded.

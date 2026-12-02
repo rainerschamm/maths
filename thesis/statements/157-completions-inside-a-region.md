@@ -117,3 +117,5 @@ With the close pairs, $E[Y^{2}]\le(1+o(1))E[Y]^{2}+E[Y]e^{O(\log^{2}L)}=(1+o(1))
 
 - **Precisions from the check.** $T_2(\sqrt2)=0.12634$, so the bound is $T_2\ge0.1263$. In the one-pair bound the factor of both configurations is $\prod(p_vp'_v)\ge e_2^{14M}$ (not $e_2^{7M}$), still $1-o(1)$. The sum over $b>L/2$ is in fact about $e^{-L\ln L}$.
 - Checked by a second AI session, not reviewed by a person. It found no error: it checked $\pi_2$, that $T$ determines its completion (so the close pairs are bounded by their number), $\Lambda=b(j+w)$, each term of the bound on $\sum\delta_v$, the counting ratios and both cases of $b$, and the independence of the events from the core event.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: $\pi_2$ is exact; $T$ determines $(B,V)$, so the events for a fixed $T'$ are exclusive and the close pairs are bounded by their number, with $E[Y]e^{O(\log^2L)}=o(E[Y]^2)$; $\Lambda=b(j+w)$; each term of (1); both cases of $b$. (In (a), $s/2<y\le\lceil L\rceil$ gives $\binom sy\ge\binom s{\lceil L\rceil}$ directly.)

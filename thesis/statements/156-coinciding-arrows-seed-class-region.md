@@ -38,3 +38,5 @@ Every cell therefore has a bracket of at least $\frac{13}{14}M$, so $Mh-\Lambda\
 - `scripts/thm158_lemma_check.py` tests the identity (1) and the bound arrow by arrow on 30,000 random pairs of explicit configurations ($M=4$ to $20$, $|R|,|R'|\le2M$; random pairs, pairs with the points of one configuration reshuffled, and pairs with part of the points replaced): the identity held in every pair and the bound in all 29,992 pairs with $i\le\frac34M$. This is a test, not a proof.
 
 - Checked by a second AI session, not reviewed by a person. It re-derived the nine products and the identity, checked the chain of inequalities, and tested the lemma exhaustively over the cell vectors for $M=4,6,8$ (about two million cases, with the cells of $R$ up to $2M$); no violation.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: the nine products, the identity and the case analysis by hand; no bracket subtracts a cell of $R$, so its size does not matter; tested on about 39,000 pairs.

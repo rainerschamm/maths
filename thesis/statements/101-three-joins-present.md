@@ -44,3 +44,5 @@ Frame 221 is described in [Lemma 31](031-frame-221-partitions.md). Notation as i
 - **What the partitions look like.** In 16121789: the 215-part has clusters of about $L$ points each; the frame-5 part has an independent set $S$ of $k\approx L-\log_2(2L)$ points and its class $C$ of about $2L$ to $4L$ points, placed away from the 215 clusters. No single-point cluster is used: frames 5 and 11 also have the anchor construction, but that one cannot be joined (Lemma 100, (c)).
 - **Prediction confirmed.** These were the three open six-point classes that the join conjecture of [axiom-patterns.md](../axiom-patterns.md) predicted to be present. Classifier status JOIN.
 - *Checked by a second AI session, not reviewed by a person.* It recomputed every step, confirmed the components and codes of the three classes with the classifier, and found no error.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: the sizes, the extension step for frame 5, (X) and (Y) for frames 5, 11 and 221, Lemma 33 on $n-|U|$ points, and the three classes.

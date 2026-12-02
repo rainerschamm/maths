@@ -87,3 +87,5 @@ So $E[X^{2}]\le(1+o(1))E[X]^{2}$ and $P(X=0)\le E[X^{2}]/E[X]^{2}-1\to0$. **Q.E.
 - **Why exactly $\tau$.** "At least $\tau$" would do for the application, but "exactly" makes the count of the pairs a single multinomial sum.
 - **Numerical check of (1).** For $q=\frac12$, $\beta=0.2$, $d=N=n^{0.8}$, $|M|=n$ the value of $\log_2E[X]$ is $32$ at $L=20$, $313$ at $L=40$, $1751$ at $L=80$ and $8312$ at $L=160$; the leading term $(1-3\beta)L^{2}$ is $160$, $640$, $2560$, $10240$, and the difference is between $1.48$ and $1.65$ times $L\log_2L$, as stated.
 - Checked by a second AI session, not reviewed by a person. It found no error and recomputed the numbers above.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct, and uniform in $D$, $Q$ and $M$ as claimed; the factor for the points of $M$ is valid also when $M$ contains $D$, $R$ or $R'$.

@@ -41,3 +41,5 @@ So every bracket is at least $\frac34M$, $Mh-\Lambda\ge\frac34Mh$, and $\Lambda\
 - The proof gives in fact $\Lambda\le\frac14Mh$ in its first case.
 - `scripts/thm153_lemma_check.py` tests the lemma arrow by arrow on 36,394 random pairs; no violation.
 - Checked by a second AI session, not reviewed by a person: it re-derived the 25 products and the identity, checked the chain of inequalities, and searched for counterexamples by simulated annealing over the cells ($M=8$ to $64$); none found.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: all 25 products, the identity, the non-negativity of every bracket and the case analysis were derived again by hand, and the lemma was tested arrow by arrow on about 39,000 pairs.

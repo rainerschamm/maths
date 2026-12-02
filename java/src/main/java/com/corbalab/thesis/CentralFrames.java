@@ -42,7 +42,7 @@ import java.util.TreeMap;
  *   <li>LEAVES: absent by Theorem 90 (for p = 1/2), the same criterion in which a cluster may hang
  *       on a cycle of absent arrows by a single arrow (leaves, pins, capped and tied leaves;
  *       Lemma 89).
- *   <li>TIE: absent by Theorem 91 (chainTie), Theorem 106 (twoLeafTie) or Theorem 111 (seedTie), for p = 1/2: for Theorem 91, the criterion of Theorem 90 fails for one set only,
+ *   <li>TIE: absent by Theorem 91 (chainTie), Theorem 106 (twoLeafTie), Theorem 111 (seedTie) or Theorem 145 (pairTwoLeafTie), for p = 1/2: for Theorem 91, the criterion of Theorem 90 fails for one set only,
  *       where the cost of a chain equals the gain of a hosted point; the first moment is of the
  *       order of 1 / sqrt(log n).
  *   <li>ANCHOR: the anchor construction applies (Lemma 10). Partition present.
@@ -670,7 +670,8 @@ public class CentralFrames {
 
   /**
    * Corollary 105 (tree frames): the six-point classes for which scripts/tree_frames_check.py finds
-   * parameters satisfying conditions (C1) to (C4) of Theorem 105.
+   * parameters satisfying conditions (C1) to (C4) of Theorem 105; (C5), added in December 2026, holds for the three
+   * of them with two leaf levels, and none has more than one node in mode choose.
    */
   private static final java.util.Set<Integer> TREE_FRAMES = java.util.Set.of(4193759, 4193789, 8256991, 8257021,
       8370171, 8372093, 16056311, 16119799, 16121567, 16121597, 16242655, 16242683, 16244575, 16244605);
@@ -1102,6 +1103,11 @@ public class CentralFrames {
    * no arrow to y.
    */
   static boolean chainTie(boolean[][] e) {
+    // the other sets by Theorems 88, 90, 108, 109 only (addendum to Theorem 109), not 110 or 144
+    return withLayers(true, true, false, false, () -> chainTie0(e));
+  }
+
+  private static boolean chainTie0(boolean[][] e) {
     int m = e.length, s0 = -1;
     for (int mask = 0; mask < (1 << m) - 1; mask++) if (criterionRule(e, mask) == 0) { if (s0 >= 0) return false; s0 = mask; }
     if (s0 < 0 || Integer.bitCount(s0) != 4) return false;
@@ -1182,6 +1188,11 @@ public class CentralFrames {
    * Theorems 88 and 90 (criterionRule != 0). Only frames with exactly five non-central points.
    */
   static boolean twoLeafTie(boolean[][] e) {
+    // the other sets by Theorems 88, 90, 108, 109 only (addendum to Theorem 109), not 110 or 144
+    return withLayers(true, true, false, false, () -> twoLeafTie0(e));
+  }
+
+  private static boolean twoLeafTie0(boolean[][] e) {
     int m = e.length;
     if (m != 6) return false;
     int s0 = (1 << m) - 2;                                // all non-central points
@@ -1548,6 +1559,17 @@ public class CentralFrames {
   /** criterion(e, true) with Theorems 108 and 109 but without Theorem 110 (thread-safe; for labelling). */
   /** Whether Theorem 144 (pinning families of merged leaves) is used in the current thread (for labelling). */
   private static final ThreadLocal<Boolean> PIN_FAMILY_ON = ThreadLocal.withInitial(() -> true);
+
+  /** Runs f with the extensions of Theorem 90 switched as given (108, 109, 110, 144), restoring the switches after. */
+  private static boolean withLayers(boolean joint, boolean pair, boolean pinned, boolean pinFamily, java.util.function.BooleanSupplier f) {
+    boolean j = JOINT_ON.get(), pr = PAIR_ON.get(), pn = PINNED_ON.get(), pf = PIN_FAMILY_ON.get();
+    JOINT_ON.set(j && joint); PAIR_ON.set(pr && pair); PINNED_ON.set(pn && pinned); PIN_FAMILY_ON.set(pf && pinFamily);
+    try {
+      return f.getAsBoolean();
+    } finally {
+      JOINT_ON.set(j); PAIR_ON.set(pr); PINNED_ON.set(pn); PIN_FAMILY_ON.set(pf);
+    }
+  }
 
   /** criterion(e, true) without Theorem 144 (thread-safe; for labelling). */
   static boolean criterionWithoutPinFamily(boolean[][] e) {
@@ -2402,6 +2424,11 @@ public class CentralFrames {
    * forced; every other proper set is covered (criterionRule != 0). Theorem 106 with the head replaced by a mutual pair.
    */
   static boolean pairTwoLeafTie(boolean[][] e) {
+    // the other sets by Theorems 88 and 90 only, as Theorem 145 is stated
+    return withLayers(false, false, false, false, () -> pairTwoLeafTie0(e));
+  }
+
+  private static boolean pairTwoLeafTie0(boolean[][] e) {
     int m = e.length;
     if (m != 6) return false;
     int s0 = (1 << m) - 2;

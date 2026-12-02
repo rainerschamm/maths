@@ -62,3 +62,5 @@ The other clusters do not qualify: their $nq^{k}$ can be below $L$ (for example 
 - **Relation to joins.** If $t$ had an arrow to $s$ as well, $s$ would be a complete point and $\mathcal F'+_ts$ would be a join with $C_1$ ([Lemma 100](100-join-lemma.md), remark). Here the single missing arrow $t\not\to s$ ties the new cluster to $P_t$.
 - **A second proof for frame 16239.** Frame 16239 is frame 215 with a source missed by its seed, so Lemma 103 gives an independent proof of the 16239 half of [Theorem 62](062-frames-30639-16239-present.md); the new cluster $R$ is the set $Q$ of that proof.
 - *Checked by a second AI session, not reviewed by a person.* It found no error, confirmed the table against the cited proofs and the four classes by explicit isomorphisms.
+
+- Checked a second time in December 2026, by an AI session on a different model from the one that wrote and first checked it; not reviewed by a person. Correct: the three bullets (Harris's inequality in the right direction), the partition step, (S1) and (S2) against the definitions in Theorems 45, 77, 62 and 79, and the four classes.
