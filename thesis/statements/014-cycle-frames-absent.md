@@ -74,7 +74,7 @@ since $\frac s2-L>\frac L4$. For $n\ge(2m)^{4}$ the ratio is at most $\frac12$, 
 ## Remarks and checks
 
 - *Where $m\ge3$ is used.* Only in Step 3: the smallest of $m$ clusters with at most $\frac52L$ points in total has fewer than $L$ points, so the central cluster cannot be expected to send arrows into it. For $m=2$ the two clusters can both have about $L$ points and this argument fails. Those frames (patterns 0, 2 and 4) have kernels and are covered by [Theorem 3](003-frames-with-kernel.md).
-- *Which frames are new.* By Richardson's theorem a finite digraph without odd directed cycles has a kernel. So among the frames covered by Theorem 14, the ones that are not already absent by [Theorem 3](003-frames-with-kernel.md) are those whose $y$-part contains an odd directed cycle. $C_m$ for odd $m$ is the simplest example. Among the 4-point frames the only one is frame 98.
+- *Which frames are new.* By Richardson's theorem a finite digraph without odd directed cycles has a kernel. So among the frames covered by Theorem 14, the ones that are not already absent by [Theorem 3](003-frames-with-kernel.md) are among those whose $y$-part contains an odd directed cycle. $C_m$ for odd $m$ is the simplest example. Among the 4-point frames the only one is frame 98.
 - *The bound is crude.* For $p=\tfrac12$ the intermediate bound (2) is above the exact first-moment sum at every $n$ checked, and far from it:
 
   | | $n=20$ | $40$ | $80$ | $160$ |
@@ -85,3 +85,5 @@ since $\frac s2-L>\frac L4$. For $n\ge(2m)^{4}$ the ratio is at most $\frac12$, 
   | $C_5$: $\log_{10}\sum_sT_s$ | $-0.4$ | $-2.9$ | $-4.6$ | |
 
   The closed form of the theorem only drops below $1$ between $n=10^{20}$ and $10^{30}$. As in [Theorem 13](013-frame-20-absent.md), this does not affect the limit. The exact values are from `FullSum` in `java/`.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. Correct for every $p$, with no lattice effect; the table was reproduced. One remark was false as worded and is corrected above: a frame whose $y$-part contains an odd directed cycle can still have a kernel (a 3-cycle whose three points all point to a sink), so the frames not covered by Theorem 3 are *among* those with an odd directed cycle. The claim for four points (only frame 98) is right.

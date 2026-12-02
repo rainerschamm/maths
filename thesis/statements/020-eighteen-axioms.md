@@ -21,3 +21,5 @@ Earlier results that are special cases:
 - [Theorem 14](014-cycle-frames-absent.md): a loopless oriented graph on $m\ge3$ points has at least $m+\binom m2\ge m+1$ absent arrows, and no host, because a host has a loop.
 
 **Corollary 20.** None of the 18 frames has a kernel or maps onto $K_5$ or $K_9$. Since the 3-point classification is complete, none of them has a smaller absent image, so all 18 are minimal absent frames. By [Corollary 12](012-minimal-absent-frames.md) (Proposition 4.4 of Goranko 2020), each $\chi_{\mathcal F}$ is in $ML^{as}\setminus ML^{r}$ and does not follow from $ML^{r}$ together with the formulae of all other frames that are not images of $\mathcal F$.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. Correct: the counts agree with the classifier (four points: 104 classes, 71 sparse, 18 new, the list of 18 as stated; none of the 22 minimal absent frames has a kernel, and their three-point images are only present patterns).

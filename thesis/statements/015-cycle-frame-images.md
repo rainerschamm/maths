@@ -30,3 +30,5 @@ So $h(y_{1+t})=\sigma^{t}(w_1)$ with $w_1=h(y_1)$, and $\sigma^{m}(w_1)=w_1$. Th
 ## Remarks and checks
 
 **Check.** The list agrees with a brute-force enumeration of all kernel partitions of $C_m$ for $m=3,4,5,6,7,9$ (`scripts/pmorphic_images.py`): for example the images of $C_9$ are the reflexive point, $C_1$, $C_3$ and $C_9$, and those of $C_6$ are the reflexive point, $K_2$, $C_1$, $C_2$, $C_3$ and $C_6$.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. Correct. A brute-force enumeration of all set partitions of $C_m$ for $m=1,\dots,10$ gives exactly the images stated: the reflexive point, $C_d$ for $d\mid m$, and $K_2$ iff $m$ is even.

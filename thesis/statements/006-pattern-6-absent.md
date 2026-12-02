@@ -149,3 +149,5 @@ The list of maps was found by brute force over all maps between the frames, and 
 | $10^{15}$ | 0.000180 | 0.000180 | 0.000489 |
 
 [Lemma 2](002-poisson-sum.md)'s bound was also checked against $\sum\pi$ at these $n$; it holds but is loose until $n$ is very large, because $\delta\approx0.19$ makes its second term decay slowly. The conditions "$2L\le n/4$ and $4L\le\frac12\sqrt n$" hold from about $n=2\times10^{4}$ for $p=\tfrac12$.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. Correct for every $p$ and every large $n$ (Lemma 2 holds at every $n$, so there is no lattice gap); cases A to D cover all sizes, and the numerical table was recomputed. Precision: "the rate cannot be improved" rests on numerics only (a search for the peak over $2^{30}\le n\le2^{31}$ gave $0.0061$ against $1/(2\pi\cdot30)=0.0053$). The classifier settles $K_6$ by its kernel (Theorem 3); this theorem adds the bound on the expected number.

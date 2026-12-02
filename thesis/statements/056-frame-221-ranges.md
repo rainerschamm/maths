@@ -9,3 +9,5 @@
 Unlike type E, frame 221 is never absent: the best position always has exponent $2\ln2$.
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct: present for $q>1/(e\gamma_+)=0.068677$ ($\gamma_+=5.35669$).
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check, and Lemma 33 in full), not reviewed by a person. Correct: $\gamma_+=5.35669$ and $1/(e\gamma_+)=0.068677$ were recomputed. Precision: for $q<1/(e\gamma_+)$ one needs $\psi\le-\delta$ on an interval of positions, which holds by the continuity of $\psi$ in the position; "$\psi<0$" alone is not enough for Theorem 55 (b). Nothing is said about $q$ between $0.0686$ and $0.0687$.

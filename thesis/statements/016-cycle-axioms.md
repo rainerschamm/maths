@@ -33,3 +33,5 @@ $$
 - **The minimal absent frames are not bounded in size.** There is one with $p+1$ points for every odd prime $p$.
 
 **What the proofs rest on.** [Theorem 14](014-cycle-frames-absent.md) is self-contained apart from the formula for $\Phi_{\mathcal F}$. [Theorem 15](015-cycle-frame-images.md) is elementary. Corollary 16 uses the thesis's Theorem 3.30, Lemma 3.26 and Theorem 3.34 (Proposition 3.5, Lemma 2.3 and Proposition 4.4 in Goranko 2020). Richardson's theorem is used only in a remark.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. Correct for every $p$: (1), (2), (3) and the reason for odd primes (for even $m$, $C_m$ has a kernel; for odd composite $m$ it maps onto the absent $C_d$). In (2), $C_r\vDash\chi_{C_{r'}}$ uses Lemma 3.26 in its form for 2-step complete frames. (The letter $p$ denotes both the prime and the probability of an arrow, and $\Phi$ both the family of formulae and the probability of a partition.) The claims about Goranko's Proposition 4.7 were not checked.

@@ -55,7 +55,7 @@ The smallest and largest value of $\Psi$ over all positions, computed by `script
 | $0.05$ | $0.95$ | $-1.408$ | $0.014$ |
 | $0.03$ | $0.97$ | $-2.236$ | $0$ |
 
-In every row $\Psi^{-}$ has the same smallest and largest value as $\Psi$. The smallest value passes through $0$ at $q^{*}=0.2514976$ (corrected in December 2026 from $0.25146$) and the largest at $q_0\approx0.04904$.
+In every row $\Psi^{-}$ has the same smallest and largest value as $\Psi$. The smallest value passes through $0$ at $q^{*}=0.2514976$ (corrected in December 2026 from $0.25146$) and the largest at $q_0=0.0490381$, the root of $(1+2q)^3=27q$ (see [Corollary 54](054-type-e-oscillating.md)).
 
 ### Proof of (b): the first moment
 

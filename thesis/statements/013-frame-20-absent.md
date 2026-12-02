@@ -6,7 +6,7 @@
 
 Frame 20 has points $x,y_1,y_2,y_3$, with $x$ central (loop, and arrows to and from every $y_i$). Among the $y$'s there are only two arrows: $y_1\to y_3$ and the loop at $y_2$.
 
-So $y_1$ and $y_3$ have no loops, $y_2$ is not connected to $y_1$ or $y_3$ in either direction, and $y_3$ has no arrow to $y_1$. Frame 20 has no kernel and no smaller central image (checked by `CentralFrames`), so by [Corollary 12](012-minimal-absent-frames.md) its formula is irredundant once it is shown to be absent.
+So $y_1$ and $y_3$ have no loops, $y_2$ is not connected to $y_1$ or $y_3$ in either direction, and $y_3$ has no arrow to $y_1$. Frame 20 has no kernel and no smaller absent image (its only proper image is the one-point reflexive frame) (checked by `CentralFrames`), so by [Corollary 12](012-minimal-absent-frames.md) its formula is irredundant once it is shown to be absent.
 
 **Theorem 13.** For every fixed $0<p<1$, with $q=1-p$ and $L=\log_{1/q}n$, and all sufficiently large $n$,
 
@@ -17,7 +17,7 @@ $$
 Both terms tend to $0$ faster than any power of $n$ (the second is $e^{-c(\log n)^2}$). So frame 20 is absent, and by [Corollary 12](012-minimal-absent-frames.md)
 
 $$
-\chi_{20}\in ML^{as}\setminus ML^{r},\qquad\text{and }\chi_{20}\text{ is not implied by }ML^{r}\cup\{\chi_{\mathcal F_1}:\mathcal F_1\not\cong\text{frame }20\}.
+\chi_{20}\in ML^{as}\setminus ML^{r},\qquad\text{and }\chi_{20}\text{ is not implied by }ML^{r}\cup\{\chi_{\mathcal F_1}:\mathcal F_1\text{ not a p-morphic image of frame }20\}.
 $$
 
 ### Proof
@@ -82,3 +82,5 @@ since $\frac34 s-L>\frac98L-L=\frac L8$. For $n\ge2^{16}$ the ratio $2n^{-1/8}$ 
 | $10^{30}$ | $-10200$ | – | $-485$ |
 
 The intermediate bound (2) is already below $1$ at $n=10$. The closed form only becomes effective between $n=10^{12}$ and $10^{16}$, because Step 4 trades $e^{-pn^{1/4}}$ against $(2n)^{3L/2}$. As with the pattern-9 proof, this is harmless for a limit statement. The exact values come from `FullSum` ($n\le200$) and `TruncatedSum` (larger $n$) in `java/`.
+
+- Checked by a second AI session in December 2026 (the last statements without a recorded check), not reviewed by a person. The bound and the absence are correct, for every $p$ and along all $n$; the table was reproduced. **The displayed consequence was false as written and is corrected above:** the one-point reflexive frame is a p-morphic image of frame 20 (its only proper image), so $\chi_{20}$ does follow from the formula of that frame; the correct statement excludes the p-morphic images of frame 20 (Theorem 11), or speaks of the formulae of absent frames only (Corollary 12).

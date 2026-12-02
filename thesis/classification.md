@@ -160,7 +160,7 @@ Most of the proofs hold for every fixed $p$, and then so does the category. Wher
 
 | Frames | present | oscillating | absent | Where |
 |---|---|---|---|---|
-| 215 and 30207 (frames of type E) | $p<0.7485$ | $0.7486<p<0.9509$ | probably for $p>0.951$ (proved except at one position of $n$) | [Theorem 52](statements/052-type-e.md) |
+| 215 and 30207 (frames of type E) | $p<0.7485$ | $0.7486<p<0.9509$ | probably for $p>0.951$ (proved except near one position of $n$) | [Theorem 52](statements/052-type-e.md) |
 | 221 | $p<0.9313$ | $p>0.9314$ | never | [Theorem 55](statements/055-frame-221-every-p.md) |
 | 30651, 30655 ([Theorem 39](statements/039-in-seeds.md) with a seed without a loop that a bulk point misses) | $p<0.9313$ | $p>0.9314$ | never | [Theorem 57](statements/057-in-seeds-every-p.md) |
 
