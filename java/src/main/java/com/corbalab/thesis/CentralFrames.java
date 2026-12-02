@@ -1931,12 +1931,41 @@ public class CentralFrames {
   }
 
   /**
+   * Corollaries 165 and 166: f is a frame without complete points, obtained from a frame with complete points that no
+   * earlier rule settles. Returns the status of the frame with the complete points (that of f under the presence
+   * theorems from 100 on, by Lemma 81 or Lemma 163; OSCILLATING for the frames of Theorem 147 and Corollary 94), or
+   * null. If Theorem 71 or 92 holds for the frame itself (almostAbsentItself), only OSCILLATING is returned: presence
+   * would contradict those theorems.
+   */
+  static Status withCompletePoints(boolean[][] f, boolean almostAbsentItself) {
+    Status st = null;
+    if (chainWithTwoChoices(f) || treeFrame(f) || mutualPairDoubled(f) || mutualPairBoth(f) || mutualPairTyped(f) || mutualPairMissed(f)
+        || threeCyclePendant(f) || trianglePendant(f) || mutualPairMissedFourth(f) || mutualPairPendantMissed(f) || bipartitePath(f) || coreWithLeaf(f)) st = Status.MOMENT;
+    else if (joinPresent(f)) st = Status.JOIN;
+    else if (sourceAdded(f) || anchorSeedSource(f) || anchorSeedSourceFree(f)) st = Status.SOURCE;
+    else if (seedClass(f) > 0 || seedClassMissed(f) || seedClassKernel(f) || seedClassAvoided(f) || seedClassIndependentMissed(f) || seedClassInnerSet(f)
+        || seedSplitClass(f) || seedClassTypedAtT(f) || seedThreeLevelChain(f)) st = Status.CHAIN;
+    else if (anchorSeedSplitClass(f)) st = Status.ANCHORED;
+    else if (mutualPairSeedHosts(f)) st = Status.MOMENT;
+    else if (anchorSeedTwoParts(f)) st = Status.ANCHORED;
+    else if (thinAnchor215(f)) st = Status.MOMENT;
+    else if (chainSourcePresent(f)) st = Status.CHAIN;
+    else if (anchorSetInSeedClass(f)) st = Status.ANCHORED;
+    else if (seedTwoPartsTwoLeaves(f)) st = Status.CHAIN;
+    else if (pairRegionLeaf(f)) st = Status.MOMENT;
+    else if (seedClassSharedLeaf(f)) st = Status.CHAIN;
+    else if ((anchoredMutualPair(f) && criterionWithTies(f)) || cutOffReachedByAnchor(f)) st = Status.OSCILLATING;
+    if (st != null && st != Status.OSCILLATING && almostAbsentItself) return null;
+    return st;
+  }
+
+  /**
    * The status of one frame, by the first rule that applies. bespoke: whether it is one of the
    * 3-point frames K5, K9. TRANSFER uses the classification of all smaller frames.
    */
   static Status status(boolean[][] e, boolean bespoke) {
-    boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82: only for the rules of the theorems in its table (59, 61, 62, 77, 79)
-    Status st;
+    boolean[][] e0 = withoutCompletePoints(e);   // Corollary 82 for the rules of the theorems in its table (59, 61, 62, 77, 79); Corollaries 165, 166 below for the others
+    Status st, st0;
     if (hasKernel(e)) st = Status.KERNEL;
     else if (hasAbsentImage(e)) st = Status.TRANSFER;
     else if (bespoke) st = Status.BESPOKE;
@@ -1972,6 +2001,7 @@ public class CentralFrames {
     else if (pairRegionLeaf(e)) st = Status.MOMENT;   // Theorem 155
     else if (seedClassSharedLeaf(e)) st = Status.CHAIN;   // Theorem 158
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e)) || cutOffReachedByAnchor(e)) st = Status.OSCILLATING;   // ... Theorem 147   // Corollary 74; Corollary 94
+    else if (e0.length < e.length && (st0 = withCompletePoints(e0, almostAbsent(e) || criterionWithTies(e))) != null) st = st0;   // Corollaries 165, 166
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else st = Status.OPEN;
     return st;

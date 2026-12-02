@@ -222,3 +222,8 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 159 | Theorem | [The six frames of Corollary 94: the upper limit is at most 0.0899](159-upper-limit-below-one.md) | p = 1/2 | new after the renumbering |
 | 160 | Corollary | [The six frames of Corollary 94: the upper limit is at least 0.0825](160-upper-limit-lower-bound.md) | p = 1/2 | new after the renumbering |
 | 161 | Theorem | [The six frames of Corollary 94: the number of partitions is asymptotically Poisson, and the upper limit is 1 − e^{−λ*} = 0.0860](161-poisson-limit.md) | p = 1/2 | new after the renumbering |
+| 162 | Lemma | [No set of points is missed by many more points than expected](162-sizes-of-missed-sets.md) | every p | new after the renumbering |
+| 163 | Lemma | [Adding complete points when the central cluster is cut out by an anchor](163-complete-points-beside-an-anchor.md) | every p | new after the renumbering |
+| 164 | Lemma | [The join lemma gives partitions with small clusters](164-join-with-small-clusters.md) | p = 1/2 | new after the renumbering |
+| 165 | Corollary | [The presence theorems from 100 on, with further complete points](165-presence-theorems-with-complete-points.md) | p = 1/2 | new after the renumbering |
+| 166 | Corollary | [The oscillating frames of Theorem 147 and of Corollary 94, with further complete points](166-oscillating-frames-with-complete-points.md) | p = 1/2 | new after the renumbering |

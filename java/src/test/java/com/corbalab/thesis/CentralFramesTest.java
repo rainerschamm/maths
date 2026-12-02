@@ -690,6 +690,23 @@ class CentralFramesTest {
     }
 
     @Test
+    void completePointsAddedToSixPointFrames() {
+        // Corollaries 165 and 166: every present or oscillating six-point class stays so with one complete point added,
+        // and no absence rule holds for the larger frame
+        for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(6).entrySet()) {
+            CentralFrames.Status st = en.getValue();
+            if (st.absent()) continue;
+            boolean[][] f = CentralFrames.frame(6, en.getKey());
+            boolean[][] e = new boolean[7][7];
+            for (boolean[] row : e) java.util.Arrays.fill(row, true);
+            for (int i = 0; i < 6; i++) for (int j = 0; j < 6; j++) e[i][j] = f[i][j];
+            CentralFrames.Status st7 = CentralFrames.status(e, false);
+            assertFalse(st7.absent() || st7 == CentralFrames.Status.OPEN || st7 == CentralFrames.Status.ALMOST_ABSENT, "code " + en.getKey() + " " + st7);
+            assertEquals(st == CentralFrames.Status.OSCILLATING, st7 == CentralFrames.Status.OSCILLATING, "code " + en.getKey());
+        }
+    }
+
+    @Test
     void initialComponentsOfTheAbsentGraph() {
         // Theorem 102: if some initial strong component of the absent graph is not a single sink, the frame
         // is absent; every such class is classified absent

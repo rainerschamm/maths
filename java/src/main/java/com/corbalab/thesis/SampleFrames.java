@@ -19,6 +19,9 @@ import java.util.Random;
 public final class SampleFrames {
   private SampleFrames() {}
 
+  /** With -Dsample.dump=true every unsettled frame of the sample is written to standard error (missing arrows, tab, list). */
+  private static final boolean DUMP = Boolean.getBoolean("sample.dump");
+
   public static void main(String[] a) {
     int m = Integer.parseInt(a[0]);
     int per = a.length > 1 ? Integer.parseInt(a[1]) : 300;
@@ -48,11 +51,13 @@ public final class SampleFrames {
           case KERNEL: group = 0; how[0]++; break;
           case TRANSFER: group = 0; how[1]++; break;
           case SPARSE: group = 0; how[2]++; break;
-          case MERGED: case CYCLE: case CUTOFF: case BESPOKE: group = 0; how[3]++; break;
+          case MERGED: case CYCLE: case CUTOFF: case BESPOKE: case CRITERION: case LEAVES: case TIE: group = 0; how[3]++; break;
           case OSCILLATING: group = 2; how[5]++; break;
           case ALMOST_ABSENT: group = 2; how[6]++; break;
-          case OPEN: group = 3; if (examples.size() < 10 && t % 7 == 0) examples.add(f + " missing; absent: " + absentArrows(e)); break;
+          case OPEN: group = 3; if (examples.size() < 10 && t % 7 == 0) examples.add(f + " missing; absent: " + absentArrows(e));
+            if (DUMP) System.err.println(f + "\t" + absentArrows(e)); break;
           default:
+            if (st.absent()) throw new IllegalStateException("absent status not grouped: " + st);
             group = 1;
             if ((st == CentralFrames.Status.MOMENT && !CentralFrames.secondMoment(e)) || st == CentralFrames.Status.CHAIN) how[4]++;
         }
