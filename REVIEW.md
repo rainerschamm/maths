@@ -37,6 +37,8 @@ After that the results fall into five groups that can be checked independently o
 
 The older absence results (kernel, transfer, sparse frames, merged hosts, critical cycles: statements 3 to 27, 50; and the single-shape first-moment theorems 66 to 70, 75, 76) settle most classes by number. They are not listed as a group because group A re-proves most of them by a different argument: Theorem 88 holds for 3 of 7, 72 of 92, 2,755 of 2,966 and 286,025 of 291,253 absent classes at the four sizes. So checking group A checks most of the absence side at once.
 
+**Computational checks** (HISTORY steps 90 and 91): every classifier rule has been compared with an independent implementation of its theorem's hypotheses on all classes with up to six points (the criterion of Theorems 88 and 90 set by set, written from the texts alone); the transfer rule on all six-point classes; and the construction step of every presence theorem from 101 on by planted configurations (about 16,000, all valid). These check that the code applies the theorems as stated and that the constructions give partitions; they do not check the probabilistic estimates.
+
 ## 3. Suggested order
 
 ### First: group A (Theorem 88 with Lemma 87)

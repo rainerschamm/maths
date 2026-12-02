@@ -1578,7 +1578,7 @@ public class CentralFrames {
     }
   }
 
-  /** criterion(e, true) without the changes of Theorems 108 and 109 (thread-safe; for labelling). */
+  /** criterion(e, true) without the changes of Theorems 108, 109 and 110 (switching off JOINT_ON also switches off Theorem 110; thread-safe; for labelling). */
   static boolean criterionWithoutJoint(boolean[][] e) {
     JOINT_ON.set(false);
     try {
