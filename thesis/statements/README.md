@@ -227,3 +227,7 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 164 | Lemma | [The join lemma gives partitions with small clusters](164-join-with-small-clusters.md) | p = 1/2 | new after the renumbering |
 | 165 | Corollary | [The presence theorems from 100 on, with further complete points](165-presence-theorems-with-complete-points.md) | p = 1/2 | new after the renumbering |
 | 166 | Corollary | [The oscillating frames of Theorem 147 and of Corollary 94, with further complete points](166-oscillating-frames-with-complete-points.md) | p = 1/2 | new after the renumbering |
+| 167 | Proposition | [Images are quotients by congruences](167-congruences-and-images.md) | every p | new after the renumbering |
+| 168 | Theorem | [A minimal absent frame of every size: all arrows but a cycle](168-cycle-of-absent-arrows.md) | every p | new after the renumbering |
+| 169 | Proposition | [An absent frame whose proper quotients are all anchor frames is minimal](169-axioms-with-anchor-quotients.md) | every p | new after the renumbering |
+| 170 | Proposition | [Minimality relative to a set of absence theorems](170-minimality-relative-to-theorems.md) | not about p | new after the renumbering |
