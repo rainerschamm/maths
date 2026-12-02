@@ -163,15 +163,17 @@ With $W$ the number of configurations for which $G_\omega$ holds and the three i
 
 - **How fully this is written out.** In full, except the far pairs, which are those of Theorem 79 with the numbers of this proof (the bound for one pair is derived as in step 1 of the proof of [Lemma 48](048-frame-215-few-common.md)). Lemma 122 is complete.
 - **The set $W$ in cases B and C.** There $Z(W)=\emptyset$: every point must send an arrow into $W$. A set of $L-\log_2L$ points is missed by about $L$ points, and by none with probability $e^{-\varpi}$, between $n^{-2}$ and $n^{-1}$. The number of ways of dividing $Z(X)$ and $Z(Y)$ outweighs this. Making $W$ larger would help $W$ but cost more elsewhere: the points of $W$ send no arrows into $X$ and $Y$.
-- **The exact expected number.** $\ln E[W'']=\ln(N\pi)$ from the formulas above, over the sizes with $L_0\le L<L_0+10$ on a grid of $0.002$ in $L$; smallest and largest value:
+- **The exact expected number.** $\ln E[W'']=\ln(N\pi)$ from the formulas above, over the sizes with $L_0\le L<L_0+10$ evaluated on both sides of every jump of the sizes (between jumps it is concave in $L$); smallest and largest value:
 
 | $L_0$ | 20 | 40 | 80 | 160 | 320 | 640 |
 |---|---|---|---|---|---|---|
-| case A | 1.2, 19.6 | 18.4, 40.7 | 54.9, 84.8 | 130.6, 174.0 | 284.4, 353.7 | 593.9, 715.3 |
-| case B | 2.6, 25.2 | 22.1, 49.7 | 63.2, 100.5 | 147.6, 203.6 | 319.5, 411.8 | 665.9, 830.0 |
-| case C | −6.6, 22.9 | 2.6, 47.6 | 23.2, 98.2 | 66.8, 201.1 | 156.5, 408.5 | 337.7, 824.9 |
+| case A | 1.2, 19.6 | 18.3, 40.7 | 54.9, 84.8 | 130.5, 174.0 | 284.0, 353.7 | 593.7, 715.3 |
+| case B | 2.6, 25.2 | 22.0, 49.7 | 63.0, 100.5 | 147.5, 203.6 | 319.1, 411.8 | 664.8, 830.0 |
+| case C | −6.7, 22.9 | 2.5, 47.6 | 23.1, 98.2 | 66.5, 201.1 | 155.8, 408.5 | 336.9, 824.9 |
 
-  So the expected number exceeds $1$ at all sizes from about $L=20$ (A, B) and $L=40$ (C). The smallest values are $0.93L$, $1.04L$, $0.53L$ at $L\approx640$, in line with the bounds $0.908$, $1.049$, $0.440$ of step 1 (for case B the bound is approached from below because of the factors $L^{-C_1}$). The bounds for the pairs take effect much later. Nothing was simulated.
+  So the expected number exceeds $1$ at all sizes from about $L=18.2$ (A), $L=17.6$ (B) and $L=35.2$ (C). The smallest values are $0.93L$, $1.04L$, $0.53L$ at $L\approx640$, in line with the bounds $0.908$, $1.049$, $0.440$ of step 1 (for case B the bound is approached from below because of the factors $L^{-C_1}$). The bounds for the pairs take effect much later. Nothing was simulated.
 - **These sizes are not those of the largest expected number.** `scripts/triangle_pendant_expected.py` sums over all sizes, with $T$ near $L$, and finds a larger expected number: $e^{1.08L}$ to $e^{1.30L}$ near $L=320$, against $e^{0.89L}$ to $e^{1.1L}$ here in case A. The sizes here are chosen so that $V$ is large and the configuration has four sets.
 - **The classifier.** `CentralFrames.trianglePendant` recognises the three classes (status MOMENT).
 - Checked by a second AI session, not reviewed by a person. It found no error or gap in any of the three cases. It verified each regrouping of step 1 and recomputed the table to the printed digit; for the close pairs it went through every position of a new point for each $J$ and confirmed the free family named in the proof, and tested by brute force about 34,000 close pairs with $M=24$ to $64$ (new points from $O$, $T$ and the other sets): the named families were free, the cost arrows distinct and more than $\frac78M(2A+B)$, in every pair. No absence rule of the classifier holds for any of the three classes.
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every jump of the integer sizes (between jumps the logarithm of the expected number is concave in $L$), instead of on a grid; the corrected values are above. No proof uses them.

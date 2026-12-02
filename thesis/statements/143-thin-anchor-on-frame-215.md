@@ -140,24 +140,24 @@ $$
 
 by [Lemma 46](046-frame-215-first-moment.md); and $\sigma\ge n^{-5}$ as there, since $\binom nkq^{k^{2}}\le e^{U}\le n^{4.4}$.
 
-**Numerical check** (`scripts/thm143_expected.py`, the lower bound of (c) summed exactly, natural logarithms; minimum and maximum over 64 positions of $n$ in $[L_0,L_0+1)$):
+**Numerical check** (`scripts/thm143_expected.py`, the lower bound of (c) summed exactly, natural logarithms; minimum (at both sides of every step of the sizes) and maximum over $n$ in $[L_0,L_0+1)$):
 
 | class | case | loop | $L_0=64$ | $128$ | $256$ | $512$ | $1024$ | $E[W]>1$ from $L\approx$ |
 |---|---|---|---|---|---|---|---|---|
-| 8370167 | $Sy$ | yes | 5 to 24 | 34 to 66 | 93 to 152 | 216 to 327 | 463 to 680 | 50 |
-| 8108023 | $Sy$ | no | $-39$ to $-11$ | $-23$ to 20 | 24 to 95 | 132 to 257 | 364 to 595 | 174 |
-| 16119805 | $Py$ | yes | $-6$ to 15 | 20 to 55 | 77 to 139 | 196 to 312 | 442 to 662 | 74 |
-| 16119741 | $Py$ | no | $-51$ to $-19$ | $-37$ to 11 | 7 to 83 | 113 to 243 | 342 to 578 | 207 |
-| 16121341 | $yS$ | yes | 16 to 31 | 45 to 74 | 106 to 161 | 230 to 337 | 479 to 690 | 29 |
-| 8109791 | $yS$ | no | $-28$ to $-5$ | $-11$ to 28 | 37 to 103 | 146 to 265 | 379 to 604 | 148 |
-| 16056315 | $Cy$ | yes | 4 to 20 | 33 to 61 | 92 to 147 | 215 to 322 | 462 to 673 | 52 |
-| 16052207 | $Cy$ | no | $-40$ to $-15$ | $-23$ to 17 | 23 to 91 | 131 to 252 | 362 to 589 | 175 |
-| 16121725 | $yP$ | yes | $-6$ to 16 | 20 to 56 | 77 to 140 | 197 to 313 | 442 to 663 | 74 |
-| 8371934 | $yP$ | no | $-50$ to $-18$ | $-36$ to 11 | 8 to 84 | 113 to 243 | 342 to 579 | 207 |
-| 16121597 | $yC$ | yes | 28 to 43 | 64 to 92 | 133 to 188 | 266 to 373 | 525 to 736 | 21 |
-| 8187887 | $yC$ | no | $-17$ to 6 | 8 to 45 | 63 to 127 | 182 to 299 | 425 to 647 | 95 |
+| 8370167 | $Sy$ | yes | 5 to 24 | 33 to 66 | 93 to 152 | 215 to 327 | 463 to 680 | 53 |
+| 8108023 | $Sy$ | no | $-40$ to $-11$ | $-23$ to 20 | 23 to 95 | 131 to 257 | 363 to 595 | 179 |
+| 16119805 | $Py$ | yes | $-7$ to 15 | 19 to 55 | 76 to 139 | 196 to 312 | 441 to 662 | 77 |
+| 16119741 | $Py$ | no | $-51$ to $-19$ | $-37$ to 11 | 7 to 83 | 112 to 243 | 341 to 578 | 212 |
+| 16121341 | $yS$ | yes | 15 to 31 | 45 to 74 | 106 to 161 | 229 to 337 | 478 to 690 | 31 |
+| 8109791 | $yS$ | no | $-29$ to $-5$ | $-11$ to 28 | 36 to 103 | 145 to 265 | 378 to 604 | 153 |
+| 16056315 | $Cy$ | yes | 4 to 20 | 32 to 61 | 92 to 147 | 214 to 322 | 462 to 673 | 55 |
+| 16052207 | $Cy$ | no | $-41$ to $-15$ | $-24$ to 17 | 22 to 91 | 130 to 252 | 362 to 589 | 180 |
+| 16121725 | $yP$ | yes | $-6$ to 16 | 19 to 56 | 77 to 140 | 196 to 313 | 441 to 663 | 76 |
+| 8371934 | $yP$ | no | $-51$ to $-18$ | $-37$ to 11 | 7 to 84 | 112 to 243 | 342 to 579 | 211 |
+| 16121597 | $yC$ | yes | 27 to 43 | 63 to 92 | 132 to 188 | 265 to 373 | 525 to 736 | 22 |
+| 8187887 | $yC$ | no | $-18$ to 6 | 7 to 45 | 63 to 127 | 181 to 299 | 425 to 647 | 97 |
 
-The smallest value of $\ln E[W]/L$ over $2048\le L<4096$ is between $0.40$ and $0.50$ for the twelve classes, against $0.49$ to $0.69$ for frame 215 itself. The count is an honest one: each partition of this shape is counted once, through its cluster $S$.
+The smallest value of $\ln E[W]/L$ over $2048\le L<4096$ is between $0.40$ and $0.50$ for the twelve classes, against $0.47$ to $0.69$ for frame 215 itself. The count is an honest one: each partition of this shape is counted once, through its cluster $S$.
 
 ### 3. Far pairs
 
@@ -273,6 +273,8 @@ So $(P_t)$ is an $\mathcal F$-partition. Since $P(W\ge1)\to1$ and $P(\mathcal E)
 - **Why a thin anchor.** With a single point $v$ as $P_y$, the host cluster is $Z(v)$, about $n/2$ points, and every point of the clusters $t$ with $t\to y$ must send an arrow to $v$: a factor $2^{-|P_t|}$, about $1/n$, per cluster of about $L$ points. This is what the exponent model `scripts/anchored_tree_check.py` measures, and why it was negative for 8370167, 16056315, 16119805 and 16121725. With $|P_y|=r\approx\log_2L$ the same requirement costs a constant, and the host cluster $Z(Y)$ still has about $n/(4L)$ points, plenty for a cluster that only has to receive arrows. The idea is that of the frame-5 and frame-11 parts in [Lemma 101](101-three-joins-present.md), where the cluster of the hosted point is a set of about $L$ points; here a much smaller set suffices because the host cluster need not be small.
 - **One absent arrow, not two.** The block between $Y$ and a cluster $X$ costs $2^{-r|X|}=(nq^{|X|})^{r}/n^{r}$, paid by the $\binom nr\approx n^{r}/r!$ choices of $Y$. A second block would cost another $n^{-r}$ times a power of $L$; that is consistent with the classifier, which finds every frame of this kind with two or more absent arrows between $y$ and $\{S,C,P\}$ absent (a survey by a scratch program, not kept: of the 128 patterns of absent arrows at $y$, exactly the 12 of the theorem and the two without such an arrow, 16121823 and 16121789, are not absent; the latter two are present by [Theorem 101](101-three-joins-present.md)).
 - **Honest count.** The brief for this group warned that for frame 215 with an anchor the expected number can mislead (class 3382511). Here every configuration is determined by $S$ (1 (b)), so $E[W]$ is the expected number of seeds that admit a partition of this shape, and the second moment shows that it concentrates.
-- **The sizes.** $n$ must be very large: $E[W]>1$ only from $L\approx21$ (16121597) to $L\approx207$ (16119741, 8371934); for frame 215 itself, with the sizes of Theorem 45, from $L\approx43$. The constants in Lemmas 143.a and E3.b are not sharp.
+- **The sizes.** $n$ must be very large: $E[W]>1$ only from $L\approx22$ (16121597) to $L\approx212$ (16119741; $211$ for 8371934); for frame 215 itself, with the sizes of Theorem 45, from $L\approx46.0$. The constants in Lemmas 143.a and E3.b are not sharp.
 - **Points for a referee.** The determination of the configuration by $S$ (1 (b)), in particular cases $yP$ and $yC$, where $Y$ is defined through $Z(P)$ and $Z(C)$, and the role of (Y3) in making $P$ the whole set $R$; the bounds (3) and (4) on $\Lambda$, which replace the computation of Lemma 48; the use of Harris's inequality in 1 (c) and Lemma 143.b, which needs that no requirement involves an arrow of $F_\omega\cup E(S)$ (1 (a)).
 - Checked by a second AI session, not reviewed by a person. It found the proof correct in all six cases after one fix in the counting step of Lemma 143.a (the count of pairs of configurations with given overlaps, as now written; the bound is unchanged). It re-derived for each case that the configuration is determined by $S$ (so there is no hidden multiplicity, unlike class 3382511), checked the use of Harris's inequality, the bounds on $\Lambda$ in all three ranges, Lemma 143.b, the parts of Theorem 45 that are kept, and every Lemma 38 equation, confirmed the survey of the 128 patterns, recomputed the expected numbers, and evaluated every absence rule of the classifier for the twelve classes (none holds).
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every step of the integer sizes (between steps the logarithm of the expected number is concave in $L$; for the sums over all sizes, on 128 to 400 positions per period with local refinement), instead of on a grid; the corrected values are above. No proof uses them.

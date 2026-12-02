@@ -77,9 +77,9 @@ In both cases $S$ determines the configuration: $C=Z(S)\setminus S$ by (f) and (
 
 | $L_0$ | 40 | 80 | 160 | 320 | 640 | 960 |
 |---|---|---|---|---|---|---|
-| no loop: min $\ln E[W'']$ | $-62.8$ | $-37.0$ | $17.9$ | $173.4$ | $523.3$ | $897.4$ |
+| no loop: min $\ln E[W'']$ | $-62.8$ | $-37.1$ | $17.7$ | $173.0$ | $522.7$ | $896.5$ |
 | no loop: max | $-37.3$ | $-11.5$ | $60.0$ | $236.5$ | $629.0$ | $1043.3$ |
-| loop: min | $31.2$ | $80.1$ | $173.8$ | $373.7$ | $773.6$ | $1174.7$ |
+| loop: min | $31.2$ | $80.1$ | $173.7$ | $373.3$ | $772.9$ | $1173.8$ |
 | loop: max | $53.5$ | $105.7$ | $216.0$ | $436.8$ | $879.3$ | $1320.6$ |
 
 The first two rows reproduce the values of Theorem 125. Without loop the expected number exceeds $1$ at all sizes from $L\approx144.7$; with loop at all sizes $L\ge20$ scanned (grid $0.01$, $20\le L\le1000$).
@@ -138,3 +138,5 @@ So, with $W$ the number of configurations for which $G_\omega$ holds and this su
 - **The predicate.** `CentralFrames.seedClassTypedAtT` recognises (R1) to (R5). Among all frames with at most six points it holds for 15831 and 30653 (five points, both CHAIN) and for eight six-point classes: 8252927 and 16244607 (CHAIN), 16242683 (MOMENT), and the five open classes 3667887, 4128687, 8252911, 16242555, 16244603 (`predicates-run.txt`). None is absent, oscillating or almost absent by any rule.
 - **Numbers:** `scripts/thm132_133_expected.py` (table above).
 - Checked by a second AI session, not reviewed by a person. It found no mathematical error or gap; it checked the hypotheses against what the proof uses, every "not looked at" claim of step 3 and every ordered pair of clusters, recomputed the expected numbers, ran an independent version of the hypotheses over all classes with 4 to 6 points (same result, none absent), and simulated 16244603 (all independent sets, the clusters as in the proof, a direct check of the definition): partitions in 3 of 30 frames at $n=40$, 1 of 20 at $n=50$, 2 of 10 at $n=60$, and the direct check never failed.
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every step of the integer sizes (between steps the logarithm of the expected number is concave in $L$; for the sums over all sizes, on 128 to 400 positions per period with local refinement), instead of on a grid; the corrected values are above. No proof uses them.

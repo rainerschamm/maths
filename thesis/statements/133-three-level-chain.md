@@ -104,10 +104,10 @@ So $E[W'']\ge\exp\big(L(\Phi_1(\gamma)-0.0597)-C_1\log^2L\big)$ with $\Phi_1(\ga
 
 | $L_0$ | 40 | 80 | 160 | 320 | 640 | 960 |
 |---|---|---|---|---|---|---|
-| $\alpha$ (8255407) | $-68.0$ / $-41.7$ | $-45.4$ / $-16.0$ | $5.2$ / $54.5$ | $150.7$ / $229.9$ | $482.0$ / $621.4$ | $837.5$ / $1035.5$ |
-| $\alpha$, loop (16244605) | $26.2$ / $49.2$ | $71.7$ / $101.1$ | $161.2$ / $210.4$ | $351.0$ / $430.3$ | $732.2$ / $871.6$ | $1114.7$ / $1312.8$ |
-| $\beta$ (16119727) | $-76.6$ / $-49.3$ | $-54.7$ / $-25.1$ | $-5.5$ / $44.0$ | $138.6$ / $218.2$ | $468.5$ / $608.2$ | $823.3$ / $1021.6$ |
-| $\beta$, loop (16242685) | $18.4$ / $40.9$ | $62.4$ / $92.1$ | $150.4$ / $200.0$ | $338.9$ / $418.5$ | $718.7$ / $858.5$ | $1100.5$ / $1298.9$ |
+| $\alpha$ (8255407) | $-68.0$ / $-41.7$ | $-45.5$ / $-16.0$ | $5.1$ / $54.5$ | $150.5$ / $229.9$ | $481.6$ / $621.4$ | $836.9$ / $1035.5$ |
+| $\alpha$, loop (16244605) | $26.2$ / $49.2$ | $71.7$ / $101.1$ | $161.0$ / $210.4$ | $350.8$ / $430.3$ | $731.8$ / $871.6$ | $1114.2$ / $1312.8$ |
+| $\beta$ (16119727) | $-76.6$ / $-49.3$ | $-54.8$ / $-25.1$ | $-5.6$ / $44.0$ | $138.4$ / $218.2$ | $468.0$ / $608.2$ | $822.7$ / $1021.6$ |
+| $\beta$, loop (16242685) | $18.3$ / $40.9$ | $62.4$ / $92.1$ | $150.3$ / $200.0$ | $338.7$ / $418.5$ | $718.3$ / $858.5$ | $1100.0$ / $1298.9$ |
 
 On a grid of $0.01$ for $20\le L\le1000$ the expected number is below $1$ for the last time at $L=155.8$ ($\alpha$), $183.0$ ($\beta$), $24.1$ ($\beta$ with loop), and never ($\alpha$ with loop). The limit of $\ln E[W'']/L$ is at least $1.19$; at $L=960$ the smallest ratio is $0.86$ to $1.16$. The factor $2^{-y^2}$ is what makes the variants without loop at $u$ so much smaller.
 
@@ -201,3 +201,5 @@ These are the sets of the frame. With $W$ the number of configurations for which
 - **The first-moment values in `six-point-bounds.txt`** for 8255407 and 16119727 are small ($\log_{10}$ about $1.5$ and $2.7$ at $L=24$). That bound is an upper bound over all sizes and lies far above $E[W'']$ for the sizes used here ($10^{-26}$ at $L=24$), so the two are consistent, but the bound says nothing about presence; the theorem is asymptotic. With the sizes chosen here the expected number of configurations passes $1$ only near $L=156$ and $L=183$.
 - **The predicate.** `CentralFrames.seedThreeLevelChain` recognises the four frames. Among all frames with at most six points it holds exactly for 8255407, 16119727, 16242685 (open) and 16244605 (MOMENT) (`predicates-run.txt`); none is absent, oscillating or almost absent by any rule.
 - Checked by a second AI session, not reviewed by a person. It re-derived every step and found one gap, now closed: in variant $\beta$ the arrows from $T$ into $P_w$ and $A$ do not follow from (d5) alone (the paragraph on them in step 3 was rewritten as it suggested). It verified the lemma by hand and numerically (4000 pairs arrow by arrow; a hill-climb over the cells found at most $0.841$, the near-diagonal pair, against the bound $0.9$), recomputed the expected numbers, and found no absence rule of the classifier that holds for the three classes.
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every step of the integer sizes (between steps the logarithm of the expected number is concave in $L$; for the sums over all sizes, on 128 to 400 positions per period with local refinement), instead of on a grid; the corrected values are above. No proof uses them.

@@ -133,10 +133,10 @@ and $E[W]\ge n^{1.4}$ if $\iota+\rho_1+\rho_2\le1$. The terms: $\ln2$ for the an
 
 | parameters (classes) | $L_0=20$ | 40 | 80 | 160 | 320 | 640 | $\ln E[W]>0$ from |
 |---|---|---|---|---|---|---|---|
-| (D), $\iota=1$, $\rho_1+\rho_2=1$ (3382775, 3398895, 3534331, 3923183, 7716087, 16102907) | $-2.1..3.1$ | $4.0..13.1$ | $17.1..33.4$ | $42.9..74.7$ | $95.4..157.7$ | $201.2..324.5$ | $L\approx28.9$ |
-| (D), $\iota=0$, $\rho_1+\rho_2=2$ (3601839, 3602351, 7712111, 7728495, 7978487, 8166903, 8232183, 16111099, 16113019) | $-7.6..-1.8$ | $-2.3..7.5$ | $10.1..27.2$ | $35.3..67.8$ | $87.0..150.1$ | $192.2..316.1$ | $L\approx48.7$ |
-| (D), $\iota+\rho_1+\rho_2=1$ (7712251, 7728635, 7978231, 8240375, 8252783, 16119291) | $7.6..13.4$ | $26.8..36.6$ | $67.0..84.0$ | $147.5..180.0$ | $310.2..373.3$ | $637.2..761.1$ | $L\approx11.6$ |
-| (T) (8101111, 8109559, 8363255, 16117103, 16121211) | $-5.5..0.3$ | $0.2..10.0$ | $12.9..30.0$ | $38.4..70.9$ | $90.5..153.6$ | $196.0..319.9$ | $L\approx39.4$ |
+| (D), $\iota=1$, $\rho_1+\rho_2=1$ (3382775, 3398895, 3534331, 3923183, 7716087, 16102907) | $-2.1..3.1$ | $3.9..13.1$ | $16.5..33.4$ | $42.2..74.7$ | $94.4..157.7$ | $199.9..324.5$ | $L\approx28.9$ |
+| (D), $\iota=0$, $\rho_1+\rho_2=2$ (3601839, 3602351, 7712111, 7728495, 7978487, 8166903, 8232183, 16111099, 16113019) | $-7.6..-1.8$ | $-2.3..7.5$ | $9.5..27.2$ | $34.5..67.8$ | $86.1..150.1$ | $190.8..316.2$ | $L\approx48.7$ |
+| (D), $\iota+\rho_1+\rho_2=1$ (7712251, 7728635, 7978231, 8240375, 8252783, 16119291) | $7.6..13.4$ | $26.8..36.6$ | $66.4..84.0$ | $146.8..180.0$ | $309.3..373.3$ | $635.8..761.2$ | $L\approx11.6$ |
+| (T) (8101111, 8109559, 8363255, 16117103, 16121211) | $-5.5..0.3$ | $0.2..10.0$ | $12.3..30.0$ | $37.7..70.9$ | $89.6..153.6$ | $194.6..320.0$ | $L\approx39.4$ |
 
 The first and third rows coincide with the two rows of Theorem 140 (the same exponent). At $L=1000$ the ratios $\ln E[W]/L$ are $0.35$, $0.34$, $1.03$, $0.34$.
 
@@ -220,3 +220,5 @@ All tend to $0$ by (1). (In Theorem 140 $\zeta=1$ was impossible because of the 
 - **Simulation.** The sizes from which $E[W]>1$ at all positions are $n\approx2^{12}$ to $2^{49}$ (thresholds on a grid of $1/1024$ in $L$). The referee simulated 3382775 (case D, $\iota=1$) with a direct test of the definition of a partition over all independent $S$ and all anchors: a partition in 15 of 40 frames at $n=64$ and 8 of 16 at $n=128$, against exact expected numbers summed over all sizes of $0.48$ and $0.80$; the classes with $\iota=0$, $\rho_1+\rho_2=2$ and the twin case cannot be tested at reachable sizes.
 - **The classifier.** The classifier rule `CentralFrames.anchorSeedTwoParts` accepts no class with four or five points and 43 six-point classes: the 26 of the corollary (all OPEN before) and 17 already present. None is absent, oscillating or almost absent.
 - Checked by a second AI session, not reviewed by a person. It found no mathematical error in any case; it generated the frames of the hypotheses independently (79 classes of the shape, 43 accepted, the same 26 open ones), checked each row of the corollary table, the twin rule and its cost $4^{-c}$, bound (3) case by case, every range of the second moment, and every Lemma 38 equation (also by planting the configurations in 400 random frames per class: no failure), and corrected the thresholds of the exact table (a grid of $1/32$ missed dips).
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every step of the integer sizes (between steps the logarithm of the expected number is concave in $L$; for the sums over all sizes, on 128 to 400 positions per period with local refinement), instead of on a grid; the corrected values are above. No proof uses them.

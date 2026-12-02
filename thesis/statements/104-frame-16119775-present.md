@@ -97,7 +97,7 @@ $$
 E[W]\ge e^{0.19L},\qquad\mathcal E\ge e^{0.2L},\qquad\mathcal E_2\ge e^{0.2L},\qquad\mathcal E\binom rd\vartheta_D\ge e^{0.14L},\qquad\sigma\ge n^{-5}. \tag{4}
 $$
 
-(The last as in Theorem 77: $a_k\le e^{U}\le n^{4.1}$ and $E[W]\ge1$.) The same script gives the exact values for finite $L$ (256 positions per unit of $L$): all six quantities are positive in the exponent from about $L=170$ on.
+(The last as in Theorem 77: $a_k\le e^{U}\le n^{4.1}$ and $E[W]\ge1$.) The same script gives the exact values for finite $L$ (256 positions per unit of $L$): all six quantities are positive in the exponent from about $L=180$ on (exactly: for $L>179.99$; the last to become positive is $\mathcal E\binom rd\vartheta_D$).
 
 Also, as in (7) of Theorem 77: given that $S$ is eligible for $(C,B)$, that $P$ passes its two tests and $D$ its two, the remaining requirements of $G_\omega$ are (g8) for the points of $Y$, which concerns arrows inside $Y$ not looked at before and has probability at least $e^{-2\nu}\ge e^{-2}$, and requirements of points of $\mathcal U$, which fail with probability $O(L^{2}/n)$ (the only ones that share arrows with the conditions are requests for arrows to be present, which are made more likely by the conditions). Hence
 
@@ -220,3 +220,5 @@ Summing over $(S,C,B)$, multiplying by $a_k$ (so that $\sum P(E_0)$ becomes $\ma
 - **Why the sizes.** The sizes $b=1.5L$ and $r=1.3L$ and the windows for $\lambda$, $\lambda_2$ were chosen by a search that maximised the smallest of these margins. Three of them pull against each other: the eligible triples with a set $P$ must be many ($\mathcal E_2\to\infty$), else pairs with the same $P$ dominate the second moment; near-identical sets $P$ must not cost more than the choice of $P$ gains (step 3); and $E[W]$ must grow.
 - **Range 4 by Cauchy–Schwarz.** Theorem 77 bounded $W_{S'}$ by the number of choices, which needed $E[W]/\binom bp\ge n^{-1+\delta}$. With two choices the corresponding quantity is about $n^{-2.8}$, so that route is closed; reducing range 4 to the same-seed estimate works for any number of levels.
 - *Checked by a second AI session, not reviewed by a person.* The second check confirmed the fixes, after one further repair (the requirements "send an arrow into $C$" that use arrows of $A_X$ are dropped as well). The first check found a gap in range 4 (requirements of the points of $S'$ cannot be dropped pair by pair; now the claim is proved by repeating step 3 under the condition), an overlap of arrows at level $D$ when $R\ne R^{*}$ (now removed by dropping (r3) for $D\cup D^{*}$), and a bug in the finite-$L$ part of the script; all fixed.
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every jump of the integer sizes (between jumps the logarithm of the expected number is concave in $L$), instead of on a grid; the corrected values are above. No proof uses them.

@@ -145,11 +145,13 @@ So $E[W]\ge(1-M/n)E[W'']$, and $W\le W''$ gives $E[W^{2}]\le E[W''^{2}]$. With s
 
   | $L_0$ | 20 | 30 | 40 | 60 | 80 | 160 | 320 | 640 |
   |---|---|---|---|---|---|---|---|---|
-  | case I, min | $-19.3$ | $-17.5$ | $-15.8$ | $-10.5$ | $-5.3$ | $19.3$ | $72.1$ | $181.9$ |
+  | case I, min | $-19.3$ | $-17.5$ | $-15.8$ | $-10.5$ | $-5.3$ | $19.2$ | $72.0$ | $181.6$ |
   | case I, max | $-5.5$ | $0.0$ | $5.4$ | $17.8$ | $30.1$ | $82.5$ | $190.4$ | $409.1$ |
-  | case II, min | $-21.3$ | $-20.0$ | $-18.0$ | $-13.3$ | $-7.8$ | $16.6$ | $69.1$ | $178.5$ |
+  | case II, min | $-21.3$ | $-20.0$ | $-18.0$ | $-13.3$ | $-7.8$ | $16.5$ | $69.0$ | $178.2$ |
   | case II, max | $-4.7$ | $0.5$ | $5.6$ | $18.2$ | $30.2$ | $82.5$ | $190.3$ | $409.0$ |
 
-  (min and max over $L_0\le L<L_0+1$). So at the worst positions of $n$ the expected number exceeds $1$ only from about $L=100$ (case I) and $L=110$ (case II), and at $L\approx640$ the smallest value is $0.28L$, below the rate $0.353L$ of step 1 because of the factors $L^{-C_1}$. The exponent of the configurations at the worst position of $n$, computed from the limiting formulas, is $0.355$ in both cases (`scripts/thm135_expected.py exponent`). Nothing was simulated.
+  (min and max over $L_0\le L<L_0+1$). So at the worst positions of $n$ the expected number exceeds $1$ only from about $L=96.1$ (case I) and $L=107.2$ (case II), and at $L\approx640$ the smallest value is $0.28L$, below the rate $0.353L$ of step 1 because of the factors $L^{-C_1}$. The exponent of the configurations at the worst position of $n$, computed from the limiting formulas, is $0.355$ in both cases (`scripts/thm135_expected.py exponent`). Nothing was simulated.
 - **The predicate.** `CentralFrames.mutualPairPendantMissed` recognises the frames of the hypotheses: six points, all loops, and absent arrows exactly $r\to q'$, $q'\to r$, $t\to q'$ together with $t\to w$, $r\to u$ (case I) or $w\to t$, $w\to u$ (case II). Among the frames with four, five and six points it accepts exactly the two classes 20446943 and 20905949, both OPEN in the current classifier (`predicate-run.txt`).
 - Checked by a second AI session, not reviewed by a person. It found no mathematical error or gap in either case; it checked the product formula, the use of Harris's inequality in step 3, every ordered pair of clusters, the far pairs, and that the lists of changes for the near and swapped pairs are complete; it recomputed the expected numbers (the smallest value crosses $0$ near $L=97$ in case I and $L=107$ in case II). No absence rule of the classifier holds for either class.
+
+- *Worst sizes rechecked, December 2026:* the numbers in the remarks that depend on the size of $n$ were recomputed exactly on both sides of every step of the integer sizes (between steps the logarithm of the expected number is concave in $L$; for the sums over all sizes, on 128 to 400 positions per period with local refinement), instead of on a grid; the corrected values are above. No proof uses them.
