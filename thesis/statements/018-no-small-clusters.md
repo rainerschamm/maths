@@ -48,3 +48,5 @@ In words: a small set $P$ leaves many points that send no arrow into it. In a ra
 *Proof.* The second part of the proof above assumes $|P_j|<k_0$ and produces a host for $y_j$. It uses no other hypothesis on $\mathcal F$. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$, also in its form for a single point. The event $E_A$ depends only on $m$, $p$ and $n$, not on the frame; Theorems 27 and 50 rely on this.
+
+- Checked a second time in December 2026 by an independent AI session (a referee pass on the absence of the frames $Z_k$, on which [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) depends), not reviewed by a person. Correct for every fixed $p$: the properties (a) to (d) use distinct arrows for different $w$, so the events are independent; the union bound and the limit hold; $E_A$ depends only on $m$, $n$ and $p$; and a point $w$ as in the proof in the cluster of $y_c$ forces exactly the arrows of a host.

@@ -25,3 +25,5 @@ by [Theorem 1](001-no-kernels.md). **Q.E.D.**
 **Why the expectation can grow while the probability vanishes.** Take pattern 7. If a random frame has a kernel $A$, the remaining points can be split between the $x$-cluster and the $y_1$-cluster in about $2^{n}$ ways, and almost every split is a valid partition. So the expected number of partitions is roughly $P(\text{kernel})\cdot 2^{n}$. The first-moment method applied to the 3-point frame only sees this product. "Growth" in the experiments therefore does not show that a partition is likely.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. The proof is correct for every fixed $p$ and needs no central point; `CentralFrames.hasKernel` tests exactly the hypothesis.
+
+- Checked a second time in December 2026 by an independent AI session (a referee pass on the absence of the frames $Z_k$, on which [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) depends), not reviewed by a person. Correct; this is the case $k=1$ ($Z_1=K_2$, the kernel $\{y_1\}$).

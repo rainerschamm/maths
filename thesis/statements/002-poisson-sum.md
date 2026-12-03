@@ -26,3 +26,5 @@ Take $r_k=u_k/k=n\,q^{k}/k$. Since $r_{k+1}/r_k=q\,k/(k+1)<q$, the sequence shri
 **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$ and every $n$; the bounds were also checked numerically for $q=0.1,0.5,0.9$ and $n$ up to $10^{15}$.
+
+- Checked a second time in December 2026 by an independent AI session (a referee pass on the absence of the frames $Z_k$, on which [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) depends), not reviewed by a person. Correct for every $q$: $r_{k+1}/r_k<q$, so at most two $k$ have $r_k$ in $(q,1/q)$, and for those $1/\sqrt{2\pi k}\le1/\sqrt{\pi L}$.

@@ -79,3 +79,5 @@ $$
 The condition $4L\leq\sqrt n$ holds from $n=1898$ on for $p=\tfrac12$ (the first row of the table is below this; it is computed, not derived). The list of patterns with a kernel agrees with a brute-force search for p-morphisms onto $F_2$, and for $n=4$ it was checked over all $65{,}536$ frames that every frame with a partition of one of the eight types has an $F_2$-partition.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. It checked every inequality of this proof and of Lemma 2 and found no gap (every fixed $p$); it corrected two numbers in the remarks (the threshold $n=1898$, and $0.0387$ in the table).
+
+- Checked a second time in December 2026 by an independent AI session (a referee pass on the absence of the frames $Z_k$, on which [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) depends), not reviewed by a person. Correct for every fixed $p$: the formula for the expected number of kernels is exact, the three ranges $k\le L/2$, $L/2<k\le2L$, $k>2L$ cover every $k$ up to $n$, and each constant checks.

@@ -233,3 +233,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 170 | Proposition | [Minimality relative to a set of absence theorems](170-minimality-relative-to-theorems.md) | not about p | new after the renumbering |
 | 171 | Theorem | [$ML^{as}$ is not finitely axiomatisable (Goranko's Conjecture 4.8)](171-not-finitely-axiomatisable-unconditionally.md) | every p | new after the renumbering |
 | 172 | Theorem | [Almost no frame is an axiom frame](172-almost-no-frame-is-an-axiom-frame.md) | every p | new after the renumbering |
+| 173 | Theorem | [The frames $Z_k$ are absent, by a direct first moment](173-zk-absent-direct.md) | every p | new after the renumbering |
