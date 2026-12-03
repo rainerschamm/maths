@@ -31,7 +31,7 @@ Frames are counted up to relabelling of the non-central points.
 | **oscillating** (no limiting probability, see below) | 0 | 0 | 4 | 30 | 54 |
 | only "absent at almost all sizes" | 0 | 0 | 0 | 0 | 254 |
 | open | 0 | 0 | 0 | 0 | 4,923 |
-| minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,403 | not listed |
+| minimal absent frames (independent axioms) | 2 | 22 | 408 | 31,403 | 11,370,175 to 11,375,352 (not listed) |
 
 - **Three points: complete.** Besides the known kernel frame $K_2$, the minimal axioms are $\chi_{K_5}$ and $\chi_{K_9}$.
 - **Four points: complete** (for $p=\tfrac12$). The last frame, 215, needed a second-moment proof.
