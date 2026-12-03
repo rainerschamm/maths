@@ -1,0 +1,310 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
+\newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
+\newcommand{\Fr}{\mathcal{F}^{\mathrm{r}}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\ext}[1]{[\![#1]\!]}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\Bin}{\mathrm{Bin}}
+\newcommand{\tr}{\operatorname{tr}}
+
+\title[$\MLas$ is not finitely axiomatisable]{The modal logic of almost sure frame validities\\ in the finite is not finitely axiomatisable}
+\author{Rainer Schamm}
+\date{December 2026. Draft for comments.}
+
+\begin{document}
+
+\begin{abstract}
+Let $\MLas$ be the modal logic of the formulae that are almost surely valid in finite random frames, and $\MLr$ the logic of the countable random frame. We prove that $\MLas$ is not finitely axiomatisable over $\MLr$, as conjectured by Goranko (Conjecture~4.8 of \emph{The modal logic of almost sure frame validities in the finite}, AiML 2020), for every fixed edge probability $0<p<1$. The witnesses are the frames $Z_k$ consisting of a central point and $k$ further points with all arrows except a directed $k$-cycle. For a formula with $r$ variables and modal depth $d$, and $k>d\cdot2^r$, under every valuation one arrow of the cycle can be added to $Z_k$ without changing the truth value of the formula at any point; the resulting frame is almost surely a p-morphic image of the random frame. So every formula of $\MLas$ is valid on $Z_k$ for large $k$, while $Z_k$ refutes its own characteristic formula, which belongs to $\MLas$. The probabilistic input consists of two estimates, both proved here: random frames almost surely map onto the frames whose missing arrows form a directed path, and almost surely do not map onto $Z_k$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{random frame} $\G_n$ has the points $\{1,\dots,n\}$ and each of the $n^2$ possible arrows, loops included, independently with probability $p$, where $0<p<1$ is fixed; $q=1-p$. Write
+\[
+\MLas=\{\varphi:\ \Pr(\G_n\models\varphi)\to1\text{ as }n\to\infty\}
+\]
+for the set of modal formulae (basic language, one diamond) that are almost surely valid in the finite, and $\MLr$ for the logic of the countable random frame $\Fr$, i.e.\ the set of formulae valid on $\Fr$. Both are normal modal logics, and $\MLr\subseteq\MLas$ \cite{GK03,Gor20}. Goranko and Kapron \cite{GK03} axiomatised $\MLr$ and showed that it is not finitely axiomatisable. Goranko \cite{Gor20} studied $\MLas$, conjectured an axiomatisation of it over $\MLr$ by the characteristic formulae of suitable finite frames, and conjectured \cite[Conjecture~4.8]{Gor20} that $\MLas$ is not finitely axiomatisable over $\MLr$. We prove this.
+
+\begin{theorem}\label{thm:main}
+Let $\varphi\in\MLas$ have $r$ propositional variables and modal depth $d\ge1$. Then $Z_k\models\varphi$ for every $k>d\cdot2^r$. Consequently $\MLas$ is not finitely axiomatisable over $\MLr$: there is no finite set $\Psi$ of formulae such that $\MLas$ is the least normal modal logic containing $\MLr\cup\Psi$.
+\end{theorem}
+
+Here $Z_k$ is the frame with a central point $x$ and points $y_1,\dots,y_k$ in which every arrow is present, loops included, except $y_i\to y_{i+1}$ for $i=1,\dots,k$, indices modulo $k$ (Definition~\ref{def:zk}).
+
+\emph{Over the logic $K$} non-finite axiomatisability is elementary and appears to be known; Sliusarev \cite[Section~5]{Sli24} refers to ``the known results on $K^{as}$ [Gor20] \dots\ that imply that these logics lack the finite axiomatizability''. Indeed, if $\MLas=K\oplus\psi$, then almost every finite frame validates $\psi$ and hence all of $\MLas\supseteq\MLr$; but almost every finite frame $\G$ is $2$-step complete and has no central point, so $\chi_\G\in\MLr$ while $\G\not\models\chi_\G$ (Lemmas~\ref{lem:chi} and~\ref{lem:central}; a random frame has a central point with probability at most $np^{2n-1}$). This argument does not reach $\MLr$: there one needs frames that validate $\MLr$ (finite ones must have a central point) and every formula of $\MLas$ of bounded size, and yet do not validate $\MLas$. Supplying such frames requires knowing that certain large frames with a central point \emph{are} almost surely p-morphic images of random frames; Theorem~\ref{thm:paths} is the result of this kind that we need.
+
+\emph{The idea.} Section~\ref{sec:lemmas} shows that under any valuation of $r$ variables, a formula of depth at most $d$ can single out at most $d\cdot 2^r$ points of $Z_k$, and that adding the missing arrow into a point that cannot be singled out changes the truth value of no formula of depth at most $d$ anywhere. With one arrow added, the missing arrows of $Z_k$ form a directed path, and random frames almost surely map onto such a frame (Theorem~\ref{thm:paths}); therefore it validates $\MLas$. On the other hand random frames almost surely do not map onto $Z_k$ (Theorem~\ref{thm:zk-absent}), so the characteristic formula $\chi_{Z_k}$ belongs to $\MLas$, and $Z_k$ refutes it.
+
+\emph{Status of this note.} The proofs were developed with the help of an AI system (Claude, by Anthropic) and checked by several independent AI sessions; they have not yet been checked by a human expert.\footnote{The results grew out of a re-examination, in 2026, of my 2002 MSc dissertation on zero-one laws and almost sure validities (Rand Afrikaans University, supervised by V.~Goranko), in which the frames with a central point and few points were studied through the expected number of p-morphisms onto them.} I would be grateful for comments on correctness and on whether the result is known.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Throughout, $L=\log_{1/q}n$, so that $q^L=1/n$, and ``for large $n$'' means for all $n$ beyond a bound depending only on $q$ and on the frame under consideration.
+
+A \emph{frame} is a pair $\F=(W,R)$ with $R\subseteq W\times W$; we write $u\to v$ for $uRv$, and $R[u]=\{v:u\to v\}$. A point $o$ is \emph{central} if $o\to u$ and $u\to o$ for every $u\in W$ (in particular $o\to o$). A frame is \emph{$2$-step complete} if for all $u,v\in W$, equal or not, there is $z$ with $u\to z\to v$. A frame with a central point is $2$-step complete. A random frame is $2$-step complete with probability at least $1-n^2(1-p^2)^{n-2}\to1$.
+
+A map $f:\G\to\F$ is a \emph{p-morphism} if $u\to v$ implies $f(u)\to f(v)$ (forth), and $f(u)\to b$ implies $u\to v$ for some $v$ with $f(v)=b$ (back). Onto p-morphisms preserve validity: if $\G\models\varphi$ and $f:\G\onto\F$, then $\F\models\varphi$. For a finite frame $\F$, an onto p-morphism $\G\onto\F$ is the same as a partition of the points of $\G$ into non-empty blocks $B_a$, $a\in W_\F$, such that for all $a,b$ and every $u\in B_a$:
+\begin{equation}\label{eq:partition}
+u \text{ has an arrow into } B_b\iff a\to b\text{ in }\F.
+\end{equation}
+We call such a partition an \emph{$\F$-partition} of $\G$.
+
+\begin{definition}
+A finite frame $\F$ is \emph{absent} if $\Pr(\G_n\text{ has an }\F\text{-partition})\to0$, and \emph{present} if this probability tends to $1$.
+\end{definition}
+
+\subsection*{Characteristic formulae}
+For a finite frame $\F$ with points $s_1,\dots,s_m$ let $p_1,\dots,p_m$ be distinct variables,
+\begin{multline*}
+\Phi_\F=\bigwedge_i\Diamond\Diamond p_i\ \wedge\ \bigvee_ip_i\ \wedge\ \bigwedge_{i\ne j}(p_i\to\neg p_j)\\ \wedge\bigwedge_{s_i\to s_j}(p_i\to\Diamond p_j)\ \wedge\bigwedge_{s_i\not\to s_j}(p_i\to\neg\Diamond p_j),
+\end{multline*}
+and $\chi_\F=\neg\Box\Box\,\Phi_\F$.
+
+\begin{lemma}\label{lem:chi}
+Let $\F$ be finite and $\G$ $2$-step complete. Then $\G\not\models\chi_\F$ iff $\G$ has an $\F$-partition.
+\end{lemma}
+
+\begin{proof}
+On a $2$-step complete frame, $\Box\Box$ is true at a point iff its argument is true everywhere, and $\Diamond\Diamond$ iff its argument is true somewhere. So $\G\not\models\chi_\F$ iff some valuation makes $\Phi_\F$ true at every point. Under such a valuation the sets $B_{s_i}=\ext{p_i}$ are non-empty, disjoint and cover $\G$, and the last two conjuncts say exactly \eqref{eq:partition}. Conversely an $\F$-partition gives such a valuation.
+\end{proof}
+
+\begin{lemma}\label{lem:transfer}
+Let $\F$ be a finite frame.
+\begin{enumerate}[label=(\alph*)]
+\item If $\F$ is not absent, then $\F\models\MLas$.
+\item If $\F$ is absent, then $\chi_\F\in\MLas$.
+\item If $\F$ has a central point, then $\F\not\models\chi_\F$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) There are $\varepsilon>0$ and infinitely many $n$ with $\Pr(\G_n\text{ has an }\F\text{-partition})\ge\varepsilon$. Given $\varphi\in\MLas$, choose such an $n$ with $\Pr(\G_n\models\varphi)>1-\varepsilon$; then some frame on $n$ points validates $\varphi$ and has an $\F$-partition, i.e.\ maps onto $\F$, so $\F\models\varphi$. (b) By Lemma~\ref{lem:chi}, $\Pr(\G_n\not\models\chi_\F)\le\Pr(\G_n\text{ has an }\F\text{-partition})+\Pr(\G_n\text{ is not 2-step complete})\to0$. (c) $\F$ is $2$-step complete and the identity is an $\F$-partition of $\F$; apply Lemma~\ref{lem:chi}.
+\end{proof}
+
+\begin{lemma}\label{lem:central}
+A finite frame $\F$ is an image of $\Fr$ under an onto p-morphism iff it has a central point. Hence a finite frame with a central point validates $\MLr$, and for a finite frame $\F$ without a central point $\chi_\F\in\MLr$.
+\end{lemma}
+
+Goranko and Kapron \cite{GK03} describe the finite frames of $\MLr$; we include a proof of what we need. Recall that $\Fr$ (with random loops) is, up to isomorphism, the unique countable frame satisfying the \emph{extension axioms}: for every finite set $U$ of points and every prescription of which arrows between a new point $z$ and the points of $U$ (in either direction) are present, and whether $z$ has a loop, there is a point $z\notin U$ realising it.
+
+\begin{proof}
+Let $o$ be central in $\F$. We build a countable frame $\mathcal H=\bigcup_sH_s$ with a labelling $h:\mathcal H\to\F$. Let $H_0$ be a copy of $\F$, labelled by the identity. Given $H_s$, form $H_{s+1}$ by adding, for every finite $U\subseteq H_s$ and every prescription over $U$, (i) a fresh point $z$ with exactly the prescribed arrows to and from $U$ and loop, labelled $o$; and (ii) for this $z$ and every point $t$ of $\F$, a fresh point $w_{z,t}$ labelled $t$, with the arrow $z\to w_{z,t}$ and arrows from $w_{z,t}$ to the copies in $H_0$ of the points of $R_\F[t]$. No other arrows are added; in particular the arrows between a new point and the old points are fixed when the new point is created.
+
+\emph{Forth.} An arrow of $\mathcal H$ either lies in $H_0$ (where $h$ is an isomorphism onto $\F$), or has an endpoint labelled $o$ (fine, as $o$ is central), or is $w_{z,t}\to v$ with $v\in H_0$, $h(v)\in R_\F[t]$. \emph{Back.} Points of $H_0$ satisfy it inside $H_0$; a point $z$ labelled $o$ has the successors $w_{z,t}$ with every label $t$; a point $w_{z,t}$ has a successor labelled $u$ for each $u\in R_\F[t]$. \emph{Extension axioms.} A finite $U\subseteq\mathcal H$ lies in some $H_s$, and the witness added in stage $s+1$ keeps exactly its prescribed arrows to $U$. So $\mathcal H\cong\Fr$, and $h$ is an onto p-morphism. As onto p-morphisms preserve validity, $\F\models\MLr$.
+
+Conversely, if $g:\Fr\onto\F$, pick a point in each preimage $g^{-1}(a)$; an extension axiom gives $z$ with a loop and arrows to and from all of them, and by the forth condition $g(z)$ is central. So if $\F$ has no central point, $\Fr$ has no $\F$-partition, and $\Fr\models\chi_\F$ by Lemma~\ref{lem:chi} ($\Fr$ is $2$-step complete).
+\end{proof}
+
+\section{The frames $Z_k$ and two lemmas}\label{sec:lemmas}
+
+\begin{definition}\label{def:zk}
+For $k\ge2$, $Z_k$ has the points $W=\{x,y_1,\dots,y_k\}$ and all arrows (loops included) except $y_i\to y_{i+1}$, $i=1,\dots,k$, indices mod $k$. So $R[x]=W$ and $R[y_i]=W\setminus\{y_{i+1}\}$; $x$ is central. $Z_1$ is the frame $x\leftrightarrow y_1$ with a loop at $x$ only.
+\end{definition}
+
+The \emph{depth} of a formula is its nesting depth of $\Diamond$ (with $\Box=\neg\Diamond\neg$). Fix $k\ge2$ and a valuation $V$ of $r$ variables on $Z_k$, and write $\ext\alpha$ for the set of points where $\alpha$ is true in $(Z_k,V)$. A point $y_j$ is \emph{$m$-singular} if $\{y_j\}=\ext\alpha$ for some $\alpha$ of depth at most $m$.
+
+\begin{lemma}\label{lem:singular}
+At most $(m+1)\cdot2^r$ of the points $y_1,\dots,y_k$ are $m$-singular.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D_m=\{\ext\alpha:\alpha\text{ of depth}\le m\}$, a Boolean algebra of subsets of $W$. A formula of depth $\le m+1$ is a Boolean combination of variables and of formulae $\Diamond\beta$ with $\beta$ of depth $\le m$, so $\mathcal D_{m+1}$ is generated by $\mathcal D_0$ and the sets $\langle R\rangle X=\{u:R[u]\cap X\ne\emptyset\}$, $X\in\mathcal D_m$. On $Z_k$, every point sees $x$ and misses at most one point, so
+\[
+\langle R\rangle X=\begin{cases}\emptyset & X=\emptyset,\\ W\setminus\{y_{j-1}\} & X=\{y_j\},\\ W & \text{otherwise.}\end{cases}
+\]
+Let $S_m$ be the set of $m$-singular points, $T_0=\emptyset$ and $T_{m+1}=\{y_{j-1}:y_j\in S_m\}$. By the display, $\mathcal D_{m+1}$ is generated by the \emph{cells} (the at most $2^r$ non-empty sets of points on which all variables agree; they generate $\mathcal D_0$) and the singletons $\{t\}$, $t\in T_{m+1}$; trivially the same holds for $\mathcal D_0$ and $T_0$. The atoms of the algebra generated by the cells and the singletons of a set $T$ are the singletons $\{t\}$, $t\in T$, and the non-empty sets $C\setminus T$, $C$ a cell. A singleton of $\mathcal D_m$ is a union of atoms, hence one of these atoms; so $|S_m|\le|T_m|+2^r$. Also $|T_{m+1}|\le|S_m|$. Induction gives $|T_m|\le m\cdot2^r$ and $|S_m|\le(m+1)\cdot2^r$.
+\end{proof}
+
+\begin{lemma}\label{lem:invisible}
+Let $d\ge1$ and let $y_j$ be a point that is not $(d-1)$-singular. Let $Z_k^{+}$ be $Z_k$ with the arrow $y_{j-1}\to y_j$ added. Then every formula of depth at most $d$ has the same extension in $(Z_k,V)$ and in $(Z_k^{+},V)$.
+\end{lemma}
+
+\begin{proof}
+Induction on the formula; only $\Diamond\beta$ with $\beta$ of depth $\le d-1$ needs comment. By induction $X=\ext\beta$ is the same in both models. The relations differ only in the pair $(y_{j-1},y_j)$, and $y_{j-1}\ne y_j$ as $k\ge2$. So $\ext{\Diamond\beta}$ can differ only at $y_{j-1}$, and only if $y_j\in X$ and $X\cap R[y_{j-1}]=X\setminus\{y_j\}=\emptyset$, i.e.\ $X=\{y_j\}$. That would make $y_j$ $(d-1)$-singular.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+We use two probabilistic results, proved in Sections~\ref{sec:paths} and~\ref{sec:zk}.
+
+\begin{theorem}\label{thm:paths}
+For $k\ge1$ let $P_k$ be the frame with a central point $x$ and points $u_1,\dots,u_k$, with all arrows (loops included) except $u_i\to u_{i+1}$ for $i=1,\dots,k-1$. Then $P_k$ is present, for every fixed $0<p<1$.
+\end{theorem}
+
+\begin{theorem}\label{thm:zk-absent}
+For every $k\ge1$ and every fixed $0<p<1$, $Z_k$ is absent. In fact $\Pr(\G_n\text{ has a }Z_k\text{-partition})$ is $O((\log n)^{-1/2})$ for $k=1$ and $O(1/\log n)$ for $k\ge2$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Let $\varphi\in\MLas$ have $r$ variables and depth $d\ge1$, let $k>d\cdot2^r$, and suppose $(Z_k,V),w\not\models\varphi$ for some valuation $V$ and point $w$. By Lemma~\ref{lem:singular} at most $d\cdot2^r<k$ points are $(d-1)$-singular; choose $y_j$ that is not. By Lemma~\ref{lem:invisible}, $(Z_k^{+},V),w\not\models\varphi$, where $Z_k^{+}=Z_k+(y_{j-1}\to y_j)$. In $Z_k^{+}$ the missing arrows are $y_j\to y_{j+1}\to\dots\to y_{j-1}$, so $Z_k^{+}\cong P_k$ (with $u_i=y_{j+i-1}$). By Theorem~\ref{thm:paths} and Lemma~\ref{lem:transfer}(a), $Z_k^{+}\models\MLas$, so $Z_k^{+}\models\varphi$: a contradiction. Hence $Z_k\models\varphi$.
+
+Now suppose $\MLas$ is the least normal logic containing $\MLr\cup\Psi$ with $\Psi$ finite. Let $\psi$ be the conjunction of $\Psi$ and $\Box\top$; it has depth $d\ge1$, $r$ variables say, and $\MLas=\MLr\oplus\psi$. Take $k>d\cdot2^r$. Then $Z_k\models\psi$ by the first part, $Z_k\models\MLr$ by Lemma~\ref{lem:central}, and since modus ponens, uniform substitution and necessitation preserve validity on a frame, $Z_k\models\MLas$. But $Z_k$ is absent (Theorem~\ref{thm:zk-absent}), so $\chi_{Z_k}\in\MLas$ by Lemma~\ref{lem:transfer}(b), while $Z_k\not\models\chi_{Z_k}$ by Lemma~\ref{lem:transfer}(c). Contradiction.
+\end{proof}
+
+\begin{remark}\label{rem:variants}\
+\begin{enumerate}[label=(\roman*),leftmargin=*]
+\item \emph{Consequence readings.} For every finite $\Psi\subseteq\MLas$ there is $k$ such that the single finite frame $Z_k$ validates $\MLr\cup\Psi$ but not $\MLas$. So $\MLas$ is not the set of (finite-)frame consequences of $\MLr$ plus finitely many formulae either.
+\item \emph{The universal modality.} For the language with a primitive universal modality, read $\chi_\F$ with $[U]$ in place of $\Box\Box$ and $\langle U\rangle$ in place of $\Diamond\Diamond$; then Lemma~\ref{lem:chi} holds for every $\G$. Since $\langle U\rangle X$ is $\emptyset$ or $W$, Lemmas~\ref{lem:singular} and~\ref{lem:invisible} hold with depth counted in $\Diamond$ only; surjective p-morphisms preserve validity in this language; Lemma~\ref{lem:central} gives $Z_k\models\MLr_U$, taking $\MLr_U$ to be the logic of $\Fr$ in this language; and the proof goes through for $\MLas_U$ over $\MLr_U$.
+\item \emph{Other logics.} The same argument applies to every normal logic $L$ with $\MLr\subseteq L\subseteq\MLas$ that contains $\chi_{Z_k}$ for infinitely many $k$; to the logic of the formulae whose probability of validity tends to $1$ along a given infinite set of sizes; and to the logic of the formulae $\varphi$ such that $\{n:\Pr(\G_n\models\varphi)>1-\varepsilon\}$ has density $1$ for every $\varepsilon>0$. In each case $Z_k$ is absent and $P_k$ present along the relevant sizes.
+\item \emph{Labelled and unlabelled frames.} For $p=\frac12$, almost all frames on $n$ points have no non-trivial automorphism, so the uniform measures on labelled frames and on isomorphism types differ by $o(1)$ in total variation and define the same $\MLas$.
+\item \emph{The bound.} The bound $k>d\cdot2^r$ is not sharp, but some exponential dependence on $r$ is necessary: since $\MLas$ is closed under substitution, replacing the $k+1$ variables of $\chi_{Z_k}$ by distinct complete conjunctions of literals in $m=\lceil\log_2(k+1)\rceil$ variables gives a formula of $\MLas$ of depth $4$ in $m$ variables that $Z_k$ refutes (give each point its own conjunction). So a bound valid for depth $4$ must allow $k\ge2^{m-1}$.
+\end{enumerate}
+\end{remark}
+
+\begin{remark}\label{rem:minimal}
+The frames $Z_k$ are minimal absent frames, and the formulae $\chi_{Z_k}$ are independent. \emph{Proof.} Let $f:Z_k\onto\F$ and suppose $\F$ lacks an arrow $b\to a$. By \eqref{eq:partition} no point of $f^{-1}(b)$ has an arrow into $f^{-1}(a)$. The point $x$ sees everything, and $y_i$ misses only $y_{i+1}$; so $f^{-1}(a)=\{y_{i+1}\}$ for some $i$, and then $f^{-1}(b)$, which consists of points without an arrow to $y_{i+1}$, is $\{y_i\}$. Now $y_{i-1}$ has no arrow into $f^{-1}(b)=\{y_i\}$, so $\F$ lacks the arrow $f(y_{i-1})\to b$, and the same argument gives $f^{-1}(f(y_{i-1}))=\{y_{i-1}\}$. Going round the cycle, every block is a singleton, so $f$ is injective. Hence every non-injective image of $Z_k$ is a complete frame (all arrows present), and complete frames are present (split $\G_n$ into blocks of equal size). Hence, by Lemma~\ref{lem:chi}, $Z_k\models\MLr\cup\{\chi_{Z_l}:l\ne k\}$ while $Z_k\not\models\chi_{Z_k}$. Independence alone does not decide finite axiomatisability, since a single formula might imply infinitely many of the $\chi_{Z_k}$; Theorem~\ref{thm:main} shows that no formula of $\MLas$ does.
+\end{remark}
+
+\section{Frames whose missing arrows form a path are present}\label{sec:paths}
+
+We use the Chernoff bounds $\Pr(X\le\mu/2)\le e^{-\mu/8}$ and $\Pr(X\ge2\mu)\le e^{-\mu/3}$ for a binomial $X$ with mean $\mu$.
+
+\begin{lemma}\label{lem:cover}
+Let $\gamma>0$ and $\kappa>e^{(\gamma+1)/q}$. Let $D$ be a set of $\ell$ points with $\kappa L\le\ell\le L^2$, $S$ a set of at most $n$ points (possibly meeting $D$), and suppose the arrows from $S$ into $D$ are present independently with probability $p$. Let $\rho$ be the integer with $\gamma L<nq^\rho\le\gamma L/q$, and let $X$ be the number of $\rho$-subsets $Q\subseteq D$ such that every point of $S$ has an arrow into $Q$. Then $\Pr(X=0)\le\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $q$, $\gamma$ and $\kappa$.
+\end{lemma}
+
+\begin{proof}
+Note $L-\log_{1/q}(\gamma L)-1\le\rho<L-\log_{1/q}(\gamma L)$, so $\rho=L-O(\log L)$ and $\ell\ge\kappa L>\kappa\rho$. Rows of arrows from different points of $S$ are independent, so
+$E[X]=\binom\ell\rho(1-q^\rho)^{|S|}$. Here $\binom\ell\rho\ge(\ell/\rho)^\rho\ge\kappa^\rho\ge\kappa^{L-1}(\gamma L)^{-\log_{1/q}\kappa}$, and $\kappa^L=e^{L\ln\kappa}\ge e^{(\gamma+1)L/q}$, so $\binom\ell\rho\ge e^{(\gamma+\frac12)L/q}$ for large $n$; and $(1-q^\rho)^{|S|}\ge\exp(-nq^\rho/(1-q^\rho))\ge e^{-(1+o(1))\gamma L/q}$. Hence $E[X]\ge e^{(1/(2q)-o(1))L}\to\infty$.
+
+Two $\rho$-subsets with $i$ common points are both hit by a given point with probability $1-2q^\rho+q^{2\rho-i}$. Hence
+\[
+\frac{E[X^2]}{E[X]^2}=\sum_{i=0}^\rho w_i\,g_i^{|S|},\qquad w_i=\frac{\binom\rho i\binom{\ell-\rho}{\rho-i}}{\binom\ell\rho},\qquad g_i=\frac{1-2q^\rho+q^{2\rho-i}}{(1-q^\rho)^2}\le1+\frac{q^{2\rho-i}}{(1-q^\rho)^2}.
+\]
+Put $h=\rho-i$; then $g_i^{|S|}\le\exp\big((1+o(1))\,nq^\rho q^h\big)$ and $nq^\rho\le\gamma L/q$.
+If $h\ge3\log_{1/q}L$, the exponent is $O(L^{-2})$, and since $\sum w_i\le1$ these terms contribute at most $1+o(1)$.
+If $1\le h<3\log_{1/q}L$, the exponent is at most $(1+o(1))\gamma L$, and $w_i\le(\rho\ell)^h/\binom\ell\rho\le e^{O(\log^2L)}e^{-(\gamma+\frac12)L/q}$; since $\gamma<(\gamma+\frac12)/q$, the $O(\log L)$ such terms tend to $0$.
+If $h=0$, the term equals $1/E[X]\to0$.
+So $E[X^2]/E[X]^2\to1$ and $\Pr(X=0)\le E[X^2]/E[X]^2-1\to0$. All bounds depend on $D$ and $S$ only through $\kappa L\le\ell\le L^2$ and $|S|\le n$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:paths}]
+By \eqref{eq:partition}, blocks $A$ (of $x$) and $Q_1,\dots,Q_k$ (of $u_1,\dots,u_k$), non-empty, disjoint and covering $\G_n$, form a $P_k$-partition iff
+\begin{enumerate}[label=(P\arabic*)]
+\item every point has an arrow into $A$ and into $Q_1$;
+\item for $2\le i\le k$: no point of $Q_{i-1}$ has an arrow into $Q_i$, and every other point has one.
+\end{enumerate}
+Indeed \eqref{eq:partition} requires, for $u$ in the block of $a$, an arrow into the block of $b$ exactly when $a\to b$, and the only missing arrows of $P_k$ are $u_{i-1}\to u_i$.
+
+\emph{Constants.} Let $\sigma=1/(2(k+1))$. For $i=k-1,k-2,\dots,1$ define
+\[
+\gamma_{k-1}=\frac4\sigma,\qquad \gamma_i=\frac4\sigma\,\kappa_{i+1}\ (i\le k-2),\qquad \kappa_i=e^{(\gamma_i+2)/q},
+\]
+and let $\rho_i$ be the integer with $\gamma_iL<nq^{\rho_i}\le\gamma_iL/q$. These are finite constants depending only on $k$ and $q$ (iterated exponentials).
+
+\emph{Stage 0.} Before examining any arrow, split the points into disjoint sets $W_0,W_1,\dots,W_k$ of at least $\lfloor n/(k+1)\rfloor\ge\sigma n$ points each.
+
+\emph{Stage 1.} If $k=1$, put $Q_1=W_1$; every point has an arrow into it with probability at least $1-nq^{\sigma n}$, and go to Stage 3. Otherwise let $D_1$ be a set of $\lceil \kappa_1L\rceil$ points of $W_1$ and examine the arrows from all points into $D_1$. By Lemma~\ref{lem:cover} (with $\gamma=\gamma_1$, $\kappa=\kappa_1$, $S$ all points), with probability $1-o(1)$ there is $Q_1\subseteq D_1$ with $|Q_1|=\rho_1$ into which every point has an arrow. Fix one.
+
+\emph{Stage 2.} For $i=2,\dots,k$ in turn: examine the arrows from $Q_{i-1}$ into $W_i$, and let $D_i$ be the set of points of $W_i$ that receive none. No arrow ending in $W_i$ has been examined before, and $Q_{i-1}$ is determined by arrows ending in $W_1\cup\dots\cup W_{i-1}$; so $|D_i|$ is binomial with $|W_i|$ trials and success probability $q^{\rho_{i-1}}$, with mean $\mu_i$ satisfying
+\[
+4\kappa_iL\le\sigma\gamma_{i-1}L<\sigma nq^{\rho_{i-1}}\le\mu_i\le nq^{\rho_{i-1}}\le\gamma_{i-1}L/q
+\]
+(with $\kappa_k:=1$). By the Chernoff bounds, with probability $1-o(1)$, $2\kappa_iL\le|D_i|\le L^2$. Let $S_i$ be the set of points outside $Q_{i-1}$. The arrows from $S_i$ into $D_i$ have not been examined, and $D_i$, $S_i$ are determined by other arrows.
+\begin{itemize}
+\item If $i=k$, put $Q_k=D_k$. A point of $S_k$ has no arrow into $Q_k$ with probability $q^{|D_k|}\le q^{2L}=n^{-2}$, so with probability at least $1-1/n$ every point of $S_k$ has an arrow into $Q_k$.
+\item If $i<k$, examine the arrows from $S_i$ into $D_i$. By Lemma~\ref{lem:cover} (with $\gamma=\gamma_i$, $\kappa=\kappa_i$, $D=D_i$, $S=S_i$; the uniformity of the lemma takes care of the randomness of $D_i$ and $S_i$), with probability $1-o(1)$ there is $Q_i\subseteq D_i$ with $|Q_i|=\rho_i$ into which every point of $S_i$ has an arrow. Fix one.
+\end{itemize}
+
+\emph{Stage 3.} Let $A$ be the set of all remaining points. It contains $W_0$, and no arrow ending in $W_0$ has been examined, so with probability at least $1-nq^{\sigma n}$ every point has an arrow into $A$.
+
+The sets of arrows examined in different stages (from all points into $D_1$; from $Q_{i-1}$ into $W_i$ and from $S_i$ into $D_i$, where $S_i$ is disjoint from $Q_{i-1}$; from all points into $W_0$) are pairwise disjoint, so each probability above is computed with fresh arrows. Outside finitely many exceptional events, whose probabilities tend to $0$: the blocks are disjoint ($Q_i\subseteq W_i$) and non-empty; (P1) holds by Stages 1 and 3; and (P2) holds because $Q_i\subseteq D_i$ receives no arrow from $Q_{i-1}$ and receives an arrow from every point of $S_i$, i.e.\ from every other point (including the points of $Q_i$ itself, as the loops of $P_k$ require). So $P_k$ is present.
+\end{proof}
+
+\begin{remark}
+The constants are enormous (already $\gamma_{k-1}=8(k+1)$ and $\kappa_{k-1}=e^{(8k+10)/q}$, and each further step exponentiates), so the theorem says nothing about frames of a size one can simulate. Only the fact that $P_k$ is \emph{not absent} is used in Theorem~\ref{thm:main}.
+\end{remark}
+
+\section{The frames $Z_k$ are absent}\label{sec:zk}
+
+For a set $S$ of points of $\G_n$ write $N(S)$ for the set of points with no arrow into $S$. Let $\mu(t)=nq^t$ for real $t$, and for integers $t,s\in\{1,\dots,n\}$
+\[
+\Pi(t,s)=\Pr\big(\Bin(n,q^t)=s\big)=\binom ns q^{ts}(1-q^t)^{n-s}.
+\]
+Every row sum $\sum_{s=1}^n\Pi(t,s)$ is at most $1$, so every entry of every power $\Pi^j$ ($\Pi^0=I$) is at most $1$.
+
+\begin{lemma}\label{lem:zk-eq}
+If $B_0,B_1,\dots,B_k$ are the blocks of a $Z_k$-partition ($B_0$ of $x$, $B_i$ of $y_i$), then $B_1,\dots,B_k$ are non-empty, disjoint, and $B_i=N(B_{i+1})$ for every $i$ (indices mod $k$).
+\end{lemma}
+
+\begin{proof}
+The points of $Z_k$ without an arrow to $y_{i+1}$ are exactly $y_i$ (for $k=1$: $y_1$ has no loop). By \eqref{eq:partition} a point of $\G_n$ has no arrow into $B_{i+1}$ iff it lies in $B_i$.
+\end{proof}
+
+\begin{lemma}\label{lem:trace}
+$\Pr(\G_n\text{ has a }Z_k\text{-partition})\le\tr(\Pi^k)=\sum_{t_0,\dots,t_{k-1}=1}^n\prod_{j=0}^{k-1}\Pi(t_j,t_{j+1})$, with $t_k=t_0$.
+\end{lemma}
+
+\begin{proof}
+Let $N_n$ be the number of $k$-tuples of disjoint non-empty sets with $B_i=N(B_{i+1})$ for all $i$. By Lemma~\ref{lem:zk-eq} distinct partitions give distinct tuples, so the probability is at most $E[N_n]$. Fix such sets with sizes $s_1,\dots,s_k$. The event $B_i=N(B_{i+1})$ depends only on the arrows ending in $B_{i+1}$; as the $B_{i+1}$ are disjoint, these events are independent, and
+\[
+\Pr\Big(\bigcap_i\{B_i=N(B_{i+1})\}\Big)=\prod_iq^{s_is_{i+1}}(1-q^{s_{i+1}})^{n-s_i}.
+\]
+The number of tuples with these sizes is at most $\prod_i\binom n{s_i}$. So $E[N_n]\le\sum_{s_1,\dots,s_k\ge1}\prod_i\Pi(s_{i+1},s_i)$, which is $\tr(\Pi^k)$ after renaming $t_j=s_{-j\bmod k}$.
+\end{proof}
+
+So the number of ways of choosing a block, $\binom ns$, is absorbed in a binomial probability; this is what makes very small and very large blocks harmless. It remains to bound $\tr(\Pi^k)$. Let $t^*$ be the real number with $\mu(t^*)=t^*$; then $\mu(t)=t^*q^{t-t^*}$, and $L-\log_{1/q}L\le t^*\le L$ for $L\ge1$. Put
+\[
+\theta=\sqrt{\tfrac{14}3\ln L},\qquad T_1=L+\log_{1/q}L,\qquad \Delta^+=2\log_{1/q}L,
+\]
+\[
+C_1=\max\Big(0,\log_{1/q}\frac{4(T_1+2\theta^2)}{3t^*}\Big),\qquad\delta=\frac{\theta\sqrt{t^*/q}+\theta^2}{(1-q)t^*-1}.
+\]
+As $n\to\infty$: $t^*/L\to1$, $\theta^2=O(\log L)$, $C_1\to\log_{1/q}\frac43$, $\Delta^+=O(\log L)$, $\delta\to0$. Hence for large $n$:
+\begin{enumerate}[label=(N\arabic*)]
+\item $L\ge e$, $t^*\ge\frac32$, $L+1\le n/2$;
+\item $(1-q)t^*-\theta\sqrt{t^*q^{-C_1}}-\theta^2>\max(C_1,\Delta^+)$;
+\item $(1-q)t^*>1$ and $\delta<\frac12$.
+\end{enumerate}
+We use three standard facts.
+\emph{Bernstein:} for $X\sim\Bin(n,\pi_0)$ with mean $\mu$, $\Pr(|X-\mu|\ge u)\le2\exp(-u^2/(2(\mu+u/3)))$; with $u=\theta(\sqrt\mu+\theta)$ one has $u^2\ge\theta^2(\mu+\theta^2)$ and $\mu+u/3\le\frac76(\mu+\theta^2)$, hence
+\begin{equation}\label{eq:bern}
+\Pr\big(|X-\mu|>\theta(\sqrt\mu+\theta)\big)\le2e^{-3\theta^2/7}=2L^{-2}.
+\end{equation}
+\emph{Stirling with Robbins' bounds:} for $1\le s\le n-1$ and $0<\pi_0<1$, $\binom ns\pi_0^s(1-\pi_0)^{n-s}\le e^{1/12}\sqrt{n/(2\pi s(n-s))}$.
+\emph{Two inequalities:} for real $a$, if $|a|\ge1$ then $|q^a-1|\ge1-q$, and if $|a|\le1$ then $|q^a-1|\ge(1-q)|a|$ (the first is clear; for the second use the concavity of $1-q^a$ on $[0,1]$, and $q^{a}-1=e^{|a|\ln(1/q)}-1\ge|a|\ln(1/q)\ge(1-q)|a|$ for $a\in[-1,0]$).
+
+Call a $k$-tuple $(t_0,\dots,t_{k-1})$ of integers in $\{1,\dots,n\}$ a \emph{cycle}, with weight $\prod_j\Pi(t_j,t_{j+1})$, and call its step $(t_j,t_{j+1})$ \emph{normal} if $t_j\le T_1$ and $|t_{j+1}-\mu(t_j)|\le\theta(\sqrt{\mu(t_j)}+\theta)$. Note $t\le T_1$ iff $\mu(t)\ge1/L$.
+
+\emph{Cycles with a step that is not normal.} Summing over the position $j$ of such a step and using $\Pi^{k-1}(t_{j+1},t_j)\le1$ for the product of the other factors, their total weight is at most $k\sum_{t=1}^n\beta(t)$, where $\beta(t)$ is the probability that $\Bin(n,q^t)$ is at least $1$ and not in the normal range of $t$. For $t\le T_1$, $\beta(t)\le2L^{-2}$ by \eqref{eq:bern}, and there are at most $T_1\le2L$ such $t$. For $t>T_1$, $\beta(t)\le\mu(t)$, and $\sum_{t>T_1}\mu(t)<\mu(T_1)/(1-q)=1/((1-q)L)$. So this part is at most $k\,(4+1/(1-q))/L$.
+
+\emph{Cycles all of whose steps are normal.} Let $(t_j)$ be one, $a_j=t_j-t^*$ and $e_j=t_{j+1}-\mu(t_j)$, so $|e_j|\le\theta\sqrt{\mu(t_j)}+\theta^2$ and $t_j\le T_1$, whence $a_j\le T_1-t^*\le\Delta^+$. For the least entry $t_j$, with $y=\mu(t_j)$: $T_1\ge t_{j+1}\ge y-\theta\sqrt y-\theta^2\ge\frac34y-2\theta^2$ (as $\theta\sqrt y\le\frac y4+\theta^2$), so $q^{t_j-t^*}=y/t^*\le\frac{4(T_1+2\theta^2)}{3t^*}$ and $a_j\ge-C_1$. So $\Delta=\max_j|a_j|\le\max(C_1,\Delta^+)$. Choose $i$ with $|a_i|=\Delta$. Then $a_{i+1}=t^*(q^{a_i}-1)+e_i$ with $|e_i|\le\theta\sqrt{t^*q^{-C_1}}+\theta^2$. If $\Delta\ge1$, then $\Delta\ge|a_{i+1}|\ge(1-q)t^*-\theta\sqrt{t^*q^{-C_1}}-\theta^2>\max(C_1,\Delta^+)\ge\Delta$ by (N2), which is impossible. So $\Delta<1$; then $q^{a_i}<1/q$, and $\Delta\ge|a_{i+1}|\ge(1-q)t^*\Delta-\theta\sqrt{t^*/q}-\theta^2$, so $\Delta\le\delta<\frac12$ by (N3). Thus all $t_j$ are integers in an interval of length less than $1$ around $t^*$: the cycle is constant, $(\tau,\dots,\tau)$, for the unique integer $\tau$ with $|\tau-t^*|\le\delta$, if there is one. By (N1), $1\le\tau\le L+1\le n/2$, and Stirling gives $\Pi(\tau,\tau)\le e^{1/12}(\pi\tau)^{-1/2}\le e^{1/12}(\pi(t^*-\frac12))^{-1/2}$.
+
+Altogether, for large $n$,
+\[
+\tr(\Pi^k)\le\frac{k(4+1/(1-q))}{L}+\Big(\frac{e^{1/12}}{\sqrt{\pi(t^*-\frac12)}}\Big)^k=O\Big(\frac1{\log n}+\frac1{(\log n)^{k/2}}\Big),
+\]
+which proves Theorem~\ref{thm:zk-absent} with Lemma~\ref{lem:trace}. (Taking $\theta^2=\frac73(\frac k2+1)\ln L$ and $T_1=L+\frac k2\log_{1/q}L$, the same argument gives $O((\log n)^{-k/2})$ for every $k$.)
+
+\begin{remark}
+For $k=1$, $B_1=N(B_1)$ says that $B_1$ is a kernel of $\G_n$ (which forces $B_1$ to be loop-free), and $\tr\Pi=\sum_s\binom nsq^{s^2}(1-q^s)^{n-s}$ is the expected number of kernels. With random loops, random frames almost surely have no kernel; Goranko \cite{Gor20} attributes the resulting fact $\chi_{Z_1}\in\MLas$ to Le Bars \cite{LeB02}. This contrasts with loopless random digraphs, which almost surely do have a kernel \cite{Tom90,dlV90}.
+\end{remark}
+
+\begin{thebibliography}{LeB02}
+\bibitem[dlV90]{dlV90} W.~Fernandez de la Vega, Kernels in random graphs, \emph{Discrete Mathematics} 82 (1990), 213--217.
+\bibitem[GK03]{GK03} V.~Goranko and B.~Kapron, The modal logic of the countable random frame, \emph{Archive for Mathematical Logic} 42 (2003), 221--243.
+\bibitem[Gor20]{Gor20} V.~Goranko, The modal logic of almost sure frame validities in the finite, in: \emph{Advances in Modal Logic}, Vol.~13 (AiML 2020), College Publications, 2020.
+\bibitem[LeB02]{LeB02} J.-M.~Le Bars, The 0-1 law fails for frame satisfiability of propositional modal logic, in: \emph{Proceedings of the 17th Annual IEEE Symposium on Logic in Computer Science (LICS 2002)}, 2002, 225--234.
+\bibitem[Sli24]{Sli24} V.~Sliusarev, Modal logics of almost sure validities in some classes of euclidean and transitive frames, arXiv:2406.10770 (2024); published as \emph{Modal logics of almost-sure validities in some classes of Euclidean and transitive frames}, Combinatorics and Number Theory 14 (2025), 49--64.
+\bibitem[Tom90]{Tom90} I.~Tomescu, Almost all digraphs have a kernel, \emph{Discrete Mathematics} 84 (1990), 181--192.
+\end{thebibliography}
+
+\end{document}
