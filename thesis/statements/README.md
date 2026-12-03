@@ -231,3 +231,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 168 | Theorem | [A minimal absent frame of every size: all arrows but a cycle](168-cycle-of-absent-arrows.md) | every p | new after the renumbering |
 | 169 | Proposition | [An absent frame whose proper quotients are all anchor frames is minimal](169-axioms-with-anchor-quotients.md) | every p | new after the renumbering |
 | 170 | Proposition | [Minimality relative to a set of absence theorems](170-minimality-relative-to-theorems.md) | not about p | new after the renumbering |
+| 171 | Theorem | [$ML^{as}$ is not finitely axiomatisable (Goranko's Conjecture 4.8)](171-not-finitely-axiomatisable-unconditionally.md) | every p | new after the renumbering |
+| 172 | Theorem | [Almost no frame is an axiom frame](172-almost-no-frame-is-an-axiom-frame.md) | every p | new after the renumbering |

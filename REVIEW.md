@@ -44,6 +44,14 @@ The older absence results (kernel, transfer, sparse frames, merged hosts, critic
 
 ## 3. Suggested order
 
+### Before everything: Theorem 171 (Conjecture 4.8)
+
+*Why.* [Theorem 171](thesis/statements/171-not-finitely-axiomatisable-unconditionally.md) proves an open conjecture from the literature (Goranko 2020, Conjecture 4.8: $ML^{as}$ is not finitely axiomatisable), for every $p$, and is short. It is independent of the classification. If it is wrong, or known, that matters more than anything below.
+
+*What to check.* (1) Lemma 171a: in $Z_k$ under a fixed valuation, at most $(m+1)2^n$ points are definable as singletons at depth $\le m$. (2) Lemma 171b: adding the arrow into a point that is not singular at depth $d-1$ changes no formula of depth $\le d$. (3) The frame so obtained is an out-forest, present by [Theorem 85](thesis/statements/085-out-forests.md)(a) for every $p$: this is the load-bearing external result, AI-checked only, and nothing more elementary covers paths with 4 or more points. (4) The logic: non-absent frames validate $ML^{as}$ (Proposition 95), $Z_k\models ML^{r}$, $\chi_{Z_k}\in ML^{as}$ (logic.md, section 0). (5) Novelty: we found nothing in the literature that settles Conjecture 4.8.
+
+*What has been done.* Drafted by one AI session, refereed by another (correct with fixable gaps, fixed; 13.9 million brute-force cases of the two lemmas, no failure). Not reviewed by a person.
+
 ### First: group A (Theorem 88 with Lemma 87)
 
 *Why first.* It is self-contained (it uses nothing but the definition of a partition), elementary (a union bound, binomial sums, and one calculus lemma), it holds for every $p$, and it carries the largest number of classes.
@@ -113,6 +121,7 @@ Explicit constructions, for every $p$, with constants that are towers of exponen
 - **Proofs written as changes to other proofs.** Listed in the README under "How fully the proofs are written out". Groups A and B and Theorems 71 and 73 are written out in full; Theorem 83 is written as changes to Theorems 64 and 73.
 - **Bounds that hold only for astronomically large $n$.** Most of group D and all of group E.
 - **Only $p=\tfrac12$** for the classification. Theorem 88 and the constructions of group E hold for every $p$; Theorem 90, groups C and D are for $p=\tfrac12$ or for ranges of $p$ stated in each file.
+- **Theorem 171 rests on Theorem 85(a)** for out-forests whose absent arrows form a path. Theorem 85 is long, has astronomically large constants and has been checked only by AI sessions.
 - **The logic side is barely touched.** [thesis/logic.md](thesis/logic.md) and statements 95 to 98 draw the elementary consequences (the finite frames of $ML^{as}$; several almost sure logics; the conjectured axiomatisation is not finite; finite axiomatisability of $ML^{as}$ would make absence decidable). One point to check against the thesis: $\chi_{\mathcal F}$ is read with $\mathbf A=\Box\Box$, and Lemma 3.26 of the thesis then needs frames that are 2-step complete (any two points, equal or not, joined by a path of length exactly two), not merely of diameter 2 as stated there. They are short and worth a logician's five minutes, in particular the claim that $ML^{as}$ and the logic of validity at almost all sizes differ. Nothing addresses derivability, completeness or the conjecture of Goranko (2020).
 
 ## 6. What need not be read
