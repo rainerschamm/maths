@@ -103,6 +103,7 @@ public class CentralFrames {
   static boolean bespoke(int m, int canon) { return m == 3 && (canon == 1 || canon == 9); }
 
   static boolean[][] frame(int m, int bits) {
+    if (m > 6) throw new IllegalArgumentException("int codes hold at most 25 arrows (six points); got " + m + " points");
     boolean[][] e = new boolean[m][m];
     for (int i = 0; i < m; i++) { e[0][i] = true; e[i][0] = true; }
     for (int i = 1; i < m; i++)
@@ -112,6 +113,7 @@ public class CentralFrames {
   }
 
   static int encode(boolean[][] e) {
+    if (e.length > 6) throw new IllegalArgumentException("int codes hold at most 25 arrows (six points); got " + e.length + " points");
     int m = e.length, bits = 0;
     for (int i = 1; i < m; i++)
       for (int j = 1; j < m; j++)
@@ -121,6 +123,7 @@ public class CentralFrames {
 
   /** Smallest code over all relabellings of the points 1..m-1. */
   static int canonical(int m, int bits) {
+    if (m > 6) throw new IllegalArgumentException("int codes hold at most 25 arrows (six points); got " + m + " points");
     boolean[][] e = frame(m, bits);
     int[] perm = new int[m - 1];
     for (int i = 0; i < perm.length; i++) perm[i] = i + 1;
