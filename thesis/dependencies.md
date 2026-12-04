@@ -11,7 +11,7 @@
 
 ## Summary
 
-- **138 of the 175 statements** are in the closure of the rules used for the six-point frames. The 37 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 95, 96, 97, 98, 99, 102, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
+- **138 of the 177 statements** are in the closure of the rules used for the six-point frames. The 39 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 95, 96, 97, 98, 99, 102, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
 - Of the 138, **138 record a referee check** by a second AI session and 0 record none.
 - **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
 - **By fragility**, the risk lies in the long tail: most present classes and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
