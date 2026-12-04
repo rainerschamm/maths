@@ -235,3 +235,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 172 | Theorem | [Almost no frame is an axiom frame](172-almost-no-frame-is-an-axiom-frame.md) | every p | new after the renumbering |
 | 173 | Theorem | [The frames $Z_k$ are absent, by a direct first moment](173-zk-absent-direct.md) | every p | new after the renumbering |
 | 174 | Theorem | [All arrows but a cycle, with any loops removed: exponentially many axiom frames](174-cycle-frames-with-loops-removed.md) | every p | new after the renumbering |
+| 175 | Theorem | [One-point extensions, and $2^{k^2/2-O(k\log k)}$ axiom classes](175-one-point-extensions.md) | every p | new after the renumbering |
