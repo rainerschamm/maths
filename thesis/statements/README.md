@@ -238,3 +238,6 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 175 | Theorem | [One-point extensions, and $2^{k^2/2-O(k\log k)}$ axiom classes](175-one-point-extensions.md) | every p | new after the renumbering |
 | 176 | Theorem | [An axiom frame whose images with a lone central point are complete has an axiom one-point extension](176-extensions-of-axiom-frames.md) | every p | new after the renumbering |
 | 177 | Proposition | [Frame 29951 has no one-point extension that is an axiom frame](177-frame-29951-has-no-axiom-extension.md) | p = 1/2 | new after the renumbering |
+| 178 | Theorem | [Two leaves, one of them hosted, are present (seven-point classes 33817100283 and 38621150199)](178-two-leaves-with-a-hosted-leaf.md) | p = 1/2 | new after the renumbering |
+| 179 | Theorem | [The two-leaf chain with a host for its middle point is present (seven-point class 33817100271)](179-chain-with-a-hosted-middle-point.md) | p = 1/2 | new after the renumbering |
+| 180 | Lemma | [Coinciding absent arrows for the chain with a hosted middle point](180-coinciding-arrows-hosted-middle.md) | not about p | new after the renumbering |
