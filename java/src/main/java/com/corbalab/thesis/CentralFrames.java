@@ -2728,6 +2728,11 @@ public class CentralFrames {
     return absentQuotient(e, new int[e.length], 1, 1, st -> st == Status.OSCILLATING || st == Status.ALMOST_ABSENT);
   }
 
+  /** Whether some proper image of e (a quotient by a proper congruence) has a status in the given set. */
+  static boolean hasImageWith(boolean[][] e, java.util.function.Predicate<Status> wanted) {
+    return absentQuotient(e, new int[e.length], 1, 1, wanted);
+  }
+
   private static boolean absentQuotient(boolean[][] e, int[] block, int pos, int blocks, java.util.function.Predicate<Status> wanted) {
     int m = e.length;
     if (pos < m) {

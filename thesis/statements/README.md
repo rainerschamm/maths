@@ -242,3 +242,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 179 | Theorem | [The two-leaf chain with a host for its middle point is present (seven-point class 33817100271)](179-chain-with-a-hosted-middle-point.md) | p = 1/2 | new after the renumbering |
 | 180 | Lemma | [Coinciding absent arrows for the chain with a hosted middle point](180-coinciding-arrows-hosted-middle.md) | not about p | new after the renumbering |
 | 181 | Theorem | [A small simple frame and a random block that it does not see; $2^{k^2-O(k\log k)}$ axiom classes](181-a-gadget-and-a-random-block.md) | every p | new after the renumbering |
+| 182 | Theorem | [Every frame is an induced subframe of a simple frame, of every size from $k+O(\log k)$ on](182-every-frame-inside-a-simple-frame.md) | every p | new after the renumbering |
+| 183 | Proposition | [The three frames without an axiom one-point extension have simple two-point extensions](183-two-point-extensions-of-the-exceptions.md) | every p (counts: p = 1/2) | new after the renumbering |
