@@ -14,12 +14,15 @@
 # Usage:
 #   python3 thm184_check.py                 the frames 215, 30639, 16239 (Theorems 45, 62) and 29951, 30191
 #   python3 thm184_check.py seven           the unsettled seven-point classes (../seven-point-unsettled.txt)
+#   option --groups: allow leaf groups (Theorem 185)
 #   python3 thm184_check.py classes FILE M  a class listing "code STATUS arrows..." (output of CentralFrames M all);
 #                                           reports the classes with a scheme by status (no absent class may have one)
 import itertools, math, sys, os
 from fractions import Fraction as Fr
 
 # ---------------------------------------------------------------- schemes
+GROUPS = False   # Theorem 185: several leaves may share a source (a leaf group); set by the command line
+
 def schemes(A, k):
     V = list(range(1, k + 1))
     for r in range(1, k + 1):
@@ -42,7 +45,10 @@ def schemes(A, k):
             for roles in itertools.product(*opts):
                 R = dict(zip(K, roles))
                 if not tree_ok(K, R): continue
-                if any(sum(1 for u in K if R[u] == (kd, t)) > 1 for t in K for kd in ('Z', 'D')): continue
+                kids = kids_of(K, R)
+                if any(sum(1 for u in K if R[u] == (kd, t)) > 1 and
+                       not (GROUPS and all(not kids[u] for u in K if R[u] == (kd, t)))
+                       for t in K for kd in ('Z', 'D')): continue
                 if all(A[a][b] or (a == b == s) or R[b] == ('D', a) or R[a] == ('Z', b) for a in K for b in K):
                     yield K, R
 
@@ -58,15 +64,26 @@ def kids_of(K, R):
     return {t: [u for u in K if R[u][0] != 'seed' and R[u][1] == t] for t in K}
 
 # ---------------------------------------------------------------- exponent
+def group_size(K, R, t):
+    """Number of leaves sharing the source of the leaf t (1 without leaf groups)."""
+    return sum(1 for u in K if R[u] == R[t])
+
 def phi(K, R, b):
     kids = kids_of(K, R)
     v = 0.0
+    done = set()
     for t in K:
         crit = R[t][0] == 'seed' or bool(kids[t])
         if R[t][0] == 'seed': v += 1 + math.log(b[t])
-        else:
+        elif crit:
             bY = b[R[t][1]]
-            v += (1 + math.log(bY) - bY) if (crit or bY < 1) else 0.0
+            v += 1 + math.log(bY) - bY
+        elif R[t] not in done:
+            # a leaf group of r leaves (r = 1: a single leaf) needs at least r L points in its source:
+            # Poisson term r (1 + ln(bY / r)) - bY if bY < r, else 0
+            done.add(R[t])
+            r = group_size(K, R, t); bY = b[R[t][1]]
+            v += (r * (1 + math.log(bY / r)) - bY) if bY < r else 0.0
         if crit and not any(R[u] == ('Z', t) for u in K): v -= b[t]
     return v
 
@@ -171,9 +188,23 @@ def verify(A, K, R):
     aw = dict(zip(C, a))
     # sizes in units of L: critical points 1; a leaf at most the largest beta of its source, 2^(a+1), rounded up
     # to a multiple of 1/64 (the windows a are multiples of 1/8), and at least 1
-    size = {t: Fr(1) if t in aw else max(Fr(1), Fr(math.ceil(2 ** (aw[R[t][1]] + 1) * 64), 64)) for t in K}
-    F = [(X, Y) for X in K for Y in K if not A[X][Y]]
-    t = certificate(list(K), F, size, s)
+    # a leaf group is one cluster of at least r L points (r leaves); merge its leaves into the first one
+    rep_of = {}
+    for u in K:
+        if u not in aw:
+            first = min(v for v in K if R[v] == R[u])
+            rep_of[u] = first
+        else:
+            rep_of[u] = u
+    Km = sorted(set(rep_of.values()))
+    size = {}
+    for u in Km:
+        if u in aw: size[u] = Fr(1)
+        else:
+            r = group_size(K, R, u)
+            size[u] = max(Fr(r), Fr(math.ceil(2 ** (aw[R[u][1]] + 1) * 64), 64))
+    F = sorted({(rep_of[X], rep_of[Y]) for X in K for Y in K if not A[X][Y]})
+    t = certificate(Km, F, size, s)
     return val, a, t, size
 
 def analyse(A, k):
@@ -193,6 +224,8 @@ def parse_absent(k, ab):
 
 if __name__ == '__main__':
     here = os.path.dirname(os.path.abspath(__file__))
+    if '--groups' in sys.argv:
+        GROUPS = True; sys.argv.remove('--groups')
     if len(sys.argv) == 1:
         for name, k, ab in [('215', 3, '21 23 33'), ('30639', 4, '21 23 34 44'), ('16239', 4, '21 24 43 44'),
                             ('29951', 4, '31 32 34 44'), ('30191', 4, '21 32 34 44')]:
@@ -207,7 +240,7 @@ if __name__ == '__main__':
             r = analyse(parse_absent(6, p[2].split()), 6)
             if r and r[0]:
                 n_ok += 1; rows.append((int(p[3]), p[1], p[2], round(r[1], 4), str(r[2])))
-        print(f'{n_ok} unsettled seven-point classes satisfy Theorem 184')
+        print(f'{n_ok} unsettled seven-point classes satisfy Theorem ' + ('185 (with leaf groups)' if GROUPS else '184'))
         for row in sorted(rows): print(*row, sep='\t')
     elif sys.argv[1] == 'classes':
         from collections import Counter
@@ -220,4 +253,4 @@ if __name__ == '__main__':
             for x in arrows: A[int(x[0])][int(x[1])] = True
             r = analyse(A, k)
             if r and r[0]: c[p[1]] += 1
-        print('classes satisfying Theorem 184, by classifier status:', dict(c))
+        print('classes satisfying Theorem ' + ('185' if GROUPS else '184') + ', by classifier status:', dict(c))
