@@ -244,3 +244,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 181 | Theorem | [A small simple frame and a random block that it does not see; $2^{k^2-O(k\log k)}$ axiom classes](181-a-gadget-and-a-random-block.md) | every p | new after the renumbering |
 | 182 | Theorem | [Every frame is an induced subframe of a simple frame, of every size from $k+O(\log k)$ on](182-every-frame-inside-a-simple-frame.md) | every p | new after the renumbering |
 | 183 | Proposition | [The three frames without an axiom one-point extension have simple two-point extensions](183-two-point-extensions-of-the-exceptions.md) | every p (counts: p = 1/2) | new after the renumbering |
+| 184 | Theorem | [Plain determined schemes (a general presence criterion)](184-plain-determined-schemes.md) | p = 1/2 | new after the renumbering |
