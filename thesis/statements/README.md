@@ -246,3 +246,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 183 | Proposition | [The three frames without an axiom one-point extension have simple two-point extensions](183-two-point-extensions-of-the-exceptions.md) | every p (counts: p = 1/2) | new after the renumbering |
 | 184 | Theorem | [Plain determined schemes (a general presence criterion)](184-plain-determined-schemes.md) | p = 1/2 | new after the renumbering |
 | 185 | Theorem | [Determined schemes with leaf groups](185-determined-schemes-with-leaf-groups.md) | p = 1/2 | new after the renumbering |
+| 186 | Theorem | [Determined schemes with one chosen cluster](186-determined-schemes-with-one-choice.md) | p = 1/2 | new after the renumbering |
