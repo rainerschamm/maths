@@ -1,17 +1,9 @@
-# The 5,131 seven-point classes that are neither absent nor present (4,823 OPEN, 254 ALMOST_ABSENT, 54 OSCILLATING); none has more than 14 missing arrows. December 2026, rules up to Corollary 166 and Theorems 184 to 186 (which moved 100 classes from OPEN to present; this list was updated in place, since that rule comes after all others); see seven-point-classes.tsv for how it was checked.
+# The 5,099 seven-point classes that are neither absent nor present (4,791 OPEN, 254 ALMOST_ABSENT, 54 OSCILLATING); none has more than 14 missing arrows. December 2026, rules up to Corollary 166 and Theorems 184 to 187 (which moved 132 classes from OPEN to present; this list was updated in place, since that rule comes after all others); see seven-point-classes.tsv for how it was checked.
 # Columns: f; status; missing arrows ij among the non-central points 1..6 (representative with the smallest presence code, as printed by SevenPointClasses); presence code; hosted points z:h (z hosted by h); shape key (number of hosted points, kind of the remainder after removing each, kind after removing two, kind of the remainder of a source missed by one point); number of sets left uncovered by the first-moment criterion of Theorem 88 (criterionRule), and up to four of them (points small in the division; * forced).
-5	OPEN	21 43 46 65 66	17170431935	1:2	nh=1 rem=[MOM62/77] src:MOM62/77	2	13*4*5*6*;1*2*3*4*5*6*
-5	OPEN	21 34 46 65 66	17171447743	1:2,4:3	nh=2 rem=[CHAIN59, absent] rest2=[absent] src:CHAIN59	4	145*6*;1*2*45*6*;13*4*5*6*;1*2*3*4*5*6*
-5	OPEN	21 43 54 56 66	33687601087	1:2	nh=1 rem=[MOM-chainWithChoice] src:MOM-chainWithChoice	2	13*4*5*6*;1*2*3*4*5*6*
-5	OPEN	21 34 54 56 66	33688616895	1:2,4:3	nh=2 rem=[MOM64/83a, inSeeds39] rest2=[inSeeds39] src:MOM64/83a	4	145*6*;1*2*45*6*;13*4*5*6*;1*2*3*4*5*6*
 5	OPEN	31 32 54 56 66	33688637439	-	nh=0 rem=[] src:JOIN100	1	1*2*3*4*5*6*
 5	OPEN	21 32 54 56 66	33688641471	2:3	nh=1 rem=[MOM52] src:JOIN100	3	24*5*6*;1*24*5*6*;1*2*3*4*5*6*
-5	OPEN	12 32 54 56 66	33688641533	2:1,2:3	nh=1 rem=[MOM52] src:forest42/44	4	24*5*6*;1*24*5*6*;23*4*5*6*;1*2*3*4*5*6*
-5	OPEN	21 43 45 56 66	33817624511	1:2	nh=1 rem=[MOM62/77] src:MOM62/77	2	13*4*5*6*;1*2*3*4*5*6*
-5	OPEN	21 34 45 56 66	33818640319	1:2,4:3	nh=2 rem=[CHAIN59, inSeeds39] rest2=[inSeeds39] src:CHAIN59	4	145*6*;1*2*45*6*;13*4*5*6*;1*2*3*4*5*6*
 5	OPEN	31 32 45 56 66	33818660863	5:4	nh=1 rem=[absent] src:inSeeds39	2	1*2*3*56*;1*2*3*4*5*6*
 5	OPEN	21 32 45 56 66	33818664895	2:3,5:4	nh=2 rem=[absent, inSeeds39] rest2=[absent] src:inSeeds39	6	256*;1*256*;1*2*3*56*;24*5*6*
-5	OPEN	12 32 45 56 66	33818664957	2:1,2:3,5:4	nh=2 rem=[absent, inSeeds39] rest2=[absent]	8	256*;1*256*;23*56*;1*2*3*56*
 5	OPEN	13 42 43 56 66	33821294587	3:1,6:5	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest] src:forest42/44	4	2*34*6;1*2*3*4*6;2*34*5*6*;1*2*3*4*5*6*
 5	OPEN	21 25 63 64 65	38654704575	-	nh=0 rem=[] src:anchor+outForest	1	1*2*3*4*5*6*
 5	OPEN	14 25 63 64 65	38654704631	4:1,5:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:anchor+inStar	4	3*456*;1*3*4*56*;2*3*45*6*;1*2*3*4*5*6*
@@ -33,7 +25,6 @@
 6	OPEN	21 32 36 54 65 66	17045512127	-	nh=0 rem=[] src:MOM105tree	1	1*2*3*4*5*6*
 6	OPEN	14 32 36 54 65 66	17045512183	4:1	nh=1 rem=[MOM62/77] src:anchor+inStar	2	2*3*45*6*;1*2*3*4*5*6*
 6	OPEN	21 24 36 54 65 66	17045519807	6:3	nh=1 rem=[anchor+outForest] src:anchor+inStar	2	1*2*4*5*6;1*2*3*4*5*6*
-6	OPEN	12 22 36 54 65 66	17045520253	2:1,6:3	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest] src:MOM64/83a	4	24*5*6;1*2*4*5*6;23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 35 45 46 65 66	17167220671	1:2,5:3	nh=2 rem=[MOM64/83a, inSeeds39] rest2=[inSeeds39] src:MOM64/83a	4	14*56*;1*2*4*56*;13*4*5*6*;1*2*3*4*5*6*
 6	OPEN	13 42 43 46 65 66	17169907707	3:1	nh=1 rem=[MOM62/77] src:SRC107	2	2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	21 32 43 46 65 66	17170423743	-	nh=0 rem=[] src:SRC103	1	1*2*3*4*5*6*
@@ -42,12 +33,8 @@
 6	OPEN	12 26 43 46 65 66	17170429949	2:1	nh=1 rem=[MOM62/77] src:anchor+outForest	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 25 43 46 65 66	17170430911	-	nh=0 rem=[] src:MOM143	1	1*2*3*4*5*6*
 6	OPEN	21 23 43 46 65 66	17170431679	-	nh=0 rem=[] src:SRC107	1	1*2*3*4*5*6*
-6	OPEN	12 22 43 46 65 66	17170431869	2:1	nh=1 rem=[MOM62/77] src:MOM64/83a	2	23*4*5*6*;1*2*3*4*5*6*
-6	OPEN	12 22 35 46 65 66	17171414909	2:1,5:3,6:4	nh=3 rem=[anchor+outForest, forest42/44, inSeeds39] rest2=[inSeeds39, outForest]	8	256;1*2*56;23*5*6;1*2*3*5*6
-6	OPEN	12 22 34 46 65 66	17171447677	2:1,4:3	nh=2 rem=[CHAIN59, absent] rest2=[absent] src:JOIN100	4	245*6*;1*2*45*6*;23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	13 32 33 46 65 66	17171455995	3:1,6:4	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:MOM64/83a	9	36;2*36;1*2*3*6;35*6
 6	OPEN	21 23 33 46 65 66	17171463871	6:4	nh=1 rem=[MOM52] src:MOM64/83a	3	1*2*3*6;1*2*3*5*6;1*2*3*4*5*6*
-6	OPEN	13 23 33 46 65 66	17171463931	3:1,3:2,6:4	nh=2 rem=[anchor+outForest, forest42/44] rest2=[outForest] src:forest42/44	12	36;1*36;2*36;1*2*3*6
 6	OPEN	12 23 33 46 65 66	17171463933	2:1,6:4	nh=2 rem=[absent, inSeeds39] rest2=[absent] src:JOIN100	6	23*6;1*2*3*6;23*5*6;1*2*3*5*6
 6	OPEN	13 23 32 46 65 66	17171472123	3:1,6:4	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:MOM64/83a	9	36;2*36;1*2*3*6;35*6
 6	OPEN	14 42 53 54 56 66	33621016567	4:1	nh=1 rem=[MOM52] src:MOM143	3	3*45*6*;2*3*45*6*;1*2*3*4*5*6*
@@ -72,7 +59,6 @@
 6	OPEN	21 23 43 54 56 66	33687600831	-	nh=0 rem=[] src:MOM143	1	1*2*3*4*5*6*
 6	OPEN	13 23 43 54 56 66	33687600891	3:1,3:2	nh=1 rem=[MOM52]	4	34*5*6*;1*34*5*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	12 23 43 54 56 66	33687600893	2:1	nh=1 rem=[MOM-chainWithChoice]	2	23*4*5*6*;1*2*3*4*5*6*
-6	OPEN	12 22 43 54 56 66	33687601021	2:1	nh=1 rem=[MOM-chainWithChoice] src:JOIN100	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	15 32 36 54 56 66	33688510447	5:1	nh=1 rem=[MOM52] src:anchor+outForest	3	2*3*56*;2*3*4*56*;1*2*3*4*5*6*
 6	OPEN	14 32 36 54 56 66	33688510455	4:1	nh=1 rem=[anchor+outForest] src:anchor+inStar	2	2*3*45*6*;1*2*3*4*5*6*
 6	OPEN	14 25 36 54 56 66	33688517623	4:1,5:2,6:3	nh=3 rem=[forest42/44, forest42/44, inSeeds39] rest2=[inSeeds39, outForest]	8	456;1*4*56;2*45*6;1*2*4*5*6
@@ -82,21 +68,16 @@
 6	OPEN	21 23 36 54 56 66	33688518335	-	nh=0 rem=[] src:MOM143	1	1*2*3*4*5*6*
 6	OPEN	13 23 36 54 56 66	33688518395	3:1,3:2	nh=1 rem=[MOM52] src:forest42/44	4	34*5*6*;1*34*5*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	12 23 36 54 56 66	33688518397	2:1	nh=1 rem=[anchor+outForest] src:anchor+outForest	2	23*4*5*6*;1*2*3*4*5*6*
-6	OPEN	12 22 36 54 56 66	33688518525	2:1,6:3	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest] src:forest42/44	4	24*5*6;1*2*4*5*6;23*4*5*6*;1*2*3*4*5*6*
-6	OPEN	12 22 35 54 56 66	33688584061	2:1,5:3	nh=2 rem=[CHAIN59, absent] rest2=[absent] src:JOIN100	6	256*;1*2*56*;24*56*;1*2*4*56*
 6	OPEN	31 32 34 54 56 66	33688604671	-	nh=0 rem=[] src:CH158	1	1*2*3*4*5*6*
 6	OPEN	21 32 34 54 56 66	33688608703	-	nh=0 rem=[] src:CH158	1	1*2*3*4*5*6*
 6	OPEN	12 32 34 54 56 66	33688608765	2:1	nh=1 rem=[MOM64/83a]	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 23 34 54 56 66	33688616639	-	nh=0 rem=[] src:MOM143	1	1*2*3*4*5*6*
-6	OPEN	12 22 34 54 56 66	33688616829	2:1,4:3	nh=2 rem=[MOM64/83a, forest42/44] rest2=[inSeeds39]	4	245*6*;1*2*45*6*;23*4*5*6*;1*2*3*4*5*6*
-6	OPEN	13 23 33 54 56 66	33688633083	3:1,3:2	nh=1 rem=[MOM52] src:forest42/44	4	34*5*6*;1*34*5*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	13 23 32 54 56 66	33688641275	3:1	nh=1 rem=[MOM52] src:MOM64/83a	3	34*5*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	15 32 35 46 56 66	33814405103	5:1,6:4	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest] src:forest42/44	4	2*3*56;1*2*3*5*6;2*3*4*56*;1*2*3*4*5*6*
 6	OPEN	14 32 35 46 56 66	33814405111	4:1	nh=1 rem=[MOM62/77] src:CH130	2	2*3*45*6*;1*2*3*4*5*6*
 6	OPEN	12 32 35 46 56 66	33814405117	2:1,6:4	nh=2 rem=[anchor+outForest, forest42/44] rest2=[outForest]	4	23*5*6;1*2*3*5*6;23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	13 24 35 46 56 66	33814412795	3:1,4:2	nh=2 rem=[CHAIN59, forest42/44] rest2=[inSeeds39]	4	345*6*;1*3*45*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	13 23 35 46 56 66	33814413051	3:1,3:2,6:4	nh=2 rem=[forest42/44, inSeeds39] rest2=[outForest]	11	36;1*36;2*36;35*6
-6	OPEN	12 23 33 46 56 66	33814462205	2:1,6:4,6:5	nh=2 rem=[absent, inSeeds39] rest2=[absent]	8	23*6;1*2*3*6;23*4*6;1*2*3*4*6
 6	OPEN	13 23 32 46 56 66	33814470395	3:1,6:4,6:5	nh=2 rem=[anchor+outForest, forest42/44] rest2=[outForest]	12	36;2*36;1*2*3*6;34*6
 6	OPEN	13 42 43 45 56 66	33817100283	3:1	nh=1 rem=[MOM62/77] src:CH133	2	2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	31 32 43 45 56 66	33817612287	-	nh=0 rem=[] src:MOM105tree	1	1*2*3*4*5*6*
@@ -107,13 +88,10 @@
 6	OPEN	13 25 43 45 56 66	33817623547	3:1,5:2	nh=2 rem=[absent, inSeeds39] rest2=[absent]	5	356*;34*56*;1*3*4*56*;2*34*5*6*
 6	OPEN	12 25 43 45 56 66	33817623549	2:1	nh=1 rem=[MOM62/77] src:CH112/114	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 23 43 45 56 66	33817624255	-	nh=0 rem=[] src:CH133	1	1*2*3*4*5*6*
-6	OPEN	12 22 43 45 56 66	33817624445	2:1	nh=1 rem=[MOM62/77] src:JOIN100	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 24 35 45 56 66	33818607039	5:3	nh=1 rem=[absent] src:CH112/114	2	1*2*4*56*;1*2*3*4*5*6*
 6	OPEN	13 24 35 45 56 66	33818607099	3:1,4:2	nh=2 rem=[CHAIN59, CHAIN59] rest2=[inSeeds39]	4	345*6*;1*3*45*6*;2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	12 24 35 45 56 66	33818607101	2:1,5:3	nh=2 rem=[absent, inSeeds39] rest2=[absent]	5	256*;24*56*;1*2*4*56*;23*4*5*6*
-6	OPEN	12 22 35 45 56 66	33818607485	2:1,5:3,5:4	nh=2 rem=[absent, inSeeds39] rest2=[absent]	8	256*;1*2*56*;23*56*;1*2*3*56*
 6	OPEN	31 32 34 45 56 66	33818628095	-	nh=0 rem=[] src:MOM105tree	1	1*2*3*4*5*6*
-6	OPEN	12 22 34 45 56 66	33818640253	2:1,4:3	nh=2 rem=[CHAIN59, forest42/44] rest2=[inSeeds39]	4	245*6*;1*2*45*6*;23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	12 23 33 45 56 66	33818656509	2:1,5:4	nh=2 rem=[absent, absent] rest2=[absent]	4	23*56*;1*2*3*56*;23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	13 23 32 45 56 66	33818664699	3:1,5:4	nh=2 rem=[absent, inSeeds39] rest2=[absent]	6	356*;2*356*;1*2*3*56*;34*5*6*
 6	OPEN	13 34 42 43 56 66	33821261819	3:1,6:5	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest] src:MOM64/83a	4	2*34*6;1*2*3*4*6;2*34*5*6*;1*2*3*4*5*6*
@@ -369,12 +347,8 @@
 7	OPEN	14 26 46 53 54 65 66	16970151927	4:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:anchor+inStar	3	3*45*6;1*3*4*5*6;2*3*45*6*
 7	OPEN	13 26 46 53 54 65 66	16970151931	3:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	2	34*5*6;1*3*4*5*6
 7	OPEN	14 26 45 53 54 65 66	16974346231	4:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:SRC139	3	3*45*6;1*3*4*5*6;2*3*45*6*
-7	OPEN	16 42 44 53 54 65 66	16975921119	6:1	nh=1 rem=[MOM62/77] src:MOM143	1	2*3*4*5*6
-7	OPEN	16 32 44 53 54 65 66	16976437215	6:1	nh=1 rem=[MOM-chainWithChoice] src:MOM143	1	2*3*4*5*6
-7	OPEN	16 26 44 53 54 65 66	16976443359	6:1,6:2	nh=1 rem=[MOM52] src:CH132	4	3*4*5*6;1*3*4*5*6;2*3*4*5*6;1*2*3*4*5*6*
 7	OPEN	15 26 44 53 54 65 66	16976443375	5:1,6:2	nh=2 rem=[CHAIN59, absent] rest2=[absent] src:CH126	6	4*56;2*4*56*;3*4*56;1*3*4*5*6
 7	OPEN	14 26 44 53 54 65 66	16976443383	4:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:SRC139	3	3*45*6;1*3*4*5*6;2*3*45*6*
-7	OPEN	13 26 44 53 54 65 66	16976443387	3:1,6:2	nh=2 rem=[CHAIN59, MOM64/83a] rest2=[inSeeds39]	2	34*5*6;1*3*4*5*6
 7	OPEN	15 26 43 53 54 65 66	16977491951	5:1,6:2	nh=2 rem=[anchor+outForest, inSeeds39] rest2=[outForest]	3	3*4*56;1*3*4*5*6;2*3*4*56*
 7	OPEN	14 26 43 53 54 65 66	16977491959	4:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	3*45*6;1*3*4*5*6;2*3*45*6*
 7	OPEN	13 26 43 53 54 65 66	16977491963	3:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	34*5*6;1*3*4*5*6;2*34*5*6*
@@ -382,7 +356,6 @@
 7	OPEN	14 26 42 53 54 65 66	16978016247	4:1	nh=1 rem=[anchor+outForest] src:CH149	1	2*3*45*6*
 7	OPEN	16 24 42 53 54 65 66	16978017759	6:1	nh=1 rem=[MOM79] src:MOM131	1	2*3*4*5*6
 7	OPEN	16 23 42 53 54 65 66	16978018015	6:1	nh=1 rem=[absent]	1	2*3*4*5*6
-7	OPEN	16 22 42 53 54 65 66	16978018143	6:1	nh=1 rem=[MOM62/77] src:CH133	1	2*3*4*5*6
 7	OPEN	16 24 26 53 54 65 66	16978539999	6:1	nh=1 rem=[anchor+outForest] src:anchor+inStar	1	2*3*4*5*6
 7	OPEN	14 24 26 53 54 65 66	16978540023	4:1	nh=1 rem=[anchor+outForest] src:SRC139	1	2*3*45*6*
 7	OPEN	13 14 26 53 54 65 66	16978540531	6:2	nh=1 rem=[absent]	1	1*3*4*5*6
@@ -490,13 +463,11 @@
 7	OPEN	14 24 25 36 54 65 66	17045518839	4:1,6:3	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	2*45*6;1*2*4*5*6;2*3*45*6*
 7	OPEN	12 24 25 36 54 65 66	17045518845	2:1,6:3	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	24*5*6;1*2*4*5*6;23*4*5*6*
 7	OPEN	12 23 25 36 54 65 66	17045519101	2:1	nh=1 rem=[anchor+outForest] src:CH149	1	23*4*5*6*
-7	OPEN	12 22 25 36 54 65 66	17045519229	2:1,6:3	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:SRC107	3	24*5*6;1*2*4*5*6;23*4*5*6*
 7	OPEN	14 21 25 36 54 65 66	17045519287	6:3	nh=1 rem=[absent]	1	1*2*4*5*6
 7	OPEN	11 21 25 36 54 65 66	17045519294	6:3	nh=1 rem=[MOM-chainWithChoice] src:MOM143	1	1*2*4*5*6
 7	OPEN	12 14 25 36 54 65 66	17045519349	6:3	nh=1 rem=[absent]	1	1*2*4*5*6
 7	OPEN	14 23 24 36 54 65 66	17045519607	4:1	nh=1 rem=[CHAIN59]	1	2*3*45*6*
 7	OPEN	12 23 24 36 54 65 66	17045519613	2:1	nh=1 rem=[anchor+outForest]	1	23*4*5*6*
-7	OPEN	12 22 24 36 54 65 66	17045519741	2:1,6:3	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	24*5*6;1*2*4*5*6;23*4*5*6*
 7	OPEN	14 21 24 36 54 65 66	17045519799	6:3	nh=1 rem=[anchor+outForest]	1	1*2*4*5*6
 7	OPEN	11 21 24 36 54 65 66	17045519806	6:3	nh=1 rem=[MOM64/83a]	1	1*2*4*5*6
 7	OPEN	15 26 43 45 46 65 66	17166235631	5:1,6:2	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest] src:anchor+inStar	3	3*4*56;1*3*4*5*6;2*3*4*56*
@@ -548,11 +519,9 @@
 7	OPEN	12 23 25 43 46 65 66	17170430717	2:1	nh=1 rem=[MOM62/77]	1	23*4*5*6*
 7	OPEN	12 22 25 43 46 65 66	17170430845	2:1	nh=1 rem=[MOM62/77] src:SRC107	1	23*4*5*6*
 7	OPEN	14 23 24 43 46 65 66	17170431223	4:1	nh=1 rem=[absent] src:CH112/114	1	2*3*45*6*
-7	OPEN	12 22 23 43 46 65 66	17170431613	2:1	nh=1 rem=[MOM62/77] src:MOM143	1	23*4*5*6*
 7	OPEN	15 24 25 36 46 65 66	17171347951	5:1,6:3	nh=2 rem=[anchor+outForest, forest42/44] rest2=[outForest]	3	2*4*56;1*2*4*5*6;2*3*4*56*
 7	OPEN	14 24 25 36 46 65 66	17171347959	4:1,6:3	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	2*45*6;1*2*4*5*6;2*3*45*6*
 7	OPEN	12 22 25 36 46 65 66	17171348349	2:1,6:3,6:4	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	11	26;23*6;24*6;25*6
-7	OPEN	11 21 25 36 46 65 66	17171348414	6:3,6:4	nh=1 rem=[MOM52]	4	1*2*5*6;1*2*3*5*6;1*2*4*5*6;1*2*3*4*5*6*
 7	OPEN	11 21 24 36 46 65 66	17171348926	6:3	nh=1 rem=[MOM52] src:MOM143	3	1*2*4*6;1*2*4*5*6;1*2*3*4*5*6*
 7	OPEN	13 32 34 35 46 65 66	17171374075	3:1	nh=1 rem=[anchor+outForest] src:CH149	3	34*5*6*;2*34*5*6*;1*2*3*4*5*6*
 7	OPEN	14 25 34 35 46 65 66	17171381239	4:1,5:2	nh=2 rem=[absent, inSeeds39] rest2=[absent]	4	456*;3*456*;1*3*4*56*;2*3*45*6*
@@ -574,7 +543,6 @@
 7	OPEN	12 22 32 35 46 65 66	17171406717	2:1,6:4	nh=2 rem=[anchor+outForest, anchor+outForest] rest2=[outForest]	3	23*5*6;1*2*3*5*6;23*4*5*6*
 7	OPEN	15 21 32 35 46 65 66	17171406767	6:4	nh=1 rem=[absent]	1	1*2*3*5*6
 7	OPEN	12 21 32 35 46 65 66	17171406781	6:4	nh=1 rem=[MOM79]	1	1*2*3*5*6
-7	OPEN	11 21 32 35 46 65 66	17171406782	6:4	nh=1 rem=[MOM62/77]	1	1*2*3*5*6
 7	OPEN	12 15 32 35 46 65 66	17171406829	6:4	nh=1 rem=[absent]	1	1*2*3*5*6
 7	OPEN	12 13 25 35 46 65 66	17171414009	6:4	nh=1 rem=[absent]	1	1*2*3*5*6
 7	OPEN	13 23 24 35 46 65 66	17171414267	3:1	nh=1 rem=[CHAIN59]	1	2*34*5*6*

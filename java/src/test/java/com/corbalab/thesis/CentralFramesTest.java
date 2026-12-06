@@ -340,7 +340,7 @@ class CentralFramesTest {
         }
     }
 
-    /** Theorems 184 to 186 (DeterminedSchemes): the known second-moment frames, and never an absent or oscillating class. */
+    /** Theorems 184 to 187 (DeterminedSchemes): the known second-moment frames, and never an absent or oscillating class. */
     @Test
     void determinedSchemes() {
         assertTrue(DeterminedSchemes.theorem185(CentralFrames.frame(4, 215)));     // Theorem 45
@@ -350,6 +350,9 @@ class CentralFramesTest {
         assertFalse(DeterminedSchemes.theorem185(CentralFrames.frame(5, 30191)));
         assertTrue(DeterminedSchemes.theorem186(CentralFrames.frame(5, 30191)));   // Theorem 77
         assertTrue(DeterminedSchemes.present(SevenPointClasses.frame(33817100271L)));   // Theorem 179, by hand
+        assertFalse(DeterminedSchemes.theorem185(SevenPointClasses.frame(16976437215L)));
+        assertFalse(DeterminedSchemes.theorem186(SevenPointClasses.frame(16976437215L)));
+        assertTrue(DeterminedSchemes.theorem187(SevenPointClasses.frame(16976437215L)));   // Theorem 187: tiny hosted point 6
         for (int m = 2; m <= 6; m++) {
             int mm = m;
             long bad = CentralFrames.classify(m).entrySet().parallelStream()

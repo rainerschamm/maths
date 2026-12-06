@@ -89,7 +89,7 @@ ROOTS = {
     'anchorSeedSplitClass (ANCHORED)': [140], 'mutualPairSeedHosts (MOMENT)': [141],
     'anchorSeedTwoParts (ANCHORED)': [142], 'thinAnchor215 (MOMENT)': [143], 'chainSourcePresent (CHAIN)': [149],
     'anchorSetInSeedClass (ANCHORED)': [150], 'seedTwoPartsTwoLeaves (CHAIN)': [153], 'pairRegionLeaf (MOMENT)': [155],
-    'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186],
+    'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186, 187],
     'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
     'cutOffReachedByAnchor (OSCILLATING)': [147], 'anchoredMutualPair && criterionWithTies (OSCILLATING)': [92, 93, 94],
 }

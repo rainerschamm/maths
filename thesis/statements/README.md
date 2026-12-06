@@ -247,3 +247,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 184 | Theorem | [Plain determined schemes (a general presence criterion)](184-plain-determined-schemes.md) | p = 1/2 | new after the renumbering |
 | 185 | Theorem | [Determined schemes with leaf groups](185-determined-schemes-with-leaf-groups.md) | p = 1/2 | new after the renumbering |
 | 186 | Theorem | [Determined schemes with one chosen cluster](186-determined-schemes-with-one-choice.md) | p = 1/2 | new after the renumbering |
+| 187 | Theorem | [A tiny hosted point in a determined scheme](187-tiny-hosted-points.md) | p = 1/2 | new after the renumbering |

@@ -13,10 +13,10 @@ import java.util.Map;
 import java.util.TreeSet;
 
 /**
- * Theorems 184, 185 and 186 (p = 1/2): presence of frames with a determined scheme (one independent seed,
+ * Theorems 184 to 187 (p = 1/2): presence of frames with a determined scheme (one independent seed,
  * every other small cluster derived from the Z-set or D-set of an earlier one), with leaf groups, or with one
- * chosen cluster. A port of {@code thesis/scripts/thm184_check.py} (with leaf groups) and
- * {@code thm186_check.py}: the same scheme search, window search, exact minimum of the exponents over the
+ * chosen cluster, or with one tiny hosted point. A port of {@code thesis/scripts/thm184_check.py} (with leaf groups) and
+ * {@code thm186_check.py} and {@code thm187_check.py}: the same scheme search, window search, exact minimum of the exponents over the
  * positions of n, and exact (rational) linear-programming certificate of the overlap constant, which is
  * verified independently of the solver.
  */
@@ -346,8 +346,11 @@ public final class DeterminedSchemes {
   static Q roundUp64(double v) { return Q.of((long) Math.ceil(v * 64), 64); }
 
   /** Theorem 185 (with leaf groups; Theorem 184 if there are none): satisfied by some scheme? */
-  static boolean theorem185(boolean[][] a) {
+  static boolean theorem185(boolean[][] a) { return theorem185(a, null); }
+
+  static boolean theorem185(boolean[][] a, Tiny cons) {
     for (Scheme sc : schemes(a, false)) {
+      if (cons != null && !cons.ok(sc, -1)) continue;
       int[] crit = criticalPoints(sc);
       double[] aw = new double[crit.length];
       double val = windows(sc, crit, aw)[0];
@@ -361,7 +364,7 @@ public final class DeterminedSchemes {
         else { int first = Integer.MAX_VALUE; for (int v : sc.small) if (!win.containsKey(v) && sc.kind[v] == sc.kind[u] && sc.src[v] == sc.src[u]) first = Math.min(first, v); rep.put(u, first); }
       }
       Q t = overlap(a, sc, rep, win, -1, 0, 0.0, -1);
-      if (t != null && t.compareTo(Q.ONE) < 0) return true;
+      if (t != null && t.compareTo(Q.ONE) < 0 && (cons == null || cons.leafOk(sc, win))) return true;
     }
     return false;
   }
@@ -484,9 +487,12 @@ public final class DeterminedSchemes {
   }
 
   /** Theorem 186: satisfied by some scheme with one choice? */
-  static boolean theorem186(boolean[][] a) {
+  static boolean theorem186(boolean[][] a) { return theorem186(a, null); }
+
+  static boolean theorem186(boolean[][] a, Tiny cons) {
     for (Scheme sc : schemes(a, true)) {
       for (int[] ch : choiceNodes(sc)) {
+        if (cons != null && !cons.ok(sc, ch[2])) continue;
         int[] crit = criticalPoints(sc);
         double[] ev = evaluate(sc, ch, crit);
         if (!(ev[0] > 0)) continue;
@@ -505,8 +511,76 @@ public final class DeterminedSchemes {
   }
 
   /** The classifier rule: Theorem 184, 185 or 186 applies (p = 1/2). */
+  // ------------------------------------------------------------------ Theorem 187
+  /** Compatibility of a scheme of the reduced frame with a deleted tiny-hosted point (indices of the reduced frame). */
+  record Tiny(int[] hosts, int y) {
+    /** Hosts large; Y small without a Z-child, not the chosen point, critical or a single leaf (Theorem 185 only). */
+    boolean ok(Scheme sc, int chosen) {
+      java.util.Set<Integer> small = new java.util.HashSet<>();
+      for (int u : sc.small) small.add(u);
+      for (int h : hosts) if (small.contains(h)) return false;
+      if (y < 0) return true;
+      if (!small.contains(y) || sc.hasZChild(y) || y == chosen) return false;
+      if (!sc.critical(y) && (chosen >= 0 || sc.groupSize(y) > 1)) return false;
+      return true;
+    }
+    /** A leaf Y must have ceil(L) points: its source's window start at most -1. */
+    boolean leafOk(Scheme sc, Map<Integer, Double> win) {
+      return y < 0 || sc.critical(y) || win.get(sc.src[y]) <= -1;
+    }
+  }
+
+  /** The tiny-hosted points of a frame: {t, Y or -1, hosts...}. */
+  static List<int[]> tinyCandidates(boolean[][] a) {
+    int k = a.length - 1;
+    List<int[]> out = new ArrayList<>();
+    for (int t = 1; t <= k; t++) {
+      List<Integer> hosts = new ArrayList<>();
+      for (int h = 1; h <= k; h++) {
+        if (h == t || a[h][t]) continue;
+        boolean host = true;
+        for (int u = 1; u <= k; u++) { if (u != t && !a[h][u]) host = false; if (!a[u][h]) host = false; }
+        if (host) hosts.add(h);
+      }
+      if (hosts.isEmpty()) continue;
+      boolean ok = true;
+      for (int u = 1; u <= k; u++) if (u != t && !a[u][t] && !hosts.contains(u)) ok = false;
+      if (!ok) continue;
+      List<Integer> outm = new ArrayList<>();
+      for (int u = 1; u <= k; u++) if (u != t && !a[t][u]) outm.add(u);
+      if (outm.size() > 1) continue;
+      int[] c = new int[2 + hosts.size()];
+      c[0] = t; c[1] = outm.isEmpty() ? -1 : outm.get(0);
+      for (int i = 0; i < hosts.size(); i++) c[2 + i] = hosts.get(i);
+      out.add(c);
+    }
+    return out;
+  }
+
+  /** Theorem 187: one tiny-hosted point t, deleted; the rest satisfies Theorem 185 or 186 compatibly. */
+  static boolean theorem187(boolean[][] a) {
+    int k = a.length - 1;
+    for (int[] c : tinyCandidates(a)) {
+      int t = c[0];
+      boolean bad = false;
+      for (int i = 2; i < c.length; i++) if (c[i] == t) bad = true;
+      if (bad || c[1] == t) continue;
+      // the reduced frame without t; new index of an old point u
+      int[] idx = new int[k + 1];
+      boolean[][] b = new boolean[k][k];
+      for (int u = 0, nu = 0; u <= k; u++) { if (u == t) continue; idx[u] = nu++; }
+      for (int u = 0; u <= k; u++) for (int v = 0; v <= k; v++) if (u != t && v != t) b[idx[u]][idx[v]] = a[u][v];
+      int[] hosts = new int[c.length - 2];
+      for (int i = 2; i < c.length; i++) hosts[i - 2] = idx[c[i]];
+      Tiny cons = new Tiny(hosts, c[1] < 0 ? -1 : idx[c[1]]);
+      if (theorem185(b, cons) || theorem186(b, cons)) return true;
+    }
+    return false;
+  }
+
+  /** The classifier rule: Theorem 184, 185, 186 or 187 applies (p = 1/2). */
   static boolean present(boolean[][] e) {
-    return theorem185(e) || theorem186(e);
+    return theorem185(e) || theorem186(e) || theorem187(e);
   }
 
   /**
@@ -527,7 +601,7 @@ public final class DeterminedSchemes {
     }
     for (String s : args) {
       boolean[][] e = SevenPointClasses.frame(Long.parseLong(s));
-      System.out.println(s + "\t" + (theorem185(e) ? "Theorem 185" : theorem186(e) ? "Theorem 186" : "-"));
+      System.out.println(s + "\t" + (theorem185(e) ? "Theorem 185" : theorem186(e) ? "Theorem 186" : theorem187(e) ? "Theorem 187" : "-"));
     }
   }
 }
