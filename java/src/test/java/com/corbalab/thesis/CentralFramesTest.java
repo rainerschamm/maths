@@ -340,6 +340,25 @@ class CentralFramesTest {
         }
     }
 
+    /** Theorems 184 to 186 (DeterminedSchemes): the known second-moment frames, and never an absent or oscillating class. */
+    @Test
+    void determinedSchemes() {
+        assertTrue(DeterminedSchemes.theorem185(CentralFrames.frame(4, 215)));     // Theorem 45
+        assertTrue(DeterminedSchemes.theorem185(CentralFrames.frame(5, 30639)));   // Theorem 62
+        assertTrue(DeterminedSchemes.theorem185(CentralFrames.frame(5, 16239)));   // Theorem 62
+        assertFalse(DeterminedSchemes.present(CentralFrames.frame(5, 29951)));     // Theorem 76: absent
+        assertFalse(DeterminedSchemes.theorem185(CentralFrames.frame(5, 30191)));
+        assertTrue(DeterminedSchemes.theorem186(CentralFrames.frame(5, 30191)));   // Theorem 77
+        assertTrue(DeterminedSchemes.present(SevenPointClasses.frame(33817100271L)));   // Theorem 179, by hand
+        for (int m = 2; m <= 6; m++) {
+            int mm = m;
+            long bad = CentralFrames.classify(m).entrySet().parallelStream()
+                    .filter(en -> en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    .filter(en -> DeterminedSchemes.present(CentralFrames.frame(mm, en.getKey()))).count();
+            assertEquals(0, bad, "m=" + m);
+        }
+    }
+
     @Test
     void canonicalIsInvariantUnderRelabelling() {
         // pattern 1 (loop at y1) and pattern 8 (loop at y2) are mirror images

@@ -89,7 +89,8 @@ ROOTS = {
     'anchorSeedSplitClass (ANCHORED)': [140], 'mutualPairSeedHosts (MOMENT)': [141],
     'anchorSeedTwoParts (ANCHORED)': [142], 'thinAnchor215 (MOMENT)': [143], 'chainSourcePresent (CHAIN)': [149],
     'anchorSetInSeedClass (ANCHORED)': [150], 'seedTwoPartsTwoLeaves (CHAIN)': [153], 'pairRegionLeaf (MOMENT)': [155],
-    'seedClassSharedLeaf (CHAIN)': [158], 'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
+    'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186],
+    'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
     'cutOffReachedByAnchor (OSCILLATING)': [147], 'anchoredMutualPair && criterionWithTies (OSCILLATING)': [92, 93, 94],
 }
 # (first rule that applies, the only rule of its side that applies) for the 291,968 six-point classes
@@ -113,7 +114,9 @@ RULE_COUNTS = {
     'seedClassTypedAtT (CHAIN)': (5, 5), 'seedThreeLevelChain (CHAIN)': (3, 3), 'anchorSeedSplitClass (ANCHORED)': (4, 0),
     'mutualPairSeedHosts (MOMENT)': (1, 1), 'anchorSeedTwoParts (ANCHORED)': (26, 26), 'thinAnchor215 (MOMENT)': (11, 11),
     'chainSourcePresent (CHAIN)': (5, 5), 'anchorSetInSeedClass (ANCHORED)': (3, 3), 'seedTwoPartsTwoLeaves (CHAIN)': (1, 1),
-    'pairRegionLeaf (MOMENT)': (1, 1), 'seedClassSharedLeaf (CHAIN)': (1, 1), 'oscillating (OSCILLATING)': (16, None),
+    'pairRegionLeaf (MOMENT)': (1, 1), 'seedClassSharedLeaf (CHAIN)': (1, 1),
+    'DeterminedSchemes.present (MOMENT)': (0, 0),   # placed last; at six points it applies only to 72 classes settled earlier
+    'oscillating (OSCILLATING)': (16, None),
     'cutOffReachedByAnchor (OSCILLATING)': (8, None), 'anchoredMutualPair && criterionWithTies (OSCILLATING)': (6, None),
 }
 

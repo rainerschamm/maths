@@ -54,7 +54,8 @@ import java.util.TreeMap;
  *       (frames 5, 11, 215, 221, 46973, 40699).
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
- *   <li>MOMENT (includes frame 16119775, Theorem 104, and the tree frames of Corollary 105): present by a second-moment theorem: frame 215 and the frames obtained from it by
+ *   <li>MOMENT (includes frame 16119775, Theorem 104, the tree frames of Corollary 105, and, placed last of all rules so that it
+ *       changes only frames that would be OPEN, the determined schemes of Theorems 184 to 186, {@link DeterminedSchemes}): present by a second-moment theorem: frame 215 and the frames obtained from it by
  *       adding points that have all arrows (Theorems 45 and 52; for 1 - p > 0.2515, for larger p
  *       these frames oscillate or are absent), frames 30639 and 16239 (Theorem 62), an anchor
  *       with a seed without a loop (Theorem 64), frame 30191 (Theorem 77), frames 46973 and 40699
@@ -2006,6 +2007,7 @@ public class CentralFrames {
     else if (oscillating(e) || (anchoredMutualPair(e) && criterionWithTies(e)) || cutOffReachedByAnchor(e)) st = Status.OSCILLATING;   // ... Theorem 147   // Corollary 74; Corollary 94
     else if (e0.length < e.length && (st0 = withCompletePoints(e0, almostAbsent(e) || criterionWithTies(e))) != null) st = st0;   // Corollaries 165, 166
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
+    else if (DeterminedSchemes.present(e)) st = Status.MOMENT;   // Theorems 184 to 186: placed last, so it changes only frames that would be OPEN
     else st = Status.OPEN;
     return st;
   }
