@@ -90,6 +90,7 @@ ROOTS = {
     'anchorSeedTwoParts (ANCHORED)': [142], 'thinAnchor215 (MOMENT)': [143], 'chainSourcePresent (CHAIN)': [149],
     'anchorSetInSeedClass (ANCHORED)': [150], 'seedTwoPartsTwoLeaves (CHAIN)': [153], 'pairRegionLeaf (MOMENT)': [155],
     'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186, 187],
+    'hostedOutForest (SEED)': [190], 'anchoredHostedOutForest (ANCHORED)': [190],
     'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
     'cutOffReachedByAnchor (OSCILLATING)': [147], 'anchoredMutualPair && criterionWithTies (OSCILLATING)': [92, 93, 94],
 }
@@ -116,6 +117,7 @@ RULE_COUNTS = {
     'chainSourcePresent (CHAIN)': (5, 5), 'anchorSetInSeedClass (ANCHORED)': (3, 3), 'seedTwoPartsTwoLeaves (CHAIN)': (1, 1),
     'pairRegionLeaf (MOMENT)': (1, 1), 'seedClassSharedLeaf (CHAIN)': (1, 1),
     'DeterminedSchemes.present (MOMENT)': (0, 0),   # placed last; at six points it applies only to 72 classes settled earlier
+    'hostedOutForest (SEED)': (0, 0), 'anchoredHostedOutForest (ANCHORED)': (0, 0),   # placed after all others; at six points they apply only to 450 classes settled earlier
     'oscillating (OSCILLATING)': (16, None),
     'cutOffReachedByAnchor (OSCILLATING)': (8, None), 'anchoredMutualPair && criterionWithTies (OSCILLATING)': (6, None),
 }

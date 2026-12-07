@@ -782,6 +782,46 @@ public class CentralFrames {
     return true;
   }
 
+  /**
+   * Theorem 190 (a): an out-forest with hosts. Every non-central point has a loop. A <i>host</i> is a point that
+   * receives an arrow from every non-central point and misses exactly one; among the other points every point is
+   * missed by at most one other (its parent), and no point is its own ancestor. (Without hosts: Theorem 85 (a).)
+   */
+  static boolean hostedOutForest(boolean[][] e) {
+    int m = e.length;
+    boolean[] host = new boolean[m];
+    for (int h = 1; h < m; h++) {
+      if (!e[h][h]) return false;
+      int misses = 0;
+      boolean receivesAll = true;
+      for (int u = 1; u < m; u++) {
+        if (!e[h][u]) misses++;
+        if (!e[u][h]) receivesAll = false;
+      }
+      host[h] = receivesAll && misses == 1;
+    }
+    int[] parent = new int[m];
+    for (int t = 1; t < m; t++) {
+      if (host[t]) continue;
+      for (int u = 1; u < m; u++)
+        if (u != t && !host[u] && !e[u][t]) {
+          if (parent[t] != 0) return false;
+          parent[t] = u;
+        }
+    }
+    for (int t = 1; t < m; t++) {
+      int u = t, steps = 0;
+      while (parent[u] != 0) { u = parent[u]; if (++steps > m) return false; }
+    }
+    return true;
+  }
+
+  /** Theorem 190 (b): some non-central point y has a host, and the frame without y is an out-forest with hosts. */
+  static boolean anchoredHostedOutForest(boolean[][] e) {
+    for (int y = 1; y < e.length; y++) if (hasHostFor(e, y) && hostedOutForest(without(e, y))) return true;
+    return false;
+  }
+
   /** Theorem 85 (b): some non-central point y has a host, and the frame without y is an out-forest. */
   static boolean anchoredOutForest(boolean[][] e) {
     for (int y = 1; y < e.length; y++) if (hasHostFor(e, y) && outForest(without(e, y))) return true;
@@ -2008,6 +2048,8 @@ public class CentralFrames {
     else if (e0.length < e.length && (st0 = withCompletePoints(e0, almostAbsent(e) || criterionWithTies(e))) != null) st = st0;   // Corollaries 165, 166
     else if (almostAbsent(e) || criterionWithTies(e)) st = Status.ALMOST_ABSENT;
     else if (DeterminedSchemes.present(e)) st = Status.MOMENT;   // Theorems 184 to 187: placed last, so it changes only frames that would be OPEN
+    else if (hostedOutForest(e)) st = Status.SEED;   // Theorem 190 (a): placed after all older rules, so it changes only frames that would be OPEN
+    else if (anchoredHostedOutForest(e)) st = Status.ANCHORED;   // Theorem 190 (b)
     else st = Status.OPEN;
     return st;
   }

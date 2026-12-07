@@ -250,3 +250,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 187 | Theorem | [A tiny hosted point in a determined scheme](187-tiny-hosted-points.md) | p = 1/2 | new after the renumbering |
 | 188 | Proposition | [Twins need logarithmically many extra points](188-twins-need-logarithmically-many-points.md) | not about p | new after the renumbering |
 | 189 | Theorem | [A gadget of $2\log_2k+33$ points suffices, one of fewer than about $\log_2k$ does not; $2^{k^2-3k\log_2k-O(k)}$ axiom classes](189-gadget-of-two-log-k-points.md) | every p | new after the renumbering |
+| 190 | Theorem | [Out-forests with hosts, with or without an anchor](190-out-forests-with-hosts.md) | every p | new after the renumbering |

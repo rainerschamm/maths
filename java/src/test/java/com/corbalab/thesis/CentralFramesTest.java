@@ -571,6 +571,30 @@ class CentralFramesTest {
     }
 
     @Test
+    void hostedOutForests() {
+        // Theorem 190: for frames with at most six points the hypotheses never hold for an absent or oscillating
+        // frame (every frame that satisfies them was present by another rule already)
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                if (!en.getValue().absent() && en.getValue() != CentralFrames.Status.OSCILLATING) continue;
+                boolean[][] e = CentralFrames.frame(m, en.getKey());
+                assertFalse(CentralFrames.hostedOutForest(e) || CentralFrames.anchoredHostedOutForest(e), "m " + m + " code " + en.getKey());
+            }
+        // (a): host 1 of the guest 3, whose parent is 2 (2 is also the parent of 4)
+        assertTrue(CentralFrames.hostedOutForest(frameWithout(5, "13", "23", "24")));
+        assertFalse(CentralFrames.outForest(frameWithout(5, "13", "23", "24")));
+        // (a): 1 and 2 are both hosts of the guest 3
+        assertTrue(CentralFrames.hostedOutForest(frameWithout(4, "13", "23")));
+        // not (a): 1 misses 3 and does not receive an arrow from 2, so it is no host, and 3 has two parents
+        assertFalse(CentralFrames.hostedOutForest(frameWithout(4, "13", "23", "21")));
+        // (b) at seven points: y = 5 with host 2; without 5: host 1 of the guest 3, whose parent is 6; 6 is also the parent of 4
+        boolean[][] e7 = frameWithout(7, "13", "25", "54", "63", "64", "65");
+        assertTrue(CentralFrames.anchoredHostedOutForest(e7));
+        assertFalse(CentralFrames.anchoredOutForest(e7));
+        assertEquals(CentralFrames.Status.ANCHORED, CentralFrames.status(e7, false));
+    }
+
+    @Test
     void outForests() {
         // Theorem 85: for frames with at most five points the hypotheses never hold for an absent frame,
         // and every frame that satisfies them was present by another rule already
