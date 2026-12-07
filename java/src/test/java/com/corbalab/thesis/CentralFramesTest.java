@@ -587,6 +587,20 @@ class CentralFramesTest {
     }
 
     @Test
+    void joinsOfSchemes() {
+        // Proposition 192: frame 319 (an out-forest) joined with frame 215 (a determined scheme); no absent or
+        // oscillating class with at most six points satisfies the rule
+        boolean[][] e7 = frameWithout(7, "31", "32", "54", "56", "66");
+        assertTrue(CentralFrames.joinOfSchemes(e7));
+        assertEquals(CentralFrames.Status.JOIN, CentralFrames.status(e7, false));
+        assertFalse(CentralFrames.joinOfSchemes(frameWithout(7, "21", "43", "65")));           // three components
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    assertFalse(CentralFrames.joinOfSchemes(CentralFrames.frame(m, en.getKey())), "m " + m + " code " + en.getKey());
+    }
+
+    @Test
     void hostedOutForests() {
         // Theorem 190: for frames with at most six points the hypotheses never hold for an absent or oscillating
         // frame (every frame that satisfies them was present by another rule already)

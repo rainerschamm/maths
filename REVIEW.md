@@ -14,7 +14,7 @@ For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* i
 | 3 | 104 | 92 | 12 | 0 | 0 |
 | 4 | 3,044 | 2,966 | 74 | 4 | 0 |
 | 5 | 291,968 | 291,290 | 648 | 30 | 0 |
-| 6 | 96,928,992 | 96,919,897 | 5,277 | 54 | 3,764 (3,510 open, 254 only absent at almost all sizes); closed, not complete |
+| 6 | 96,928,992 | 96,919,897 | 5,292 | 54 | 3,749 (3,495 open, 254 only absent at almost all sizes); closed, not complete |
 
 The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
 
@@ -98,7 +98,7 @@ Theorems [112](thesis/statements/112-seed-class-and-typed-points.md) and [114](t
 
 ### Also: joins
 
-[Lemma 100](thesis/statements/100-join-lemma.md) (joins of present frames, via Harris's inequality) and [Lemma 101/Theorem 101](thesis/statements/101-three-joins-present.md) are short and self-contained; the point to check is the claim that every condition tying the two parts together asks for arrows to be present (step 2 of Lemma 100).
+[Lemma 100](thesis/statements/100-join-lemma.md) (joins of present frames, via Harris's inequality) and [Lemma 101/Theorem 101](thesis/statements/101-three-joins-present.md) are short and self-contained; the point to check is the claim that every condition tying the two parts together asks for arrows to be present (step 2 of Lemma 100). [Proposition 192](thesis/statements/192-joins-of-schemes-and-out-forests.md) checks the hypotheses of Lemma 100 for the frames of Theorems 184, 185 and 191 and for out-forests; it is short, and the point to check is again that the requirements across the configuration ask only for arrows to be present, and that the out-forest construction can avoid a given small set.
 
 ### Fifth: group E (constructions)
 

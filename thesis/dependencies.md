@@ -11,8 +11,8 @@
 
 ## Summary
 
-- **144 of the 191 statements** are in the closure of the rules used for the six-point frames. The 47 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 95, 96, 97, 98, 99, 102, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 188, 189) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
-- Of the 144, **144 record a referee check** by a second AI session and 0 record none.
+- **145 of the 192 statements** are in the closure of the rules used for the six-point frames. The 47 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 95, 96, 97, 98, 99, 102, 159, 160, 161, 162, 163, 164, 165, 166, 167, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 178, 179, 180, 181, 182, 183, 188, 189) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
+- Of the 145, **145 record a referee check** by a second AI session and 0 record none.
 - **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
 - **By fragility**, the risk lies in the long tail: most present classes and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
 
@@ -90,6 +90,7 @@
 | `hostedOutForest` (SEED) | [190](statements/190-out-forests-with-hosts.md) | 0 / 0 | 12 | 12 |
 | `anchoredHostedOutForest` (ANCHORED) | [190](statements/190-out-forests-with-hosts.md) | 0 / 0 | 12 | 12 |
 | `DeterminedSchemes.theorem191` (MOMENT) | [191](statements/191-determined-schemes-with-a-pair-root.md) | 0 / 0 | 12 | 12 |
+| `joinOfSchemes` (JOIN) | [192](statements/192-joins-of-schemes-and-out-forests.md) | 0 / 0 | 37 | 37 |
 
 OSCILLATING has no "only rule" count, since there is no rule on the other side to compare with.
 

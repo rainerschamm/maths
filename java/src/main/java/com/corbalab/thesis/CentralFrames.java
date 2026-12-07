@@ -52,6 +52,8 @@ import java.util.TreeMap;
  *   <li>JOIN: present by Lemma 100 and Lemma 101 (p = 1/2): the absent graph has two components, one
  *       part satisfies condition (X) (frames 5, 215, 46973, 40699) and the other condition (Y)
  *       (frames 5, 11, 215, 221, 46973, 40699).
+ *       Also Proposition 192 ({@code joinOfSchemes}, placed after all other rules): (X) and (Y) for a
+ *       part with a determined scheme of Theorem 185 or 191, (Y) for an out-forest.
  *   <li>SEED: the seed theorems apply (Theorems 39, 41, 42, 44; they contain the proofs for the
  *       4-point frames 221 and 319), or the frame is 40703 (Theorem 61). Partition present.
  *   <li>MOMENT (includes frame 16119775, Theorem 104, the tree frames of Corollary 105, and, placed last of all rules so that it
@@ -1294,6 +1296,40 @@ public class CentralFrames {
   }
 
   /**
+   * Proposition 192 (p = 1/2): the absent graph has exactly two components, each with at least two points, and the
+   * two parts satisfy (X) and (Y) of Lemma 100 respectively. (X) and (Y) hold for a part with a determined scheme of
+   * Theorem 185 or 191 (every point of a connected part is small in it) and for the frames of JOIN_X; (Y) also for an
+   * out-forest (Theorem 85 (a); a connected part has no free points) and for the frames of JOIN_Y.
+   */
+  static boolean joinOfSchemes(boolean[][] e) {
+    int m = e.length;
+    int[] comp = new int[m];
+    java.util.Arrays.fill(comp, -1);
+    int nc = 0;
+    for (int s0 = 1; s0 < m; s0++) if (comp[s0] < 0) {
+      java.util.ArrayDeque<Integer> st = new java.util.ArrayDeque<>();
+      st.push(s0); comp[s0] = nc;
+      while (!st.isEmpty()) { int x = st.pop(); for (int y = 1; y < m; y++) if (comp[y] < 0 && y != x && (!e[x][y] || !e[y][x])) { comp[y] = nc; st.push(y); } }
+      nc++;
+    }
+    if (nc != 2) return false;
+    boolean[] isX = new boolean[2], isY = new boolean[2];
+    for (int c = 0; c < 2; c++) {
+      List<Integer> pts = new ArrayList<>();
+      pts.add(0);
+      for (int i = 1; i < m; i++) if (comp[i] == c) pts.add(i);
+      int k = pts.size();
+      if (k < 3) return false;
+      boolean[][] g = new boolean[k][k];
+      for (int i = 0; i < k; i++) for (int j = 0; j < k; j++) g[i][j] = e[pts.get(i)][pts.get(j)];
+      long key = k <= 6 ? (long) k << 32 | canonical(k, encode(g)) : -1;
+      isX[c] = contains(JOIN_X, key) || DeterminedSchemes.theorem185(g) || DeterminedSchemes.theorem191(g);
+      isY[c] = isX[c] || contains(JOIN_Y, key) || outForest(g);
+    }
+    return (isX[0] && isY[1]) || (isX[1] && isY[0]);
+  }
+
+  /**
    * Theorem 107: a point z with arrows to every point and from every point except s and possibly
    * the hosted point y, where s has no loop, and points y, h, c with (I1)-(I3) of Theorem 64 for this s (h a host for y; among h, s, c
    * only c -> s and the loop at s absent; y -> s and y -> c). The loop at y is arbitrary.
@@ -2051,6 +2087,7 @@ public class CentralFrames {
     else if (hostedOutForest(e)) st = Status.SEED;   // Theorem 190 (a): placed after all older rules, so it changes only frames that would be OPEN
     else if (anchoredHostedOutForest(e)) st = Status.ANCHORED;   // Theorem 190 (b)
     else if (DeterminedSchemes.theorem191(e)) st = Status.MOMENT;   // Theorem 191: after all others again, so it changes only frames that would be OPEN
+    else if (joinOfSchemes(e)) st = Status.JOIN;   // Proposition 192: after all others again, so it changes only frames that would be OPEN
     else st = Status.OPEN;
     return st;
   }
