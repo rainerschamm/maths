@@ -571,6 +571,22 @@ class CentralFramesTest {
     }
 
     @Test
+    void pairRootSchemes() {
+        // Theorem 191: the two frames of Theorem 79, a seven-point class it settles, and no absent or oscillating
+        // class with at most five points
+        assertTrue(DeterminedSchemes.theorem191(frameWithout(5, "13", "31", "42", "43")));     // 40699
+        assertTrue(DeterminedSchemes.theorem191(frameWithout(5, "12", "24", "34", "43")));     // 46973
+        assertFalse(DeterminedSchemes.theorem191(frameWithout(3, "12", "21")));                // a pair alone (K9, absent)
+        boolean[][] e7 = frameWithout(7, "21", "26", "56", "63", "64", "65");
+        assertTrue(DeterminedSchemes.theorem191(e7));
+        assertEquals(CentralFrames.Status.MOMENT, CentralFrames.status(e7, false));
+        for (int m = 3; m <= 5; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    assertFalse(DeterminedSchemes.theorem191(CentralFrames.frame(m, en.getKey())), "m " + m + " code " + en.getKey());
+    }
+
+    @Test
     void hostedOutForests() {
         // Theorem 190: for frames with at most six points the hypotheses never hold for an absent or oscillating
         // frame (every frame that satisfies them was present by another rule already)

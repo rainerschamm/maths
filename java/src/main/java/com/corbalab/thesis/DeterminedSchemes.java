@@ -97,11 +97,14 @@ public final class DeterminedSchemes {
    * The overlap certificate (grouped charges). Clusters 0..K-1 with sizes (in units of L), absent pairs F,
    * seed index s. Returns t with Lambda_0 <= t * Sigma, verified exactly, or null.
    */
-  static Q certificate(int nK, List<int[]> fPairs, Q[] size, int s) {
+  static Q certificate(int nK, List<int[]> fPairs, Q[] size, int s) { return certificate(nK, fPairs, size, s, -1); }
+
+  /** The same with a second root s2 (Theorem 191; -1 if none): the cells (x, y) with both x and y roots are left out. */
+  static Q certificate(int nK, List<int[]> fPairs, Q[] size, int s, int s2) {
     List<int[]> cells = new ArrayList<>();
     Map<Long, Integer> cellIdx = new HashMap<>();
     for (int x = 0; x < nK; x++) for (int y = 0; y < nK; y++) {
-      if (x == s && y == s) continue;
+      if ((x == s || x == s2) && (y == s || y == s2)) continue;
       cellIdx.put((long) x * 64 + y, cells.size());
       cells.add(new int[] {x, y});
     }
@@ -372,6 +375,12 @@ public final class DeterminedSchemes {
   /** Build the merged clusters and run the certificate; remainderOf / xi for Theorem 186 (Q if r = 0). */
   private static Q overlap(boolean[][] a, Scheme sc, Map<Integer, Integer> rep, Map<Integer, Double> win,
                            int choiceSrcKind, int choiceSrc, double xi, int r) {
+    return overlap(a, sc, rep, win, choiceSrcKind, choiceSrc, xi, r, -1);
+  }
+
+  /** root2: the second root of a pair root (Theorem 191), or -1. */
+  private static Q overlap(boolean[][] a, Scheme sc, Map<Integer, Integer> rep, Map<Integer, Double> win,
+                           int choiceSrcKind, int choiceSrc, double xi, int r, int root2) {
     List<Integer> reps = new ArrayList<>(new TreeSet<>(rep.values()));
     Map<Integer, Integer> pos = new HashMap<>();
     for (int i = 0; i < reps.size(); i++) pos.put(reps.get(i), i);
@@ -392,7 +401,7 @@ public final class DeterminedSchemes {
     List<int[]> f = new ArrayList<>();
     for (long p : pairs) f.add(new int[] {(int) (p / 64), (int) (p % 64)});
     if (extra == 1) { size[reps.size()] = roundUp64(xi - 1); f.add(new int[] {pos.get(choiceSrc), reps.size()}); }
-    return certificate(size.length, f, size, pos.get(rep.get(sc.seed())));
+    return certificate(size.length, f, size, pos.get(rep.get(sc.seed())), root2 < 0 ? -1 : pos.get(rep.get(root2)));
   }
 
   // ------------------------------------------------------------------ Theorem 186
@@ -578,6 +587,103 @@ public final class DeterminedSchemes {
     return false;
   }
 
+  // ------------------------------------------------------------------ Theorem 191
+  /**
+   * The schemes with a pair root: every small point has a loop, the two roots (kind SEED) miss each other, every
+   * other absent arrow among the small points is an own pair; leaf groups allowed, no choice.
+   */
+  static List<Scheme> pairSchemes(boolean[][] a) {
+    int k = a.length - 1;
+    List<Scheme> out = new ArrayList<>();
+    for (int mask = 1; mask < (1 << k); mask++) {
+      if (Integer.bitCount(mask) < 2) continue;
+      int[] small = new int[Integer.bitCount(mask)];
+      int idx = 0;
+      for (int t = 1; t <= k; t++) if ((mask >> (t - 1) & 1) != 0) small[idx++] = t;
+      boolean ok = true;
+      for (int g = 1; g <= k && ok; g++) {
+        if ((mask >> (g - 1) & 1) != 0) { if (!a[g][g]) ok = false; continue; }
+        for (int h = 1; h <= k && ok; h++) {
+          if ((mask >> (h - 1) & 1) == 0) { if (!a[g][h]) ok = false; }
+          else if (!(a[g][h] && a[h][g])) ok = false;
+        }
+      }
+      if (!ok) continue;
+      for (int i1 = 0; i1 < small.length; i1++) for (int i2 = i1 + 1; i2 < small.length; i2++) {
+        int s1 = small[i1], s2 = small[i2];
+        if (a[s1][s2] || a[s2][s1]) continue;
+        int[][] opts = new int[small.length][];
+        boolean possible = true;
+        for (int i = 0; i < small.length && possible; i++) {
+          int t = small[i];
+          if (t == s1 || t == s2) { opts[i] = new int[] {SEED * 100}; continue; }
+          List<Integer> o = new ArrayList<>();
+          for (int y : small) {
+            if (y == t) continue;
+            if (!a[t][y]) o.add(ZK * 100 + y);
+            if (!a[y][t]) o.add(DK * 100 + y);
+          }
+          opts[i] = o.stream().mapToInt(Integer::intValue).toArray();
+          if (opts[i].length == 0) possible = false;
+        }
+        if (!possible) continue;
+        int[] choice = new int[small.length];
+        while (true) {
+          int[] kind = new int[k + 1], src = new int[k + 1];
+          for (int i = 0; i < small.length; i++) { kind[small[i]] = opts[i][choice[i]] / 100; src[small[i]] = opts[i][choice[i]] % 100; }
+          Scheme sc = new Scheme(small, kind, src);
+          if (validPair(a, sc, s1, s2)) out.add(sc);
+          int i = small.length - 1;
+          while (i >= 0 && ++choice[i] == opts[i].length) { choice[i] = 0; i--; }
+          if (i < 0) break;
+        }
+      }
+    }
+    return out;
+  }
+
+  private static boolean validPair(boolean[][] a, Scheme sc, int s1, int s2) {
+    for (int t : sc.small) {
+      int v = t, steps = 0;
+      while (sc.kind[v] != SEED) { v = sc.src[v]; if (++steps > sc.small.length) return false; }
+    }
+    for (int x : sc.small) for (int y : sc.small) {
+      if (a[x][y]) continue;
+      if ((x == s1 && y == s2) || (x == s2 && y == s1)) continue;
+      if (sc.kind[y] == DK && sc.src[y] == x) continue;
+      if (sc.kind[x] == ZK && sc.src[x] == y) continue;
+      return false;
+    }
+    for (int t : sc.small) for (int kd = ZK; kd <= DK; kd++) {
+      int n = 0, crit = 0;
+      for (int u : sc.small) if (sc.kind[u] == kd && sc.src[u] == t) { n++; if (sc.hasKids(u)) crit++; }
+      if (n > 1 && crit > 0) return false;
+    }
+    return true;
+  }
+
+  /** Theorem 191: some scheme with a pair root has a positive worst exponent and a certified overlap constant below 1. */
+  static boolean theorem191(boolean[][] a) {
+    for (Scheme sc : pairSchemes(a)) {
+      int[] crit = criticalPoints(sc);
+      double[] aw = new double[crit.length];
+      double val = windows(sc, crit, aw)[0];
+      if (!(val > 0)) continue;
+      Map<Integer, Double> win = new HashMap<>();
+      for (int i = 0; i < crit.length; i++) win.put(crit[i], aw[i]);
+      Map<Integer, Integer> rep = new HashMap<>();
+      for (int u : sc.small) {
+        if (win.containsKey(u)) rep.put(u, u);
+        else { int first = Integer.MAX_VALUE; for (int v : sc.small) if (!win.containsKey(v) && sc.kind[v] == sc.kind[u] && sc.src[v] == sc.src[u]) first = Math.min(first, v); rep.put(u, first); }
+      }
+      int root2 = -1;
+      for (int t : sc.small) if (sc.kind[t] == SEED && t != sc.seed()) root2 = t;
+      Q t = overlap(a, sc, rep, win, -1, 0, 0.0, -1, root2);
+      if (t != null && t.compareTo(Q.ONE) < 0) return true;
+    }
+    return false;
+  }
+
   /** The classifier rule: Theorem 184, 185, 186 or 187 applies (p = 1/2). */
   static boolean present(boolean[][] e) {
     return theorem185(e) || theorem186(e) || theorem187(e);
@@ -601,7 +707,7 @@ public final class DeterminedSchemes {
     }
     for (String s : args) {
       boolean[][] e = SevenPointClasses.frame(Long.parseLong(s));
-      System.out.println(s + "\t" + (theorem185(e) ? "Theorem 185" : theorem186(e) ? "Theorem 186" : theorem187(e) ? "Theorem 187" : "-"));
+      System.out.println(s + "\t" + (theorem185(e) ? "Theorem 185" : theorem186(e) ? "Theorem 186" : theorem187(e) ? "Theorem 187" : theorem191(e) ? "Theorem 191" : "-"));
     }
   }
 }

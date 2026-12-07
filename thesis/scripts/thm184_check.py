@@ -139,7 +139,8 @@ def simplex_min(c, A_ub, b_ub):
 
 def certificate(K, F, size, s):
     """Returns t with Lambda_0 <= t * a, with the weights verified exactly (None if no certificate)."""
-    cells = [(X, Xp) for X in K for Xp in K if not (X == s and Xp == s)]
+    roots = set(s) if isinstance(s, (set, frozenset, tuple, list)) else {s}   # one seed, or the two points of a pair root (Theorem 191)
+    cells = [(X, Xp) for X in K for Xp in K if not (X in roots and Xp in roots)]
     cs = set(cells)
     prods = [((X, Xp), (Y, Yp)) for (X, Y) in F for (Xp, Yp) in F if (X, Xp) in cs and (Y, Yp) in cs]
     groups = {}

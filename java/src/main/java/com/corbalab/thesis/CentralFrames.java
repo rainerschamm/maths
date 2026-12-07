@@ -2050,6 +2050,7 @@ public class CentralFrames {
     else if (DeterminedSchemes.present(e)) st = Status.MOMENT;   // Theorems 184 to 187: placed last, so it changes only frames that would be OPEN
     else if (hostedOutForest(e)) st = Status.SEED;   // Theorem 190 (a): placed after all older rules, so it changes only frames that would be OPEN
     else if (anchoredHostedOutForest(e)) st = Status.ANCHORED;   // Theorem 190 (b)
+    else if (DeterminedSchemes.theorem191(e)) st = Status.MOMENT;   // Theorem 191: after all others again, so it changes only frames that would be OPEN
     else st = Status.OPEN;
     return st;
   }
