@@ -249,4 +249,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 186 | Theorem | [Determined schemes with one chosen cluster](186-determined-schemes-with-one-choice.md) | p = 1/2 | new after the renumbering |
 | 187 | Theorem | [A tiny hosted point in a determined scheme](187-tiny-hosted-points.md) | p = 1/2 | new after the renumbering |
 | 188 | Proposition | [Twins need logarithmically many extra points](188-twins-need-logarithmically-many-points.md) | not about p | new after the renumbering |
-| 189 | Theorem | [A gadget of $3\log_2k+17$ points suffices, one of fewer than about $\log_2k$ does not; $2^{k^2-4k\log_2k-O(k)}$ axiom classes](189-gadget-of-three-log-k-points.md) | every p | new after the renumbering |
+| 189 | Theorem | [A gadget of $2\log_2k+33$ points suffices, one of fewer than about $\log_2k$ does not; $2^{k^2-3k\log_2k-O(k)}$ axiom classes](189-gadget-of-two-log-k-points.md) | every p | new after the renumbering |

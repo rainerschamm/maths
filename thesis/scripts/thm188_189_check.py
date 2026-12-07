@@ -1,5 +1,5 @@
 # Proposition 188 (twins need logarithmically many extra points) and Theorem 189 (the gadget of Theorem 181 with
-# about 3 log2 k points, and its failure below log2 k). Standard library only.
+# about 2 log2 k points, and its failure below log2 k). Standard library only.
 # A frame: central point 0, non-central points 1..K; sees[u] = bitmask of the points u has an arrow to.
 # 1. Proposition 188: for the complete frame on k non-central points and r new points, enumerates the extensions
 #    (up to the order of the twins) and tests them for a sink or a proper congruence by brute force:
@@ -110,12 +110,18 @@ if __name__ == '__main__':
         sees = [full] + [full & ~sum(1 << j for j in miss[i]) for i in range(1, m + 1)]
         print(f'  m = {m}: least miss set {least} (m - 3 = {m - 3}), simple {simple(sees) if m <= 7 else "not tested"}')
         assert least >= m - 3
-    for k in [2 ** 16, 2 ** 20, 2 ** 40]:
-        Lk = math.log2(k); m = math.ceil(3 * Lk) + 17; K = Lk + 14
-        r1a = sum(d * d * (4 * k ** 1.5 * 2 ** (-k / 4)) ** d for d in range(1, 5)) if k < 2 ** 20 else 0.0
-        log2_r1b = 3 * Lk - k / 4                                   # k^3 2^(-k/4)
-        log2_r2 = 2 + (12 - Lk) * Lk                                # 4 k^(12 - log k)
-        print(f'  k = 2^{int(Lk)}: m = {m}; regime 1: small d {r1a:.1e}, large d <= 2^{log2_r1b:.0f}; regime 2 <= 2^{log2_r2:.0f}; bound k^-3 = 2^{-3 * Lk:.0f}')
+    for k in [2 ** 10, 2 ** 16, 2 ** 40]:
+        Lk = math.log2(k); m = math.ceil(2 * Lk) + 33; K = Lk + 14; n = k - m
+        assert m < k and m - K >= Lk + 19
+        log2_r1a = math.log2(4) + 2 + 1.5 * Lk - k / 4              # the term d = 1 of the range d <= k/4, times (d+1)^2
+        log2_r1b = 2 * math.log2(k / 4 + 2) + 2 - k / 4             # at least the sum over d > k/4 of (d+1)^2 2^-d
+        B0 = math.ceil(Lk + 19)
+        mixed = math.e * n * m * 2.0 ** (-(m - 3)) / B0             # at most 1/k
+        pure = math.e * n * 2.0 ** (-B0)                            # at most 1/2
+        assert mixed <= 1 / k and pure <= 0.5
+        log2_r2 = 3 + (K - (Lk + 19)) * Lk                          # 8 k^(K - log k - 19) = 8 k^-5
+        print(f'  k = 2^{int(Lk)}: m = {m}; regime 1: d <= k/4 about 2^{log2_r1a:.0f}, d > k/4 <= 2^{log2_r1b:.0f} (bound 2^{-k / 8:.0f}); '
+              f'regime 2 <= 2^{log2_r2:.0f}; k^-3 = 2^{-3 * Lk:.0f}')
     print('Theorem 189 (c): cells of a small gadget (the two events; parameters below the hypothesis of (c))')
     for m, n, trials in [(2, 80, 200), (3, 200, 100)]:
         miss = gadget(m, rng)
