@@ -1,0 +1,37 @@
+# Output of AxiomShare (java/README.md): uniformly random labelled frames with m points, classified at p = 1/2.
+# One line per run (AxiomShare m samples seed); the running times are removed. Summarised in thesis/axiom-patterns.md.
+m=5 k=4 samples=20000 seed=1: axiom 2844, absent but not minimal 16692, not absent 464, open 0; {KERNEL=8101, TRANSFER=8591, SPARSE=2563, MERGED=95, CYCLE=23, CUTOFF=163, ANCHOR=104, SEED=49, MOMENT=76, ANCHORED=178, CHAIN=35, OSCILLATING=22}
+m=6 k=5 samples=20000 seed=1: axiom 2284, absent but not minimal 17675, not absent 41, open 0; {KERNEL=7482, TRANSFER=10193, SPARSE=2219, MERGED=25, CUTOFF=3, CRITERION=12, LEAVES=21, TIE=4, ANCHOR=2, SEED=2, MOMENT=3, ANCHORED=28, CHAIN=3, OSCILLATING=3}
+m=7 k=6 samples=20000 seed=1: axiom 2408, absent but not minimal 17592, not absent 0, open 0; {KERNEL=6935, TRANSFER=10657, SPARSE=2397, MERGED=10, LEAVES=1}
+m=8 k=7 samples=5000 seed=1: axiom 746, absent but not minimal 4254, not absent 0, open 0; {KERNEL=1665, TRANSFER=2589, SPARSE=744, MERGED=2}
+m=8 k=7 samples=5000 seed=2: axiom 686, absent but not minimal 4314, not absent 0, open 0; {KERNEL=1685, TRANSFER=2629, SPARSE=683, MERGED=3}
+m=8 k=7 samples=5000 seed=3: axiom 772, absent but not minimal 4228, not absent 0, open 0; {KERNEL=1617, TRANSFER=2611, SPARSE=772}
+m=8 k=7 samples=5000 seed=4: axiom 702, absent but not minimal 4298, not absent 0, open 0; {KERNEL=1727, TRANSFER=2571, SPARSE=701, MERGED=1}
+m=9 k=8 samples=500 seed=1: axiom 99, absent but not minimal 401, not absent 0, open 0; {KERNEL=157, TRANSFER=244, SPARSE=99}
+m=9 k=8 samples=500 seed=2: axiom 87, absent but not minimal 413, not absent 0, open 0; {KERNEL=169, TRANSFER=244, SPARSE=87}
+m=9 k=8 samples=500 seed=3: axiom 86, absent but not minimal 414, not absent 0, open 0; {KERNEL=161, TRANSFER=253, SPARSE=86}
+m=9 k=8 samples=500 seed=4: axiom 86, absent but not minimal 414, not absent 0, open 0; {KERNEL=167, TRANSFER=247, SPARSE=86}
+m=9 k=8 samples=2000 seed=5: axiom 381, absent but not minimal 1619, not absent 0, open 0; {KERNEL=630, TRANSFER=989, SPARSE=381}
+m=9 k=8 samples=2000 seed=6: axiom 345, absent but not minimal 1655, not absent 0, open 0; {KERNEL=608, TRANSFER=1047, SPARSE=345}
+m=9 k=8 samples=2000 seed=7: axiom 346, absent but not minimal 1654, not absent 0, open 0; {KERNEL=643, TRANSFER=1011, SPARSE=346}
+m=9 k=8 samples=2000 seed=8: axiom 345, absent but not minimal 1655, not absent 0, open 0; {KERNEL=664, TRANSFER=991, SPARSE=345}
+m=10 k=9 samples=500 seed=1: axiom 99, absent but not minimal 401, not absent 0, open 0; {KERNEL=144, TRANSFER=257, SPARSE=99}
+m=10 k=9 samples=500 seed=2: axiom 104, absent but not minimal 396, not absent 0, open 0; {KERNEL=164, TRANSFER=232, SPARSE=104}
+m=10 k=9 samples=500 seed=3: axiom 82, absent but not minimal 418, not absent 0, open 0; {KERNEL=162, TRANSFER=256, SPARSE=82}
+m=10 k=9 samples=500 seed=4: axiom 93, absent but not minimal 407, not absent 0, open 0; {KERNEL=175, TRANSFER=232, SPARSE=93}
+m=10 k=9 samples=500 seed=5: axiom 105, absent but not minimal 395, not absent 0, open 0; {KERNEL=156, TRANSFER=239, SPARSE=105}
+m=10 k=9 samples=500 seed=6: axiom 109, absent but not minimal 391, not absent 0, open 0; {KERNEL=157, TRANSFER=234, SPARSE=109}
+m=10 k=9 samples=500 seed=7: axiom 105, absent but not minimal 395, not absent 0, open 0; {KERNEL=149, TRANSFER=246, SPARSE=105}
+m=10 k=9 samples=500 seed=8: axiom 103, absent but not minimal 397, not absent 0, open 0; {KERNEL=165, TRANSFER=232, SPARSE=103}
+m=11 k=10 samples=500 seed=1: axiom 127, absent but not minimal 373, not absent 0, open 0; {KERNEL=139, TRANSFER=234, SPARSE=127}
+m=11 k=10 samples=500 seed=2: axiom 125, absent but not minimal 375, not absent 0, open 0; {KERNEL=138, TRANSFER=237, SPARSE=125}
+m=11 k=10 samples=500 seed=3: axiom 121, absent but not minimal 379, not absent 0, open 0; {KERNEL=168, TRANSFER=211, SPARSE=121}
+m=11 k=10 samples=500 seed=4: axiom 110, absent but not minimal 390, not absent 0, open 0; {KERNEL=172, TRANSFER=218, SPARSE=110}
+m=11 k=10 samples=500 seed=5: axiom 107, absent but not minimal 393, not absent 0, open 0; {KERNEL=151, TRANSFER=242, SPARSE=107}
+m=11 k=10 samples=500 seed=6: axiom 115, absent but not minimal 385, not absent 0, open 0; {KERNEL=158, TRANSFER=227, SPARSE=115}
+m=11 k=10 samples=500 seed=7: axiom 125, absent but not minimal 375, not absent 0, open 0; {KERNEL=166, TRANSFER=209, SPARSE=125}
+m=11 k=10 samples=500 seed=8: axiom 123, absent but not minimal 377, not absent 0, open 0; {KERNEL=139, TRANSFER=238, SPARSE=123}
+m=12 k=11 samples=60 seed=1: axiom 8, absent but not minimal 52, not absent 0, open 0; {KERNEL=21, TRANSFER=31, SPARSE=8}
+m=12 k=11 samples=60 seed=2: axiom 13, absent but not minimal 47, not absent 0, open 0; {KERNEL=18, TRANSFER=29, SPARSE=13}
+m=12 k=11 samples=60 seed=3: axiom 10, absent but not minimal 50, not absent 0, open 0; {KERNEL=22, TRANSFER=28, SPARSE=10}
+m=12 k=11 samples=60 seed=4: axiom 14, absent but not minimal 46, not absent 0, open 0; {KERNEL=19, TRANSFER=27, SPARSE=14}

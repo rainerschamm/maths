@@ -127,6 +127,26 @@ From scratch programs (not kept): every labelled frame with at most 5 or at leas
 - [Proposition 170](statements/170-minimality-relative-to-theorems.md), frames with (S1), (S2) and no kernel (62.25 million classes): no quotient with the hypothesis of Theorem 102 or a kernel 22.18 million; or of Theorem 17 13.87 million; or 25 12.29 million; or 27 12.00 million; or 50 11.60 million; or 66 to 76 11.306 million; axiom frames 11.238 million. As predicted, the last test line no longer closes the gap (about 67,000 classes need the later theorems for their five-point quotients).
 - the observations in [axiom-patterns.md](axiom-patterns.md): no sampled or enumerated axiom frame has fewer than 6 absent arrows (exhaustive for at most 5 absent arrows, apart from 22 unsettled classes with 5 absent arrows), a disconnected absent graph or a complete point, and the converse of every one of them is classified absent.
 
+### The share of the axiom frames at sizes that can be sampled (December 2026; an observation, not a theorem)
+
+Uniformly random labelled frames with $k$ non-central points (every arrow among them, loops included, present with probability $\frac12$), classified with `CentralFrames.status` at $p=\frac12$ by [`AxiomShare`](../java/src/main/java/com/corbalab/thesis/AxiomShare.java); raw output in [axiom-share-sample.txt](axiom-share-sample.txt). A frame is counted as an axiom frame if it is absent and no smaller image is absent (status not KERNEL or TRANSFER). "±" is one standard error.
+
+| $k$ | frames | axiom frames | share | has the image $K_2$ (a kernel) | another absent image | not absent |
+|---|---|---|---|---|---|---|
+| 4 | 20,000 | 2,844 | 14.2% ± 0.2 | 40.5% | 43.0% | 2.32% |
+| 5 | 20,000 | 2,284 | 11.4% ± 0.2 | 37.4% | 51.0% | 0.20% |
+| 6 | 20,000 | 2,408 | 12.0% ± 0.2 | 34.7% | 53.3% | 0.00% |
+| 7 | 20,000 | 2,906 | 14.5% ± 0.2 | 33.5% | 52.0% | 0.00% |
+| 8 | 10,000 | 1,775 | 17.8% ± 0.4 | 32.0% | 50.3% | 0.00% |
+| 9 | 4,000 | 800 | 20.0% ± 0.6 | 31.8% | 48.2% | 0.00% |
+| 10 | 4,000 | 953 | 23.8% ± 0.7 | 30.8% | 45.4% | 0.00% |
+| 11 | 240 | 45 | 18.8% ± 2.5 | 33.3% | 47.9% | 0.00% |
+
+- **The share rises** from about 11% at $k=5$ to about 24% at $k=10$. It tends to $0$ faster than every power of $1/k$ (Theorem 196), but that takes effect only for astronomically large $k$; in between the share must turn, and nothing here shows where. The row $k=11$ is too small a sample to show a trend.
+- **Agreement with the exact counts.** The shares among the classes are 13%, 11% and 11.7% for $k=4,5,6$ (above), close to the sampled 14.2%, 11.4% and 12.0% for labelled frames.
+- **An independent bracket.** [`scripts/thm172/quotients.c`](scripts/thm172/quotients.c) with random loops (`quotients sample k samples seed 0`, the sample sizes of its `run.sh`) certifies some frames as axiom frames (no sink, every proper quotient an anchor frame) and some as not (a proper quotient without a sink, or absent by Theorem 102). Certified axiom / certified not, as shares of all frames: 8.8% / 71.1% ($k=5$), 10.6% / 72.4% (6), 11.9% / 71.9% (7), 13.6% / 67.9% (8), 14.5% / 63.9% (9), 11.8% / 60.1% (10), 12.2% / 54.5% (11), 8.4% / 51.8% (12), 8.3% / 46.0% (13, 480 frames), 3% / 50% (14, 96 frames). Every share of the table lies between the first number and one minus the second. The bracket widens with $k$, because more quotients need the classifier.
+- **Limits.** The classifier is documented for up to ten points ($k\le9$); the rows $k=10$ and $11$ are outside that range. For $k\ge7$ a frame may have an image among the 3,495 open seven-point classes; if that image is absent, the frame is counted as an axiom frame wrongly. All axiom frames found for $k\ge8$ have the status SPARSE.
+
 ## Reproducing
 
 The counts come from short programs run against `CentralFrames.classify`, `Axioms.minimalAbsent` and `CentralFrames.status`; Theorem 99 is checked by a unit test.
