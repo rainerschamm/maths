@@ -1,0 +1,116 @@
+k= 5 loops=any samples=20000: no sink 17116 (0.8558); of these: all proper quotients anchor 1765 (0.1031), some proper quotient sinkless 14225 (0.8311), else one absent by Thm 102 0 (0.0000), other 1126 (0.0658); mean proper congruences 18.0; none 317; all quotients complete 496; 0.1s
+  smallest sinkless quotient (non-central blocks): 1:6561 2:3922 3:1846 4:1896
+k= 6 loops=any samples=20000: no sink 18198 (0.9099); of these: all proper quotients anchor 2112 (0.1161), some proper quotient sinkless 14469 (0.7951), else one absent by Thm 102 0 (0.0000), other 1617 (0.0889); mean proper congruences 44.2; none 201; all quotients complete 296; 0.6s
+  smallest sinkless quotient (non-central blocks): 1:6338 2:3954 3:1396 4:1175 5:1606
+k= 7 loops=any samples=20000: no sink 18973 (0.9486); of these: all proper quotients anchor 2381 (0.1255), some proper quotient sinkless 14375 (0.7577), else one absent by Thm 102 0 (0.0000), other 2217 (0.1169); mean proper congruences 118.0; none 151; all quotients complete 192; 2.3s
+  smallest sinkless quotient (non-central blocks): 1:6518 2:3854 3:1105 4:775 5:727 6:1396
+k= 8 loops=any samples=10000: no sink 9693 (0.9693); of these: all proper quotients anchor 1360 (0.1403), some proper quotient sinkless 6790 (0.7005), else one absent by Thm 102 0 (0.0000), other 1543 (0.1592); mean proper congruences 347.7; none 42; all quotients complete 60; 4.5s
+  smallest sinkless quotient (non-central blocks): 1:3180 2:1886 3:420 4:262 5:201 6:234 7:607
+k= 9 loops=any samples=3000: no sink 2960 (0.9867); of these: all proper quotients anchor 424 (0.1432), some proper quotient sinkless 1930 (0.6520), else one absent by Thm 102 0 (0.0000), other 606 (0.2047); mean proper congruences 1123.8; none 7; all quotients complete 7; 5.6s
+  smallest sinkless quotient (non-central blocks): 1:966 2:550 3:89 4:64 5:19 6:22 7:49 8:171
+k= 9 loops=any samples=3000: no sink 2957 (0.9857); of these: all proper quotients anchor 443 (0.1498), some proper quotient sinkless 1905 (0.6442), else one absent by Thm 102 0 (0.0000), other 609 (0.2060); mean proper congruences 1159.7; none 6; all quotients complete 9; 5.7s
+  smallest sinkless quotient (non-central blocks): 1:935 2:546 3:83 4:70 5:39 6:20 7:47 8:165
+k=10 loops=any samples=1000: no sink 991 (0.9910); of these: all proper quotients anchor 113 (0.1140), some proper quotient sinkless 617 (0.6226), else one absent by Thm 102 0 (0.0000), other 261 (0.2634); mean proper congruences 4074.6; none 0; all quotients complete 0; 8.6s
+  smallest sinkless quotient (non-central blocks): 1:314 2:189 3:21 4:15 5:11 6:5 7:4 8:9 9:49
+k=10 loops=any samples=1000: no sink 987 (0.9870); of these: all proper quotients anchor 125 (0.1266), some proper quotient sinkless 597 (0.6049), else one absent by Thm 102 0 (0.0000), other 265 (0.2685); mean proper congruences 4029.2; none 1; all quotients complete 1; 8.8s
+  smallest sinkless quotient (non-central blocks): 1:293 2:184 3:24 4:22 5:11 6:5 7:3 8:6 9:49
+k=10 loops=any samples=1000: no sink 988 (0.9880); of these: all proper quotients anchor 118 (0.1194), some proper quotient sinkless 595 (0.6022), else one absent by Thm 102 0 (0.0000), other 275 (0.2783); mean proper congruences 4029.1; none 1; all quotients complete 1; 8.9s
+  smallest sinkless quotient (non-central blocks): 1:301 2:185 3:22 4:14 5:10 6:5 7:6 8:7 9:45
+k=10 loops=any samples=1000: no sink 993 (0.9930); of these: all proper quotients anchor 116 (0.1168), some proper quotient sinkless 595 (0.5992), else one absent by Thm 102 0 (0.0000), other 282 (0.2840); mean proper congruences 4148.6; none 0; all quotients complete 1; 9.2s
+  smallest sinkless quotient (non-central blocks): 1:308 2:177 3:32 4:8 5:8 6:6 7:3 8:7 9:46
+k=11 loops=any samples=400: no sink 399 (0.9975); of these: all proper quotients anchor 56 (0.1404), some proper quotient sinkless 208 (0.5213), else one absent by Thm 102 0 (0.0000), other 135 (0.3383); mean proper congruences 14925.9; none 0; all quotients complete 0; 17.9s
+  smallest sinkless quotient (non-central blocks): 1:117 2:65 3:6 4:8 7:2 10:10
+k=11 loops=any samples=400: no sink 400 (1.0000); of these: all proper quotients anchor 49 (0.1225), some proper quotient sinkless 216 (0.5400), else one absent by Thm 102 0 (0.0000), other 135 (0.3375); mean proper congruences 15213.6; none 0; all quotients complete 0; 16.3s
+  smallest sinkless quotient (non-central blocks): 1:126 2:61 3:5 4:9 5:2 6:2 9:4 10:7
+k=11 loops=any samples=400: no sink 399 (0.9975); of these: all proper quotients anchor 54 (0.1353), some proper quotient sinkless 212 (0.5313), else one absent by Thm 102 0 (0.0000), other 133 (0.3333); mean proper congruences 14983.5; none 0; all quotients complete 0; 17.3s
+  smallest sinkless quotient (non-central blocks): 1:118 2:67 3:11 4:5 5:1 10:10
+k=12 loops=any samples=150: no sink 149 (0.9933); of these: all proper quotients anchor 11 (0.0738), some proper quotient sinkless 80 (0.5369), else one absent by Thm 102 0 (0.0000), other 58 (0.3893); mean proper congruences 60984.4; none 0; all quotients complete 0; 31.3s
+  smallest sinkless quotient (non-central blocks): 1:45 2:24 3:3 5:2 6:1 10:2 11:3
+k=11 loops=any samples=400: no sink 398 (0.9950); of these: all proper quotients anchor 42 (0.1055), some proper quotient sinkless 226 (0.5678), else one absent by Thm 102 0 (0.0000), other 130 (0.3266); mean proper congruences 15193.9; none 0; all quotients complete 0; 16.9s
+  smallest sinkless quotient (non-central blocks): 1:129 2:76 3:3 4:4 5:1 9:3 10:10
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 10 (0.0667), some proper quotient sinkless 90 (0.6000), else one absent by Thm 102 0 (0.0000), other 50 (0.3333); mean proper congruences 64564.3; none 0; all quotients complete 0; 37.6s
+  smallest sinkless quotient (non-central blocks): 1:54 2:28 3:1 4:3 10:1 11:3
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 19 (0.1267), some proper quotient sinkless 78 (0.5200), else one absent by Thm 102 0 (0.0000), other 53 (0.3533); mean proper congruences 57018.0; none 0; all quotients complete 0; 36.8s
+  smallest sinkless quotient (non-central blocks): 1:49 2:20 3:1 4:3 5:1 10:1 11:3
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 2 (0.2500), else one absent by Thm 102 0 (0.0000), other 6 (0.7500); mean proper congruences 1488161.1; none 0; all quotients complete 0; 41.3s
+  smallest sinkless quotient (non-central blocks): 1:1 2:1
+k=11 loops=any samples=400: no sink 397 (0.9925); of these: all proper quotients anchor 54 (0.1360), some proper quotient sinkless 219 (0.5516), else one absent by Thm 102 0 (0.0000), other 124 (0.3123); mean proper congruences 13923.7; none 0; all quotients complete 0; 17.5s
+  smallest sinkless quotient (non-central blocks): 1:125 2:70 3:4 4:8 5:2 10:10
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 3 (0.0750), some proper quotient sinkless 17 (0.4250), else one absent by Thm 102 0 (0.0000), other 20 (0.5000); mean proper congruences 264788.5; none 0; all quotients complete 0; 52.6s
+  smallest sinkless quotient (non-central blocks): 1:6 2:8 3:2 12:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 7 (0.8750), else one absent by Thm 102 0 (0.0000), other 1 (0.1250); mean proper congruences 1264090.9; none 0; all quotients complete 0; 49.0s
+  smallest sinkless quotient (non-central blocks): 1:4 2:2 3:1
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 11 (0.0733), some proper quotient sinkless 78 (0.5200), else one absent by Thm 102 0 (0.0000), other 61 (0.4067); mean proper congruences 60964.8; none 0; all quotients complete 0; 38.7s
+  smallest sinkless quotient (non-central blocks): 1:33 2:33 3:1 4:3 5:1 6:1 11:6
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 1 (0.0250), some proper quotient sinkless 22 (0.5500), else one absent by Thm 102 0 (0.0000), other 17 (0.4250); mean proper congruences 262946.7; none 0; all quotients complete 0; 53.5s
+  smallest sinkless quotient (non-central blocks): 1:15 2:5 3:2
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 1 (0.1250), some proper quotient sinkless 6 (0.7500), else one absent by Thm 102 0 (0.0000), other 1 (0.1250); mean proper congruences 1150344.9; none 0; all quotients complete 0; 67.6s
+  smallest sinkless quotient (non-central blocks): 1:5 2:1
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 2 (0.0500), some proper quotient sinkless 22 (0.5500), else one absent by Thm 102 0 (0.0000), other 16 (0.4000); mean proper congruences 298938.3; none 0; all quotients complete 0; 59.9s
+  smallest sinkless quotient (non-central blocks): 1:15 2:6 4:1
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 16 (0.1067), some proper quotient sinkless 74 (0.4933), else one absent by Thm 102 0 (0.0000), other 60 (0.4000); mean proper congruences 53156.2; none 0; all quotients complete 0; 26.8s
+  smallest sinkless quotient (non-central blocks): 1:47 2:16 3:4 4:5 11:2
+k=11 loops=any samples=400: no sink 398 (0.9950); of these: all proper quotients anchor 53 (0.1332), some proper quotient sinkless 220 (0.5528), else one absent by Thm 102 0 (0.0000), other 125 (0.3141); mean proper congruences 15172.5; none 0; all quotients complete 0; 17.2s
+  smallest sinkless quotient (non-central blocks): 1:117 2:75 3:3 4:7 6:1 7:3 8:1 9:1 10:12
+k=11 loops=any samples=400: no sink 400 (1.0000); of these: all proper quotients anchor 59 (0.1475), some proper quotient sinkless 219 (0.5475), else one absent by Thm 102 0 (0.0000), other 122 (0.3050); mean proper congruences 14252.9; none 0; all quotients complete 0; 16.6s
+  smallest sinkless quotient (non-central blocks): 1:117 2:64 3:11 4:7 7:2 9:2 10:16
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 1 (0.1250), some proper quotient sinkless 3 (0.3750), else one absent by Thm 102 0 (0.0000), other 4 (0.5000); mean proper congruences 556098.6; none 0; all quotients complete 0; 26.1s
+  smallest sinkless quotient (non-central blocks): 1:3
+k=12 loops=any samples=150: no sink 149 (0.9933); of these: all proper quotients anchor 11 (0.0738), some proper quotient sinkless 81 (0.5436), else one absent by Thm 102 0 (0.0000), other 57 (0.3826); mean proper congruences 56125.6; none 0; all quotients complete 0; 29.7s
+  smallest sinkless quotient (non-central blocks): 1:40 2:33 3:1 4:2 5:1 10:1 11:3
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 5 (0.6250), else one absent by Thm 102 0 (0.0000), other 3 (0.3750); mean proper congruences 1234196.9; none 0; all quotients complete 0; 54.7s
+  smallest sinkless quotient (non-central blocks): 1:2 2:2 3:1
+k=11 loops=any samples=400: no sink 395 (0.9875); of these: all proper quotients anchor 43 (0.1089), some proper quotient sinkless 207 (0.5241), else one absent by Thm 102 0 (0.0000), other 145 (0.3671); mean proper congruences 14919.1; none 1; all quotients complete 1; 16.4s
+  smallest sinkless quotient (non-central blocks): 1:103 2:70 3:14 4:8 6:1 8:1 10:10
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 2 (0.0500), some proper quotient sinkless 23 (0.5750), else one absent by Thm 102 0 (0.0000), other 15 (0.3750); mean proper congruences 306202.4; none 0; all quotients complete 0; 60.5s
+  smallest sinkless quotient (non-central blocks): 1:14 2:9
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 4 (0.1000), some proper quotient sinkless 18 (0.4500), else one absent by Thm 102 0 (0.0000), other 18 (0.4500); mean proper congruences 239296.2; none 0; all quotients complete 0; 37.6s
+  smallest sinkless quotient (non-central blocks): 1:8 2:7 3:2 12:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 5 (0.6250), else one absent by Thm 102 0 (0.0000), other 3 (0.3750); mean proper congruences 847005.9; none 0; all quotients complete 0; 25.4s
+  smallest sinkless quotient (non-central blocks): 1:2 2:2 13:1
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 9 (0.0600), some proper quotient sinkless 75 (0.5000), else one absent by Thm 102 0 (0.0000), other 66 (0.4400); mean proper congruences 57494.1; none 0; all quotients complete 0; 27.8s
+  smallest sinkless quotient (non-central blocks): 1:39 2:27 3:5 5:1 9:1 11:2
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 6 (0.1500), some proper quotient sinkless 15 (0.3750), else one absent by Thm 102 0 (0.0000), other 19 (0.4750); mean proper congruences 239162.4; none 0; all quotients complete 0; 50.7s
+  smallest sinkless quotient (non-central blocks): 1:6 2:7 3:1 12:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 5 (0.6250), else one absent by Thm 102 0 (0.0000), other 3 (0.3750); mean proper congruences 1086586.9; none 0; all quotients complete 0; 45.2s
+  smallest sinkless quotient (non-central blocks): 1:2 2:2 5:1
+k=11 loops=any samples=400: no sink 396 (0.9900); of these: all proper quotients anchor 45 (0.1136), some proper quotient sinkless 234 (0.5909), else one absent by Thm 102 0 (0.0000), other 117 (0.2955); mean proper congruences 15044.9; none 0; all quotients complete 0; 16.8s
+  smallest sinkless quotient (non-central blocks): 1:113 2:84 3:11 4:12 5:2 6:1 7:2 9:2 10:7
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 10 (0.0667), some proper quotient sinkless 77 (0.5133), else one absent by Thm 102 0 (0.0000), other 63 (0.4200); mean proper congruences 62731.9; none 0; all quotients complete 0; 33.3s
+  smallest sinkless quotient (non-central blocks): 1:42 2:27 3:1 4:3 5:1 6:1 11:2
+k=11 loops=any samples=400: no sink 399 (0.9975); of these: all proper quotients anchor 41 (0.1028), some proper quotient sinkless 225 (0.5639), else one absent by Thm 102 0 (0.0000), other 133 (0.3333); mean proper congruences 15246.5; none 1; all quotients complete 1; 17.4s
+  smallest sinkless quotient (non-central blocks): 1:122 2:74 3:7 4:3 5:2 7:2 9:2 10:13
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 5 (0.1250), some proper quotient sinkless 16 (0.4000), else one absent by Thm 102 0 (0.0000), other 19 (0.4750); mean proper congruences 171148.3; none 0; all quotients complete 0; 45.2s
+  smallest sinkless quotient (non-central blocks): 1:10 2:5 12:1
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 3 (0.0750), some proper quotient sinkless 18 (0.4500), else one absent by Thm 102 0 (0.0000), other 19 (0.4750); mean proper congruences 288305.3; none 0; all quotients complete 0; 41.7s
+  smallest sinkless quotient (non-central blocks): 1:12 2:6
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 10 (0.0667), some proper quotient sinkless 84 (0.5600), else one absent by Thm 102 0 (0.0000), other 56 (0.3733); mean proper congruences 54788.4; none 0; all quotients complete 0; 32.4s
+  smallest sinkless quotient (non-central blocks): 1:46 2:30 3:1 4:3 5:1 10:1 11:2
+k=11 loops=any samples=400: no sink 396 (0.9900); of these: all proper quotients anchor 40 (0.1010), some proper quotient sinkless 211 (0.5328), else one absent by Thm 102 0 (0.0000), other 145 (0.3662); mean proper congruences 15043.8; none 0; all quotients complete 0; 16.3s
+  smallest sinkless quotient (non-central blocks): 1:123 2:64 3:5 4:4 7:3 9:2 10:10
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 14 (0.0933), some proper quotient sinkless 72 (0.4800), else one absent by Thm 102 0 (0.0000), other 64 (0.4267); mean proper congruences 57885.1; none 0; all quotients complete 0; 31.7s
+  smallest sinkless quotient (non-central blocks): 1:48 2:18 3:1 4:2 5:2 11:1
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 8 (0.2000), some proper quotient sinkless 13 (0.3250), else one absent by Thm 102 0 (0.0000), other 19 (0.4750); mean proper congruences 226456.4; none 0; all quotients complete 0; 44.5s
+  smallest sinkless quotient (non-central blocks): 1:6 2:5 5:2
+k=11 loops=any samples=400: no sink 399 (0.9975); of these: all proper quotients anchor 50 (0.1253), some proper quotient sinkless 218 (0.5464), else one absent by Thm 102 0 (0.0000), other 131 (0.3283); mean proper congruences 13188.8; none 1; all quotients complete 1; 15.6s
+  smallest sinkless quotient (non-central blocks): 1:121 2:59 3:9 4:7 5:1 6:2 8:2 10:17
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 5 (0.6250), else one absent by Thm 102 0 (0.0000), other 3 (0.3750); mean proper congruences 1382987.2; none 0; all quotients complete 0; 54.6s
+  smallest sinkless quotient (non-central blocks): 1:2 2:3
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 23 (0.5750), else one absent by Thm 102 0 (0.0000), other 17 (0.4250); mean proper congruences 261217.3; none 0; all quotients complete 0; 42.7s
+  smallest sinkless quotient (non-central blocks): 1:13 2:7 3:3
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 12 (0.0800), some proper quotient sinkless 75 (0.5000), else one absent by Thm 102 0 (0.0000), other 63 (0.4200); mean proper congruences 48512.3; none 0; all quotients complete 0; 23.8s
+  smallest sinkless quotient (non-central blocks): 1:38 2:32 3:2 10:1 11:2
+k=12 loops=any samples=150: no sink 150 (1.0000); of these: all proper quotients anchor 19 (0.1267), some proper quotient sinkless 69 (0.4600), else one absent by Thm 102 0 (0.0000), other 62 (0.4133); mean proper congruences 59104.8; none 0; all quotients complete 0; 36.3s
+  smallest sinkless quotient (non-central blocks): 1:44 2:18 3:2 4:3 9:1 11:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 1 (0.1250), some proper quotient sinkless 3 (0.3750), else one absent by Thm 102 0 (0.0000), other 4 (0.5000); mean proper congruences 905938.2; none 0; all quotients complete 0; 22.7s
+  smallest sinkless quotient (non-central blocks): 1:3
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 3 (0.0750), some proper quotient sinkless 16 (0.4000), else one absent by Thm 102 0 (0.0000), other 21 (0.5250); mean proper congruences 234283.5; none 0; all quotients complete 0; 45.2s
+  smallest sinkless quotient (non-central blocks): 1:11 2:4 4:1
+k=13 loops=any samples=40: no sink 40 (1.0000); of these: all proper quotients anchor 3 (0.0750), some proper quotient sinkless 18 (0.4500), else one absent by Thm 102 0 (0.0000), other 19 (0.4750); mean proper congruences 173787.9; none 0; all quotients complete 0; 41.2s
+  smallest sinkless quotient (non-central blocks): 1:8 2:10
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 2 (0.2500), else one absent by Thm 102 0 (0.0000), other 6 (0.7500); mean proper congruences 963806.5; none 0; all quotients complete 0; 64.2s
+  smallest sinkless quotient (non-central blocks): 1:1 4:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 3 (0.3750), else one absent by Thm 102 0 (0.0000), other 5 (0.6250); mean proper congruences 1653443.2; none 0; all quotients complete 0; 57.5s
+  smallest sinkless quotient (non-central blocks): 1:2 2:1
+k=14 loops=any samples=8: no sink 8 (1.0000); of these: all proper quotients anchor 0 (0.0000), some proper quotient sinkless 2 (0.2500), else one absent by Thm 102 0 (0.0000), other 6 (0.7500); mean proper congruences 1248885.4; none 0; all quotients complete 0; 91.7s
+  smallest sinkless quotient (non-central blocks): 1:2
