@@ -257,3 +257,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 194 | Theorem | [Special points that miss a cell; $\log_2N_k=k^2-k\log_2k-O(k\log\log k)$](194-special-points-that-miss-a-cell.md) | every p | new after the renumbering |
 | 195 | Theorem | [Two layers of special points; $\log_2N_k=k^2-k\log_2k-O(k)$, and the share of the axiom frames is at least $2^{-8k}$](195-two-layers-of-special-points.md) | every p | new after the renumbering |
 | 196 | Theorem | [The share of the axiom frames is at most $\exp(-k^{1-\delta})$, for every $\delta>0$](196-the-share-of-axiom-frames-is-nearly-exponentially-small.md) | every p | new after the renumbering |
+| 197 | Theorem | [One more arrow in a simple frame; $2^{k^2-O(k)}$ axiom frames that are not simple](197-axiom-frames-that-are-not-simple.md) | every p | new after the renumbering |
