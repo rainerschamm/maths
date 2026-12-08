@@ -104,6 +104,14 @@ Theorems [112](thesis/statements/112-seed-class-and-typed-points.md) and [114](t
 
 Explicit constructions, for every $p$, with constants that are towers of exponentials ([Theorem 85](thesis/statements/085-out-forests.md) says so in its remarks). They cannot be simulated. The anchor construction ([Lemma 10](thesis/statements/010-anchor-construction.md)) and the early seed theorems were simulated at small sizes ([anchored_frames_sim.py](thesis/scripts/anchored_frames_sim.py), [chain_frames_sim.py](thesis/scripts/chain_frames_sim.py), [anchor_seed_sim.py](thesis/scripts/anchor_seed_sim.py)).
 
+### Also: the number of axioms (Theorems 172 and 194)
+
+*Why.* It is a self-contained combinatorial claim, for every $p$, and independent of the classification: the number $N_k$ of classes of minimal absent frames with $k$ non-central points satisfies $\log_2N_k=k^2-k\log_2k-O(k\log\log k)$, while almost no frame is minimal absent. It needs only [Proposition 167](thesis/statements/167-congruences-and-images.md) (images are quotients by congruences), [Theorem 99](thesis/statements/099-frames-without-a-sink.md) (no sink, hence absent) and counting.
+
+*What to check.* Upper bound: [Theorem 172](thesis/statements/172-almost-no-frame-is-an-axiom-frame.md) (a second moment; effective only for astronomically large $k$). Lower bound: [Theorem 175](thesis/statements/175-one-point-extensions.md)(a) (a frame with no sink and no proper congruence is minimal absent), [Theorem 189](thesis/statements/189-gadget-of-two-log-k-points.md)(a) and regime 1 of its part (b), [Theorem 193](thesis/statements/193-gadget-of-log-k-points.md)(a), and [Theorem 194](thesis/statements/194-special-points-that-miss-a-cell.md). The step to look at hardest is 194(a): a point that misses a whole cell which every other point sees is a block on its own in every congruence.
+
+*What has been done.* Each statement drafted by one AI session and refereed by another, with its own brute force on small frames and its own evaluation of the constants. Not reviewed by a person. The bound of Theorem 194 came after earlier notes had expected a coefficient between 1 and 3 for $k\log_2k$; that expectation rested on a heuristic that was wrong (HISTORY, step 131).
+
 ## 4. Kinds of evidence, and what each does not show
 
 | Evidence | Where | What it does not show |
