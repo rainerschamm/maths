@@ -1,0 +1,280 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
+\newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Q}{\mathcal{Q}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\E}{\mathbf{E}}
+
+\title[$\MLas$ is not axiomatised by characteristic formulae]{A formula of modal depth three that is almost surely valid in the finite and is not a consequence of the characteristic formulae}
+\author{Rainer Schamm}
+\date{December 2026. Draft for comments.}
+
+\begin{document}
+
+\begin{abstract}
+Let $\MLas$ be the modal logic of the formulae that are almost surely valid in finite random frames (uniform distribution) and $\MLr$ the logic of the countable random frame. Goranko conjectured (Conjecture~4.5 of \emph{The modal logic of almost sure frame validities in the finite}, AiML 2020) that $\MLas$ is axiomatised over $\MLr$ by the characteristic formulae $\chi_\F$ of the finite frames $\F$ with a central point onto which random frames almost surely do not map. We exhibit a formula $\varphi^*$ of modal depth $3$ in one variable such that (1) $\varphi^*\in\MLas$, and (2) $\varphi^*$ is not derivable from $\MLr$ together with any finite set of formulae $\chi_\F$ whose frames are not the one-point reflexive frame. Hence the conjectured axiomatisation is strictly weaker than $\MLas$. Part (2) is elementary: $\varphi^*$ fails on a sequence of frames $\Q_m$ with a central point, of unbounded size, each of which has no p-morphic image other than itself and the one-point frame. Part (1) is a first-moment estimate: a point that refutes $\varphi^*$ forces a configuration whose expected number in a random frame with $n$ points tends to $0$, though only like $n^{-0.16}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{random frame} $\G_n$ has the points $\{1,\dots,n\}$ and each of the $n^2$ possible arrows, loops included, independently with probability $\frac12$. Let
+\[
+\MLas=\{\varphi:\ \Pr(\G_n\models\varphi)\to1\text{ as }n\to\infty\}
+\]
+be the set of modal formulae (basic language, one diamond) that are almost surely valid in the finite, and $\MLr$ the logic of the countable random frame, axiomatised by Goranko and Kapron \cite{GK03}. Both are normal modal logics and $\MLr\subseteq\MLas$ \cite{Gor20}.
+
+For a finite frame $\F$ let $\chi_\F$ be its characteristic formula, written with $\A=\Box\Box$ (Section~\ref{sec:prelim}); a $2$-step complete frame refutes $\chi_\F$ iff it maps p-morphically onto $\F$. Call a finite frame $\F$ with a central point \emph{absent} if $\Pr(\G_n\onto\F)\to0$; then $\chi_\F\in\MLas$, and conversely (Lemma~\ref{lem:chi} below and almost sure $2$-step completeness; cf.\ \cite[Lemma~2.3]{Gor20}). Let
+\[
+L=\MLr\oplus\{\chi_\F:\ \F\text{ a finite frame with a central point, }\F\text{ absent}\}
+\]
+be the least normal modal logic containing $\MLr$ and these formulae. Then $L\subseteq\MLas$. Conjecture~4.5 of \cite{Gor20}, in its version for the basic language, states that $L=\MLas$ (``$Ax(\MLr)\cup\Xi^{as}$ axiomatizes $\MLas$'', where $\Xi^{as}$ is the set of the formulae $\chi_\F$, $\F$ with a central point, that belong to $\MLas$).
+
+\medskip
+Fix a propositional variable $p$ and put
+\begin{gather*}
+g_0=\neg p\wedge\Diamond p\wedge\Diamond\neg p,\qquad g_1=p\wedge\Diamond p\wedge\Diamond\neg p,\qquad d_1=p\wedge\Diamond\neg p\wedge\Box\neg p,\\
+\alpha=\neg p\wedge\Diamond g_0\wedge\Diamond g_1\wedge\Diamond d_1\wedge\Box(g_0\vee g_1\vee d_1),\\
+\beta=p\wedge\Diamond g_0\wedge\Diamond d_1\wedge\Box(g_0\vee d_1),\\
+\tau^*=p\wedge\Diamond\alpha\wedge\Diamond\beta\wedge\Box(\alpha\vee\beta),\qquad\varphi^*=\neg\tau^*.
+\end{gather*}
+So $\varphi^*$ has one variable and modal depth $3$.
+
+\begin{theorem}\label{thm:in}
+$\varphi^*\in\MLas$: the probability that $\tau^*$ is satisfiable on $\G_n$ tends to $0$.
+\end{theorem}
+
+\begin{theorem}\label{thm:out}
+Let $\mathfrak F$ be a finite set of finite frames, none of which is the frame with one point and a loop. Then $\varphi^*\notin\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$. Consequently $\varphi^*\notin L$.
+\end{theorem}
+
+\begin{corollary}\label{cor:main}
+$L\subsetneq\MLas$: Conjecture~4.5 of \cite{Gor20} does not hold. More generally, $\MLas$ is not axiomatised over $\MLr$ by any set of formulae of the form $\chi_\F$, $\F$ finite.
+\end{corollary}
+
+Theorem~\ref{thm:out} and its proof do not involve probability and hold for every edge probability; Theorem~\ref{thm:in} is proved here for the uniform distribution, which is the distribution fixed in \cite{Gor20}. The same argument refutes the version of the conjecture with a primitive universal modality (Remark~\ref{rem:U}). Conjecture~4.8 of \cite{Gor20}, that $\MLas$ is not finitely axiomatisable over $\MLr$, is not affected; a proof of it that does not use Conjecture~4.5 is in a companion note.
+
+\emph{The idea.} A derivation in $L$ uses finitely many formulae $\chi_\F$, and these can only exclude frames that map onto one of finitely many frames. But $\varphi^*$ fails on the frames $\Q_m$ (a central point, a reflexive point, and a directed path of $m+1$ points), which have no proper p-morphic images except the trivial one; so $\Q_m$, for large $m$, validates $\MLr$ and the finitely many $\chi_\F$ used, and refutes $\varphi^*$. For Theorem~\ref{thm:in}, a point $r$ satisfying $\tau^*$ under some valuation forces: a set $D$ of points with no arrows inside it; no arrows between $r$ and $D$; every successor of $r$ sees $D$; and a non-empty set $P$ of successors of $r$, with no arrows inside $P$ or from $P$ to $r$, such that every other successor of $r$ sees $r$, $P$, or a point that none of $D$, $r$, $P$ sees (typically $P$ is a single point). The first three requirements alone have an expected number of occurrences of order $\sqrt s\,e^{s\,g(\theta)}$, where $s=|D|$, $n=\theta s2^s$ and $g(\theta)=1+\ln(\theta/2)-\theta/2\le0$ with equality only at $\theta=2$; the fourth needs about $\theta s/4$ points to number at least $\log_2n\approx s$, which is typical only for $\theta\ge4$. Balancing the two gives an exponent $-0.11\,s$.
+
+\emph{Status of this note.} The proofs were developed with the help of an AI system (Claude, by Anthropic). Theorem~\ref{thm:out} was checked by an independent AI session against the definitions and by exhaustive computation on small frames. Theorem~\ref{thm:in} was checked by independent AI sessions, one of which was asked to derive the estimate before reading the proof; the first-moment sum was evaluated numerically by several independent programs (Remark~\ref{rem:numerics}). None of this has been checked by a human expert. Simulation cannot support Theorem~\ref{thm:in}: for $10\le n\le20$ the formula $\tau^*$ is satisfiable on about $9\%$ to $13\%$ of random frames, and the first-moment sum \eqref{eq:union}, which oscillates with $n$, stays below $0.1$ only for $n$ above about $4\cdot10^6$. I would be grateful for comments on correctness.\footnote{The results grew out of a re-examination, in 2026, of my 2002 MSc dissertation on zero-one laws and almost sure validities (Rand Afrikaans University, supervised by V.~Goranko).}
+
+\section{Preliminaries}\label{sec:prelim}
+
+A \emph{frame} is a pair $\F=(S,R)$, $R\subseteq S\times S$; we write $u\to v$ for $uRv$ and call $v$ a \emph{successor} of $u$; ``$u$ sees $X$'' means that $u$ has an arrow to a point of $X$. A point $o$ is \emph{central} if $o\to u$ and $u\to o$ for every $u\in S$. A frame is \emph{$2$-step complete} if for all $u,v$, equal or not, there is $z$ with $u\to z\to v$; a frame with a central point is. A random frame is $2$-step complete with probability at least $1-n^2(3/4)^{n-2}$.
+
+A map $f$ from $\G$ onto $\F$ is a \emph{p-morphism} if $u\to v$ implies $f(u)\to f(v)$, and $f(u)\to b$ implies $u\to v$ for some $v$ with $f(v)=b$. Its fibres form a partition of $\G$ into non-empty blocks such that for any two blocks $B,C$ either every point of $B$ sees $C$ or none does; conversely every such partition (a \emph{congruence}) is the fibre partition of an onto p-morphism, onto the frame of the blocks with $B\to C$ iff the points of $B$ see $C$. Onto p-morphisms preserve validity of modal formulae.
+
+On a $2$-step complete frame, $\A\psi:=\Box\Box\psi$ holds at a point iff $\psi$ holds at all points. For a finite frame $\F$ with points $s_1,\dots,s_k$ let
+\begin{gather*}
+\delta_\F=\bigwedge_i\E p_i\wedge\bigvee_ip_i\wedge\bigwedge_{i\ne j}(p_i\to\neg p_j)\wedge\bigwedge_{s_i\to s_j}(p_i\to\Diamond p_j)\wedge\bigwedge_{s_i\not\to s_j}(p_i\to\neg\Diamond p_j),\\
+\chi_\F=\neg\A\delta_\F,
+\end{gather*}
+with $\E=\Diamond\Diamond$ \cite[Definition~2.2]{Gor20}.
+
+\begin{lemma}\label{lem:chi}
+Let $\G$ be $2$-step complete and $\F$ finite. Then $\G\not\models\chi_\F$ iff $\F$ is a p-morphic image of $\G$.
+\end{lemma}
+
+\begin{proof}
+$\G$ refutes $\chi_\F$ iff under some valuation $\delta_\F$ holds at all points of $\G$. Then the sets $V(p_i)$ are non-empty (by $\E p_i$) and partition $\G$, and by the last two groups of conjuncts the map $u\mapsto s_i$ for $u\in V(p_i)$ is a p-morphism onto $\F$. Conversely the fibres of an onto p-morphism give such a valuation.
+\end{proof}
+
+\begin{lemma}\label{lem:central}
+Every finite frame with a central point validates $\MLr$.
+\end{lemma}
+
+\begin{proof}
+\cite[Proposition~3.5]{Gor20}, from \cite[Lemma~2.4]{GK03}. (Directly: on a $2$-step complete frame $\Box\Box$ is the universal modality, which gives the axioms other than the scheme MODEXT, and the central point is the witness that MODEXT requires.)
+\end{proof}
+
+\begin{lemma}\label{lem:trivial}
+The frame with one point and a loop is a p-morphic image of every frame in which every point has a successor. So its characteristic formula is refuted by almost every finite frame and is not in $\MLas$.
+\end{lemma}
+
+\subsection*{Types}
+Fix a frame and a valuation of $p$. The \emph{colour} of a point is $1$ if $p$ holds there and $0$ otherwise. A point \emph{has the type $g_0$, $g_1$, $d_1$} if the formula of that name holds at it: $g_c$ means colour $c$ and successors of both colours; $d_1$ means colour $1$, at least one successor, and only successors of colour $0$. A point \emph{has the type $\alpha$} if it has colour $0$, it sees points of each of the types $g_0,g_1,d_1$, and all its successors have one of these types; \emph{the type $\beta$} if it has colour $1$, sees points of the types $g_0$ and $d_1$, and all its successors have one of these two types. A point satisfies $\tau^*$ iff it has colour $1$, sees a point of type $\alpha$ and one of type $\beta$, and all its successors have type $\alpha$ or $\beta$.
+
+\section{The formula is not in $L$}\label{sec:out}
+
+\begin{definition}
+For $m\ge2$ let $\Q_m$ be the frame with the points $x,l,v_0,\dots,v_m$ and the arrows: $x\to u$ and $u\to x$ for every point $u$ (so $x$ is central); $l\to l$; $v_i\to v_{i-1}$ for $1\le i\le m$. There are no other arrows.
+\end{definition}
+
+\begin{lemma}\label{lem:Qrefutes}
+In $\Q_m$, under the valuation $V(p)=\{l,v_0,\dots,v_m\}$, the point $v_2$ satisfies $\tau^*$. So $\Q_m\not\models\varphi^*$.
+\end{lemma}
+
+\begin{proof}
+$x$ has colour $0$ and all other points colour $1$. $v_0$ sees only $x$: type $d_1$. $l$ sees $x$ and $l$, and $v_i$ ($i\ge1$) sees $x$ and $v_{i-1}$: type $g_1$. $x$ sees itself and the points of colour $1$: type $g_0$; and as $x$ sees $x$, $l$ and $v_0$, and every point has one of the three types, $x$ has the type $\alpha$. $v_1$ sees $x$ ($g_0$) and $v_0$ ($d_1$) only: type $\beta$. The successors of $v_2$ are $x$ and $v_1$.
+\end{proof}
+
+\begin{lemma}\label{lem:Qimages}
+The only congruences of $\Q_m$ are the one with a single block and the one whose blocks are the single points. So the p-morphic images of $\Q_m$ are, up to isomorphism, $\Q_m$ and the frame with one point and a loop.
+\end{lemma}
+
+\begin{proof}
+Let a congruence with at least two blocks be given, and let $A$ be the block of $x$. As $x$ sees every block, every point of $A$ sees every block. Write $[u]$ for the block of $u$.
+
+\emph{$A=\{x\}$.} The successors of $v_0$ are in $A$, so $v_0\notin A$. If $l\in A$, then the successors of $l$ are in $A$, and $l$ does not see $[v_0]\ne A$. If $v_i\in A$ with $i\ge1$, then $v_i$ sees only $A$ and $[v_{i-1}]$; so $[v_{i-1}]\ne A$ is the only other block, and it contains $v_0$ and $l$ (which are not in $A$). But $l$ sees its own block and $v_0$ does not, contradicting uniformity.
+
+\emph{$[v_0]=\{v_0\}$.} A point of $[v_0]$ sees no block other than $A$. But $l$ sees $[l]\ne A$ and $v_i$ ($i\ge1$) sees $[v_{i-1}]\ne A$.
+
+\emph{$[l]=\{l\}$.} A point of $[l]$ sees $[l]$ and no other block except $A$. If $v_i\in[l]$, $i\ge1$, then $[v_{i-1}]=[l]$, and descending, $v_0\in[l]$, which is impossible.
+
+\emph{$[v_i]=\{v_i\}$ for $i\ge1$}, by induction on $i$. If $v_k\in[v_i]$ with $k\ne i$, then $k\ge1$ by the above and we may assume $k>i$ by the induction hypothesis. $v_i$ sees exactly one block other than $A$, namely $[v_{i-1}]=\{v_{i-1}\}$, and $v_k$ sees exactly $[v_{k-1}]$; so $v_{k-1}=v_{i-1}$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:out}]
+Suppose $\varphi^*\in M:=\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$. Choose $m$ such that $\Q_m$ has more points than every frame of $\mathfrak F$. $\Q_m$ has a central point, so it validates $\MLr$ (Lemma~\ref{lem:central}) and is $2$-step complete. By Lemma~\ref{lem:Qimages} no frame of $\mathfrak F$ is a p-morphic image of $\Q_m$, so $\Q_m\models\chi_\F$ for every $\F\in\mathfrak F$ by Lemma~\ref{lem:chi}. The formulae valid on a frame form a normal modal logic; hence $\Q_m\models M$, and $\Q_m\models\varphi^*$, contradicting Lemma~\ref{lem:Qrefutes}.
+
+If $\varphi^*\in L$, the derivation uses finitely many axioms, so $\varphi^*\in\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$ for a finite set $\mathfrak F$ of absent frames; the one-point frame with a loop is not absent (Lemma~\ref{lem:trivial}).
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:main}]
+By Theorems~\ref{thm:in} and~\ref{thm:out}, $\varphi^*\in\MLas\setminus L$. If $\MLas=\MLr\oplus\{\chi_\F:\F\in\mathfrak X\}$ for a set $\mathfrak X$ of finite frames, then the one-point frame with a loop is not in $\mathfrak X$ (Lemma~\ref{lem:trivial}), and a derivation of $\varphi^*$ would use finitely many frames of $\mathfrak X$, against Theorem~\ref{thm:out}.
+\end{proof}
+
+\begin{remark}\label{rem:U}
+\emph{The version with a universal modality.} In the language with a primitive universal modality $[U]$, let $\chi^U_\F=\neg[U]\delta^U_\F$ be the characteristic formula. $\varphi^*$ is a formula of the basic language, almost surely valid; $\Q_m$ validates the axioms of $\MLr_U$ (those for $[U]$ hold on every frame, the scheme MODEXT by the central point); and any frame refutes $\chi^U_\F$ iff it maps onto $\F$. So the proof of Theorem~\ref{thm:out} shows that $\varphi^*$ is not derivable from $\MLr_U$ and the formulae $\chi^U_\F$ of the absent frames either.
+\end{remark}
+
+\begin{remark}
+\emph{Bounded images.} If $\psi\in L$, there is a bound $b$ such that every finite frame with a central point that refutes $\psi$ has an absent p-morphic image with at most $b$ points. Theorem~\ref{thm:out} shows that $\varphi^*$ has no such bound. By a standard argument (if a finite frame $\F$ refutes $\psi$, then $\chi_\F$ is derivable from $\psi$ over $\MLr$), $\varphi^*$ proves $\chi_{\Q_m}$ for every $m\ge2$; each $\Q_m$ with $m\ge2$ is absent by Theorem~\ref{thm:in} and has no smaller absent image. These axioms are independent: $\Q_m$ validates $\MLr$ and every $\chi_\F$ with $\F$ other than $\Q_m$ and the one-point frame, and refutes $\chi_{\Q_m}$. So the single formula $\varphi^*$ yields infinitely many independent axioms $\chi_\F$ of $L$, and is not a consequence of all of them.
+\end{remark}
+
+\section{The formula is almost surely valid}\label{sec:in}
+
+Logarithms without a base are to base $2$.
+
+\begin{lemma}[Structure]\label{lem:structure}
+Let $r$ satisfy $\tau^*$ under some valuation on some frame. Let $D$ be the set of all points of type $d_1$ and $P$ the set of all successors of $r$ of colour $1$. Then $D\ne\emptyset$, $P\ne\emptyset$, the sets $D$, $P$, $\{r\}$ are pairwise disjoint, and:
+\begin{enumerate}[label=\textup{(a\arabic*)}]
+\item there is no arrow from a point of $D$ to a point of $D$, none between $r$ and $D$ in either direction, and $r\not\to r$;
+\item there is no arrow from $D$ into $P$, none from a point of $P$ to a point of $P$, and none from $P$ to $r$;
+\item every successor of $r$ sees $D$;
+\item every successor of $r$ outside $P$ sees $\{r\}\cup P\cup W$, where $W$ is the set of the points outside $D\cup P\cup\{r\}$ that receive no arrow from $D$, from $P$ or from $r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+A point of type $d_1$ has colour $1$ and only successors of colour $0$; so there are no arrows inside $D$ and none from $D$ to a point of colour $1$. $r$ has colour $1$, a successor of type $\beta$ (colour $1$) and one of type $\alpha$ (colour $0$). So $P\ne\emptyset$, $r$ has the type $g_1$, $r\notin D$, and $D$ has no arrow to $r$ or into $P$. The points of $P$ have the type $\beta$ (the type $\alpha$ has colour $0$). A point $q\in P$ sees a point of type $d_1$, so $D\ne\emptyset$ and $q$ has the type $g_1$ (colour $1$, sees colours $1$ and $0$), $q\notin D$; and all successors of $q$ have type $g_0$ or $d_1$, so $q$ sees no point of type $g_1$: no arrow to $r$, none into $P$. If $r\to r$, then $r\in P$ would have no arrow to $r$; so $r\not\to r$ and $r\notin P$. A successor of $r$ in $D$ would have only successors of colour $0$ and so neither type $\alpha$ nor $\beta$; so $r$ does not see $D$. This is (a1), (a2). (a3): both $\alpha$ and $\beta$ require a successor of type $d_1$. (a4): a successor $v\notin P$ of $r$ has colour $0$, hence the type $\alpha$, and sees a point $z$ of type $g_1$. $z$ has colour $1$, so $z\notin D$ and $D$ has no arrow to $z$. If $z\ne r$ and $z\notin P$, then $r\not\to z$ by the definition of $P$, and no point of $P$ sees $z$; so $z\in W$.
+\end{proof}
+
+\subsection*{The first moment}
+For disjoint $D$, $\{r\}$, $P$ with $|D|=s\ge1$, $|P|=m\ge1$ let $F(D,r,P)$ be the event that (a1), (a2), $P\subseteq\{\text{successors of }r\}$, and (a3), (a4) for the successors of $r$ outside $D\cup P\cup\{r\}$ hold in $\G_n$. By Lemma~\ref{lem:structure}, and since $\Pr(F(D,r,P))$ depends only on $s$ and $m$,
+\begin{equation}\label{eq:union}
+\Pr(\tau^*\text{ is satisfiable on }\G_n)\le\sum_{s,m\ge1}\binom ns(n-s)\binom{n-s-1}m\Pr(F(D,r,P)),
+\end{equation}
+Fix $D,r,P$; let $V$ be the set of the other $n'=n-s-m-1$ points, and
+\[
+a=1-2^{-s},\qquad b_w=1-2^{-1-m-w},\qquad\rho=2^{-s-m},\qquad\gamma=1-2^{-s-1}.
+\]
+(a1), (a2) and $P\subseteq\{\text{successors of }r\}$ prescribe $I=s^2+2s+1+sm+m^2+2m$ distinct arrows inside $D\cup P\cup\{r\}$. The arrows from $D\cup P\cup\{r\}$ to $V$ determine, for each $z\in V$ independently, whether $r\to z$ (probability $\frac12$) and whether $z$ receives no arrow from $D\cup P$ (probability $\rho$). Let $k$ be the number of successors of $r$ in $V$, and $w=|W|$; so $k$ is binomial $(n',\frac12)$ and, given $k$, $w$ is binomial $(n'-k,\rho)$. Given all these arrows, the remaining conditions say that each of the $k$ successors $v\in V$ of $r$ sees $D$ and sees $\{r\}\cup P\cup W$; these concern the arrows leaving $v$ (note $v\notin W$), which are independent fair coins. Hence
+\begin{equation}\label{eq:prob}
+\Pr(F(D,r,P))=2^{-I}\,\mathbb E\big[(a\,b_w)^k\big].
+\end{equation}
+
+\begin{lemma}\label{lem:two}
+\textup{(i)} $\mathbb E[(ab_w)^k]\le\mathbb E[a^k]=\gamma^{n'}$.
+
+\textup{(ii)} Let $\varepsilon=0.01$, $k_0=(\frac12-\varepsilon)n'$, and let $w^*$ be binomial with $\lceil(\frac12+\varepsilon)n'\rceil$ trials and probability $\rho$. Then for every real $y$
+\[
+\mathbb E[(ab_w)^k]\le e^{-2\varepsilon^2n'}+\gamma^{n'}\Big(\Pr(w^*\ge y)+\exp\big(-k_02^{-1-m-y}\big)\Big).
+\]
+\end{lemma}
+
+\begin{proof}
+(i) $b_w\le1$, and $\mathbb E[a^k]=(\frac12+\frac12a)^{n'}$. (ii) $\Pr(k<k_0)\le e^{-2\varepsilon^2n'}$ (Hoeffding). On $\{k\ge k_0\}$: $b_w^k\le\exp(-k_02^{-1-m-w})$, which is increasing in $w$, and given $k$ the variable $w$ is stochastically dominated by $w^*$; so $\mathbb E[a^kb_w^k;k\ge k_0]\le\mathbb E[a^k]\,\mathbb E[\exp(-k_02^{-1-m-w^*})]$, and the last expectation is at most $\Pr(w^*\ge y)+\exp(-k_02^{-1-m-y})$.
+\end{proof}
+
+\subsection*{The sum}
+Put $u=n2^{-s}$, $\theta=u/s$ (so $n=\theta s2^s$), and
+\[
+g(\theta)=1+\ln\frac\theta2-\frac\theta2,\qquad e^*_s=\binom ns(n-s)\,2^{-s^2-2s-1}\gamma^{\,n-s-1}.
+\]
+$g$ is concave, $g(2)=g'(2)=0$, so $g\le0$.
+
+\begin{lemma}\label{lem:es}
+For all $1\le s<n$: $e^*_s\le c_0\,\theta\sqrt s\,e^{s\,g(\theta)}$ with $c_0=\sqrt e/(2\sqrt{2\pi})<0.33$. Also $e^*_s\le n^{s+1}\exp(-(n-s-1)2^{-s-1})$.
+\end{lemma}
+
+\begin{proof}
+$\binom ns2^{-s^2}\le u^s/s!\le(e\theta)^s/\sqrt{2\pi s}$; $(n-s)2^{-2s-1}\le u^2/(2n)=\theta s2^{-s}/2$; and $\gamma^{n-s-1}\le\exp(-(n-s-1)2^{-s-1})\le e^{1/2}e^{-u/2}$, as $(s+1)2^{-s-1}\le\frac12$. Multiply, using $(e\theta)^s2^{-s}e^{-\theta s/2}=e^{s\,g(\theta)}$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:in}]
+By \eqref{eq:union}, \eqref{eq:prob}, Lemma~\ref{lem:two} and $\binom{n-s-1}m2^{-sm}\le u^m/m!$, $\gamma^{-m}\le2^m$:
+\[
+\binom ns(n-s)\binom{n-s-1}m2^{-I}\gamma^{n'}\le e^*_s\cdot\frac{u^m2^{-m^2-m}}{m!}.
+\]
+So the right side of \eqref{eq:union} is at most $\Sigma_0+\sum_s\Sigma_s$, where $\Sigma_0$ collects the terms with $e^{-2\varepsilon^2n'}$ and
+\[
+\Sigma_s=e^*_s\sum_{m\ge1}\frac{u^m2^{-m^2-m}}{m!}\,\min(1,\Phi_{s,m}),\qquad\Phi_{s,m}=\Pr(w^*\ge y)+\exp(-k_02^{-1-m-y})\ \text{ for any }y.
+\]
+We use $\sum_{m\ge1}u^m2^{-m^2}\le q(u):=(\log u+3)\,2^{(\log u)^2/4}$ for $u\ge2$ (the terms are $2^{m\log u-m^2}$), and $\le2$ for $u<2$. All statements below are for $n$ large.
+
+\emph{$\Sigma_0$.} For $s+m\le n/2$ the number of triples times $2^{-I}$ is at most $n^{s+m+1}2^{-s^2-m^2}\le2^{(\log n)^2}$ and $n'\ge n/2-1$. For $s+m>n/2$, $I\ge s^2+sm+m^2\ge3n^2/16$ and there are at most $n3^n$ triples altogether. So $\Sigma_0\le n^22^{(\log n)^2}e^{-\varepsilon^2n/2}+2^{-n^2/8}\to0$.
+
+\emph{$s<\frac12\log n$.} By Lemma~\ref{lem:es}, $e^*_s\le n^{\log n}e^{-\sqrt n/3}$, and $q(u)\le q(n)$. These $\Sigma_s$ sum to $o(1)$.
+
+\emph{$s\ge\frac12\log n$ and $\theta\ge8$.} $g(8)<-1.6$ and $g'\le-\frac38$ on $[8,\infty)$, so $g(\theta)\le-\theta/5$ and $e^*_s\le c_0\theta\sqrt s\,e^{-u/5}$; and $q(u)\le e^{u/10}$ since $u\ge8s\ge4\log n$ is large. So $\Sigma_s\le e^{-u/20}$. As $s$ decreases by one, $u$ at least doubles; these $\Sigma_s$ sum to $o(1)$.
+
+\emph{$\theta\le\frac12$.} $g(\theta)\le g(\frac12)<-0.63$, $u\le s$, and $s\ge\log n-\log\log n-1$: $\Sigma_s\le c_0\sqrt s\,e^{-0.63s}q(s)$, summing to $o(1)$.
+
+\emph{$\frac12<\theta<8$.} Since $\theta$ changes by a factor larger than $2$ from $s$ to $s+1$, there are at most four such $s$, all at least $\log n-\log\log n-4$. Put $M_0=\lceil2\log(8s)\rceil$.
+\begin{itemize}[leftmargin=2em]
+\item $m>M_0$: $\sum_{m>M_0}u^m2^{-m^2}\le\sum_{m>M_0}2^{-m^2/2}\le2(8s)^{-2\log(8s)}$ and $e^*_s\le8c_0\sqrt s$: $o(1)$.
+\item $m\le M_0$, $\theta\ge3.9$: $g(\theta)\le g(3.9)<-0.28$ and $\sum_{m\le M_0}u^m\le(8s)^{M_0+1}=2^{O(\log^2s)}$: $o(1)$.
+\item $m\le M_0$, $\theta<3.9$: take $y=s-m-3\log s$. Then $k_02^{-1-m-y}=\frac{k_0}2s^32^{-s}\ge\frac u5s^3\ge\frac{s^4}{10}$. The mean of $w^*$ is at most $\mu_0:=0.51\,u\,2^{-m}\le0.255\,\theta s<0.995\,s$, and $y=s-O(\log s)>\mu_0$. By the Chernoff bound $\Pr(X\ge y)\le\exp(-y\ln(y/\mu)+y-\mu)$ for a binomial variable $X$ with mean $\mu<y$, whose right side increases with $\mu$,
+\[
+\Pr(w^*\ge y)\le\exp\big(-s\,\psi(\theta)+o(s)\big),\qquad\psi(\theta)=-\ln(0.255\,\theta)-1+0.255\,\theta\ \ge0,
+\]
+uniformly in $\theta$. So the term for $(s,m)$ is at most
+\[
+c_0\theta\sqrt s\,(8s)^m\Big(e^{s(g(\theta)-\psi(\theta))+o(s)}+e^{-s^4/10}\Big),
+\]
+where
+\[
+g(\theta)-\psi(\theta)=2+2\ln\theta+\ln0.1275-0.755\,\theta.
+\]
+The last function is concave with maximum $-0.1112$ at $\theta=2/0.755$. With $(8s)^{M_0}=2^{O(\log^2s)}$, the sum over $m\le M_0$ is $o(1)$.
+\end{itemize}
+So the right side of \eqref{eq:union} tends to $0$. On a frame, $\varphi^*$ is valid iff $\tau^*$ is not satisfiable; hence $\Pr(\G_n\models\varphi^*)\to1$.
+\end{proof}
+
+\begin{remark}\label{rem:numerics}
+\emph{Numerical values and small sizes.} The case analysis above is asymptotic (the Chernoff step needs $s-m-3\log s>0.995\,s$, that is $s$ of the order of $10^4$). The right side of \eqref{eq:union} with \eqref{eq:prob} can be evaluated directly; independent programs agree on $\log_2$ of it: as $-2.8$, $-5.0$, $-10.7$, $-14.9$, $-31.3$, $-65.0$ at $n=2^{16},2^{20},2^{60},2^{100},2^{200},2^{400}$, the dominant term always having $m=1$, and the slowest decay at $\theta\approx2.65$, in agreement with the exponent $-0.11\,s$; it is below $1$ for all $n$ tested (about $0.4$ at $n=20$), it oscillates with $\theta$ (for example $0.15$ at $n=8\cdot10^4$ and $0.07$ at $n=10^5$), and it stays below $0.1$ from about $n=4\cdot10^6$ on. For $n=10,\dots,20$ an exhaustive search over all valuations finds $\tau^*$ satisfiable on about $9\%$ to $13\%$ of random frames, increasing with $n$, almost always with $|D|\le2$ and $|P|=1$: this is the same configuration at $s=1,2$, where $\theta$ is between $2$ and $8$ and the polynomial factors outweigh $e^{-0.11s}$.
+\end{remark}
+
+\begin{remark}
+\emph{Why the neighbouring formula behaves differently.} Replace $\beta$ by $\beta'=p\wedge\Diamond g_0\wedge\Diamond g_1\wedge\Box(g_0\vee g_1)$ in $\tau^*$. The resulting formula is satisfied at the point with a loop of the three-point frame with a central point, a reflexive point and a point without further arrows. Its structure lemma gives (a1) with a loop at $r$ allowed, and (a3) for the successors other than $r$, but nothing like (a4) with the factor $2^{-m}$: the expected number of pairs $(D,r)$ is of order $\sqrt s\,e^{s\,g(\theta)}$, which tends to infinity when $\theta$ is within about $\sqrt{\ln s/s}$ of $2$ and to $0$ otherwise. I have a second-moment argument (not included here, and checked in the same way as this note) that along the sizes $n=\lceil(2+\sqrt{2\ln s/s})\,s2^s\rceil$ the formula is almost surely satisfiable, while along $n=\lceil2.8\,s2^s\rceil$ it almost surely is not; if this is right, its negation, also of depth $3$ in one variable, has no limiting probability. For $\tau^*$ the additional requirement (a4) removes the window.
+\end{remark}
+
+\begin{remark}
+\emph{What might replace the conjecture.} Let $\Lambda$ be the logic of the finite frames with a central point that are not absent. Then $L\subseteq\MLas\subseteq\Lambda$, and $\varphi^*\in\Lambda$, because a frame with a central point on which $\tau^*$ is satisfiable is absent by Theorem~\ref{thm:in} (satisfiability of $\tau^*$ is inherited by p-morphic preimages). Whether $\MLas=\Lambda$, i.e.\ whether $\MLas$ is complete with respect to its finite frames with a central point, is open; in the few cases I have examined, formulae of depth $3$ in one variable that are not almost surely valid are refuted on finite frames with a central point that are not absent. Alternatively one may ask whether $\MLas$ is axiomatised over $\MLr$ by the formulae $\chi_\F$ together with formulae, like $\varphi^*$, that forbid a type of bounded depth.
+\end{remark}
+
+\begin{thebibliography}{Gor20}
+\bibitem[GK03]{GK03} V.~Goranko and B.~Kapron, The modal logic of the countable random frame, \emph{Archive for Mathematical Logic} 42 (2003), 221--243.
+\bibitem[Gor20]{Gor20} V.~Goranko, The modal logic of almost sure frame validities in the finite, in: \emph{Advances in Modal Logic}, Vol.~13, College Publications, 2020, 249--268.
+\end{thebibliography}
+
+\end{document}
