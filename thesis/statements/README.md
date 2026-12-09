@@ -265,3 +265,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 202 | Proposition | [Attaching a sink that sees only itself makes every frame but the complete ones absent](202-a-sink-that-sees-only-itself.md) | every p; a missing loop p = 1/2 | new after the renumbering |
 | 203 | Proposition | [$ML^{as}$ lies between the conjectured axiomatisation and the logic of its finite frames; what Conjecture 4.5 says](203-between-two-logics.md) | every p | new after the renumbering |
 | 204 | Proposition | [On formulae with a first-order frame condition, $ML^{as}$ and $ML^{r}$ agree (Goranko 2020), for every $p$; three tests for not being first-order](204-elementary-formulae.md) | every p | new after the renumbering |
+| 205 | Proposition | [At modal depth 2 the almost sure logic adds nothing to $ML^{r}$; at depth 3 it does](205-depth-two.md) | every p | new after the renumbering |
