@@ -79,7 +79,8 @@ import java.util.TreeMap;
  *       tends to 0 along a set of sizes of density 1 and to 1 along another infinite set of sizes,
  *       so it has no limit. The 5-point frames 13111, 14139, 15159, 30077. Neither absent nor
  *       present; not used for TRANSFER.
- *   <li>ALMOST_ABSENT: Theorem 71 only: the probability of a partition tends to 0 along a set of
+ *   <li>ALMOST_ABSENT: Theorem 71 only (or, placed after all other rules, Theorem 209: the frame realises
+ *       the 3-type T_2, {@link CriticalTypes}): the probability of a partition tends to 0 along a set of
  *       sizes of density 1; at the other sizes nothing is known. No frame with at most 5 points
  *       has this status any more (the four that had it are OSCILLATING); it can occur for larger
  *       frames. Not counted as absent, so it is not used for TRANSFER.
@@ -2091,6 +2092,7 @@ public class CentralFrames {
     else if (joinOfSchemes(e)) st = Status.JOIN;   // Proposition 192: after all others again, so it changes only frames that would be OPEN
     else if (IndependentSetFrames.imageOfFt(e)) st = Status.MOMENT;   // Theorem 208: after all others again, so it changes only frames that would be OPEN
     else if (IndependentSetFrames.imageOfVariant(e)) st = Status.MOMENT;   // Theorem 210: after all others again
+    else if (CriticalTypes.realisesT2(e)) st = Status.ALMOST_ABSENT;   // Theorem 209: after all others, so it changes only frames that would be OPEN
     else st = Status.OPEN;
     return st;
   }

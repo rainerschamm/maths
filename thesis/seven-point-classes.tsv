@@ -1,4 +1,4 @@
-# All 96,928,992 classes of seven-point central frames by number f of missing arrows and by status of CentralFrames.status (December 2026, rules up to Corollary 166, and Theorems 184 to 187: their rule comes after all others, so it can change only unsettled classes; the 132 classes it settles (100 by Theorems 184 to 186, 32 by Theorem 187) were moved from OPEN to MOMENT in place, after running it on all unsettled classes; and Theorem 190, whose rule comes after those: the 1,244 classes it settles (2 by part (a), status SEED; 1,242 by part (b), status ANCHORED) were moved from OPEN in place in the same way; and Theorem 191, after those: 37 classes moved from OPEN to MOMENT in place; and Proposition 192, after those: 15 classes moved from OPEN to JOIN in place; and Theorem 208, after those: 5 classes, images of the frame F_t, moved from OPEN to MOMENT in place; and Theorem 210, after those: 75 classes, images of the fifteen other frames of that kind, moved from OPEN to MOMENT in place).
+# All 96,928,992 classes of seven-point central frames by number f of missing arrows and by status of CentralFrames.status (December 2026, rules up to Corollary 166, and Theorems 184 to 187: their rule comes after all others, so it can change only unsettled classes; the 132 classes it settles (100 by Theorems 184 to 186, 32 by Theorem 187) were moved from OPEN to MOMENT in place, after running it on all unsettled classes; and Theorem 190, whose rule comes after those: the 1,244 classes it settles (2 by part (a), status SEED; 1,242 by part (b), status ANCHORED) were moved from OPEN in place in the same way; and Theorem 191, after those: 37 classes moved from OPEN to MOMENT in place; and Proposition 192, after those: 15 classes moved from OPEN to JOIN in place; and Theorem 208, after those: 5 classes, images of the frame F_t, moved from OPEN to MOMENT in place; and Theorem 210, after those: 75 classes, images of the fifteen other frames of that kind, moved from OPEN to MOMENT in place; and Theorem 209, last: one class with 14 missing arrows that realises the type T_2, changed from OPEN to ALMOST_ABSENT in place).
 # Computed twice by separate AI sessions with different enumerators (SevenPointClasses for f <= 14; an independent augmentation enumerator for f = 0..36), class counts checked against Burnside; the lists of unsettled classes agree exactly. Not reviewed by a person.
 f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	ANCHOR	JOIN	SOURCE	SEED	MOMENT	ANCHORED	CHAIN	OSCILLATING	ALMOST_ABSENT	OPEN	absent	present	unsettled
 0	1	1	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
@@ -15,7 +15,7 @@ f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	A
 11	863121	863121	278463	538055	44182	874	0	82	188	657	4	0	0	0	14	247	0	1	29	325	862501	265	355
 12	1784114	1784114	561477	1122761	96911	2334	0	44	100	310	1	0	0	0	3	64	0	0	5	104	1783937	68	109
 13	3275674	3275674	1018755	2046295	205819	4647	0	17	32	82	0	0	0	0	0	8	0	0	0	19	3275647	8	19
-14	5363424	5363424	1673124	3279801	403356	7121	0	5	5	10	0	0	0	0	0	0	0	0	0	2	5363422	0	2
+14	5363424	5363424	1673124	3279801	403356	7121	0	5	5	10	0	0	0	0	0	0	0	0	1	1	5363422	0	2
 15	7847449	7847449	2488040	4649848	700995	8565	0	1	0	0	0	0	0	0	0	0	0	0	0	0	7847449	0	0
 16	10285887	10285887	3347873	5866741	1063092	8181	0	0	0	0	0	0	0	0	0	0	0	0	0	0	10285887	0	0
 17	12090386	12090386	4060257	6622177	1401712	6240	0	0	0	0	0	0	0	0	0	0	0	0	0	0	12090386	0	0
@@ -38,4 +38,4 @@ f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	A
 34	9	9	6	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	9	0	0
 35	2	2	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0
 36	1	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0
-total	96928992	96928992	33775137	51774585	11320781	44583	9	350	958	3494	207	24	29	84	375	4517	136	54	254	3415	96919897	5372	3723
+total	96928992	96928992	33775137	51774585	11320781	44583	9	350	958	3494	207	24	29	84	375	4517	136	54	255	3414	96919897	5372	3723

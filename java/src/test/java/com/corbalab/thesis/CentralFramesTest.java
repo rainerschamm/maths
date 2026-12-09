@@ -657,6 +657,29 @@ class CentralFramesTest {
     }
 
     @Test
+    void theTypesOfK5() {
+        // Proposition 206, Theorems 207, 209, 211: K_5 (y1 with a loop, y2 with an arrow only to x) realises t, T_2, T_3, T_4
+        boolean[][] k5 = {{true, true, true}, {true, true, false}, {true, false, false}};
+        assertTrue(CriticalTypes.realisesT(k5));
+        assertTrue(CriticalTypes.realisesT2(k5));
+        assertTrue(CriticalTypes.realisesT3(k5));
+        assertTrue(CriticalTypes.realisesT4(k5));
+        // no frame with at most six points that is not absent realises any of them
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                if (en.getValue().absent()) continue;
+                boolean[][] e = CentralFrames.frame(m, en.getKey());
+                assertFalse(CriticalTypes.realisesT(e) || CriticalTypes.realisesT2(e) || CriticalTypes.realisesT3(e) || CriticalTypes.realisesT4(e), "m " + m + " code " + en.getKey());
+            }
+        // Theorem 209: the one seven-point class that realises T_2 and was open is absent at almost all sizes
+        boolean[][] e7 = frameWithout(7, "15", "26", "35", "36", "43", "45", "46", "54", "55", "56", "63", "64", "65", "66");
+        assertTrue(CriticalTypes.realisesT2(e7));
+        assertEquals(CentralFrames.Status.ALMOST_ABSENT, CentralFrames.status(e7, false));
+        // t on the first class of Theorem 208(b), which is present
+        assertTrue(CriticalTypes.realisesT(frameWithout(7, "15", "26", "35", "36", "46", "54", "55", "56", "63", "64", "65", "66")));
+    }
+
+    @Test
     void joinsOfSchemes() {
         // Proposition 192: frame 319 (an out-forest) joined with frame 215 (a determined scheme); no absent or
         // oscillating class with at most six points satisfies the rule

@@ -271,3 +271,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 208 | Theorem | [A frame with ten non-central points that is present by an independent set with a distinguished point; five seven-point classes; the type $t$ on a present frame](208-a-frame-that-realises-t.md) | p = 1/2 | new after the renumbering |
 | 209 | Theorem | [A type of depth 3 with one variable that random frames do not realise at almost all sizes; the density logic has a new axiom there](209-a-critical-type.md) | p = 1/2 | new after the renumbering |
 | 210 | Theorem | [Sixteen frames with ten non-central points that are present by a set with a distinguished point; 75 more seven-point classes](210-sixteen-frames-by-an-independent-set.md) | p = 1/2 | new after the renumbering |
+| 211 | Theorem | [Random frames almost surely realise the two 3-types of the central point of $K_5$](211-the-types-of-the-central-point.md) | p = 1/2 | new after the renumbering |
