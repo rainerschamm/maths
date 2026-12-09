@@ -259,3 +259,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 196 | Theorem | [The share of the axiom frames is at most $\exp(-k^{1-\delta})$, for every $\delta>0$](196-the-share-of-axiom-frames-is-nearly-exponentially-small.md) | every p | new after the renumbering |
 | 197 | Theorem | [One more arrow in a simple frame; $2^{k^2-O(k)}$ axiom frames that are not simple](197-axiom-frames-that-are-not-simple.md) | every p | new after the renumbering |
 | 198 | Proposition | [At most $2^{k^2-1.415k+O(\log k)}$ simple frames; the congruences of a simple frame with one more arrow](198-an-upper-bound-for-the-simple-frames.md) | every p | new after the renumbering |
+| 199 | Theorem | [The share of the simple frames is $3^{-k}$ up to $2^{o(k)}$; the share of the axiom frames is at least $3^{-k-o(k)}$](199-the-share-of-the-simple-frames.md) | every p | new after the renumbering |
