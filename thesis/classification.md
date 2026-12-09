@@ -20,6 +20,8 @@ The first three exclude each other, but they are not exhaustive: $P_n$ could als
 
 **Four frames oscillate at $p=\tfrac12$.** For the five-point frames 13111, 14139, 15159 and 30077 the expected number of configurations tends to $0$ along most sizes and grows like $\sqrt{\log n}$ along the others. At the first kind of size $P_n\to0$ ([Theorem 71](statements/071-almost-absent.md)), at the second $P_n\to1$ ([Theorem 73](statements/073-present-at-exceptional-sizes.md); a narrow zone of sizes between the two kinds is covered by neither), so $P_n$ has no limit ([Corollary 74](statements/074-oscillating-at-half.md)). The second kind of size is rare (density $0$, roughly one size in $\sqrt{\log_2n}$). These four frames carried the label *almost absent* until Theorem 73 was proved. The proof of Theorem 73 is a second-moment argument with a small margin and has not been reviewed; if it fails, the four frames fall back to *almost absent*.
 
+**A frame with 16 points oscillates in the same way** (December 2026). The frame $\mathcal F_2$ of [Theorem 214](statements/214-an-oscillating-frame-for-the-critical-type.md) has a partition with probability tending to $1$ along the sizes $\lceil(2+\sqrt{2\ln s/s})s2^s\rceil$ and to $0$ outside a set of sizes of density $0$. It was found through a 3-type with one variable that it realises ([Theorem 209](statements/209-a-critical-type.md): a frame that realises this type is not present), not by the classifier, which is for frames with at most ten points.
+
 The classification below is for $p=\tfrac12$, which is the uniform distribution on frames.
 
 ## The figures

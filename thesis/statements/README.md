@@ -273,3 +273,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 210 | Theorem | [Sixteen frames with ten non-central points that are present by a set with a distinguished point; 75 more seven-point classes](210-sixteen-frames-by-an-independent-set.md) | p = 1/2 | new after the renumbering |
 | 211 | Theorem | [Random frames almost surely realise the two 3-types of the central point of $K_5$](211-the-types-of-the-central-point.md) | p = 1/2 | new after the renumbering |
 | 212 | Theorem | [A frame with 56 points that is not absent and realises the types $T_3$ and $T_4$](212-a-frame-for-the-types-of-the-central-point.md) | p = 1/2 | new after the renumbering |
+| 213 | Theorem | [At the critical sizes random frames almost surely realise $T_2$; a formula of depth 3 with one variable without a limiting probability](213-the-critical-type-at-the-critical-sizes.md) | p = 1/2 | new after the renumbering |
+| 214 | Theorem | [A frame with 16 points that realises $T_2$ and oscillates between probability 0 and 1](214-an-oscillating-frame-for-the-critical-type.md) | p = 1/2 | new after the renumbering |
