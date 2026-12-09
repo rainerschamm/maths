@@ -4,7 +4,7 @@
 
 Notation, the family $\mathcal B$ with its special points $u_1,\dots,u_s$, coordinates $u_1,\dots,u_h$, sets $W_0$, $C_j$, $X_j$ and conditions (F0), (E2), (E3), (E4), the parameters $K_0,h,s$, the weight $\tau$ and Lemma A are those of Theorem 199; *simple* and *rigid* are as in Theorem 197 (a rigid frame has no sink, and all its proper quotients are complete; it is an axiom frame for every $p$). Logarithms are to base 2.
 
-**Theorem 200.** For large $k$ there are at least
+**Theorem 200.** For large $k$ (for every $k\ge2^{38}$, [Lemma 201](201-an-explicit-bound-for-near-kernels.md)) there are at least
 
 $$2^{\,k^2-(\log3+1)k-k/(4\log k)}$$
 
