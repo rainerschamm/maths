@@ -280,3 +280,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 217 | Theorem | [A second type that random frames do not realise, with a short proof; Conjecture 4.5 fails by a wider margin](217-a-robust-witness.md) | (a), (c), (d) every p; (b), (e) p = 1/2 | new after the renumbering |
 | 218 | Proposition | [The finite frame property, type by type](218-the-finite-frame-property-type-by-type.md) | every p | new after the renumbering |
 | 219 | Proposition | [The 3-types with one variable that frames with a central point realise](219-the-three-types-with-one-variable.md) | every p; (d) p = 1/2 | new after the renumbering |
+| 220 | Theorem | [A general first-moment criterion for 3-types with one variable; 3,840 types that random frames do not realise](220-a-general-first-moment-criterion.md) | p = 1/2 | new after the renumbering |
