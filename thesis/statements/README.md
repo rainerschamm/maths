@@ -263,3 +263,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 200 | Theorem | [At least $2^{k^2-(\log_23+1)k-o(k)}$ axiom frames that are not simple](200-more-axiom-frames-that-are-not-simple.md) | every p | new after the renumbering |
 | 201 | Lemma | [An explicit bound for near-kernels; Theorems 199 and 200 hold for $k\ge2^{38}$](201-an-explicit-bound-for-near-kernels.md) | every p | new after the renumbering |
 | 202 | Proposition | [Attaching a sink that sees only itself makes every frame but the complete ones absent](202-a-sink-that-sees-only-itself.md) | every p; a missing loop p = 1/2 | new after the renumbering |
+| 203 | Proposition | [$ML^{as}$ lies between the conjectured axiomatisation and the logic of its finite frames; what Conjecture 4.5 says](203-between-two-logics.md) | every p | new after the renumbering |
+| 204 | Proposition | [On formulae with a first-order frame condition, $ML^{as}$ and $ML^{r}$ agree (Goranko 2020), for every $p$; three tests for not being first-order](204-elementary-formulae.md) | every p | new after the renumbering |
