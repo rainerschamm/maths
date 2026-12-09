@@ -1,0 +1,135 @@
+# 3-types with one variable: what is known and what is predicted
+
+*December 2026. Observations and predictions, not proofs, except where a theorem is named. Produced with scratch programs on the classifier (not kept); the theorems referred to are in [statements/](statements/README.md).*
+
+A formula of modal depth 3 with one variable is determined, over frames in which every point has a successor, by the set of 3-types at which it holds (Proposition 206). So the formulae of depth 3 with one variable in $ML^{as}$ are known once it is known, for each 3-type, whether random frames realise it with a probability that tends to $0$. [Theorem 215](statements/215-a-type-that-random-frames-do-not-realise.md) found the first type that is consistent with $ML^r\oplus\kappa$ and is not realised, and [Theorem 216](statements/216-conjecture-4-5-fails.md) drew from it that Conjecture 4.5 fails. This file records how far the other types have been looked at.
+
+## The enumeration
+
+On the classes of frames with a central point, at most six points and no kernel there are 5,362 3-types (2-types and 1-types as in Proposition 206; both orders of the colours are counted). Only 418 of them occur on a class with at most six points that is not absent; this comparison is weak, since larger present frames realise more types. By the 1-types that occur, the other 4,944 fall into: 2,356 with $g_0,g_1,d_1,e_0$ and 2,356 with the colours exchanged; 73 with $g_0,g_1,d_1$ and 73 exchanged; 29 with $g_0,d_1,e_0$ and 29 exchanged; 14 with $g_0,g_1,e_0$ and 14 exchanged.
+
+## The types with the 1-types $g_0,g_1,d_1$
+
+There are seven 2-types: of colour 0, $A=(0,\{g_0,g_1,d_1\})$, $A'=(0,\{g_0,d_1\})$, $A^\circ=(0,\{g_0,g_1\})$; of colour 1, $B^d=(1,\{g_0,g_1,d_1\})$, $B'=(1,\{g_0,d_1\})$, $B=(1,\{g_0,g_1\})$ and $C=(1,\{g_0\})$ (the points of type $d_1$). On the frames above, 115 3-types of this kind occur (in the table: the colour of the point and the 2-types of its successors). 42 occur on a frame with at most six points that is not absent, and one more on a present frame with seven points (a scan of all 9,095 seven-point classes that are not absent; 21 further types occur there only on open or almost absent classes, which decides nothing). Five are settled by theorems: $t$, $T_3$ are realised almost surely, $T_2$ is critical, $\tau^*$ is never realised. ($T_4$ has the 1-type $e_0$ and is not in this table.)
+
+**The count behind the predictions.** In a random frame let $D$ be the set of the points of type $d_1$, $s=|D|$, $u=n2^{-s}=\theta s$. The number of sets without arrows inside them is about $(e\theta)^s$. A type without $A^\circ$ forces every successor of colour 0 of the point $r$ to see $D$, which costs $e^{-u/2}$ and needs $s\approx\log_2n$; a type with $A^\circ$ can be realised with a set $D$ of bounded size, as on anchor frames. Each special point contributes a factor $n=\theta s2^s$ for its choice and $2^{-s}$ for each side on which it must have no arrows to or from $D$: the point $r$ if it has the colour 1 ($D$ does not see it), and again if $C$ is not among its successors (it does not see $D$); a successor of type $B$ that is not $r$ itself (twice). Let $\Delta$ be the net number of factors $2^s$. If $A'$ is absent, the points of type $g_1$ must be seen by all successors of colour 0, so there must be at least $\log_2n$ of them among the $u$ points that $D$ does not see, and this number is halved once if $B^d$ is absent (they avoid the successors of $r$) and once if $B'$ is present (they avoid the successors of that point): $\theta\ge2^h$. The exponent is $1+\ln\theta-\theta/2+\Delta\ln2$: positive on a range of $\theta$ for $\Delta\ge0$ ("almost surely"); for $\Delta=-1$ it is $g(\theta)\le0$ with $g(2)=0$, so "critical" if $\theta=2$ is allowed ($h\le1$) and "never" if not; "never" for $\Delta\le-2$. This reproduces the four theorems ($t$: $\Delta=0$; $T_3$: $0$; $T_2$: $-1$, $h=1$; $\tau^*$: $-1$, $h=2$) and is consistent with the scan (no type predicted critical or never occurs on a present or oscillating class). It is a heuristic: it ignores constraints of the kind that made $\tau^*$ need its own structure lemma, and nothing in the column "prediction" is proved except where the column "status" names a theorem.
+
+If the predictions are right, 3 further types are never realised (their formulae would be further axioms of $ML^{as}$ of depth 3 with one variable, each outside $L$ by the argument of Theorem 216 if it fails on simple frames of every size), and 23 further types are critical like $T_2$ (their formulae would have no limiting probability).
+
+| Colour | 2-types of the successors | Status | Prediction of the count | In 12 random frames with 18 points |
+|---|---|---|---|---|
+| 0 | A A' A° B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° B' | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° B' C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° Bd | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° Bd B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° Bd B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° Bd C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' A° C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' B' C | on a frame with at most 6 points that is not absent | almost surely | 9 |
+| 0 | A A' Bd C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A' C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° B' B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° B' B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° B' C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd B' | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd B' C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° Bd C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A A° C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 0 | A B C | realised a.s.: Theorems 211, 212 | almost surely | 11 |
+| 0 | A Bd C | on a frame with at most 6 points that is not absent | almost surely | 11 |
+| 0 | A C | on a frame with at most 6 points that is not absent | almost surely | 5 |
+| 1 | A | on a present frame with 7 points | almost surely | 5 |
+| 1 | A A' A° | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A' A° B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A' A° Bd B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A' A° Bd B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A' A° Bd C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A' A° C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° B' B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° Bd | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° Bd B | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° Bd B C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° Bd B' C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° Bd C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A A° C | on a frame with at most 6 points that is not absent | almost surely | 12 |
+| 1 | A B | critical: Theorems 209, 213, 214 | critical | 11 |
+| 1 | A B' | never: Theorem 215 | never | 0 |
+| 0 | A A' A° B' B | not examined | almost surely | 12 |
+| 0 | A A' A° B' B C | not examined | almost surely | 12 |
+| 0 | A A' A° Bd B' | not examined | almost surely | 11 |
+| 0 | A A' A° Bd B' C | not examined | almost surely | 12 |
+| 0 | A A' B C | not examined | almost surely | 11 |
+| 0 | A A' B' | not examined | almost surely | 4 |
+| 0 | A A' B' B C | not examined | almost surely | 8 |
+| 0 | A A' Bd | not examined | almost surely | 8 |
+| 0 | A A' Bd B C | not examined | almost surely | 11 |
+| 0 | A A' Bd B' | not examined | almost surely | 3 |
+| 0 | A A' Bd B' B C | not examined | almost surely | 7 |
+| 0 | A A° B' | not examined | almost surely | 12 |
+| 0 | A A° Bd B' B | not examined | almost surely | 12 |
+| 0 | A A° Bd B' B C | not examined | almost surely | 12 |
+| 0 | A B' | not examined | almost surely | 3 |
+| 0 | A B' B C | not examined | almost surely | 8 |
+| 0 | A B' C | not examined | almost surely | 7 |
+| 0 | A Bd | not examined | almost surely | 6 |
+| 0 | A Bd B C | not examined | almost surely | 11 |
+| 0 | A Bd B' | not examined | almost surely | 2 |
+| 0 | A Bd B' B C | not examined | almost surely | 7 |
+| 0 | A Bd B' C | not examined | almost surely | 7 |
+| 1 | A A' | not examined | almost surely | 8 |
+| 1 | A A' A° B C | not examined | almost surely | 12 |
+| 1 | A A' A° B' | not examined | almost surely | 11 |
+| 1 | A A' A° B' B | not examined | almost surely | 12 |
+| 1 | A A' A° B' C | not examined | almost surely | 8 |
+| 1 | A A' A° Bd | not examined | almost surely | 12 |
+| 1 | A A' A° Bd B' C | not examined | almost surely | 10 |
+| 1 | A A' B' C | not examined | almost surely | 3 |
+| 1 | A A' Bd B' C | not examined | almost surely | 5 |
+| 1 | A A' Bd C | not examined | almost surely | 9 |
+| 1 | A A' C | not examined | almost surely | 6 |
+| 1 | A A° B' | not examined | almost surely | 10 |
+| 1 | A A° B' B C | not examined | almost surely | 12 |
+| 1 | A A° B' C | not examined | almost surely | 12 |
+| 1 | A A° Bd B' | not examined | almost surely | 9 |
+| 1 | A A° Bd B' B | not examined | almost surely | 12 |
+| 1 | A A° Bd B' B C | not examined | almost surely | 12 |
+| 1 | A B' C | not examined | almost surely | 5 |
+| 1 | A Bd B' C | not examined | almost surely | 7 |
+| 1 | A Bd C | not examined | almost surely | 9 |
+| 1 | A C | not examined | almost surely | 5 |
+| 0 | A A' B | not examined | critical | 12 |
+| 0 | A A' B' B | not examined | critical | 5 |
+| 0 | A A' Bd B | not examined | critical | 12 |
+| 0 | A B | not examined | critical | 12 |
+| 0 | A Bd B | not examined | critical | 12 |
+| 0 | A Bd B' B | not examined | critical | 7 |
+| 1 | A A' B | not examined | critical | 11 |
+| 1 | A A' B C | not examined | critical | 7 |
+| 1 | A A' B' | not examined | critical | 0 |
+| 1 | A A' B' B | not examined | critical | 3 |
+| 1 | A A' B' B C | not examined | critical | 0 |
+| 1 | A A' Bd | not examined | critical | 1 |
+| 1 | A A' Bd B | not examined | critical | 10 |
+| 1 | A A' Bd B C | not examined | critical | 8 |
+| 1 | A A' Bd B' B | not examined | critical | 3 |
+| 1 | A A' Bd B' B C | not examined | critical | 1 |
+| 1 | A B C | not examined | critical | 9 |
+| 1 | A Bd | not examined | critical | 1 |
+| 1 | A Bd B | not examined | critical | 11 |
+| 1 | A Bd B C | not examined | critical | 11 |
+| 1 | A Bd B' | not examined | critical | 1 |
+| 1 | A Bd B' B | not examined | critical | 5 |
+| 1 | A Bd B' B C | not examined | critical | 2 |
+| 0 | A B' B | not examined | never | 8 |
+| 1 | A B' B | not examined | never | 7 |
+| 1 | A B' B C | not examined | never | 0 |
