@@ -11,6 +11,7 @@ import java.util.BitSet;
  * that tends to 0 outside a set of sizes of density 0 (a random frame with a partition onto the frame
  * realises T_2, since types are preserved by p-morphisms). So such a frame is not present; the
  * classifier gives it the status ALMOST_ABSENT if no other rule applies.
+ * Theorem 215: a frame that realises the 3-type tau* is absent ({@link #realisesTauStar}).
  *
  * <p>A 1-type is coded as colour + 2 * (1 if the point sees colour 0) + 4 * (1 if it sees colour 1);
  * a 2-type as colour + 2 * (set of the 1-types of the successors, as a bit mask); a 3-type is a
@@ -23,6 +24,7 @@ public final class CriticalTypes {
   static final int A = 2 * ((1 << G0) | (1 << G1) | (1 << D1));            // (0, {g0, g1, d1})
   static final int B = 1 + 2 * ((1 << G0) | (1 << G1));                    // (1, {g0, g1})
   static final int C = 1 + 2 * (1 << G0);                                  // (1, {g0})
+  static final int BP = 1 + 2 * ((1 << G0) | (1 << D1));                    // (1, {g0, d1})
   static final int A4 = 2 * ((1 << G0) | (1 << G1) | (1 << E0));           // (0, {g0, g1, e0})
   static final int C4 = 2 * (1 << G0);                                     // (0, {g0})
 
@@ -63,6 +65,13 @@ public final class CriticalTypes {
 
   /** Theorem 209: some point has the type T_2 = (1, {A, B}) under some valuation (the valuations include the exchange of the colours). */
   static boolean realisesT2(boolean[][] e) { return realises(e, 1, A, B); }
+
+  /**
+   * Theorem 215: some point has the type tau* = (1, {A, B'}) under some valuation. Random frames almost surely do not
+   * realise tau*, so a frame with a central point that realises it is absent. (Not a rule of the classifier: every such
+   * class with at most six points is absent by an older rule, and no unsettled seven-point class realises tau*.)
+   */
+  static boolean realisesTauStar(boolean[][] e) { return realises(e, 1, A, BP); }
 
   /** The type t of Proposition 206(d): (1, {A}). */
   static boolean realisesT(boolean[][] e) { return realises(e, 1, A); }

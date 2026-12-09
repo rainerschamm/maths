@@ -680,6 +680,27 @@ class CentralFramesTest {
     }
 
     @Test
+    void theTypeOfTheorem215() {
+        // Theorem 215: the frame F* (x central; r -> p -> d; l with a loop) realises tau*; it has no kernel and is absent
+        boolean[][] f = {{true, true, true, true, true}, {true, false, true, false, false}, {true, false, false, true, false},
+            {true, false, false, false, false}, {true, false, false, false, true}};
+        assertTrue(CriticalTypes.realisesTauStar(f));
+        CentralFrames.Status st = CentralFrames.status(f, false);
+        assertTrue(st.absent() && st != CentralFrames.Status.KERNEL, "" + st);
+        // every class with at most six points that realises tau* is absent (corollary (3)); 1,849 of them without a kernel, none with fewer than five points
+        int[] count = new int[7]; int noKernel = 0;
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet()) {
+                if (!CriticalTypes.realisesTauStar(CentralFrames.frame(m, en.getKey()))) continue;
+                assertTrue(en.getValue().absent(), "m " + m + " code " + en.getKey() + " " + en.getValue());
+                count[m]++;
+                if (en.getValue() != CentralFrames.Status.KERNEL) { noKernel++; assertTrue(m >= 5); }
+            }
+        assertEquals("[0, 0, 0, 0, 1, 83, 13388]", java.util.Arrays.toString(count));
+        assertEquals(1849, noKernel);
+    }
+
+    @Test
     void joinsOfSchemes() {
         // Proposition 192: frame 319 (an out-forest) joined with frame 215 (a determined scheme); no absent or
         // oscillating class with at most six points satisfies the rule
