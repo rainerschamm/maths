@@ -262,3 +262,4 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 199 | Theorem | [The share of the simple frames is $3^{-k}$ up to $2^{o(k)}$; the share of the axiom frames is at least $3^{-k-o(k)}$](199-the-share-of-the-simple-frames.md) | every p | new after the renumbering |
 | 200 | Theorem | [At least $2^{k^2-(\log_23+1)k-o(k)}$ axiom frames that are not simple](200-more-axiom-frames-that-are-not-simple.md) | every p | new after the renumbering |
 | 201 | Lemma | [An explicit bound for near-kernels; Theorems 199 and 200 hold for $k\ge2^{38}$](201-an-explicit-bound-for-near-kernels.md) | every p | new after the renumbering |
+| 202 | Proposition | [Attaching a sink that sees only itself makes every frame but the complete ones absent](202-a-sink-that-sees-only-itself.md) | every p; a missing loop p = 1/2 | new after the renumbering |
