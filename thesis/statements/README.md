@@ -278,3 +278,5 @@ References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2
 | 215 | Theorem | [A 3-type with one variable that is consistent with $ML^r\oplus\kappa$ and that random frames almost surely do not realise; a second axiom of $ML^{as}$ at depth 3](215-a-type-that-random-frames-do-not-realise.md) | p = 1/2 | new after the renumbering |
 | 216 | Theorem | [The formula "not $\tau^*$" is not derivable from the $\chi_{\mathcal F}$; Conjecture 4.5 fails at $p=\frac12$](216-conjecture-4-5-fails.md) | (a)–(c) every p; (d) p = 1/2 | new after the renumbering |
 | 217 | Theorem | [A second type that random frames do not realise, with a short proof; Conjecture 4.5 fails by a wider margin](217-a-robust-witness.md) | (a), (c), (d) every p; (b), (e) p = 1/2 | new after the renumbering |
+| 218 | Proposition | [The finite frame property, type by type](218-the-finite-frame-property-type-by-type.md) | every p | new after the renumbering |
+| 219 | Proposition | [The 3-types with one variable that frames with a central point realise](219-the-three-types-with-one-variable.md) | every p; (d) p = 1/2 | new after the renumbering |
