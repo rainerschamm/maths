@@ -587,6 +587,76 @@ class CentralFramesTest {
     }
 
     @Test
+    void imagesOfTheFrameOfTheorem208() {
+        // Theorem 208: F_t has 19 absent arrows; it and its images are present; the five seven-point classes of part (b)
+        boolean[][] ft = IndependentSetFrames.frameFt();
+        int absent = 0;
+        for (int i = 1; i < ft.length; i++) for (int j = 1; j < ft.length; j++) if (!ft[i][j]) absent++;
+        assertEquals(19, absent);
+        assertEquals(CentralFrames.Status.MOMENT, CentralFrames.status(ft, false));
+        int[] classes = new int[12];
+        for (int m = 2; m <= 11; m++) classes[m] = IndependentSetFrames.images(m).size();
+        assertEquals(java.util.Arrays.toString(new int[] {0, 0, 1, 2, 3, 5, 6, 8, 11, 10, 5, 1}), java.util.Arrays.toString(classes));
+        String[][] five = {
+            {"15", "26", "35", "36", "46", "54", "55", "56", "63", "64", "65", "66"},
+            {"15", "26", "35", "36", "54", "55", "56", "63", "64", "65", "66"},
+            {"15", "26", "35", "45", "46", "55", "56", "63", "64", "65", "66"},
+            {"15", "26", "36", "45", "46", "55", "56", "63", "64", "65", "66"},
+            {"15", "26", "45", "46", "55", "56", "63", "64", "65", "66"}};
+        for (String[] missing : five) {
+            boolean[][] e7 = frameWithout(7, missing);
+            assertTrue(IndependentSetFrames.imageOfFt(e7));
+            assertEquals(CentralFrames.Status.MOMENT, CentralFrames.status(e7, false));
+        }
+        assertFalse(IndependentSetFrames.imageOfFt(frameWithout(7, "15", "26", "45", "46", "55", "56", "63", "64", "65")));
+        // every image with at most six points is present already by an older rule, and no absent or oscillating class is an image
+        for (int m = 2; m <= 6; m++)
+            for (boolean[][] q : IndependentSetFrames.images(m)) {
+                CentralFrames.Status st = CentralFrames.status(q, false);
+                assertTrue(st == CentralFrames.Status.ANCHOR || st == CentralFrames.Status.ANCHORED, "m " + m + " " + st);
+            }
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    assertFalse(IndependentSetFrames.imageOfFt(CentralFrames.frame(m, en.getKey())), "m " + m + " code " + en.getKey());
+    }
+
+    @Test
+    void imagesOfTheFramesOfTheorem210() {
+        // Theorem 210: sixteen frames F(E, lw, a, g); F(x00, 0, 0, 0) is F_t; their images are present
+        boolean[][] ft = IndependentSetFrames.frameFt(), v0 = IndependentSetFrames.variant("x00", false, false, false);
+        assertTrue(java.util.Arrays.deepEquals(ft, v0));
+        for (String e : new String[] {"x00", "x10"})
+            for (int bits = 0; bits < 8; bits++) {
+                boolean[][] f = IndependentSetFrames.variant(e, (bits & 4) != 0, (bits & 2) != 0, (bits & 1) != 0);
+                int absent = 0;
+                for (int i = 1; i < f.length; i++) for (int j = 1; j < f.length; j++) if (!f[i][j]) absent++;
+                assertEquals((e.equals("x00") ? 19 : 20) - Integer.bitCount(bits), absent);
+                assertEquals(CentralFrames.Status.MOMENT, CentralFrames.status(f, false));
+            }
+        int[] classes = new int[12];
+        for (int m = 2; m <= 11; m++) classes[m] = IndependentSetFrames.variantImages(m).size();
+        assertEquals(java.util.Arrays.toString(new int[] {0, 0, 1, 3, 9, 21, 44, 104, 172, 160, 80, 16}), java.util.Arrays.toString(classes));
+        // two of the 75 seven-point classes (7 missing arrows)
+        int anchors = 0;
+        for (boolean[][] q : IndependentSetFrames.variantImages(7)) {
+            CentralFrames.Status st = CentralFrames.status(q, false);
+            assertTrue(st == CentralFrames.Status.ANCHOR || st == CentralFrames.Status.MOMENT, "" + st);
+            if (st == CentralFrames.Status.ANCHOR) anchors++;
+        }
+        assertEquals(24, anchors);
+        for (int m = 2; m <= 6; m++)
+            for (boolean[][] q : IndependentSetFrames.variantImages(m)) {
+                CentralFrames.Status st = CentralFrames.status(q, false);
+                assertTrue(st == CentralFrames.Status.ANCHOR || st == CentralFrames.Status.ANCHORED, "m " + m + " " + st);
+            }
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    assertFalse(IndependentSetFrames.imageOfVariant(CentralFrames.frame(m, en.getKey())), "m " + m + " code " + en.getKey());
+    }
+
+    @Test
     void joinsOfSchemes() {
         // Proposition 192: frame 319 (an out-forest) joined with frame 215 (a determined scheme); no absent or
         // oscillating class with at most six points satisfies the rule

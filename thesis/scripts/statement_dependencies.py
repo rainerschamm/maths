@@ -90,7 +90,7 @@ ROOTS = {
     'anchorSeedTwoParts (ANCHORED)': [142], 'thinAnchor215 (MOMENT)': [143], 'chainSourcePresent (CHAIN)': [149],
     'anchorSetInSeedClass (ANCHORED)': [150], 'seedTwoPartsTwoLeaves (CHAIN)': [153], 'pairRegionLeaf (MOMENT)': [155],
     'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186, 187],
-    'hostedOutForest (SEED)': [190], 'anchoredHostedOutForest (ANCHORED)': [190], 'DeterminedSchemes.theorem191 (MOMENT)': [191], 'joinOfSchemes (JOIN)': [192],
+    'hostedOutForest (SEED)': [190], 'anchoredHostedOutForest (ANCHORED)': [190], 'DeterminedSchemes.theorem191 (MOMENT)': [191], 'joinOfSchemes (JOIN)': [192], 'IndependentSetFrames.imageOfFt (MOMENT)': [208], 'IndependentSetFrames.imageOfVariant (MOMENT)': [210],
     'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
     'cutOffReachedByAnchor (OSCILLATING)': [147], 'anchoredMutualPair && criterionWithTies (OSCILLATING)': [92, 93, 94],
 }
@@ -119,6 +119,8 @@ RULE_COUNTS = {
     'DeterminedSchemes.present (MOMENT)': (0, 0),   # placed last; at six points it applies only to 72 classes settled earlier
     'DeterminedSchemes.theorem191 (MOMENT)': (0, 0),
     'joinOfSchemes (JOIN)': (0, 0),
+    'IndependentSetFrames.imageOfVariant (MOMENT)': (0, 0),   # placed after all others; its images with at most six points were settled earlier
+    'IndependentSetFrames.imageOfFt (MOMENT)': (0, 0),   # placed after all others; its 17 image classes with at most six points were settled earlier
     'hostedOutForest (SEED)': (0, 0), 'anchoredHostedOutForest (ANCHORED)': (0, 0),   # placed after all others; at six points they apply only to 450 classes settled earlier
     'oscillating (OSCILLATING)': (16, None),
     'cutOffReachedByAnchor (OSCILLATING)': (8, None), 'anchoredMutualPair && criterionWithTies (OSCILLATING)': (6, None),
