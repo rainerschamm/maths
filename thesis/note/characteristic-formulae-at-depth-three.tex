@@ -1,0 +1,214 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
+\newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\E}{\mathbf{E}}
+\newcommand{\col}{\mathrm{col}}
+
+\title[Characteristic formulae at depth three]{At modal depth three with one variable, the characteristic formulae of the absent frames add only the kernel formula}
+\author{Rainer Schamm}
+\date{December 2026. Draft for comments.}
+
+\begin{document}
+
+\begin{abstract}
+Let $\MLr$ be the logic of the countable random frame and $L$ the extension of $\MLr$ by the characteristic formulae $\chi_\F$ of the finite frames $\F$ with a central point onto which finite random frames almost surely do not map (the axiomatisation of $\MLas$ conjectured by Goranko, AiML 2020, Conjecture~4.5). We show that a formula of modal depth at most $3$ in one variable belongs to $L$ if and only if it belongs to $\MLr\oplus\kappa$, where $\kappa$ is the kernel formula (the formula of the frame $K_2$). This holds for every edge probability. The reason is that all but six of the $131{,}520$ $3$-types with one variable that frames with a central point realise occur in frames of every large size that have no p-morphic images other than themselves and the one-point frame. Consequently the negation of every such $3$-type that random frames almost surely do not realise, apart from the four kernel types (two up to exchanging the colours), whose realisation forces a kernel, is a formula of $\MLas$ that is not in $L$. A companion note gives one such formula with a complete proof that it is almost surely valid. For the uniform distribution, first-moment criteria of the author that are not included here, and have so far been checked only by AI sessions, show this for $5{,}825$ types up to exchanging the colours. Part of the proof is a computation that finds, for each type, a frame of a certain family that realises it; such a frame can be checked independently.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+A \emph{random frame} $\G_n$ has the points $\{1,\dots,n\}$ and each of the $n^2$ possible arrows, loops included, independently with probability $p$, $0<p<1$ fixed. (We also write $p$ for the propositional variable; no confusion should arise.) $\MLas=\{\psi:\Pr(\G_n\models\psi)\to1\}$ is the set of modal formulae (basic language, one diamond) that are almost surely valid in the finite, and $\MLr$ is the logic of the countable random frame, axiomatised by Goranko and Kapron \cite{GK03}; both are normal logics and $\MLr\subseteq\MLas$ \cite{Gor20}. A finite frame $\F$ with a central point is \emph{absent} if $\Pr(\G_n\onto\F)\to0$; then its characteristic formula $\chi_\F$ is in $\MLas$ (Section~\ref{sec:prelim}). Let
+\[
+L=\MLr\oplus\{\chi_\F:\ \F\text{ a finite frame with a central point, absent}\}.
+\]
+Then $L\subseteq\MLas$, and Conjecture~4.5 of \cite{Gor20} states $L=\MLas$. A companion note \cite{S1} refutes it for the uniform distribution with a formula of depth $3$ in one variable. Here we determine $L$ on all formulae of depth at most $3$ in one variable.
+
+Let $\kappa$ be the \emph{kernel formula}
+\[
+\kappa=\neg\Big(\Diamond\Diamond p\wedge\Diamond\Diamond\neg p\wedge\Box\Box\big((\neg p\to\Diamond\neg p\wedge\Diamond p)\wedge(p\to\Diamond\neg p\wedge\Box\neg p)\big)\Big).
+\]
+A frame with a central point refutes $\kappa$ iff it has a kernel (an independent set into which every other point sends an arrow): if $\kappa$ fails at a point, $\Box\Box$ reaches every point, so the conjunction under it holds everywhere and the points of colour $1$ form a kernel; conversely, colour a kernel $1$. Up to equivalence over $\MLr$, $\kappa$ is a substitution instance of $\chi_{K_2}$, where $K_2$ is the frame with a central point and one further point without a loop (Lemma~\ref{lem:kappa}). $K_2$ is absent for every $p$, since a frame that maps onto $K_2$ has a kernel and random frames almost surely have none (Lemma~\ref{lem:nokernel}; for $p=\frac12$ this is Le Bars's observation, as reported in \cite{Gor20}). So $\chi_{K_2}\in L$ and $\MLr\oplus\kappa\subseteq L$.
+
+\begin{theorem}\label{thm:main}
+For every $p$ and every formula $\varphi$ of modal depth at most $3$ in one variable:
+\[
+\varphi\in L\iff\varphi\in\MLr\oplus\kappa .
+\]
+\end{theorem}
+
+The formulae of depth at most $3$ in one variable are, up to equivalence in $K$, the conjunctions of negations of $3$-types (Section~\ref{sec:prelim}). So Theorem~\ref{thm:main} says which negated types are in $L$:
+
+\begin{corollary}\label{cor:types}
+Let $\tau$ be a $3$-type with one variable. Then $\neg\hat\tau\in L$ iff no finite frame with a central point realises $\tau$, or $\tau$ is one of the four kernel types (Definition~\ref{def:special}), whose realisation forces a kernel. In particular, if $\tau$ is realised by some finite frame with a central point, is not a kernel type, and finite random frames almost surely do not realise $\tau$, then $\neg\hat\tau\in\MLas\setminus L$.
+\end{corollary}
+
+The formula of \cite{S1} is $\neg\hat\tau$ for one such type. For the uniform distribution, general first-moment criteria of the author (not included here, and checked so far only by AI sessions) show that random frames almost surely realise none of $5{,}825$ $3$-types with one variable (up to exchanging the colours) that frames with a central point realise; by Corollary~\ref{cor:types} each of them, except the kernel types, gives a formula of $\MLas\setminus L$. So the characteristic formulae are not merely incomplete at depth $3$: beyond $\kappa$ they contribute nothing there. As in \cite{S1}, this does not contradict \cite[Proposition~4.6]{Gor20}: such a formula $\neg\hat\tau$ is a consequence of the $\chi_\F$ over finite frames (every finite frame with a central point that realises $\tau$ is absent, since a realisation pulls back along p-morphisms, so it refutes its own $\chi$), but it is not derivable from them.
+
+\emph{The idea.} As in \cite{S1}, a derivation in $L$ uses finitely many $\chi_\F$, and a frame without proper p-morphic images (other than the one-point frame) validates all $\chi_\F$ for frames smaller than itself. The new ingredients are a way to enlarge such a frame while keeping both properties and the type of a given point (Lemmas~\ref{lem:simple} and~\ref{lem:copy}), and a computation that finds a starting frame for every type but six (Proposition~\ref{prop:computation}).
+
+\emph{Status of this note.} As for \cite{S1}: the proofs were developed with the help of an AI system (Claude, by Anthropic) and checked by independent AI sessions against the definitions, with their own programs (Remark~\ref{rem:checks}). They have not been checked by a human expert. I would be grateful for comments on correctness.
+
+\section{Preliminaries}\label{sec:prelim}
+
+Frames, p-morphisms, central points, $2$-step completeness and the characteristic formula $\chi_\F=\neg\A\delta_\F$ (with $\A=\Box\Box$, $\E=\Diamond\Diamond$) are as in \cite[Section~2]{S1}. We use from there: a $2$-step complete frame $\G$ refutes $\chi_\F$ iff $\F$ is a p-morphic image of $\G$; frames with a central point are $2$-step complete and validate $\MLr$; the frame with one point and a loop is not absent. We also use that $\MLr$ is the logic of the finite frames with a central point (\cite[Corollary~1 and Lemma~2.4]{GK03}, \cite[Propositions~3.4 and~3.5]{Gor20}, with Segerberg's theorem that a normal logic with the finite model property is the logic of its finite frames).
+
+A \emph{congruence} of a frame is a partition into non-empty blocks such that for any two blocks $B,C$ either every point of $B$ has an arrow into $C$ or none has; the onto p-morphic images are, up to isomorphism, the quotients by congruences. If $\F$ has a central point $x$, then in a congruence every point of the block of $x$ has an arrow into every block, and for a block $C$ the set $M(C)$ of the points with no arrow into $C$ is a union of blocks. A congruence is \emph{trivial} if it has one block or all its blocks are single points. Call a frame with a central point \emph{simple} if all its congruences are trivial; then its p-morphic images are itself and the frame with one point and a loop.
+
+\subsection*{Types}
+Fix one variable $p$; under a valuation the \emph{colour} of a point is $1$ if $p$ holds there and $0$ otherwise. The \emph{$1$-type} of a point is the pair $(c,K)$ of its colour and the set $K\subseteq\{0,1\}$ of the colours of its successors; its \emph{$2$-type} is $(c,S)$ with $S$ the set of the $1$-types of its successors; its \emph{$3$-type} is $(c,T)$ with $T$ the set of the $2$-types of its successors. For a set $X$ of $1$- or $2$-types, $\col(X)$ is the set of their colours. For each $3$-type $\tau=(c,T)$ there is a formula $\hat\tau$ of depth $3$ that holds exactly at the points of type $\tau$ ($\hat c\wedge\bigwedge_{\sigma\in T}\Diamond\hat\sigma\wedge\Box\bigvee_{\sigma\in T}\hat\sigma$, inductively). Every formula $\varphi$ of depth at most $3$ in $p$ is equivalent in $K$ to $\bigwedge_{\tau\in T_\varphi}\neg\hat\tau$, where $T_\varphi$ is the set of the $3$-types at which $\varphi$ fails. A frame \emph{realises} $\tau$ if some point has the type $\tau$ under some valuation.
+
+We write $g_0=(0,\{0,1\})$, $g_1=(1,\{0,1\})$, $d_1=(1,\{0\})$. Exchanging the colours is the substitution $p\mapsto\neg p$; it maps types to types, and $\neg\hat\tau$ is in a normal logic iff the negation of the exchanged type is.
+
+\begin{lemma}\label{lem:central-type}
+Let $\F$ have a central point $x$ and realise $\tau=(c,T)$ at a point $r$ under a valuation. Let $\Pi$ be the set of the $1$-types of the points of $\F$. Then the $2$-type of $x$ is $\sigma_x=(c_x,\Pi)$, it lies in $T$, and every $1$-type in $\Pi$ contains the colour $c_x$ of $x$ in its second component.
+\end{lemma}
+
+\begin{proof}
+$x$ sees every point, and every point (including $r$) sees $x$.
+\end{proof}
+
+\begin{lemma}\label{lem:criterion}
+If a frame with a central point realises $\tau=(c,T)$, then there is $\sigma_x=(c_x,\Pi)\in T$ such that, with $t_x=(c_x,\col(\Pi))$: \textup{(1)} $t_x\in\Pi$; \textup{(2)} every $(c_t,K_t)\in\Pi$ has $c_x\in K_t\subseteq\col(\Pi)$; \textup{(3)} every $(c_\sigma,S_\sigma)\in T$ has $t_x\in S_\sigma\subseteq\Pi$ and $(c_\sigma,\col(S_\sigma))\in\Pi$; \textup{(4)} $(c,\col(T))\in\Pi$.
+\end{lemma}
+
+\begin{proof}
+Take $\sigma_x$ the $2$-type of the central point $x$ and use Lemma~\ref{lem:central-type}: $x$ sees every point (so its own $1$-type, $t_x$, is in $\Pi$, and $\col(\Pi)$ is the set of the colours it sees), every point sees $x$, and the $1$-type of a point with $2$-type $(c_\sigma,S_\sigma)$ is $(c_\sigma,\col(S_\sigma))$.
+\end{proof}
+
+Conversely, every $\tau$ with these properties is realised by a frame with a central point and at most $|T|+|\Pi|+1$ points (a direct construction); there are $131{,}520$ such types. Only Lemma~\ref{lem:criterion} is needed below: the computation runs over all types that satisfy (1) to (4), which include all realised ones.
+
+\begin{lemma}\label{lem:nokernel}
+For every fixed $p$, the expected number of kernels of $\G_n$ is $O(1/\sqrt{\log n})$; so $K_2$ is absent.
+\end{lemma}
+
+\begin{proof}[Sketch]
+With $q=1-p$ and $L=\log_{1/q}n$, the expected number is $\sum_k\binom nkq^{k^2}(1-q^k)^{n-k}$. For $k\le L/2$ the last factor is at most $e^{-\sqrt n/2}$ and the rest at most $n^{L/4}$; for $k>2L$ the term is at most $n^{-k}$; for $L/2<k\le2L$ the term is at most $\sqrt e\,u_k^ke^{-u_k}/k!$ with $u_k=nq^k$, and these Poisson probabilities, with $u_k$ changing by the factor $q$ from one $k$ to the next, sum to $O(1/\sqrt L)$. (The details are elementary; they are written out in the collection of statements that accompanies these notes.) A frame that maps onto $K_2$ has a kernel, the preimage of the non-central point.
+\end{proof}
+
+\begin{definition}\label{def:special}
+Let $\sigma_K=(0,\{g_0,d_1\})$. The \emph{kernel types} are $(1,\{\sigma_K\})$ and $(0,\{\sigma_K,(1,\{g_0\})\})$ and the two types obtained from them by exchanging the colours. The \emph{complete types} are $(c,\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\})$, $c\in\{0,1\}$.
+\end{definition}
+
+\begin{lemma}\label{lem:kappa}
+\textup{(a)} If a frame with a central point realises a kernel type, then under that valuation the points of one colour form a kernel, the partition into the two colours is a congruence with quotient $K_2$, and $\kappa$ (or its exchange) fails at every point. In particular such a frame with at least three points is not simple.
+
+\textup{(b)} $\kappa$ is equivalent over $\MLr$ to the substitution instance of $\chi_{K_2}$ obtained by replacing the variable of the central point by $\neg p$ and that of the other point by $p$.
+
+\textup{(c)} The complete types are realised by the complete frame with two points (all four arrows), which is not absent.
+\end{lemma}
+
+\begin{proof}
+(a) Take $\tau=(1,\{\sigma_K\})$; the other cases are similar or follow by exchanging the colours. By Lemma~\ref{lem:central-type} $\sigma_x=\sigma_K$, so $c_x=0$ and every point has the $1$-type $g_0$ or $d_1$. Hence no point of colour $1$ sees a point of colour $1$, and every point of colour $0$ sees one. For $(0,\{\sigma_K,(1,\{g_0\})\})$ the $2$-type of $x$ is $\sigma_K$ or $(1,\{g_0\})$; the latter would give $c_x=1$ and only $1$-types of colour $0$, which is impossible since $x$ has colour $1$. So again every point has the type $g_0$ or $d_1$. The two colour classes are then blocks of a congruence (points of colour $0$ see both classes, points of colour $1$ only the class of colour $0$), with quotient $K_2$, and the points of colour $1$ form a kernel; under this valuation the conjunction inside $\kappa$ holds everywhere. With at least three points this congruence is not trivial.
+
+(b) With $p_1:=\neg p$ (central point) and $p_2:=p$, the conjuncts $\bigvee_ip_i$ and $p_i\to\neg p_j$ of $\delta_{K_2}$ become tautologies, and $\chi_{K_2}$ becomes $\neg\A(\E\neg p\wedge\E p\wedge\beta)$, where $\beta$ is the conjunction under $\Box\Box$ in $\kappa$. Over $\MLr$, $\A$ is the universal modality and $\A\E\psi\leftrightarrow\E\psi$.
+
+(c) Under a valuation with both colours every point has the $1$-type $g_0$ or $g_1$ and the $2$-type $(c,\{g_0,g_1\})$. For a complete frame $\F$ with $m$ points, $\Pr(\G_n\onto\F)\to1$: divide the points of $\G_n$ into $m$ parts of equal size; the probability that some point has no arrow into some part is at most $nm(1-p)^{n/m}\to0$.
+\end{proof}
+
+\section{Enlarging simple frames}\label{sec:simple}
+
+For a frame $\F$ with a central point $x$ and non-central points $V$, $|V|=k\ge1$, a set $O\subseteq V$ and $\ell\in\{0,1\}$, let $\F^{O,\ell}$ be $\F$ with a new point $w$: arrows from $x$ to $w$ and from $w$ to $x$; an arrow from $w$ to $y\in V$ iff $y\notin O$; a loop at $w$ iff $\ell=1$; no arrow from a point of $V$ to $w$. For $z\in V$ let $N(z)$ be the set of the points of $V$ to which $z$ has no arrow. Call $(O,\ell)$ a \emph{twin} of $z$ if $O\setminus\{z\}=N(z)\setminus\{z\}$ and [$z$ has a loop] $\iff$ [$z\notin O$ or $\ell=1$]; then $\{z,w\}$ with all other points as singletons is a congruence.
+
+\begin{lemma}\label{lem:simple}
+If $\F$ is simple, $O\ne\emptyset$ and $(O,\ell)$ is a twin of no $z\in V$, then $\F^{O,\ell}$ is simple.
+\end{lemma}
+
+\begin{proof}
+Let $\theta$ be a congruence of $\F^{O,\ell}$ with at least two blocks, and let $\theta'$ be its restriction to the points of $\F$ (the non-empty sets $B\setminus\{w\}$). Since no point of $V$ has an arrow to $w$, a point $b$ of $\F$ has an arrow into a block $C$ iff it has one into $C\setminus\{w\}$ (for $b=x$ both hold); so $\theta'$ is a congruence of $\F$, hence trivial.
+
+\emph{Case 1: $\{w\}$ is a block.} $M(\{w\})\supseteq V$ is a union of blocks not containing $x$, so the block of $x$ is $\{x\}$ and $\theta'$ has at least two blocks. So $\theta'$ consists of single points, and so does $\theta$.
+
+\emph{Case 2: $w$ is in the block $A$ of $x$.} $\theta'$ has as many blocks as $\theta$, at least two, so its blocks are single points; then the non-central blocks of $\theta$ are the single points of $V$, and $w\in A$ has an arrow into each of them, so $O=\emptyset$, which is excluded.
+
+\emph{Case 3: $w$ is in a non-central block with a point $z\in V$.} Again $\theta'$ consists of single points, so this block is $\{z,w\}$ and all other blocks are single points. The congruence condition for the source $\{z,w\}$ says that $w$ and $z$ have arrows to the same points of $V\setminus\{z\}$, and that $w$ has an arrow into $\{z,w\}$ iff $z$ has: that is, $(O,\ell)$ is a twin of $z$, which is excluded.
+
+So every congruence of $\F^{O,\ell}$ with at least two blocks consists of single points.
+\end{proof}
+
+\begin{definition}\label{def:Tk}
+$K_2$ is simple (two points). Let $\mathcal T$ be the class of the frames obtained from $K_2$ by finitely many extensions $\F\mapsto\F^{O,\ell}$ with $O\ne\emptyset$ and $(O,\ell)$ a twin of no point. By Lemma~\ref{lem:simple} every frame in $\mathcal T$ is simple. A frame in $\mathcal T$ is given by the sequence of the pairs $(O,\ell)$, and membership is checked step by step.
+\end{definition}
+
+\begin{lemma}\label{lem:copy}
+Let $\mathcal H$ be a simple frame with a central point $x$ and $j\ge5$ non-central points, and let $r\ne x$ have the $3$-type $\tau$ under a valuation. Then for every $N\ge j$ there is a simple frame with $N$ non-central points in which $r$ has the type $\tau$ (under an extension of the valuation).
+\end{lemma}
+
+\begin{proof}
+Let $c_x$ be the colour of $x$ and $c'$ the other colour, and let $t_x$ be the $1$-type of $x$. If some point has the colour $c'$, it is non-central; fix one, $y'$. Add a point $w$ of colour $c_x$ as in $\mathcal H^{O,1}$, with $U=V\setminus O$ a set such that $y'\in U\ne V$ (or just $U\ne V$ if no point has colour $c'$).
+
+\emph{The type of $r$.} No old non-central point sees $w$, so the successor sets of all old non-central points are unchanged; only $x$ gains the successor $w$. The $1$-type of $w$ is $(c_x,\{c_x\}\cup\col(U))=t_x$. So the $1$-type of $x$ is unchanged ($c_x$ was among the colours it sees), hence so are the $1$-types of all old points, and the $2$-type of $x$, the set of all $1$-types, is unchanged because $t_x$ was already in it. The $2$-types of the old non-central points depend only on the $1$-types of their successors and do not change. So the $3$-type of $r$, which depends on its colour and on the $2$-types of its successors, is still $\tau$.
+
+\emph{Simplicity.} With $\ell=1$, $(O,1)$ is a twin of $z$ only if $z$ has a loop and $O\setminus\{z\}=N(z)\setminus\{z\}$; so at most $2j$ sets $O$ are twins. There are at least $2^{j-1}-1$ admissible sets $U$, which is more than $2j$ for $j\ge5$. By Lemma~\ref{lem:simple} the new frame is simple. Repeat.
+\end{proof}
+
+\section{The computation}\label{sec:computation}
+
+\begin{proposition}\label{prop:computation}
+Every $3$-type with one variable that a finite frame with a central point realises, except the four kernel types and the two complete types, is realised at a non-central point of a frame in $\mathcal T$ with at least six non-central points.
+\end{proposition}
+
+\begin{proof}[Proof (by computation)]
+By exchanging the colours it suffices to treat one type of each exchanged pair. A program enumerates the $3$-types that satisfy (1) to (4) of Lemma~\ref{lem:criterion} and, for each type other than the six, constructs a frame in $\mathcal T$ and a point that realises it. Most frames are found by a targeted construction: points for the $1$-types of the frame, then for the $2$-types of $T$, then the point $r$, each new point seeing only earlier ones, with random choices repeated until each step is an extension with $O\ne\emptyset$ that is not a twin. The rest come from random frames in $\mathcal T$. Each frame is then extended as in Lemma~\ref{lem:copy} to at least six non-central points, each step checked against the definition of a twin, and the type of the point is recomputed on the final frame. The frames have between $6$ and $23$ non-central points (with the seed of the program used). For each type the program has the sequence of the extensions and the point, so the result can be checked with only the definitions of Section~\ref{sec:simple} and the computation of a $3$-type on a finite frame. (Program available on request; it is deterministic for a fixed seed.) Note that the complete types cannot occur in a frame of $\mathcal T$ at all, since there the first non-central point has the central point as its only successor; so ``all but six'' is a property of the family $\mathcal T$, not a claim that no simple frame realises the complete types.
+\end{proof}
+
+\section{Proof of Theorem~\ref{thm:main}}
+
+\begin{lemma}\label{lem:notL}
+If $\tau$ is realised at a non-central point of a simple frame with at least five non-central points, then $\neg\hat\tau\notin L$.
+\end{lemma}
+
+\begin{proof}
+Suppose $\neg\hat\tau\in L$. A derivation uses finitely many axioms $\chi_\F$ with $\F$ absent. Let $N\ge j$ exceed the number of points of each of these frames, where $j$ is the number of non-central points of the given simple frame, and let $\mathcal H_N$ be the simple frame of Lemma~\ref{lem:copy} with $N$ non-central points. It has a central point, so it validates $\MLr$ and is $2$-step complete; its p-morphic images are itself and the one-point frame with a loop, which is not absent; so it refutes none of the axioms $\chi_\F$ used. Hence $\mathcal H_N$ validates $\neg\hat\tau$. But a point of $\mathcal H_N$ has the type $\tau$, a contradiction.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main} and Corollary~\ref{cor:types}]
+Let $\varphi$ have depth at most $3$ in $p$. Since $\varphi$ is equivalent in $K$ to $\bigwedge_{\tau\in T_\varphi}\neg\hat\tau$ and $L$ and $\MLr\oplus\kappa$ are normal logics, $\varphi$ belongs to either of them iff $\neg\hat\tau$ does for every $\tau\in T_\varphi$. Take a $3$-type $\tau$.
+\begin{itemize}[leftmargin=*]
+\item If no finite frame with a central point realises $\tau$, then $\neg\hat\tau$ is valid on all of them, so $\neg\hat\tau\in\MLr$ (completeness of $\MLr$ for these frames).
+\item If $\tau$ is a kernel type, then on every finite frame with a central point and under every valuation with a point of type $\tau$, $\kappa$ (or its exchange, a substitution instance) fails everywhere (Lemma~\ref{lem:kappa}(a)). So $\A\kappa\wedge\A\kappa'\to\neg\hat\tau$, with $\kappa'$ the exchange, is valid on these frames, hence in $\MLr$, and $\neg\hat\tau\in\MLr\oplus\kappa$.
+\item If $\tau$ is a complete type, it is realised by a frame $\F$ with $\Pr(\G_n\onto\F)\to1$ (Lemma~\ref{lem:kappa}(c)). If $\G_n$ maps onto $\F$, the valuation pulled back along the p-morphism gives a point of type $\tau$; so $\Pr(\G_n\not\models\neg\hat\tau)\ge\Pr(\G_n\onto\F)$ does not tend to $0$, and $\neg\hat\tau$ is not in $\MLas\supseteq L$.
+\item Otherwise $\neg\hat\tau\notin L$ by Proposition~\ref{prop:computation} and Lemma~\ref{lem:notL}.
+\end{itemize}
+So $\neg\hat\tau\in L$ iff $\tau$ is unrealised or a kernel type, iff $\neg\hat\tau\in\MLr\oplus\kappa$; for the last equivalence use $\MLr\oplus\kappa\subseteq L$ (Lemma~\ref{lem:kappa}(b) and $\chi_{K_2}\in L$). This proves the theorem and the first sentence of the corollary. For the second: if random frames almost surely do not realise $\tau$, then $\Pr(\G_n\models\neg\hat\tau)\to1$, so $\neg\hat\tau\in\MLas$.
+\end{proof}
+
+\begin{remark}
+\emph{Which formulae of $\MLas$ are in $L$.} The argument suggests a criterion that holds for all formulae. One can show, from the deduction theorem for normal extensions (for instance \cite[Section~3.6]{CZ97}), with $\Box\Box$ as a master modality over $\MLr$, and the completeness of $\MLr$ for the finite frames with a central point, that a formula $\psi$ is in $L$ iff there are finitely many absent frames $\F_1,\dots,\F_m$ and, for each, formulae $\psi_{i,s}$ in the variables of $\psi$ (one for each point $s$ of $\F_i$) such that on every finite frame with a central point and under every valuation that refutes $\psi$ at some point, for some $i$ the sets defined by the $\psi_{i,s}$ are non-empty, partition the frame, and form a congruence whose quotient is isomorphic to $\F_i$ by $s\mapsto$ (the set defined by $\psi_{i,s}$). Lemma~\ref{lem:notL} uses the easy direction through simple frames.
+\end{remark}
+
+\begin{remark}\label{rem:checks}
+\emph{Checks.} An independent AI session ran the program and, with its own code, checked $200$ randomly chosen types: membership in $\mathcal T$ step by step and the type. It also checked simplicity by brute force over all partitions for frames with up to $9$ points, and extended the frames to $9$ non-central points by admissible steps. On $150$ random simple frames not from $\mathcal T$ it checked that the step of Lemma~\ref{lem:copy} keeps the $3$-types of all old non-central points. The program itself checks the frames with $7$ points that it finds for simplicity by brute force. The proofs of Lemmas~\ref{lem:copy} and~\ref{lem:notL} were checked by hand by that session, and Lemma~\ref{lem:simple} (in a variant with an extra condition) by another; a further session checked the whole note.
+\end{remark}
+
+\begin{remark}
+\emph{More variables.} Lemma~\ref{lem:copy} carries over to any number of variables, with $w$ copying the propositional type of $x$ and $U$ meeting every propositional type present, provided there are enough points of each propositional type. Whether $L$ and $\MLr\oplus\kappa$ also agree at depth $3$ with two variables has not been examined. For $p=\frac12$ it cannot have a positive answer for all numbers of variables: every $\chi_\F$ is equivalent over $\MLr$ to a formula of depth $3$ in as many variables as $\F$ has points, and the formulae $\chi_\F$ of the minimal absent frames other than $K_2$ (for instance the frames $\mathcal R_k$ of \cite{S1}, which have a central point, no kernel and no smaller absent image, and are absent for $p=\frac12$; each validates $\MLr\oplus\kappa$ and refutes its own $\chi$) are in $L$ and not in $\MLr\oplus\kappa$.
+\end{remark}
+
+\begin{thebibliography}{Gor20}
+\bibitem[GK03]{GK03} V.~Goranko and B.~Kapron, The modal logic of the countable random frame, \emph{Archive for Mathematical Logic} 42 (2003), 221--243.
+\bibitem[Gor20]{Gor20} V.~Goranko, The modal logic of almost sure frame validities in the finite, in: \emph{Advances in Modal Logic}, Vol.~13, College Publications, 2020, 249--268.
+\bibitem[S1]{S1} R.~Schamm, A formula of modal depth three that is almost surely valid in the finite and is not derivable from the characteristic formulae, draft note, December 2026.
+\bibitem[CZ97]{CZ97} A.~Chagrov and M.~Zakharyaschev, \emph{Modal Logic}, Oxford University Press, 1997.
+\end{thebibliography}
+
+\end{document}
