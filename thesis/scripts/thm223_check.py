@@ -9,6 +9,7 @@
 # 4. The cluster frames of the schemes with at most four special points: the 3-type at r computed on a finite frame
 #    with one point per class (independent of the formula for T(Sigma)).
 # Usage: python3 thm223_check.py [files with the types realised by frames known not to be absent ...]
+#   (default: thesis/depth-three-known-types.txt, written by depth3_known_types.py)
 import sys, os, math, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -225,8 +226,9 @@ if __name__ == '__main__':
     print(f'   smallest margin {min(s["margin"] for s in res.values()):.4f}')
     wide = [t for t, sc in res.items() if (lambda w: w[1] > 2 * w[0])(window(sc))]
     print(f'   of these, {len(wide)} with a window of theta of ratio more than 2 for the scheme found (part (b): all n)')
-    if len(sys.argv) > 1:
-        good = {normalise(parse(l)) for fn in sys.argv[1:] for l in open(fn) if l.strip()}
+    files = sys.argv[1:] or [os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'depth-three-known-types.txt')]
+    if files:
+        good = {normalise(parse(l)) for fn in files for l in open(fn) if l.strip()}
         new = [t for t in res if t not in good]
         opn = [t for t in N if classify(t)[0] in ('open', 'critical') and not covered(t) and t not in good]
         print(f'3. {len(good & set(N))} normal forms realised by frames known not to be absent; of the {len(res)}, '

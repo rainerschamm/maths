@@ -15,7 +15,7 @@ A short path through the main results.
 - **Presence and absence:** [Lemma 10](010-anchor-construction.md) (anchor frames are present); [Theorem 17](017-sparse-frames.md) (sparse frames are absent); [Theorem 45](045-frame-215-present.md) (frame 215, the hardest four-point frame); [Theorem 88](088-first-moment-criterion.md) and [Theorem 90](090-criterion-with-leaves.md) (first-moment criteria for any frame); [Corollary 74](074-oscillating-at-half.md) (frames without a limiting probability).
 - **The classification:** [classification.md](../classification.md) has the counts for three to seven points and the figures; [six-point-frames.md](../six-point-frames.md) the six-point story.
 - **Axiom frames:** [Corollary 12](012-minimal-absent-frames.md) (minimal absent frames are the independent axioms); [Theorem 172](172-almost-no-frame-is-an-axiom-frame.md) (almost no frame is an axiom frame); [Theorem 181](181-a-gadget-and-a-random-block.md) ($2^{k^2-O(k\log k)}$ axiom classes).
-- **The logic:** [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) (Goranko's Conjecture 4.8: $ML^{as}$ is not finitely axiomatisable); [Proposition 203](203-between-two-logics.md) ($L\subseteq ML^{as}\subseteq\Lambda$); [Proposition 205](205-depth-two.md) (depth 2 adds nothing to $ML^r$); [Theorem 216](216-conjecture-4-5-fails.md) and [Theorem 217](217-a-robust-witness.md) (Goranko's Conjecture 4.5 fails at $p=\frac12$); [Proposition 218](218-the-finite-frame-property-type-by-type.md) (the finite frame property, type by type); [Theorem 220](220-a-general-first-moment-criterion.md) (a general first-moment criterion for 3-types).
+- **The logic:** [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) (Goranko's Conjecture 4.8: $ML^{as}$ is not finitely axiomatisable); [Proposition 203](203-between-two-logics.md) ($L\subseteq ML^{as}\subseteq\Lambda$); [Proposition 205](205-depth-two.md) (depth 2 adds nothing to $ML^r$); [Theorem 216](216-conjecture-4-5-fails.md) and [Theorem 217](217-a-robust-witness.md) (Goranko's Conjecture 4.5 fails at $p=\frac12$); [Proposition 218](218-the-finite-frame-property-type-by-type.md) (the finite frame property, type by type); [Theorem 220](220-a-general-first-moment-criterion.md) (a general first-moment criterion for 3-types); [Theorems 223](223-a-realisation-criterion.md) and [224](224-frames-for-the-realisation-criterion.md) (12,227 types realised by random frames and by frames that are not absent); [Theorem 225](225-l-at-depth-three-with-one-variable.md) (at depth 3 with one variable $L$ is $ML^r\oplus\kappa$).
 
 ## Notation
 
@@ -295,7 +295,7 @@ A short path through the main results.
 
 ### The logic ([logic.md](../logic.md))
 
-*Statements 95 to 98, 171, 173, 203 to 205, 216, 218. The finite frames of $ML^{as}$, the several almost sure logics, non-finite axiomatisability, the position of $ML^{as}$ between the conjectured axiomatisation $L$ and the logic $\Lambda$ of its finite frames, the refutation of Conjecture 4.5, and the reduction of the finite frame property to types.*
+*Statements 95 to 98, 171, 173, 203 to 205, 216, 218, 225. The finite frames of $ML^{as}$, the several almost sure logics, non-finite axiomatisability, the position of $ML^{as}$ between the conjectured axiomatisation $L$ and the logic $\Lambda$ of its finite frames, the refutation of Conjecture 4.5, and the reduction of the finite frame property to types.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -310,6 +310,7 @@ A short path through the main results.
 | 205 | Proposition | [At modal depth 2 the almost sure logic adds nothing to $ML^{r}$; at depth 3 it does](205-depth-two.md) | every p | 1 |
 | 216 | Theorem | [The formula "not $\tau^*$" is not derivable from the $\chi_{\mathcal F}$; Conjecture 4.5 fails at $p=\frac12$](216-conjecture-4-5-fails.md) | (a)–(c) every p; (d) p = 1/2 | 1 |
 | 218 | Proposition | [The finite frame property, type by type](218-the-finite-frame-property-type-by-type.md) | every p | 1 |
+| 225 | Theorem | [At depth 3 with one variable the logic $L$ of Conjecture 4.5 is $ML^r\oplus\kappa$; every other axiom of $ML^{as}$ there lies outside $L$](225-l-at-depth-three-with-one-variable.md) | (a)–(d) every p; (e) p = 1/2 | 1 |
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 

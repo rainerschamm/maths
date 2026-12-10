@@ -1,6 +1,7 @@
 # The table of logic.md, section 7: the status of the 65,761 normal forms of the 3-types with one variable that
 # finite frames with a central point realise (p = 1/2). Standard library only.
-#   never realised: Theorem 220 (never), Theorem 221 (covered), tau* (Theorem 215);
+#   never realised: Theorem 220 (never), Theorem 221 (covered), tau* (Theorem 215), and the two kernel types (their
+#   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
 #   Theorems 223/224, and T2, T3, T4 (Theorems 214, 212);
@@ -11,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
 from thm221_check import covered, parse
 from thm223_check import criterion
+from thm225_check import sigma_x_candidates, k2_forced
 
 here = os.path.dirname(os.path.abspath(__file__))
 N = sorted({normalise(t) for t in enumerate_types()}, key=str)
@@ -30,6 +32,7 @@ for t in N:
     if v in ('never', 'never-exp'): rows['never'] += 1; sub['never: Theorem 220'] += 1
     elif covered(t): rows['never'] += 1; sub['never: Theorem 221'] += 1
     elif t == tau_star: rows['never'] += 1; sub['never: tau* (Theorem 215)'] += 1
+    elif all(k2_forced(*sx) for sx in sigma_x_candidates(t)): rows['never'] += 1; sub['never: kernel types (Theorems 3, 225)'] += 1
     elif t in known: rows['not absent'] += 1; sub['not absent: known frames'] += 1
     elif t in res: rows['not absent'] += 1; sub['not absent: Theorems 223, 224'] += 1
     elif t in own: rows['not absent'] += 1; sub['not absent: ' + own[t]] += 1
@@ -37,4 +40,4 @@ for t in N:
 print(f'{len(N)} normal forms')
 for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
 for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-assert (rows['never'], rows['not absent'], rows['unclassified']) == (5825, 12661, 47275)
+assert (rows['never'], rows['not absent'], rows['unclassified']) == (5827, 12844, 47090)
