@@ -189,3 +189,13 @@ What a general realisation theorem would need: a second moment for $(D,G_1)$ at 
 - the presence or non-absence of the frames along a set of sizes.
 
 In a random sample, most of the types that fail have some forced 2-type outside $T$ in every regime tried. Those types would need $\theta$ or $\delta$ outside the grid, a sharper first moment (they are the candidates for being never realised), or critical sizes. The natural next statement is "Theorem 222 inside a pool with $m$ special points", with $G_1$ a single point first, since that regime alone accounts for 78% of the solutions.
+
+**A realisation criterion (10 December 2026; [Theorem 223](statements/223-a-realisation-criterion.md)).** The heuristic search above did not give a second-moment condition. Its budget charged each witness that must miss $e_0$ the cost $2^{-|E|}$, but given $S$ all these witnesses miss the same set $E$, so two configurations that share $S$ are correlated through $|E|$. Theorem 223 sets up the configuration so that the second moment goes through. $S$, a set $G$ of $h$ points of colour 1, $r$ and the witnesses are counted together. Each special point has 0, 1 or 2 blocks of $k$ cut-offs to $S$. The outside points that $r$ must not see, and the e0 points that a witness sees, are forbidden. Their mass $\lambda$ is paid once by the count of $S$ ($e^{-u\lambda}$), and $E$ has whatever size results ($\theta m_ek$).
+
+The second moment then splits as in Theorems 207 and 222:
+- small overlaps contribute $1+o(1)$, even with coincident special points;
+- in large overlaps, a shared set $Q$ of special points costs $n^{c_Q-|Q|}$ against $Me^{-u\lambda}$.
+
+The condition is $(1+\ln\theta-\theta\lambda)/\ln2>N_2$, where $N_2$ is the number of special points with two blocks, together with an exact rule for the set of 2-types produced. A search over schemes finds 12,227 normal forms that satisfy it, 12,100 of them among the 59,368 that Theorems 220 and 221 leave open or critical and that no known frame realises. All are open for Theorem 220, and none conflicts with Theorems 220 and 221.
+
+So for these types the formula $\neg\hat\tau$ is outside $ML^{as}$, and for 8,833 of them it is in none of the logics $ML^d$, $ML^{as}_A$. They are not settled for the finite frame property. That needs a frame that is not absent, and the frames read off from these configurations have small classes of fewer than $\log n$ points. Most of the schemes found take $G$ of 30 points, which makes almost every outside point see $G$; the asymptotics then set in only for $k\gg2^{30}$. Of the 8,264 types of the heuristic type-driven search, 365 are not covered by the theorem. Conversely, the theorem covers about 4,200 types that the heuristic missed, mostly through a larger $G$.

@@ -1,6 +1,6 @@
 # Zero-One Laws thesis experiments (Java)
 
-These are the numerical experiments written in 2001–2002 for the dissertation *Zero-One Laws and Almost Sure Validities on Finite Structures* (see `../thesis/zeroone.md`, especially sections 3.3.5–3.3.6 and the Appendix). They estimate, for random frames (directed graphs with loops) of size $n$ and edge probability $p = 1/2$, how likely kernels, double kernels and $f$-partitions are, or how many to expect.
+These are the numerical experiments written in 2001–2002 for the dissertation *Zero-One Laws and Almost Sure Validities on Finite Structures* (see `../thesis/original/zeroone.md`, especially sections 3.3.5–3.3.6 and the Appendix). They estimate, for random frames (directed graphs with loops) of size $n$ and edge probability $p = 1/2$, how likely kernels, double kernels and $f$-partitions are, or how many to expect.
 
 The sources were originally stored in `CORBALab/source/com/corbalab/Thesis`. This folder is a Maven version of them.
 

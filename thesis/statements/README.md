@@ -6,7 +6,7 @@ The statements are numbered **globally**, in the order in which they were first 
 
 Each file has the statement, its proof, and where there are any, remarks, numerical checks and simulations that belong to that statement. The first line of a file gives the name the statement had before the renumbering (statements from 73 on were added after it), the range of $p$ for which it is proved, and the document in which it is first used.
 
-References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2002 thesis (`thesis/zeroone.md`).
+References such as "Theorem 3.30" or "Definition 3.31", with a dot, are to the 2002 thesis (`thesis/original/zeroone.md`).
 
 ## Start here
 
@@ -313,7 +313,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 222. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 223. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -332,3 +332,4 @@ A short path through the main results.
 | 220 | Theorem | [A general first-moment criterion for 3-types with one variable; 3,840 types that random frames do not realise](220-a-general-first-moment-criterion.md) | p = 1/2 | 1 |
 | 221 | Theorem | [Three blocks that must each be large; 1,984 more 3-types that random frames do not realise](221-three-large-blocks.md) | p = 1/2 | 2 |
 | 222 | Theorem | [The smallest open 3-type is realised, by random frames and by a frame with 16 non-central points that is not absent](222-the-smallest-open-type-is-realised.md) | p = 1/2 | 1 |
+| 223 | Theorem | [A realisation criterion for 3-types: an independent set, a few points of colour 1, and witnesses; 12,227 normal forms that random frames realise](223-a-realisation-criterion.md) | p = 1/2 | 1 |

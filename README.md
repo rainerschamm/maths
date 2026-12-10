@@ -272,7 +272,7 @@ A reader who wants to check the new work should start with [REVIEW.md](REVIEW.md
 | [thesis/classification.md](thesis/classification.md) | The categories, the figures, the numbers and the patterns |
 | [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |
 | [thesis/original/](thesis/original/) | The 2002 files: LaTeX source, PostScript figures, the PDF of the thesis |
-| [thesis/zeroone.md](thesis/zeroone.md), [thesis/Summary.md](thesis/Summary.md) | Markdown conversions of the thesis and its abstract |
+| [thesis/original/zeroone.md](thesis/original/zeroone.md), [thesis/original/Summary.md](thesis/original/Summary.md) | Markdown conversions of the thesis and its abstract |
 | [thesis/scripts/](thesis/scripts/) | Python scripts (standard library only): figures, brute-force checks, exact expectations, simulations |
 | [java/](java/) | The 2001 experiments, the classifier and the evaluators |
 
