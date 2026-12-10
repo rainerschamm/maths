@@ -12,8 +12,8 @@ from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0, o
 BLOCKS = {'g1': G1, 'd1': D1, 'e0': E0}
 FULL = frozenset({G0, G1, D1, E0})
 
-def covered(tau):
-    """The hypotheses (i) to (iii) of Theorem 221."""
+def covered(tau, strict=False):
+    """The hypotheses (i) to (iii) of Theorem 221 (strict: the first form of (ii), which also excluded (1, S^-_{g1}))."""
     c, T = tau
     if not all(G0 in s[1] for s in T): return False                                  # (iii)
     rho1 = (c, frozenset(s[0] for s in T))
@@ -21,7 +21,8 @@ def covered(tau):
     if not all(t in occurring for t in BLOCKS.values()): return False               # (i)
     for t in BLOCKS.values():                                                       # (ii)
         S = FULL - {t}
-        if (0, S) in T or (1, S) in T: return False
+        if (0, S) in T: return False
+        if (1, S) in T and (t != G1 or strict): return False
     return True
 
 def parse(line):
@@ -36,6 +37,11 @@ if __name__ == '__main__':
     cov = [t for t in N if covered(t)]
     cnt = collections.Counter(classify(t)[0] for t in cov)
     print(f'1. {len(cov)} normal forms satisfy the hypotheses ({2 * len(cov)} types with the exchange of colours); by verdict of Theorem 220: {dict(sorted(cnt.items()))}')
+    strict = [t for t in cov if covered(t, True)]
+    print(f'   of these, {len(strict)} also satisfy the first form of (ii) (without (1, S^-_g1) as well); by verdict: {dict(sorted(collections.Counter(classify(t)[0] for t in strict).items()))}')
+    S1 = (1, FULL - {G1})
+    assert all((S1 in t[1]) != covered(t, True) for t in cov)
+    print('   a covered type satisfies the first form exactly when it does not contain (1, {g0, d1, e0})')
     A = (0, FULL)
     assert covered((1, frozenset({A})))
     print('   the example (1, {(0, {g0, g1, d1, e0})}) is covered')

@@ -330,4 +330,4 @@ A short path through the main results.
 | 217 | Theorem | [A second type that random frames do not realise, with a short proof; Conjecture 4.5 fails by a wider margin](217-a-robust-witness.md) | (a), (c), (d) every p; (b), (e) p = 1/2 | 2 |
 | 219 | Proposition | [The 3-types with one variable that frames with a central point realise](219-the-three-types-with-one-variable.md) | every p; (d) p = 1/2 | 1 |
 | 220 | Theorem | [A general first-moment criterion for 3-types with one variable; 3,840 types that random frames do not realise](220-a-general-first-moment-criterion.md) | p = 1/2 | 1 |
-| 221 | Theorem | [Three blocks that must each be large; 992 more 3-types that random frames do not realise](221-three-large-blocks.md) | p = 1/2 | 1 |
+| 221 | Theorem | [Three blocks that must each be large; 1,984 more 3-types that random frames do not realise](221-three-large-blocks.md) | p = 1/2 | 2 |
