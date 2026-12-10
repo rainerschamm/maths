@@ -12,7 +12,8 @@ verifies the chosen parameters on a fine grid of positions. It also searches wei
 coinciding-arrows bound (C4) and reports the constant kappa (must be < 1).
 
 Usage: tree_frames_check.py CODE [CODE ...]      (six-point canonical codes, or m:CODE)
-       tree_frames_check.py open                  (all tree frames in ../six-point-open.txt)
+       tree_frames_check.py open FILE             (all tree frames in a list of open classes, such as
+                                                   six-point-open.txt from git history, commit 5b8d988)
 """
 import itertools
 import math
@@ -229,9 +230,12 @@ def check(m, code):
 
 if __name__ == "__main__":
     args = sys.argv[1:]
-    if args == ["open"]:
+    if args and args[0] == "open":
+        if len(args) < 2:
+            sys.exit("usage: tree_frames_check.py open FILE  (six-point-open.txt was removed when empty; "
+                     "git show 5b8d988:thesis/six-point-open.txt > FILE)")
         codes = []
-        for ln in open(__file__.rsplit('/', 1)[0] + "/../six-point-open.txt"):
+        for ln in open(args[1]):
             f = ln.split()
             if f and f[0].isdigit() and f[1] == "OPEN":
                 codes.append((6, int(f[0])))

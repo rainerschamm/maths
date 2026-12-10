@@ -5,7 +5,10 @@ The classes are sorted into: bound small and falling; small but flat; growing sl
 For the first kind the rate of decay is given as a power of n (from log2 n = 16 to 24).
 """
 import collections, math, os, sys
-path = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), "..", "six-point-bounds.txt")
+if len(sys.argv) < 2:
+    sys.exit("usage: six_point_bounds_summary.py FILE  (six-point-bounds.txt was removed when no class was left; "
+             "git show 5b8d988:thesis/six-point-bounds.txt > FILE)")
+path = sys.argv[1]
 rows = []
 for line in open(path):
     if line.startswith("#"): continue

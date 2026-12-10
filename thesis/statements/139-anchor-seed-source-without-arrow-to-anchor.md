@@ -36,7 +36,7 @@ By [Lemma 38](038-set-equations.md): $N_z=\{s\}$ if $y\to z$ and $N_z=\{s,y\}$ o
 
 *Proof of the corollary.* For each class the classifier rule `CentralFrames.anchorSeedSourceFree` finds the labelling of the table, which satisfies (I1)–(I3) and (I4\*) with $z\not\to y$. Two further classes satisfy it and were known to be present: 4062715 and 8257019 (ANCHORED). With $z\to y$ the predicate finds exactly the sixteen classes of Theorem 107 (eleven SOURCE, five known before). **Q.E.D.**
 
-(Of the fourteen, 4054519 and 8248827 belong to the group "frames 16255 and 46975" of [six-point-frames.md](../six-point-frames.md); 3792375 is in "frames 14207 and 16255", 3923447 in "frames 16255 and 30591", 7847613 in "frames 14207 and 16255" and 8252923 in "frames 16255 and 30591". All fourteen are in the current list `six-point-open.txt`, with status OPEN.)
+(Of the fourteen, 4054519 and 8248827 belong to the group "frames 16255 and 46975" of [six-point-frames.md](../six-point-frames.md); 3792375 is in "frames 14207 and 16255", 3923447 in "frames 16255 and 30591", 7847613 in "frames 14207 and 16255" and 8252923 in "frames 16255 and 30591". All fourteen were in the list `six-point-open.txt` of the time, with status OPEN; the file was removed in December 2026 when it was empty and is in git history.)
 
 ## Proof
 

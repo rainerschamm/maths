@@ -79,7 +79,7 @@ So $E[W]\ge(1-\varepsilon_n)E[W'']$ and $P(W=0)\to0$, as in [Theorem 55](055-fra
 
 - **The sizes.** $P_b$ has $\rho=L-\log_2L-O(1)$ points and $P_a$ has $\lceil2L\rceil$; the class has $0.1L$ points, so that the pools contain at least $n^{0.79}$ points and Lemma 113 applies with $\beta<\frac14$. A typical set of $\rho$ points in $\Pi_b$ is missed by about $L$ to $2L$ points, of which a fraction $n^{-0.1}$ or $n^{-0.2}$ lies in $\Pi_a$; the set $P_b$ is one of the rare ones for which all of them do.
 - **No simulation.** The argument is asymptotic: a single candidate for $P_b$ works with probability about $2^{-0.4L^{2}}$, against about $2^{0.8L^{2}}$ candidates, both up to factors $2^{O(L\log L)}$ (see the numerical check in Lemma 113: at $L=20$ the expected number is only $2^{32}$). Nothing was simulated.
-- **The first-moment value** of these classes in `six-point-bounds.txt` grows fast, as it must.
+- **The first-moment value** of these classes in `six-point-bounds.txt` (removed in December 2026, in git history) grows fast, as it must.
 - **The classifier.** `CentralFrames.seedClass` returns 2 for these frames. None of the 16 six-point classes is absent by any rule (`CentralFramesTest`).
 - Checked by a second AI session, not reviewed by a person. It found no error (fixed: wording of the citation of Theorem 55, a rounded value). It tested (P1) to (P4) with a program of its own and found the same 16 six-point classes and none with fewer points; none is absent or oscillating by any rule.
 

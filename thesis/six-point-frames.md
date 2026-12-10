@@ -50,7 +50,7 @@ None of this makes the underlying theorems more reviewed than they were.
 
 ## The classes that are not settled
 
-They are listed, with their absent arrows, in [six-point-open.txt](six-point-open.txt) (`CentralFrames 6 open`). After the second round of December 2026 ("Second round: Theorems 142 to 151" below) none remains: 16121311 was settled just after the round, by Theorem 153, and 16121695 and 20904703 by the two-stage proofs of Theorems 158 and 155. The rest of this section describes the 70 that were unsettled before that round, as they were then.
+They were listed, with their absent arrows, in `six-point-open.txt` (`CentralFrames 6 open`; removed when empty, the last version with content is in git history, commit 5b8d988). After the second round of December 2026 ("Second round: Theorems 142 to 151" below) none remains: 16121311 was settled just after the round, by Theorem 153, and 16121695 and 20904703 by the two-stage proofs of Theorems 158 and 155. The rest of this section describes the 70 that were unsettled before that round, as they were then.
 
 **The 16 classes with Theorem 71 only** (now absent by Theorem 146 or oscillating by Theorem 147) (34 before Theorem 90, which shows eighteen of them to be absent) have a seed $s$ without a loop whose class contains a point that is cut off from the cluster that everybody reaches. For the 16 oscillating ones the remaining points fit [Theorem 83](statements/083-anchor-families.md); for these they do not, and the second moment of [Theorem 73](statements/073-present-at-exceptional-sizes.md) would have to be redone.
 
@@ -235,7 +235,7 @@ The chain deserves a remark. A cluster without a loop, a second that misses it a
 
 **Checks of the program.** For the five-point frames of Theorems [70](statements/070-cut-off-chain.md) and [75](statements/075-isolated-pair-independent-exception.md) the value is about $10^{-3}$ and falls. For the five-point oscillating frames it is between $0.1$ and $0.5$. For no class with five or six points that a theorem shows to be present is it below $1$ (checked with the first version of the program; the corrected version can only give larger values).
 
-**The result** for the 70 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ ([six-point-bounds.txt](six-point-bounds.txt); `scripts/six_point_bounds_summary.py`):
+**The result** for the 70 unsettled classes, at $n=2^{12},2^{16},2^{20},2^{24}$ (`six-point-bounds.txt`, in git history, commit 5b8d988 and earlier; `scripts/six_point_bounds_summary.py`):
 
 | | open (54) | Theorem 71 only (16) |
 |---|---|---|
@@ -353,8 +353,8 @@ There is no general presence criterion corresponding to Theorem 88. Twenty open 
 ```sh
 cd java && ./mvnw -q compile
 java -cp target/classes com.corbalab.thesis.CentralFrames 6        # the counts (a few seconds)
-java -cp target/classes com.corbalab.thesis.CentralFrames 6 open   # the list in six-point-open.txt
-java -cp target/classes com.corbalab.thesis.FirstMoment 6 open     # the bounds in six-point-bounds.txt (about ten minutes)
+java -cp target/classes com.corbalab.thesis.CentralFrames 6 open   # the unsettled classes (none now)
+java -cp target/classes com.corbalab.thesis.FirstMoment 6 open     # their first-moment values (none now; about ten minutes when there were 201)
 python3 ../thesis/scripts/six_point_bounds_summary.py              # the table of this document
 java -cp target/classes com.corbalab.thesis.SampleFrames 7 300     # a random sample for seven points
 ```

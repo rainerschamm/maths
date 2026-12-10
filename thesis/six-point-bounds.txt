@@ -1,1 +1,0 @@
-# code status log10(bound) at log2 n = [12.0, 16.0, 20.0, 24.0] | absent arrows

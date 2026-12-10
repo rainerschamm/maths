@@ -267,7 +267,7 @@ A reader who wants to check the new work should start with [REVIEW.md](REVIEW.md
 | Path | Contents |
 |---|---|
 | [thesis/three-point-frames.md](thesis/three-point-frames.md), [thesis/four-point-frames.md](thesis/four-point-frames.md), [thesis/five-point-frames.md](thesis/five-point-frames.md) | The new work, told in the order of the frame sizes. Each links to the statements it uses |
-| [thesis/six-point-frames.md](thesis/six-point-frames.md), [thesis/six-point-open.txt](thesis/six-point-open.txt) | What the theorems say about the 291,968 six-point frames, and the list of the 233 that are not settled |
+| [thesis/six-point-frames.md](thesis/six-point-frames.md) | What the theorems say about the 291,968 six-point frames, all now settled |
 | [thesis/statements/](thesis/statements/README.md) | Every theorem, lemma, proposition and corollary in its own file, with its proof; numbered globally; with an index and the notation |
 | [thesis/classification.md](thesis/classification.md) | The categories, the figures, the numbers and the patterns |
 | [HISTORY.md](HISTORY.md) | How the work developed: the steps in order, the wrong turns, the checks |

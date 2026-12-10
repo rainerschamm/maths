@@ -137,7 +137,7 @@ Explicit constructions, for every $p$, with constants that are towers of exponen
 | No class satisfies a rule for absence and a rule for presence (unit test, all classes up to six points) | all rules of the classifier | anything about classes that only one side reaches |
 | Exact expected numbers of partitions or configurations | scripts, `FirstMoment`, the thesis programs | existence: a large expected number is compatible with absence (frame 29951), and the limits are far beyond computable sizes |
 | Simulation with a direct test of the definition of a partition | constructions and anchors at $n\le$ a few hundred | the limit |
-| `FirstMoment` values for the unsettled six-point classes | [six-point-bounds.txt](thesis/six-point-bounds.txt) | it is a numerical evaluation with a single size threshold, not a bound; it was wrong once ([HISTORY.md](HISTORY.md), corrections) |
+| `FirstMoment` values for the unsettled six-point classes | `six-point-bounds.txt` (removed when no class was left; git history, commit 5b8d988) | it is a numerical evaluation with a single size threshold, not a bound; it was wrong once ([HISTORY.md](HISTORY.md), corrections) |
 
 ## 5. Known weak points
 
