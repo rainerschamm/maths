@@ -4,7 +4,7 @@
 #   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
-#   Theorems 223/224, those of Theorem 226, and T2, T3, T4 (Theorems 214, 212);
+#   Theorems 223/224, those of Theorems 226 and 227, and T2, T3, T4 (Theorems 214, 212);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; ~8 minutes)
 import sys, os, pickle, collections
@@ -13,7 +13,7 @@ from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
 from thm221_check import covered, parse
 from thm223_check import criterion
 from thm225_check import sigma_x_candidates, k2_forced
-import thm226_check
+import thm226_check, thm227_check
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -22,6 +22,7 @@ def main():
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
     with Pool() as _p: r226 = {t for t, r in zip(N, _p.map(thm226_check.criterion, N, chunksize=300)) if r}
+    with Pool() as _p: r227 = {t for t, r in zip(N, _p.map(thm227_check.criterion, N, chunksize=300)) if r}
     known = {normalise(parse(l)) for l in open(os.path.join(here, '..', 'depth-three-known-types.txt')) if l.strip()} & set(N)
 
     A, B, C = (0, frozenset({G0, G1, D1})), (1, frozenset({G0, G1})), (1, frozenset({G0}))
@@ -41,11 +42,12 @@ def main():
         elif t in res: rows['not absent'] += 1; sub['not absent: Theorems 223, 224'] += 1
         elif t in own: rows['not absent'] += 1; sub['not absent: ' + own[t]] += 1
         elif t in r226: rows['not absent'] += 1; sub['not absent: Theorem 226'] += 1
+        elif t in r227: rows['not absent'] += 1; sub['not absent: Theorem 227'] += 1
         else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (5827, 33762, 26172)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (5827, 34918, 25016)
 
 if __name__ == '__main__':
     main()
