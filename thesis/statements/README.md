@@ -314,7 +314,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 224, 226, 227. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 224, 226 to 228. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -335,5 +335,6 @@ A short path through the main results.
 | 222 | Theorem | [The smallest open 3-type is realised, by random frames and by a frame with 16 non-central points that is not absent](222-the-smallest-open-type-is-realised.md) | p = 1/2 | 1 |
 | 223 | Theorem | [A realisation criterion for 3-types: an independent set, a few points of colour 1, and witnesses; 12,227 normal forms that random frames realise](223-a-realisation-criterion.md) | p = 1/2 | 1 |
 | 224 | Theorem | [The types of Theorem 223 are realised by frames that are not absent: the bulk sorted by the small classes it misses](224-frames-for-the-realisation-criterion.md) | p = 1/2 | 1 |
-| 227 | Theorem | [Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest open type](227-colouring-the-points-that-the-independent-set-misses.md) | p = 1/2 | 2 |
 | 226 | Theorem | [A realisation criterion with a near-dominating set: 32,816 types realised by random frames at all sizes and by frames that are not absent](226-a-realisation-criterion-with-a-near-dominating-set.md) | p = 1/2 | 1 |
+| 227 | Theorem | [Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest open type](227-colouring-the-points-that-the-independent-set-misses.md) | p = 1/2 | 2 |
+| 228 | Theorem | [Three 3-types whose first moment stays bounded: not realised outside a set of sizes of density 0, so their formulae are in $ML^d$](228-three-types-with-a-bounded-first-moment.md) | p = 1/2 | 1 |
