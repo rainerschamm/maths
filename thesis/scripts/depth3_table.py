@@ -4,7 +4,7 @@
 #   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
-#   Theorems 223/224, those of Theorems 226 and 227, and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234);
+#   Theorems 223/224, those of Theorems 226 and 227, and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; ~8 minutes)
 import sys, os, pickle, collections
@@ -36,7 +36,10 @@ def main():
            normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (1, frozenset({G0}))}))): "tau2' (Theorem 231)",
            normalise((1, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0}))}))): "tau2'' (Theorem 231)",
            normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0})), (1, frozenset({G0, E0}))}))): 'psi1 (Theorems 233, 234)',
-           normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (1, frozenset({G0, E0})), (1, frozenset({G0}))}))): 'psi2 (Theorems 233, 234)'}
+           normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (1, frozenset({G0, E0})), (1, frozenset({G0}))}))): 'psi2 (Theorems 233, 234)',
+           normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0, E0})), (0, frozenset({G0})), (1, frozenset({G0}))}))): 'upsilon2 (Theorems 235, 238)',
+           normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0})), (1, frozenset({G0, E0})), (1, frozenset({G0}))}))): 'upsilon3 (Theorems 235, 238)',
+           normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0, E0})), (0, frozenset({G0})), (1, frozenset({G0, E0})), (1, frozenset({G0}))}))): 'psi3 (Theorems 235, 238)'}
 
     rows = collections.Counter(); sub = collections.Counter()
     for t in N:
@@ -56,7 +59,7 @@ def main():
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (11076, 34923, 19762)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (11076, 34926, 19759)
 
 if __name__ == '__main__':
     main()
