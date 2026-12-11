@@ -1,4 +1,4 @@
-# All 96,928,992 classes of seven-point central frames by number f of missing arrows and by status of CentralFrames.status (December 2026, rules up to Corollary 166, and Theorems 184 to 187: their rule comes after all others, so it can change only unsettled classes; the 132 classes it settles (100 by Theorems 184 to 186, 32 by Theorem 187) were moved from OPEN to MOMENT in place, after running it on all unsettled classes; and Theorem 190, whose rule comes after those: the 1,244 classes it settles (2 by part (a), status SEED; 1,242 by part (b), status ANCHORED) were moved from OPEN in place in the same way; and Theorem 191, after those: 37 classes moved from OPEN to MOMENT in place; and Proposition 192, after those: 15 classes moved from OPEN to JOIN in place; and Theorem 208, after those: 5 classes, images of the frame F_t, moved from OPEN to MOMENT in place; and Theorem 210, after those: 75 classes, images of the fifteen other frames of that kind, moved from OPEN to MOMENT in place; and Theorem 209, last: one class with 14 missing arrows that realises the type T_2, changed from OPEN to ALMOST_ABSENT in place).
+# All 96,928,992 classes of seven-point central frames by number f of missing arrows and by status of CentralFrames.status (December 2026, rules up to Corollary 166, and Theorems 184 to 187: their rule comes after all others, so it can change only unsettled classes; the 132 classes it settles (100 by Theorems 184 to 186, 32 by Theorem 187) were moved from OPEN to MOMENT in place, after running it on all unsettled classes; and Theorem 190, whose rule comes after those: the 1,244 classes it settles (2 by part (a), status SEED; 1,242 by part (b), status ANCHORED) were moved from OPEN in place in the same way; and Theorem 191, after those: 37 classes moved from OPEN to MOMENT in place; and Proposition 192, after those: 15 classes moved from OPEN to JOIN in place; and Theorem 208, after those: 5 classes, images of the frame F_t, moved from OPEN to MOMENT in place; and Theorem 210, after those: 75 classes, images of the fifteen other frames of that kind, moved from OPEN to MOMENT in place; and Theorem 209, last: one class with 14 missing arrows that realises the type T_2, changed from OPEN to ALMOST_ABSENT in place; and Theorem 178, placed after Theorem 210: the two classes 33817100283 and 38621150199 (6 missing arrows), images of its frames F_A and F_C, moved from OPEN to MOMENT in place).
 # Computed twice by separate AI sessions with different enumerators (SevenPointClasses for f <= 14; an independent augmentation enumerator for f = 0..36), class counts checked against Burnside; the lists of unsettled classes agree exactly. Not reviewed by a person.
 f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	ANCHOR	JOIN	SOURCE	SEED	MOMENT	ANCHORED	CHAIN	OSCILLATING	ALMOST_ABSENT	OPEN	absent	present	unsettled
 0	1	1	0	0	0	0	0	0	0	0	1	0	0	0	0	0	0	0	0	0	0	1	0
@@ -7,7 +7,7 @@ f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	A
 3	37	37	14	5	0	0	0	0	0	0	6	0	0	9	1	2	0	0	0	0	19	18	0
 4	178	178	65	36	0	0	0	0	0	0	11	1	0	25	7	30	3	0	0	0	101	77	0
 5	815	815	312	211	0	0	0	0	0	0	19	8	5	38	50	149	18	1	0	4	523	287	5
-6	3533	3533	1330	1287	0	0	9	0	0	0	31	15	8	10	183	457	44	7	1	151	2626	748	159
+6	3533	3533	1330	1287	0	0	9	0	0	0	31	15	8	10	185	457	44	7	1	149	2626	750	157
 7	13572	13572	5036	6372	395	2	0	3	49	207	38	0	10	0	36	875	40	15	12	482	12064	999	509
 8	46528	46528	16722	25061	1982	15	0	25	134	534	44	0	5	0	25	1109	22	16	50	784	44473	1205	850
 9	139792	139792	48485	80983	7134	67	0	72	212	812	31	0	1	0	29	977	8	10	86	885	137765	1046	981
@@ -38,4 +38,4 @@ f	classes	burnside	KERNEL	TRANSFER	SPARSE	MERGED	CYCLE	CUTOFF	CRITERION	LEAVES	A
 34	9	9	6	3	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	9	0	0
 35	2	2	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	2	0	0
 36	1	1	1	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	0	1	0	0
-total	96928992	96928992	33775137	51774585	11320781	44583	9	350	958	3494	207	24	29	84	375	4517	136	54	255	3414	96919897	5372	3723
+total	96928992	96928992	33775137	51774585	11320781	44583	9	350	958	3494	207	24	29	84	377	4517	136	54	255	3412	96919897	5374	3721

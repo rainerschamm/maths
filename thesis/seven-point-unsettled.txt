@@ -1,4 +1,4 @@
-# The 3,723 seven-point classes that are neither absent nor present (3,414 OPEN, 255 ALMOST_ABSENT, 54 OSCILLATING); none has more than 14 missing arrows. December 2026, rules up to Corollary 166, Theorems 184 to 187 (which moved 132 classes from OPEN to present) Theorem 190 (which moved 1,244 more), Theorem 191 (37 more), Proposition 192 (15 more) and Theorem 208 (5 more, images of the frame F_t; this list was updated in place each time, since these rules come after all others); see seven-point-classes.tsv for how it was checked., Theorem 210 (75 more); one class with 14 missing arrows changed from OPEN to ALMOST_ABSENT by Theorem 209 (it realises the type T_2)
+# The 3,721 seven-point classes that are neither absent nor present (3,412 OPEN, 255 ALMOST_ABSENT, 54 OSCILLATING); none has more than 14 missing arrows. December 2026, rules up to Corollary 166, Theorems 184 to 187 (which moved 132 classes from OPEN to present) Theorem 190 (which moved 1,244 more), Theorem 191 (37 more), Proposition 192 (15 more) and Theorem 208 (5 more, images of the frame F_t; this list was updated in place each time, since these rules come after all others); see seven-point-classes.tsv for how it was checked., Theorem 210 (75 more), Theorem 178 (2 more, images of its frames F_A and F_C); one class with 14 missing arrows changed from OPEN to ALMOST_ABSENT by Theorem 209 (it realises the type T_2)
 # Columns: f; status; missing arrows ij among the non-central points 1..6 (representative with the smallest presence code, as printed by SevenPointClasses); presence code; hosted points z:h (z hosted by h); shape key (number of hosted points, kind of the remainder after removing each, kind after removing two, kind of the remainder of a source missed by one point); number of sets left uncovered by the first-moment criterion of Theorem 88 (criterionRule), and up to four of them (points small in the division; * forced).
 5	OPEN	21 25 63 64 65	38654704575	-	nh=0 rem=[] src:anchor+outForest	1	1*2*3*4*5*6*
 5	OPEN	21 25 53 64 65	42882563007	-	nh=0 rem=[] src:anchor+outForest	1	1*2*3*4*5*6*
@@ -52,7 +52,6 @@
 6	OPEN	21 23 34 54 56 66	33688616639	-	nh=0 rem=[] src:MOM143	1	1*2*3*4*5*6*
 6	OPEN	14 32 35 46 56 66	33814405111	4:1	nh=1 rem=[MOM62/77] src:CH130	2	2*3*45*6*;1*2*3*4*5*6*
 6	OPEN	13 24 35 46 56 66	33814412795	3:1,4:2	nh=2 rem=[CHAIN59, forest42/44] rest2=[inSeeds39]	4	345*6*;1*3*45*6*;2*34*5*6*;1*2*3*4*5*6*
-6	OPEN	13 42 43 45 56 66	33817100283	3:1	nh=1 rem=[MOM62/77] src:CH133	2	2*34*5*6*;1*2*3*4*5*6*
 6	OPEN	31 32 43 45 56 66	33817612287	-	nh=0 rem=[] src:MOM105tree	1	1*2*3*4*5*6*
 6	OPEN	21 32 43 45 56 66	33817616319	-	nh=0 rem=[] src:MOM105tree	1	1*2*3*4*5*6*
 6	OPEN	15 32 43 45 56 66	33817616367	5:1	nh=1 rem=[absent] src:CH112/114	2	2*3*4*56*;1*2*3*4*5*6*
@@ -76,7 +75,6 @@
 6	OPEN	21 24 54 63 64 65	38520487359	-	nh=0 rem=[] src:anchor+outForest	1	1*2*3*4*5*6*
 6	OPEN	12 24 54 63 64 65	38520487421	2:1	nh=1 rem=[absent] src:MOM123	2	23*4*5*6*;1*2*3*4*5*6*
 6	OPEN	21 51 52 63 64 65	38604373951	-	nh=0 rem=[] src:MOM138	1	1*2*3*4*5*6*
-6	OPEN	14 25 52 63 64 65	38621150199	4:1	nh=1 rem=[MOM79] src:MOM131	2	2*3*45*6*;1*2*3*4*5*6*
 6	OPEN	15 21 52 63 64 65	38621151151	-	nh=0 rem=[] src:MOM138	1	1*2*3*4*5*6*
 6	OPEN	12 21 52 63 64 65	38621151165	-	nh=0 rem=[] src:MOM135	1	1*2*3*4*5*6*
 6	OPEN	12 15 52 63 64 65	38621151213	-	nh=0 rem=[] src:MOM138	1	1*2*3*4*5*6*

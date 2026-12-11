@@ -73,47 +73,50 @@ ROOTS = {
     'criterion(true) (LEAVES)': [90, 108, 109, 110, 144], 'chainTie (TIE)': [91], 'twoLeafTie (TIE)': [106],
     'seedTie (TIE)': [111], 'pairTwoLeafTie (TIE)': [145], 'cutOffMissedByAnchor (CUTOFF)': [146],
     'chainSourceAbsent (CUTOFF)': [148], 'missedAnchorAndSeed (CUTOFF)': [151],
-    'anchors (ANCHOR)': [10], 'seed (SEED)': [39, 41, 42], 'outTree (SEED)': [61, 82], 'secondMoment (MOMENT)': [52],
-    'anchoredOutSeed (ANCHORED)': [58], 'chainSeed, chainSeed5, chainSeed15831 (CHAIN)': [59, 82],
+    'anchors (ANCHOR)': [10], 'seed (SEED)': [39, 41, 42, 44], 'outTree (SEED)': [61, 82], 'secondMoment (MOMENT)': [45, 52, 53],
+    'anchoredOutSeed (ANCHORED)': [58], 'chainSeed, chainSeed5, chainSeed15831 (CHAIN)': [59, 82, 125],
     'determinedChain (MOMENT)': [62, 82], 'anchorSeed (MOMENT)': [64, 83], 'chainWithChoice (MOMENT)': [77, 82],
-    'mutualPair (MOMENT)': [79, 82], 'chainWithTwoChoices (MOMENT)': [104, 82], 'treeFrame (MOMENT)': [105, 82],
-    'mutualPairDoubled (MOMENT)': [115, 82], 'mutualPairBoth (MOMENT)': [117, 82], 'mutualPairTyped (MOMENT)': [118],
-    'mutualPairMissed (MOMENT)': [119, 82], 'threeCyclePendant (MOMENT)': [121, 82], 'trianglePendant (MOMENT)': [123, 82],
-    'mutualPairMissedFourth (MOMENT)': [131, 82], 'mutualPairPendantMissed (MOMENT)': [135, 82],
-    'bipartitePath (MOMENT)': [136, 82], 'coreWithLeaf (MOMENT)': [138, 82], 'outForest (SEED)': [85],
+    'mutualPair (MOMENT)': [79, 82], 'chainWithTwoChoices (MOMENT)': [104], 'treeFrame (MOMENT)': [105],
+    'mutualPairDoubled (MOMENT)': [115], 'mutualPairBoth (MOMENT)': [117], 'mutualPairTyped (MOMENT)': [118],
+    'mutualPairMissed (MOMENT)': [119], 'threeCyclePendant (MOMENT)': [121], 'trianglePendant (MOMENT)': [123],
+    'mutualPairMissedFourth (MOMENT)': [131], 'mutualPairPendantMissed (MOMENT)': [135],
+    'bipartitePath (MOMENT)': [136], 'coreWithLeaf (MOMENT)': [138], 'outForest (SEED)': [85],
     'anchoredOutForest (ANCHORED)': [85], 'anchoredInStar (ANCHORED)': [86], 'joinPresent (JOIN)': [100, 101],
     'sourceAdded (SOURCE)': [103], 'anchorSeedSource (SOURCE)': [107], 'anchorSeedSourceFree (SOURCE)': [139],
     'seedClass (CHAIN)': [112, 114], 'seedClassMissed (CHAIN)': [124], 'seedClassKernel (CHAIN)': [126],
     'seedClassAvoided (CHAIN)': [127], 'seedClassIndependentMissed (CHAIN)': [128], 'seedClassInnerSet (CHAIN)': [129],
-    'seedSplitClass (CHAIN)': [130], 'seedClassTypedAtT (CHAIN)': [132], 'seedThreeLevelChain (CHAIN)': [133, 82],
+    'seedSplitClass (CHAIN)': [130], 'seedClassTypedAtT (CHAIN)': [132], 'seedThreeLevelChain (CHAIN)': [133],
     'anchorSeedSplitClass (ANCHORED)': [140], 'mutualPairSeedHosts (MOMENT)': [141],
     'anchorSeedTwoParts (ANCHORED)': [142], 'thinAnchor215 (MOMENT)': [143], 'chainSourcePresent (CHAIN)': [149],
     'anchorSetInSeedClass (ANCHORED)': [150], 'seedTwoPartsTwoLeaves (CHAIN)': [153], 'pairRegionLeaf (MOMENT)': [155],
     'seedClassSharedLeaf (CHAIN)': [158], 'DeterminedSchemes.present (MOMENT)': [184, 185, 186, 187],
-    'hostedOutForest (SEED)': [190], 'anchoredHostedOutForest (ANCHORED)': [190], 'DeterminedSchemes.theorem191 (MOMENT)': [191], 'joinOfSchemes (JOIN)': [192], 'IndependentSetFrames.imageOfFt (MOMENT)': [208], 'IndependentSetFrames.imageOfVariant (MOMENT)': [210], 'CriticalTypes.realisesT2 (ALMOST_ABSENT)': [209],
+    'hostedOutForest (SEED)': [190], 'anchoredHostedOutForest (ANCHORED)': [190], 'DeterminedSchemes.theorem191 (MOMENT)': [191], 'joinOfSchemes (JOIN)': [192], 'IndependentSetFrames.imageOfFt (MOMENT)': [208], 'IndependentSetFrames.imageOfVariant (MOMENT)': [210], 'CriticalTypes.realisesT2 (ALMOST_ABSENT)': [209], 'HostedLeafFrames.imageOfHostedLeafFrame (MOMENT)': [178], 'withCompletePoints (Corollaries 165, 166)': [165, 166],
     'oscillating (OSCILLATING)': [71, 72, 73, 74, 83],
     'cutOffReachedByAnchor (OSCILLATING)': [147], 'anchoredMutualPair && criterionWithTies (OSCILLATING)': [92, 93, 94],
 }
-# (first rule that applies, the only rule of its side that applies) for the 291,968 six-point classes
+# (first rule that applies, the only rule of its side that applies) for the 291,968 six-point classes. For the presence
+# rules the second number counts all presence rules, the late general ones (Theorems 184 to 187, 190, 191, Proposition 192,
+# Theorems 208, 210, 178, Corollaries 165, 166) included; recomputed 11 December 2026 (scratch program PresenceAttrib):
+# of the 648 present classes 98 rest on a single rule, 229 on two, 321 on three or more.
 RULE_COUNTS = {
     'hasKernel (KERNEL)': (108154, 0), 'hasAbsentImage (TRANSFER)': (151733, 0), 'sparse (SPARSE)': (29836, 0),
     'merged (MERGED)': (311, 3), 'criticalCycle (CYCLE)': (4, 4), 'sparseSubset (SPARSE)': (851, 0), 'cutOff (CUTOFF)': (30, 0),
     'criterion(false) (CRITERION)': (101, 0), 'criterion(true) (LEAVES)': (236, 235), 'chainTie (TIE)': (16, 16),
     'twoLeafTie (TIE)': (2, 2), 'seedTie (TIE)': (4, 4), 'pairTwoLeafTie (TIE)': (1, 1), 'cutOffMissedByAnchor (CUTOFF)': (8, 8),
     'chainSourceAbsent (CUTOFF)': (2, 2), 'missedAnchorAndSeed (CUTOFF)': (1, 1), 'anchors (ANCHOR)': (51, 0), 'seed (SEED)': (24, 0),
-    'outTree (SEED)': (1, 0), 'secondMoment (MOMENT)': (1, 1), 'anchoredOutSeed (ANCHORED)': (195, 0),
-    'chainSeed, chainSeed5, chainSeed15831 (CHAIN)': (5, 0), 'determinedChain (MOMENT)': (2, 2), 'anchorSeed (MOMENT)': (26, 21),
-    'chainWithChoice (MOMENT)': (1, 1), 'mutualPair (MOMENT)': (2, 1), 'chainWithTwoChoices (MOMENT)': (1, 1), 'treeFrame (MOMENT)': (14, 7),
+    'outTree (SEED)': (1, 0), 'secondMoment (MOMENT)': (1, 0), 'anchoredOutSeed (ANCHORED)': (195, 0),
+    'chainSeed, chainSeed5, chainSeed15831 (CHAIN)': (5, 0), 'determinedChain (MOMENT)': (2, 0), 'anchorSeed (MOMENT)': (26, 18),
+    'chainWithChoice (MOMENT)': (1, 0), 'mutualPair (MOMENT)': (2, 0), 'chainWithTwoChoices (MOMENT)': (1, 1), 'treeFrame (MOMENT)': (14, 0),
     'mutualPairDoubled (MOMENT)': (1, 0), 'mutualPairBoth (MOMENT)': (1, 0), 'mutualPairTyped (MOMENT)': (1, 1),
-    'mutualPairMissed (MOMENT)': (1, 1), 'threeCyclePendant (MOMENT)': (1, 1), 'trianglePendant (MOMENT)': (3, 3),
-    'mutualPairMissedFourth (MOMENT)': (4, 4), 'mutualPairPendantMissed (MOMENT)': (2, 2), 'bipartitePath (MOMENT)': (1, 1),
-    'coreWithLeaf (MOMENT)': (4, 4), 'outForest (SEED)': (5, 4), 'anchoredOutForest (ANCHORED)': (120, 111),
-    'anchoredInStar (ANCHORED)': (61, 59), 'joinPresent (JOIN)': (3, 3), 'sourceAdded (SOURCE)': (4, 4),
-    'anchorSeedSource (SOURCE)': (11, 0), 'anchorSeedSourceFree (SOURCE)': (14, 12), 'seedClass (CHAIN)': (20, 14),
-    'seedClassMissed (CHAIN)': (1, 1), 'seedClassKernel (CHAIN)': (1, 1), 'seedClassAvoided (CHAIN)': (1, 1),
+    'mutualPairMissed (MOMENT)': (1, 0), 'threeCyclePendant (MOMENT)': (1, 1), 'trianglePendant (MOMENT)': (3, 3),
+    'mutualPairMissedFourth (MOMENT)': (4, 2), 'mutualPairPendantMissed (MOMENT)': (2, 0), 'bipartitePath (MOMENT)': (1, 1),
+    'coreWithLeaf (MOMENT)': (4, 4), 'outForest (SEED)': (5, 0), 'anchoredOutForest (ANCHORED)': (120, 0),
+    'anchoredInStar (ANCHORED)': (61, 0), 'joinPresent (JOIN)': (3, 0), 'sourceAdded (SOURCE)': (4, 0),
+    'anchorSeedSource (SOURCE)': (11, 0), 'anchorSeedSourceFree (SOURCE)': (14, 12), 'seedClass (CHAIN)': (20, 11),
+    'seedClassMissed (CHAIN)': (1, 0), 'seedClassKernel (CHAIN)': (1, 1), 'seedClassAvoided (CHAIN)': (1, 1),
     'seedClassIndependentMissed (CHAIN)': (1, 1), 'seedClassInnerSet (CHAIN)': (1, 1), 'seedSplitClass (CHAIN)': (2, 1),
-    'seedClassTypedAtT (CHAIN)': (5, 5), 'seedThreeLevelChain (CHAIN)': (3, 3), 'anchorSeedSplitClass (ANCHORED)': (4, 0),
-    'mutualPairSeedHosts (MOMENT)': (1, 1), 'anchorSeedTwoParts (ANCHORED)': (26, 26), 'thinAnchor215 (MOMENT)': (11, 11),
+    'seedClassTypedAtT (CHAIN)': (5, 4), 'seedThreeLevelChain (CHAIN)': (3, 2), 'anchorSeedSplitClass (ANCHORED)': (4, 0),
+    'mutualPairSeedHosts (MOMENT)': (1, 1), 'anchorSeedTwoParts (ANCHORED)': (26, 14), 'thinAnchor215 (MOMENT)': (11, 7),
     'chainSourcePresent (CHAIN)': (5, 5), 'anchorSetInSeedClass (ANCHORED)': (3, 3), 'seedTwoPartsTwoLeaves (CHAIN)': (1, 1),
     'pairRegionLeaf (MOMENT)': (1, 1), 'seedClassSharedLeaf (CHAIN)': (1, 1),
     'DeterminedSchemes.present (MOMENT)': (0, 0),   # placed last; at six points it applies only to 72 classes settled earlier
@@ -123,6 +126,8 @@ RULE_COUNTS = {
     'CriticalTypes.realisesT2 (ALMOST_ABSENT)': (0, 0),   # placed last; no frame with at most six points that is not absent realises T_2
     'IndependentSetFrames.imageOfFt (MOMENT)': (0, 0),   # placed after all others; its 17 image classes with at most six points were settled earlier
     'hostedOutForest (SEED)': (0, 0), 'anchoredHostedOutForest (ANCHORED)': (0, 0),   # placed after all others; at six points they apply only to 450 classes settled earlier
+    'HostedLeafFrames.imageOfHostedLeafFrame (MOMENT)': (0, 0),   # placed after all others; its images with at most six points were settled earlier
+    'withCompletePoints (Corollaries 165, 166)': (0, 0),   # no six-point class reaches it
     'oscillating (OSCILLATING)': (16, None),
     'cutOffReachedByAnchor (OSCILLATING)': (8, None), 'anchoredMutualPair && criterionWithTies (OSCILLATING)': (6, None),
 }
@@ -207,14 +212,14 @@ HEADER = """# Dependencies of the statements
 
 - **Edges.** A statement depends on every statement cited in its statement or proof: links to statement files, and phrases such as "Theorem 93", "Lemmas 84 and 113", "Theorems 126 to 129". The introduction before the statement and the remarks are not read. A citation of a statement with a larger number counts only if that statement is a lemma (a lemma introduced for a proof is numbered after it); other forward citations are cross-references. The map **over-approximates**: a statement cited in passing in a proof counts as a dependency.
 - **Roots.** Each rule of `CentralFrames.status` is attached to the statements that justify it (the table below). The transfer rule (a frame that maps onto a smaller absent frame) rests on [Lemma 9](statements/009-transfer-down.md) and on the absence results used for three to five points. The rules applied to the frame without its complete points also use [Corollary 82](statements/082-families-with-complete-points.md).
-- **Counts.** For each rule: the number of six-point classes for which it is the first rule that applies, and the number for which it is the only rule of its side (absence or presence) that applies. A class with a single rule depends on that rule alone; a class with several stays settled if one of them fails.
+- **Counts.** For each rule: the number of six-point classes for which it is the first rule that applies, and the number for which it is the only rule of its side (absence or presence) that applies (for presence, counting the late general rules as well). A class with a single rule depends on that rule alone; a class with several stays settled if one of them fails.
 - **Checks.** "Refereed" means that the file records a check by a second AI session. Statements 73 to 80 were also checked by a second AI session (README), but their files do not say so. The older statements were refereed in a separate pass in December 2026 (HISTORY step 90). **No statement has been reviewed by a person.**
 
 ## Summary
 
 """
 SUMMARY = """- **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
-- **By fragility**, the risk lies in the long tail: most present classes and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
+- **By fragility**, the risk lies in the long tail: 98 of the 648 present classes (counting the later general rules, which cover many classes settled earlier in the chain) and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
 
 """
 TAIL = """

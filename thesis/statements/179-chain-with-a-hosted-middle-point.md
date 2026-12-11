@@ -8,7 +8,7 @@ $$
 s\not\to s,\quad c\not\to s,\quad b\not\to c,\quad b\not\to l_1,\quad b\not\to l_2,\quad w\not\to c ,
 $$
 
-so $N_s=\{s,c\}$, $N_c=\{b,w\}$, $N_{l_1}=N_{l_2}=\{b\}$ and $N_b=N_w=N_x=\emptyset$ ([Lemma 38](038-set-equations.md)). Without $w$ it is the axiom frame 16241663, absent at $p=\tfrac12$ through a tie ([Theorem 106](106-two-leaves-tie.md)), and $w$ is a host for $c$. In the labels of 16241663 ($s=y_5$, $c=y_4$, $b=y_3$, $l_1=y_1$, $l_2=y_2$) it is the one-point extension with $w=y_6$ and the further absent arrow 64: class 33817100271 of [seven-point-unsettled.txt](../seven-point-unsettled.txt).
+so $N_s=\{s,c\}$, $N_c=\{b,w\}$, $N_{l_1}=N_{l_2}=\{b\}$ and $N_b=N_w=N_x=\emptyset$ ([Lemma 38](038-set-equations.md)). Without $w$ it is the axiom frame 16241663, absent at $p=\tfrac12$ through a tie ([Theorem 106](106-two-leaves-tie.md)), and $w$ is a host for $c$. In the labels of 16241663 ($s=y_5$, $c=y_4$, $b=y_3$, $l_1=y_1$, $l_2=y_2$) it is the one-point extension with $w=y_6$ and the further absent arrow 64: class 33817100271, formerly in [seven-point-unsettled.txt](../seven-point-unsettled.txt) (it is now settled in the classifier by [Theorem 186](186-determined-schemes-with-one-choice.md), whose rule covers it; this theorem is an independent proof).
 
 **Theorem 179.** Let $p=\tfrac12$. The probability that a random frame has an $\mathcal F_B$-partition tends to $1$.
 

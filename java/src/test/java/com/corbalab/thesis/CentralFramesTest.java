@@ -657,6 +657,28 @@ class CentralFramesTest {
     }
 
     @Test
+    void imagesOfTheFramesOfTheorem178() {
+        // Theorem 178: F_A and F_C (the axiom frames 16241663 and 18841591 with a host for a leaf) are present, so are their images
+        for (boolean[][] f : new boolean[][][] {HostedLeafFrames.frameA(), HostedLeafFrames.frameC()})
+            assertEquals(CentralFrames.Status.MOMENT, CentralFrames.status(f, false));
+        int[] classes = new int[8];
+        for (int m = 2; m <= 7; m++) classes[m] = HostedLeafFrames.images(m).size();
+        assertEquals(java.util.Arrays.toString(new int[] {0, 0, 1, 2, 6, 8, 7, 2}), java.util.Arrays.toString(classes));
+        assertTrue(HostedLeafFrames.imageOfHostedLeafFrame(frameWithout(7, "13", "42", "43", "45", "56", "66")));
+        assertTrue(HostedLeafFrames.imageOfHostedLeafFrame(frameWithout(7, "14", "25", "52", "63", "64", "65")));
+        // every image with at most six points is present already by an older rule, and no absent or oscillating class is an image
+        for (int m = 2; m <= 6; m++)
+            for (boolean[][] q : HostedLeafFrames.images(m)) {
+                CentralFrames.Status st = CentralFrames.status(q, false);
+                assertTrue(!st.absent() && st != CentralFrames.Status.OSCILLATING && st != CentralFrames.Status.ALMOST_ABSENT && st != CentralFrames.Status.OPEN, "m " + m + " " + st);
+            }
+        for (int m = 3; m <= 6; m++)
+            for (Map.Entry<Integer, CentralFrames.Status> en : CentralFrames.classify(m).entrySet())
+                if (en.getValue().absent() || en.getValue() == CentralFrames.Status.OSCILLATING)
+                    assertFalse(HostedLeafFrames.imageOfHostedLeafFrame(CentralFrames.frame(m, en.getKey())), "m " + m + " code " + en.getKey());
+    }
+
+    @Test
     void theTypesOfK5() {
         // Proposition 206, Theorems 207, 209, 211: K_5 (y1 with a loop, y2 with an arrow only to x) realises t, T_2, T_3, T_4
         boolean[][] k5 = {{true, true, true}, {true, true, false}, {true, false, false}};

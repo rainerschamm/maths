@@ -2,6 +2,8 @@
 
 *New in December 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. From the one-point extensions of the axiom frame 16241663 ([Proposition 177](177-frame-29951-has-no-axiom-extension.md), remarks). [Index and notation](README.md).*
 
+*In the classifier since 11 December 2026: rule `HostedLeafFrames.imageOfHostedLeafFrame` (status MOMENT, placed after the rule of Theorem 210), the images of $\mathcal F_A$ and $\mathcal F_C$; it settles exactly the two classes of the title, which until then were still counted as open.*
+
 **The frame.** $\mathcal F_A$ has the central point $x$ and the non-central points $s,c,b,l_1,l_2,w$. Every arrow is present except
 
 $$

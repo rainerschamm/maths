@@ -104,7 +104,7 @@ public final class IndependentSetFrames {
   }
 
   /** All divisions of the points with point 0 in block 0 (blocks numbered in order of their first point). */
-  private static void quotients(boolean[][] f, int[] block, int pos, int blocks, List<List<boolean[][]>> out) {
+  static void quotients(boolean[][] f, int[] block, int pos, int blocks, List<List<boolean[][]>> out) {
     int n = f.length;
     if (pos == n) {
       if (blocks < 2) return;

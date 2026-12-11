@@ -14,7 +14,7 @@ For a finite frame $\mathcal F$ with a central point, $\mathcal F$ is *absent* i
 | 3 | 104 | 92 | 12 | 0 | 0 |
 | 4 | 3,044 | 2,966 | 74 | 4 | 0 |
 | 5 | 291,968 | 291,290 | 648 | 30 | 0 |
-| 6 | 96,928,992 | 96,919,897 | 5,372 | 54 | 3,669 (3,414 open, 255 only absent at almost all sizes); closed, not complete |
+| 6 | 96,928,992 | 96,919,897 | 5,374 | 54 | 3,667 (3,412 open, 255 only absent at almost all sizes); closed, not complete |
 
 The classifier ([java/](java/), `CentralFrames`) assigns each class to the first theorem whose hypotheses it satisfies. So a class is "settled" only as far as that theorem is right, and as far as the program checks its hypotheses correctly.
 
