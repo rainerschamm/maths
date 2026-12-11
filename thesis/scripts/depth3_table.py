@@ -1,6 +1,6 @@
 # The table of logic.md, section 7: the status of the 65,761 normal forms of the 3-types with one variable that
 # finite frames with a central point realise (p = 1/2). Standard library only.
-#   never realised: Theorem 220 (never), Theorem 221 (covered), tau* (Theorem 215), and the two kernel types (their
+#   never realised: Theorem 220 (never), Theorem 221 (covered), tau* (Theorem 215), upsilon1 (Theorem 232), and the two kernel types (their
 #   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
@@ -28,6 +28,7 @@ def main():
     A, B, C = (0, frozenset({G0, G1, D1})), (1, frozenset({G0, G1})), (1, frozenset({G0}))
     BP, CP, A4 = (1, frozenset({G0, D1})), (0, frozenset({G0})), (0, frozenset({G0, G1, E0}))
     tau_star = normalise((1, frozenset({A, BP})))
+    upsilon1 = normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0})), (1, frozenset({G0}))})))
     own = {normalise((1, frozenset({A, B}))): 'T2', normalise((0, frozenset({A, B, C}))): 'T3',
            normalise((0, frozenset({A4, B, CP}))): 'T4',
            normalise((0, frozenset({(0, frozenset({G0, D1, E0})), (0, frozenset({G0}))}))): 'tau2 (Theorem 230)',
@@ -40,6 +41,7 @@ def main():
         if v in ('never', 'never-exp'): rows['never'] += 1; sub['never: Theorem 220'] += 1
         elif covered(t): rows['never'] += 1; sub['never: Theorem 221'] += 1
         elif t == tau_star: rows['never'] += 1; sub['never: tau* (Theorem 215)'] += 1
+        elif t == upsilon1: rows['never'] += 1; sub['never: upsilon1 (Theorem 232)'] += 1
         elif all(k2_forced(*sx) for sx in sigma_x_candidates(t)): rows['never'] += 1; sub['never: kernel types (Theorems 3, 225)'] += 1
         elif t in known: rows['not absent'] += 1; sub['not absent: known frames'] += 1
         elif t in res: rows['not absent'] += 1; sub['not absent: Theorems 223, 224'] += 1
@@ -50,7 +52,7 @@ def main():
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (5827, 34921, 25013)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (5828, 34921, 25012)
 
 if __name__ == '__main__':
     main()
