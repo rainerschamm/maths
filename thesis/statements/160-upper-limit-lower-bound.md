@@ -4,6 +4,8 @@
 
 [Theorem 93](093-mutual-pair-with-anchor.md) gives a lower bound $c_*>0$ for the upper limit, with a constant that is not computed. Its second moment is already sharp: $E[W^{2}]\le E[W]+(1+o(1))E[W]^{2}+o(1)E[W]$. What is lost is in step 1, which uses crude local limit bounds and a window of only $\sqrt q$ sizes for $T$. With the window widened to $A\sqrt q$ and step 1 done to the constant, the lower bound becomes $\lambda(a)/(1+\lambda(a))$, and at the best $a$ it is $\lambda^{*}/(1+\lambda^{*})$, close to the upper bound $\lambda^{*}$ of [Theorem 159](159-upper-limit-below-one.md). The proof below is self-contained: the configurations, both moments and the passage to a partition are written out, and only [Lemma 38](038-set-equations.md), [Lemma 80](080-coinciding-arrows-mutual-pair.md) and standard probability are used.
 
+*Added 11 December 2026:* as a result this corollary is superseded by [Theorem 161](161-poisson-limit.md), which gives the exact upper limit $1-e^{-\lambda^{*}}=0.0860$ and the lower bound $1-e^{-\lambda(a)}$ at the sizes $n_q$. The corollary is still a step: its window, step 1 and the second moment for the wider window are used in the proof of Theorem 161 and in [Corollary 166](166-oscillating-frames-with-complete-points.md).
+
 ## Statement
 
 Notation of Theorem 159: $p_\mu(k)=e^{-\mu}\mu^{k}/k!$, $\varphi$ and $\Phi$ the standard normal density and distribution function, $\lambda(a)=\varphi(a)^{2}\Phi(a)$, $\lambda^{*}=\max_a\lambda(a)=0.08989$ at $a^{*}=0.3067$.

@@ -20,7 +20,7 @@
 ## Remarks and checks
 
 - **For frame 215** this is the family of type E, and the statement is part of [Theorem 52](052-type-e.md), where the same division into blocks is used. For the other frames it is new.
-- **For other values of $p$** the frames 221 and 215 with complete points oscillate or are absent exactly as the frames themselves, by the two remarks before Lemma 81.
+- **For other values of $p$** the frames 221 and 215 with complete points oscillate or are absent exactly as the frames themselves, by [Lemma 9](009-transfer-down.md) (noted before Lemma 81) and the remark "Oscillating frames" after it.
 - **In the classifier.** `CentralFrames.withoutCompletePoints` removes the complete points of a frame, and the rules for the frames above are applied to what is left. For frames with at most five points this changes nothing: the only present frame that is one of the above with a complete point added is 30207, which is frame 215 with one.
 - **What this does not give.** A six-point frame that contains one of these frames without the further point being complete is not covered. The families of [Theorem 83](083-anchor-families.md) are of that more general kind.
 

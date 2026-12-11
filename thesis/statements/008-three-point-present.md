@@ -96,7 +96,7 @@ $$
 
 ## Remarks and checks
 
-**What the result gives.** By Lemma 3.26, a frame of diameter 2 (which almost every finite frame is) fails to validate $\chi_{\mathcal F}$ exactly when $\mathcal F$ is a p-morphic image of it. So for these five frames $\chi_{\mathcal F}$ is almost surely not valid. They contribute no new elements of $ML^{as}$. What the theorem adds is that the classification of the sixteen 3-point frames with a central point is now complete:
+**What the result gives.** By Lemma 3.26, a 2-step complete frame (which almost every finite frame is; the thesis's "diameter 2" is too weak, see [logic.md](../logic.md), section 0) fails to validate $\chi_{\mathcal F}$ exactly when $\mathcal F$ is a p-morphic image of it. So for these five frames $\chi_{\mathcal F}$ is almost surely not valid. They contribute no new elements of $ML^{as}$. What the theorem adds is that the classification of the sixteen 3-point frames with a central point is now complete:
 
 | Patterns | $\mathcal F$-partition | $\chi_{\mathcal F}$ | Proof |
 |---|---|---|---|
@@ -106,6 +106,8 @@ $$
 | 5, 10, 11, 13, 15 | almost surely present | almost surely not valid | this theorem |
 
 This matches the experimental split in the Appendix: these five are exactly the patterns whose expected number of partitions does not tend to $0$ and that do not map onto $F_2$ (see the remarks to [Theorem 3](003-frames-with-kernel.md)).
+
+(*Added 11 December 2026:* the anchor construction, [Lemma 10](010-anchor-construction.md), generalises this construction to frames of any size; at three points it gives exactly these five present frames and none of the others.)
 
 **Why a single point works.** In patterns 10 and 11 the only forbidden arrows end in $y_1$. Making $P_1$ a single point turns "no forbidden arrows" from a condition on many arrows, which is unlikely, into a definition. In the other eleven frames this fails: for example, every frame that maps onto $F_2$ forces the preimage of $y$ to be a kernel, and a kernel needs about $\log_{1/q} n$ points, so it cannot be chosen as one point.
 

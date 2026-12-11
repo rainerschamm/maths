@@ -1,6 +1,6 @@
 # Theorem 221: Three blocks that must each be large; 1,984 more 3-types that random frames do not realise
 
-*New in December 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. A first moment at the scale $(\log n)^2$, for 3-types with one variable; complements [Theorem 220](220-a-general-first-moment-criterion.md). [Index and notation](README.md).*
+*New in December 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. A first moment at the scale $(\log n)^2$, for 3-types with one variable; complements [Theorem 220](220-a-general-first-moment-criterion.md). *Added 11 December 2026:* subsumed by [Theorem 236](236-three-large-blocks-for-colour-0.md), whose 8,192 normal forms include all 2,048 of this theorem (same proof, one more point in the lemma), and extended to every $p$ by [Theorem 237](237-conjecture-4-5-fails-for-every-p.md)(a); kept as the step that came first. [Index and notation](README.md).*
 
 Let $p=\frac12$; $\mathcal G_n$ has $n$ points and each of the $n^2$ arrows independently with probability $\frac12$. $L=\log_2n$. Types are as in [Proposition 219](219-the-three-types-with-one-variable.md): 1-types $(c,K)$, 2-types $(c,S)$, 3-types $(c,T)$; $g_0=(0,\{0,1\})$, $g_1=(1,\{0,1\})$, $d_1=(1,\{0\})$, $e_0=(0,\{0\})$; $t(\sigma)$ is the 1-type of a 2-type $\sigma$. For a 1-type $u\in\{g_1,d_1,e_0\}$ put $S^-_u=\{g_0,g_1,d_1,e_0\}\setminus\{u\}$.
 

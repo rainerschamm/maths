@@ -10,6 +10,8 @@
 | 4 | 104 | 71 | **18** |
 | 5 | 3044 | 2705 | 361 |
 
+(*Added 11 December 2026:* with the subset form, [Theorem 50](050-sparse-subset.md), the classifier's status SPARSE covers 370 five-point classes, the figure in [five-point-frames.md](../five-point-frames.md).)
+
 **The 18 four-point frames** are exactly the "fast decayers" of `four-point-frames.md`, found there numerically:
 
 20, 21, 28, 29, 73, 82, 83, 89, 98, 99, 105, 113, 115, 121, 211, 214, 285, 309.

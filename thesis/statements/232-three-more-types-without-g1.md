@@ -114,7 +114,7 @@ Altogether $p_n(\upsilon_1)=O(\log n/n)+o(1/n)=O(\log n/n)$, of the order of the
 - **$\upsilon_2$ and $\upsilon_3$.**
   - $\upsilon_3$ frees the successors of $r$ in $D$, which removes the cost $2^{-k}$ but keeps the witness $y_C$. Its first moment behaves like that of $\tau_2$: the largest value over a period is $2^{-2.35}$ near $2^{40}$ and $2^{-2.19}$ near $2^{640}$.
   - $\upsilon_2$ frees the successors of $r$ in $E$. Its first moment grows like $k$ in the window: the largest value over a period is $2^{2.7}$ near $2^{40}$ and $2^{7.1}$ near $2^{640}$. That is the regime of $T_2$ (Theorems 209 and 213).
-  - Presumably $\upsilon_3$ behaves like $\tau_2$ (Theorems 229 and 230), and $\upsilon_2$ like $T_2$, realised with probability tending to 1 along a sequence of sizes. [Theorem 235](235-the-last-three-types-without-g1-are-realised.md) shows both realisation statements (probability at least $0.0143$ for $\upsilon_3$ and tending to 1 for $\upsilon_2$ along $\lceil2k2^k\rceil$); frames are still missing.
+  - Presumably $\upsilon_3$ behaves like $\tau_2$ (Theorems 229 and 230), and $\upsilon_2$ like $T_2$, realised with probability tending to 1 along a sequence of sizes. [Theorem 235](235-the-last-three-types-without-g1-are-realised.md) shows both realisation statements (probability at least $0.0143$ for $\upsilon_3$ and tending to 1 for $\upsilon_2$ along $\lceil2k2^k\rceil$); frames are still missing. (*Added 11 December 2026:* frames that are not absent: [Theorem 238](238-frames-for-the-last-three-types-without-g1.md).)
 - **The other three types without $g_1$**:
   - $(0,\{A,(0,\{g_0\}),(1,\{g_0,e_0\})\})$;
   - $(0,\{A,(1,\{g_0,e_0\}),(1,\{g_0\})\})$;

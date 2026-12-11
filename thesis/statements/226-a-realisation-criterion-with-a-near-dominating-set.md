@@ -178,7 +178,7 @@ So the clusters are an $\mathcal F'_{\Sigma,\theta}$-partition with probability 
 
 - **What the criterion covers.** [`scripts/thm226_check.py`](../scripts/thm226_check.py) searches, for each normal form, for a scheme with $s\in\{0,1,2,3,4,6,8\}$ and at most ten witnesses, adding a witness for every 2-type of $T$ that is not yet produced.
   - It finds schemes for **32,816** of the 65,761 normal forms.
-  - 20,919 of them are neither covered by Theorem 223 nor realised by a frame in [depth-three-known-types.txt](../depth-three-known-types.txt). Apart from $T_4$, which was already settled, these 20,918 move from unclassified to realised by a frame that is not absent. The table of [logic.md](../logic.md), section 7, now reads 5,827 never realised, 33,762 realised by frames that are not absent, and 26,172 unclassified.
+  - 20,919 of them are neither covered by Theorem 223 nor realised by a frame in [depth-three-known-types.txt](../depth-three-known-types.txt). Apart from $T_4$, which was already settled, these 20,918 move from unclassified to realised by a frame that is not absent. The table of [logic.md](../logic.md), section 7, then read 5,827 never realised, 33,762 realised by frames that are not absent, and 26,172 unclassified (the current counts are there).
   - All 32,816 are open for Theorem 220 (48 of them outside its scope). None is never realised by Theorems 220, 221 or 215, none is a kernel type, and $\tau^*$ and $T_2$ are not among them, which is a consistency check. ($T_2$ would contradict [Theorem 209](209-a-critical-type.md): realisation at all sizes against non-realisation at almost all sizes.)
   - $T_4$ is among them, in agreement with [Theorem 211](211-the-types-of-the-central-point.md).
   - Almost all schemes use $|D|=1$.

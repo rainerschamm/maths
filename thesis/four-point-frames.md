@@ -156,7 +156,7 @@ After the absence results three frames were open: 215, 221 and 319, the ones wit
 | 5 | 19 | 10 |
 
 - For the frames already known to be present, the theorems give a second construction, with seeds of about $L$ points where the anchor construction uses single points.
-- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to 5 open, after finding 4 that are oscillating.
+- The ten new 5-point frames have the codes 30651, 30655, 30703, 49135 ([Theorem 39](statements/039-in-seeds.md)), 36863, 40959 ([Theorem 41](statements/041-out-seed.md)), 30587, 30685, 48637 ([Theorem 42](statements/042-forests.md)) and 48623 ([Theorem 44](statements/044-precise-link.md)). After this, 79 of the 3044 five-point classes were open; [five-point-frames.md](five-point-frames.md) brings this down to none open, with 4 oscillating.
 - No frame with at most 5 points satisfies one of the four theorems and also the hypotheses of one of the absence results (kernel, sparse, merged, critical cycle), and none is classified absent by transfer. This is a unit test.
 
 **Frame 215.** Frame 215 has no host and only three missing arrows, so none of the theorems above applies.
@@ -185,7 +185,7 @@ So frame 215 is **present**, but in a way no other frame so far is. At $n=1000$ 
 | expected number of reduced configurations | $\to\infty$ slowly, below $1$ up to $n\approx2^{18}$ | $\approx n^{1.9}$ | super-polynomial |
 | is there a regime where a fixed candidate works with probability near $1$? | no | yes | yes |
 | seen in simulation | rarely | from $n\approx100$ always | from $n\approx48$ always |
-| proof of presence | second moment ([Theorem 45](statements/045-frame-215-present.md), $p=\tfrac12$) | **[Theorem 32](statements/032-frame-221-present.md)** ($p<1-1/e$) | **[Theorem 36](statements/036-frame-319-present.md)** |
+| proof of presence | second moment ([Theorem 45](statements/045-frame-215-present.md), $p=\tfrac12$) | **[Theorem 32](statements/032-frame-221-present.md)** ($p<1-1/e$; $p<0.9313$ by [Theorem 55](statements/055-frame-221-every-p.md)) | **[Theorem 36](statements/036-frame-319-present.md)** |
 
 So all three are present, and frame 215 is the extreme case. The last row of the table is the real difference. For 221 and 319 one can choose the sizes so that everything forced by the first cluster is typical, and then existence follows from a simple count. For frame 215 this is impossible: its cluster $P_2$ must receive an arrow from every point, which needs about $L$ points, and at the same time miss at least $L$ points, which needs fewer than $L-\log_{1/q}L$. Any partition has to pay for this with an event whose probability is a negative power of $n$, and that is why its second moment is genuinely harder ([Theorem 45](statements/045-frame-215-present.md)).
 

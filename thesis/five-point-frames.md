@@ -132,7 +132,7 @@ So $E_n\approx0.1/(\log_2n)^{2}$ at its largest; [Theorem 75](statements/075-iso
 
 The configuration is the same in all four: a point $s$ without a loop gives an independent set $S$; its class $Z(S)\setminus S$ consists of a cluster $C$ that receives an arrow from every point, and of one further point $v$ that is cut off from $C$ and has a host. The four frames differ in the loop at $v$ and in the arrows from $S$ to $v$.
 
-Until Theorem 73 these frames had the label *almost absent*. The step from Theorem 71 to Theorem 73 is the largest claim in this work and the one most in need of a second reader.
+Until Theorem 73 these frames had the label *almost absent*. The step from Theorem 71 to Theorem 73 is the largest claim of the five-point classification and the one most in need of a second reader.
 
 ## Frame 30191: a cluster that has to be chosen
 

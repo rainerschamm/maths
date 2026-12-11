@@ -54,7 +54,7 @@ $T''(\Sigma)$ is the union of:
 
 The same holds for the type with the colours exchanged.
 
-*The smallest open type.* For $\tau_1=(0,\{(0,\{g_0,g_1,d_1,e_0\}),(0,\{g_0,g_1,d_1\})\})$ take $r_S=0$, $x_r=1$, $z=0$ and no witnesses. Then $r$ is designated, $e=1$, $N_2=0$ and $\lambda=\frac12$; the bulk 2-types are exactly $T$, and the small 2-types $(0,\{g_0,g_1\})$ and $(0,\{g_0,g_1,e_0\})$ are not in $T$. (K2) is $1+\ln\theta-\theta/2>0$ with $\theta>2$, that is $2<\theta<5.36$. This is the configuration of Theorem 222 with the valuation true on $S$ and on the points that $S$ does not hit and $r$ does not see.
+*The smallest type then open* (after Theorems 220 to 226; the smallest open type of [Theorem 222](222-the-smallest-open-type-is-realised.md), $t_0$, was settled there). For $\tau_1=(0,\{(0,\{g_0,g_1,d_1,e_0\}),(0,\{g_0,g_1,d_1\})\})$ take $r_S=0$, $x_r=1$, $z=0$ and no witnesses. Then $r$ is designated, $e=1$, $N_2=0$ and $\lambda=\frac12$; the bulk 2-types are exactly $T$, and the small 2-types $(0,\{g_0,g_1\})$ and $(0,\{g_0,g_1,e_0\})$ are not in $T$. (K2) is $1+\ln\theta-\theta/2>0$ with $\theta>2$, that is $2<\theta<5.36$. This is the configuration of Theorem 222 with the valuation true on $S$ and on the points that $S$ does not hit and $r$ does not see.
 
 ## The configuration
 
@@ -149,7 +149,7 @@ The classes $W_A$ have $\Theta(k)$ points, like the classes $N_A$, and the bulk 
   - It finds schemes for **12,849** of the 65,761 normal forms, 9,964 of them with a window of ratio more than 2.
   - All 12,849 are open for Theorem 220. None is never realised by Theorems 220, 221 or 215, none is critical or a kernel type, and $\tau^*$ and $T_2$ are not among them.
   - **1,156** of them are covered neither by the frames in [depth-three-known-types.txt](../depth-three-known-types.txt) nor by Theorems 223 and 226. $\tau_1$ is one of them.
-  - The table of [logic.md](../logic.md), section 7, now reads 5,827 never realised, 34,918 realised by frames that are not absent, and 25,016 unclassified.
+  - The table of [logic.md](../logic.md), section 7, then read 5,827 never realised, 34,918 realised by frames that are not absent, and 25,016 unclassified (the current counts are there).
 - **Why it works.** In Theorem 223 a point of type $e_0$ is a point that misses $S$, $G$ and the special points of colour 1. There are about $\theta m_ek$ of them, and the bulk sees them unless that number is below $\log n$. Here the points that $S$ does not hit are coloured 1, and they are more than $\log n$, so everyone sees them, and no point outside $Z$ has the type $e_0$. The type $e_0$ comes only from designated special points, and the set $W$ is defined so that it avoids their successors. So a designated point costs only its one block of arrows into $S$, and its successors see $e_0$ through it.
 - **A heuristic first counted 4,157 new types**, with a looser model of the witnesses; the exact criterion gives 1,156.
 - **Other $p$.** Not worked out.

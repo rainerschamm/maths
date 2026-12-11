@@ -34,7 +34,7 @@ $$e^{\tau_2''}_{k,m}=\binom nk\,k(n-k)\,2^{-k^2-k-1}\,2^{-m}\Big(\frac{1+2^{-m}}
 
 **Corollary (frames).** Let $\mathcal F$ be a finite frame with a central point on which some point has the type $\tau$ under some valuation. Then the probability that $\mathcal G_n$ has an $\mathcal F$-partition is at most $p_n(\tau)$. So it tends to 0 along $n_k$ and along every sequence of sizes outside $W$, and $\mathcal F$ is not present. (A partition is an onto p-morphism, and p-morphisms preserve types.) None of the three types is in `thesis/depth-three-known-types.txt`, so no frame listed there as not absent realises one, as must be.
 
-What is not shown: whether $p_n(\tau)\to0$ also inside $W$. There $S^\tau$ is of order 1 (see the remarks), so the answer needs a second moment at the precision of a Poisson limit. If $\limsup p_n(\tau)>0$, then $\neg\hat\tau$ has no limiting probability and lies in $ML^d\setminus ML^{as}$. If $p_n(\tau)\to0$, then $\neg\hat\tau\in ML^{as}\setminus L$.
+What is not shown: whether $p_n(\tau)\to0$ also inside $W$. There $S^\tau$ is of order 1 (see the remarks), so the answer needs a second moment at the precision of a Poisson limit. If $\limsup p_n(\tau)>0$, then $\neg\hat\tau$ has no limiting probability and lies in $ML^d\setminus ML^{as}$. If $p_n(\tau)\to0$, then $\neg\hat\tau\in ML^{as}\setminus L$. (*Added 11 December 2026:* answered by Theorems [229](229-the-bounded-type-is-realised-with-positive-probability.md) and [231](231-the-siblings-of-the-bounded-type.md): for all three types $\liminf_kp_{n^*_k}(\tau)\ge0.0725$, so $\neg\hat\tau\in ML^d\setminus ML^{as}$; frames that are not absent: Theorems [230](230-frames-that-realise-the-bounded-type.md) and 231.)
 
 ## Proof of (a)
 

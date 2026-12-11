@@ -126,7 +126,7 @@ So kernels almost surely do not exist in a random frame. This differs from rando
 | $y_1\mapsto x,\ y_2\mapsto y$ | $y_1\to y_2$ present and $y_2$ has no loop | 2 ($K_4$), 3, 6 ($K_6$), 7 |
 | $y_1\mapsto y,\ y_2\mapsto x$ | $y_2\to y_1$ present and $y_1$ has no loop | 4, 6 ($K_6$), 12, 14 |
 
-So by Theorem 3.34, $\chi_{F_2}\models\chi_{\mathcal{F}}$ for patterns 0, 2, 3, 4, 6, 7, 12 and 14. If $\chi_{F_2}$ is almost surely valid, then:
+So by Theorem 3.34, $\chi_{F_2}\models\chi_{\mathcal{F}}$ for patterns 0, 2, 3, 4, 6, 7, 12 and 14. If $\chi_{F_2}$ is almost surely valid, then: (*Added 11 December 2026:* it is, by [Theorem 3](003-frames-with-kernel.md) and [Corollary 4](004-kernel-axioms.md), so these consequences hold.)
 
 - $\chi_{K_3}$, $\chi_{K_4}$ and $\chi_{K_6}$ are all redundant: they follow from the single formula $\chi_{F_2}$.
 - Patterns 3, 7, 12 and 14 also give almost surely valid formulae, although their expected number of partitions *grows* (pattern 7 is about $2\times10^{13}$ at $n=50$). There is no contradiction: a partition of these types almost never exists, but in the rare frames where one does, there are astronomically many. The first-moment method applied to the 3-point frame itself cannot see this.

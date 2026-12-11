@@ -62,7 +62,7 @@ It remains to note that the requirements include all the arrows that must be pre
 ## Remarks and checks
 
 - **Without an anchor** the same construction works (take all pools to be the whole set of points), but that case is contained in [Theorem 42](042-forests.md).
-- **One class point per seed.** Then the frame without $y$ is also an out-forest in which every tree has one edge, and the statement is part of [Theorem 85](085-out-forests.md) and of [Theorem 58](058-anchored-out-seed.md). What is new is several class points for one seed.
+- **One class point per seed.** Then the frame without $y$ is also an out-forest in which every tree has one edge, and the statement is part of [Theorem 85](085-out-forests.md) (and of [Theorem 58](058-anchored-out-seed.md) when there is a single seed). What is new is several class points for one seed.
 - **Seeds without loops are excluded**, and not for convenience. An independent set cannot be chosen thin by Lemma 84 (a subset of $KL$ points is independent with probability $q^{\rho^{2}}$), so its class is typical and lies on all sides of the anchor. A count shows that for the five-point in-seed frame 30655 with an anchor on top, the expected number of configurations with a single-point anchor has exponent at most $0$; see [six-point-frames.md](../six-point-frames.md).
 - **In the classifier.** `CentralFrames.anchoredInStar` checks the hypotheses. No frame with at most six points that is classified absent or oscillating satisfies them. At six points the theorem settles 61 open classes.
 - **Not simulated:** the constants are as large as in Theorem 85.
