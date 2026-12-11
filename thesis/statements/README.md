@@ -314,7 +314,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 224, 226 to 228. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 224, 226 to 229. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -338,3 +338,4 @@ A short path through the main results.
 | 226 | Theorem | [A realisation criterion with a near-dominating set: 32,816 types realised by random frames at all sizes and by frames that are not absent](226-a-realisation-criterion-with-a-near-dominating-set.md) | p = 1/2 | 1 |
 | 227 | Theorem | [Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest open type](227-colouring-the-points-that-the-independent-set-misses.md) | p = 1/2 | 2 |
 | 228 | Theorem | [Three 3-types whose first moment stays bounded: not realised outside a set of sizes of density 0, so their formulae are in $ML^d$](228-three-types-with-a-bounded-first-moment.md) | p = 1/2 | 1 |
+| 229 | Theorem | [Inside the window the type $\tau_2$ of Theorem 228 is realised with probability at least $0.0725$: $\neg\hat\tau_2\in ML^d\setminus ML^{as}$, and its probability of validity stays below $0.93$ along a sequence of sizes](229-the-bounded-type-is-realised-with-positive-probability.md) | p = 1/2 | 1 |
