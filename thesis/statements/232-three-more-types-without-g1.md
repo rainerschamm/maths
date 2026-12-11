@@ -120,7 +120,7 @@ Altogether $p_n(\upsilon_1)=O(\log n/n)+o(1/n)=O(\log n/n)$, of the order of the
   - $(0,\{A,(1,\{g_0,e_0\}),(1,\{g_0\})\})$;
   - $(0,\{A,(0,\{g_0,e_0\}),(0,\{g_0\}),(1,\{g_0,e_0\}),(1,\{g_0\})\})$.
 
-  In each the cost of order $2^{-k}$ on the successors of $r$ in $D$ disappears without a compensating witness. So the first moment is larger by a factor of order $2^k$, with exponent $2k\,g(\theta)+k\ln2$, which is positive for $\theta$ between about $0.77$ and $4.1$, a range wider than a factor 2. They are presumably realised at all sizes. That is not shown here.
+  In each the cost of order $2^{-k}$ on the successors of $r$ in $D$ disappears without a compensating witness. So the first moment is larger by a factor of order $2^k$, with exponent $2k\,g(\theta)+k\ln2$, which is positive for $\theta$ between about $0.77$ and $4.1$, a range wider than a factor 2. For the first two this is right: [Theorem 233](233-two-types-without-g1-realised-at-all-sizes.md) shows that they are realised with probability tending to 1 at all sizes. For the third it is misleading: there the first moment over $(D,r,y_C,y_B)$ is large only because, given $D$, $y_C$ and $y_B$, about $n/4$ points can serve as $r$; counted without $r$ it behaves like the first moment of $T_2$ (see the remarks of Theorem 233). An earlier version of this remark said that all three are presumably realised at all sizes.
 
 ## Check
 

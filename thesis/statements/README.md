@@ -314,7 +314,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 224, 226 to 232. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 224, 226 to 233. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -342,3 +342,4 @@ A short path through the main results.
 | 230 | Theorem | [Frames that realise $\tau_2$ and are not absent: 1,026 points, the bulk sorted by the classes it misses; $\tau_2$ is not a counterexample to the finite frame property](230-frames-that-realise-the-bounded-type.md) | p = 1/2 | 1 |
 | 231 | Theorem | [The two siblings of $\tau_2$: realised with probability at least $0.0725$ inside the window, and by frames that are not absent (a second level of sorting)](231-the-siblings-of-the-bounded-type.md) | p = 1/2 | 1 |
 | 232 | Theorem | [Three more types without $g_1$: $\upsilon_1$ is never realised (a new axiom of $ML^{as}$ outside $L$), $\upsilon_2,\upsilon_3$ are not realised at almost all sizes](232-three-more-types-without-g1.md) | p = 1/2 | 1 |
+| 233 | Theorem | [Two more types without $g_1$, $\psi_1$ and $\psi_2$, are realised by random frames with probability tending to 1 at all sizes (a second moment with an exponentially large first moment); frames that are not absent are still missing](233-two-types-without-g1-realised-at-all-sizes.md) | p = 1/2 | 1 |
