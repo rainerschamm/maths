@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 114</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A seed without a loop, its class, and one absent arrow among the other …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M59.0,185.7 Q164.5,185.7 270.0,185.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,181.7 L168.5,189.7 M160.5,189.7 L168.5,181.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M104.0,274.0 Q198.6,254.2 271.1,190.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M189.1,239.1 L197.1,247.1 M189.1,247.1 L197.1,239.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M225.0,278.0 Q165.5,278.0 106.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,274.0 L169.5,282.0 M161.5,282.0 L169.5,274.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M238.0,269.9 Q267.9,237.8 275.5,194.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M258.3,231.1 L266.3,239.1 M258.3,239.1 L266.3,231.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M272.0,189.7 Q177.4,209.5 104.9,273.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M178.9,216.6 L186.9,224.6 M178.9,224.6 L186.9,216.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M276.0,193.8 Q246.1,225.9 238.5,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M247.7,224.6 L255.7,232.6 M247.7,232.6 L255.7,224.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.7,182.1 Q223.0,161.0 174.2,140.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M219.0,157.0 L227.0,165.0 M219.0,165.0 L227.0,157.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M161.0,130.0 C148.0,108.0 182.0,108.0 169.0,130.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">f=y₁</text>
+<circle cx="96.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">b=y₂</text>
+<circle cx="234.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">a=y₃</text>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c=y₄</text>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 16045815; a → b absent</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 16045815: the frames of Theorem 112 with</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">one absent arrow a → b among the third points.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="370.0" cy="118.0" rx="35.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="480.0" cy="118.0" rx="40.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="480.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<text x="480.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">0.1L</text>
+<ellipse cx="440.0" cy="233.0" rx="55.0" ry="27.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="440.0" y="233.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(b)</text>
+<text x="440.0" y="249.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">n·2^(−ρ) ≈ L</text>
+<ellipse cx="650.0" cy="233.0" rx="60.0" ry="30.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="650.0" y="233.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(a) ⊆ Πₐ</text>
+<text x="650.0" y="249.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">misses of P(b)</text>
+<path d="M440.0,118.0 Q423.5,118.0 407.0,118.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M419.5,114.0 L427.5,122.0 M419.5,122.0 L427.5,114.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M590.0,233.0 Q543.5,233.0 497.0,233.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M539.5,229.0 L547.5,237.0 M539.5,237.0 L547.5,229.0" stroke="#C0392B" stroke-width="2"/>
+<text x="640.0" y="158.0" font-size="11" text-anchor="middle" fill="#0072B2" font-weight="normal" font-style="normal">pool Πₐ: share ≥ n^(−0.2)</text>
+<rect x="330.0" y="294.0" width="393.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Lemma 113: misses of P(b) all inside the thin pool</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">P(a) must be exactly the points (outside C) that send no arrow into</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">P(b), and they must lie in the thin pool of a; Lemma 113 finds such a</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">P(b) by a second moment.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule seedClass (with Theorem 112), 20 six-point classes for both; Theorem 165</text>
+</svg>

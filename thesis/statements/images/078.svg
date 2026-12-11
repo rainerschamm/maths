@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 78</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Coinciding absent arrows of two chain configurations</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">a configuration ω</text>
+<ellipse cx="70.0" cy="128.0" rx="35.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="70.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="170.0" cy="128.0" rx="35.0" ry="22.5" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="170.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="120.0" cy="223.0" rx="35.0" ry="22.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="120.0" y="228.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P</text>
+<ellipse cx="240.0" cy="223.0" rx="35.0" ry="22.5" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="240.0" y="228.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q</text>
+<ellipse cx="265.0" cy="128.0" rx="30.0" ry="22.5" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="265.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<path d="M66.0,103.5 C54.0,83.5 86.0,83.5 74.0,103.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M135.0,128.0 Q121.0,128.0 107.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M117.0,124.0 L125.0,132.0 M117.0,132.0 L125.0,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M158.8,149.3 Q145.5,174.6 132.1,199.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M141.5,170.6 L149.5,178.6 M141.5,178.6 L149.5,170.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M185.0,148.3 Q204.4,174.7 223.8,201.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M200.4,170.7 L208.4,178.7 M200.4,178.7 L208.4,170.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M144.5,206.9 Q192.6,175.4 240.7,143.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M188.6,171.4 L196.6,179.4 M188.6,179.4 L196.6,171.4" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The forbidden pairs of a configuration of</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">frame 30191: C→S, C→P, C→Q, P→D, S→S.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="340.0" y="103.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">second configuration ω′ = (S′, C′, P′, Q′, D′); cells x_XY′ = |X ∩ Y′|</text>
+<text x="340.0" y="128.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ = Σ x_XX′ · x_YY′ over pairs of forbidden pairs</text>
+<text x="340.0" y="158.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">i = |S ∩ S′| enters only through S→S and the pairs into S</text>
+<text x="340.0" y="180.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">other sources: C∩C′, C∩P′, C∩S′, P∩C′, … with weights 0.28 to 0.38</text>
+<text x="340.0" y="202.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">their targets together have at most 2.41 M (or M) points</text>
+<rect x="342.0" y="250.0" width="216.1" height="25.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="350.0" y="268.0" font-size="15" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ ≤ i² + i·a + 0.92·M·a</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Every coinciding forbidden arrow runs from one cell to another;</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">grouping them by their source cell gives a bound linear in the overlap</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">a with slope below M ≈ L.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 77; model for Lemma 80; overlap bound in Theorems 104, 179, 180</text>
+</svg>

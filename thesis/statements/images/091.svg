@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 91</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A chain with a hosted point, at the margin of the criterion</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<path d="M59.0,270.9 Q107.0,270.9 155.0,270.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M103.0,266.9 L111.0,274.9 M103.0,274.9 L111.0,266.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M174.0,143.1 Q222.0,143.1 270.0,143.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M218.0,139.1 L226.0,147.1 M218.0,147.1 L226.0,139.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M165.0,152.1 Q165.0,206.5 165.0,260.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.0,202.5 L169.0,210.5 M161.0,210.5 L169.0,202.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M156.0,143.1 Q108.0,143.1 60.0,143.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M104.0,139.1 L112.0,147.1 M104.0,147.1 L112.0,139.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M56.0,149.8 Q107.2,206.6 158.3,263.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M103.2,202.6 L111.2,210.6 M103.2,210.6 L111.2,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M46.0,137.1 C33.0,115.1 67.0,115.1 54.0,137.1" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">h</text>
+<circle cx="280.0" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="161.1" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">b</text>
+<circle cx="165.0" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c</text>
+<circle cx="165.0" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y</text>
+<circle cx="50.0" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 8361975: chain s, c, b; h hosts y</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 8361975: core s, c a capped leaf of s, b</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">a pendant of c; s and c have no arrow to y.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="380.0" cy="128.0" rx="40.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="380.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P_s</text>
+<text x="380.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">core</text>
+<ellipse cx="520.0" cy="128.0" rx="40.0" ry="22.5" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="520.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P_c</text>
+<text x="520.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">capped leaf</text>
+<ellipse cx="660.0" cy="128.0" rx="40.0" ry="22.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="660.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P_b</text>
+<text x="660.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">pendant</text>
+<circle cx="450.0" cy="238.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="450.0" y="227.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="462.0" y="254.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P_y</text>
+<path d="M376.0,103.5 C364.0,83.5 396.0,83.5 384.0,103.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M480.0,128.0 Q451.0,128.0 422.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M447.0,124.0 L455.0,132.0 M447.0,132.0 L455.0,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M560.0,128.0 Q589.0,128.0 618.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M585.0,124.0 L593.0,132.0 M585.0,132.0 L593.0,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M393.5,149.2 Q419.1,189.4 444.6,229.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M415.1,185.4 L423.1,193.4 M415.1,193.4 L423.1,185.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M506.5,149.2 Q480.9,189.4 455.4,229.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M476.9,185.4 L484.9,193.4 M476.9,193.4 L484.9,185.4" stroke="#C0392B" stroke-width="2"/>
+<text x="620.0" y="233.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">cost 2 = gain 2 of y;</text>
+<text x="620.0" y="251.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">|P_y| ≥ 2 gains &gt; 2.4</text>
+<rect x="332.0" y="287.0" width="310.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="303.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">|P_y| = 1:  P(partition) ≤ C / √(log n)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A tie in Theorem 90: the chain costs n² and the hosted point gains</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">exactly 2. Clusters of y with two or more points gain more; a single</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">point is bounded directly, with a factor L^(−1/2) to spare.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule TIE (chainTie, 16 six-point classes); template for the ties of 106, 109, 110, 111, 145, 159</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 215</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A 3-type that random frames do not realise: a second axiom at depth 3</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="61.5" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="119.0" y2="206.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="153.5" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="248.7" stroke="#ddd" stroke-width="1.2"/>
+<path d="M67.9,264.6 Q89.9,242.9 111.9,221.1" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M122.9,206.0 Q136.0,179.0 149.1,152.1" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M253.0,250.7 C240.0,228.7 274.0,228.7 261.0,250.7" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="61.5" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="61.5" cy="270.9" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="75.5" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">r</text>
+<circle cx="119.0" cy="214.1" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="133.0" y="232.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">p</text>
+<circle cx="153.5" cy="143.1" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="167.5" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">d</text>
+<circle cx="257.0" cy="256.7" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="274.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">l</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">F*: r → p → d, l → l (and x); τ* at r</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">F* has no kernel, and r has τ* = (1,{A, B′})</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">with p true at r, p, d, l: so ¬τ* is not in</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">ML^r ⊕ κ.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<circle cx="370.0" cy="113.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="370.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r</text>
+<ellipse cx="520.0" cy="113.0" rx="60.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="520.0" y="113.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P</text>
+<text x="520.0" y="129.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">colour 1, r → P</text>
+<ellipse cx="670.0" cy="113.0" rx="50.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="670.0" y="113.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="670.0" y="129.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">type d₁</text>
+<path d="M378.0,113.0 Q418.0,125.0 458.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M460.0,113.0 Q420.0,101.0 380.0,113.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M416.0,103.0 L424.0,111.0 M416.0,111.0 L424.0,103.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M620.0,113.0 Q601.0,113.0 582.0,113.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M597.0,109.0 L605.0,117.0 M597.0,117.0 L605.0,109.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M516.0,88.0 C504.0,68.0 536.0,68.0 524.0,88.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<line x1="370" y1="191.5" x2="690" y2="191.5" stroke="#888" stroke-width="1"/>
+<text x="366.0" y="195.5" font-size="10" text-anchor="end" fill="#888" font-weight="normal" font-style="normal">0</text>
+<line x1="370" y1="248" x2="690" y2="248" stroke="#222" stroke-width="1.2"/>
+<line x1="370" y1="188" x2="370" y2="248" stroke="#222" stroke-width="1.2"/>
+<path d="M370.0,248.0 L374.0,248.0 L378.0,247.1 L382.0,243.3 L386.0,239.8 L390.0,236.5 L394.0,233.6 L398.0,230.9 L402.0,228.3 L406.0,226.0 L410.0,223.8 L414.0,221.7 L418.0,219.8 L422.0,218.1 L426.0,216.4 L430.0,214.9 L434.0,213.4 L438.0,212.0 L442.0,210.7 L446.0,209.5 L450.0,208.4 L454.0,207.4 L458.0,206.4 L462.0,205.5 L466.0,204.6 L470.0,203.8 L474.0,203.0 L478.0,202.3 L482.0,201.6 L486.0,201.0 L490.0,200.4 L494.0,199.9 L498.0,199.4 L502.0,198.9 L506.0,198.5 L510.0,198.1 L514.0,197.7 L518.0,197.4 L522.0,197.1 L526.0,196.8 L530.0,196.6 L534.0,196.4 L538.0,196.2 L542.0,196.0 L546.0,195.9 L550.0,195.8 L554.0,195.7 L558.0,195.6 L562.0,195.5 L566.0,195.5 L570.0,195.5 L574.0,195.5 L578.0,195.5 L582.0,195.5 L586.0,195.6 L590.0,195.6 L594.0,195.7 L598.0,195.8 L602.0,195.9 L606.0,196.0 L610.0,196.2 L614.0,196.3 L618.0,196.5 L622.0,196.7 L626.0,196.9 L630.0,197.1 L634.0,197.3 L638.0,197.5 L642.0,197.8 L646.0,198.0 L650.0,198.3 L654.0,198.6 L658.0,198.9 L662.0,199.2 L666.0,199.5 L670.0,199.8 L674.0,200.1 L678.0,200.4 L682.0,200.8 L686.0,201.1 L690.0,201.5" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="572.3" y1="188" x2="572.3" y2="248" stroke="#888" stroke-dasharray="3,3"/>
+<text x="572.3" y="184.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">2/0.755</text>
+<text x="690.0" y="262.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">θ</text>
+<text x="366.0" y="170.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">g(θ) − ψ(θ) ≤ −0.11</text>
+<rect x="332.0" y="294.0" width="347.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(τ* realised) → 0  (large deviation of |W|)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(a) τ* forces D and the colour-1 successors P, independent and cut off</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">as shown. Where the first moment is not small, a Chernoff bound on |W|</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">adds the exponent −0.11s.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 216 (Conjecture 4.5 fails; τ* in ML^as ∖ L); τ* in the table; for the refutation superseded by</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">217 and 237, still the only proof for τ*</text>
+</svg>

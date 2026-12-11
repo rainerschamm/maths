@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 122</text>
+<text x="134.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Coinciding forbidden arrows of two triangle configurations</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the configuration</text>
+<ellipse cx="80.0" cy="128.0" rx="30.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="80.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">X</text>
+<ellipse cx="250.0" cy="128.0" rx="30.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="250.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Y</text>
+<ellipse cx="165.0" cy="233.0" rx="30.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">W</text>
+<ellipse cx="275.0" cy="253.0" rx="30.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="275.0" y="258.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T</text>
+<path d="M220.0,128.0 Q166.0,128.0 112.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M162.0,124.0 L170.0,132.0 M162.0,132.0 L170.0,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M150.8,215.4 Q123.1,181.3 95.5,147.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M119.1,177.3 L127.1,185.3 M119.1,185.3 L127.1,177.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M179.2,215.4 Q206.9,181.3 234.5,147.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M202.9,177.3 L210.9,185.3 M202.9,185.3 L210.9,177.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M246.1,247.7 Q221.0,243.2 195.9,238.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M217.0,239.2 L225.0,247.2 M217.0,247.2 L225.0,239.2" stroke="#C0392B" stroke-width="2"/>
+<text x="222.8" y="237.3" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">T → J</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Forbidden pairs Y→X, W→X, W→Y (a triangle, not</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">a cycle) and T→J, J one of X, Y, W.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="450.0" cy="153.0" rx="90.0" ry="45.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="450.0" y="158.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">ω</text>
+<ellipse cx="580.0" cy="153.0" rx="90.0" ry="45.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="580.0" y="158.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">ω′</text>
+<text x="340.0" y="233.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">one of x₀₀, x₁₁, x₂₂ ≤ ⅞M</text>
+<text x="340.0" y="255.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Ma − Λ = Σ cell·(M − row or column) ≥ 0</text>
+<rect x="330.0" y="284.0" width="257.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="300.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ ≤ ¾·M·a   or   Λ ≤ M·a − M²/16</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">If ω′ does not nearly repeat one of X, Y, W (some xᵢᵢ ≤ ⅞M), writing</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Ma − Λ cell by cell shows that the forbidden arrows of the two</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">configurations coincide too rarely.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorems 123, 137 and 138 (their far pairs)</text>
+</svg>

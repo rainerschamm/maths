@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 15</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The p-morphic images of a cycle frame</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="119.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="211.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="268.5" y2="199.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="211.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="119.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="61.5" y2="199.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M128.0,136.0 Q164.5,136.0 201.0,136.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M216.7,143.0 Q239.4,171.1 262.2,199.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M262.8,214.0 Q240.1,242.1 217.3,270.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M202.0,278.0 Q165.5,278.0 129.0,278.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M113.3,271.0 Q90.6,242.9 67.8,214.8" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M67.2,200.0 Q89.9,171.9 112.7,143.8" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="119.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="133.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="211.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="197.0" y="154.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="268.5" cy="207.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="254.5" y="225.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="211.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="197.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<circle cx="119.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="133.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₅</text>
+<circle cx="61.5" cy="207.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="75.5" y="225.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₆</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">C₆: a directed 6-cycle, no loops</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">C₆: its images are •, C₁, C₂, C₃, C₆ and K₂ (m</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">even).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<circle cx="360.0" cy="113.0" r="6" fill="#0072B2" stroke="#222" stroke-width="1.2"/>
+<text x="360.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="425.0" cy="113.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="425.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="490.0" cy="113.0" r="6" fill="#009E73" stroke="#222" stroke-width="1.2"/>
+<text x="490.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="555.0" cy="113.0" r="6" fill="#0072B2" stroke="#222" stroke-width="1.2"/>
+<text x="555.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<circle cx="620.0" cy="113.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="620.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₅</text>
+<circle cx="685.0" cy="113.0" r="6" fill="#009E73" stroke="#222" stroke-width="1.2"/>
+<text x="685.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y₆</text>
+<path d="M368.0,113.0 Q391.5,113.0 415.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M433.0,113.0 Q456.5,113.0 480.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M498.0,113.0 Q521.5,113.0 545.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M563.0,113.0 Q586.5,113.0 610.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M628.0,113.0 Q651.5,113.0 675.0,113.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="715.0" y="118.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">→y₁</text>
+<circle cx="460.0" cy="198.0" r="6" fill="#0072B2" stroke="#222" stroke-width="1.2"/>
+<text x="460.0" y="187.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">w₁</text>
+<circle cx="600.0" cy="198.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="600.0" y="187.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">w₂</text>
+<circle cx="530.0" cy="253.0" r="6" fill="#009E73" stroke="#222" stroke-width="1.2"/>
+<text x="530.0" y="242.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">w₃</text>
+<path d="M468.0,198.0 Q529.0,198.0 590.0,198.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M593.7,202.9 Q565.8,224.9 537.9,246.8" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M523.7,248.1 Q495.8,226.1 467.9,204.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="530.0" y="158.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">h(y_{i+1}) = σ(h(y_i))</text>
+<rect x="322.0" y="295.0" width="364.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="330.0" y="310.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">images: •, C_d for d | m, and K₂ only if m is even</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Each image point has exactly one successor σ(w) besides the centre, so</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">h runs around a cycle whose length d divides m; onto K₂ the two values</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">must alternate.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Corollary 16 (and 97 through it)</text>
+</svg>

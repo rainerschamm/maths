@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 186</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Determined schemes with one chosen cluster</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="153.5" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="176.5" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="73.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M46.0,144.2 C33.0,122.2 67.0,122.2 54.0,144.2" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M144.5,150.2 Q102.2,150.2 60.0,150.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M98.2,146.2 L106.2,154.2 M98.2,154.2 L106.2,146.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M248.0,150.2 Q205.8,150.2 163.5,150.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M201.8,146.2 L209.8,154.2 M201.8,154.2 L209.8,146.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M252.0,157.7 Q217.0,210.1 182.0,262.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M213.0,206.1 L221.0,214.1 M213.0,214.1 L221.0,206.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M258.7,159.0 Q268.4,210.1 278.1,261.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M264.4,206.1 L272.4,214.1 M264.4,214.1 L272.4,206.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M78.0,263.4 Q113.0,211.0 148.0,158.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M109.0,207.0 L117.0,215.0 M109.0,215.0 L117.0,207.0" stroke="#C0392B" stroke-width="2"/>
+<circle cx="50.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<circle cx="153.5" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="167.5" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c</text>
+<circle cx="257.0" cy="150.2" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="257.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">b</text>
+<circle cx="176.5" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="190.5" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">l₁</text>
+<circle cx="280.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="288.9" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">l₂</text>
+<circle cx="73.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">w</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 33817100271 (F_B of Theorem 179)</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Choice node (Z, c): chosen point b, remainder</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">w; l₁, l₂ a leaf group of b.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="390.0" cy="128.0" rx="35.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="390.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="600.0" cy="143.0" rx="110.0" ry="40.0" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="600.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal"></text>
+<text x="600.0" y="118.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">X = Z(C): ⌈ξL⌉ points</text>
+<ellipse cx="560.0" cy="158.0" rx="40.0" ry="17.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="560.0" y="163.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">c chosen</text>
+<text x="665.0" y="163.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">remainder</text>
+<path d="M492.1,135.3 Q459.4,133.0 426.7,130.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M455.4,129.0 L463.4,137.0 M455.4,137.0 L463.4,129.0" stroke="#C0392B" stroke-width="2"/>
+<text x="340.0" y="223.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(C1) Φ_det &gt; 0   (C2) H(ξ) + Φ_sub &gt; 0</text>
+<text x="340.0" y="243.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(C3) Φ_det + Φ_sub &gt; −ln 2</text>
+<rect x="332.0" y="282.0" width="317.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">W_S ≤ C(b, k_c);  overlap constant τ &lt; 1</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The seed determines X, and the chosen cluster is any k_c-subset of it,</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">as in Theorem 77; (C1)–(C3) say there are many seeds, many choices</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">each, and no seed carries too much.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule DeterminedSchemes.present: 28 more seven-point classes (100 with 184, 185); contains Theorem 77</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">and the class of Theorem 179</text>
+</svg>

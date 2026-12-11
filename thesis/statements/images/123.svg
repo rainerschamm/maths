@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 123</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A triangle of absent arrows with a hosted point (classes 20839933, …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M54.0,193.8 Q72.8,231.4 91.5,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M68.8,227.4 L76.8,235.4 M68.8,235.4 L76.8,227.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M99.9,269.9 Q130.3,207.4 160.6,145.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M126.3,203.4 L134.3,211.4 M126.3,211.4 L134.3,203.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M276.0,193.8 Q257.2,231.4 238.5,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M253.2,227.4 L261.2,235.4 M253.2,235.4 L261.2,227.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M168.9,144.1 Q199.3,206.6 229.6,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M195.3,202.6 L203.3,210.6 M195.3,210.6 L203.3,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M173.3,139.6 Q222.0,160.7 270.8,181.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M218.0,156.7 L226.0,164.7 M218.0,164.7 L226.0,156.7" stroke="#C0392B" stroke-width="2"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">v=y₁</text>
+<circle cx="96.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">t=y₂</text>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">a=y₃</text>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">b=y₄</text>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 20839933 (case A); all loops present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 20839933 (case A): the triangle 43, 53,</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">54, v → t, and t → c absent.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="380.0" cy="118.0" rx="32.0" ry="21.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="380.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">X</text>
+<text x="380.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ L</text>
+<ellipse cx="520.0" cy="118.0" rx="32.0" ry="21.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="520.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Y</text>
+<text x="520.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ L</text>
+<ellipse cx="450.0" cy="223.0" rx="32.0" ry="21.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="450.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">W</text>
+<text x="450.0" y="239.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ L</text>
+<ellipse cx="640.0" cy="223.0" rx="45.0" ry="23.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="640.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T</text>
+<text x="640.0" y="239.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">0.9L</text>
+<path d="M488.0,118.0 Q451.0,118.0 414.0,118.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M447.0,114.0 L455.0,122.0 M447.0,122.0 L455.0,114.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M437.2,203.8 Q415.6,171.3 393.9,138.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M411.6,167.3 L419.6,175.3 M411.6,175.3 L419.6,167.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M462.8,203.8 Q484.4,171.3 506.1,138.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M480.4,167.3 L488.4,175.3 M480.4,175.3 L488.4,167.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M595.0,223.0 Q539.5,223.0 484.0,223.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M535.5,219.0 L543.5,227.0 M535.5,227.0 L543.5,219.0" stroke="#C0392B" stroke-width="2"/>
+<text x="539.5" y="217.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">T → J</text>
+<rect x="330.0" y="294.0" width="385.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">far pairs: Lemma 122;  close pairs: costly arrows</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">No single set determines the others, and that is not needed: the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">triangle maps onto itself only by the identity, and for close</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">configurations the count of costly arrows suffices.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule trianglePendant, 3 six-point classes; Theorems 136, 138, 165</text>
+</svg>

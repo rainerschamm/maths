@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 2</text>
+<text x="110.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A sum of Poisson probabilities</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the sequence r_k</text>
+<rect x="125.0" y="118.0" width="80.0" height="120.0" rx="6" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="1.2"/>
+<text x="131.0" y="132.0" font-size="11" text-anchor="start" fill="#D55E00" font-weight="normal" font-style="normal">(q, 1/q)</text>
+<line x1="35.0" y1="208.0" x2="295.0" y2="208.0" stroke="#222" stroke-width="1.5"/>
+<circle cx="280.0" cy="208.0" r="6" fill="#888" stroke="#222" stroke-width="1.2"/>
+<text x="280.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r_k</text>
+<circle cx="220.0" cy="208.0" r="6" fill="#888" stroke="#222" stroke-width="1.2"/>
+<text x="220.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<circle cx="170.0" cy="208.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="170.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<circle cx="130.0" cy="208.0" r="6" fill="#D55E00" stroke="#222" stroke-width="1.2"/>
+<text x="130.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<circle cx="90.0" cy="208.0" r="6" fill="#888" stroke="#222" stroke-width="1.2"/>
+<text x="90.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<circle cx="55.0" cy="208.0" r="6" fill="#888" stroke="#222" stroke-width="1.2"/>
+<text x="55.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r_k+j</text>
+<text x="165.0" y="258.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">r_k = nqᵏ/k on a log scale</text>
+<text x="165.0" y="276.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">each step shrinks r_k by more than q</text>
+<rect x="42.0" y="297.0" width="219.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="50.0" y="313.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">r_{k+1}/r_k = q·k/(k+1) &lt; q</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">At most two values of k have r_k in (q, 1/q);</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">all others have φ(r_k) ≥ δ.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="360" y1="223" x2="700" y2="223" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="103" x2="360" y2="223" stroke="#222" stroke-width="1.2"/>
+<path d="M360.0,129.5 L364.2,132.3 L368.5,135.0 L372.8,137.7 L377.0,140.4 L381.2,143.1 L385.5,145.8 L389.8,148.5 L394.0,151.1 L398.2,153.7 L402.5,156.3 L406.8,158.9 L411.0,161.5 L415.2,164.0 L419.5,166.5 L423.8,169.0 L428.0,171.4 L432.2,173.8 L436.5,176.2 L440.8,178.6 L445.0,180.9 L449.2,183.2 L453.5,185.4 L457.8,187.6 L462.0,189.8 L466.2,191.9 L470.5,194.0 L474.8,196.0 L479.0,198.0 L483.2,199.9 L487.5,201.8 L491.8,203.6 L496.0,205.4 L500.2,207.1 L504.5,208.7 L508.8,210.3 L513.0,211.8 L517.2,213.2 L521.5,214.5 L525.8,215.8 L530.0,217.0 L534.2,218.0 L538.5,219.0 L542.8,219.9 L547.0,220.7 L551.2,221.4 L555.5,222.0 L559.8,222.4 L564.0,222.7 L568.2,222.9 L572.5,223.0 L576.8,222.9 L581.0,222.7 L585.2,222.3 L589.5,221.8 L593.8,221.0 L598.0,220.1 L602.2,219.0 L606.5,217.8 L610.8,216.3 L615.0,214.6 L619.2,212.6 L623.5,210.5 L627.8,208.1 L632.0,205.4 L636.2,202.4 L640.5,199.2 L644.8,195.7 L649.0,191.9 L653.2,187.7 L657.5,183.2 L661.8,178.3 L666.0,173.1 L670.2,167.5 L674.5,161.4 L678.8,155.0 L683.0,148.0 L687.2,140.6 L691.5,132.8 L695.8,124.4 L700.0,115.4" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="508.3" y1="103" x2="508.3" y2="223" stroke="#888" stroke-dasharray="3,3"/>
+<text x="508.3" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">q = ½</text>
+<line x1="572.2" y1="103" x2="572.2" y2="223" stroke="#888" stroke-dasharray="3,3"/>
+<text x="572.2" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">1</text>
+<line x1="636.1" y1="103" x2="636.1" y2="223" stroke="#888" stroke-dasharray="3,3"/>
+<text x="636.1" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">1/q</text>
+<text x="700.0" y="237.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">r  (log scale)</text>
+<text x="356.0" y="85.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">φ(r) = r − 1 − ln r</text>
+<rect x="332.0" y="252.0" width="249.7" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="268.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">π(k; rk) ≤ e^(−k·φ(r)) / √(2πk)</text>
+<rect x="332.0" y="295.0" width="391.8" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="310.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Σ_{k&gt;L/2} π(k; u_k) ≤ 2/√(πL) + e^(−δL/2)/(1 − e^(−δ))</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Stirling turns a Poisson probability into e^(−kφ(r))/√(2πk):</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">exponentially small unless r is within a factor q of 1, which the</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">shrinking ratios allow only twice.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorems 1, 6, 7, 23, 24, 27; template for the later "at most two k near the window" arguments (208</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">ff.)</text>
+</svg>

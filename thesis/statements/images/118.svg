@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 118</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A mutual pair, a third point, and points that differ only at the third …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M58.3,182.1 Q107.0,161.0 155.8,140.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M103.0,157.0 L111.0,165.0 M103.0,165.0 L111.0,157.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M105.0,278.0 Q164.5,294.6 224.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,282.3 L168.5,290.3 M160.5,290.3 L168.5,282.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M225.0,278.0 Q165.5,261.4 106.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,265.7 L169.5,273.7 M161.5,273.7 L169.5,265.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.7,182.1 Q228.9,147.2 174.2,140.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M221.9,150.1 L229.9,158.1 M221.9,158.1 L229.9,150.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M168.9,144.1 Q199.3,206.6 229.6,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M195.3,202.6 L203.3,210.6 M195.3,210.6 L203.3,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M173.3,139.6 Q216.1,174.5 270.8,181.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M215.1,163.6 L223.1,171.6 M215.1,171.6 L223.1,163.6" stroke="#C0392B" stroke-width="2"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">f=y₁ (Z)</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">r=y₂</text>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">q′=y₃</text>
+<circle cx="280.0" cy="185.7" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₄ (B)</text>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">t=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 20445039 (types Z, B), the class only</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">this theorem settles.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="370.0" cy="118.0" rx="32.0" ry="21.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">R</text>
+<ellipse cx="370.0" cy="233.0" rx="32.0" ry="21.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q</text>
+<ellipse cx="500.0" cy="178.0" rx="38.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="500.0" y="178.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T</text>
+<text x="500.0" y="194.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">0.4L</text>
+<ellipse cx="650.0" cy="138.0" rx="65.0" ry="30.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="650.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Z(T)</text>
+<text x="650.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ n^0.6 points</text>
+<ellipse cx="650.0" cy="243.0" rx="60.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="650.0" y="248.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">pools</text>
+<path d="M370.0,139.0 Q360.8,174.5 370.0,210.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M361.4,170.5 L369.4,178.5 M361.4,178.5 L369.4,170.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M370.0,212.0 Q379.2,176.5 370.0,141.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M370.6,172.5 L378.6,180.5 M370.6,180.5 L378.6,172.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M468.9,191.2 Q433.8,206.0 398.7,220.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M429.8,202.0 L437.8,210.0 M429.8,210.0 L437.8,202.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M593.7,153.0 Q565.2,160.6 536.7,168.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M561.2,156.6 L569.2,164.6 M561.2,164.6 L569.2,156.6" stroke="#C0392B" stroke-width="2"/>
+<rect x="330.0" y="294.0" width="393.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">second moment for (R, Q, T) only: E[W″] ≥ e^(0.3L)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">T needs only about 0.4L points: then Z(T) is huge and there is room in</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">it and next to it for further clusters, cut out of pools as in Theorem</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">112. Needs (M3).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule mutualPairTyped, 1 six-point class alone (20445039); contains Theorems 115, 117 and 79 type A;</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">Theorems 119, 131, 165</text>
+</svg>

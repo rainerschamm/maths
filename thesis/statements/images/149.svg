@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 149</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A seed, its class, three points that miss the class, and a source</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<path d="M168.9,144.1 Q199.3,206.6 229.6,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M195.3,202.6 L203.3,210.6 M195.3,210.6 L203.3,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.0,192.8 Q165.5,192.8 60.0,192.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,188.8 L169.5,196.8 M161.5,196.8 L169.5,188.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M238.3,270.1 Q256.8,235.8 275.2,201.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M252.8,231.8 L260.8,239.8 M252.8,239.8 L260.8,231.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M105.0,278.0 Q164.5,278.0 224.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,274.0 L168.5,282.0 M160.5,282.0 L168.5,274.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M54.3,200.7 Q72.8,235.0 91.2,269.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M68.8,231.0 L76.8,239.0 M68.8,239.0 L76.8,231.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M46.0,186.8 C33.0,164.8 67.0,164.8 54.0,186.8" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">h</text>
+<circle cx="280.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="210.8" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c</text>
+<circle cx="234.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">z</text>
+<circle cx="50.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="210.8" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 8254971; absent 13 25 32 43 54 55</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 15831 (s, c, y and the host h) with the</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">source z; z ↛ y here.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="380.0" cy="118.0" rx="35.0" ry="22.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="380.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="380.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">seed</text>
+<ellipse cx="380.0" cy="228.0" rx="35.0" ry="22.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="380.0" y="228.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<text x="380.0" y="244.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">class</text>
+<ellipse cx="520.0" cy="228.0" rx="45.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="520.0" y="228.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T = Z(C)</text>
+<text x="520.0" y="244.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">3 points</text>
+<ellipse cx="660.0" cy="148.0" rx="60.0" ry="30.0" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="660.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q</text>
+<text x="660.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">the whole pool</text>
+<path d="M376.0,94.0 C364.0,74.0 396.0,74.0 384.0,94.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M380.0,206.0 Q380.0,174.0 380.0,142.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M376.0,170.0 L384.0,178.0 M376.0,178.0 L384.0,170.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M475.0,228.0 Q446.0,228.0 417.0,228.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M442.0,224.0 L450.0,232.0 M442.0,232.0 L450.0,224.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M414.5,121.7 Q506.9,131.6 599.3,141.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M502.9,127.6 L510.9,135.6 M502.9,135.6 L510.9,127.6" stroke="#C0392B" stroke-width="2"/>
+<rect x="332.0" y="287.0" width="144.2" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="303.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[W] ≥ e^(0.17 L)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The seed determines the configuration, the source cluster being the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">whole pool. T has a fixed size of three: an absent arrow between y and</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">z shrinks the pool by 2^(−|T|), and a larger T would leave it empty.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule chainSourcePresent (5 six-point classes); Corollary 165</text>
+</svg>

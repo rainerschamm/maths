@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 129</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A seed without a loop whose class contains a second independent set</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M54.0,193.8 Q72.8,231.4 91.5,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M68.8,227.4 L76.8,235.4 M68.8,235.4 L76.8,227.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M104.0,274.0 Q187.6,232.1 271.1,190.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M183.6,228.1 L191.6,236.1 M183.6,236.1 L191.6,228.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M230.1,269.9 Q199.7,207.4 169.4,145.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M195.7,203.4 L203.7,211.4 M195.7,211.4 L203.7,203.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M276.0,179.7 C263.0,157.7 297.0,157.7 284.0,179.7" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M173.3,139.6 Q222.0,160.7 270.8,181.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M218.0,156.7 L226.0,164.7 M218.0,164.7 L226.0,156.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M161.0,130.0 C148.0,108.0 182.0,108.0 169.0,130.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">w₁=y₁</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">x=y₂</text>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">w₂=y₃</text>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">s=y₄</text>
+<circle cx="165.0" cy="136.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">t=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 8109821: x and t both miss the seed s,</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">and t has no loop.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="380.0" cy="178.0" rx="40.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="380.0" y="178.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="380.0" y="194.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">indep.</text>
+<rect x="520.0" y="98.0" width="200.0" height="180.0" rx="6" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="1.2"/>
+<text x="526.0" y="112.0" font-size="11" text-anchor="start" fill="#D55E00" font-weight="normal" font-style="normal">class Z(S)∖S = X ∪ T</text>
+<ellipse cx="620.0" cy="143.0" rx="45.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="620.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">X</text>
+<ellipse cx="620.0" cy="238.0" rx="55.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="620.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T</text>
+<text x="620.0" y="254.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">small, indep.</text>
+<path d="M576.9,149.3 Q498.9,160.7 420.9,172.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M494.9,156.7 L502.9,164.7 M494.9,164.7 L502.9,156.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M573.4,226.3 Q496.2,207.1 419.1,187.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M492.2,203.1 L500.2,211.1 M492.2,211.1 L500.2,203.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M376.0,151.0 C364.0,131.0 396.0,131.0 384.0,151.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M616.0,214.0 C604.0,194.0 636.0,194.0 624.0,214.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<rect x="330.0" y="294.0" width="287.4" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">S fixes X ∪ T, not how it is divided</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The seed determines its class, but the split into X and the small</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">independent T is part of the configuration; no point misses both. The</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">proof follows Theorem 128.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule seedClassInnerSet, 1 six-point class (at depth 12 of the dependency chain)</text>
+</svg>

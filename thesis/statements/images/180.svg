@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 180</text>
+<text x="134.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Coinciding absent arrows for the chain with a hosted middle point</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">a configuration of Theorem 179</text>
+<ellipse cx="70.0" cy="113.0" rx="28.0" ry="17.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="70.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="170.0" cy="113.0" rx="28.0" ry="17.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="170.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="120.0" cy="198.0" rx="28.0" ry="17.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="120.0" y="203.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">B</text>
+<ellipse cx="240.0" cy="198.0" rx="28.0" ry="17.0" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="240.0" y="203.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P_w</text>
+<ellipse cx="120.0" cy="278.0" rx="45.0" ry="20.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="120.0" y="278.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="120.0" y="294.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≤ 2M</text>
+<path d="M66.0,94.0 C54.0,74.0 86.0,74.0 74.0,94.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M142.0,113.0 Q121.0,113.0 100.0,113.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M117.0,109.0 L125.0,117.0 M117.0,117.0 L125.0,109.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M129.4,182.0 Q144.5,156.4 159.6,130.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M140.5,152.4 L148.5,160.4 M140.5,160.4 L148.5,152.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M227.5,182.8 Q205.6,156.3 183.8,129.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M201.6,152.3 L209.6,160.3 M201.6,160.3 L209.6,152.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M120.0,215.0 Q120.0,235.5 120.0,256.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M116.0,231.5 L124.0,239.5 M116.0,239.5 L124.0,231.5" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Forbidden pairs S→S, C→S, B→C, P_w→C, B→D.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="340.0" y="108.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">every source cell involves B, P_w, B′ or P′_w,</text>
+<text x="340.0" y="126.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">and no target cell does</text>
+<text x="340.0" y="163.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">split each product: w·(itself) + (1−w)·(itself),</text>
+<text x="340.0" y="181.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">charge the second part to the target cell</text>
+<text x="340.0" y="213.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">every charge ≤ 0.92 M</text>
+<rect x="332.0" y="256.0" width="202.8" height="24.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="273.0" font-size="14" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ ≤ i² + i·a + 0.92·M·a</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">As in Lemma 78, weights 0.30, 0.6 and 0.92 per row of source cells</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">keep every cell's charge at most 0.92 M.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 179 (the second moment)</text>
+</svg>

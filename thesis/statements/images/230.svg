@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 230</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frames that realise τ₂ and are not absent: 1,026 points, the bulk sorted</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frames F_σ (schematic)</text>
+<circle cx="80.0" cy="108.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="80.0" y="97.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r̂</text>
+<circle cx="250.0" cy="108.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="250.0" y="97.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">ŷ</text>
+<ellipse cx="80.0" cy="208.0" rx="45.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="80.0" y="208.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D̂_αβ</text>
+<text x="80.0" y="224.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">4 classes</text>
+<ellipse cx="250.0" cy="208.0" rx="45.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="250.0" y="208.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Ê_αβ</text>
+<text x="250.0" y="224.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">4 classes</text>
+<ellipse cx="165.0" cy="288.0" rx="100.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="293.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T̂_(c,α,β,M_D,M_E)</text>
+<path d="M88.0,108.0 Q164.0,108.0 240.0,108.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M246.6,115.2 Q210.9,190.8 175.3,266.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M125.0,208.0 Q164.0,208.0 203.0,208.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M144.2,268.4 Q124.3,249.7 104.3,230.9" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="131.1" y="246.4" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">not M_D</text>
+<path d="M185.8,268.4 Q205.7,249.7 225.7,230.9" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="212.6" y="261.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">not M_E</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">D and E split by the arrows to r and y; bulk</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">points labelled by the classes they miss. p</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">true at the D̂: r̂ has τ₂.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="100.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">a bulk point may miss classes M = (M_D, M_E):</text>
+<text x="345.0" y="120.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">|M_D| + |M_E| ≤ 3: many points do;   ≥ 5: none does</text>
+<text x="345.0" y="140.0" font-size="12" text-anchor="start" fill="#D55E00" font-weight="normal" font-style="normal">= 4 (borderline): decided by the sign of s(M) − log n, the pattern σ</text>
+<line x1="370" y1="228" x2="690" y2="228" stroke="#222" stroke-width="1.2"/>
+<line x1="370" y1="168" x2="370" y2="228" stroke="#222" stroke-width="1.2"/>
+<path d="M370.0,211.8 L374.0,210.7 L378.0,209.6 L382.0,208.6 L386.0,207.6 L390.0,206.6 L394.0,205.6 L398.0,204.6 L402.0,203.7 L406.0,202.8 L410.0,201.9 L414.0,201.0 L418.0,200.2 L422.0,199.4 L426.0,198.6 L430.0,197.8 L434.0,197.0 L438.0,196.2 L442.0,195.5 L446.0,194.8 L450.0,194.1 L454.0,193.4 L458.0,192.7 L462.0,192.1 L466.0,191.4 L470.0,190.8 L474.0,190.2 L478.0,189.6 L482.0,189.1 L486.0,188.5 L490.0,188.0 L494.0,187.4 L498.0,186.9 L502.0,186.4 L506.0,186.0 L510.0,185.5 L514.0,185.0 L518.0,184.6 L522.0,184.2 L526.0,183.8 L530.0,183.4 L534.0,183.0 L538.0,182.6 L542.0,182.3 L546.0,181.9 L550.0,181.6 L554.0,181.3 L558.0,181.0 L562.0,180.7 L566.0,180.4 L570.0,180.1 L574.0,179.8 L578.0,179.6 L582.0,179.3 L586.0,179.1 L590.0,178.9 L594.0,178.7 L598.0,178.5 L602.0,178.3 L606.0,178.1 L610.0,178.0 L614.0,177.8 L618.0,177.7 L622.0,177.5 L626.0,177.4 L630.0,177.3 L634.0,177.2 L638.0,177.1 L642.0,177.0 L646.0,176.9 L650.0,176.8 L654.0,176.7 L658.0,176.7 L662.0,176.6 L666.0,176.6 L670.0,176.5 L674.0,176.5 L678.0,176.5 L682.0,176.5 L686.0,176.5 L690.0,176.5" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="690.0" y="242.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">a ∈ [0.11, 0.22]</text>
+<text x="366.0" y="150.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">R(a)</text>
+<rect x="332.0" y="290.0" width="385.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="306.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">lim inf P(some F_σ-partition) ≥ min R(a) = 0.0098</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Some F_σ has a partition with probability bounded below; at most 2³⁴</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">patterns, so one F_σ is not absent. It is not present (Theorem 228),</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">so it oscillates.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: ¬τ₂ ∉ Λ: τ₂ is not a counterexample to the finite frame property; Theorems 231, 234, 238 (the</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">construction)</text>
+</svg>

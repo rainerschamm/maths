@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 233</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">ψ₁ and ψ₂ are realised with probability tending to 1 at all sizes</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">a configuration for ψ₁</text>
+<ellipse cx="100.0" cy="128.0" rx="60.0" ry="28.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="100.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="100.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points</text>
+<ellipse cx="245.0" cy="218.0" rx="55.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="245.0" y="218.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">E</text>
+<text x="245.0" y="234.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">|E| ≥ log n + log k</text>
+<circle cx="90.0" cy="238.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="90.0" y="227.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="75.0" y="243.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">r ∈ T</text>
+<circle cx="190.0" cy="293.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="190.0" y="282.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="175.0" y="298.0" font-size="11" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">y ∈ E</text>
+<path d="M96.0,98.0 C84.0,78.0 116.0,78.0 104.0,98.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M205.6,193.6 Q171.7,172.5 137.8,151.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M167.7,168.5 L175.7,176.5 M167.7,176.5 L175.7,168.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M90.7,230.0 Q94.0,194.0 97.3,158.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M97.0,241.9 Q139.1,265.0 181.2,288.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M194.7,286.5 Q207.6,268.9 220.6,251.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M203.6,264.9 L211.6,272.9 M203.6,272.9 L211.6,264.9" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">ψ₁ = (0,{A,(0,{g₀}),(1,{g₀,e₀})}): successors</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">of r in D need not miss E, so r need not miss</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">D.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="360" y1="213" x2="700" y2="213" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="103" x2="360" y2="213" stroke="#222" stroke-width="1.2"/>
+<path d="M360.0,148.2 L364.2,146.7 L368.5,145.3 L372.8,143.9 L377.0,142.6 L381.2,141.3 L385.5,140.1 L389.8,138.9 L394.0,137.8 L398.2,136.7 L402.5,135.6 L406.8,134.6 L411.0,133.6 L415.2,132.6 L419.5,131.7 L423.8,130.8 L428.0,130.0 L432.2,129.2 L436.5,128.4 L440.8,127.7 L445.0,126.9 L449.2,126.3 L453.5,125.6 L457.8,125.0 L462.0,124.4 L466.2,123.8 L470.5,123.3 L474.8,122.8 L479.0,122.3 L483.2,121.9 L487.5,121.4 L491.8,121.0 L496.0,120.7 L500.2,120.3 L504.5,120.0 L508.8,119.7 L513.0,119.4 L517.2,119.1 L521.5,118.9 L525.8,118.7 L530.0,118.5 L534.2,118.3 L538.5,118.2 L542.8,118.1 L547.0,117.9 L551.2,117.9 L555.5,117.8 L559.8,117.7 L564.0,117.7 L568.2,117.7 L572.5,117.7 L576.8,117.7 L581.0,117.8 L585.2,117.8 L589.5,117.9 L593.8,118.0 L598.0,118.1 L602.2,118.2 L606.5,118.4 L610.8,118.5 L615.0,118.7 L619.2,118.9 L623.5,119.1 L627.8,119.3 L632.0,119.5 L636.2,119.8 L640.5,120.0 L644.8,120.3 L649.0,120.6 L653.2,120.9 L657.5,121.2 L661.8,121.5 L666.0,121.9 L670.2,122.2 L674.5,122.6 L678.8,123.0 L683.0,123.4 L687.2,123.8 L691.5,124.2 L695.8,124.6 L700.0,125.1" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="700.0" y="227.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">θ ∈ [1.2, 2.5)</text>
+<text x="356.0" y="85.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">2g(θ) + ln 2  ≥ 0.47</text>
+<text x="530.0" y="248.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">with |E| ≥ log n + log k almost no point misses E</text>
+<rect x="332.0" y="282.0" width="257.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[Y₀] ≥ e^(0.47k − O(log k)) → ∞</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Unlike τ₂ there is no cost 2⁻ᵏ for r: the first moment is</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">exponentially large for every θ in [1.2, 2.5), and the second moment</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">of Theorem 229 then gives probability → 1.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: ¬ψ₁, ¬ψ₂ ∉ ML^as, ML^d; Theorem 234 (frames)</text>
+</svg>

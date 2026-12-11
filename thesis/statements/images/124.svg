@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 124</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A seed without a loop, its class, and a point missed by the seed and by …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M58.0,189.7 Q141.6,231.6 225.1,273.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M137.6,227.6 L145.6,235.6 M137.6,235.6 L145.6,227.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M104.0,274.0 Q187.6,232.1 271.1,190.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M183.6,228.1 L191.6,236.1 M183.6,236.1 L191.6,228.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M230.1,269.9 Q199.7,207.4 169.4,145.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M195.7,203.4 L203.7,211.4 M195.7,211.4 L203.7,203.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M173.3,139.6 Q222.0,160.7 270.8,181.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M218.0,156.7 L226.0,164.7 M218.0,164.7 L226.0,156.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M161.0,130.0 C148.0,108.0 182.0,108.0 169.0,130.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">f=y₁</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">g=y₂</text>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c=y₃</text>
+<circle cx="280.0" cy="185.7" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">r=y₄</text>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 8371963: Theorem 112 with f (type Z) and</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">r, plus g, which also misses r.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="370.0" cy="118.0" rx="35.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="480.0" cy="118.0" rx="38.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="480.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<text x="480.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">0.4L</text>
+<rect x="540.0" y="158.0" width="190.0" height="85.0" rx="6" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="1.2"/>
+<text x="546.0" y="172.0" font-size="11" text-anchor="start" fill="#009E73" font-weight="normal" font-style="normal">R(S): missed by S, ≥ 0.79L</text>
+<ellipse cx="635.0" cy="213.0" rx="55.0" ry="18.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="635.0" y="213.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(r)</text>
+<text x="635.0" y="229.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">0.7L</text>
+<ellipse cx="420.0" cy="248.0" rx="60.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="420.0" y="248.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(g)</text>
+<text x="420.0" y="264.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">miss P(r)</text>
+<path d="M442.0,118.0 Q424.5,118.0 407.0,118.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M420.5,114.0 L428.5,122.0 M420.5,122.0 L428.5,114.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M475.9,238.9 Q529.8,230.1 583.8,221.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M525.8,226.1 L533.8,234.1 M525.8,234.1 L533.8,226.1" stroke="#C0392B" stroke-width="2"/>
+<rect x="330.0" y="294.0" width="302.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(r) ⊆ R(S) of 0.7L points, P(g) large</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">In Theorem 112 the cluster of r is all points S misses and needs 1.5L</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">of them. Here the points that miss P(r) form the cluster of g, so P(r)</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">can be smaller.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule seedClassMissed, 1 six-point class (also by 184–187); Theorem 165</text>
+</svg>

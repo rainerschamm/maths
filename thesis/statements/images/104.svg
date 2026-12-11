@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 104</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frame 16119775 is present</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="280.0" y2="234.5" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="222.5" y2="149.3" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="234.5" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="107.5" y2="149.3" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="234.5" stroke="#ddd" stroke-width="1.2"/>
+<path d="M227.5,164.8 Q251.0,199.5 274.4,234.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M247.0,195.5 L255.0,203.5 M247.0,203.5 L255.0,195.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M170.0,235.0 Q193.5,200.3 216.9,165.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M189.5,196.3 L197.5,204.3 M189.5,204.3 L197.5,196.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M112.5,164.8 Q136.0,199.5 159.4,234.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M132.0,195.5 L140.0,203.5 M132.0,203.5 L140.0,195.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M102.5,164.8 Q79.0,199.5 55.6,234.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M75.0,195.5 L83.0,203.5 M75.0,203.5 L83.0,195.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M46.0,236.5 C33.0,214.5 67.0,214.5 54.0,236.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="280.0" cy="242.5" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="260.5" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">v=y₁</text>
+<circle cx="222.5" cy="157.3" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="208.5" y="175.3" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">u=y₂</text>
+<circle cx="165.0" cy="242.5" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="260.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">t=y₃</text>
+<circle cx="107.5" cy="157.3" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="121.5" y="175.3" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c=y₄</text>
+<circle cx="50.0" cy="242.5" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="50.0" cy="242.5" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="260.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s=y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 30191 plus a source v that only u</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">misses; Lemma 103 fails (the cluster of u is</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">too large).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="365.0" cy="118.0" rx="35.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="365.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="365.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">seed</text>
+<ellipse cx="460.0" cy="118.0" rx="35.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="460.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="570.0" cy="118.0" rx="50.0" ry="25.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="570.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P ⊆ B</text>
+<text x="570.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">1.5L</text>
+<ellipse cx="570.0" cy="218.0" rx="50.0" ry="25.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="570.0" y="218.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D ⊆ R</text>
+<text x="570.0" y="234.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">1.3L</text>
+<ellipse cx="695.0" cy="218.0" rx="30.0" ry="23.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="695.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">E</text>
+<path d="M425.0,118.0 Q413.5,118.0 402.0,118.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M409.5,114.0 L417.5,122.0 M409.5,122.0 L417.5,114.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M495.0,118.0 Q506.5,118.0 518.0,118.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M502.5,114.0 L510.5,122.0 M502.5,122.0 L510.5,114.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M570.0,143.0 Q570.0,167.0 570.0,191.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M566.0,163.0 L574.0,171.0 M566.0,171.0 L574.0,163.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M620.0,218.0 Q641.5,218.0 663.0,218.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M637.5,214.0 L645.5,222.0 M637.5,222.0 L645.5,214.0" stroke="#C0392B" stroke-width="2"/>
+<text x="410.0" y="178.0" font-size="11" text-anchor="middle" fill="#D55E00" font-weight="normal" font-style="normal">determined by S</text>
+<rect x="330.0" y="292.0" width="325.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="308.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">W_S ≤ C(b,p)·C(r,d): two levels of choice</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">S fixes C and the region B; P is chosen in B and D in the set R(P) it</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">misses. The same-seed estimate runs on two levels; near seeds are</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">handled by Cauchy–Schwarz.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule chainWithTwoChoices (CHAIN), 1 six-point class; the model proof for Theorem 105; Theorem 165</text>
+</svg>

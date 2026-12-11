@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 212</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A frame with 56 points that is not absent and realises T₃ and T₄</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame F_x (schematic)</text>
+<circle cx="80.0" cy="108.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="80.0" y="97.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">x₀</text>
+<circle cx="250.0" cy="108.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="250.0" y="97.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r</text>
+<ellipse cx="80.0" cy="198.0" rx="40.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="80.0" y="203.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">s₁, s₀</text>
+<ellipse cx="240.0" cy="208.0" rx="55.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="240.0" y="208.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">q_ab, u_ab</text>
+<text x="240.0" y="224.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">8 small points</text>
+<ellipse cx="150.0" cy="286.0" rx="85.0" ry="22.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="150.0" y="286.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">z^(β,m)_ab</text>
+<text x="150.0" y="302.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">44 big; miss ≤ 1 small</text>
+<path d="M88.0,108.0 Q164.0,108.0 240.0,108.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M80.0,116.0 Q80.0,145.0 80.0,174.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M86.8,112.2 Q146.4,149.5 206.0,186.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M142.4,145.5 L150.4,153.5 M142.4,153.5 L150.4,145.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M249.2,116.0 Q246.0,148.5 242.7,181.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M119.7,200.5 Q151.6,202.5 183.5,204.5" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">F_x: x₀, r, s₁, s₀, eight small and 44 big</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">points; x₀ has T₃ (p at r, s₁, s₀, u_ab) and</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">T₄ (p at r, u_ab). Filled: colour 1 for T₃.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">blocks of a triple (S, x₀, r) of Theorem 211, at n_k = ⌈5.2k2ᵏ⌉:</text>
+<text x="345.0" y="130.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• S₁, S₀: the points of S that do / do not see x₀</text>
+<text x="345.0" y="152.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• Q_ab, U_ab: small sets not seen by x₀ (by arrows to x₀, r)</text>
+<text x="345.0" y="174.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• Z^(β,m)_ab: the rest, sorted by the one small set m they miss</text>
+<text x="335.0" y="208.0" font-size="12" text-anchor="start" fill="#C0392B" font-weight="normal" font-style="normal">(p) x₀ ↛ x₀, r ↛ r, r ↛ x₀ are free in D_σ: a factor (1/8)² below</text>
+<rect x="332.0" y="256.0" width="292.1" height="24.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="273.0" font-size="14" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(Z* &gt; 0) ≥ E[Z*]² / E[Z*²] → 1/64</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The second moment of Theorem 211 with the blocks of the frame added;</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">three free arrows and Cauchy-Schwarz leave a probability of at least</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">1/64 − o(1), so F_x is not absent.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: φ_T₃, φ_T₄ ∉ Λ: in the table of logic.md §7 (T₃, T₄ realised by a frame that is not absent); whether</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">F_x is present is open</text>
+</svg>

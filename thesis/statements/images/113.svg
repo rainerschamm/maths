@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 113</text>
+<text x="134.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A covering set whose missing points all lie in a thin set</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the object</text>
+<rect x="35.0" y="93.0" width="125.0" height="120.0" rx="6" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="1.2"/>
+<text x="41.0" y="107.0" font-size="11" text-anchor="start" fill="#D55E00" font-weight="normal" font-style="normal">D: ≥ n^(1−β)</text>
+<ellipse cx="98.0" cy="163.0" rx="35.0" ry="22.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="98.0" y="163.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">R</text>
+<text x="98.0" y="179.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">ρ points</text>
+<ellipse cx="250.0" cy="153.0" rx="45.0" ry="40.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="250.0" y="153.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q</text>
+<text x="250.0" y="169.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≥ n^(1−β)</text>
+<ellipse cx="140.0" cy="273.0" rx="75.0" ry="23.0" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="140.0" y="273.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">M</text>
+<text x="140.0" y="289.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">all hit R</text>
+<path d="M131.3,250.2 Q119.1,218.2 106.9,186.3" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M205.1,156.0 Q170.0,158.3 134.8,160.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M166.0,154.3 L174.0,162.3 M166.0,162.3 L174.0,154.3" stroke="#C0392B" stroke-width="2"/>
+<text x="169.3" y="152.3" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">τ miss</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">R ⊆ D of size ρ (n·q^ρ ≈ L): every point of M</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">hits R, exactly τ = ⌈2L⌉ points of Q miss it.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="340.0" y="108.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">candidates R:  ≈ n^((1−β)L)</text>
+<text x="340.0" y="138.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">one R good:  ≈ n^(−2βL)  (its misses confined to Q)</text>
+<rect x="332.0" y="167.0" width="295.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="183.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[X] ≥ q^(−(1−3β)L² + O(L log L)) → ∞</text>
+<text x="340.0" y="228.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">overlap |R ∩ R′| = i ≤ (1−β)L − 4 log L: ratio 1+o(1)</text>
+<text x="340.0" y="253.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">larger overlaps: bounded trivially, sum → 0 if β &lt; 1/4</text>
+<rect x="332.0" y="287.0" width="264.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="303.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(X = 0) ≤ εₙ → 0   (0 &lt; β &lt; 1/4)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Lemma 84 needs Q to be a constant fraction; here Q is thin. Sets R</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">whose missing points all lie in Q are rare, but there are enough</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">candidates, and the second moment still works.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 114 (the set P(b) inside the pool of a); Theorem 165</text>
+</svg>

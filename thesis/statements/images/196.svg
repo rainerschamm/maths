@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 196</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The share of the axiom frames is at most exp(−k^(1−δ)), for every δ &gt; 0</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">many independent searches</text>
+<ellipse cx="65.0" cy="143.0" rx="35.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="65.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">pool</text>
+<ellipse cx="145.0" cy="143.0" rx="35.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="145.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">pool</text>
+<ellipse cx="225.0" cy="143.0" rx="35.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="225.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">pool</text>
+<text x="282.0" y="148.0" font-size="16" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">…</text>
+<text x="165.0" y="203.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">≈ k^(1−0.7δ) disjoint pools</text>
+<text x="165.0" y="221.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">of ≈ k^(0.38δ) points each</text>
+<text x="165.0" y="248.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">each searches for its own set T</text>
+<text x="165.0" y="266.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">(the construction of Theorem 172)</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Theorem 172 runs one search that fails with</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">probability ~1/log k; here many run at once.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="327.0" y="98.0" width="343.1" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="113.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(no sink-free proper quotient) ≤ exp(−k^(1−δ))</text>
+<text x="330.0" y="153.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">searches in different pools use different arrows;</text>
+<text x="330.0" y="171.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">the last condition (every point sees every group) is shared,</text>
+<text x="330.0" y="189.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">but the groups of different pools hardly overlap</text>
+<rect x="327.0" y="227.0" width="302.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="243.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">k^(1−o(1)) ≤ −ln α_k ≤ (ln 3 + o(1))·k</text>
+<text x="330.0" y="290.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">upper end by Theorem 199; whether −ln α_k ≥ ck stays open</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">About half the pools succeed, and all fail together only with</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">probability exponentially small in the number of pools.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: end result: the current upper bound on the share α_k of the axiom frames (sharpens Theorem 172); the</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">lower bound is Theorem 199</text>
+</svg>

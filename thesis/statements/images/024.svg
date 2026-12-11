@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 24</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A bound for the inner sum of the nested-kernel count</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the inner sum</text>
+<rect x="22.0" y="93.0" width="231.8" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="30.0" y="108.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">a_w = (u·q^w)^w·e^(−k·q^w) / w!</text>
+<rect x="22.0" y="128.0" width="245.7" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="30.0" y="143.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">D(k,u) = π(k;u)·Σ_w a_w,  ρ = u/k</text>
+<text x="30.0" y="188.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(a) ρ ≤ q:  D ≤ C₁·e^(−δk)</text>
+<text x="30.0" y="218.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(b) q &lt; ρ &lt; 1/q:  D ≤ (2C₁+1)/√(2πk)</text>
+<text x="30.0" y="248.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(c) ρ ≥ 1/q:  D ≤ e^(−δk/2)</text>
+<text x="30.0" y="293.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">C₁ = 2 + 1/(e^δ − 1) ≈ 6.7 at p = ½</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Outer Poisson factor times the inner sum over</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the size w of W.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="360" y1="233" x2="700" y2="233" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="103" x2="360" y2="233" stroke="#222" stroke-width="1.2"/>
+<path d="M360.0,233.0 L362.8,233.0 L365.7,233.0 L368.5,233.0 L371.3,233.0 L374.2,233.0 L377.0,233.0 L379.8,233.0 L382.7,233.0 L385.5,233.0 L388.3,233.0 L391.2,233.0 L394.0,233.0 L396.8,233.0 L399.7,233.0 L402.5,233.0 L405.3,233.0 L408.2,233.0 L411.0,233.0 L413.8,233.0 L416.7,233.0 L419.5,233.0 L422.3,233.0 L425.2,233.0 L428.0,233.0 L430.8,233.0 L433.7,233.0 L436.5,233.0 L439.3,229.2 L442.2,225.5 L445.0,221.8 L447.8,218.2 L450.7,214.6 L453.5,211.0 L456.3,207.5 L459.2,204.0 L462.0,200.5 L464.8,197.1 L467.7,193.7 L470.5,190.3 L473.3,187.0 L476.2,183.8 L479.0,180.6 L481.8,177.4 L484.7,174.3 L487.5,171.2 L490.3,168.2 L493.2,165.3 L496.0,162.4 L498.8,159.5 L501.7,156.7 L504.5,154.0 L507.3,151.3 L510.2,148.7 L513.0,146.2 L515.8,143.7 L518.7,141.4 L521.5,139.0 L524.3,136.8 L527.2,134.6 L530.0,132.5 L532.8,130.5 L535.7,128.6 L538.5,126.8 L541.3,125.1 L544.2,123.4 L547.0,121.9 L549.8,120.4 L552.7,119.1 L555.5,117.9 L558.3,116.7 L561.2,115.7 L564.0,114.8 L566.8,114.1 L569.7,113.4 L572.5,112.9 L575.3,112.5 L578.2,112.3 L581.0,112.2 L583.8,112.2 L586.7,112.4 L589.5,112.7 L592.3,113.2 L595.2,113.9 L598.0,114.7 L600.8,115.7 L603.7,116.9 L606.5,118.3 L609.3,119.9 L612.2,121.6 L615.0,123.6 L617.8,125.8 L620.7,128.2 L623.5,130.8 L626.3,133.7 L629.2,136.8 L632.0,140.1 L634.8,143.7 L637.7,147.5 L640.5,151.7 L643.3,156.1 L646.2,160.8 L649.0,165.7 L651.8,171.0 L654.7,176.6 L657.5,182.6 L660.3,188.8 L663.2,195.4 L666.0,202.4 L668.8,209.7 L671.7,217.5 L674.5,225.6 L677.3,233.0 L680.2,233.0 L683.0,233.0 L685.8,233.0 L688.7,233.0 L691.5,233.0 L694.3,233.0 L697.2,233.0 L700.0,233.0" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="508.3" y1="103" x2="508.3" y2="233" stroke="#888" stroke-dasharray="3,3"/>
+<text x="508.3" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">q</text>
+<line x1="572.2" y1="103" x2="572.2" y2="233" stroke="#888" stroke-dasharray="3,3"/>
+<text x="572.2" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">1</text>
+<line x1="636.1" y1="103" x2="636.1" y2="233" stroke="#888" stroke-dasharray="3,3"/>
+<text x="636.1" y="99.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">1/q</text>
+<text x="700.0" y="247.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">ρ = u/k  (log scale, k = 30, p = ½)</text>
+<text x="356.0" y="85.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">log₁₀ √k·D(k, u), from −12</text>
+<rect x="327.0" y="288.0" width="371.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="303.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Σ_w π(w; z·q^w) ≤ C₁: at most two w near the window</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">For u ≤ k each a_w is at most a Poisson probability; for k &lt; u &lt; k/q</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the extra factor ρ^w is beaten by e^(−kφ(ρ)); for large u the Poisson</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">factor wins.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 23 only</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 11</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A frame's formula does not follow from the formulae of its non-images</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="83.8" y2="215.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="246.2" y2="215.2" stroke="#ddd" stroke-width="1.2"/>
+<path d="M92.8,223.2 Q164.5,242.7 236.2,223.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,228.9 L168.5,236.9 M160.5,236.9 L168.5,228.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M237.2,223.2 Q165.5,203.7 93.8,223.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,209.5 L169.5,217.5 M161.5,217.5 L169.5,209.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M242.2,217.2 C229.2,195.2 263.2,195.2 250.2,217.2" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="83.8" cy="223.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="97.8" y="241.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="246.2" cy="223.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="232.2" y="241.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">F = K₅ is its own counter-model</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Any finite frame with a central point; here</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">K₅. The frame itself is the counter-model.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">✓  F ⊨ ML^r</text>
+<text x="360.0" y="121.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">F is an image of F^r; validity passes to images</text>
+<text x="335.0" y="158.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">✓  F ⊨ χ_F₁ for every non-image F₁</text>
+<text x="360.0" y="176.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">F is 2-step complete (s → x → t), so Lemma 3.26 applies</text>
+<text x="335.0" y="213.0" font-size="13" text-anchor="start" fill="#C0392B" font-weight="normal" font-style="normal">✗  F ⊭ χ_F</text>
+<text x="360.0" y="231.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">the identity is an onto p-morphism</text>
+<rect x="332.0" y="277.0" width="347.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="293.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">ML^r ∪ {χ_F₁ : F₁ not an image of F}  ⊭  χ_F</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">χ_F fails exactly on frames that map onto F, and F maps onto no frame</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">outside its images; this is Goranko 2020, Proposition 4.4.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Corollary 12 (minimal absent frames are independent axioms); Theorems 5, 7; Corollary 16</text>
+</svg>

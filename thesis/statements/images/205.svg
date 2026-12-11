@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 205</text>
+<text x="206.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">At modal depth 2 the almost sure logic adds nothing to ML^r; at depth 3 …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="220.4" stroke="#ddd" stroke-width="1.2"/>
+<path d="M161.0,222.4 C148.0,200.4 182.0,200.4 169.0,222.4" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="165.0" cy="228.4" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="228.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="246.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">K₂: refutes κ; κ fails iff F ↠ K₂</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">K₂, the frame of the kernel formula κ (one</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">variable, depth 3).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="400.0" cy="133.0" rx="70.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="400.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">H</text>
+<text x="400.0" y="149.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">finite, central point</text>
+<ellipse cx="650.0" cy="133.0" rx="70.0" ry="35.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="650.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F</text>
+<text x="650.0" y="149.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">anchor frame: present</text>
+<path d="M470.0,133.0 Q524.0,133.0 578.0,133.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="525.0" y="108.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">rebuild the 2-type of w</text>
+<text x="525.0" y="193.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">φ of depth ≤ 2 refuted at w ⇒ refuted at w′ in F (Lemma 10)</text>
+<rect x="327.0" y="227.0" width="257.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="243.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">ML^r_≤2 = L_≤2 = ML^as_≤2 = Λ_≤2</text>
+<rect x="327.0" y="281.0" width="357.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="296.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">κ ∈ ML^as ∖ ML^r: a kernel, one variable, depth 3</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A refutation at depth 2 needs only the 1-types around one point, and</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">these can be rebuilt on a present anchor frame; at depth 3 the kernel</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">already escapes.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Propositions 206, 218 (no critical types at depth ≤ 2); κ in 209, 213, 215, 217, 225; the zero-one law</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">at depth 2</text>
+</svg>

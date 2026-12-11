@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 41</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">An out-seed</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M159.5,263.7 Q119.3,210.9 79.1,158.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M115.3,206.9 L123.3,214.9 M115.3,214.9 L123.3,206.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M165.0,261.9 Q165.0,211.0 165.0,160.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.0,207.1 L169.0,215.1 M161.0,215.1 L169.0,207.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M170.5,263.7 Q210.7,210.9 250.9,158.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M206.7,206.9 L214.7,214.9 M206.7,214.9 L214.7,206.9" stroke="#C0392B" stroke-width="2"/>
+<circle cx="73.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="165.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="257.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="165.0" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">frame 36863: t = y₄ sends nothing to y₁, y₂, y₃</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Five-point frame 36863: t = y₄ with Γ = {y₁,</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">y₂, y₃}; frame 319 is the case Γ = {y₁, y₂}.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="395.0" cy="138.0" rx="55.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="395.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T = T₀ ∪ J</text>
+<text x="395.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">everyone → T</text>
+<path d="M391.0,106.0 C379.0,86.0 411.0,86.0 399.0,106.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<ellipse cx="635.0" cy="138.0" rx="65.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="635.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D = Z(T) ∩ Π′</text>
+<text x="635.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≥ 3(g+1)L/2</text>
+<path d="M450.0,138.0 Q509.0,138.0 568.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M505.0,134.0 L513.0,142.0 M505.0,142.0 L513.0,134.0" stroke="#C0392B" stroke-width="2"/>
+<text x="635.0" y="198.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">split into g parts P_c, c ∈ Γ</text>
+<ellipse cx="520.0" cy="258.0" rx="115.0" ry="22.5" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="520.0" y="258.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">W₀, …, W_r</text>
+<text x="520.0" y="274.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">A and P_b: fixed blocks</text>
+<rect x="327.0" y="298.0" width="224.8" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="313.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(q/8)(1−qʲ)·j·ln(1/q) ≥ 2(g+1)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The proof of Theorem 36 with D split into g parts instead of two, and</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the other clusters fixed blocks into which everyone sends arrows.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule SEED (24 six-point classes, with 39, 42, 44); 58; a special case of 85(a)</text>
+</svg>

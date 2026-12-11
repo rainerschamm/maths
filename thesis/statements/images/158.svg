@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 158</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A seed, its class, and a common leaf of the class and of a reached set</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<path d="M271.9,188.8 Q222.9,164.6 174.0,140.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M218.9,160.6 L226.9,168.6 M218.9,168.6 L226.9,160.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M275.7,200.7 Q257.2,235.0 238.8,269.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M253.2,231.0 L261.2,239.0 M253.2,239.0 L261.2,231.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M105.0,278.0 Q164.5,278.0 224.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,274.0 L168.5,282.0 M160.5,282.0 L168.5,274.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M91.7,270.1 Q73.2,235.8 54.8,201.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M69.2,231.8 L77.2,239.8 M69.2,239.8 L77.2,231.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M46.0,186.8 C33.0,164.8 67.0,164.8 54.0,186.8" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">v</text>
+<circle cx="280.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="210.8" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">b</text>
+<circle cx="234.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">t</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c</text>
+<circle cx="50.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="210.8" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 16121695; absent 21 23 43 45 55</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Seed s with class c; t is a common leaf of c</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">and b; v is a leaf of b.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="330.0" y="88.0" width="190.0" height="170.0" rx="6" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="1.2"/>
+<text x="336.0" y="102.0" font-size="11" text-anchor="start" fill="#0072B2" font-weight="normal" font-style="normal">stage 1: cores</text>
+<ellipse cx="375.0" cy="133.0" rx="28.0" ry="16.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="375.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="375.0" cy="213.0" rx="28.0" ry="16.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="375.0" y="218.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="470.0" cy="158.0" rx="38.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="470.0" y="158.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">R</text>
+<text x="470.0" y="174.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">⌈3L/2⌉</text>
+<path d="M375.0,197.0 Q375.0,174.0 375.0,151.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M371.0,170.0 L379.0,178.0 M371.0,178.0 L379.0,170.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M394.7,201.6 Q418.0,188.1 441.4,174.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M414.0,184.1 L422.0,192.1 M414.0,192.1 L422.0,184.1" stroke="#C0392B" stroke-width="2"/>
+<rect x="535.0" y="88.0" width="200.0" height="170.0" rx="6" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="1.2"/>
+<text x="541.0" y="102.0" font-size="11" text-anchor="start" fill="#009E73" font-weight="normal" font-style="normal">stage 2: Lemma 157</text>
+<text x="635.0" y="143.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">T ⊆ R chosen</text>
+<text x="635.0" y="163.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">B = Z(T) ∖ C</text>
+<text x="635.0" y="183.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">V = region of B</text>
+<rect x="332.0" y="283.0" width="329.2" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">cores ≥ e^(0.20 L);  completions ≥ e^(0.12 L)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Any T fixed by the seed gives a count that does not grow; the growth</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">is in choosing T among the subsets of the region. Cores by Lemma 156,</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">completions by Lemma 157.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule seedClassSharedLeaf (1 six-point class, 16121695); Corollary 165</text>
+</svg>

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 204</text>
+<text x="206.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">On formulae with a first-order frame condition, ML^as and ML^r agree</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">modal formulae</text>
+<rect x="30.0" y="88.0" width="130.0" height="190.0" rx="6" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="1.2"/>
+<text x="36.0" y="102.0" font-size="11" text-anchor="start" fill="#009E73" font-weight="normal" font-style="normal">first-order</text>
+<text x="95.0" y="128.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">Sahlqvist formulae</text>
+<text x="95.0" y="153.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">zero-one law (Fagin)</text>
+<text x="95.0" y="178.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">ML^as = ML^r</text>
+<text x="95.0" y="203.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">same limit for all p</text>
+<rect x="170.0" y="88.0" width="130.0" height="190.0" rx="6" fill="#C0392B" fill-opacity="0.10" stroke="#C0392B" stroke-width="1.2"/>
+<text x="176.0" y="102.0" font-size="11" text-anchor="start" fill="#C0392B" font-weight="normal" font-style="normal">not first-order</text>
+<text x="235.0" y="128.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">χ_F, F absent</text>
+<text x="235.0" y="153.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">no-limit formulae</text>
+<text x="235.0" y="178.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">χ of frame 215</text>
+<text x="235.0" y="203.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">(depends on p)</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">What ML^as adds to ML^r, and every failure of</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the zero-one law, lies outside first-order</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">logic.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="330.0" y="103.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">φ ≡ α (first-order) on the finite frames and on F^r:</text>
+<rect x="327.0" y="132.0" width="377.9" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="148.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P_n(φ) = P_n(α) → 1  iff  F^r ⊨ α  iff  φ ∈ ML^r</text>
+<text x="330.0" y="193.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">three tests for not being first-order:</text>
+<text x="340.0" y="215.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• in ML^as ∖ ML^r</text>
+<text x="340.0" y="235.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• no limiting probability (oscillating frames)</text>
+<text x="340.0" y="255.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">• limit depends on p: frame 215 present for p &lt; 0.7485,</text>
+<text x="350.0" y="273.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">oscillating for 0.7486 &lt; p &lt; 0.9509</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The extension axioms hold almost surely for every p and axiomatise the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">theory of the countable random frame F^r.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: side result (Goranko 2020, Proposition 4.1, here for every p); places the χ_F of absent and oscillating</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">frames outside first-order logic</text>
+</svg>

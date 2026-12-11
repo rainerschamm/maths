@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 48</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Two good sets that share few points</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">two configurations ω, ω′</text>
+<ellipse cx="75.0" cy="118.0" rx="35.0" ry="20.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="75.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<ellipse cx="165.0" cy="118.0" rx="35.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="255.0" cy="118.0" rx="35.0" ry="20.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="255.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P</text>
+<ellipse cx="75.0" cy="248.0" rx="35.0" ry="20.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="75.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S′</text>
+<ellipse cx="165.0" cy="248.0" rx="35.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C′</text>
+<ellipse cx="255.0" cy="248.0" rx="35.0" ry="20.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="255.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P′</text>
+<line x1="75.0" y1="138.0" x2="75.0" y2="228.0" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="165.0" y1="138.0" x2="165.0" y2="228.0" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+<line x1="165.0" y1="138.0" x2="75.0" y2="228.0" stroke="#888" stroke-width="1.5" stroke-dasharray="4,3"/>
+<text x="60.0" y="186.0" font-size="12" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">i</text>
+<text x="180.0" y="186.0" font-size="12" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">x₅</text>
+<text x="110.0" y="170.0" font-size="12" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">x₁</text>
+<text x="165.0" y="313.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">eight overlaps x₁ … x₈, a = Σx</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Two good sets with |S ∩ S′| = i ≤ L/3, and</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">their forced sets C, P and C′, P′.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="327.0" y="92.0" width="174.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="108.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ ≤ i·A + min(A, c)·B</text>
+<text x="335.0" y="138.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">gain from shared forbidden arrows: q^(−Λ) ≤ n^(A/3 + B/2)</text>
+<text x="335.0" y="158.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">cost in the count of pairs: (4L²/n) per overlapping point</text>
+<rect x="327.0" y="182.0" width="197.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="198.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">T(x) ≤ 3·(4L²·n^(−1/2))ᵃ</text>
+<text x="335.0" y="230.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">large overlaps (a ≥ L/3 or A &gt; L/2): ≤ n^(−L/8)</text>
+<rect x="327.0" y="272.0" width="227.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="288.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(S, S′ good) ≤ (1 + ε_n)·σ²</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Every coincidence between the two configurations saves at most n^(1/2)</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">in probability but costs n^(−1) in number, so the pairs with a = 0</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">dominate.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 45; 52, 55, 62, 63, 77, 79, 141, 143, 178, 184, 191 (and 121, 123, 136 by reference)</text>
+</svg>

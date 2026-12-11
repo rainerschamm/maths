@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 125</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frame 15831 is present, with the second moment written out</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="110.6" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="110.6" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<path d="M119.6,264.4 Q164.5,264.4 209.4,264.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,260.4 L168.5,268.4 M160.5,268.4 L168.5,260.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M106.6,149.6 C93.6,127.6 127.6,127.6 114.6,149.6" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M210.4,155.6 Q165.5,155.6 120.6,155.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,151.6 L169.5,159.6 M161.5,159.6 L169.5,151.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M219.4,255.4 Q219.4,210.5 219.4,165.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M215.4,206.5 L223.4,214.5 M215.4,214.5 L223.4,206.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M215.4,258.4 C202.4,236.4 236.4,236.4 223.4,258.4" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="110.6" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="282.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">w=y₁</text>
+<circle cx="110.6" cy="155.6" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="110.6" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="173.6" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s=y₂</text>
+<circle cx="219.4" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="173.6" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c=y₃</text>
+<circle cx="219.4" cy="264.4" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="219.4" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="282.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">t=y₄</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 15831, the fifth frame of Theorem 59:</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">seeds s and t without loops.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="370.0" cy="128.0" rx="35.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="370.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">indep.</text>
+<ellipse cx="490.0" cy="128.0" rx="35.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="490.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C</text>
+<ellipse cx="620.0" cy="128.0" rx="50.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="620.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">T</text>
+<text x="620.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">2 log₂L, indep.</text>
+<ellipse cx="620.0" cy="233.0" rx="55.0" ry="23.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="620.0" y="233.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(w)</text>
+<text x="620.0" y="249.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">miss T</text>
+<path d="M455.0,128.0 Q431.0,128.0 407.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M427.0,124.0 L435.0,132.0 M427.0,132.0 L435.0,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M570.0,128.0 Q548.5,128.0 527.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M544.5,124.0 L552.5,132.0 M544.5,132.0 L552.5,124.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M366.0,103.0 C354.0,83.0 386.0,83.0 374.0,103.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M616.0,103.0 C604.0,83.0 636.0,83.0 624.0,103.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M620.0,210.0 Q620.0,181.5 620.0,153.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M616.0,177.5 L624.0,185.5 M616.0,185.5 L624.0,177.5" stroke="#C0392B" stroke-width="2"/>
+<text x="430.0" y="208.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">C = Z(S)∖S,  T = Z(C)</text>
+<rect x="330.0" y="294.0" width="377.9" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="338.0" y="310.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[W″] ≥ e^(1.25L − C log²L);  pairs far or close</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">S determines C and T. Far pairs share too few forbidden arrows; for</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">close pairs the new points cost more than their choices. The full</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">proof, nothing taken from Theorem 62.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: the complete proof behind rule chainSeed15831 (CHAIN, Theorem 59); model for Theorems 126–129, 132,</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">133, 153</text>
+</svg>

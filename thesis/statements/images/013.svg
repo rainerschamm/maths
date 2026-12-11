@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 13</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frame 20 is absent</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M78.5,157.4 Q118.7,210.2 158.9,262.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M253.0,144.2 C240.0,122.2 274.0,122.2 261.0,144.2" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="73.0" cy="150.2" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="73.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="257.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="165.0" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">frame 20: only y₁ → y₃ and the loop at y₂</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 20: y₁ and y₃ are kernel-like, y₂ is cut</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">off from both.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="390.0" cy="218.0" rx="55.0" ry="55.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="390.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">A → x</text>
+<ellipse cx="540.0" cy="133.0" rx="45.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="540.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₁</text>
+<text x="540.0" y="149.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k₁</text>
+<ellipse cx="680.0" cy="133.0" rx="45.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="680.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₃</text>
+<text x="680.0" y="149.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k₃</text>
+<path d="M437.9,190.9 Q473.2,170.9 508.5,150.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M442.8,202.5 Q541.0,173.7 639.3,144.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M635.0,133.0 Q611.0,133.0 587.0,133.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M607.0,129.0 L615.0,137.0 M607.0,137.0 L615.0,129.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M536.0,108.5 C524.0,88.5 556.0,88.5 544.0,108.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M676.0,108.5 C664.0,88.5 696.0,88.5 684.0,108.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<text x="620.0" y="233.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">P₂: no arrows to or from P₁ ∪ P₃</text>
+<rect x="327.0" y="295.0" width="329.2" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="310.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">k₁² + k₃² + k₁k₃ ≥ ¾s²  ⇒  E ≤ e^(−c(log n)²)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Both P₁ and P₃ are dominated by A and have no arrows from P₃ to P₁:</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the factor q^(k₁k₃) is q^Θ(L²), so a crude bound on the first moment</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">already decays.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: superseded: a special case of Theorem 17 (Corollary 20); cited in the table of Corollary 12 and in</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">Corollary 16(2)</text>
+</svg>

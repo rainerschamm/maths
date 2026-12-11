@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Corollary 97</text>
+<text x="170.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The axiomatisation by absent frames is not finite</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="73.0" y2="234.5" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="234.5" stroke="#ddd" stroke-width="1.2"/>
+<path d="M159.1,142.8 Q119.3,188.9 79.5,234.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.0,242.5 Q164.5,242.5 247.0,242.5" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M251.1,235.7 Q211.3,189.6 171.5,143.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="73.0" cy="242.5" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="260.5" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="257.0" cy="242.5" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="260.5" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">C₃: only the cycle arrows (and x)</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The cycle frames C_r, r an odd prime</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(Corollary 16): absent, all smaller images</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">present.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="410.0" cy="148.0" rx="70.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="410.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Σ</text>
+<text x="410.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">the finitely many χ_F used</text>
+<ellipse cx="640.0" cy="148.0" rx="60.0" ry="35.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="640.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C_r</text>
+<text x="640.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">r &gt; every |F|, F ∈ Σ</text>
+<path d="M580.0,148.0 Q531.0,148.0 482.0,148.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M527.0,144.0 L535.0,152.0 M527.0,152.0 L535.0,144.0" stroke="#C0392B" stroke-width="2"/>
+<text x="525.0" y="198.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">no frame of Σ is an image of C_r</text>
+<rect x="327.0" y="222.0" width="325.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="238.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">C_r ⊨ ML^r ⊕ Σ ⊇ ψ,   but   C_r ⊭ χ_{C_r}</text>
+<text x="530.0" y="283.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">so ML^r ⊕ ψ cannot derive all χ_F</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A derivation of one axiom ψ uses finitely many χ_F; a large odd prime</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">cycle validates them all but not its own χ.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: superseded by Theorem 171 (unconditional, frames Z_k); its remarks (χ under p-morphisms) used in</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">logic.md §3 and Proposition 203 (L = L_𝔄)</text>
+</svg>

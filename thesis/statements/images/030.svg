@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 30</text>
+<text x="194.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The expected number of suitable sets for frame 215</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the factors of E[Y_n]</text>
+<text x="30.0" y="108.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">S independent</text>
+<text x="300.0" y="108.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">q^(k²)</text>
+<text x="30.0" y="138.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">C = Z(S) ∖ S</text>
+<text x="300.0" y="138.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">q^(ck)(1−qᵏ)^(n−k−c)</text>
+<text x="30.0" y="168.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(b) all → C</text>
+<text x="300.0" y="168.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">(1−q^c)ⁿ</text>
+<text x="30.0" y="198.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">|P| = j</text>
+<text x="300.0" y="198.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">binomial(n−k−c, q^c)</text>
+<text x="30.0" y="228.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(c) outside C → P</text>
+<text x="300.0" y="228.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">(1−q^j)^(n−c)</text>
+<text x="165.0" y="278.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">each factor uses new arrows: exact</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Fix S and C; P is then determined. Summing</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">over k, c, j gives E[Y_n] exactly.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="360" y1="214.5" x2="700" y2="214.5" stroke="#888" stroke-width="1"/>
+<text x="356.0" y="218.5" font-size="10" text-anchor="end" fill="#888" font-weight="normal" font-style="normal">0</text>
+<line x1="360" y1="228" x2="700" y2="228" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="103" x2="360" y2="228" stroke="#222" stroke-width="1.2"/>
+<path d="M377.0,225.7 L380.4,225.2 L383.8,224.8 L387.2,224.7 L390.6,224.2 L394.0,223.2 L397.4,222.0 L400.8,221.0 L407.6,219.9 L414.4,218.5 L421.2,214.7 L428.0,211.4 L441.6,207.8 L462.0,200.2 L496.0,180.4 L564.0,146.9 L700.0,105.4" fill="none" stroke="#0072B2" stroke-width="2"/>
+<text x="700.0" y="242.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">log₂ n (to 100)</text>
+<text x="356.0" y="85.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">log₁₀ E[Y_n],  p = ½</text>
+<rect x="327.0" y="288.0" width="377.9" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="303.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">log term ≈ L[2(1+ln γ) − γ + (1+ln β) − 2β] ≤ L ln 2</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">P(partition) ≤ E[Y_n], but E[Y_n] grows (about n at p = ½, at γ = 2, β</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">= ½), so the first moment cannot show absence; simulations up to n =</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">2048 match P ≈ E.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Lemma 46 and Theorem 52 (made rigorous there); mentioned in 45, 51</text>
+</svg>

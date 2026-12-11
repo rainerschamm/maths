@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 141</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A mutual pair, a seed without a loop and two hosts: a quadratic margin</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<path d="M161.1,144.1 Q130.7,206.6 100.4,269.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M126.7,202.6 L134.7,210.6 M126.7,210.6 L134.7,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.0,192.8 Q165.5,192.8 60.0,192.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,188.8 L169.5,196.8 M161.5,196.8 L169.5,188.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M225.0,278.0 Q165.5,261.4 106.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,265.7 L169.5,273.7 M161.5,273.7 L169.5,265.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M105.0,278.0 Q164.5,294.6 224.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,282.3 L168.5,290.3 M160.5,290.3 L168.5,282.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M91.7,270.1 Q83.5,230.3 54.8,201.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M74.3,229.1 L82.3,237.1 M74.3,237.1 L82.3,229.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M54.3,200.7 Q62.5,240.5 91.2,269.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M63.7,233.7 L71.7,241.7 M63.7,241.7 L71.7,233.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M46.0,186.8 C33.0,164.8 67.0,164.8 54.0,186.8" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">h₁</text>
+<circle cx="280.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="210.8" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">h₂</text>
+<circle cx="234.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">r</text>
+<circle cx="96.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">q′</text>
+<circle cx="50.0" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="210.8" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 7724535; absent 14 25 34 43 45 54 55</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">r, q′ miss each other; s has no loop; h₁ hosts</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">q′, h₂ hosts s.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="390.0" cy="128.0" rx="45.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="390.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">R</text>
+<text x="390.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ L</text>
+<ellipse cx="540.0" cy="128.0" rx="50.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="540.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q</text>
+<text x="540.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ 0.45 L</text>
+<ellipse cx="680.0" cy="128.0" rx="45.0" ry="25.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="680.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="680.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ 0.6 L</text>
+<path d="M435.0,128.0 Q461.5,140.0 488.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M457.5,130.0 L465.5,138.0 M457.5,138.0 L465.5,130.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M490.0,128.0 Q463.5,116.0 437.0,128.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M459.5,118.0 L467.5,126.0 M459.5,126.0 L467.5,118.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M676.0,101.0 C664.0,81.0 696.0,81.0 684.0,101.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<text x="530.0" y="198.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">large clusters Z(Q) and Z(S): Q and S can be small</text>
+<rect x="332.0" y="232.0" width="136.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="248.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[W″] = 2^(c·L²)</text>
+<rect x="332.0" y="281.0" width="357.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="296.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">common forbidden arrows &lt; 0.92 L per common point</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">With the margin of order L² one inequality handles every pair of</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">configurations: two configurations share at most the forbidden arrows</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">of the first among their common points.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule mutualPairSeedHosts (1 six-point class, 7724535, settled only by it); Corollary 165</text>
+</svg>

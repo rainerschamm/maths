@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 173</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The frames Z_k are absent, by a direct first moment</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="268.5" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="234.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="96.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="61.5" y2="184.8" stroke="#ddd" stroke-width="1.2"/>
+<path d="M172.9,140.3 Q216.3,164.2 259.7,188.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M212.3,160.2 L220.3,168.2 M212.3,168.2 L220.3,160.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M265.1,201.1 Q251.4,234.9 237.8,268.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M247.4,230.9 L255.4,238.9 M247.4,238.9 L255.4,230.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M225.0,278.0 Q165.5,278.0 106.0,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,274.0 L169.5,282.0 M161.5,282.0 L169.5,274.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M92.6,269.7 Q78.9,235.9 65.3,202.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M74.9,231.9 L82.9,239.9 M74.9,239.9 L82.9,231.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M69.4,188.5 Q112.8,164.6 156.2,140.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M108.8,160.6 L116.8,168.6 M108.8,168.6 L116.8,160.6" stroke="#C0392B" stroke-width="2"/>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="268.5" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="254.5" y="210.8" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="234.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="220.0" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="96.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="110.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<circle cx="61.5" cy="192.8" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="75.5" y="210.8" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">Z₅ = class 25032655</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Z_k (here k = 5): every arrow present except</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the cycle yᵢ → yᵢ₊₁.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="330.0" y="100.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Z_k-partition ⇔ Pᵢ = Z(Pᵢ₊₁) for all i (Lemma 173a)</text>
+<text x="330.0" y="118.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">Z(S): the points with no arrow into S</text>
+<line x1="360" y1="248" x2="690" y2="248" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="153" x2="360" y2="248" stroke="#222" stroke-width="1.2"/>
+<path d="M360.0,157.0 L368.2,159.9 L376.5,162.7 L384.8,165.5 L393.0,168.1 L401.2,170.7 L409.5,173.1 L417.8,175.5 L426.0,177.8 L434.2,180.1 L442.5,182.3 L450.8,184.4 L459.0,186.4 L467.2,188.4 L475.5,190.3 L483.8,192.1 L492.0,193.9 L500.2,195.6 L508.5,197.3 L516.8,198.9 L525.0,200.5 L533.2,202.0 L541.5,203.5 L549.8,204.9 L558.0,206.3 L566.2,207.6 L574.5,208.9 L582.8,210.2 L591.0,211.4 L599.2,212.5 L607.5,213.7 L615.8,214.8 L624.0,215.8 L632.2,216.9 L640.5,217.9 L648.8,218.8 L657.0,219.8 L665.2,220.7 L673.5,221.5 L681.8,222.4 L690.0,223.2" fill="none" stroke="#0072B2" stroke-width="2"/>
+<path d="M360.0,248.0 L368.2,245.6 L376.5,243.2 L384.8,240.9 L393.0,238.5 L401.2,236.1 L409.5,233.8 L417.8,231.4 L426.0,229.0 L434.2,226.6 L442.5,224.2 L450.8,221.9 L459.0,219.5 L467.2,217.1 L475.5,214.8 L483.8,212.4 L492.0,210.0 L500.2,207.6 L508.5,205.2 L516.8,202.9 L525.0,200.5 L533.2,198.1 L541.5,195.8 L549.8,193.4 L558.0,191.0 L566.2,188.6 L574.5,186.2 L582.8,183.9 L591.0,181.5 L599.2,179.1 L607.5,176.8 L615.8,174.4 L624.0,172.0 L632.2,169.6 L640.5,167.2 L648.8,164.9 L657.0,162.5 L665.2,160.1 L673.5,157.8 L681.8,155.4 L690.0,153.0" fill="none" stroke="#D55E00" stroke-width="2"/>
+<line x1="525.0" y1="153" x2="525.0" y2="248" stroke="#888" stroke-dasharray="3,3"/>
+<text x="525.0" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">t* ≈ L</text>
+<text x="690.0" y="262.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">t = |Pᵢ₊₁|</text>
+<text x="356.0" y="135.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">nq^t  and  t</text>
+<rect x="327.0" y="288.0" width="391.8" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="303.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[#] ≤ tr(Kᵏ)  ⇒  P(Z_k-partition) = O((log n)^(−k/2))</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Around the cycle the sizes must reproduce themselves, |Pᵢ| ≈</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">nq^|Pᵢ₊₁|; only cycles near the fixed point t* = nq^t* count, and each</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">step costs a factor of order 1/√t*.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 171 (absence of Z_k without Theorems 99, 27, 7, 3); note ml-as-not-finitely-axiomatisable.tex</text>
+</svg>

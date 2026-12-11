@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 174</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">All arrows but a cycle, with any loops removed: exponentially many axiom …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="77.6" y2="156.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="252.4" y2="156.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M73.6,158.4 C60.6,136.4 94.6,136.4 81.6,158.4" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M86.6,164.4 Q164.5,164.4 242.4,164.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,160.4 L168.5,168.4 M160.5,168.4 L168.5,160.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M246.9,171.5 Q209.0,220.8 171.1,270.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M205.0,216.8 L213.0,224.8 M205.0,224.8 L213.0,216.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M159.5,270.9 Q121.6,221.6 83.7,172.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M117.6,217.6 L125.6,225.6 M117.6,225.6 L125.6,217.6" stroke="#C0392B" stroke-width="2"/>
+<circle cx="77.6" cy="164.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="91.6" y="182.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="252.4" cy="164.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="238.4" y="182.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="165.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">Z₃ with the loop at y₁ removed: L = {1}</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Z_k^L: Z_k without the loops at the points of</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">L; here k = 3, L = {1}.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="330.0" y="103.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Claim 1: {yⱼ} a block ⇒ {yⱼ₋₁} a block</text>
+<text x="330.0" y="126.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Claim 2: if a point misses a block, some {yⱼ} is a block</text>
+<text x="330.0" y="149.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">⇒ proper quotients complete; no sink ⇒ absent: axiom frame</text>
+<rect x="327.0" y="182.0" width="317.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="198.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Z_k^L ≅ Z_k^L′  ⇔  L′ is a rotation of L</text>
+<rect x="327.0" y="237.0" width="400.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="253.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">axiom classes ≥ N₂(k) = (1/k) Σ φ(d) 2^(k/d) ≥ 2ᵏ/k</text>
+<text x="330.0" y="298.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">one axiom frame for every binary necklace of length k</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Removing loops creates no new congruence, and loop sets that are not</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">rotations of each other give different frames.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: superseded as a count by Theorem 175 and its successors (181 → … → 199); the first family of rigid,</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">non-simple axiom frames (Theorem 197)</text>
+</svg>

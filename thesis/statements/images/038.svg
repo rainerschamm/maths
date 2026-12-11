@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 38</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A partition is a solution of a system of set equations</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M82.0,150.2 Q164.5,150.2 247.0,150.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,146.2 L168.5,154.2 M160.5,154.2 L168.5,146.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M251.5,157.4 Q211.3,210.2 171.1,262.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M207.3,206.2 L215.3,214.2 M207.3,214.2 L215.3,206.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M161.0,264.9 C148.0,242.9 182.0,242.9 169.0,264.9" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="73.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="257.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">N_y₃ = {y₂,y₃}, N_y₂ = {y₁}, N_y₁ = ∅</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 221: N_t is the set of points without an</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">arrow to t.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="360" y1="218" x2="700" y2="218" stroke="#222" stroke-width="1.2"/>
+<line x1="360" y1="108" x2="360" y2="218" stroke="#222" stroke-width="1.2"/>
+<path d="M360.0,108.0 L365.7,110.2 L371.3,112.4 L377.0,114.6 L382.7,116.8 L388.3,119.0 L394.0,121.2 L399.7,123.4 L405.3,125.6 L411.0,127.8 L416.7,130.0 L422.3,132.2 L428.0,134.4 L433.7,136.6 L439.3,138.8 L445.0,141.0 L450.7,143.2 L456.3,145.4 L462.0,147.6 L467.7,149.8 L473.3,152.0 L479.0,154.2 L484.7,156.4 L490.3,158.6 L496.0,160.8 L501.7,163.0 L507.3,165.2 L513.0,167.4 L518.7,169.6 L524.3,171.8 L530.0,174.0 L535.7,176.2 L541.3,178.4 L547.0,180.6 L552.7,182.8 L558.3,185.0 L564.0,187.2 L569.7,189.4 L575.3,191.6 L581.0,193.8 L586.7,196.0 L592.3,198.2 L598.0,200.4 L603.7,202.6 L609.3,204.8 L615.0,207.0 L620.7,209.2 L626.3,211.4 L632.0,213.6 L637.7,215.8 L643.3,218.0 L649.0,218.0 L654.7,218.0 L660.3,218.0 L666.0,218.0 L671.7,218.0 L677.3,218.0 L683.0,218.0 L688.7,218.0 L694.3,218.0 L700.0,218.0" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="501.7" y1="108" x2="501.7" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="501.7" y="104.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">θL</text>
+<line x1="643.3" y1="108" x2="643.3" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="643.3" y="104.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">≈ L: seed</text>
+<text x="700.0" y="232.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">k / L, where k = |P|</text>
+<text x="356.0" y="90.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">log_n |Z(P)|</text>
+<text x="530.0" y="248.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">bounded k: cn;  θL: n^(1−θ);  ≈ L: aL (exact k);  &gt; L: ∅</text>
+<rect x="327.0" y="287.0" width="400.5" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="303.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">partition  ⇔  Z(P_t) = ⋃_{c ∈ N_t} P_c  for every t</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Typical sizes tie the equations together; a set of size about aL must</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">be chosen to within O(1): that is a seed. Frame 215 has no solution</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">with typical sizes.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: the most cited statement here (about 60): 39, 41, 42, 52, 57–61, 64, …, 192</text>
+</svg>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 167</text>
+<text x="206.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Images are quotients by congruences</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">a congruence</text>
+<ellipse cx="80.0" cy="198.0" rx="40.0" ry="55.0" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="80.0" y="198.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">A ∋ x</text>
+<text x="80.0" y="214.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">central block</text>
+<ellipse cx="235.0" cy="128.0" rx="55.0" ry="30.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="235.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">B₁</text>
+<ellipse cx="235.0" cy="258.0" rx="55.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="235.0" y="263.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">B₂</text>
+<path d="M118.0,180.8 Q154.4,164.4 190.8,148.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M118.5,212.9 Q153.4,226.4 188.3,239.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M235.0,158.0 Q224.6,192.0 235.0,226.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M235.0,228.0 Q245.4,194.0 235.0,160.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M236.2,190.0 L244.2,198.0 M236.2,198.0 L244.2,190.0" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Blocks such that, for any two blocks, every</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">point or no point of one has an arrow into the</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">other.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="330.0" y="103.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(a) onto p-morphic images = quotients F/θ (fibres are blocks)</text>
+<text x="330.0" y="133.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(b) A sees every block; other pairs all-or-none</text>
+<text x="330.0" y="163.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(c) M(C) = points with no arrow into C: a union of blocks</text>
+<rect x="327.0" y="202.0" width="408.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="218.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">axiom frame  ⇔  absent and no proper quotient absent</text>
+<text x="330.0" y="268.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">used as: collapsing T into x is a congruence iff no absent arc leaves T</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Forth and back make the fibres of a p-morphism all-or-none; minimality</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">is then a finite check over divisions into blocks</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(CentralFrames.absentQuotient).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorems 168–170, 172, 174–177, 181–183, 188, 189, 194, 195, 197–199, 202, 208, 210, 216, 217, 225</text>
+</svg>

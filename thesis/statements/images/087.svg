@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 87</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Clusters on a cycle of absent arrows</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the object</text>
+<ellipse cx="165.0" cy="118.0" rx="40.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="165.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₁</text>
+<text x="165.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k₁</text>
+<ellipse cx="260.0" cy="238.0" rx="40.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="260.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₂</text>
+<text x="260.0" y="254.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k₂</text>
+<ellipse cx="70.0" cy="238.0" rx="40.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="70.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₃</text>
+<text x="70.0" y="254.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k₃</text>
+<path d="M181.3,138.6 Q211.9,177.2 242.5,215.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M207.9,173.2 L215.9,181.2 M207.9,181.2 L215.9,173.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M220.0,238.0 Q166.0,238.0 112.0,238.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M162.0,234.0 L170.0,242.0 M162.0,242.0 L170.0,234.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M86.3,217.4 Q116.9,178.8 147.5,140.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M112.9,174.8 L120.9,182.8 M112.9,182.8 L120.9,174.8" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="298.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">every outside point hits each P_i</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">r clusters, no arrow from P_i to P_(i+1); r =</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">1 is an independent set, r = 2 an isolated</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">pair.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="322.0" y="104.0" width="379.7" height="21.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="330.0" y="118.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">T = Π (n^k_i / k_i!)·e^(−ρ_i n q^k_i) · q^(Σ k_i k_(i+1))</text>
+<text x="340.0" y="163.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">n^k / k! ≈ q^(−k²) for k ≈ L: choices and absent arrows cancel</text>
+<text x="340.0" y="185.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">what is left is a power of log n, with no upper limit on the sizes</text>
+<rect x="322.0" y="233.0" width="315.3" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="330.0" y="248.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Σ_(k_i ≥ K−A) T ≤ (log n)^O(1) · Π ρ_i^(−K)</text>
+<text x="340.0" y="288.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">a weight ρ_i &lt; 1 costs ρ_i^(−K) ≤ n^(log₁/q(1/ρ_i))</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The leading orders cancel, so a cycle of forced clusters is worth at</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">most a power of log n; everything else in a frame must then pay a</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">power of n.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorems 88, 89, 90, 91, 108, 109, 111 (the sharp bound of the criterion family)</text>
+</svg>

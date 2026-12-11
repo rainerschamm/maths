@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 39</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">In-seeds</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="110.6" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="110.6" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<path d="M110.6,164.6 Q110.6,209.5 110.6,254.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M106.6,205.5 L114.6,213.5 M106.6,213.5 L114.6,205.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M219.4,255.4 Q219.4,210.5 219.4,165.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M215.4,206.5 L223.4,214.5 M215.4,214.5 L223.4,206.5" stroke="#C0392B" stroke-width="2"/>
+<circle cx="110.6" cy="264.4" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="110.6" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="282.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s₁</text>
+<circle cx="110.6" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="173.6" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">c₁</text>
+<circle cx="219.4" cy="155.6" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="219.4" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="173.6" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">s₂</text>
+<circle cx="219.4" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="282.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c₂</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">frame 49135: only c₁ → s₁, c₂ → s₂ absent</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Five-point frame 49135: two seeds with loops</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">and their classes; frame 221 is the case a =</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">1.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="395.0" cy="123.0" rx="60.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="395.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S_i</text>
+<text x="395.0" y="139.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">seed, k_i points</text>
+<ellipse cx="620.0" cy="123.0" rx="60.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="620.0" y="123.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C_i = Z(S_i)</text>
+<text x="620.0" y="139.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">|C_i| ≈ U_i</text>
+<ellipse cx="620.0" cy="238.0" rx="75.0" ry="27.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="620.0" y="238.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">R_J</text>
+<text x="620.0" y="254.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">bulk, missing J</text>
+<path d="M560.0,123.0 Q508.5,123.0 457.0,123.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M504.5,119.0 L512.5,127.0 M504.5,127.0 L512.5,119.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M620.0,210.5 Q620.0,180.2 620.0,150.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="630.0" y="184.2" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">misses C_i iff i ∈ J</text>
+<text x="335.0" y="208.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(A4): every J ⊆ I has a</text>
+<text x="335.0" y="223.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">bulk point to receive R_J</text>
+<rect x="327.0" y="295.0" width="322.2" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="310.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">many independent seeds; few fail (L. 33, 40)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Seeds of chosen size force their classes, and the classes sort the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">bulk; a seed without a loop is found among concentrated independent</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">sets, the rest are fixed in advance.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule SEED (24 six-point classes, with 41, 42, 44); extended by Theorem 57; contains frame 221</text>
+</svg>

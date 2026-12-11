@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 238</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frames for υ₂, υ₃, ψ₃: every type without g₁ is classified</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frames H^τ_(σ,f) (schematic)</text>
+<circle cx="165.0" cy="103.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="165.0" y="92.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r̂</text>
+<circle cx="80.0" cy="168.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="80.0" y="157.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">ŷ_C</text>
+<circle cx="250.0" cy="168.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="250.0" y="157.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">ŷ_B</text>
+<ellipse cx="70.0" cy="248.0" rx="40.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="70.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D̂_αβ</text>
+<ellipse cx="165.0" cy="248.0" rx="40.0" ry="22.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Ê_αβ</text>
+<ellipse cx="260.0" cy="248.0" rx="40.0" ry="22.0" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="260.0" y="253.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">K̂_αβ</text>
+<ellipse cx="165.0" cy="303.0" rx="100.0" ry="15.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="308.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">bulk labels B̂</text>
+<path d="M158.6,107.9 Q123.3,134.9 87.9,161.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M171.4,107.9 Q206.7,134.9 242.1,161.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Four D-, E- and K-classes, bulk labels by the</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">classes missed; p at ŷ_C and the D̂: r̂ has</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">υ₂, υ₃ or ψ₃ (by r̂’s arrows to D̂, Ê).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="332.0" y="97.0" width="279.9" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="113.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">key: w = |M_D| + |M_E| + 2|M_K| = 4</text>
+<text x="345.0" y="143.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">w ≤ 3: the class is large;  w = 4: sign pattern σ (186 keys)</text>
+<text x="345.0" y="165.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">f = (f_C, f_B, f_r): the arrows ŷ_C → r̂, ŷ_B → r̂, r̂ → r̂</text>
+<rect x="332.0" y="202.0" width="355.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="218.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">lim inf P(some H-partition) ≥ 0.0213, 0.00060</text>
+<text x="345.0" y="248.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">c(υ₂) = c(ψ₃) = 0.0213,  c(υ₃) = 0.00060; 1,047 to 2,535 points</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The cores of Theorem 235 sorted as in Theorems 230 and 231; some H is</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">not absent, none is present (232(d), 235(a)), so it oscillates.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: all nine types without g₁ classified; table of logic.md §7: 34,926 not absent, 19,759 unclassified</text>
+</svg>

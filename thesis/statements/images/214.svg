@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 214</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A frame with 16 points that realises T₂ and oscillates between 0 and 1</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame F₂ (schematic)</text>
+<circle cx="60.0" cy="118.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="60.0" y="107.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="45.0" y="123.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">w</text>
+<circle cx="265.0" cy="113.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="265.0" y="102.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">j</text>
+<ellipse cx="170.0" cy="198.0" rx="45.0" ry="23.0" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="170.0" y="198.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">q₁, q₀</text>
+<text x="170.0" y="214.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">small</text>
+<ellipse cx="265.0" cy="198.0" rx="40.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="265.0" y="198.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">u₁, u₀</text>
+<text x="265.0" y="214.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">small, → j</text>
+<ellipse cx="130.0" cy="293.0" rx="95.0" ry="20.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="130.0" y="293.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">z^m_a</text>
+<text x="130.0" y="309.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">10 big; miss ≤ 1 small</text>
+<path d="M56.0,109.0 C44.0,89.0 76.0,89.0 64.0,109.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M63.0,125.4 Q92.1,198.3 121.3,271.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M259.0,118.3 Q226.4,147.5 193.8,176.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M265.0,121.0 Q265.0,147.0 265.0,173.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M261.0,143.0 L269.0,151.0 M261.0,151.0 L269.0,143.0" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">F₂: w with a loop, j, four small and ten big</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">points; p at w, j, u₁, u₀ gives w the type T₂.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="335.0" y="93.0" width="190.0" height="110.0" rx="6" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="1.2"/>
+<text x="341.0" y="107.0" font-size="11" text-anchor="start" fill="#009E73" font-weight="normal" font-style="normal">n*_s (inside W)</text>
+<text x="430.0" y="143.0" font-size="13" text-anchor="middle" fill="#009E73" font-weight="normal" font-style="normal">P(F₂-partition) → 1</text>
+<text x="430.0" y="163.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">the blocks of Theorem 213</text>
+<rect x="535.0" y="93.0" width="190.0" height="110.0" rx="6" fill="#C0392B" fill-opacity="0.10" stroke="#C0392B" stroke-width="1.2"/>
+<text x="541.0" y="107.0" font-size="11" text-anchor="start" fill="#C0392B" font-weight="normal" font-style="normal">n_k, and outside W</text>
+<text x="630.0" y="143.0" font-size="13" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">P(F₂-partition) → 0</text>
+<text x="630.0" y="163.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">F₂ realises T₂ (Thm 209)</text>
+<rect x="337.0" y="247.0" width="325.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="345.0" y="263.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">lim inf = 0,  lim sup = 1:  F₂ oscillates</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Along n*_s the pairs (D, r) of Theorem 213, split by their arrows to r</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">and D, give an F₂-partition; elsewhere any partition would pull back</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">T₂, which Theorem 209 excludes.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: ¬T₂ ∉ Λ: all four 3-types of K₅ are realised on frames that are not absent; the model for the frames of</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">230, 231, 238</text>
+</svg>

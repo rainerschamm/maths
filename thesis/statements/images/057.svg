@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 57</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">In-seeds without the condition q &gt; 1/e</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="110.6" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="110.6" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<path d="M117.0,258.0 Q164.6,210.4 212.3,162.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.6,206.4 L168.6,214.4 M160.6,214.4 L168.6,206.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M119.6,155.6 Q164.5,155.6 209.4,155.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,151.6 L168.5,159.6 M160.5,159.6 L168.5,151.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M219.4,164.6 Q219.4,209.5 219.4,254.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M215.4,205.5 L223.4,213.5 M215.4,213.5 L223.4,205.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M215.4,258.4 C202.4,236.4 236.4,236.4 223.4,258.4" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="110.6" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="282.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">b₁</text>
+<circle cx="110.6" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="173.6" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">b₂</text>
+<circle cx="219.4" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="173.6" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">c</text>
+<circle cx="219.4" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="282.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">frame 30651: seed s without a loop, class c</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 30651 (with 30655): the in-seed frames</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">of Theorem 39 whose loopless seed has a bulk</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">point missing c.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="390.0" cy="138.0" rx="50.0" ry="27.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="390.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S = P_s₁</text>
+<text x="390.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">independent</text>
+<ellipse cx="540.0" cy="138.0" rx="50.0" ry="27.5" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="540.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">C = P_c₁</text>
+<text x="540.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">Z(S) \ S</text>
+<ellipse cx="675.0" cy="138.0" rx="60.0" ry="27.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="675.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P_b</text>
+<text x="675.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">⊆ Z(C)</text>
+<ellipse cx="540.0" cy="238.0" rx="60.0" ry="22.5" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="540.0" y="243.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">every point</text>
+<path d="M386.0,108.5 C374.0,88.5 406.0,88.5 394.0,108.5" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M490.0,138.0 Q466.0,138.0 442.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M462.0,134.0 L470.0,142.0 M462.0,142.0 L470.0,134.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M590.0,138.0 Q601.5,138.0 613.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M597.5,134.0 L605.5,142.0 M597.5,142.0 L605.5,134.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M567.1,217.9 Q604.5,190.3 641.8,162.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="332.0" y="283.0" width="398.8" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">same exponent ψ(n) as frame 221: present for q &gt; 0.0687</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A partition gives exactly the sets counted for frame 221, so (b) is</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">its first moment; (a) takes |S| with γ ∈ Λ_n, g(γ) ≥ δ and reruns</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">steps 1 and 3 of Theorem 55(a).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: nothing in the classifier (at p = ½ Theorem 39 suffices); extends Theorem 39 to every p; cited in</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">README</text>
+</svg>

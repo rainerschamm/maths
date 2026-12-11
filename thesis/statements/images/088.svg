@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 88</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A first-moment criterion for any frame</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="176.5" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="142.0" y2="191.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="191.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M183.7,272.6 Q227.9,239.3 272.0,205.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M223.9,235.3 L231.9,243.3 M223.9,243.3 L231.9,235.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M58.7,138.4 Q156.9,195.4 270.4,197.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M156.7,177.6 L164.7,185.6 M156.7,185.6 L164.7,177.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M50.0,261.9 Q50.0,203.9 50.0,146.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M46.0,199.9 L54.0,207.9 M46.0,207.9 L54.0,199.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M58.6,268.2 Q173.0,263.1 270.4,202.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M164.8,245.3 L172.8,253.3 M164.8,253.3 L172.8,245.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M134.6,194.8 Q96.4,168.2 58.2,141.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M92.4,164.2 L100.4,172.2 M92.4,172.2 L100.4,164.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M134.9,205.4 Q96.4,235.1 57.9,264.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M92.4,231.1 L100.4,239.1 M92.4,239.1 L100.4,231.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M151.0,199.9 Q210.5,216.5 270.0,199.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M206.5,204.2 L214.5,212.2 M206.5,212.2 L214.5,204.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.3,197.5 Q173.1,140.5 59.6,138.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M165.3,150.3 L173.3,158.3 M165.3,158.3 L173.3,150.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.4,202.6 Q157.0,207.7 59.6,268.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M157.2,217.5 L165.2,225.5 M157.2,225.5 L165.2,217.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.0,199.9 Q211.5,183.3 152.0,199.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M207.5,187.6 L215.5,195.6 M207.5,195.6 L215.5,187.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M276.0,193.9 C263.0,171.9 297.0,171.9 284.0,193.9" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="176.5" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="190.5" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="50.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="50.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="142.0" cy="199.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="156.0" y="217.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<circle cx="280.0" cy="199.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="217.9" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">all other arrows present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 1357295, the example in the statement: S</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">= {y₂,…,y₅} has the cycle 32, 43, 42 and y₅</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">paid.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="410.0" cy="158.0" rx="65.0" ry="35.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="410.0" y="158.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">small</text>
+<text x="410.0" y="174.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">clusters ≤ b</text>
+<ellipse cx="640.0" cy="158.0" rx="75.0" ry="40.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="640.0" y="158.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">large</text>
+<text x="640.0" y="174.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">clusters &gt; B′</text>
+<path d="M565.0,158.0 Q521.0,158.0 477.0,158.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="521.0" y="152.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">pattern π_a</text>
+<text x="340.0" y="233.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">a gap (B_j, B_(j+1)] that no cluster size hits splits the points</text>
+<text x="340.0" y="253.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">each split S: excluded (E1–E3), or crudely or sharply bounded</text>
+<rect x="332.0" y="282.0" width="317.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(F-partition) ≤ (log n)^C / n,  every p</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A finite check on the arrows of F, not on p: every way of calling</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">clusters small or large is either impossible or outweighed (cycles</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">cost a power of log n, Lemma 87; paid points gain a power of n).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule CRITERION (101 six-point classes alone; holds for 286,025); 90, 91, 92, 106, 108–111, 144, 145,</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">159; FirstMoment.java; 97, 98, 171</text>
+</svg>

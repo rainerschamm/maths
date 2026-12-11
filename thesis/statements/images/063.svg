@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 63</text>
+<text x="122.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Two good sets that share few points, for determined configurations</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">two configurations</text>
+<ellipse cx="125.0" cy="148.0" rx="75.0" ry="35.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="125.0" y="153.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal"></text>
+<ellipse cx="205.0" cy="148.0" rx="75.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="205.0" y="153.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal"></text>
+<text x="75.0" y="153.0" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">S</text>
+<text x="255.0" y="153.0" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">S′</text>
+<text x="165.0" y="153.0" font-size="14" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">i</text>
+<text x="165.0" y="218.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">i = |S ∩ S′| ≤ εL,  ε = 1/100</text>
+<text x="165.0" y="248.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">cells x_XY′ = |X ∩ Y′|, a = sum of the others</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Two good seeds of frame 30639 or 16239 that</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">share few points.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="332.0" y="102.0" width="325.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="118.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(G_ω ∧ G_ω′) ≤ (1+o(1)) π₀² · q^(−Λ) · Δ</text>
+<text x="340.0" y="163.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">Λ = arrows forbidden by both configurations</text>
+<text x="340.0" y="188.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">each product: one factor counts points of B (≤ L),</text>
+<text x="340.0" y="206.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">the other points of C ∪ P, S′ or S (≤ 2L + 1)</text>
+<rect x="332.0" y="242.0" width="227.1" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="258.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">30639: Λ ≤ i·(…) + ⅔ (L+1)·a</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The coinciding forbidden arrows grow only linearly in the overlap a</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">with slope ⅔L &lt; L, which the count of pairs (9L²/n)^a pays for.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorem 62; template for the sketch of 15831 in Theorem 59; Theorem 178</text>
+</svg>

@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 208</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">A present frame F_t with ten non-central points realises t</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="177.7" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="192.6" y2="199.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="245.5" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="84.5" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M58.1,189.5 Q147.3,231.6 236.5,273.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M143.3,227.6 L151.3,235.6 M143.3,235.6 L151.3,227.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.9,189.5 Q182.7,231.6 93.5,273.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M178.7,227.6 L186.7,235.6 M178.7,235.6 L186.7,227.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M169.4,143.8 Q205.0,206.6 240.6,269.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M201.0,202.6 L209.0,210.6 M201.0,210.6 L209.0,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M160.6,143.8 Q108.0,196.9 89.4,269.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M112.5,197.7 L120.5,205.7 M112.5,205.7 L120.5,197.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M185.1,211.9 Q130.4,229.3 92.9,272.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M130.7,231.7 L138.7,239.7 M130.7,239.7 L138.7,231.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M240.1,270.8 Q219.3,242.9 198.6,215.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M215.3,238.9 L223.3,246.9 M215.3,246.9 L223.3,238.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M241.5,272.0 C228.5,250.0 262.5,250.0 249.5,272.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M236.5,278.0 Q165.5,258.7 94.5,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,264.3 L169.5,272.3 M161.5,272.3 L169.5,264.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M88.9,270.2 Q141.5,217.1 160.1,144.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M129.0,208.3 L137.0,216.3 M129.0,216.3 L137.0,208.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M92.0,273.1 Q146.7,255.7 184.2,212.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M138.4,245.3 L146.4,253.3 M138.4,253.3 L146.4,245.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M93.5,278.0 Q164.5,297.3 235.5,278.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,283.7 L168.5,291.7 M160.5,291.7 L168.5,283.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M80.5,272.0 C67.5,250.0 101.5,250.0 88.5,272.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="203.7" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">X₁₀</text>
+<circle cx="280.0" cy="185.7" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="203.7" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">X₀₁</text>
+<circle cx="165.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₀₀</text>
+<circle cx="192.6" cy="207.0" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="206.6" y="225.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">u₀</text>
+<circle cx="245.5" cy="278.0" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="231.5" y="296.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">j</text>
+<circle cx="84.5" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="84.5" cy="278.0" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="98.5" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">w</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">image of F_t; X_ab = {x_ab, y_ab}; t at w</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The seven-point image of F_t (first row of</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(b)), p true at w, j, u₀; the least size on</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">which t occurs on a present frame.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<circle cx="370.0" cy="118.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="370.0" y="107.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">w</text>
+<ellipse cx="370.0" cy="248.0" rx="40.0" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="370.0" y="248.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">J</text>
+<text x="370.0" y="264.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">S ∖ {w}</text>
+<ellipse cx="540.0" cy="118.0" rx="55.0" ry="23.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="540.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">X_ab</text>
+<text x="540.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">w → v</text>
+<ellipse cx="540.0" cy="248.0" rx="55.0" ry="23.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="540.0" y="248.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Y_ab</text>
+<text x="540.0" y="264.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">hit by J, not by w</text>
+<ellipse cx="680.0" cy="183.0" rx="40.0" ry="23.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="680.0" y="183.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">U_a</text>
+<text x="680.0" y="199.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">not hit</text>
+<path d="M378.0,118.0 Q430.5,118.0 483.0,118.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M376.4,122.9 Q444.2,174.7 512.0,226.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M440.2,170.7 L448.2,178.7 M440.2,178.7 L448.2,170.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M410.0,248.0 Q446.5,248.0 483.0,248.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M407.9,240.0 Q529.4,240.5 640.5,191.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M522.8,224.1 L530.8,232.1 M522.8,232.1 L530.8,224.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M642.4,190.9 Q521.0,190.5 409.9,239.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<rect x="332.0" y="293.0" width="350.1" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="308.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">blocks large on 207’s event ⇒ F_t-partition a.s.</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Split the points outside S by whether w sees them, whether they see w</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">and J, and whether J hits them; on the event of Theorem 207 (plus</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(h1)-(h3)) these nine blocks form an F_t-partition.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule IndependentSetFrames.imageOfFt (MOMENT, 5 seven-point classes); generalised by 210; the model for</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">212, 214; decides the test case of 206(d)</text>
+</svg>

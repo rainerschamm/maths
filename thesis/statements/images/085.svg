@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 85</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Out-forests, with or without an anchor</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="142.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="211.0" y2="128.0" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="268.5" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M77.1,144.0 Q107.3,203.0 137.4,262.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M103.3,199.0 L111.3,207.0 M103.3,207.0 L111.3,199.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M146.1,262.9 Q176.3,203.9 206.4,144.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M172.3,199.9 L180.3,207.9 M172.3,207.9 L180.3,199.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M214.5,144.3 Q239.6,203.0 264.6,261.7" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M235.6,199.0 L243.6,207.0 M235.6,207.0 L243.6,199.0" stroke="#C0392B" stroke-width="2"/>
+<circle cx="73.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="154.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="142.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="156.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="211.0" cy="136.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="197.0" y="154.0" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="268.5" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="254.5" y="288.9" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">a path out-forest: y₁ ↛ y₂ ↛ y₃ ↛ y₄, loops</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Path frames (the frames of Theorem 171): every</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">point is missed only by its parent.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="375.0" cy="138.0" rx="40.0" ry="22.5" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="375.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(y₁)</text>
+<text x="375.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">hit by all</text>
+<ellipse cx="480.0" cy="138.0" rx="40.0" ry="22.5" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="480.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(y₂)</text>
+<ellipse cx="585.0" cy="138.0" rx="40.0" ry="22.5" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="585.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(y₃)</text>
+<ellipse cx="690.0" cy="138.0" rx="40.0" ry="22.5" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="690.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P(y₄)</text>
+<path d="M415.0,138.0 Q426.5,138.0 438.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M422.5,134.0 L430.5,142.0 M422.5,142.0 L430.5,134.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M520.0,138.0 Q531.5,138.0 543.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M527.5,134.0 L535.5,142.0 M527.5,142.0 L535.5,134.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M625.0,138.0 Q636.5,138.0 648.0,138.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M632.5,134.0 L640.5,142.0 M632.5,142.0 L640.5,134.0" stroke="#C0392B" stroke-width="2"/>
+<text x="530.0" y="208.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">each inner cluster: ≈ L points, hit by all outside its parent,</text>
+<text x="530.0" y="226.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">yet thin: c_u·L points miss it (Lemma 84 inside K_u·L points)</text>
+<rect x="332.0" y="273.0" width="329.2" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="288.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">c_u = (4/ε)·max(1, K_t),  K_u = e^((c_u+2)/q)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Each cluster with children is chosen thin, so the points that miss it</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">are the material for its children; the constants grow from the leaves</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">to the roots. In (b) all is built beside an anchor.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rules outForest (SEED, 5) and anchoredOutForest (ANCHORED, 120 six-point classes); 86, 100, 190, 192;</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">headline: Theorem 171 (Conjecture 4.8) via 85(a) for path frames</text>
+</svg>

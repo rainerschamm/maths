@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 45</text>
+<text x="146.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Frame 215 is present</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M248.0,150.2 Q165.5,150.2 83.0,150.2" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,146.2 L169.5,154.2 M161.5,154.2 L169.5,146.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M251.5,157.4 Q211.3,210.2 171.1,262.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M207.3,206.2 L215.3,214.2 M207.3,214.2 L215.3,206.2" stroke="#C0392B" stroke-width="2"/>
+<path d="M161.0,264.9 C148.0,242.9 182.0,242.9 169.0,264.9" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="73.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="257.0" cy="150.2" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="165.0" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">frame 215</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 215, the hardest four-point frame:</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">present at p = ½ (for p &lt; 0.7485 by Theorem</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">52).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="335.0" y="103.0" width="110.0" height="55.0" rx="6" fill="#009E73" fill-opacity="0.10" stroke="#009E73" stroke-width="1.2"/>
+<text x="341.0" y="117.0" font-size="11" text-anchor="start" fill="#009E73" font-weight="normal" font-style="normal">i ≤ L/3</text>
+<text x="342.0" y="148.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">L. 48: ≤ (1+ε)σ²</text>
+<rect x="445.0" y="103.0" width="70.0" height="55.0" rx="6" fill="#888" fill-opacity="0.10" stroke="#888" stroke-width="1.2"/>
+<text x="451.0" y="117.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">≤ L/2</text>
+<text x="450.0" y="148.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">trivial</text>
+<rect x="515.0" y="103.0" width="90.0" height="55.0" rx="6" fill="#888" fill-opacity="0.10" stroke="#888" stroke-width="1.2"/>
+<text x="521.0" y="117.0" font-size="11" text-anchor="start" fill="#888" font-weight="normal" font-style="normal">m &gt; L/4</text>
+<text x="520.0" y="148.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">L. 47(b)</text>
+<rect x="605.0" y="103.0" width="80.0" height="55.0" rx="6" fill="#0072B2" fill-opacity="0.10" stroke="#0072B2" stroke-width="1.2"/>
+<text x="611.0" y="117.0" font-size="11" text-anchor="start" fill="#0072B2" font-weight="normal" font-style="normal">m ≤ L/4</text>
+<text x="610.0" y="148.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">L. 49</text>
+<rect x="685.0" y="103.0" width="40.0" height="55.0" rx="6" fill="#D55E00" fill-opacity="0.10" stroke="#D55E00" stroke-width="1.2"/>
+<text x="691.0" y="117.0" font-size="11" text-anchor="start" fill="#D55E00" font-weight="normal" font-style="normal">i=k</text>
+<text x="690.0" y="148.0" font-size="10" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">1/E[W]</text>
+<text x="530.0" y="183.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">overlap i = |S ∩ S′| of two good sets</text>
+<rect x="327.0" y="217.0" width="317.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="233.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[W²]/E[W]² = Σ_i h_i·q^(−i²)·B_i/σ² → 1</text>
+<text x="335.0" y="273.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">count sets S, not triples (S, C, P): S determines C and P,</text>
+<text x="335.0" y="289.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">so pairs with the same S and different C, P never appear</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A second moment over good independent sets: only small overlaps</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">matter, and there every further coincidence costs about n^(−1/2); E[W]</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">→ ∞ by Lemma 46.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule MOMENT (with 52, 53); generalised by Theorem 52; 62, 77, 82, 100, 101, 103, 143, 184</text>
+</svg>

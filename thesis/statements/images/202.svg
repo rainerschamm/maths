@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 202</text>
+<text x="206.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Attaching a sink that sees only itself makes every frame but the …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="77.6" y2="156.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="252.4" y2="156.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="270.0" stroke="#ddd" stroke-width="1.2"/>
+<path d="M86.6,164.4 Q164.5,185.4 242.4,164.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,170.9 L168.5,178.9 M160.5,178.9 L168.5,170.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M243.4,164.4 Q165.5,143.4 87.6,164.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M161.5,149.9 L169.5,157.9 M161.5,157.9 L169.5,149.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M159.5,270.9 Q121.6,221.6 83.7,172.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M117.6,217.6 L125.6,225.6 M117.6,225.6 L125.6,217.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M170.5,270.9 Q208.4,221.6 246.3,172.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M204.4,217.6 L212.4,225.6 M204.4,225.6 L212.4,217.6" stroke="#C0392B" stroke-width="2"/>
+<circle cx="77.6" cy="164.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="91.6" y="182.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="252.4" cy="164.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="238.4" y="182.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="165.0" cy="278.0" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="165.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">s</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">H (two arrows missing) + s</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">H + s: everyone sees s, s sees only itself.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="330.0" y="103.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(a) ≥ 2 absent arrows in H, plus the k from s: ≥ k + 2 absent</text>
+<text x="330.0" y="123.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">no host (s misses k ≥ 2 points) ⇒ sparse frame, Theorem 17</text>
+<text x="330.0" y="153.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(c) one absent arrow u ↛ v: H ↠ frame 11, so H + s ↠ 11 + s,</text>
+<text x="330.0" y="171.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">absent by Theorem 27 (a missing loop: 255 + s, Thm 76, p = ½)</text>
+<rect x="327.0" y="207.0" width="287.4" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="223.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">H + s is absent unless H is complete</text>
+<text x="330.0" y="268.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(d) p = ½, k = 3, 4, 5: present iff H is complete</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Images of H carry over to images of H + s, so one missing arrow is</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">already fatal.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: side result: closes the hope (history step 140) of axiom frames with o(k) fixed arrows; counting thread</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">of Theorems 197, 198</text>
+</svg>

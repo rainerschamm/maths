@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 216</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The formula "not τ*" is not derivable from the χ_F; Conjecture 4.5 fails …</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="73.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="73.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="257.0" y2="142.2" stroke="#ddd" stroke-width="1.2"/>
+<path d="M73.0,159.2 Q73.0,210.0 73.0,260.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M82.0,270.9 Q164.5,270.9 247.0,270.9" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M253.0,144.2 C240.0,122.2 274.0,122.2 261.0,144.2" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<circle cx="73.0" cy="150.2" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="73.0" cy="150.2" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="168.2" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">r</text>
+<circle cx="73.0" cy="270.9" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="87.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">p</text>
+<circle cx="257.0" cy="270.9" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="288.9" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">d</text>
+<circle cx="257.0" cy="150.2" r="6" fill="#222" stroke="#222" stroke-width="1.8"/>
+<text x="243.0" y="168.2" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">l</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">F*: only these arrows (and x); τ* at r</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">F* ∈ T₄ is simple; all non-central points</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">colour 1 (filled), τ* = (1, {A, B′}) at r.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="395.0" cy="138.0" rx="55.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="395.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F*</text>
+<text x="395.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">τ* at r</text>
+<ellipse cx="640.0" cy="138.0" rx="75.0" ry="30.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="640.0" y="138.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">G_N</text>
+<text x="640.0" y="154.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">simple, N points</text>
+<path d="M450.0,138.0 Q506.5,138.0 563.0,138.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="520.0" y="108.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">one-point extensions</text>
+<text x="530.0" y="193.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">images of G_N: itself and the reflexive point</text>
+<rect x="327.0" y="228.0" width="301.4" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="243.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">G_N ⊨ ML^r ⊕ {χ_F : F ∈ 𝔉}  but  G_N ⊭ φ*</text>
+<rect x="327.0" y="280.0" width="295.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">φ* ∈ ML^as ∖ L at p = ½ (Theorem 215)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Nothing old sees the new points, so r keeps τ*; a derivation uses</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">finitely many χ_F, and a large simple G_N maps onto none of them.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: headline: Conjecture 4.5 fails at p = ½ (first proof); Theorem 217 (same argument), 225 (generalises),</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">237 (every p); note conjecture-4-5-fails.tex (first version)</text>
+</svg>

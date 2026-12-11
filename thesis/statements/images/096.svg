@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Proposition 96</text>
+<text x="194.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">There is more than one almost sure logic</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="110.6" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="110.6" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="147.6" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="219.4" y2="256.4" stroke="#ddd" stroke-width="1.2"/>
+<path d="M119.6,264.4 Q164.5,264.4 209.4,264.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,260.4 L168.5,268.4 M160.5,268.4 L168.5,260.4" stroke="#C0392B" stroke-width="2"/>
+<path d="M119.6,155.6 Q164.5,155.6 209.4,155.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.5,151.6 L168.5,159.6 M160.5,159.6 L168.5,151.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M117.0,162.0 Q164.6,209.6 212.3,257.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M160.6,205.6 L168.6,213.6 M160.6,213.6 L168.6,205.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M215.4,149.6 C202.4,127.6 236.4,127.6 223.4,149.6" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M219.4,164.6 Q206.3,209.5 219.4,254.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M208.9,205.5 L216.9,213.5 M208.9,213.5 L216.9,205.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M219.4,255.4 Q232.4,210.5 219.4,165.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M221.9,206.5 L229.9,214.5 M221.9,214.5 L229.9,206.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M215.4,258.4 C202.4,236.4 236.4,236.4 223.4,258.4" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="110.6" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="282.4" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="110.6" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="124.6" y="173.6" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="219.4" cy="155.6" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="173.6" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="219.4" cy="264.4" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="205.4" y="282.4" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">frame 13111: oscillating at p = ½</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Frame 13111, one of the four oscillating</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">five-point frames of part (c).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="350" y1="218" x2="710" y2="218" stroke="#222" stroke-width="1.2"/>
+<line x1="350" y1="98" x2="350" y2="218" stroke="#222" stroke-width="1.2"/>
+<path d="M350.0,218.0 L351.8,218.0 L353.6,218.0 L355.4,218.0 L357.2,218.0 L359.0,218.0 L360.8,218.0 L362.6,218.0 L364.4,218.0 L366.2,218.0 L368.0,218.0 L369.8,218.0 L371.6,218.0 L373.4,218.0 L375.2,218.0 L377.0,218.0 L378.8,218.0 L380.6,218.0 L382.4,218.0 L384.2,218.0 L386.0,218.0 L387.8,218.0 L389.6,218.0 L391.4,178.0 L393.2,118.0 L395.0,98.0 L396.8,118.0 L398.6,178.0 L400.4,218.0 L402.2,218.0 L404.0,218.0 L405.8,218.0 L407.6,218.0 L409.4,218.0 L411.2,218.0 L413.0,218.0 L414.8,218.0 L416.6,218.0 L418.4,218.0 L420.2,218.0 L422.0,218.0 L423.8,218.0 L425.6,218.0 L427.4,218.0 L429.2,218.0 L431.0,218.0 L432.8,218.0 L434.6,218.0 L436.4,218.0 L438.2,218.0 L440.0,218.0 L441.8,218.0 L443.6,218.0 L445.4,218.0 L447.2,218.0 L449.0,218.0 L450.8,218.0 L452.6,218.0 L454.4,218.0 L456.2,218.0 L458.0,218.0 L459.8,218.0 L461.6,218.0 L463.4,218.0 L465.2,218.0 L467.0,218.0 L468.8,218.0 L470.6,218.0 L472.4,218.0 L474.2,218.0 L476.0,218.0 L477.8,218.0 L479.6,218.0 L481.4,178.0 L483.2,118.0 L485.0,98.0 L486.8,118.0 L488.6,178.0 L490.4,218.0 L492.2,218.0 L494.0,218.0 L495.8,218.0 L497.6,218.0 L499.4,218.0 L501.2,218.0 L503.0,218.0 L504.8,218.0 L506.6,218.0 L508.4,218.0 L510.2,218.0 L512.0,218.0 L513.8,218.0 L515.6,218.0 L517.4,218.0 L519.2,218.0 L521.0,218.0 L522.8,218.0 L524.6,218.0 L526.4,218.0 L528.2,218.0 L530.0,218.0 L531.8,218.0 L533.6,218.0 L535.4,218.0 L537.2,218.0 L539.0,218.0 L540.8,218.0 L542.6,218.0 L544.4,218.0 L546.2,218.0 L548.0,218.0 L549.8,218.0 L551.6,218.0 L553.4,218.0 L555.2,218.0 L557.0,218.0 L558.8,218.0 L560.6,218.0 L562.4,218.0 L564.2,218.0 L566.0,218.0 L567.8,218.0 L569.6,218.0 L571.4,178.0 L573.2,118.0 L575.0,98.0 L576.8,118.0 L578.6,178.0 L580.4,218.0 L582.2,218.0 L584.0,218.0 L585.8,218.0 L587.6,218.0 L589.4,218.0 L591.2,218.0 L593.0,218.0 L594.8,218.0 L596.6,218.0 L598.4,218.0 L600.2,218.0 L602.0,218.0 L603.8,218.0 L605.6,218.0 L607.4,218.0 L609.2,218.0 L611.0,218.0 L612.8,218.0 L614.6,218.0 L616.4,218.0 L618.2,218.0 L620.0,218.0 L621.8,218.0 L623.6,218.0 L625.4,218.0 L627.2,218.0 L629.0,218.0 L630.8,218.0 L632.6,218.0 L634.4,218.0 L636.2,218.0 L638.0,218.0 L639.8,218.0 L641.6,218.0 L643.4,218.0 L645.2,218.0 L647.0,218.0 L648.8,218.0 L650.6,218.0 L652.4,218.0 L654.2,218.0 L656.0,218.0 L657.8,218.0 L659.6,218.0 L661.4,178.0 L663.2,118.0 L665.0,98.0 L666.8,118.0 L668.6,178.0 L670.4,218.0 L672.2,218.0 L674.0,218.0 L675.8,218.0 L677.6,218.0 L679.4,218.0 L681.2,218.0 L683.0,218.0 L684.8,218.0 L686.6,218.0 L688.4,218.0 L690.2,218.0 L692.0,218.0 L693.8,218.0 L695.6,218.0 L697.4,218.0 L699.2,218.0 L701.0,218.0 L702.8,218.0 L704.6,218.0 L706.4,218.0 L708.2,218.0 L710.0,218.0" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="395.0" y1="98" x2="395.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="395.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">A</text>
+<line x1="485.0" y1="98" x2="485.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="485.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">A</text>
+<line x1="575.0" y1="98" x2="575.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="575.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">A</text>
+<line x1="665.0" y1="98" x2="665.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="665.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">A</text>
+<text x="710.0" y="232.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">size n (schematic)</text>
+<text x="346.0" y="80.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">P(G_n ↠ F)</text>
+<text x="530.0" y="243.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">→ 1 along a sequence A; → 0 along a set B of density 1</text>
+<rect x="332.0" y="272.0" width="347.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="288.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">χ_F ∈ ML^as_B ∖ ML^as_A,   so   ML^as ⊊ ML^d</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The logics ML^as_A along sets of sizes are normal; F validates ML^as_A</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">iff its partitions do not vanish along A. Oscillating frames</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(Corollaries 72, 74, 94) separate them.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: definitions of ML^d and ML^as_A for 97, 171(c), 203(b), 204(b), 205(a); Theorems 209, 213, 228–235</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">(formulae in ML^d ∖ ML^as)</text>
+</svg>

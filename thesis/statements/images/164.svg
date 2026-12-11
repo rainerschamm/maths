@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 164</text>
+<text x="134.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The join lemma gives partitions with small clusters</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">a join F_X ⋈ F_Y</text>
+<ellipse cx="100.0" cy="168.0" rx="55.0" ry="45.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="100.0" y="173.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F_X</text>
+<ellipse cx="240.0" cy="168.0" rx="55.0" ry="45.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="240.0" y="173.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F_Y</text>
+<path d="M155.0,168.0 Q169.0,179.2 183.0,168.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M185.0,168.0 Q171.0,156.8 157.0,168.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="170.0" y="268.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">all arrows between the parts</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Lemma 100 allowed the clusters of F_Y up to</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">pn/8 points together.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="340.0" y="108.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(Y_β): partitions avoiding a small set U</text>
+<text x="340.0" y="126.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">with clusters of total size ≤ β_n</text>
+<rect x="332.0" y="158.0" width="357.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="173.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">non-central clusters ≤ s_n + β_n,  s_n = (log n)²</text>
+<text x="340.0" y="218.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">β_n = s_n for 215, 46973, 40699, 5, 11;</text>
+<text x="340.0" y="236.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">β_n = (1+θ₂)L + 2n^(1−a) for 221</text>
+<text x="340.0" y="283.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">then Lemma 81 adds any number r of complete points</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The witnesses in each proof of (Y) are named and small, so the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">clusters are o(n) and not only below pn/8.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Corollary 165 (the joins and Lemma 103)</text>
+</svg>

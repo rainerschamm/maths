@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 231</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The siblings of τ₂: realised with probability ≥ 0.0725, and by frames</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">τ₂′, τ₂″: one of r, y lies in D</text>
+<ellipse cx="110.0" cy="133.0" rx="70.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="110.0" y="133.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="110.0" y="149.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">∋ d* (y or r)</text>
+<circle cx="260.0" cy="133.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="260.0" y="122.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">o*</text>
+<ellipse cx="110.0" cy="258.0" rx="65.0" ry="25.0" fill="#8E44AD" fill-opacity="0.12" stroke="#8E44AD" stroke-width="1.8"/>
+<text x="110.0" y="258.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">K_(c,α)</text>
+<text x="110.0" y="274.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≈ k/2 points each</text>
+<ellipse cx="255.0" cy="258.0" rx="45.0" ry="25.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="255.0" y="263.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">bulk</text>
+<path d="M106.0,101.0 C94.0,81.0 126.0,81.0 114.0,101.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M252.0,133.0 Q217.0,133.0 182.0,133.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<path d="M110.0,233.0 Q110.0,199.0 110.0,165.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="120.0" y="203.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">only d*</text>
+<path d="M210.0,258.0 Q193.5,258.0 177.0,258.0" fill="none" stroke="#888" stroke-width="1.5" stroke-dasharray="2,3" marker-end="url(#ahg)"/>
+<text x="193.5" y="252.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">misses?</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">For τ₂′ y ∈ D, for τ₂″ r ∈ D. The bulk points</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">that see D only through d* form four small</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">classes K_(c,α).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(a) the triples of Theorem 229 with (C2′)-(C5′), resp. (C2″)-(C5″):</text>
+<rect x="337.0" y="127.0" width="317.6" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="345.0" y="143.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">lim inf p(n*_k) ≥ 0.0725 for τ₂′ and τ₂″</text>
+<text x="335.0" y="183.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(b) |K_(c,α)| ≈ u/4 ≈ k/2 &lt; log n: every other bulk point is</text>
+<text x="345.0" y="203.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">sorted by which K-classes it misses (a second level)</text>
+<rect x="337.0" y="242.0" width="332.7" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="345.0" y="258.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">H_σ: 82 to 290 points;  c = 0.0402, 0.0214</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Theorem 229’s second moment, with one of r, y in D; the frames H_σ add</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the K-classes, and borderline keys get a sign pattern as in Theorem</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">230.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: ¬τ₂′, ¬τ₂″ ∈ ML^d ∖ ML^as and ∉ Λ; Theorems 234 (K-classes), 238</text>
+</svg>

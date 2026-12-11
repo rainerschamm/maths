@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 221</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Three blocks that must each be large: 1,984 more types never realised</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the forced configuration</text>
+<ellipse cx="80.0" cy="148.0" rx="45.0" ry="30.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="80.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">G₁</text>
+<text x="80.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">type g₁</text>
+<ellipse cx="250.0" cy="148.0" rx="45.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="250.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="250.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">type d₁</text>
+<ellipse cx="165.0" cy="263.0" rx="45.0" ry="30.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="263.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">E</text>
+<text x="165.0" y="279.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">type e₀</text>
+<path d="M205.0,148.0 Q166.0,148.0 127.0,148.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M162.0,144.0 L170.0,152.0 M162.0,152.0 L170.0,144.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M145.1,236.1 Q123.1,206.3 101.1,176.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M119.1,202.3 L127.1,210.3 M119.1,210.3 L127.1,202.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M184.9,236.1 Q206.9,206.3 228.9,176.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M202.9,202.3 L210.9,210.3 M202.9,210.3 L210.9,202.3" stroke="#C0392B" stroke-width="2"/>
+<path d="M246.0,116.0 C234.0,96.0 266.0,96.0 254.0,116.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(i) forces all three 1-types g₁, d₁, e₀;</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">points of D ∪ E see only colour 0, so no arrow</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">into G₁ ∪ D.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<circle cx="370.0" cy="118.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="370.0" y="107.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r</text>
+<ellipse cx="650.0" cy="118.0" rx="65.0" ry="25.0" fill="#C0392B" fill-opacity="0.12" stroke="#C0392B" stroke-width="1.8"/>
+<text x="650.0" y="118.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">B</text>
+<text x="650.0" y="134.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≤ (7/8)·log₂ n points</text>
+<circle cx="510.0" cy="208.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="510.0" y="197.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">v</text>
+<ellipse cx="650.0" cy="218.0" rx="55.0" ry="20.0" fill="#888" fill-opacity="0.12" stroke="#888" stroke-width="1.8"/>
+<text x="650.0" y="218.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Y</text>
+<text x="650.0" y="234.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">one of each other</text>
+<path d="M376.7,122.3 Q439.2,162.5 501.6,202.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M516.7,203.7 Q565.8,172.1 614.9,140.5" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M561.8,168.1 L569.8,176.1 M561.8,176.1 L569.8,168.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M518.0,208.6 Q556.0,211.3 594.0,214.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="530.0" y="268.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">then v has 2-type (c, S⁻_u), excluded by (ii)</text>
+<rect x="332.0" y="292.0" width="295.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="308.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">p_n(τ) ≤ 2^(−(7/16 + o(1))·(log₂ n)²)</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">If one block B were small, the lemma gives a successor v of r that</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">misses B and sees the others; so all blocks are large, and three large</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">blocks with 4k² absent arrows cost exp(−Θ(L²)).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: subsumed by Theorem 236 (all 2,048 types among its 8,192) and by 237 for every p; attribution of 1,984</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">never-realised types in the table</text>
+</svg>

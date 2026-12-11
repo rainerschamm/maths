@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 228</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Three 3-types whose first moment stays bounded: in ML^d</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the structure for τ₂ (a)</text>
+<ellipse cx="100.0" cy="128.0" rx="60.0" ry="28.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="100.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D</text>
+<text x="100.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">colour 1, independent</text>
+<ellipse cx="245.0" cy="218.0" rx="55.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="245.0" y="218.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">E</text>
+<text x="245.0" y="234.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">no arrow into D</text>
+<circle cx="80.0" cy="248.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="80.0" y="237.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">r ∈ E</text>
+<circle cx="190.0" cy="288.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="190.0" y="277.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">y</text>
+<path d="M96.0,98.0 C84.0,78.0 116.0,78.0 104.0,98.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<path d="M205.6,193.6 Q171.7,172.5 137.8,151.4" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M167.7,168.5 L175.7,176.5 M167.7,176.5 L175.7,168.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M87.5,250.7 Q134.1,267.7 180.6,284.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M194.9,281.7 Q207.1,266.3 219.2,250.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M203.1,262.3 L211.1,270.3 M203.1,270.3 L211.1,262.3" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">τ₂ = (0,{A,(0,{g₀})}), A = (0,{g₀,d₁,e₀}): r ∈</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">E, r ↛ r, a successor y ∈ E with no arrow into</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">E; τ₂′, τ₂″ alike.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">the costs: r and y both in E (2⁻ᵏ each), y misses E (2⁻ᵐ)</text>
+<text x="335.0" y="125.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">the gains: the sets D with a small E, best near θ = n2⁻ᵏ/k = 2</text>
+<rect x="332.0" y="151.0" width="145.9" height="24.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="168.0" font-size="14" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">sup_n S^τ(n) &lt; ∞</text>
+<rect x="332.0" y="202.0" width="347.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="218.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">S^τ(n_k) ≤ C√k·e^(−0.107k),  n_k = ⌈2√2·k2ᵏ⌉</text>
+<text x="335.0" y="263.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">→ 0 outside W = ∪_k {n : |n2⁻ᵏ/k − 2| &lt; 5√(ln k / k)}</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">The exact first moments are bounded: they tend to 0 outside a set of</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">sizes of density 0 and are of order 1 inside it, so ¬τ is in ML^d;</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">ML^as needs a second moment (Theorem 229).</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: Theorems 229, 230, 231 (frames are not present), 232 (method), 235, 236; ¬τ₂, ¬τ₂′, ¬τ₂″ ∈ ML^d ∖ L</text>
+</svg>

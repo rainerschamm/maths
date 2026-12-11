@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Lemma 100</text>
+<text x="134.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Joins of present frames</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the join F_X ⋈ F_Y</text>
+<circle cx="165.0" cy="103.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="165.0" y="92.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic">x (central)</text>
+<ellipse cx="90.0" cy="208.0" rx="50.0" ry="40.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="90.0" y="208.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F_X</text>
+<text x="90.0" y="224.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">points X</text>
+<ellipse cx="240.0" cy="208.0" rx="50.0" ry="40.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="240.0" y="208.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">F_Y</text>
+<text x="240.0" y="224.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">points Y</text>
+<path d="M140.0,208.0 Q164.0,220.0 188.0,208.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M190.0,208.0 Q166.0,196.0 142.0,208.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<text x="166.0" y="196.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">all arrows</text>
+<text x="165.0" y="283.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">absent graph disconnected</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">A frame is a join exactly when its absent</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">graph is disconnected.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="410.0" cy="143.0" rx="70.0" ry="35.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="410.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">U_ω: P_t, t ∈ X</text>
+<text x="410.0" y="159.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">≤ (log n)² points</text>
+<ellipse cx="640.0" cy="143.0" rx="65.0" ry="35.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="640.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">Q_u, u ∈ Y</text>
+<text x="640.0" y="159.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">outside U_ω</text>
+<text x="530.0" y="208.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">G_ω increasing in the cross arrows; H_U decreasing</text>
+<rect x="327.0" y="232.0" width="257.3" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="248.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(G_ω ∧ ¬H_U) ≤ P(G_ω) · P(¬H_U)</text>
+<rect x="327.0" y="281.0" width="357.0" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="335.0" y="296.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">P(no F-partition) ≤ P(¬D) + P(W &lt; cM_n) + δ_n / c</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Many small F_X-partitions (X) and F_Y-partitions avoiding any small</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">set (Y) combine, by a correlation inequality, with the rest as central</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">cluster.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule JOIN (with Lemma 101); Lemma 103; Lemmas 164, 165; Proposition 192 (15 seven-point classes)</text>
+</svg>

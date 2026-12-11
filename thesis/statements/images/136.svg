@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 136</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Absent arrows that form a path from two sources (class 20971231)</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="107.5" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="165.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="222.5" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<path d="M103.8,151.3 Q79.0,206.5 54.1,261.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M75.0,202.5 L83.0,210.5 M75.0,210.5 L83.0,202.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M111.2,151.3 Q136.0,206.5 160.9,261.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M132.0,202.5 L140.0,210.5 M132.0,210.5 L140.0,202.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M226.2,151.3 Q251.0,206.5 275.9,261.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M247.0,202.5 L255.0,210.5 M247.0,210.5 L255.0,202.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M218.8,151.3 Q194.0,206.5 169.1,261.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M190.0,202.5 L198.0,210.5 M190.0,210.5 L198.0,202.5" stroke="#C0392B" stroke-width="2"/>
+<circle cx="50.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₁</text>
+<circle cx="107.5" cy="143.1" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="107.5" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="121.5" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₂</text>
+<circle cx="280.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="288.9" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₃</text>
+<circle cx="165.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="179.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y₄</text>
+<circle cx="222.5" cy="143.1" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="222.5" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="208.5" y="161.1" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">y₅</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">absent: 21 24 53 54; all loops present</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 20971231: sources y₂, y₅ (ringed) miss</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the targets y₁, y₄, y₃.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<ellipse cx="440.0" cy="113.0" rx="40.0" ry="22.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="440.0" y="113.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₂</text>
+<text x="440.0" y="129.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">source</text>
+<ellipse cx="620.0" cy="113.0" rx="40.0" ry="22.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="620.0" y="113.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₅</text>
+<text x="620.0" y="129.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">source</text>
+<ellipse cx="360.0" cy="218.0" rx="35.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="360.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₁</text>
+<ellipse cx="530.0" cy="218.0" rx="35.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="530.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₄</text>
+<ellipse cx="700.0" cy="218.0" rx="35.0" ry="22.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="700.0" y="223.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">P₃</text>
+<path d="M424.5,133.3 Q400.4,164.9 376.3,196.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M396.4,160.9 L404.4,168.9 M396.4,168.9 L404.4,160.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M457.1,132.9 Q484.6,165.0 512.1,197.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M480.6,161.0 L488.6,169.0 M480.6,169.0 L488.6,161.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M602.9,132.9 Q575.4,165.0 547.9,197.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M571.4,161.0 L579.4,169.0 M571.4,169.0 L579.4,161.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M635.5,133.3 Q659.6,164.9 683.7,196.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M655.6,160.9 L663.6,168.9 M655.6,168.9 L663.6,160.9" stroke="#C0392B" stroke-width="2"/>
+<rect x="332.0" y="280.0" width="393.0" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="296.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">E[W″] ≥ 2^(L²/2),   shared forbidden Λ ≤ (4/5)·M·a</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Five clusters of ≈ L − log₂ L points, only four forbidden pairs: the</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">count is 2^Θ(L²). Two configurations share at most 4/5 of the</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">forbidden arrows: no close pairs, the far-pair argument suffices.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: rule bipartitePath (1 six-point class, 20971231); Corollary 165</text>
+</svg>

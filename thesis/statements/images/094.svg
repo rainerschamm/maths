@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Corollary 94</text>
+<text x="170.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Six frames without a limiting probability, of a different kind</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the frame</text>
+<circle cx="165.0" cy="92.0" r="9" fill="#fff" stroke="#222" stroke-width="2"/>
+<circle cx="165.0" cy="92.0" r="4" fill="#222"/>
+<text x="179.0" y="97.0" font-size="12" text-anchor="start" fill="#888" font-weight="normal" font-style="italic">x  (central)</text>
+<line x1="165.0" y1="101.0" x2="50.0" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="280.0" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="50.0" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="176.5" y2="135.1" stroke="#ddd" stroke-width="1.2"/>
+<line x1="165.0" y1="101.0" x2="176.5" y2="262.9" stroke="#ddd" stroke-width="1.2"/>
+<path d="M59.0,270.9 Q112.8,270.9 166.5,270.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M108.8,266.9 L116.8,274.9 M108.8,274.9 L116.8,266.9" stroke="#C0392B" stroke-width="2"/>
+<path d="M271.0,143.1 Q228.8,143.1 186.5,143.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M224.8,139.1 L232.8,147.1 M224.8,147.1 L232.8,139.1" stroke="#C0392B" stroke-width="2"/>
+<path d="M274.3,150.1 Q228.6,206.6 182.8,263.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M224.6,202.6 L232.6,210.6 M224.6,210.6 L232.6,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M59.0,143.1 Q112.8,158.3 166.5,143.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M108.8,146.7 L116.8,154.7 M108.8,154.7 L116.8,146.7" stroke="#C0392B" stroke-width="2"/>
+<path d="M56.3,149.5 Q112.9,206.6 169.5,263.8" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M108.9,202.6 L116.9,210.6 M108.9,210.6 L116.9,202.6" stroke="#C0392B" stroke-width="2"/>
+<path d="M167.5,143.1 Q113.8,127.9 60.0,143.1" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M109.8,131.5 L117.8,139.5 M109.8,139.5 L117.8,131.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M176.5,152.1 Q176.5,206.5 176.5,260.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M172.5,202.5 L180.5,210.5 M172.5,210.5 L180.5,202.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M172.5,264.9 C159.5,242.9 193.5,242.9 180.5,264.9" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<circle cx="50.0" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">h</text>
+<circle cx="280.0" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="266.0" y="161.1" font-size="13" text-anchor="end" fill="#222" font-weight="normal" font-style="italic">t</text>
+<circle cx="50.0" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="64.0" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">r</text>
+<circle cx="176.5" cy="143.1" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="190.5" y="161.1" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">q′</text>
+<circle cx="176.5" cy="270.9" r="11" fill="none" stroke="#D55E00" stroke-width="2.5"/>
+<circle cx="176.5" cy="270.9" r="6" fill="#fff" stroke="#222" stroke-width="1.8"/>
+<text x="190.5" y="288.9" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="italic">y</text>
+<text x="165.0" y="322.0" font-size="11" text-anchor="middle" fill="#C0392B" font-weight="normal" font-style="normal">class 16096495, one of six</text>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Class 16096495 (with 16103279, 16113007,</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">20315515, 20446587, 20446843): Theorems 92 and</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">93 both apply.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<rect x="383.0" y="108.0" width="94.0" height="130.0" fill="#0072B2" fill-opacity="0.6"/>
+<text x="430.0" y="251.0" font-size="10" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">Cor. 74</text>
+<rect x="483.0" y="226.8" width="94.0" height="11.2" fill="#0072B2" fill-opacity="0.6"/>
+<text x="530.0" y="251.0" font-size="10" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">Cor. 94</text>
+<text x="480.0" y="98.0" font-size="11" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">upper limit of P(partition)</text>
+<text x="590.0" y="148.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">limsup = 1 (Theorem 73)</text>
+<text x="590.0" y="233.0" font-size="11" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">limsup = 0.0860 (Thm 161)</text>
+<rect x="332.0" y="287.0" width="272.4" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="303.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">liminf P = 0,   limsup P ≥ c_* &gt; 0</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Theorem 92 gives P → 0 outside density 0, Theorem 93 gives P ≥ c_* on</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">𝒩_q. The upper limit is strictly between 0 and 1: exactly 1 −</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">e^(−0.0899) = 0.0860 by Theorem 161.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: headline: a fourth kind of behaviour (status OSCILLATING with limsup &lt; 1); 96, 159–161, 165, 166, 204</text>
+</svg>

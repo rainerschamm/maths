@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 237</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Three large blocks for every p; Conjecture 4.5 fails for every p</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">the forced configuration</text>
+<ellipse cx="80.0" cy="148.0" rx="45.0" ry="30.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="80.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">G′</text>
+<text x="80.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points, g₁</text>
+<ellipse cx="250.0" cy="148.0" rx="45.0" ry="30.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="250.0" y="148.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">D′</text>
+<text x="250.0" y="164.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points, d₁</text>
+<ellipse cx="165.0" cy="258.0" rx="45.0" ry="30.0" fill="#0072B2" fill-opacity="0.12" stroke="#0072B2" stroke-width="1.8"/>
+<text x="165.0" y="258.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">E′</text>
+<text x="165.0" y="274.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points, e₀</text>
+<path d="M205.0,148.0 Q166.0,148.0 127.0,148.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M162.0,144.0 L170.0,152.0 M162.0,152.0 L170.0,144.0" stroke="#C0392B" stroke-width="2"/>
+<path d="M144.4,231.3 Q123.1,203.8 101.8,176.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M119.1,199.8 L127.1,207.8 M119.1,207.8 L127.1,199.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M185.6,231.3 Q206.9,203.8 228.2,176.3" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M202.9,199.8 L210.9,207.8 M202.9,207.8 L210.9,199.8" stroke="#C0392B" stroke-width="2"/>
+<path d="M246.0,116.0 C234.0,96.0 266.0,96.0 254.0,116.0" fill="none" stroke="#C0392B" stroke-width="1.6" stroke-dasharray="4,3" marker-end="url(#ahr)"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Colours force 4k² absent arrows among three</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">blocks of k ≥ (7/8)·log₁/q n points.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<line x1="350" y1="141.2" x2="710" y2="141.2" stroke="#888" stroke-width="1"/>
+<text x="346.0" y="145.2" font-size="10" text-anchor="end" fill="#888" font-weight="normal" font-style="normal">0</text>
+<line x1="350" y1="218" x2="710" y2="218" stroke="#222" stroke-width="1.2"/>
+<line x1="350" y1="98" x2="350" y2="218" stroke="#222" stroke-width="1.2"/>
+<path d="M350.0,141.2 L359.0,135.6 L368.0,130.4 L377.0,125.6 L386.0,121.2 L395.0,117.2 L404.0,113.6 L413.0,110.3 L422.0,107.4 L431.0,104.9 L440.0,102.8 L449.0,101.1 L458.0,99.7 L467.0,98.8 L476.0,98.2 L485.0,98.0 L494.0,98.2 L503.0,98.8 L512.0,99.7 L521.0,101.1 L530.0,102.8 L539.0,104.9 L548.0,107.4 L557.0,110.3 L566.0,113.6 L575.0,117.2 L584.0,121.2 L593.0,125.6 L602.0,130.4 L611.0,135.6 L620.0,141.2 L629.0,147.2 L638.0,153.5 L647.0,160.2 L656.0,167.3 L665.0,174.8 L674.0,182.7 L683.0,190.9 L692.0,199.6 L701.0,208.6 L710.0,218.0" fill="none" stroke="#0072B2" stroke-width="2"/>
+<line x1="620.0" y1="98" x2="620.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="620.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">3/4</text>
+<line x1="665.0" y1="98" x2="665.0" y2="218" stroke="#888" stroke-dasharray="3,3"/>
+<text x="665.0" y="94.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">7/8: forced</text>
+<text x="710.0" y="232.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">k / log₁/q n</text>
+<text x="346.0" y="80.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">k(3 − 4k/λ): exponent of n³ᵏ q⁴ᵏ² / ln n</text>
+<text x="530.0" y="248.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">a small block would give a successor of a forbidden 2-type</text>
+<rect x="332.0" y="277.0" width="445.8" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="293.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">p_n(τ) ≤ exp(−(7/16) (ln n)² / ln(1/(1−p)))   for every p</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Each block must be large (else a successor misses it); then the first</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">moment of three large blocks with the forced absent arrows is</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">exp(−Θ((log n)²)) at every p.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: with Theorem 225: the analogue of Conjecture 4.5 fails for every p ∈ (0,1); covers the types of</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">Theorems 221, 236 and τ† of Theorem 217</text>
+</svg>
