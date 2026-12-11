@@ -2,6 +2,8 @@
 
 *Five AI reviewers, one per group of index sections, each reading every statement file in its scope against a generated usage map (citations in proofs, classifier roots, docs, notes, Java). Not a re-refereeing of proofs. Not reviewed by a person. Sections A to E below are the reviewers' reports, unedited.*
 
+*Status (11 December 2026): the issues below were fixed in three batches, HISTORY steps 199 (substantive), 200 (forward pointers and stale counts) and 201 (names, labels, index). The reports are kept as written, so their counts are those of the time (for example 3,414 open seven-point classes, now 3,412).*
+
 ## Summary
 
 - **No statement is without a role, there are no duplicates, and no range of p contradicts its file.** Every statement is a foundation, a classifier rule, a step of a named later proof, an end result of a named thread, or a historical step superseded by a named later statement.

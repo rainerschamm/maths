@@ -2,7 +2,7 @@
 
 *Every theorem, lemma, proposition and corollary of the new work, one per file, with its proof. They were written in November and December 2026 as follow-ups to the 2002 thesis, with the help of AI sessions (Claude). Each was checked by at least one independent AI session acting as referee; the column "AI checks" gives the number of such checks, and the end of each file says what was checked. None has been reviewed by a person.*
 
-The statements are numbered **globally**, in the order in which they were first needed. The kind (Theorem, Lemma, Proposition, Corollary) is part of the name, but the number alone identifies a statement: there is one Theorem 45 and no Lemma 45. The index below groups the statements by topic, so the numbers within a section need not be consecutive; each section says which numbers it contains. The documents [three-point-frames.md](../three-point-frames.md), [four-point-frames.md](../four-point-frames.md), [five-point-frames.md](../five-point-frames.md), [six-point-frames.md](../six-point-frames.md), [axiom-patterns.md](../axiom-patterns.md), [logic.md](../logic.md) and [depth-three-types.md](../depth-three-types.md) tell the story and link here.
+The statements are numbered **globally**, in the order in which they were first needed. The kind (Theorem, Lemma, Proposition, Corollary) is part of the name, but the number alone identifies a statement: there is one Theorem 45 and no Lemma 45 (the exceptions are eight files that hold a statement and its immediate consequence under one number: 101 and 103, a lemma with its theorem, and 105 to 108, 110 and 111, a theorem with its corollary; the index lists their kind as, for example, "Lemma and Theorem"). The index below groups the statements by topic, so the numbers within a section need not be consecutive; each section says which numbers it contains. The documents [three-point-frames.md](../three-point-frames.md), [four-point-frames.md](../four-point-frames.md), [five-point-frames.md](../five-point-frames.md), [six-point-frames.md](../six-point-frames.md), [axiom-patterns.md](../axiom-patterns.md), [logic.md](../logic.md) and [depth-three-types.md](../depth-three-types.md) tell the story and link here.
 
 Each file has the statement, its proof, and where there are any, remarks, numerical checks and simulations that belong to that statement. The first line of a file gives the name the statement had before the renumbering (statements from 73 on were added after it), the range of $p$ for which it is proved, and the document in which it is first used.
 
@@ -14,8 +14,8 @@ A short path through the main results.
 
 - **Presence and absence:** [Lemma 10](010-anchor-construction.md) (anchor frames are present); [Theorem 17](017-sparse-frames.md) (sparse frames are absent); [Theorem 45](045-frame-215-present.md) (frame 215, the hardest four-point frame); [Theorem 88](088-first-moment-criterion.md) and [Theorem 90](090-criterion-with-leaves.md) (first-moment criteria for any frame); [Corollary 74](074-oscillating-at-half.md) (frames without a limiting probability).
 - **The classification:** [classification.md](../classification.md) has the counts for three to seven points and the figures; [six-point-frames.md](../six-point-frames.md) the six-point story.
-- **Axiom frames:** [Corollary 12](012-minimal-absent-frames.md) (minimal absent frames are the independent axioms); [Theorem 172](172-almost-no-frame-is-an-axiom-frame.md) (almost no frame is an axiom frame); [Theorem 181](181-a-gadget-and-a-random-block.md) ($2^{k^2-O(k\log k)}$ axiom classes).
-- **The logic:** [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) (Goranko's Conjecture 4.8: $ML^{as}$ is not finitely axiomatisable); [Proposition 203](203-between-two-logics.md) ($L\subseteq ML^{as}\subseteq\Lambda$); [Proposition 205](205-depth-two.md) (depth 2 adds nothing to $ML^r$); [Theorem 216](216-conjecture-4-5-fails.md) and [Theorem 217](217-a-robust-witness.md) (Goranko's Conjecture 4.5 fails at $p=\frac12$), [Theorem 237](237-conjecture-4-5-fails-for-every-p.md) (and its analogue at every $p$); [Proposition 218](218-the-finite-frame-property-type-by-type.md) (the finite frame property, type by type); [Theorem 220](220-a-general-first-moment-criterion.md) (a general first-moment criterion for 3-types); [Theorems 223](223-a-realisation-criterion.md) and [224](224-frames-for-the-realisation-criterion.md) (12,227 types realised by random frames and by frames that are not absent); [Theorem 226](226-a-realisation-criterion-with-a-near-dominating-set.md) (32,816 types, by a near-dominating set of colour 1); [Theorem 225](225-l-at-depth-three-with-one-variable.md) (at depth 3 with one variable $L$ is $ML^r\oplus\kappa$).
+- **Axiom frames:** [Corollary 12](012-minimal-absent-frames.md) (minimal absent frames are the independent axioms); [Theorem 172](172-almost-no-frame-is-an-axiom-frame.md) (almost no frame is an axiom frame); [Theorem 199](199-the-share-of-the-simple-frames.md) (the simple frames: $\log_2N_k\ge k^2-k\log_2k-0.143k-o(k)$ axiom classes, the current lower bound; [Theorem 181](181-a-gadget-and-a-random-block.md) was the first, $2^{k^2-O(k\log k)}$); [Theorem 196](196-the-share-of-axiom-frames-is-nearly-exponentially-small.md) (their share is at most $\exp(-k^{1-\delta})$).
+- **The logic:** [Theorem 171](171-not-finitely-axiomatisable-unconditionally.md) (Goranko's Conjecture 4.8: $ML^{as}$ is not finitely axiomatisable); [Proposition 203](203-between-two-logics.md) ($L\subseteq ML^{as}\subseteq\Lambda$); [Proposition 205](205-depth-two.md) (depth 2 adds nothing to $ML^r$); [Theorem 216](216-conjecture-4-5-fails.md) and [Theorem 217](217-a-robust-witness.md) (Goranko's Conjecture 4.5 fails at $p=\frac12$), [Theorem 237](237-conjecture-4-5-fails-for-every-p.md) (and its analogue at every $p$); [Proposition 218](218-the-finite-frame-property-type-by-type.md) (the finite frame property, type by type); [Theorem 220](220-a-general-first-moment-criterion.md) (a general first-moment criterion for 3-types); [Theorems 223](223-a-realisation-criterion.md) and [224](224-frames-for-the-realisation-criterion.md) (12,227 types realised by random frames and by frames that are not absent); [Theorem 226](226-a-realisation-criterion-with-a-near-dominating-set.md) (32,816 types, by a near-dominating set of colour 1); [Theorem 225](225-l-at-depth-three-with-one-variable.md) (at depth 3 with one variable $L$ is $ML^r\oplus\kappa$); [Theorem 236](236-three-large-blocks-for-colour-0.md) (three large blocks: 8,192 types never realised); [Theorem 213](213-the-critical-type-at-the-critical-sizes.md) (a formula of depth 3 without a limiting probability); [Theorem 238](238-frames-for-the-last-three-types-without-g1.md) (with Theorems 228 to 235, every type without $g_1$ classified). The current table of the depth-3 types is in [logic.md](../logic.md), section 7.
 
 ## Notation
 
@@ -28,6 +28,7 @@ A short path through the main results.
 | absent, present | $\mathcal F$ is *absent* if the probability that $\mathcal G$ has an $\mathcal F$-partition tends to $0$, and *present* if it tends to $1$; see [classification.md](../classification.md) for the other categories |
 | $\chi_{\mathcal F}$ | the formula of the thesis that is valid in a frame exactly when the frame has no $\mathcal F$-partition; it is almost surely valid iff $\mathcal F$ is absent |
 | pattern, code | a frame is named by an integer: bit $(i-1)m+(j-1)$ is the arrow $y_i\to y_j$. For $m=2$ this is the *pattern*; "13 22" lists arrows $y_1\to y_3$, $y_2\to y_2$ |
+| $K_2$ | the kernel frame: the central point $x$ and one non-central point without a loop; called $F_2$ in the early statements (1 to 12). (The $\mathcal F_2$ of [Theorem 214](214-an-oscillating-frame-for-the-critical-type.md) is a different frame, with 16 points.) |
 | independent set | a set with no arrows inside it, loops included |
 | kernel | a non-empty independent set into which every other point sends an arrow |
 | $Z(X)$ | the set of points that send **no** arrow into the set $X$ |
@@ -86,7 +87,7 @@ A short path through the main results.
 | 30 | Proposition | [The expected number of suitable sets for frame 215](030-frame-215-expectation.md) | every p | 1 | Proposition 2 of frame-215.md |
 | 31 | Lemma | [What a 221-partition is](031-frame-221-partitions.md) | not about p | 1 | Lemma 1 of open-frames.md |
 | 32 | Theorem | [Frame 221 is present for p < 1 - 1/e](032-frame-221-present.md) | p < 1 - 1/e | 1 | Theorem 5 of open-frames.md |
-| 33 | Lemma | [Independent sets of a suitable size exist](033-independent-sets-exist.md) | every p (given the lower bound on eU/k) | 1 | Lemma 6 of open-frames.md |
+| 33 | Lemma | [Independent sets of a suitable size exist](033-independent-sets-exist.md) | every p (given the lower bound on eU/k) | 2 | Lemma 6 of open-frames.md |
 | 34 | Lemma | [A given independent set gives a 221-partition](034-frame-221-given-set.md) | p < 1 - 1/e | 1 | Lemma 7 of open-frames.md |
 | 35 | Lemma | [What a 319-partition is](035-frame-319-partitions.md) | not about p | 1 | Lemma 2 of open-frames.md |
 | 36 | Theorem | [Frame 319 is present](036-frame-319-present.md) | every p | 1 | Theorem 3 of open-frames.md |
@@ -113,10 +114,10 @@ A short path through the main results.
 | 50 | Theorem | [The sparse-frame theorem for a subset of the points](050-sparse-subset.md) | every p | 1 | Theorem 2 of sparse-frames-proof.md |
 | 51 | Lemma | [Partitions of frames of type E give suitable sets](051-type-e-suitable.md) | not about p | 1 | Lemma 1 of second-moment-theorem.md |
 | 52 | Theorem | [Frames of type E: an exponent decides](052-type-e.md) | every p (the conclusion depends on p) | 1 | Theorem E of second-moment-theorem.md |
-| 53 | Corollary | [Frames of type E are present for q > 0.2515](053-type-e-present.md) | p < 0.7485 | 1 | Corollary 1 of second-moment-theorem.md |
+| 53 | Corollary | [Frames of type E are present for q > 0.2515](053-type-e-present.md) | p < 0.7485 | 2 | Corollary 1 of second-moment-theorem.md |
 | 54 | Corollary | [Frames of type E oscillate for 0.0491 < q < 0.2514](054-type-e-oscillating.md) | 0.7486 < p < 0.9509 | 1 | Corollary 2 of second-moment-theorem.md |
 | 55 | Theorem | [Frame 221 for every p](055-frame-221-every-p.md) | every p (the conclusion depends on p) | 1 | Theorem F of second-moment-theorem.md |
-| 56 | Corollary | [Frame 221 is present for q > 0.0687 and oscillates below](056-frame-221-ranges.md) | all p | 1 | Corollary 3 of second-moment-theorem.md |
+| 56 | Corollary | [Frame 221 is present for q > 0.0687 and oscillates below](056-frame-221-ranges.md) | all p | 2 | Corollary 3 of second-moment-theorem.md |
 | 57 | Theorem | [In-seeds without the condition q > 1/e](057-in-seeds-every-p.md) | every p (the conclusion depends on p) | 1 | Theorem A' of second-moment-theorem.md |
 | 58 | Theorem | [An anchor with an out-seed](058-anchored-out-seed.md) | every p | 1 | Theorem G of anchored-frames.md |
 | 59 | Theorem | [Five chains from a seed without a loop](059-chains.md) | p = 1/2 | 1 | Theorem H of anchored-frames.md, with its fourth frame (absent-frames.md) and fifth frame (remaining-frames.md) |
@@ -133,7 +134,7 @@ A short path through the main results.
 | 70 | Theorem | [A chain whose last cluster is cut off](070-cut-off-chain.md) | p = 1/2 | 1 | Theorem N of remaining-frames.md |
 | 71 | Theorem | [Absent at almost all sizes](071-almost-absent.md) | p = 1/2 | 1 | Theorem O of remaining-frames.md |
 | 72 | Corollary | [The exceptional sizes have density zero](072-almost-absent-density.md) | p = 1/2 | 1 | Corollary of remaining-frames.md (to Theorem O) |
-| 73 | Theorem | [Present at the exceptional sizes](073-present-at-exceptional-sizes.md) | p = 1/2 | 1 | – |
+| 73 | Theorem | [Present at the exceptional sizes](073-present-at-exceptional-sizes.md) | p = 1/2 | 2 | – |
 | 74 | Corollary | [Four frames without a limiting probability at p = 1/2](074-oscillating-at-half.md) | p = 1/2 | 1 | – |
 | 75 | Theorem | [An isolated pair with an independent exception](075-isolated-pair-independent-exception.md) | every p | 1 | – |
 | 76 | Theorem | [A class that would have to feed two clusters](076-class-feeding-two-clusters.md) | p = 1/2 | 1 | – |
@@ -171,9 +172,9 @@ A short path through the main results.
 |---|---|---|---|---|
 | 103 | Lemma and Theorem | [Adding a source](103-adding-a-source.md) | every p; p = 1/2 | 2 |
 | 104 | Theorem | [Frame 16119775 is present](104-frame-16119775-present.md) | p = 1/2 | 2 |
-| 105 | Theorem and Corollary | [Tree frames](105-tree-frames.md) | p = 1/2 | 2 |
+| 105 | Theorem and Corollary | [Tree frames (at six points contained in Theorems 184 to 187)](105-tree-frames.md) | p = 1/2 | 2 |
 | 106 | Theorem and Corollary | [Two leaves in one region, at the margin of the criterion](106-two-leaves-tie.md) | p = 1/2 | 2 |
-| 107 | Theorem and Corollary | [An anchor with a seed and a source](107-anchor-seed-source.md) | p = 1/2 | 2 |
+| 107 | Theorem and Corollary | [An anchor with a seed and a source (contained in Theorem 139)](107-anchor-seed-source.md) | p = 1/2 | 2 |
 | 108 | Theorem and Corollary | [The criterion with jointly forced clusters](108-jointly-forced-clusters.md) | every p (with a hypothesis that depends on p); p = 1/2 | 2 |
 | 109 | Theorem, Addendum and Corollary | [The criterion with joint pairs](109-joint-pairs.md) | every p (with a hypothesis that depends on p); p = 1/2 | 2 |
 | 110 | Theorem and Corollary | [Pinned leaves and free partners](110-pinned-leaves.md) | every p (with a hypothesis that depends on p); p = 1/2 | 2 |
@@ -181,9 +182,9 @@ A short path through the main results.
 | 112 | Theorem | [A seed without a loop, its class, and points that differ only at the class](112-seed-class-and-typed-points.md) | p = 1/2 | 2 |
 | 113 | Lemma | [A covering set whose missing points all lie in a thin set](113-confined-covering.md) | every p | 2 |
 | 114 | Theorem | [A seed without a loop, its class, and one absent arrow among the other points](114-seed-class-and-a-pair.md) | p = 1/2 | 2 |
-| 115 | Theorem | [Frame 46973 with its last point doubled (class 24625019)](115-mutual-pair-doubled.md) | p = 1/2 | 2 |
+| 115 | Theorem | [Frame 46973 with its last point doubled (class 24625019) (contained in Theorem 118)](115-mutual-pair-doubled.md) | p = 1/2 | 2 |
 | 116 | Lemma | [Coinciding forbidden arrows of two mutual-pair configurations with five sets](116-coinciding-arrows-five-sets.md) | not about p | 2 |
-| 117 | Theorem | [A mutual pair with both fourth points (class 20905711)](117-mutual-pair-both-types.md) | p = 1/2 | 2 |
+| 117 | Theorem | [A mutual pair with both fourth points (class 20905711) (contained in Theorem 118)](117-mutual-pair-both-types.md) | p = 1/2 | 2 |
 | 118 | Theorem | [A mutual pair, a third point, and points that differ only at the third point](118-mutual-pair-and-typed-points.md) | p = 1/2 | 2 |
 | 119 | Theorem | [Frame 46973 with a point that only r misses (class 20446973)](119-mutual-pair-with-a-point-missed-by-r.md) | p = 1/2 | 2 |
 | 120 | Lemma | [Coinciding forbidden arrows of two three-cycle configurations](120-coinciding-arrows-three-cycle.md) | not about p | 2 |
@@ -206,7 +207,7 @@ A short path through the main results.
 | 137 | Lemma | [Coinciding forbidden arrows of a triangle or a 3-cycle with a leaf](137-coinciding-arrows-core-with-leaf.md) | not about p | 2 |
 | 138 | Theorem | [A triangle or a 3-cycle of absent arrows, a cluster hit by all, and its leaf (classes 20839903, 20840159, 20840287, 20905943)](138-core-with-leaf.md) | p = 1/2 | 2 |
 | 139 | Theorem | [An anchor with a seed and a source that need not send an arrow to the anchor](139-anchor-seed-source-without-arrow-to-anchor.md) | p = 1/2 | 2 |
-| 140 | Theorem | [An anchor with a seed whose class is split by the anchor](140-anchor-seed-split-class.md) | p = 1/2 | 2 |
+| 140 | Theorem | [An anchor with a seed whose class is split by the anchor (contained in Theorem 142)](140-anchor-seed-split-class.md) | p = 1/2 | 2 |
 | 141 | Theorem | [A mutual pair, a seed without a loop and two hosts, by a second moment with a quadratic margin](141-mutual-pair-and-seed-quadratic-margin.md) | p = 1/2 | 2 |
 | 142 | Theorem | [An anchor with a seed whose class has two parts](142-anchor-seed-two-parts.md) | p = 1/2 | 2 |
 | 143 | Theorem | [Frame 215 with a complete point and a thin anchor that has one absent arrow to frame 215](143-thin-anchor-on-frame-215.md) | p = 1/2 | 2 |
@@ -218,19 +219,19 @@ A short path through the main results.
 | 149 | Theorem | [A seed, its class, three points that miss the class, and a source](149-seed-chain-with-source.md) | p = 1/2 | 2 |
 | 150 | Theorem | [An anchor of three points inside the class of a seed](150-anchor-set-in-the-class-of-a-seed.md) | p = 1/2 | 2 |
 | 151 | Theorem | [A seed and a point with no arrows between them, and a cluster that both miss, is absent](151-mutually-missed-anchor-and-seed-absent.md) | p = 1/2 | 2 |
-| 152 | Lemma | [Coinciding forbidden arrows for a seed with two reached parts and two leaves](152-coinciding-arrows-two-parts-two-leaves.md) | any p | 2 |
+| 152 | Lemma | [Coinciding forbidden arrows for a seed with two reached parts and two leaves](152-coinciding-arrows-two-parts-two-leaves.md) | not about p | 2 |
 | 153 | Theorem | [A seed without a loop whose class has two parts that everybody reaches, each with a leaf (class 16121311)](153-seed-with-two-reached-parts-and-leaves.md) | p = 1/2 | 2 |
 | 154 | Lemma | [A forced subset of a given region, with its whole leaf](154-subset-of-a-region-with-a-leaf.md) | p = 1/2 | 2 |
 | 155 | Theorem | [Frame 40699 with a leaf below its last cluster (class 20904703) is present](155-frame-40699-with-a-leaf.md) | p = 1/2 | 2 |
-| 156 | Lemma | [Coinciding forbidden arrows of a seed, its class and the region of the class](156-coinciding-arrows-seed-class-region.md) | any p | 2 |
+| 156 | Lemma | [Coinciding forbidden arrows of a seed, its class and the region of the class](156-coinciding-arrows-seed-class-region.md) | not about p | 2 |
 | 157 | Lemma | [Completions of a core by a subset of its region](157-completions-inside-a-region.md) | p = 1/2 | 2 |
 | 158 | Theorem | [A seed, its class, and a common leaf of the class and of a reached set (class 16121695)](158-seed-class-shared-leaf.md) | p = 1/2 | 2 |
 | 159 | Theorem | [The six frames of Corollary 94: the upper limit is at most 0.0899](159-upper-limit-below-one.md) | p = 1/2 | 2 |
-| 160 | Corollary | [The six frames of Corollary 94: the upper limit is at least 0.0825](160-upper-limit-lower-bound.md) | p = 1/2 | 2 |
+| 160 | Corollary | [The six frames of Corollary 94: the upper limit is at least 0.0825 (superseded as a result by Theorem 161)](160-upper-limit-lower-bound.md) | p = 1/2 | 2 |
 | 161 | Theorem | [The six frames of Corollary 94: the number of partitions is asymptotically Poisson, and the upper limit is 1 − e^{−λ*} = 0.0860](161-poisson-limit.md) | p = 1/2 | 2 |
 | 162 | Lemma | [No set of points is missed by many more points than expected](162-sizes-of-missed-sets.md) | every p | 1 |
 | 163 | Lemma | [Adding complete points when the central cluster is cut out by an anchor](163-complete-points-beside-an-anchor.md) | every p | 1 |
-| 164 | Lemma | [The join lemma gives partitions with small clusters](164-join-with-small-clusters.md) | p = 1/2 | 1 |
+| 164 | Lemma | [The join lemma gives partitions with small clusters](164-join-with-small-clusters.md) | as Lemma 100 (the frames: p = 1/2) | 1 |
 | 165 | Corollary | [The presence theorems from 100 on, with further complete points](165-presence-theorems-with-complete-points.md) | p = 1/2 | 1 |
 | 166 | Corollary | [The oscillating frames of Theorem 147 and of Corollary 94, with further complete points](166-oscillating-frames-with-complete-points.md) | p = 1/2 | 1 |
 
@@ -315,7 +316,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 224, 226 to 236, 238. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 224, 226 to 236, 238. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$; then the type-by-type programme: the first-moment criteria (220, 221, 236; for every $p$, Theorem 237 in the logic section), the realisation criteria with their frames (222 to 224, 226, 227), and the types with a bounded or critical first moment with their oscillating frames (228 to 235, 238), after which every type without $g_1$ is classified. The current table is in [logic.md](../logic.md), section 7.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -329,15 +330,15 @@ A short path through the main results.
 | 213 | Theorem | [At the critical sizes random frames almost surely realise $T_2$; a formula of depth 3 with one variable without a limiting probability](213-the-critical-type-at-the-critical-sizes.md) | p = 1/2 | 1 |
 | 214 | Theorem | [A frame with 16 points that realises $T_2$ and oscillates between probability 0 and 1](214-an-oscillating-frame-for-the-critical-type.md) | p = 1/2 | 1 |
 | 215 | Theorem | [A 3-type with one variable that is consistent with $ML^r\oplus\kappa$ and that random frames almost surely do not realise; a second axiom of $ML^{as}$ at depth 3](215-a-type-that-random-frames-do-not-realise.md) | p = 1/2 | 2 |
-| 217 | Theorem | [A second type that random frames do not realise, with a short proof; Conjecture 4.5 fails by a wider margin](217-a-robust-witness.md) | (a), (c), (d) every p; (b), (e) p = 1/2 | 2 |
+| 217 | Theorem | [A second type that random frames do not realise, with a short proof; Conjecture 4.5 fails by a wider margin](217-a-robust-witness.md) | (a), (c), (d) every p; (b), (e) p = 1/2 (the type is never realised for every p: Theorem 237) | 2 |
 | 219 | Proposition | [The 3-types with one variable that frames with a central point realise](219-the-three-types-with-one-variable.md) | every p; (d) p = 1/2 | 1 |
 | 220 | Theorem | [A general first-moment criterion for 3-types with one variable; 3,840 types that random frames do not realise](220-a-general-first-moment-criterion.md) | p = 1/2 | 1 |
-| 221 | Theorem | [Three blocks that must each be large; 1,984 more 3-types that random frames do not realise](221-three-large-blocks.md) | p = 1/2 | 2 |
+| 221 | Theorem | [Three blocks that must each be large; 1,984 more 3-types that random frames do not realise (subsumed by Theorem 236)](221-three-large-blocks.md) | p = 1/2 (every p: Theorem 237) | 2 |
 | 222 | Theorem | [The smallest open 3-type is realised, by random frames and by a frame with 16 non-central points that is not absent](222-the-smallest-open-type-is-realised.md) | p = 1/2 | 1 |
 | 223 | Theorem | [A realisation criterion for 3-types: an independent set, a few points of colour 1, and witnesses; 12,227 normal forms that random frames realise](223-a-realisation-criterion.md) | p = 1/2 | 1 |
 | 224 | Theorem | [The types of Theorem 223 are realised by frames that are not absent: the bulk sorted by the small classes it misses](224-frames-for-the-realisation-criterion.md) | p = 1/2 | 1 |
 | 226 | Theorem | [A realisation criterion with a near-dominating set: 32,816 types realised by random frames at all sizes and by frames that are not absent](226-a-realisation-criterion-with-a-near-dominating-set.md) | p = 1/2 | 1 |
-| 227 | Theorem | [Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest open type](227-colouring-the-points-that-the-independent-set-misses.md) | p = 1/2 | 2 |
+| 227 | Theorem | [Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest type then open](227-colouring-the-points-that-the-independent-set-misses.md) | p = 1/2 | 2 |
 | 228 | Theorem | [Three 3-types whose first moment stays bounded: not realised outside a set of sizes of density 0, so their formulae are in $ML^d$](228-three-types-with-a-bounded-first-moment.md) | p = 1/2 | 1 |
 | 229 | Theorem | [Inside the window the type $\tau_2$ of Theorem 228 is realised with probability at least $0.0725$: $\neg\hat\tau_2\in ML^d\setminus ML^{as}$, and its probability of validity stays below $0.93$ along a sequence of sizes](229-the-bounded-type-is-realised-with-positive-probability.md) | p = 1/2 | 1 |
 | 230 | Theorem | [Frames that realise $\tau_2$ and are not absent: 1,026 points, the bulk sorted by the classes it misses; $\tau_2$ is not a counterexample to the finite frame property](230-frames-that-realise-the-bounded-type.md) | p = 1/2 | 1 |
@@ -346,5 +347,5 @@ A short path through the main results.
 | 233 | Theorem | [Two more types without $g_1$, $\psi_1$ and $\psi_2$, are realised by random frames with probability tending to 1 at all sizes (a second moment with an exponentially large first moment); frames: Theorem 234](233-two-types-without-g1-realised-at-all-sizes.md) | p = 1/2 | 1 |
 | 234 | Theorem | [Frames that realise $\psi_1$ and $\psi_2$ and are not absent (13,814 and 372 points; $|E|$ near $\frac98k$, so no union of classes has about $\log n$ points and no sign patterns are needed)](234-frames-for-the-two-types-realised-at-all-sizes.md) | p = 1/2 | 1 |
 | 235 | Theorem | [The last three types without $g_1$, $\upsilon_2,\upsilon_3,\psi_3$, are realised along $\lceil2k2^k\rceil$ (with probability tending to 1, at least $0.0143$, tending to 1), and $\psi_3$ is not realised outside a set of sizes of density 0; their formulae are in $ML^d\setminus ML^{as}$; frames for them in Theorem 238](235-the-last-three-types-without-g1-are-realised.md) | p = 1/2 | 1 |
-| 236 | Theorem | [Three large blocks with the exclusions for colour 0 only: Theorem 221's lemma with one more point of type $d_1$; 8,192 normal forms never realised, 5,248 new (pattern (C) of the scoping of the types with $g_1$); new axioms of $ML^{as}$ outside $L$](236-three-large-blocks-for-colour-0.md) | p = 1/2 | 1 |
+| 236 | Theorem | [Three large blocks with the exclusions for colour 0 only: Theorem 221's lemma with one more point of type $d_1$; 8,192 normal forms never realised, 5,248 new (pattern (C) of the scoping of the types with $g_1$); new axioms of $ML^{as}$ outside $L$](236-three-large-blocks-for-colour-0.md) | p = 1/2 (every p: Theorem 237) | 1 |
 | 238 | Theorem | [Frames for $\upsilon_2,\upsilon_3,\psi_3$ that are not absent (1,047 to 2,535 points; partitions with probability at least $0.0213$, $0.00060$ along $\lceil2k2^k\rceil$); every type without $g_1$ is classified](238-frames-for-the-last-three-types-without-g1.md) | p = 1/2 | 1 |

@@ -75,8 +75,8 @@ import java.util.TreeMap;
  *       absent arrow from the seed (Theorem 112) or one absent arrow among them (Theorem 114, with Lemma 113).
  *   <li>OSCILLATING also covers Corollary 94 (Theorems 92 and 93): the probability tends to 0 at
  *       almost all sizes and is at least a positive constant at infinitely many; the upper limit
- *       is not known to be 1 (numerically it is about 0.08).
- *   <li>OSCILLATING: Theorems 71 and 73 (Corollary 74): for p = 1/2 the probability of a partition
+ *       is exactly 1 - e^{-0.0899} = 0.0860 (Theorems 159 and 161, a Poisson limit).
+ *   <li>OSCILLATING: Theorems 71 and 73 (Corollary 74; with further points, Theorem 83(b), the 16 such six-point classes): for p = 1/2 the probability of a partition
  *       tends to 0 along a set of sizes of density 1 and to 1 along another infinite set of sizes,
  *       so it has no limit. The 5-point frames 13111, 14139, 15159, 30077. Neither absent nor
  *       present; not used for TRANSFER.
@@ -400,7 +400,7 @@ public class CentralFrames {
 
   /**
    * The hypotheses of the seed theorems of thesis/four-point-frames.md. Returns 1 if Theorem 39 (in-seeds)
-   * applies, 3 or 4 if Theorem 42 or D (forests, see {@link #forest}) applies, 2 if Theorem 41
+   * applies, 3 or 4 if Theorem 42 or 44 (forests, see {@link #forest}) applies, 2 if Theorem 41
    * (out-seed) applies, 0 if none.
    *
    * <p>Theorem 39: the non-central points are divided into seeds s_1..s_a, classes c_1..c_a and

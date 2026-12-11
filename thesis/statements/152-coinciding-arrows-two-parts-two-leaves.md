@@ -1,6 +1,6 @@
 # Lemma 152: Coinciding forbidden arrows for a seed with two reached parts and two leaves
 
-*New in December 2026 (after the renumbering; it had no earlier name). Used in [Theorem 153](153-seed-with-two-reached-parts-and-leaves.md) (class 16121311), whose notation it uses. [Index and notation](README.md).*
+*New in December 2026 (after the renumbering; it had no earlier name). Range of $p$: not about p. Used in [Theorem 153](153-seed-with-two-reached-parts-and-leaves.md) (class 16121311), whose notation it uses. [Index and notation](README.md).*
 
 **Setting.** Two configurations $\omega=(S,C_1,C_2,V_1,V_2)$ and $\omega'=(S',C'_1,C'_2,V'_1,V'_2)$ of Theorem 153, each with five pairwise disjoint sets, numbered $0,\dots,4$ in this order. The *cells* are $x_{PQ}=|P\cap Q'|$; $h$ is their sum, $i=x_{00}=|S\cap S'|$, and $\Lambda$ is the number of arrows forbidden for both configurations. The forbidden pairs of a configuration are $0\to0$, $1\to0$, $2\to0$, $1\to3$, $2\to4$.
 

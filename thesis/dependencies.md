@@ -12,7 +12,7 @@
 ## Summary
 
 - **166 of the 238 statements** are in the closure of the rules used for the six-point frames. The 72 others (4, 6, 8, 13, 14, 15, 16, 20, 23, 24, 26, 28, 54, 57, 97, 98, 168, 169, 170, 171, 172, 173, 174, 175, 176, 177, 179, 180, 181, 182, 183, 188, 189, 193, 194, 195, 196, 197, 198, 199, 200, 201, 202, 204, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238) are the logic of $ML^{as}$, the regularities of the axioms, the bounds on the upper limit of the six frames of Corollary 94 (which do not change a status), and results not used by the classifier.
-- Of the 166, **166 record a referee check** by a second AI session and 0 record none.
+- Of the 166, **165 record a referee check** by a second AI session and 1 record none.
 - **By weight**, the classification rests on old, short, general results: the kernel theorem (108,154 classes), the transfer lemma with the absence results for three to five points (151,733), and the sparse-frame theorems (30,687). With merged hosts, critical cycles and the cut-off theorems they settle 290,919 of the 291,968 classes, and these were refereed in December 2026 (HISTORY step 90), together with the classifier rules that apply them.
 - **By fragility**, the risk lies in the long tail: 98 of the 648 present classes (counting the later general rules, which cover many classes settled earlier in the chain) and all the newest absent ones rest on a single rule, often a theorem written for one or a few classes, at the end of a chain of proofs written as changes to earlier ones.
 
@@ -44,7 +44,7 @@
 | `thinAnchor215` (MOMENT) | [143](statements/143-thin-anchor-on-frame-215.md) | 11 / 7 | 10 | 10 |
 | `cutOffMissedByAnchor` (CUTOFF) | [146](statements/146-cut-off-cluster-missed-by-the-anchor.md) | 8 / 8 | 15 | 15 |
 | `cutOffReachedByAnchor` (OSCILLATING) | [147](statements/147-cut-off-cluster-reached-by-the-anchor.md) | 8 / – | 19 | 19 |
-| `anchoredMutualPair && criterionWithTies` (OSCILLATING) | [92](statements/092-ties-almost-absent.md), [93](statements/093-mutual-pair-with-anchor.md), [94](statements/094-no-limit-below-one.md) | 6 / – | 25 | 25 |
+| `anchoredMutualPair && criterionWithTies` (OSCILLATING) | [92](statements/092-ties-almost-absent.md), [93](statements/093-mutual-pair-with-anchor.md), [94](statements/094-no-limit-below-one.md) | 6 / – | 25 | 24 |
 | `chainSeed, chainSeed5, chainSeed15831` (CHAIN) | [59](statements/059-chains.md), [82](statements/082-families-with-complete-points.md), [125](statements/125-frame-15831-second-moment.md) | 5 / 0 | 34 | 34 |
 | `outForest` (SEED) | [85](statements/085-out-forests.md) | 5 / 0 | 11 | 11 |
 | `seedClassTypedAtT` (CHAIN) | [132](statements/132-frame-15831-with-typed-points.md) | 5 / 4 | 21 | 21 |
@@ -91,11 +91,11 @@
 | `anchoredHostedOutForest` (ANCHORED) | [190](statements/190-out-forests-with-hosts.md) | 0 / 0 | 12 | 12 |
 | `DeterminedSchemes.theorem191` (MOMENT) | [191](statements/191-determined-schemes-with-a-pair-root.md) | 0 / 0 | 12 | 12 |
 | `joinOfSchemes` (JOIN) | [192](statements/192-joins-of-schemes-and-out-forests.md) | 0 / 0 | 37 | 37 |
-| `IndependentSetFrames.imageOfFt` (MOMENT) | [208](statements/208-a-frame-that-realises-t.md) | 0 / 0 | 51 | 51 |
-| `IndependentSetFrames.imageOfVariant` (MOMENT) | [210](statements/210-sixteen-frames-by-an-independent-set.md) | 0 / 0 | 52 | 52 |
-| `CriticalTypes.realisesT2` (ALMOST_ABSENT) | [209](statements/209-a-critical-type.md) | 0 / 0 | 41 | 41 |
+| `IndependentSetFrames.imageOfFt` (MOMENT) | [208](statements/208-a-frame-that-realises-t.md) | 0 / 0 | 51 | 50 |
+| `IndependentSetFrames.imageOfVariant` (MOMENT) | [210](statements/210-sixteen-frames-by-an-independent-set.md) | 0 / 0 | 52 | 51 |
+| `CriticalTypes.realisesT2` (ALMOST_ABSENT) | [209](statements/209-a-critical-type.md) | 0 / 0 | 41 | 40 |
 | `HostedLeafFrames.imageOfHostedLeafFrame` (MOMENT) | [178](statements/178-two-leaves-with-a-hosted-leaf.md) | 0 / 0 | 15 | 15 |
-| `withCompletePoints` (Corollaries 165, 166) | [165](statements/165-presence-theorems-with-complete-points.md), [166](statements/166-oscillating-frames-with-complete-points.md) | 0 / 0 | 115 | 115 |
+| `withCompletePoints` (Corollaries 165, 166) | [165](statements/165-presence-theorems-with-complete-points.md), [166](statements/166-oscillating-frames-with-complete-points.md) | 0 / 0 | 115 | 114 |
 
 OSCILLATING has no "only rule" count, since there is no rule on the other side to compare with.
 

@@ -53,7 +53,7 @@ Goranko (2020), Conjecture 4.8: "The logic $ML^{as}_U$ is not finitely axiomatiz
 
 *Proof.* These are normal logics containing $ML^{as}\supseteq ML^{r}$ (Proposition 96). $Z_k$ is absent along every set of sizes, so $\chi_{Z_k}$ belongs to all of them. $P$ is present (probability of a partition $\to1$ along all sizes), so the argument of Proposition 95 gives $P\models\varphi$ for every $\varphi$ whose probability of validity tends to $1$ along $A$ (or along a set of density $1$). The rest of the proof is unchanged. **Q.E.D.**
 
-**Corollary 171d.** Every normal logic $L$ with $ML^{r}\subseteq L\subseteq ML^{as}$ that contains $\chi_{Z_k}$ for infinitely many $k$ is not finitely axiomatisable over $ML^{r}$. (This contains $L_{\mathfrak A}$ of Corollary 97, and the decidable logic of its second remark once the $Z_k$ are added; it does not need the cycle frames $C_r$ or odd primes.)
+**Corollary 171d.** Every normal logic $M$ with $ML^{r}\subseteq M\subseteq ML^{as}$ that contains $\chi_{Z_k}$ for infinitely many $k$ is not finitely axiomatisable over $ML^{r}$. (This contains $L_{\mathfrak A}$ of Corollary 97, and the decidable logic of its second remark once the $Z_k$ are added; it does not need the cycle frames $C_r$ or odd primes.)
 
 ## A bounded-image property up to adding arrows
 

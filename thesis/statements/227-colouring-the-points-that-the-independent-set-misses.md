@@ -1,4 +1,4 @@
-# Theorem 227: Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest open type
+# Theorem 227: Colouring the points that the independent set does not hit: 12,849 types realised, among them the smallest type then open
 
 *New in December 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. [Theorem 223](223-a-realisation-criterion.md)'s configuration without its set $G$. Colour 1 also goes on the set $W$ of the points that the independent set does not hit, minus the successors of chosen special points, and the points of type $e_0$ are designated special points that $W$ avoids. It grew out of a hand analysis of the smallest type left by Theorems 220 to 226. [Index and notation](README.md).*
 

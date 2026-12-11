@@ -85,7 +85,7 @@ With $a=1$, respectively $a=3$, we have $\kappa n=n/(4(r+1))$, respectively $n/(
 - **The proposed change to the classifier.** In `CentralFrames.status`, `e0 = withoutCompletePoints(e)` is already computed. Add one clause after the `OSCILLATING` line and before the `ALMOST_ABSENT` line:
 
   ```java
-  else if (e0.length < e.length && (st0 = withCompletePoints(e0)) != null) st = st0;   // Corollaries Corollary 165, Corollary 166
+  else if (e0.length < e.length && (st0 = withCompletePoints(e0)) != null) st = st0;   // Corollaries 165, 166
   ```
 
   where `withCompletePoints(f)` returns the status of the first of the following rules that holds for `f`, in the order of `status`, and `null` if none does:
