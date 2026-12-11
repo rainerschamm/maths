@@ -1,0 +1,290 @@
+# Outline of the overview document (draft, 11 December 2026)
+
+*A plan for one cohesive document, written from the statement review ([statement-review.md](statement-review.md)), the index ([statements/README.md](statements/README.md)) and [logic.md](logic.md). It lists chapters, what each must prove or cite, and the home of every statement. Drafted by an AI session; not reviewed by a person. Nothing here is a new claim.*
+
+## Aim and spine
+
+The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the formulae that are almost surely valid in finite frames (Goranko and Kapron; Goranko 2020). The document is organised around that goal. The frame classification is the engine, and the logic is the spine.
+
+1. $ML^{as}$ lies between $L = ML^r \oplus \{\chi_F : F \text{ absent}\}$ and $\Lambda$, the logic of its finite frames (Proposition 203).
+2. $ML^{as}$ is not finitely axiomatisable (Theorem 171, Goranko's Conjecture 4.8).
+3. $L \ne ML^{as}$ for every $p$ (Theorems 216, 217, 237 with 225, Goranko's Conjecture 4.5), so the $\chi_F$ are not enough. Formulae that forbid a 3-type are a second kind of axiom.
+4. Whether $ML^{as} = \Lambda$ (the finite frame property) is open. It is reduced to types (Proposition 218) and decided type by type at depth 3 with one variable, except for 19,759 normal forms, all of them with $g_1$.
+5. To get there, one must decide which finite frames are absent. That is complete up to six non-central points, and closed but not complete at seven. It needs a set of absence, presence and oscillation theorems, and it shows that a frame's formula can have no limiting probability.
+
+**Proposed title:** *Almost sure frame validity: towards an axiomatisation of $ML^{as}$.*
+
+## Conventions for the document
+
+- **Statement numbers.** The global numbers 1 to 238 are kept as labels; the document numbers its own results and gives the repository number in brackets at first mention. A concordance in an appendix maps one to the other.
+- **Depth of treatment.** **Bold** numbers below are main results, proved in full. Plain numbers are steps, proved in full or sketched. Numbers marked (h) are historical steps superseded by a named later statement; they are cited in passing, with what superseded them. Numbers marked (A) go to an appendix: proved there or summarised in a table.
+- **Range of p.** Each result states its range of $p$, and each chapter opens by saying whether it is for every $p$ or for $p = \tfrac12$.
+- **Evidence.** Each result carries a footnote with its kind of evidence: proof refereed by AI sessions (with the count), computer-checked hypotheses (with the script), or numerics only. The front matter says plainly that no person has reviewed the 2026 work.
+- **Figures.** Figures come from `statements/images/` (named below by statement number) and from the overview figures `three-point-frames.svg`, `four-point-frames.svg` and `five-point-frames.svg`.
+
+## Part I. The question and the logics
+
+### Chapter 1. Introduction
+
+- **Purpose.** State the question and the answers in four pages.
+- **Contents.**
+  - Zero-one laws: first-order logic, and frame validity as a monadic second-order property (from the 2002 thesis).
+  - $ML^r$, $ML^{as}$, and Goranko's Conjectures 4.5 and 4.8.
+  - The headline results, with their range of $p$ and evidence:
+    - 171 (Conjecture 4.8);
+    - 237 (Conjecture 4.5 fails for every $p$; 217 is the one-page witness);
+    - 225 ($L$ at depth 3);
+    - 213/214 (no limiting probability at depth 3, one variable);
+    - the classification up to six points;
+    - 196 and 199 (counting the axiom frames).
+  - What is open: the finite frame property, the types with $g_1$, seven points, and decidability of absence.
+  - What came from the 2002 thesis (the sixteen 3-point frames, $K_4$) and what is new.
+- **Figure.** The map of results (a new drawing: the chain $ML^r \subseteq L \subsetneq ML^{as} \subseteq \Lambda$ with the theorem at each step).
+
+### Chapter 2. Frames, partitions and random frames
+
+- **Purpose.** Set up the definitions every chapter uses.
+- **Contents.**
+  1. Frames, the central point, p-morphic images as partitions (kernel partitions), and $\chi_F$.
+  2. Congruences and quotients (167).
+  3. Transfer down (9).
+  4. Independence of the $\chi_F$, and the minimal absent frames as the independent axioms (11, 12).
+  5. A partition as a solution of set equations $Z(P_t) = \bigcup_{c \in N_t} P_c$ (38).
+  6. Random frames $G(n,p)$, $q = 1-p$, $L = \log_{1/q} n$, and the lattice $\Lambda_n$.
+  7. Absent, present, oscillating and almost absent frames.
+  8. Integer codes and pattern codes; how frames are drawn (absent arrows in red).
+  9. The probabilistic tools in one place: the first moment, the second moment over independent sets, coinciding-arrows lemmas and Poisson limits, and the warning that the expectation is not the probability (thread 7 of the review: remarks in 3, 6, 17, 30, 31, 45).
+- **Homes:** 9, 11, 12, 38, 167.
+- **Figures.** 009, 038, 167.
+
+### Chapter 3. The almost sure logics
+
+- **Purpose.** Place $ML^{as}$ precisely before any frame is classified.
+- **Contents.**
+  1. The finite frames of $ML^{as}$ are exactly the frames that are not absent (95).
+  2. There are several almost sure logics: $ML^d$ and $ML^{as}_A$ along sets of sizes (96).
+  3. $L \subseteq ML^{as} \subseteq \Lambda$, with a Jankov lemma over $ML^r$ (**203**); the finite frames of $ML^r$ are disjoint unions of frames with a central point.
+  4. Absence, axiomatisability and the arithmetical hierarchy (98; note that 216/237 make the hypothesis of 98(d) false).
+  5. First-order definable formulae: $ML^{as}$ and $ML^r$ agree (204).
+  6. Depth 2: all four logics agree, so there is a zero-one law at depth 2; at depth 3 they differ (**205**).
+  7. The finite frame property type by type (**218**).
+  8. 97 (h), the conditional non-finite-axiomatisability, superseded by 171.
+- **Homes:** 95, 96, 97 (h), 98, 203, 204, 205, 218.
+- **Figures.** 203, 205.
+
+## Part II. Which frames are absent
+
+### Chapter 4. Absence by structure
+
+- **Purpose.** The absence theorems that need no calculation beyond one first moment: kernels, sparse frames, merged hosts, cycles, and frames without a sink.
+- **Contents.**
+  1. Kernels: random frames have no kernel (1, with 2); frames with a kernel are absent (**3**, 4; 6 (h) superseded by 3); this gives rule KERNEL, 108,154 six-point classes.
+  2. The three-point frames $K_5$ and $K_9$ (5, 7).
+  3. Cycle frames and their images (14 (h) superseded by 17, 15, 16: infinitely many independent axioms); frame 20 (13 (h)).
+  4. The sparse-frame theorem (**17**, with 18, 19; 50 for a subset of the points); eighteen independent axioms from four points (20).
+  5. Merged hosts (21, 22 with 23 and 24, **25**, 26) and critical cycles (**27**, 28).
+  6. No sink: frames without a sink, or with an initial component of the absent graph that is not a single sink, are absent (**99**, **102**).
+  7. Absence from a small sub-configuration: 65, 66, 67, 68, 69, 70, 75, 76. They are needed for five points and for TRANSFER; at six points 66 and 67 still decide 30 classes.
+- **Homes:** 1, 2, 3, 4, 5, 6 (h), 7, 13 (h), 14 (h), 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 50, 65, 66, 67, 68, 69, 70, 75, 76, 99, 102.
+- **Figures.** 003, 017, 025, 027, 099.
+- **Range of p.** Every $p$ unless stated.
+
+### Chapter 5. The first-moment criterion
+
+- **Purpose.** A criterion that applies to any frame, and its refinements at the margin.
+- **Contents.**
+  1. Clusters on cycles of absent arrows (87); the criterion (**88**, rule CRITERION, independent of $p$).
+  2. Leaves (89, **90**) and the refinements, implemented together as rule LEAVES (236 six-point classes): jointly forced clusters (108), joint pairs (109), pinned leaves and free partners (110), merged leaves (144).
+  3. Ties at the margin, absence through powers of $\log n$: 91, 106, 111, 145 (rule TIE). Equality gives almost absence (92).
+  4. Seed and anchor cut-offs: 146, 148, 151 (rule CUTOFF).
+  5. What the criterion cannot see: the examples at the margin (71, 91, 92, 93), and `FirstMoment.java` as evidence, not proof.
+- **Homes:** 87, 88, 89, 90, 91, 92, 106, 108, 109, 110, 111, 144, 145, 146, 148, 151.
+- **Figures.** 088, 090, 091.
+- **Note.** 91 to 151 are general in form but each catches 1 to 11 classes; the chapter says so.
+
+### Chapter 6. Presence by a second moment
+
+- **Purpose.** The main presence method at $p = \tfrac12$: one independent set determines the partition, and overlaps are paid by coinciding-arrows lemmas. Its general form is the determined schemes.
+- **Contents.**
+  1. Frame 215 as the template (29, 30, **45** with 46 to 49); type E for every $p$ and its exponent (51, **52**, 53).
+  2. Frame 221 (31, 32 (h) superseded by 55, 33, 34; **55**, 56) and frame 319 (35, 36 (h) superseded by 85, 37 (h) superseded by 84).
+  3. Determined configurations: chains from a seed (59), 62 with 63, 77 with 78, mutual pairs 79 with 80, an anchor with a seed (64 (h)).
+  4. The general criterion: plain determined schemes (**184**, with the LP certificate), leaf groups (185), one chosen cluster (186), tiny hosted points (187), a pair root (191).
+  5. Hand proofs for seven-point questions: 178, and 179 with 180 (179 is absorbed by 186).
+  6. Which single-class theorems of chapter A1 the schemes cover, and which they do not (review, Section C, thread 10).
+- **Homes:** 29, 30, 31, 32 (h), 33, 34, 35, 36 (h), 37 (h), 45, 46, 47, 48, 49, 51, 52, 53, 55, 56, 59, 62, 63, 64 (h), 77, 78, 79, 80, 178, 179, 180, 184, 185, 186, 187, 191.
+- **Figures.** 045, 052, 059, 184, 191.
+
+### Chapter 7. Presence by construction, for every p
+
+- **Purpose.** Thin covering sets, seeds and out-forests, which work for every $p$; joins; and complete points.
+- **Contents.**
+  1. The anchor construction (10) and the five present three-point frames (8).
+  2. Seeds: in-seeds (39 with 40; **57** for every $p$), out-seeds (41 (h) superseded by 85), forests (42, 43), one precise link (44), an anchor with an out-seed (58), covering by a subset (60 (h), 84), frame 40703 (61 (h)).
+  3. Out-forests with or without an anchor (**85**, used by 171); seeds with loops next to an anchor (86); out-forests with hosts (**190**).
+  4. Joins: the join lemma (100), three joins (101), joins of schemes and out-forests (192).
+  5. Complete points: 81, 82, 83, 162 to 165, which carry every presence theorem to frames with further complete points.
+- **Homes:** 8, 10, 39, 40, 41 (h), 42, 43, 44, 57, 58, 60 (h), 61 (h), 81, 82, 83, 84, 85, 86, 100, 101, 162, 163, 164, 165, 190, 192.
+- **Figures.** 010, 039, 085, 100, 190.
+
+### Chapter 8. No limiting probability
+
+- **Purpose.** Frames whose formula has no asymptotic probability, at $p = \tfrac12$ and as a function of $p$. This is the reason there are several almost sure logics (chapter 3).
+- **Contents.**
+  1. Through the lattice $\Lambda_n$: type E oscillates for $0.0491 < q < 0.2514$ (54); frame 221 below $q = 0.0687$ (56, homed in chapter 6).
+  2. Absent at almost all sizes (71, 72) and present at the exceptional sizes (73), giving four five-point frames without a limit (**74**).
+  3. A different kind: 93, and **94** (six six-point frames). For these the upper limit is exactly $1 - e^{-0.0899} = 0.0860$, by a Poisson limit: 159, 160 (h), **161**.
+  4. Upper limit 1 by a cut-off (147); complete points (166).
+  5. The gap between the sizes of 72 and 73. The same mechanism comes back at depth 3 (chapter 12).
+- **Homes:** 54, 71, 72, 73, 74, 93, 94, 147, 159, 160 (h), 161, 166.
+- **Figures.** 074, 094, 161.
+
+### Chapter 9. The classification of small frames
+
+- **Purpose.** The census, as the evidence that the theorems of chapters 4 to 8 decide small frames.
+- **Contents.**
+  1. Three points: the sixteen frames, with the 2002 table corrected.
+  2. Four points: 92 absent, 12 present.
+  3. Five points: 2,966 absent, 74 present, 4 oscillating.
+  4. Six points: 291,968 classes (291,290 absent, 648 present, 30 oscillating, none open).
+  5. Seven points: 96,928,992 classes, of which 3,721 are unsettled (3,412 open, 255 almost absent, 54 oscillating).
+  6. The classifier as a rule chain: rule order, late rules, what rests on what (from [dependencies.md](dependencies.md)), and the tests that no absence rule and presence rule meet.
+  7. Patterns visible in the classification, and the ranges of $p$ where a category changes.
+- **Homes:** none (the statements are homed in chapters 4 to 8 and appendix A1).
+- **Figures.** `three-point-frames.svg`, `four-point-frames.svg`, `five-point-frames.svg`, and a table of rules with class counts.
+
+## Part III. The characteristic formulae as axioms
+
+### Chapter 10. The axiom frames: structure and number
+
+- **Purpose.** What the minimal absent frames (the independent axioms) look like, and how many there are.
+- **Contents.**
+  1. Structure:
+     - all arrows but a cycle, $Z_k$, of every size (168);
+     - minimality via quotients (169), and minimality relative to a set of theorems (170);
+     - an attached sink makes every frame but the complete one absent (202);
+     - extensions: 175(b,c), 176, 177, 182 (every frame inside simple frames from $k + O(\log k)$ points), 183, and 188 ($O(\log k)$ is the right order).
+  2. Upper bound: almost no frame is an axiom frame (172); the share is at most $\exp(-k^{1-\delta})$ (**196**).
+  3. Lower bounds:
+     - simple frames are axiom frames (175);
+     - the earlier chain, cited in passing: 174 (h), 181 (h), 189 (its gadget and its regime-1 count are used by 199), 193 (h), 194 (h), 195 (h);
+     - the share of the simple frames is $3^{-k+o(k)}$ (198, **199**);
+     - effective for $k \ge 2^{38}$ (201).
+  4. Axiom frames that are not simple: 197, **200**.
+  5. The observations of axiom-patterns.md (converses, twins), marked as observations.
+- **Homes:** 168, 169, 170, 172, 174 (h), 175, 176, 177, 181 (h), 182, 183, 188, 189, 193 (h), 194 (h), 195 (h), 196, 197, 198, 199, 200, 201, 202.
+- **Figures.** 168, 175, 196, 199, 182.
+
+### Chapter 11. $ML^{as}$ is not finitely axiomatisable
+
+- **Purpose.** Goranko's Conjecture 4.8, unconditionally.
+- **Contents.**
+  1. The frames $Z_k$ are absent, by a direct first moment (**173**).
+  2. Path frames are present (85(a), homed in chapter 7).
+  3. A formula of bounded size cannot see one added arrow in $Z_k$ (**171**).
+  4. Over $K$ this is elementary.
+  5. The relation to the note `note/ml-as-not-finitely-axiomatisable.tex`.
+- **Homes:** 171, 173.
+- **Figures.** 171, 173.
+- **Range of p.** Every $p$.
+
+## Part IV. Beyond the characteristic formulae: depth three
+
+### Chapter 12. Types of depth 3 with one variable
+
+- **Purpose.** The language in which the second kind of axiom lives, and the first separations.
+- **Contents.**
+  1. 3-types, the 1-types $g_0, g_1, d_1, e_0$, and the normal forms: 131,520 types realised by frames with a central point, 65,761 normal forms (219).
+  2. Depth 3 on the global formulae: the kernel formula is the only new one (206).
+  3. **225**: at depth 3 with one variable $L = ML^r \oplus \kappa$, for every $p$. All types but two kernel types and two complete types occur in simple frames of every size.
+  4. The types of $K_5$:
+     - $t$ is realised (207), by a present frame with ten non-central points (208; with 210, sixteen more frames, which feeds the seven-point classifier);
+     - $T_2$ is not realised outside a density-0 set of sizes (209), but is realised at the critical sizes (**213**), and the frame $F_2$ oscillates (**214**), so "not $T_2$" has no limiting probability: convergence fails at depth 3;
+     - $T_3$ and $T_4$ are realised (211, 212).
+- **Homes:** 206, 207, 208, 209, 210, 211, 212, 213, 214, 219, 225.
+- **Figures.** 207, 213, 214, 225.
+
+### Chapter 13. Conjecture 4.5 fails
+
+- **Purpose.** The refutation, with the shortest proof first, and then for every $p$.
+- **Contents.**
+  1. The elementary witness: $\tau^\dagger$ is never realised and fails on the simple frames $R_k$ (**217**; the basis of `note/conjecture-4-5-fails.tex`).
+  2. The first refutation, cited in passing: $\tau^*$ (215, 216). Theorem 215 is still the only proof for $\tau^*$ itself.
+  3. Upper-bound criteria:
+     - 220: the $\log n$ scale; 3,840 normal forms never realised; the never/critical/open split;
+     - 221 (h), superseded by 236;
+     - **236**: 5,248 more never realised.
+  4. For every $p$ (**237**): blocks of about $\log_{1/q} n$ points, rate $\exp(-(7/16)(\ln n)^2/\ln(1/q))$, and a witness on a simple frame with seven points. With 225, $L \ne ML^{as}$ for every $p \in (0,1)$.
+  5. What this means: formulae that forbid a 3-type are a second kind of axiom, not derivable from the $\chi_F$.
+- **Homes:** 215, 216, 217, 220, 221 (h), 236, 237.
+- **Figures.** 217, 220, 236, 237.
+- **Evidence.** The chapter repeats that the refutation is checked by AI sessions only.
+
+### Chapter 14. The finite frame property at depth 3
+
+- **Purpose.** Whether $ML^{as} = \Lambda$ at depth 3 with one variable, type by type.
+- **Contents.**
+  1. Realisation criteria, each with frames that are not absent:
+     - the smallest open type, 222 (h), superseded by 223/224;
+     - an independent set with points of colour 1 (**223**, **224**: 12,227 normal forms);
+     - a near-dominating set (**226**: 32,816);
+     - colouring the points that the set does not hit (227: 12,849).
+  2. Critical types without $g_1$:
+     - bounded first moments (228);
+     - $\tau_2$ is realised with probability at least 0.0725 inside the window (**229**), with frames $F_\sigma$ (**230**);
+     - its siblings (231);
+     - $\upsilon_1$ is never realised, while $\upsilon_2$ and $\upsilon_3$ lie in $ML^d$ (232);
+     - $\psi_1$ and $\psi_2$ (233, 234);
+     - $\upsilon_2$, $\upsilon_3$, $\psi_3$ (235, **238**).
+     Every type without $g_1$ is classified, and none is a counterexample to the finite frame property.
+  3. The table of 65,761 normal forms: 11,076 never realised, 34,926 not absent, 19,759 unclassified (17,911 open, 1,846 critical, 2 without a D). How it is reproduced (`depth3_table.py`).
+  4. The types with $g_1$: patterns A, B, C, with C done by 236. A plan for A and B.
+- **Homes:** 222 (h), 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 238.
+- **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table.
+
+## Part V. Outlook
+
+### Chapter 15. Towards an axiomatisation
+
+- **Purpose.** What an axiomatisation of $ML^{as}$ would have to contain, and what is open.
+- **Contents.**
+  1. The candidate: $\Lambda$, axiomatised by $ML^r$, the $\chi_F$ and type-forbidding formulae. What the depth-3 evidence says for and against.
+  2. Open problems, ranked by their bearing on the goal:
+     - the types with $g_1$ (patterns A and B);
+     - the finite frame property beyond depth 3 or with more variables;
+     - decidability or recursive enumerability of absence at $p = \tfrac12$;
+     - the choice between $ML^{as}$, $ML^d$ and the $ML^{as}_A$;
+     - seven points, and whether a join of present frames is present;
+     - the gap between the sizes of 72 and 73;
+     - effective bounds.
+  3. Questions for a reader who knows the area (from README section 6).
+- **Homes:** none.
+
+## Appendices
+
+- **A1. The six-point presence and oscillation theorems.**
+  - **Purpose.** The single-class second moments that are not covered by the determined schemes of chapter 6.
+  - **Contents.** One table: the theorem, its classes, its idea in one line, and its coinciding-arrows lemma. Full proofs for those that no general theorem covers (104, 121, 123, 126 to 129, 136, 138, 140, 150, 153, 155, 158); the rest are summarised with a pointer to the theorem that now contains them.
+  - **Homes (A):** 103, 104, 105 (h), 107 (h), 112, 113, 114, 115 (h), 116, 117 (h), 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140 (h), 141, 142, 143, 149, 150, 152, 153, 154, 155, 156, 157, 158.
+- **A2. Computations and software.** The Java classifier, the check scripts, the kinds of evidence and what each does not show (from [REVIEW.md](../REVIEW.md), section 4), and how to reproduce every count.
+- **A3. The 2002 thesis.** What it proved, what it labelled by growth rate, and the corrections (Corrections.txt; pages 34 and 35).
+- **A4. Concordance.** Repository number to document number to chapter, for all 238 statements, with the AI-check counts.
+- **A5. History of claims.** The wrong turns and corrections worth recording (from [HISTORY.md](../HISTORY.md)), so that no superseded claim is lost.
+
+## Rough length
+
+| Part | Chapters | Pages (estimate) |
+|---|---|---|
+| I | 1–3 | 25 |
+| II | 4–9 | 110 |
+| III | 10–11 | 45 |
+| IV | 12–14 | 80 |
+| V | 15 | 8 |
+| Appendices | A1–A5 | 60 |
+| Total | | about 330 |
+
+Most of the length is in proofs that already exist in the statement files. The new writing is the introductions, the bridges between chapters, chapter 9 and chapter 15.
+
+## Checked
+
+Every statement from 1 to 238 has exactly one home above. `python3` over this file's "Homes" lines finds 238 distinct numbers, with no number missing and none repeated.
