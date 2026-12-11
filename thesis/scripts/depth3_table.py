@@ -1,6 +1,6 @@
 # The table of logic.md, section 7: the status of the 65,761 normal forms of the 3-types with one variable that
 # finite frames with a central point realise (p = 1/2). Standard library only.
-#   never realised: Theorem 220 (never), Theorem 221 (covered), tau* (Theorem 215), upsilon1 (Theorem 232), and the two kernel types (their
+#   never realised: Theorem 220 (never), Theorem 221 (covered), Theorem 236 (Theorem 221 for colour 0), tau* (Theorem 215), upsilon1 (Theorem 232), and the two kernel types (their
 #   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
@@ -11,6 +11,7 @@ import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
 from thm221_check import covered, parse
+from thm236_check import covered as covered236
 from thm223_check import criterion
 from thm225_check import sigma_x_candidates, k2_forced
 import thm226_check, thm227_check
@@ -42,6 +43,7 @@ def main():
         v = classify(t)[0]
         if v in ('never', 'never-exp'): rows['never'] += 1; sub['never: Theorem 220'] += 1
         elif covered(t): rows['never'] += 1; sub['never: Theorem 221'] += 1
+        elif covered236(t): rows['never'] += 1; sub['never: Theorem 236'] += 1
         elif t == tau_star: rows['never'] += 1; sub['never: tau* (Theorem 215)'] += 1
         elif t == upsilon1: rows['never'] += 1; sub['never: upsilon1 (Theorem 232)'] += 1
         elif all(k2_forced(*sx) for sx in sigma_x_candidates(t)): rows['never'] += 1; sub['never: kernel types (Theorems 3, 225)'] += 1
@@ -54,7 +56,7 @@ def main():
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (5828, 34923, 25010)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (11076, 34923, 19762)
 
 if __name__ == '__main__':
     main()

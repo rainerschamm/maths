@@ -314,7 +314,7 @@ A short path through the main results.
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
 
-*Statements 206 to 215, 217, 219 to 224, 226 to 235. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
+*Statements 206 to 215, 217, 219 to 224, 226 to 236. The 3-types of the frame $K_5$ and others: which random frames realise, which finite frames realise them, the types that give axioms of $ML^{as}$, the general first-moment criterion and its sharpening, and the smallest type it leaves open.*
 
 | No. | Kind | Statement | Range of $p$ | AI checks |
 |---|---|---|---|---|
@@ -345,3 +345,4 @@ A short path through the main results.
 | 233 | Theorem | [Two more types without $g_1$, $\psi_1$ and $\psi_2$, are realised by random frames with probability tending to 1 at all sizes (a second moment with an exponentially large first moment); frames: Theorem 234](233-two-types-without-g1-realised-at-all-sizes.md) | p = 1/2 | 1 |
 | 234 | Theorem | [Frames that realise $\psi_1$ and $\psi_2$ and are not absent (13,814 and 372 points; $|E|$ near $\frac98k$, so no union of classes has about $\log n$ points and no sign patterns are needed)](234-frames-for-the-two-types-realised-at-all-sizes.md) | p = 1/2 | 1 |
 | 235 | Theorem | [The last three types without $g_1$, $\upsilon_2,\upsilon_3,\psi_3$, are realised along $\lceil2k2^k\rceil$ (with probability tending to 1, at least $0.0143$, tending to 1), and $\psi_3$ is not realised outside a set of sizes of density 0; their formulae are in $ML^d\setminus ML^{as}$; frames still missing](235-the-last-three-types-without-g1-are-realised.md) | p = 1/2 | 1 |
+| 236 | Theorem | [Three large blocks with the exclusions for colour 0 only: Theorem 221's lemma with one more point of type $d_1$; 8,192 normal forms never realised, 5,248 new (pattern (C) of the scoping of the types with $g_1$); new axioms of $ML^{as}$ outside $L$](236-three-large-blocks-for-colour-0.md) | p = 1/2 | 1 |
