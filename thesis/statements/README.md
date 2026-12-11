@@ -305,12 +305,12 @@ A short path through the main results.
 | 98 | Proposition | [Absence, axiomatisability and the arithmetical hierarchy](098-complexity.md) | every computable p | 1 |
 | 171 | Theorem | [$ML^{as}$ is not finitely axiomatisable (Goranko's Conjecture 4.8)](171-not-finitely-axiomatisable-unconditionally.md) | every p | 3 |
 | 173 | Theorem | [The frames $Z_k$ are absent, by a direct first moment](173-zk-absent-direct.md) | every p | 1 |
-| 203 | Proposition | [$ML^{as}$ lies between the conjectured axiomatisation and the logic of its finite frames; what Conjecture 4.5 says](203-between-two-logics.md) | every p | 1 |
+| 203 | Proposition | [$ML^{as}$ lies between the conjectured axiomatisation and the logic of its finite frames; what Conjecture 4.5 says](203-between-two-logics.md) | every p | 2 |
 | 204 | Proposition | [On formulae with a first-order frame condition, $ML^{as}$ and $ML^{r}$ agree (Goranko 2020), for every $p$; three tests for not being first-order](204-elementary-formulae.md) | every p | 1 |
 | 205 | Proposition | [At modal depth 2 the almost sure logic adds nothing to $ML^{r}$; at depth 3 it does](205-depth-two.md) | every p | 1 |
-| 216 | Theorem | [The formula "not $\tau^*$" is not derivable from the $\chi_{\mathcal F}$; Conjecture 4.5 fails at $p=\frac12$](216-conjecture-4-5-fails.md) | (a)–(c) every p; (d) p = 1/2 | 1 |
-| 218 | Proposition | [The finite frame property, type by type](218-the-finite-frame-property-type-by-type.md) | every p | 1 |
-| 225 | Theorem | [At depth 3 with one variable the logic $L$ of Conjecture 4.5 is $ML^r\oplus\kappa$; every other axiom of $ML^{as}$ there lies outside $L$](225-l-at-depth-three-with-one-variable.md) | (a)–(d) every p; (e) p = 1/2 | 1 |
+| 216 | Theorem | [The formula "not $\tau^*$" is not derivable from the $\chi_{\mathcal F}$; Conjecture 4.5 fails at $p=\frac12$](216-conjecture-4-5-fails.md) | (a)–(c) every p; (d) p = 1/2 | 2 |
+| 218 | Proposition | [The finite frame property, type by type](218-the-finite-frame-property-type-by-type.md) | every p | 2 |
+| 225 | Theorem | [At depth 3 with one variable the logic $L$ of Conjecture 4.5 is $ML^r\oplus\kappa$; every other axiom of $ML^{as}$ there lies outside $L$](225-l-at-depth-three-with-one-variable.md) | (a)–(d) every p; (e) p = 1/2 | 2 |
 | 237 | Theorem | [Three large blocks for every $p$; the analogue of Conjecture 4.5 fails for every $p\in(0,1)$, with the witness $(1,\{A^e\})$ refuted on a simple frame with seven points](237-conjecture-4-5-fails-for-every-p.md) | every p | 1 |
 
 ### Types of depth 3 with one variable ([depth-three-types.md](../depth-three-types.md))
