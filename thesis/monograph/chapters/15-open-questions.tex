@@ -1,20 +1,87 @@
 % Chapter 15 of Part 1. Plan: thesis/outline.md, chapter 15.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** Close Part 1 with what an axiomatisation of $ML^{as}$ would have to contain, and hand the open questions to Part 2. A short chapter: the questions are stated here and worked on there.
-% - **Contents.**
-%   1. The candidate: $\Lambda$, axiomatised by $ML^r$, the $\chi_F$ and type-forbidding formulae. What the depth-3 evidence says for and against.
-%   2. Open problems, ranked by their bearing on the goal:
-%      - the types with $g_1$ (patterns A and B);
-%      - the finite frame property beyond depth 3 or with more variables;
-%      - decidability or recursive enumerability of absence at $p = \tfrac12$;
-%      - the choice between $ML^{as}$, $ML^d$ and the $ML^{as}_A$;
-%      - seven points, and whether a join of present frames is present;
-%      - the gap between the sizes of 72 and 73;
-%      - effective bounds.
-%   3. Questions for a reader who knows the area (from README section 6).
-% - **Homes:** none.
+% STATUS: refereed by an AI session (12 December 2026; four factual errors in the open questions corrected; overclaims in A2, A3, A5 corrected), not reviewed by a person.
+% Sources: README.md section 6; thesis/logic.md sections 6 and 7 (questions 1-11); thesis/depth-three-types.md;
+% thesis/axiom-patterns.md. No statements are homed here.
 
 \chapter{Open questions (taken up in Part 2)}\label{ch:open-questions}
 
-% To be written.
+Part~1 has shown what an axiomatisation of $\MLas$ cannot be, and how far the finite frame property can be checked by hand. This chapter states the questions that remain, in the order of their bearing on the goal, and hands them to Part~2.
+
+\section{What an axiomatisation must contain}\label{sec:axiomatisation-shape}
+
+By \Sref{171}, $\MLas$ has no finite axiomatisation over $\MLr$. By \cref{ch:conjecture-4-5-fails}, the characteristic formulae of the absent frames do not axiomatise it either: already at depth $3$ with one variable, formulae $\neg\hat\tau$ that forbid a 3-type are needed, and they do not follow from the $\chi_\F$. So $\MLas$ needs infinitely many axioms over $\MLr$, and the $\chi_\F$ are not enough.
+
+The natural candidate is $\Lam$, the logic of the finite frames that are not absent. If $\MLas=\Lam$ (the finite frame property), then $\MLas$ is axiomatised over $\MLr$ by the formulae $\neg\hat\tau$ of the types $\tau$ realised by no frame that is not absent, at every depth and number of variables (\Sref{218}); the $\chi_\F$ follow from them. The evidence at depth $3$ with one variable is consistent with this: every type that random frames have been shown to realise with probability not tending to $0$ has come with a finite frame that is not absent (\cref{ch:the-finite-frame-property-at-depth-three}).
+
+\begin{question}\label{q:ffp}
+Is $\MLas=\Lam$? Already at depth $3$ with one variable: is every 3-type with $\limsup_np_n(\tau)>0$ realised by a finite frame that is not absent?
+\end{question}
+
+A counterexample would be a type that random frames realise in a way that no fixed finite frame records: through clusters whose sizes must keep growing relative to each other, or through a structure without bounded quotients. A proof would need a general argument that turns a sequence of realisations into a fixed finite frame, as \Sref{224} does for one family of configurations.
+
+\section{Depth three with one variable}\label{sec:open-depth-three}
+
+$19{,}759$ normal forms are unclassified, all containing $g_1$: $12{,}568$ in pattern (A), $7{,}189$ in pattern (B), and two types that force no point of type $d_1$ (\cref{sec:types-with-g1}).
+
+\begin{question}\label{q:g1}
+Classify the 3-types with one variable that contain $g_1$: for each, either a proof that $p_n\to0$ or a realisation with a frame that is not absent. The plan of \cref{sec:types-with-g1}: an upper-bound criterion with three blocks, and a realisation criterion with two large blocks.
+\end{question}
+
+\begin{question}\label{q:types-reduce}
+Do the axioms $\neg\hat\tau$ of depth $3$ reduce, over $\MLr$, to a small family? Is there a description of the types with $p_n\to0$ that does not mention probability, as \Sref{102} gives one direction for frames?
+\end{question}
+
+\begin{question}\label{q:critical}
+Is the oscillation of $T_2$ and of $\tau_2$ the only kind of non-convergence at depth $3$ with one variable? Is every type without a limit critical for \Sref{220}? (Not every critical type lacks a limit: $\tau^*$ is critical and never realised, \Sref{215}.)
+\end{question}
+
+\section{Beyond depth three, and the logic as a whole}\label{sec:open-logic}
+
+\begin{question}\label{q:more-variables}
+Extend the type-by-type analysis to depth $3$ with two variables, and to depth $4$. Every $\chi_\F$ is interderivable over $\MLr$ with a formula of depth $3$ in $\lceil\log_2|\F|\rceil$ variables (\Sref{205}), so depth $3$ with many variables already contains all characteristic formulae.
+\end{question}
+
+\begin{question}\label{q:decidability}
+Is absence decidable, or at least recursively enumerable, at $p=\frac12$? Is $\MLas$ decidable? By \Sref{98} absence is $\Pi^0_3$; the examples at the margin (\Sref{71}, \Sref{91}, \Sref{92}, \Sref{93}) show that a first-moment calculation in powers of $n$ does not decide it.
+\end{question}
+
+\begin{question}\label{q:which-logic}
+Which almost sure logic is the right object: $\MLas$, the density logic $\MLd$, or the family of the $\MLas_A$ (\Sref{96})? For a zero-one law there is none, already at depth $3$ (\Sref{213}); for axiomatising ``what is true in almost all finite frames'' the oscillating frames and types force a choice.
+\end{question}
+
+\begin{question}\label{q:other-p}
+Which of the results at $p=\frac12$ hold for every $p$? Conjecture~4.8 and the failure of Conjecture~4.5 do (\Sref{171}, \Sref{237}); the classification of small frames and most of \cref{ch:the-finite-frame-property-at-depth-three} are proved only at $p=\frac12$.
+\end{question}
+
+\section{Frames}\label{sec:open-frames}
+
+\begin{question}\label{q:seven-points}
+Settle the $3{,}412$ open seven-point classes, and decide whether the $255$ that are absent at almost all sizes are absent or oscillating (\cref{ch:the-classification-of-small-frames}). One move that could settle many at once is an extension of the repository's lemma on adding a source, which only one point misses, to the six-point presence proofs.
+\end{question}
+
+\begin{question}\label{q:general-rule}
+Is there a general rule for absence for frames of a given shape, as the determined schemes (\Sref{184}) give a general sufficient condition for presence? Is there a complete list of the scales of cluster sizes that occur in partitions of random frames, or can iterated scales such as $\log\log n$ occur?
+\end{question}
+
+\begin{question}\label{q:joins-converses}
+Is a join of two present frames present (\cref{q:joins})? Is the converse of every axiom frame absent (\cref{cor:converses})? Both are settled, at $p=\frac12$, for frames with at most five non-central points; the first open joins have six non-central points ($37$ classes).
+\end{question}
+
+\begin{question}\label{q:oscillating}
+Close the gap between the sizes of \Sref{72} and \Sref{73} for the frames of \Sref{74}. Do the oscillating frames have limits along their exceptional sizes, as \Sref{161} gives for the six frames of \Sref{94}?
+\end{question}
+
+\begin{question}\label{q:counting}
+Is the share of the axiom frames at most $2^{-ck}$ for some $c>0$ (\Sref{196})? Which kind of axiom frame dominates for large $k$, simple or not (\cref{q:simple-or-not})?
+\end{question}
+
+\section{Questions for a reader who knows the area}\label{sec:open-reader}
+
+\begin{itemize}
+\item Are the characteristic formulae $\chi_{K_5}$ and $\chi_{K_9}$ known?
+\item Is our reading of Proposition~4.7 of \cite{Gor20} correct (\cref{sec:intro-literature})?
+\item Is \Sref{171} new in its form over $\MLr$, and is its argument (a formula of bounded size cannot see one added arrow in $Z_k$) known in another form?
+\item Is the description of partitions by the set equations $Z(P_t)=\bigcup_{c\in N_t}P_c$ (\Sref{38}) known in this form?
+\end{itemize}
+
+Part~2 will take up these questions, beginning with \cref{q:ffp,q:g1}.

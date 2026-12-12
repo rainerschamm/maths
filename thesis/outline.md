@@ -227,7 +227,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
      - **236**: 5,248 more never realised.
   4. For every $p$ (**237**): blocks of about $\log_{1/q} n$ points, rate $\exp(-(7/16)(\ln n)^2/\ln(1/q))$, and a witness on a simple frame with seven points. With 225, $L \ne ML^{as}$ for every $p \in (0,1)$.
   5. What this means: formulae that forbid a 3-type are a second kind of axiom, not derivable from the $\chi_F$.
-- **Homes:** 215, 216, 217, 220, 221 (h), 236, 237.
+- **Homes:** 215, 216 (h), 217, 220, 221 (h), 236, 237.
 - **Figures.** 217, 220, 236, 237.
 - **Evidence.** The chapter repeats that the refutation is checked by AI sessions only.
 
@@ -288,7 +288,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
     - Classes needed per theorem (of the 113): 104: 1; 112/114: 15; 118: 1; 121: 1; 123: 3; 126 to 129: 1 each; 130: 6; 131: 2; 132: 4; 133: 2; 136: 1; 138: 4; 139: 24; 141: 4; 142: 31; 143: 7; 149: 5; 150: 4; 153, 155, 158: 1 each. A class accepted by two of these theorems is counted under each.
     - These theorems are included only because other proofs are written against them; their own classes have proofs elsewhere:
       - 107: 139, 149 and 150 are written as changes to it;
-      - 115: 155 is written as changes to it;
+      - 115: the first carrying over of Lemma 80 to a fourth set of any size, which the proof of 155 repeats;
       - 125: the full second moment behind 126 to 133 and 153;
       - 140: 142 takes over its estimates.
     - A note on what the general theorems (184 to 187, 190, 191) would need in order to absorb these classes. This is a question for Part 2.

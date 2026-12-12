@@ -1,8 +1,42 @@
 % Appendix A2 of Part 1. Plan: thesis/outline.md, appendices.
-% STATUS: skeleton, not yet written.
-%
-% - **A2. Computations and software.** The Java classifier, the check scripts, the kinds of evidence and what each does not show (from [REVIEW.md](../REVIEW.md), section 4), and how to reproduce every count.
+% STATUS: refereed by an AI session (12 December 2026; four factual errors in the open questions corrected; overclaims in A2, A3, A5 corrected), not reviewed by a person.
+% Sources: CLAUDE.md, java/README.md, REVIEW.md section 4, thesis/dependencies.md.
 
 \chapter{Computations and software}\label{app:computations-and-software}
 
-% To be written.
+Several results of this book rest in part on computation. This appendix says what was computed, by which program, and what each kind of computation does not show. All programs are in the repository that accompanies the book; none has been reviewed by a person.
+
+\section{The classifier}
+
+The Java program \texttt{CentralFrames} (package \texttt{com.corbalab.thesis}, built and tested with Maven) classifies the frames with a central point and up to six non-central points. For each class it applies the theorems as a chain of rules and returns the status of the first rule that applies (\cref{sec:classifier}). Each rule checks the hypotheses of one theorem, or of a few related ones, for the given frame. Transfer enumerates the p-morphic images as the quotients of \cref{prop:congruences}.
+
+\begin{itemize}
+\item \texttt{CentralFrames m all} lists every class with $m-1$ non-central points with its status; \texttt{CentralFrames 6} gives the counts for five non-central points in a few seconds.
+\item All $96{,}928{,}992$ classes with six non-central points were enumerated twice, by \texttt{SevenPointClasses} (up to $14$ missing arrows) and by an independent enumerator of a second AI session (all numbers of missing arrows), and classified by the same rule chain. The class counts agree with Burnside's lemma and the lists of unsettled classes agree exactly; so the two runs check the enumeration, not the classification.
+\item Unit tests check that no absence rule and no presence rule apply to the same class with up to five non-central points, that the late rules accept no absent or oscillating class, and several rules against direct computations.
+\item Independent re-implementations: the transfer rule against an enumeration of the $203$ set partitions of six points on all classes with five non-central points; the criterion of \cref{ch:the-first-moment-criterion} against an implementation written from the text; the older absence and second-moment rules against independent implementations.
+\end{itemize}
+
+\emph{What it does not show.} A rule can only be as right as the theorem it implements and the implementation of its hypotheses. A class settled by a single rule rests on that one theorem; \cref{sec:classifier} describes where this risk lies.
+
+\section{Check scripts}
+
+About half of the statements of the repository, and almost all from \Sref{131} on, have a check script (\texttt{thesis/scripts/thmNNN\_check.py} and similar, standard library only). Depending on the statement, a script
+\begin{itemize}
+\item recomputes the constants and exponents of the proof, often exactly in rational arithmetic;
+\item verifies a structure lemma by brute force on all small frames and valuations;
+\item builds the frames of a construction and checks the type or the partition on them;
+\item runs a criterion over all normal forms of the 3-types with one variable and counts the types it settles (\cref{ch:conjecture-4-5-fails,ch:the-finite-frame-property-at-depth-three});
+\item simulates random frames, or plants configurations, to test a lemma.
+\end{itemize}
+The determined schemes (\Sref{184} to \Sref{187}, \Sref{191}) are general theorems whose hypotheses are checked by program for a given frame, with an exact linear program certifying the overlap constant (\cref{rem:det-checked}).
+
+\section{Kinds of evidence, and what each does not show}
+
+\begin{description}
+\item[A proof checked by AI referees.] Each statement of the 2026 work was checked by at least one AI session acting as an independent referee; the number of checks is given in each \emph{Evidence} footnote and in \cref{app:concordance}. Referees found and corrected errors throughout the work, so a check reduces the risk of error but does not exclude it.
+\item[A computation over all normal forms or all classes.] Exact, if the program is right. The counts of types in \cref{ch:conjecture-4-5-fails,ch:the-finite-frame-property-at-depth-three} and of classes in \cref{ch:the-classification-of-small-frames} are of this kind.
+\item[A floating-point computation on a grid.] Gives evidence, not proof, unless the function is controlled between grid points. \Sref{53} (for $\frac12<p<0.7485$) and the lower limit in \Sref{54} rest on such computations.
+\item[A numerical evaluation of a first-moment sum.] A falling value is evidence of absence, not proof; a growing value is evidence of nothing (\cref{sec:criterion-limits}).
+\item[A simulation.] Shows only that nothing went wrong at the sizes simulated, which are far below the sizes at which the asymptotic arguments apply.
+\end{description}

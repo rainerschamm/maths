@@ -1,8 +1,33 @@
 % Appendix A3 of Part 1. Plan: thesis/outline.md, appendices.
-% STATUS: skeleton, not yet written.
-%
-% - **A3. The 2002 thesis.** What it proved, what it labelled by growth rate, and the corrections (Corrections.txt; pages 34 and 35).
+% STATUS: refereed by an AI session (12 December 2026; four factual errors in the open questions corrected; overclaims in A2, A3, A5 corrected), not reviewed by a person.
+% Sources: thesis/original/Summary.md, thesis/original/zeroone.md, thesis/original/Corrections.txt,
+% thesis/three-point-frames.md, thesis/logic.md section 0.
 
 \chapter{The 2002 thesis}\label{app:the-2002-thesis}
 
-% To be written.
+This book continues the author's MSc dissertation \emph{Zero-one laws and almost sure validities on finite structures} (Rand Afrikaans University, 2002) \cite{Sch02}. The files of the revised version (March 2002) are in the repository, with a letter to the supervisor listing every change from the submitted version.
+
+\section{What the thesis contains}
+
+The thesis surveys zero-one laws: the first-order zero-one law of Glebskii, Kogan, Liogon'kii and Talanov and of Fagin, and zero-one laws for fragments of higher-order logics. Its last part turns to the modal formulae that are almost surely valid in the finite, and sets the goal of this book: a purely logical characterisation of these formulae by a set of axioms. It proposes a strategy based on characteristic formulae of finite frames with a central point and partitions of random frames, and gives Java programs to aid the search.
+
+For the sixteen frames with a central point and two further points, the thesis computes the expected number of partitions of a random frame and labels the frames by the growth of that number. It proves one case, the frame $K_4$ (pattern $2$), by an analytic argument (its Appendix~5.1), and treats $K_3$ (pattern $0$). What the growth of the expectation means for the existence of a partition is left open.
+
+\section{The labels and the classification}
+
+The growth labels of the thesis are not categories in the sense of \cref{def:categories}. With hindsight, the expected number of partitions does not decide presence. Of the sixteen frames (\cref{fig:three-point-frames}):
+\begin{itemize}
+\item patterns $0,2,4,6$ have a kernel and an expectation that tends to $0$;
+\item patterns $3,7,12,14$ have a kernel, so they are absent (\Sref{3}), although their expectation grows;
+\item patterns $1$ and $8$ ($K_5$) and $9$ ($K_9$) have no kernel and are absent by their own theorems (\Sref{5}, \Sref{7});
+\item patterns $5,10,11,13,15$ are present (\Sref{8}).
+\end{itemize}
+So a growing expectation is compatible with absence; this was the first lesson of the new work (\cref{sec:tools}).
+
+\section{Repairs to the chain of the thesis}
+
+The thesis connects absence with almost sure validity through its Lemmas~3.23 and~3.26 and Theorems~3.30 to~3.34. Four repairs are needed (\cref{rem:thesis-chain}): in Lemmas~3.23 and~3.26 ``diameter $2$'' must be read as $2$-step completeness; Theorem~3.30 needs a proof, given in \cref{thm:central-image}; and the p-morphisms of Definition~3.31 and Theorem~3.34 must be onto. None of the repairs changes a conclusion. The 2002 files are left unchanged in the repository.
+
+\section{The figure of the three-point frames}
+
+The figure of the sixteen three-point frames with their growth labels (Figure~4.1, page~35) was printed separately and is not in the \LaTeX\ source; it survives in the copy of the thesis held by the university, reproduced in the repository. \Cref{fig:three-point-frames} redraws the figure of page 35 with the pattern codes and the classification.

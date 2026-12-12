@@ -1,8 +1,49 @@
 % Appendix A5 of Part 1. Plan: thesis/outline.md, appendices.
-% STATUS: skeleton, not yet written.
-%
-% - **A5. History of claims.** The wrong turns and corrections worth recording (from [HISTORY.md](../HISTORY.md)), so that no superseded claim is lost.
+% STATUS: refereed by an AI session (12 December 2026; four factual errors in the open questions corrected; overclaims in A2, A3, A5 corrected), not reviewed by a person.
+% Sources: HISTORY.md, thesis/statement-review.md, and the referee findings recorded while this book was written
+% (HISTORY steps 204-215).
 
 \chapter{History of claims}\label{app:history-of-claims}
 
-% To be written.
+The repository keeps a chronological account of the work (\texttt{HISTORY.md}): every step, every wrong turn and every correction. This appendix records the corrections that a reader of this book should know about, so that no superseded claim is lost.
+
+\section{Claims that were wrong and were corrected}
+
+\begin{itemize}
+\item \emph{The growth of the expectation.} The 2002 thesis labelled frames by the growth of the expected number of partitions. A growing expectation is compatible with absence (\cref{app:the-2002-thesis}).
+\item \emph{The pattern $2m-2$.} The first results suggested that a present frame with $m$ non-central points has at most $2m-2$ missing arrows. Frame $5495$, with four non-central points and seven missing arrows, is present (\Sref{58}).
+\item \emph{Proposition 4.7 of Goranko (2020).} As we read it, its family of path frames all have kernels, so they all map onto $K_2$ and their formulae are not independent; this may be a misreading of the definitions (\cref{sec:intro-literature}). The cycle frames of \Sref{16} give an independent family.
+\item \emph{The finite frames of $\MLr$.} An earlier version said that they must have a central point; they are the disjoint unions of frames with a central point (\cref{rem:between-prior}).
+\item \emph{The bounded-image property.} It was called open in early versions of \Sref{97} and \Sref{171}; it fails (\cref{ch:conjecture-4-5-fails}).
+\item \emph{Depth two.} A remark of \Sref{205} once said that part (a) does not give a zero-one law at depth $2$; it does.
+\end{itemize}
+
+\section{Corrections found while writing this book}
+
+Each chapter was refereed by independent AI sessions. The corrections to statements of the repository that came out of this are:
+\begin{itemize}
+\item \Sref{53}: the presence of type E for $\frac12<p<0.7485$ rests on a floating-point grid, not on a proof; the statement now says so (and so does \Sref{54} for its lower limit).
+\item \Sref{39}, \Sref{56} and \Sref{57}: the threshold is $1/(e\gamma_+)\approx0.068677$, not $0.0686$ or $0.0687$.
+\item \Sref{88}: its $101$ classes are not ``settled by no other theorem''; the rule LEAVES applies too.
+\item \Sref{89}: a constant ($0.0342$, not $0.0456$).
+\item \Sref{93}: \Sref{160} gives a lower bound $0.0825$ for the upper limit, not the constant of the proof.
+\item \Sref{148}: two decimals.
+\item \Sref{151}: a gap in one region of the proof, closed by an argument added to the file.
+\item \Sref{163}, \Sref{165}, \Sref{166}: the constant $\kappa n$ for $a=1$ is $n/(8(r+1))$.
+\item \Sref{102}: a count of remaining cases is $267$, not $259$ (the latter was the count at the time of a check).
+\item \Sref{177}: class $16056311$ is certified by \Sref{185}.
+\item \Sref{187}: a wrong sentence in the proof (``$(mj/U)^y$ is bounded'') replaced by the correct bound.
+\item \Sref{234}: a step needs a multiplicative Chernoff bound, not Hoeffding's inequality.
+\item \Sref{206}: the letters $d$ and $e$ of the 1-types are exchanged relative to the later statements.
+\item \Sref{211}: $h(5.3)\approx0.6496$, not above $0.65$.
+\item \Sref{227}: ``predecessors'', not ``successors''.
+\item \Sref{231}: the constant for $\tau_2''$ is $0.0213$, not $0.0214$.
+\item \Sref{232}: the bound $k^{\log\theta-1}e^{2kg(\theta)}\le C$, and the count $25{,}016$.
+\end{itemize}
+None of these changes a main result. The corrections are recorded in \texttt{HISTORY.md} (steps 205 to 215), and most of the statement files carry a dated note.
+
+Two changes were made in the book's versions only: the rows of \Sref{165} that rested on statements not in Part~1 are replaced by the determined schemes, and a part of \Sref{164} that rested on such a statement is dropped (\cref{sec:complete-points}).
+
+\section{Superseded results}
+
+Several statements are kept in this book only as steps, with what superseded them named in their headers: among them \Sref{6}, \Sref{13}, \Sref{14}, \Sref{32}, \Sref{36}, \Sref{37}, \Sref{41}, \Sref{60}, \Sref{61}, \Sref{64}, \Sref{97}, \Sref{160}, \Sref{174}, \Sref{181}, \Sref{193} to \Sref{195}, \Sref{216}, \Sref{221} and \Sref{222}. The statement review of the repository (\texttt{thesis/statement-review.md}) gives, for every statement, its role and what uses it.
