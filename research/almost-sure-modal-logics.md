@@ -7,7 +7,7 @@
 - J.-M. Le Bars, *The 0-1 law fails for frame satisfiability of propositional modal logic*, LICS 2002. Cited in the README.
 - V. Goranko, *The modal logic of almost sure frame validities in the finite*, AiML 2020. The source of Conjectures 4.5 and 4.8 ([thesis/logic.md](../thesis/logic.md)).
 - R. Verbrugge, *Zero-one laws for provability logic: axiomatizing validity in almost all models and almost all frames*, LICS 2021. Free: [arXiv 2102.05947](https://arxiv.org/pdf/2102.05947). *Not read*: zero-one laws for GL with respect to model and frame validity on finite transitive irreflexive frames, with axiomatisations. Also a University of Groningen version on [core.ac.uk](https://core.ac.uk/download/519046815.pdf).
-- D. Sliusarev, *Modal logics of almost sure validities in some classes of euclidean and transitive frames*, 2024. Free: [arXiv 2406.10770](https://arxiv.org/html/2406.10770v3). *Not read*: generalises Goranko's random finite frames to arbitrary classes of frames; the almost surely valid formulae of a class form a normal modal logic; finite axiomatisations for KD5, KD45, K5B, S5, Grz.3 and GL.3. A talk abstract: [NMSU](https://math.nmsu.edu/activities/utep-nmsu/abstracts2023/utepnmsu23sliusarev.pdf).
+- V. Sliusarev, *Modal logics of almost sure validities in some classes of euclidean and transitive frames*, 2024. Free: [arXiv 2406.10770](https://arxiv.org/html/2406.10770v3). *Not read*: generalises Goranko's random finite frames to arbitrary classes of frames; the almost surely valid formulae of a class form a normal modal logic; finite axiomatisations for KD5, KD45, K5B, S5, Grz.3 and GL.3. A talk abstract: [NMSU](https://math.nmsu.edu/activities/utep-nmsu/abstracts2023/utepnmsu23sliusarev.pdf).
 
 ## What transfers (our reading)
 

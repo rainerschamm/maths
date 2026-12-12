@@ -535,7 +535,7 @@ Not reviewed by a person.
 
 Not reviewed by a person.
 
-207. Chapter 6 of the monograph, presence by a second moment (13 December 2026). It covers the 35 statements 29–37, 45–49, 51–53, 55, 56, 59, 62–64, 77–80, 178–180, 184–187 and 191, with figures for 45, 52, 59, 184 and 191.
+207. Chapter 6 of the monograph, presence by a second moment (12 December 2026). It covers the 35 statements 29–37, 45–49, 51–53, 55, 56, 59, 62–64, 77–80, 178–180, 184–187 and 191, with figures for 45, 52, 59, 184 and 191.
 - **Drafting.** Seven AI sessions drafted it in parallel. The parts were assembled with their cross-references linked: the steps of the proofs of 52 and 55, and the lemmas of the proof of 184, which are now numbered lemmas. Their notation was harmonised: the configuration probability is $\gamma$, the overlap matrix $\eta$, and the Poisson probability $\pi(r;u)$.
 - **Referees.** Two independent AI sessions refereed the chapter, one per half, and checked about 280 claims. They ran the checkers of 184, 186 and 191 and decoded every frame code. They found no mathematical error that changes a result. Their findings:
   - **Corollary 53** (type E present for $p<0.7485$) rests, for $\frac12<p<0.7485$, on a floating-point grid in $q$. The grid needs the continuity of a minimum in $q$ between grid points, and an observed but unproved monotonicity. The corollary is now marked as a computation in that range, in the chapter, in statement 53, in chapter 2 and in the README. For $p\le\frac12$ it is proved by hand.
@@ -547,7 +547,7 @@ Not reviewed by a person.
 
 Not reviewed by a person.
 
-208. Chapter 7 of the monograph, presence by construction for every $p$ (13 December 2026). It covers the 26 statements 8, 10, 39–44, 57, 58, 60, 61, 81–86, 100, 101, 162–165, 190 and 192, with figures for 10, 39, 85, 100 and 190.
+208. Chapter 7 of the monograph, presence by construction for every $p$ (12 December 2026). It covers the 26 statements 8, 10, 39–44, 57, 58, 60, 61, 81–86, 100, 101, 162–165, 190 and 192, with figures for 10, 39, 85, 100 and 190.
 - **Drafting.** Five AI sessions drafted it in parallel, under a brief that now also carries the lessons of the chapter 6 referees.
 - **Referees.** Two independent AI sessions refereed it and checked about 250 claims. They found no mathematical error.
   - **Theorem 85(a).** Theorem 171 (Conjecture 4.8) rests on it. It was checked line by line and is correct for every $p$, including a simpler stage 3 written by the drafter.
@@ -560,7 +560,7 @@ Not reviewed by a person.
 
 Not reviewed by a person.
 
-209. Chapter 8 of the monograph, no limiting probability (13 December 2026). It covers the 12 statements 54, 71–74, 93, 94, 147, 159–161 and 166, with figures for 74, 94 and 161, and the bibliography entry for Arratia, Goldstein and Gordon (1989), cited by Theorem 161.
+209. Chapter 8 of the monograph, no limiting probability (12 December 2026). It covers the 12 statements 54, 71–74, 93, 94, 147, 159–161 and 166, with figures for 74, 94 and 161, and the bibliography entry for Arratia, Goldstein and Gordon (1989), cited by Theorem 161.
 - **Drafting.** Four AI sessions drafted it in parallel.
   - Corollary 54 says in its statement that its lower-limit half rests on a floating-point grid.
   - Theorem 73's pair bound, which the statement file took from the proof of Theorem 64, is written out, because chapter 6 only sketches that proof.
@@ -572,7 +572,7 @@ Not reviewed by a person.
 
 Not reviewed by a person.
 
-210. Chapter 9 of the monograph, the classification of small frames (13 December 2026). Written directly, with no drafting sessions, from classification.md, six-point-frames.md, dependencies.md, the seven-point files and fresh runs of `CentralFrames m all`. It contains:
+210. Chapter 9 of the monograph, the classification of small frames (12 December 2026). Written directly, with no drafting sessions, from classification.md, six-point-frames.md, dependencies.md, the seven-point files and fresh runs of `CentralFrames m all`. It contains:
 - the counts by status and by first rule for two to six non-central points;
 - the three overview figures (`\overviewfigure`, which `scripts/figures.py` now converts as well);
 - the classifier as a rule chain, with the evidence for it;
@@ -588,7 +588,7 @@ One independent AI session refereed the chapter. It confirmed every count by re-
 
 Not reviewed by a person.
 
-211. Chapter 10 of the monograph, the axiom frames: structure and number (13 December 2026). It covers the 23 statements 168–170, 172, 174–177, 181–183, 188, 189, 193–202, with figures for 168, 175, 182, 189, 196, 199 and 200.
+211. Chapter 10 of the monograph, the axiom frames: structure and number (12 December 2026). It covers the 23 statements 168–170, 172, 174–177, 181–183, 188, 189, 193–202, with figures for 168, 175, 182, 189, 196, 199 and 200.
 - **Drafting.** Six AI sessions drafted it in parallel. The historical lower bounds (174, 181, 193, 194, 195) are given as statements with the idea of the proof. Theorem 189 is given in full, with its regime-1 count extracted as a lemma, which Theorem 199 now cites.
 - **Referees.** Two independent AI sessions refereed it and checked about 200 claims. They found no mathematical error. They recomputed:
   - the constants $0.143=\log_23-\log_2e$, $\Sigma(21)\le1.0196$ and $2^{38}$;
@@ -602,5 +602,23 @@ Not reviewed by a person.
   - The opening said that non-simple axiom frames are "about as numerous"; the proved share is $2^k$ smaller.
   - Six wording points.
 - **Class 16056311.** The statement file of 177 cites Corollary 105, which is not in Part 1. The chapter certifies the class by Theorem 185 instead, and one referee re-ran that check. Statement 177 now notes this.
+
+Not reviewed by a person.
+
+212. Chapter 11 of the monograph: $ML^{as}$ is not finitely axiomatisable (12 December 2026). It covers Theorem 173 and Theorem 171, Goranko's Conjecture 4.8, with its lemmas, corollaries and Proposition 171e. One AI session drafted it from the statement files and the refereed note `thesis/note/ml-as-not-finitely-axiomatisable.tex`. Where they differ, the chapter follows the recorded referee notes and the note: $Z_k\models ML^r$ only through the central-point image, and the remark on unlabelled frames only at $p=\frac12$.
+- **Referees.** Two independent AI sessions refereed it.
+  - The first checked about 65 claims and found no mathematical error. It marked the prior-work quotations of Sliusarev and Verbrugge as coming from an AI literature search, since neither paper has been read.
+  - The second re-derived the proof of Theorem 171 independently, taking Theorems 85(a) and 173 as given, and found it correct. It also tested both lemmas by exhaustive computation: about 127,000 valuation cases with small $k$, 4,000 random cases up to $k=25$, and the sharpness of the invisibility condition. There were no failures.
+- **Bibliography.** Sliusarev (2025) and Verbrugge (LICS 2021) are added. research/almost-sure-modal-logics.md now gives Sliusarev's initial as V., as the arXiv page has it.
+
+213. Chapter 12 of the monograph, types of depth 3 with one variable (12 December 2026). It covers statements 206–214, 219 and 225.
+- **Drafting.** Four AI sessions drafted it.
+  - The letters of the 1-types follow statement 219. Statement 206 uses the opposite convention for $d$ and $e$, so its profiles are rewritten in the chapter, and statement 206 now has a note saying so.
+  - Statement 211 had $h(5.3)>0.65$; the value is $0.6496$, and the file is corrected. Nothing depends on it.
+- **Referees.** Two independent AI sessions refereed it and checked about 130 claims. They found no mathematical error. They rebuilt $F_t$, $F_2$ and $F_x$, enumerated the 131,520 types, and confirmed the definition of normal forms against the code. Their corrections:
+  - Four places said "six non-central points" where five is meant: a present frame with six non-central points does realise $t$.
+  - The scope of the computer checks in 225(c) and (e) is now stated exactly.
+  - About six wording points.
+- **A wrong date.** The steps from 207 on, and the notes added to statement files in those rounds, were dated 13 December 2026. They were written on 12 December and are corrected.
 
 Not reviewed by a person.

@@ -1,17 +1,322 @@
 % Chapter 11 of Part 1. Plan: thesis/outline.md, chapter 11.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** Goranko's Conjecture 4.8, unconditionally.
-% - **Contents.**
-%   1. The frames $Z_k$ are absent, by a direct first moment (**173**).
-%   2. Path frames are present (85(a), homed in chapter 7).
-%   3. A formula of bounded size cannot see one added arrow in $Z_k$ (**171**).
-%   4. Over $K$ this is elementary.
-%   5. The relation to the note `note/ml-as-not-finitely-axiomatisable.tex`.
-% - **Homes:** 171, 173.
-% - **Figures.** 171, 173.
-% - **Range of p.** Every $p$.
+% STATUS: refereed by two AI sessions (12 December 2026; one re-derived the proof of Theorem 171 independently and tested both lemmas by exhaustive computation; no mathematical errors; prior-work sources marked as not read), not reviewed by a person.
+% Sources: statements 171, 173; thesis/note/ml-as-not-finitely-axiomatisable.tex (a refereed, self-contained version);
+% README section 6. Theorem 173 follows the statement file (rate (log n)^{-k/2}); the note's simpler constants
+% are given in a remark.
+% Chapter 11, whole chapter: ML^as is not finitely axiomatisable. Drafted from statements 171, 173; not reviewed by a person.
 
-\chapter{$\MLas$ is not finitely axiomatisable}\label{ch:not-finitely-axiomatisable}
+\chapter{\texorpdfstring{$\MLas$}{ML\^{}as} is not finitely axiomatisable}\label{ch:not-finitely-axiomatisable}
 
-% To be written.
+Goranko conjectured that $\MLas$ is not finitely axiomatisable over $\MLr$ \cite[Conjecture~4.8]{Gor20}. This chapter proves it, for every fixed $p\in(0,1)$. \Cref{cor:L-not-finite} gave the conjecture only under his Conjecture~4.5: if $\MLas$ were the logic $L$ axiomatised by the characteristic formulae of the absent frames, it would inherit the non-finite axiomatisability of $L$. Conjecture~4.5 is false (\cref{ch:conjecture-4-5-fails}), so that route is closed, and a direct argument is needed.
+
+The witnesses are the frames $Z_k$ of \cref{def:Zk}: a central point and $k$ further points with all arrows except a directed cycle. A formula with few variables and small depth can single out only a few points of $Z_k$, and at a point it cannot single out, one arrow of the cycle can be restored without changing the truth value of the formula anywhere. With that arrow the absent arrows form a path, the frame is present by \Sref{85}(a), and so it validates every formula of $\MLas$; hence so does $Z_k$. But $Z_k$ is absent, so its own characteristic formula is in $\MLas$ and refuted on $Z_k$.
+
+\Cref{sec:zk-absent} proves that $Z_k$ is absent by a direct first moment (\Sref{173}), \cref{sec:conjecture-48} proves the theorem (\Sref{171}) and its variants, and \cref{sec:48-prior-work} says what was known before. Everything in this chapter holds for every fixed $p\in(0,1)$.
+
+% Part 1: Theorem 173.
+
+\section{The frames \texorpdfstring{$Z_k$}{Z\_k} are absent}\label{sec:zk-absent}
+
+\Cref{thm:Zk} shows that $Z_k$ is absent through the sink theorem (\cref{thm:no-sink}), and so through \Sref{3} for $k=1$, \Sref{7} for $k=2$, and the critical cycles of \Sref{27} with \cref{lem:no-small-clusters} for $k\ge3$. This section gives a direct proof for every $k\ge1$ and every $p$, which uses only \cref{lem:set-equations} and three standard estimates. It also gives the rate.
+
+Recall $q=1-p$, $L=\log_{1/q}n$, and $Z(S)$, the set of points that send no arrow into $S$. We put $c=\ln(1/q)$ and $\mu(t)=nq^t$ for real $t$ (the $\mu_c$ of \cref{sec:tools}), and let $X_t$ be a binomial variable with $n$ trials and success probability $q^t$. For integers $t,s\in\{1,\dots,n\}$ let
+\[
+\Pi(t,s)=\Pr(X_t=s)=\binom ns q^{ts}(1-q^t)^{n-s}.
+\]
+Since $\sum_{s=0}^n\Pi(t,s)=1$, every row sum $\sum_{s=1}^n\Pi(t,s)$ of the $n\times n$ matrix $\Pi$ is at most $1$, and therefore so is every entry of every power $\Pi^j$, $j\ge0$ ($\Pi^0$ is the identity). Let $t^*$ be the real number with $\mu(t^*)=t^*$. It exists and is unique, because $\mu(t)-t$ is continuous and strictly decreasing, positive at $t=0$ and negative at $t=n$. Then $\mu(t)=t^*q^{\,t-t^*}$ for all $t$.
+
+\begin{theorem}\stno{173}\label{thm:Zk-absent-direct}
+Let $k\ge1$ and $0<p<1$ be fixed, and put
+\[
+\theta=\sqrt{\tfrac73\bigl(\tfrac k2+1\bigr)\ln L},\qquad T_1=L+\tfrac k2\log_{1/q}L .
+\]
+There is $n_0=n_0(k,q)$ such that for all $n\ge n_0$
+\begin{equation}\label{eq:Zk-bound}
+\Pr(\G_n\text{ has a }Z_k\text{-partition})\;\le\;\Bigl(\frac{e^{1/12}}{\sqrt{\pi(t^*-\frac12)}}\Bigr)^{k}\;+\;k\Bigl(\frac{2T_1}{L}+\frac1{1-q}\Bigr)L^{-k/2}.
+\end{equation}
+Consequently
+\[
+\limsup_{n\to\infty}L^{k/2}\,\Pr(\G_n\text{ has a }Z_k\text{-partition})\le e^{k/12}\pi^{-k/2}+k\Bigl(2+\frac1{1-q}\Bigr).
+\]
+So the probability is $O((\log n)^{-k/2})$, in particular $O((\log n)^{-1/2})$ for $k=1$ and $O(1/\log n)$ for $k\ge2$, and $Z_k$ is absent for every $k\ge1$ and every fixed $p$.
+\end{theorem}
+
+\statementfigure{173}{Left: $Z_5$ (class $25032655$), with every arrow present except the cycle $y_i\to y_{i+1}$. Right: a $Z_k$-partition is a solution of $P_i=Z(P_{i+1})$ around the cycle, so the sizes must reproduce themselves, $|P_i|\approx nq^{|P_{i+1}|}$; only sizes near the fixed point $t^*$ of $t\mapsto nq^t$ contribute, and each step costs a factor of order $1/\sqrt{t^*}$. (The picture writes $K$ for the matrix called $\Pi$ here.)}{fig:173}
+
+\emph{The idea} (\cref{fig:173}). A $Z_k$-partition is a cycle of sets with $P_i=Z(P_{i+1})$. The expected number of such cycles is at most the trace of $\Pi^k$, in which the number $\binom ns$ of choices of a set of size $s$ is part of a binomial probability. So very small and very large sets need no separate treatment. A cycle of sizes in which every step is typical must stay at the integer nearest to $t^*$, and the weight of that one cycle is of order $(t^*)^{-k/2}$. Cycles with an atypical step cost $O(L^{-k/2})$ in all.
+
+\begin{proof}
+The proof is in seven steps. Nothing in it depends on $p=\frac12$.
+
+\emph{Step 1: partitions as solutions of set equations.} Let $A,P_1,\dots,P_k$ be disjoint sets with union $V$, the set of points of $\G_n$. They are the clusters of a $Z_k$-partition ($A$ of $x$, $P_i$ of $y_i$) if and only if
+\begin{enumerate}[label=(\arabic*)]
+\item every $P_i$ is non-empty;
+\item $P_i=Z(P_{i+1})$ for every $i$ (indices modulo $k$);
+\item every point of $V$ has an arrow into $A$.
+\end{enumerate}
+This is \cref{lem:set-equations}: in $Z_k$ we have $N_x=\emptyset$ and $N_{y_{i+1}}=\{y_i\}$ (for $k=1$, $N_{y_1}=\{y_1\}$, as $y_1$ has no loop), so the equations \eqref{eq:set-equations} read $Z(A)=\emptyset$, which is (3), and $Z(P_{i+1})=P_i$, which is (2). The cluster $A$ is non-empty by (3), since $V\ne\emptyset$. For $k=1$, (2) says that $P_1$ is a kernel of $\G_n$, as in \Sref{3}.
+
+\emph{Step 2: the first moment is at most the trace of $\Pi^k$.} Let $\nu_n$ be the number of $k$-tuples $(P_1,\dots,P_k)$ of pairwise disjoint non-empty sets with $P_i=Z(P_{i+1})$ for all $i$. Distinct $Z_k$-partitions give distinct tuples, since the tuple determines $A=V\setminus\bigcup_iP_i$. So
+\begin{equation}\label{eq:Zk-first-moment}
+\Pr(\G_n\text{ has a }Z_k\text{-partition})\le\Pr(\nu_n\ge1)\le\E\nu_n.
+\end{equation}
+Condition (3) is not used at all. We show
+\[
+\E\nu_n\le\operatorname{tr}(\Pi^k)=\sum_{t_0,\dots,t_{k-1}\in\{1,\dots,n\}}\ \prod_{j=0}^{k-1}\Pi(t_j,t_{j+1}),\qquad t_k=t_0 .
+\]
+Fix disjoint non-empty sets $P_1,\dots,P_k$ of sizes $s_1,\dots,s_k$, and let $E_i$ be the event $P_i=Z(P_{i+1})$. It says that each of the $s_i$ points of $P_i$ sends no arrow into $P_{i+1}$, and each of the $n-s_i$ other points sends at least one. So $E_i$ is determined by the arrows in $V\times P_{i+1}$, the arrows whose head lies in $P_{i+1}$, loops at points of $P_{i+1}$ included. The sources of these arrows overlap for different $i$, but the heads do not: the sets $P_{i+1}$ are disjoint, so the arrow sets $V\times P_{i+1}$ are pairwise disjoint, and $E_1,\dots,E_k$ are independent. Within $E_i$ the points act independently, each having no arrow into $P_{i+1}$ with probability $q^{s_{i+1}}$. So
+\[
+\Pr(E_1\cap\dots\cap E_k)=\prod_{i=1}^{k}q^{s_is_{i+1}}\bigl(1-q^{s_{i+1}}\bigr)^{n-s_i}.
+\]
+The number of tuples with sizes $(s_1,\dots,s_k)$ is $\binom n{s_1}\binom{n-s_1}{s_2}\cdots\binom{n-s_1-\dots-s_{k-1}}{s_k}\le\prod_i\binom n{s_i}$ (and $0$ if $\sum_is_i>n$). Extending the sum to all $(s_1,\dots,s_k)\in\{1,\dots,n\}^k$, which adds non-negative terms,
+\[
+\E\nu_n\le\sum_{s_1,\dots,s_k=1}^{n}\ \prod_{i=1}^{k}\binom n{s_i}q^{s_{i+1}s_i}\bigl(1-q^{s_{i+1}}\bigr)^{n-s_i}=\sum_{s_1,\dots,s_k=1}^{n}\ \prod_{i=1}^{k}\Pi(s_{i+1},s_i).
+\]
+Renaming $t_j=s_{-j\bmod k}$ turns $\prod_i\Pi(s_{i+1},s_i)$ into $\prod_j\Pi(t_j,t_{j+1})$, which gives the trace.
+
+We call a $k$-tuple $(t_0,\dots,t_{k-1})\in\{1,\dots,n\}^k$ a \emph{cycle}, $\prod_j\Pi(t_j,t_{j+1})$ its \emph{weight}, and the pair $(t_j,t_{j+1})$ its $j$-th \emph{step}. So $\operatorname{tr}(\Pi^k)$ is the total weight of the cycles.
+
+\emph{Step 3: three standard facts.}
+
+(F1) \emph{Bernstein's inequality.} If $X$ is a sum of independent random variables $\xi_i$ with $|\xi_i-\E\xi_i|\le1$ and $\Var X\le\sigma^2$, then $\Pr(|X-\E X|\ge u)\le2\exp\bigl(-u^2/(2(\sigma^2+u/3))\bigr)$ for $u>0$. For $X_t$ we take $\sigma^2=\mu(t)$, which bounds the variance $\mu(t)(1-q^t)$. With $\mu=\mu(t)$, every $t$ and every $\theta>0$ this gives
+\begin{equation}\label{eq:Zk-bernstein}
+\Pr\bigl(|X_t-\mu|>\theta(\sqrt\mu+\theta)\bigr)\le2e^{-3\theta^2/7}.
+\end{equation}
+Indeed, with $u=\theta(\sqrt\mu+\theta)$ we have $u^2\ge\theta^2(\mu+\theta^2)$, and, since $\theta\sqrt\mu\le\frac12(\mu+\theta^2)$, $\mu+u/3=\mu+\frac13\theta\sqrt\mu+\frac13\theta^2\le\frac76\mu+\frac12\theta^2\le\frac76(\mu+\theta^2)$; so $u^2/(2(\mu+u/3))\ge\frac37\theta^2$.
+
+(F2) \emph{A local bound.} By Stirling's formula with Robbins' bounds, $m!=\sqrt{2\pi m}\,(m/e)^me^{r_m}$ with $\frac1{12m+1}<r_m<\frac1{12m}$ for $m\ge1$. Hence for $1\le s\le n-1$ and $0<\pi_0<1$,
+\begin{equation}\label{eq:Zk-stirling}
+\binom ns\pi_0^{s}(1-\pi_0)^{n-s}\le\binom ns\Bigl(\frac sn\Bigr)^{s}\Bigl(1-\frac sn\Bigr)^{n-s}\le e^{1/(12n)}\sqrt{\frac{n}{2\pi s(n-s)}},
+\end{equation}
+the first inequality because $z\mapsto z^s(1-z)^{n-s}$ is largest at $z=s/n$, the second because $\binom ns=\sqrt{\frac n{2\pi s(n-s)}}\,\frac{n^n}{s^s(n-s)^{n-s}}\,e^{r_n-r_s-r_{n-s}}$ and $r_n-r_s-r_{n-s}<r_n<\frac1{12n}$.
+
+(F3) \emph{Facts about $t^*$.} If $L\ge1$, then $L-\log_{1/q}L\le t^*\le L$: at $t=L$, $\mu(L)=1\le L$, and at $t=L-\log_{1/q}L$, $\mu(t)=L\ge t$; since $\mu(t)-t$ is decreasing, $t^*$ lies between. Moreover, for real $a$:
+\begin{itemize}
+\item[(E1)] if $|a|\ge1$, then $|q^{a}-1|\ge1-q$ (for $a\ge1$, $1-q^a\ge1-q$; for $a\le-1$, $q^a-1\ge q^{-1}-1\ge1-q$);
+\item[(E2)] if $|a|\le1$, then $|q^{a}-1|\ge(1-q)|a|$ (for $0\le a\le1$ by the concavity of $a\mapsto1-q^a$, which is $0$ at $0$ and $1-q$ at $1$; for $-1\le a\le0$, $q^{a}-1=e^{c|a|}-1\ge c|a|\ge(1-q)|a|$, as $c=\ln\frac1q\ge1-q$).
+\end{itemize}
+
+\emph{Step 4: normal steps.} Assume $L>1$, so that $\theta>0$. For an integer $t\in\{1,\dots,n\}$ let
+\[
+I(t)=\begin{cases}\{s\in\{1,\dots,n\}:\ |s-\mu(t)|\le\theta(\sqrt{\mu(t)}+\theta)\}&\text{if }t\le T_1,\\ \emptyset&\text{if }t>T_1.\end{cases}
+\]
+Note that $t\le T_1$ if and only if $\mu(t)\ge L^{-k/2}$. A step $(t_j,t_{j+1})$ is \emph{normal} if $t_{j+1}\in I(t_j)$. Split
+\[
+\operatorname{tr}(\Pi^k)=\Sigma_{\rm bad}+\Sigma_{\rm good},
+\]
+where $\Sigma_{\rm bad}$ is the total weight of the cycles with at least one step that is not normal, and $\Sigma_{\rm good}$ that of the cycles all of whose steps are normal.
+
+\emph{Step 5: cycles with a step that is not normal.} Let $\beta(t)=\Pr\bigl(X_t\ge1,\ X_t\notin I(t)\bigr)$. Summing over the position $j$ of a step that is not normal,
+\[
+\Sigma_{\rm bad}\le\sum_{j=0}^{k-1}\ \sum_{t_j=1}^{n}\ \sum_{\substack{t_{j+1}\ge1\\ t_{j+1}\notin I(t_j)}}\Pi(t_j,t_{j+1})\,\Pi^{k-1}(t_{j+1},t_j)\le k\sum_{t=1}^{n}\beta(t),
+\]
+because, once $t_j$ and $t_{j+1}$ are fixed, the sum over the other $k-2$ entries of the product of the other $k-1$ factors is the entry $\Pi^{k-1}(t_{j+1},t_j)$, which is at most $1$. (For $k=1$ the only step is $(t_0,t_0)$ and $\Pi^{0}(t_0,t_0)=1$; the bound is the same.)
+\begin{itemize}
+\item If $t\le T_1$, then by \eqref{eq:Zk-bernstein} and the choice of $\theta$, $\beta(t)\le2e^{-3\theta^2/7}=2L^{-k/2-1}$. There are at most $T_1$ such integers $t\ge1$.
+\item If $t>T_1$, then $\beta(t)\le\Pr(X_t\ge1)\le\E X_t=\mu(t)$. If $t_a$ is the least integer greater than $T_1$, then $\mu(t_a)<\mu(T_1)=L^{-k/2}$ and $\sum_{t\ge t_a}\mu(t)=\mu(t_a)/(1-q)<L^{-k/2}/(1-q)$.
+\end{itemize}
+Therefore
+\begin{equation}\label{eq:Zk-bad}
+\Sigma_{\rm bad}\le k\Bigl(\frac{2T_1}{L}+\frac1{1-q}\Bigr)L^{-k/2}.
+\end{equation}
+
+\emph{Step 6: cycles all of whose steps are normal.} Put
+\[
+\Delta^+=\bigl(\tfrac k2+1\bigr)\log_{1/q}L,\qquad C_1=\max\Bigl(0,\ \log_{1/q}\frac{4(T_1+2\theta^2)}{3t^*}\Bigr),\qquad \zeta=\frac{\theta\sqrt{t^*/q}+\theta^2}{(1-q)t^*-1},
+\]
+and let $n_0$ be such that for all $n\ge n_0$:
+\begin{itemize}
+\item[(N1)] $L\ge e$, $t^*\ge\frac32$ and $L+1\le n/2$;
+\item[(N2)] $(1-q)t^*-\theta\sqrt{t^*q^{-C_1}}-\theta^2>\max(C_1,\Delta^+)$;
+\item[(N3)] $(1-q)t^*>1$ and $\zeta<\frac12$.
+\end{itemize}
+We claim: \emph{if $n\ge n_0$ and $(t_0,\dots,t_{k-1})$ is a cycle all of whose steps are normal, then all $t_j$ are equal to one integer $\tau$ with $|\tau-t^*|\le\zeta<\frac12$.}
+
+Write $e_j=t_{j+1}-\mu(t_j)$ and $\Delta_j=t_j-t^*$. Normality of step $j$ gives (a) $I(t_j)\ne\emptyset$, so $t_j\le T_1$, and (b) $|e_j|\le\theta\sqrt{\mu(t_j)}+\theta^2$, for every $j$.
+
+\emph{Upper bound.} By (a) and (F3), $\Delta_j\le T_1-t^*\le T_1-L+\log_{1/q}L=\Delta^+$.
+
+\emph{Lower bound.} Let $m=t_j$ be the least entry and $y=\mu(m)$. By (b) and (a), $y-\theta\sqrt y-\theta^2\le t_{j+1}\le T_1$. Since $\theta\sqrt y\le\frac y4+\theta^2$, this gives $\frac34y-2\theta^2\le T_1$, that is, $y\le\frac43(T_1+2\theta^2)$. As $y=t^*q^{\,m-t^*}$, we get $q^{\,m-t^*}\le\frac{4(T_1+2\theta^2)}{3t^*}$, so $m-t^*\ge-C_1$. Hence $\Delta_j\ge-C_1$ for every $j$.
+
+So $\Delta:=\max_j|\Delta_j|\le\max(C_1,\Delta^+)$. Choose $i$ with $|\Delta_i|=\Delta$. Since $\mu(t_i)=t^*q^{\Delta_i}$,
+\[
+\Delta_{i+1}=t^*\bigl(q^{\Delta_i}-1\bigr)+e_i,\qquad |e_i|\le\theta\sqrt{t^*q^{\Delta_i}}+\theta^2\le\theta\sqrt{t^*q^{-C_1}}+\theta^2 .
+\]
+If $\Delta\ge1$, then by (E1), $\Delta\ge|\Delta_{i+1}|\ge(1-q)t^*-\theta\sqrt{t^*q^{-C_1}}-\theta^2$, which by (N2) exceeds $\max(C_1,\Delta^+)\ge\Delta$: impossible. So $\Delta<1$. Then $\Delta_i>-1$, so $|e_i|\le\theta\sqrt{t^*/q}+\theta^2$, and by (E2), $\Delta\ge|\Delta_{i+1}|\ge(1-q)t^*\Delta-\theta\sqrt{t^*/q}-\theta^2$. By (N3), $\Delta\le\zeta<\frac12$. So every $t_j$ is an integer in $[t^*-\zeta,t^*+\zeta]$, an interval of length less than $1$, which contains at most one integer $\tau$. This proves the claim.
+
+Hence at most one cycle has all its steps normal, the constant cycle $(\tau,\dots,\tau)$, if the integer $\tau$ exists, and $\Sigma_{\rm good}\le\Pi(\tau,\tau)^k$. By (N1), $1\le t^*-\frac12<\tau<t^*+\frac12\le L+1\le n/2$, so $1\le\tau\le n-1$ and $n-\tau\ge n/2$, and \eqref{eq:Zk-stirling} gives $\Pi(\tau,\tau)\le e^{1/12}\sqrt{2/(2\pi\tau)}=e^{1/12}(\pi\tau)^{-1/2}<e^{1/12}\bigl(\pi(t^*-\frac12)\bigr)^{-1/2}$. Thus
+\begin{equation}\label{eq:Zk-good}
+\Sigma_{\rm good}\le\Bigl(\frac{e^{1/12}}{\sqrt{\pi(t^*-\frac12)}}\Bigr)^{k}.
+\end{equation}
+
+\emph{Step 7: conclusion, and why $n_0$ exists.} By \eqref{eq:Zk-first-moment}, Step 2, \eqref{eq:Zk-bad} and \eqref{eq:Zk-good}, inequality \eqref{eq:Zk-bound} holds for every $n\ge n_0$. As $n\to\infty$, $L\to\infty$; by (F3), $t^*/L\to1$; $\theta^2=O(\log L)$; $T_1/L\to1$, so $C_1\to\log_{1/q}\frac43$; and $\Delta^+=O(\log L)$. So in (N2) the left side is $(1-q)L(1+o(1))-O(\sqrt{L\log L})$ and the right side is $O(\log L)$; in (N3), $\zeta=O(\sqrt{\log L/L})\to0$; and (N1) is clear. For fixed $k$ and $q$, the quantities $t^*$ (which solves $q^{t-L}=t$), $\theta$, $T_1$, $C_1$, $\Delta^+$ and $\zeta$ are functions of $L$ alone, so each condition is a condition on $L$ whose two sides have the limits just described. Each therefore holds for all $L$ beyond some $L_0$, and so for all large $n$; no monotonicity in $L$ is needed. Finally, $t^*-\frac12\ge L-\log_{1/q}L-\frac12$ gives the stated $\limsup$.
+\end{proof}
+\evidence{One AI referee check (S173), which re-derived the reduction of Step~1 and tested it by brute force on $1{,}718{,}573$ maps of random digraphs with at most six points onto $Z_1,\dots,Z_4$, checked the bound of Step~2 against a complete enumeration of all digraphs with two to four points in rational arithmetic, re-derived the Bernstein constant, and built the graph of normal steps at several $L$ for $q=0.3,0.5,0.7$. The trace $\operatorname{tr}(\Pi^k)$ was computed numerically for $n$ up to $10^{1000}$.}
+
+$p$ enters only through $q$: in $L$ and $\mu$, in the factor $1-q$ of (E1) and (E2), in the geometric sum of Step~5, in $C_1$ and in $n_0$. Bernstein's inequality, Robbins' bounds and the counting are uniform in $p$. The constant in the rate grows like $1/(1-q)$ as $p\to0$, and $n_0$ grows as $p\to0$ or $p\to1$.
+
+\begin{remark}\label{rem:Zk-absent-direct}
+(1) \emph{No size is left over.} One might fear that the plain first moment fails because of tuples with one very small or one very large cluster. It does not. A small cluster $P_{i+1}$ forces $|P_i|=|Z(P_{i+1})|$ to be large, and then $P_{i-1}=Z(P_i)$ must be non-empty although its expected size is tiny. In the trace this is a step out of a large $t$ (with $\mu(t)<L^{-k/2}$) to a value at least $1$, which costs at most $\mu(t)$, and these costs form a geometric series (Step~5). The number $\binom ns$ of ways to choose a large cluster is never counted separately: it is part of the binomial probability $\Pi(t,s)$, and each row of $\Pi$ sums to at most $1$. So no almost sure statement about all sets of a given size, as in \cref{lem:no-small-clusters}, is needed.
+
+(2) \emph{The rate.} The good part comes from the constant cycle at the integer nearest to $t^*$. When that integer is farther than $\zeta$ from $t^*$, there is no good cycle at all. Numerically, $\operatorname{tr}(\Pi^k)$ oscillates with the position of $t^*$ between consecutive integers, and its maximum over a period behaves like $(2\pi L)^{-k/2}$, the heuristic value of $\Pi(t^*,t^*)^k$. This is an observation; the theorem claims no lower bound, and the constant in \eqref{eq:Zk-bound} is not optimised.
+
+(3) \emph{The constants.} $n_0$ is astronomically large, because $\theta$, chosen to make the bad part $O(L^{-k/2})$, makes (N2) and (N3) hold only for large $L$. Computed on a fine grid, (N1) to (N3) hold from $L_0=967$ ($n_0\approx10^{291}$) for $q=\frac12$ and $k=1$, and from $L_0=2141$ ($n_0\approx10^{645}$) for $q=\frac12$ and $k=4$. Absence is an asymptotic statement, so this does not matter. With the simpler choice $\theta^2=\frac{14}3\ln L$ and $T_1=L+\log_{1/q}L$ (the case $k=2$ of the constants above, used for every $k$), the same proof gives the bound
+\[
+\frac{k\,(4+1/(1-q))}{L}+\Bigl(\frac{e^{1/12}}{\sqrt{\pi(t^*-\frac12)}}\Bigr)^k=O\Bigl(\frac1{\log n}+\frac1{(\log n)^{k/2}}\Bigr),
+\]
+that is, $O((\log n)^{-1/2})$ for $k=1$ and $O(1/\log n)$ for $k\ge2$, which is all that absence needs; the self-contained note discussed in \cref{sec:48-prior-work} uses this version. Here we follow the stronger form.
+
+(4) \emph{Comparison.} For $k=1$, $\operatorname{tr}\Pi=\sum_s\binom nsq^{s^2}(1-q^s)^{n-s}$ is exactly the expected number of kernels, the first moment behind \Sref{1} and \Sref{3}; the proof above bounds it with Bernstein's and Robbins' bounds instead of Poisson estimates. For $k=2$, \Sref{7} proves the same order $L^{-1}$ through Poisson approximations and a separate analysis of pairs of sizes. For $k\ge3$, \Sref{27} covers a large family in which the clusters satisfy only one-sided conditions, and needs \cref{lem:no-small-clusters} and a separate first moment over tuples of large sets. For $Z_k$ the clusters satisfy exact equations, the events concern disjoint sets of arrows, and the sub-stochastic matrix $\Pi$ handles every range of sizes at once. The rate $O((\log n)^{-k/2})$ is the same as that of \Sref{27}.
+\end{remark}
+
+% Part 2: Theorem 171.
+
+\section{The theorem}\label{sec:conjecture-48}
+
+Throughout this section $k\ge2$, and $Z_k$ is the frame of \cref{def:Zk}: points $W=\{x,y_1,\dots,y_k\}$ and relation $R$ with every arrow, loops included, except $y_i\to y_{i+1}$ (indices modulo $k$). So $R[x]=W$ and $R[y_i]=W\setminus\{y_{i+1}\}$. For a model $(\F,V)$ and a formula $\alpha$, $\|\alpha\|$ is the set of points where $\alpha$ is true. The \emph{depth} of a formula is its nesting depth of $\Diamond$, with $\Box=\neg\Diamond\neg$. For a normal logic $M$ and a formula $\psi$, $M\oplus\psi$ is the least normal logic (closed under modus ponens, uniform substitution and necessitation) that contains $M$ and $\psi$.
+
+\begin{theorem}[Goranko's Conjecture~4.8]\stno{171}\label{thm:not-finitely-axiomatisable}
+Fix $0<p<1$. Let $\varphi\in\MLas$ have $r$ variables and depth $d\ge1$. Then $Z_k\models\varphi$ for every $k>d\cdot2^{r}$. Consequently $\MLas$ is not finitely axiomatisable over $\MLr$, and a fortiori not over $K$.
+\end{theorem}
+
+The same holds for $\MLd$, for every $\MLas_A$, for the language with a universal modality, under the consequence readings of ``axiomatisable'', and for every normal logic $M$ with $\MLr\subseteq M\subseteq\MLas$ that contains $\chi_{Z_k}$ for infinitely many $k$ (\cref{cor:other-logics,cor:between-logics,rem:readings-48}). Over $K$ the result is elementary (\cref{sec:48-prior-work}).
+
+\statementfigure{171}{Left: $Z_4$, with every arrow present except the cycle $y_i\to y_{i+1}$; ringed, a point $y_j$ that no formula of the given size singles out. Right: at most $d\cdot2^r$ points can be singled out at depth less than $d$, an arrow into any other point is invisible at depth at most $d$, and $Z_k$ with the arrow $y_{j-1}\to y_j$ is a path frame, present by \Sref{85}(a). So for $k>d\cdot2^r$ every formula of $\MLas$ is valid on $Z_k$, while $Z_k$ refutes $\chi_{Z_k}$. (The picture writes $n$ for the number $r$ of variables.)}{fig:171}
+
+\Cref{fig:171} shows the argument. It needs two lemmas about one model on $Z_k$. Fix $k\ge2$ and a valuation $V$ of $r$ variables on $Z_k$. For $m\ge0$ call a non-central point $y_j$ \emph{$m$-singular} if $\{y_j\}=\|\alpha\|$ for some formula $\alpha$ of depth at most $m$ in these variables.
+
+\begin{lemma}[few singular points]\label{lem:few-singular}
+At most $(m+1)\cdot2^{r}$ non-central points are $m$-singular.
+\end{lemma}
+
+\begin{proof}
+Let $\mathcal D_m$ be the family of the sets $\|\alpha\|$ with $\alpha$ of depth at most $m$. It is a Boolean algebra of subsets of $W$. A formula of depth at most $m+1$ is a Boolean combination of variables and of formulae $\Diamond\beta$ with $\beta$ of depth at most $m$, so $\mathcal D_{m+1}$ is generated by $\mathcal D_0$ and the sets $\langle R\rangle X=\{u:R[u]\cap X\ne\emptyset\}$, $X\in\mathcal D_m$. On $Z_k$ every point sees $x$ and misses at most one point, so
+\[
+\langle R\rangle X=\begin{cases}\emptyset & \text{if }X=\emptyset,\\ W\setminus\{y_{j-1}\} & \text{if }X=\{y_j\},\\ W & \text{otherwise (}x\in X\text{, or }X\text{ contains two non-central points).}\end{cases}
+\]
+Let $S_m$ be the set of $m$-singular points, $J_0=\emptyset$ and $J_{m+1}=\{y_{j-1}:y_j\in S_m\}$. By the display, $\mathcal D_{m+1}$ is generated by the \emph{cells}, the at most $2^r$ non-empty sets of points on which all variables agree (they generate $\mathcal D_0$), and the singletons $\{t\}$ with $t\in J_{m+1}$; trivially the same holds for $\mathcal D_0$ and $J_0$. (Since $S_{m-1}\subseteq S_m$, also $J_m\subseteq J_{m+1}$.) The atoms of the algebra generated by the cells and the singletons of a set $J$ are the singletons $\{t\}$, $t\in J$, and the non-empty sets $C\setminus J$, $C$ a cell. A singleton of $\mathcal D_m$ is a union of atoms, hence one of these atoms: $\{t\}$ with $t\in J_m$, or a set $C\setminus J_m$ with one point. So $|S_m|\le|J_m|+2^r$. Also $|J_{m+1}|\le|S_m|$, so $|J_{m+1}|\le|J_m|+2^r$. Induction gives $|J_m|\le m\cdot2^r$ and $|S_m|\le(m+1)\cdot2^r$.
+\end{proof}
+
+\begin{lemma}[one added arrow is invisible]\label{lem:invisible-arrow}
+Let $d\ge1$, and let $y_j$ be a non-central point that is not $(d-1)$-singular. Let $Z_k^{+}$ be $Z_k$ with the arrow $y_{j-1}\to y_j$ added, with the same valuation. Then every formula of depth at most $d$ has the same extension in $(Z_k,V)$ and in $(Z_k^{+},V)$.
+\end{lemma}
+
+\begin{proof}
+Induction on the formula. Variables and Boolean connectives are clear, and $\Box$ is the dual of $\Diamond$. Let $\Diamond\beta$ have depth at most $d$. Then $\beta$ has depth at most $d-1$, and by the induction hypothesis $X=\|\beta\|$ is the same in both models. The two relations differ only in the pair $(y_{j-1},y_j)$, and $y_{j-1}\ne y_j$ as $k\ge2$. So $\|\Diamond\beta\|$ can differ only at $u=y_{j-1}$, and there only if $y_j\in X$ and $X\cap R[u]=\emptyset$. Since $R[y_{j-1}]=W\setminus\{y_j\}$, this means $X=\{y_j\}$, so $y_j$ would be $(d-1)$-singular, which is excluded. The central point is unaffected: it sees every point in both frames.
+\end{proof}
+
+Singularity is measured in $(Z_k,V)$ only, so the induction is not circular. The same argument allows adding at once all the arrows $y_{i-1}\to y_i$ into points $y_i$ that are not $(d-1)$-singular.
+
+\begin{proof}[Proof of \cref{thm:not-finitely-axiomatisable}]
+\emph{Every formula of $\MLas$ is valid on $Z_k$ for large $k$.} Let $\varphi\in\MLas$ have $r$ variables and depth $d\ge1$, and let $k>d\cdot2^{r}$, so $k\ge2$. Suppose that $Z_k\not\models\varphi$: there are a valuation $V$ and a point $w$ with $(Z_k,V),w\not\models\varphi$. By \cref{lem:few-singular} with $m=d-1$, at most $d\cdot2^{r}<k$ non-central points are $(d-1)$-singular. Pick $y_j$ that is not. By \cref{lem:invisible-arrow}, $(Z_k^{+},V),w\not\models\varphi$ for $Z_k^{+}=Z_k+(y_{j-1}\to y_j)$.
+
+The frame $Z_k^+$ is present, by \Sref{85}(a). Indeed, the absent arrows of $Z_k^+$ among the non-central points are exactly
+\[
+y_j\to y_{j+1}\to\dots\to y_{j-2}\to y_{j-1}
+\]
+(indices modulo $k$). Numbering the non-central points $u_i=y_{j+i-1}$, $i=1,\dots,k$, they are $u_1\to u_2$, \dots, $u_{k-1}\to u_k$; so $Z_k^+$ is the path frame with $k$ non-central points of \cref{sec:out-forests}. It is an out-forest in the sense of \cref{def:out-forest}: (i) every non-central point has a loop, as in $Z_k$ for $k\ge2$; (ii) $u_1$ is missed by no other non-central point, and $u_i$ for $i\ge2$ only by $u_{i-1}$, its parent; (iii) the ancestors of $u_i$ are $u_1,\dots,u_{i-1}$, so no point is its own ancestor. So \Sref{85}(a) applies (see \cref{rem:path-frames}): $Z_k^+$ is present for every $p$, and in particular not absent. It has a central point, so it validates $\MLas$ by \cref{prop:frames-of-MLas}. So $Z_k^+\models\varphi$, a contradiction. Hence $Z_k\models\varphi$.
+
+\emph{Not finitely axiomatisable.} Suppose $\MLas=\MLr\oplus\psi$; finitely many extra axioms can be joined into one by conjunction. Then $\psi\in\MLas$; replacing $\psi$ by $\psi\wedge\Box\top$ we may assume that its depth $d$ is at least $1$. Let $r$ be its number of variables and take $k>d\cdot2^{r}$. Then $Z_k\models\psi$ by the first part, and $Z_k\models\MLr$ by \cref{cor:chi-not-in-MLr}, since $Z_k$ has a central point (it is a p-morphic image of the countable random frame, \cref{thm:central-image}). The rules of a normal logic preserve validity in a frame, so $Z_k\models\MLas$. But $Z_k$ is absent for every $p$ (\cref{thm:Zk-absent-direct}; also \cref{thm:no-sink}, since $Z_k$ has no sink), so $\chi_{Z_k}\in\MLas$, while $Z_k\not\models\chi_{Z_k}$ (\cref{prop:frames-of-MLas}). This is a contradiction. If $\MLas=K\oplus\psi$, then also $\MLas=\MLr\oplus\psi$, since $\MLr\subseteq\MLas$; so the same holds over $K$.
+\end{proof}
+\evidence{Three AI referee checks (S171), two of them on another model and not told the first verdict. A script of the first referee, working with the Boolean algebras of extensions, checked \cref{lem:few-singular} for depth at most $4$ and \cref{lem:invisible-arrow} for every single added arrow and depth at most $3$, including sharpness, for $k=2,\dots,8$ and at most three variables, under all valuations: $13{,}883{,}372$ cases without failure; a later referee's own scripts added about $16$ million cases, with random and adversarial valuations up to $k=30$ and depth $6$. The third check re-read the proof of \Sref{85}(a) for path frames of every length and found no gap.}
+
+\begin{remark}[what the theorem rests on]\label{rem:48-rests-on}
+Besides the elementary facts of \cref{ch:frames-partitions-random-frames,ch:the-almost-sure-logics} (\cref{lem:chi}, \cref{thm:central-image}, \cref{prop:frames-of-MLas} and the normality of $\MLas$, \cref{prop:several-logics}(a), the case $A=\mathbb N$), the theorem rests on two probabilistic results: the absence of $Z_k$ (\cref{thm:Zk-absent-direct}, self-contained) and the presence of the path frames, \Sref{85}(a). The second is the load-bearing external result, and the theorem is exactly as reliable as it. Its constants are a chain of iterated exponentials, so it says nothing about frames of a size one can simulate; only its qualitative statement is used. Nothing more elementary is available for long paths: the anchor construction (\Sref{10}) covers the path frames with two and three non-central points only. (At $p=\frac12$ the classifier gives the path frames with $2,\dots,7$ non-central points the statuses ANCHOR, ANCHOR, SEED, SEED, SEED, SEED.) The theorem does not need the full strength of \Sref{85}(a): it uses only out-forests whose absent arrows form a single path.
+\end{remark}
+
+\begin{remark}[the readings of Conjecture~4.8]\label{rem:readings-48}
+Goranko's Conjecture~4.8 reads: ``The logic $\MLas_U$ is not finitely axiomatizable over $\MLr_U$. Respectively, $\MLas$ is not finitely axiomatizable over $\MLr$.'' Both logics are normal \cite[Proposition~3.2]{Gor20}, and he works at $p=\frac12$, with labelled and with unlabelled frames. What is proved:
+\begin{itemize}
+\item \emph{As a normal logic}, over $\MLr$ or over $K$: \cref{thm:not-finitely-axiomatisable}.
+\item \emph{Consequence readings} (every frame, or every finite frame, that validates $\MLr$ and $\psi$ validates $\MLas$): for every $\psi\in\MLas$ there is $k$ such that the single finite frame $Z_k$ validates $\MLr$ and $\psi$ but not $\MLas$. So these readings are refuted as well.
+\item \emph{With a primitive universal modality $U$}, $\MLas_U$ over $\MLr_U$, the logic of the countable random frame in this language: the same proof. Read $\chi_\F$ with $[U]$ in place of $\Box\Box$ and $\langle U\rangle$ in place of $\Diamond\Diamond$; then \cref{lem:chi} holds for every frame $\G$, so the formula of an absent frame is in $\MLas_U$. Since $\langle U\rangle X$ is $\emptyset$ or $W$, \cref{lem:few-singular,lem:invisible-arrow} hold with the depth counted in $\Diamond$ only. Onto p-morphisms preserve validity in this language, so a frame that is not absent validates $\MLas_U$, and $Z_k\models\MLr_U$ as an image of the countable random frame. Necessitation for $[U]$ preserves validity in a frame. Goranko remarks that the two versions are equivalent; that is a statement about translation, which does not by itself transfer non-finite axiomatisability, hence this separate argument.
+\item \emph{Every $p$}, in particular $p=\frac12$. \emph{Unlabelled frames:} at $p=\frac12$ almost all frames on $n$ points have no non-trivial automorphism, so the uniform measures on labelled frames and on isomorphism types differ by $o(1)$ in total variation, and they give the same $\MLas$ and the same absent and present frames.
+\end{itemize}
+\end{remark}
+
+\begin{corollary}[the other almost sure logics]\label{cor:other-logics}
+For every infinite set $A$ of sizes, $\MLas_A$ is not finitely axiomatisable over $\MLr$; nor is $\MLd$.
+\end{corollary}
+
+\begin{proof}
+These are normal logics that contain $\MLas\supseteq\MLr$ (\cref{prop:several-logics}(a), the case $A=\mathbb N$). The frame $Z_k$ is absent, so the probability of a $Z_k$-partition tends to $0$ along every set of sizes, and $\chi_{Z_k}$ belongs to all of them. The frame $Z_k^+$ is present, so the probability of a $Z_k^+$-partition tends to $1$ along every set of sizes, and $Z_k^+$ validates $\MLas_A$ and $\MLd$ by \cref{prop:several-logics}(b). So the first part of the proof of \cref{thm:not-finitely-axiomatisable} goes through with $\MLas_A$ or $\MLd$ in place of $\MLas$, and the rest of the proof is unchanged.
+\end{proof}
+
+\begin{corollary}\label{cor:between-logics}
+Every normal logic $M$ with $\MLr\subseteq M\subseteq\MLas$ that contains $\chi_{Z_k}$ for infinitely many $k$ is not finitely axiomatisable over $\MLr$.
+\end{corollary}
+
+\begin{proof}
+If $M=\MLr\oplus\psi$, then $\psi\in\MLas$, so $Z_k\models\psi$ for all large $k$ by \cref{thm:not-finitely-axiomatisable}, and $Z_k\models\MLr$; hence $Z_k\models M$. Choose such a $k$ with $\chi_{Z_k}\in M$; but $Z_k\not\models\chi_{Z_k}$.
+\end{proof}
+
+This contains the logic $L$ of \cref{cor:L-not-finite}, and so gives another proof of its first sentence; it needs only that $Z_k$ is absent, not that its proper images are present.
+
+\subsection{A bounded-image property up to adding arrows}
+
+The proof of \cref{thm:not-finitely-axiomatisable} adds an arrow and then uses presence. The same idea gives a general form of the bounded-image property of \cref{prop:between}(e), up to adding arrows. Let
+\[
+b(r,0)=2^r,\qquad b(r,m+1)=2^r\cdot2^{b(r,m)}.
+\]
+This bounds the number of \emph{depth-$m$ types}, the complete sets of formulae of depth at most $m$ in $r$ variables, and each such type is the extension of one formula of depth $m$, its Hintikka formula. In a model, the \emph{depth-$m$ class} of a point is the set of points with the same depth-$m$ type.
+
+\begin{proposition}[saturation]\label{prop:saturation}
+Let $(\F,V)$ be a finite model with relation $R$, valuation of $r$ variables, and $d\ge1$. Let $\F'$ have the same points and the relation
+\[
+R'=\{(u,v):\ R[u]\text{ meets the depth-}(d-1)\text{ class of }v\}\supseteq R.
+\]
+Then:
+\begin{enumerate}[label=(\alph*)]
+\item every formula of depth at most $d$ has the same extension in $(\F,V)$ and in $(\F',V)$;
+\item the division of the points into depth-$d$ classes is a congruence of $\F'$, so $\F'$ maps onto a frame $Q$ with at most $b(r,d)$ points that refutes every formula of depth at most $d$ that $\F$ refutes under $V$;
+\item if $\F$ has a central point, so do $\F'$ and $Q$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Induction as in \cref{lem:invisible-arrow}. For $\beta$ of depth at most $d-1$, $\|\beta\|$ is a union of depth-$(d-1)$ classes; a new arrow $u\to v$ with $v\in\|\beta\|$ means that $u$ already saw a point of the class of $v$, which lies in $\|\beta\|$.
+
+(b) $R'[u]$ is the union of the depth-$(d-1)$ classes that $R[u]$ meets. A depth-$d$ class $C$ lies inside one depth-$(d-1)$ class $D$, and $u$ has an $R'$-arrow into $C$ if and only if $R[u]$ meets $D$, if and only if $u\models\Diamond\delta_D$, where $\delta_D$ is the Hintikka formula of $D$. This formula has depth $d$, so its truth is constant on depth-$d$ classes. So the division is a congruence (\cref{sec:frames}). The valuation is constant on the classes, so the quotient map is a p-morphism of models and preserves truth; with (a), $Q$ refutes what $\F$ refutes at depth at most $d$.
+
+(c) $R\subseteq R'$, and the block of the central point is central.
+\end{proof}
+
+So for $\varphi\in\MLas$ of depth $d$ with $r$ variables: \emph{every frame of $\C$ that refutes $\varphi$ has a supergraph on the same points that refutes $\varphi$ and maps onto an absent frame with at most $b(r,d)$ points.} The image $Q$ refutes $\varphi$, so it is absent by \cref{prop:frames-of-MLas}. This is the bounded-image property of \cref{prop:between}(e), except that the frame may first receive arrows. It gives a reusable criterion.
+
+\begin{corollary}\label{cor:supergraph-criterion}
+Let $(\F_k)$ be absent frames of $\C$ such that for every $b$, for all large $k$, no frame obtained from $\F_k$ by adding arrows (possibly none) maps onto an absent frame with at most $b$ points. Then every $\varphi\in\MLas$ is valid on $\F_k$ for all large $k$, and $\MLas$ is not finitely axiomatisable over $\MLr$.
+\end{corollary}
+
+\begin{proof}
+Let $\varphi\in\MLas$ have depth $d\ge1$ and $r$ variables. If $\F_k\not\models\varphi$, then by \cref{prop:saturation} a supergraph of $\F_k$ maps onto an absent frame with at most $b(r,d)$ points, which is excluded for large $k$. The rest is the second part of the proof of \cref{thm:not-finitely-axiomatisable}, with $\F_k$ in place of $Z_k$.
+\end{proof}
+
+For the frames $Z_k$ the hypothesis holds: a proper supergraph of $Z_k$ (with the same points) has lost some absent arrows of the cycle, so its absent arrows form disjoint paths and it is an out-forest, present by \Sref{85}(a), and images of present frames are present; $Z_k$ itself has only complete proper images (\cref{thm:Zk}), which are present. So \cref{cor:supergraph-criterion} gives \cref{thm:not-finitely-axiomatisable} again, with \Sref{85}(a) for out-forests whose absent arrows form several paths. \Cref{lem:few-singular} gives the sharper and explicit bound $k>d\cdot2^r$ for this family; it bounds singular points, not the size of an image.
+
+\begin{remark}\label{rem:48-further}
+(1) \emph{Why depth and variables matter together.} $Z_k$ refutes $\chi_{Z_k}$, which has $k+1$ variables and depth $4$. Since $\MLas$ is closed under substitution, replacing these variables by distinct complete conjunctions of literals in $m=\lceil\log_2(k+1)\rceil$ variables gives a formula of $\MLas$ of depth $4$ in $m$ variables that $Z_k$ still refutes (give each point its own conjunction). So a bound for depth $4$ must allow $k\ge2^{m-1}$: some exponential dependence on the number of variables is necessary. In the depth the bound is linear: with one variable true only at $y_1$, exactly the points $y_1,y_0,\dots,y_{1-m}$ are $m$-singular (for $k$ large compared with $m$). The bound $d\cdot2^r$ is not sharp.
+
+(2) \emph{Independence is not enough.} The formulae $\chi_{Z_k}$ are independent (\cref{thm:Zk}). Independence alone does not decide finite axiomatisability, since a single formula of $\MLas$ might imply infinitely many of them. \Cref{thm:not-finitely-axiomatisable} shows that none does.
+
+(3) \emph{The bounded-image property itself} is not needed here. It has since been refuted, at $p=\frac12$ (\Sref{216}) and for every $p\in(0,1)$ (\Sref{237}), which also refutes Conjecture~4.5 (\cref{ch:conjecture-4-5-fails}). \Cref{prop:saturation} gives it up to adding arrows; the gap is that absence is not monotone in the arrows: adding one arrow to $Z_k$ makes it present, and removing a loop from the complete frame with one non-central point gives the absent frame $K_2$. For the cycle frames $C_r$ of \Sref{14}, \cref{cor:supergraph-criterion} says nothing: the supergraph of $C_r$ with all arrows except the loop at $y_1$ has the kernel $\{y_1\}$ and maps onto $K_2$.
+
+(4) \Cref{prop:complexity}(c) said that finite axiomatisability would make absence decidable. \Cref{thm:not-finitely-axiomatisable} makes that implication vacuous, and the decidability of absence stays open.
+\end{remark}
+
+% Part 3: prior work.
+
+\section{Prior work}\label{sec:48-prior-work}
+
+Goranko and Kapron \cite{GK03} axiomatised $\MLr$ and proved that it is not finitely axiomatisable. Goranko \cite{Gor20} studied $\MLas$, conjectured an axiomatisation of it over $\MLr$ by the characteristic formulae of the absent frames (Conjecture~4.5), and stated Conjecture~4.8, that $\MLas$ is not finitely axiomatisable over $\MLr$.
+
+\emph{Over $K$ the result is elementary}, and appears to be known. Suppose $\MLas=K\oplus\psi$. Then almost every finite frame validates $\psi$, and hence all of $\MLas\supseteq\MLr$, since the rules of a normal logic preserve validity in a frame. But almost every finite frame $\G$ is $2$-step complete (\cref{sec:random-frames}) and has no central point (a random frame has a central point with probability at most $np^{2n-1}$). So $\chi_\G\in\MLr$ by \cref{cor:chi-not-in-MLr}, while $\G\not\models\chi_\G$ by \cref{lem:chi}, with the identity map. Sliusarev \cite[Section~5]{Sli24} refers to ``the known results on $K^{as}$ [Gor20] and $GL^{as}$ [Ver21] that imply that these logics lack the finite axiomatizability'', without saying over which base; here [Ver21] is Verbrugge \cite{Ver21}. The same paper is reported to say that the problem of a complete axiomatisation of the almost sure validities in the class of finite frames remains open. These quotations come from an AI literature search; neither paper has been read in full by us.
+
+\emph{Over $\MLr$} this argument does not work. There one needs frames that validate $\MLr$ and every formula of $\MLas$ of bounded size, and yet are absent. The finite frames of $\MLr$ are the disjoint unions of frames of $\C$ (\cref{rem:between-prior}), and for a frame of $\C$ validating $\MLas$ means not being absent (\cref{prop:frames-of-MLas}). So one needs presence theorems for arbitrarily large frames of $\C$ that are not complete; here these are frames that differ from the absent $Z_k$ by a single arrow, supplied by \Sref{85}(a). Only the statement over $\MLr$ is new here. A literature search (December 2026) found nothing that settles the conjecture over $\MLr$; Verbrugge \cite{Ver21} is reported, by the same search, to say that the finite case of the axiomatisation problem appears to be open. The wording of Conjecture~4.8 quoted in \cref{rem:readings-48} was taken from the paper; its second sentence has been checked against the paper twice, its first sentence once.
+
+A self-contained version of this chapter, written as a note for Goranko, is \emph{The modal logic of almost sure frame validities in the finite is not finitely axiomatisable} (in the repository as \texttt{thesis/note/ml-as-not-finitely-axiomatisable.tex}). It proves \Sref{85}(a) only for path frames, with simpler constants, and \cref{thm:Zk-absent-direct} with the simpler constants of \cref{rem:Zk-absent-direct}(3), so with the rate $O(1/\log n)$ for $k\ge2$ and $O((\log n)^{-1/2})$ for $k=1$. It has been refereed by an AI session, not by a person.
+
+Questions for a reader who knows the area:
+\begin{itemize}
+\item Is \cref{thm:not-finitely-axiomatisable} new in its form over $\MLr$?
+\item Is its argument, that a formula of bounded size cannot see one added arrow in $Z_k$, known in another form?
+\end{itemize}

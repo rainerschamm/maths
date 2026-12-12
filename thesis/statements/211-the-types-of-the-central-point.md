@@ -90,7 +90,7 @@ So $\Sigma\le9k^3(1+ne^{-u/4})$. Now $k^3/E[Z]\to0$ (the first moment is at leas
 
 $$\frac{ne^{-u/4}}{E[Z]}\le(1+o(1))\frac{2ne^{u/4}}{u^2M}\le(1+o(1))\frac{2e}{\theta\sqrt k}\exp\big(-k\,h(\theta)\big),\qquad h(\theta)=1+\ln\frac\theta2-\frac\theta4 ,$$
 
-using $n=\theta k2^k$ and the bound for $M$. $h$ is concave with $h(2.6)>0.61$, $h(5.3)>0.65$. So $\Sigma=o(E[Z])$, and with the range $i\le i_0$: $E[Z^2]\le(1+o(1))E[Z]^2$, which is (1).
+using $n=\theta k2^k$ and the bound for $M$. $h$ is concave with $h(2.6)>0.61$, $h(5.3)>0.64$ (*corrected 12 December 2026: it said $>0.65$; $h(5.3)\approx0.6496$; the conclusion is unchanged*). So $\Sigma=o(E[Z])$, and with the range $i\le i_0$: $E[Z^2]\le(1+o(1))E[Z]^2$, which is (1).
 
 **The conditions $G$, given $D$.** Condition on $D_\sigma$. The arrows of $A_S$, $R$, $X$ are fixed. For each $v\notin S\cup\{r\}$ the arrow $x_0\to v$ and the $k$ arrows from $v$ into $S$ are uniform on the $2^{k+1}-1$ combinations other than "$x_0\to v$ and no arrow into $S$", independently for different $v$. All other arrows are independent fair coins: from $S$ to the points outside $S\cup\{r\}$, and from the points outside $S$ other than $x_0$ to the points outside $S$.
 

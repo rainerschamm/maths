@@ -7,7 +7,7 @@
 - **(a)** If $\psi(n_i)\ge\delta$ for all $i$, the probability that a random frame of size $n_i$ has an $\mathcal F$-partition tends to $1$.
 - **(b)** If $\psi(n_i)\le-\delta$ for all $i$, it tends to $0$.
 
-So $\mathcal F$ is present for $q>1/(e\gamma_+)\approx0.068677$, and for $q<1/(e\gamma_+)$ (*corrected 13 December 2026, in step with Corollary 56: it said $q>0.0687$ and $q<1/(e\gamma_+)$*) the probability of an $\mathcal F$-partition has no limit. (In the other cases of [Theorem 39](039-in-seeds.md), where all seeds have loops or the seed without a loop has its index outside $I$, there was no condition on $q$ to begin with.)
+So $\mathcal F$ is present for $q>1/(e\gamma_+)\approx0.068677$, and for $q<1/(e\gamma_+)$ (*corrected 12 December 2026, in step with Corollary 56: it said $q>0.0687$ and $q<1/(e\gamma_+)$*) the probability of an $\mathcal F$-partition has no limit. (In the other cases of [Theorem 39](039-in-seeds.md), where all seeds have loops or the seed without a loop has its index outside $I$, there was no condition on $q$ to begin with.)
 
 At five points this concerns the frames 30651 and 30655, besides frame 221 at four.
 

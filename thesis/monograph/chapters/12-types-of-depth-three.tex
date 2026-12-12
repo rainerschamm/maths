@@ -1,18 +1,1089 @@
 % Chapter 12 of Part 1. Plan: thesis/outline.md, chapter 12.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** The language in which the second kind of axiom lives, and the first separations.
-% - **Contents.**
-%   1. 3-types, the 1-types $g_0, g_1, d_1, e_0$, and the normal forms: 131,520 types realised by frames with a central point, 65,761 normal forms (219).
-%   2. Depth 3 on the global formulae: the kernel formula is the only new one (206).
-%   3. **225**: at depth 3 with one variable $L = ML^r \oplus \kappa$, for every $p$. All types but two kernel types and two complete types occur in simple frames of every size.
-%   4. The types of $K_5$:
-%      - $t$ is realised (207), by a present frame with ten non-central points (208; with 210, sixteen more frames, which feeds the seven-point classifier);
-%      - $T_2$ is not realised outside a density-0 set of sizes (209), but is realised at the critical sizes (**213**), and the frame $F_2$ oscillates (**214**), so "not $T_2$" has no limiting probability: convergence fails at depth 3;
-%      - $T_3$ and $T_4$ are realised (211, 212).
-% - **Homes:** 206, 207, 208, 209, 210, 211, 212, 213, 214, 219, 225.
-% - **Figures.** 207, 213, 214, 225.
+% STATUS: refereed by two AI sessions (12 December 2026; no mathematical errors; "six" corrected to "five" non-central points in the claims on the types of K_5; the scope of the computation in 225(c) and (e) stated exactly; wording fixed), not reviewed by a person.
+% Sources: statements 206-214, 219, 225. Parts drafted by AI sessions from the statement files, assembled and edited.
+% The letters of the 1-types follow statement 219 (d_c sees only the other colour, e_c only its own); statement 206
+% uses the opposite convention for d and e, and its profiles are rewritten accordingly.
 
 \chapter{Types of depth 3 with one variable}\label{ch:types-of-depth-three}
 
-% To be written.
+By \cref{prop:depth-two} the four logics $\MLr\subseteq L\subseteq\MLas\subseteq\Lam$ agree on the formulae of modal depth at most $2$, and by \cref{prop:types} the question whether they differ is a question about types. This chapter begins the study of depth $3$ with one variable, the first place where they can differ, and the place where the remaining chapters of this Section work.
+
+\Cref{sec:three-types} introduces the 3-types with one variable and counts the ones that frames with a central point realise: $65{,}761$ normal forms up to exchanging the two truth values. \Cref{sec:L-depth-three} shows that at this depth the logic $L$ of Conjecture~4.5 is exactly $\MLr\oplus\kappa$, for every $p$: the characteristic formulae of all the absent frames add nothing beyond the kernel formula. So every type that frames with a central point realise and random frames avoid, other than the two kernel types, gives an axiom of $\MLas$ outside $L$. Whether such types exist is the subject of \cref{ch:conjecture-4-5-fails}.
+
+The rest of the chapter treats the four 3-types of the three-point frame $K_5$, which were the first test cases. Each is realised by finite frames that are not absent, so none separates $\MLas$ from $\Lam$, but they behave differently in random frames. The type $t$ is realised almost surely (\cref{sec:type-t}). The type $T_2$ is avoided at almost all sizes but realised at a sparse set of critical sizes, so the formula that forbids it has no limiting probability: convergence fails already at depth $3$ with one variable, while at depth $2$ every formula has limit $0$ or $1$ (\cref{sec:critical-type}). The two types of the central point are realised almost surely (\cref{sec:central-types}).
+
+\Cref{sec:three-types,sec:L-depth-three} hold for every $p$, except \Sref{225}(e), \Sref{206}(d) and the remark on what was known first, which are for $p=\frac12$. The rest is for $p=\frac12$. Several results rest on computer enumerations of types, and say so.
+
+% Chapter 12, part A: 3-types with one variable; the logic L at depth three. Drafted from statements 219, 206, 225; not reviewed by a person.
+
+\section{3-types with one variable}\label{sec:three-types}
+
+This chapter and the next two are about the formulae of modal depth at most $3$ in one propositional variable. As in \cref{sec:depth-two} we write $p$ for that variable; the edge probability is also called $p$, and the context always says which is meant. By \cref{prop:types}, the question which of these formulae lie in $\MLas$, $L$ and $\Lam$ is a question about the $3$-types with one variable, and this section fixes the notation for them.
+
+\begin{definition}\label{def:one-types}
+Fix a valuation of the one variable $p$ on a frame. The \emph{colour} of a point is $1$ if $p$ holds there and $0$ otherwise (in the notation of \cref{sec:types}, the $0$-type $\{p\}$ or $\emptyset$). The \emph{$1$-type} of a point is the pair $(c,X)$ of its colour $c$ and the set $X\subseteq\{0,1\}$ of the colours of its successors. For $c\in\{0,1\}$ let $\bar c=1-c$ and
+\[
+g_c=(c,\{0,1\}),\qquad d_c=(c,\{\bar c\}),\qquad e_c=(c,\{c\}).
+\]
+So a point of type $g_c$ sees both colours, one of type $d_c$ sees only the other colour, and one of type $e_c$ sees only its own colour. In a frame in which every point has a successor these are all the $1$-types. The four that occur throughout are
+\[
+g_0=(0,\{0,1\}),\qquad g_1=(1,\{0,1\}),\qquad d_1=(1,\{0\}),\qquad e_0=(0,\{0\}).
+\]
+\end{definition}
+
+\begin{definition}\label{def:types-one-variable}
+The \emph{$2$-type} of a point is $(c,S)$, with $c$ its colour and $S$ the set of the $1$-types of its successors; its \emph{$3$-type} is $(c,T)$, with $T$ the set of the $2$-types of its successors. These are the $d$-types of \cref{sec:types} for $m=1$, and the notions $\hat\tau$, $T_\varphi$, \emph{realising} and $p_n(\tau)$ are as there. For a set $X$ of $1$-types or of $2$-types, $\mathrm{col}(X)$ is the set of their colours. The $1$-type of a point of $2$-type $(c,S)$ is $(c,\mathrm{col}(S))$. We write $\mathrm{Fm}_{3,1}$ for the set of the formulae of depth at most $3$ in the one variable $p$.
+\end{definition}
+
+So a $3$-type is written $(c,\{\sigma_1,\dots,\sigma_j\})$, each $\sigma_i$ a $2$-type $(c_i,S_i)$ with $S_i$ a set of $1$-types; for example $(1,\{(0,\{g_0,g_1,d_1\})\})$ is the type of a point of colour $1$ all of whose successors have colour $0$ and see points of the types $g_0$, $g_1$, $d_1$ and of no other type. A formula of depth at most $3$ in $p$ is equivalent in $K$ to $\bigwedge_{\tau\in T_\varphi}\neg\hat\tau$ (\cref{sec:types}).
+
+\emph{Exchanging the colours} maps $(c,X)$ to $(\bar c,\{\bar a:a\in X\})$, and $2$- and $3$-types accordingly; it exchanges $g_0$ with $g_1$, $d_0$ with $d_1$ and $e_0$ with $e_1$. It is the effect of the substitution $p\mapsto\neg p$, which is invertible, so for every normal logic $M$, $\neg\hat\tau\in M$ iff the same holds for the exchanged type; and $p_n(\tau)$ does not change.
+
+\begin{definition}\label{def:normal-form}
+A $3$-type is a \emph{normal form} if no $1$-type of the form $(c,\{1\})$ (that is, $d_0$ or $e_1$) occurs in it, as an element of one of its $2$-types.
+\end{definition}
+
+So in a normal form no point that the type mentions misses the colour $0$; the colour that may be missed is $1$. The next proposition shows that every $3$-type realised by a frame of $\C$ has a normal form among it and its exchange. In general only one of the two is a normal form; both are when no point misses a colour.
+
+\begin{proposition}\stno{219}\label{prop:three-types}
+Let $0<p<1$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(One colour can be missed.)} Let a frame have the property that every two points have a common successor. Then under every valuation there are no two points $u,v$ such that $u$ has no successor of colour $0$ and $v$ none of colour $1$. Frames of $\C$ have the property, and $\G_n$ has it with probability at least $1-n^2(1-p^2)^n$, for all valuations at once.
+\item \emph{(The criterion.)} A $3$-type $\tau=(c,T)$ is realised by a frame of $\C$ iff there is a $2$-type $\sigma_x=(c_x,\Pi)\in T$ such that, with $t_x=(c_x,\mathrm{col}(\Pi))$:
+\begin{enumerate}[label=(\arabic*)]
+\item $t_x\in\Pi$;
+\item every $\rho=(c_\rho,X_\rho)\in\Pi$ has $c_x\in X_\rho\subseteq\mathrm{col}(\Pi)$;
+\item every $\sigma=(c_\sigma,S_\sigma)\in T$ has $t_x\in S_\sigma\subseteq\Pi$ and $(c_\sigma,\mathrm{col}(S_\sigma))\in\Pi$;
+\item $(c,\mathrm{col}(T))\in\Pi$.
+\end{enumerate}
+If so, $\tau$ is realised by a frame of $\C$ with at most $|T|+|\Pi|+1$ points. (In a realisation, $\sigma_x$ is the $2$-type of the central point and $\Pi$ the set of the $1$-types of the frame.)
+\item \emph{(The number; a computer enumeration.)} Exactly $131{,}520$ $3$-types satisfy the criterion of (b). The set is closed under exchanging the colours, and it has $65{,}760$ orbits under the exchange and $65{,}761$ normal forms: both complete types $(c,\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\})$, $c\in\{0,1\}$, which are exchanges of each other, are normal forms, and every other orbit has exactly one. Apart from the two types with a single colour, $(0,\{(0,\{e_0\})\})$ and its exchange, every such type is, possibly after exchanging the colours, a type whose $1$-types are among $g_0,g_1,d_1,e_0$ and whose $2$-types are among the sixteen
+\[
+(c,S),\qquad c\in\{0,1\},\quad g_0\in S\subseteq\{g_0,g_1,d_1,e_0\}.
+\]
+If both colours occur and colour $1$ is the one that can be missed, the central point has the type $g_0$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A common successor of $u$ and $v$ has some colour. In a frame of $\C$ the central point is a common successor of any two points. In $\G_n$ a given pair of points, equal or not, has no common successor with probability at most $(1-p^2)^n$ (each of the $n$ points is one with probability at least $p^2$), and there are at most $n^2$ pairs. The property does not involve the valuation.
+
+(b) \emph{Necessity.} Let $\F\in\C$ with central point $x$ realise $\tau$ at $r$ under some valuation. Let $\Pi$ be the set of the $1$-types of the points of $\F$ and $c_x$ the colour of $x$. The point $x$ sees every point, so its $2$-type is $\sigma_x=(c_x,\Pi)$ and its $1$-type is $t_x=(c_x,\mathrm{col}(\Pi))$, which lies in $\Pi$: this is (1). Every point sees $x$, so every $1$-type $(c_\rho,X_\rho)$ in $\Pi$ has $c_x\in X_\rho$, and $X_\rho\subseteq\mathrm{col}(\Pi)$: this is (2). Every point has $x$ among its successors, so every $2$-type $(c_\sigma,S_\sigma)$ of a point has $t_x\in S_\sigma$ and $S_\sigma\subseteq\Pi$; and its $1$-type, the $1$-type of a point, is in $\Pi$: this is (3). The point $r$ sees $x$, so $\sigma_x\in T$; and the $1$-type of $r$ is $(c,\mathrm{col}(T))\in\Pi$: this is (4).
+
+\emph{Sufficiency.} Let $\sigma_x=(c_x,\Pi)\in T$ satisfy (1) to (4). For every $\rho=(c_\rho,X_\rho)\in\Pi$ choose $S_\rho\subseteq\Pi$ with $t_x\in S_\rho$ and $\mathrm{col}(S_\rho)=X_\rho$: take $t_x$ and, if $X_\rho$ contains the colour other than $c_x$, a $1$-type of $\Pi$ of that colour, which exists by (2). Put $\sigma_\rho=(c_\rho,S_\rho)$; its $1$-type is $\rho$. Let $\Sigma=T\cup\{\sigma_\rho:\rho\in\Pi\}$.
+
+The frame has a point $v_\sigma$ of colour $c_\sigma$ for every $\sigma\in\Sigma$, with $v_{\sigma_x}$ as the central point $x$, and a further point $r$ of colour $c$. For every $\rho\in\Pi$ fix a point $u_\rho=v_\sigma$ with $\sigma\in\Sigma$ of $1$-type $\rho$ (for instance $v_{\sigma_\rho}$). The arrows are: from $x$ to every point and from every point to $x$; $v_\sigma\to u_\rho$ for $\rho\in S_\sigma$; $r\to v_\sigma$ for $\sigma\in T$; and no others.
+
+\emph{The $1$-types.} Let $\sigma\ne\sigma_x$. The successors of $v_\sigma$ are $x$ and the points $u_\rho$, $\rho\in S_\sigma$. Their colours are $c_x$ and $\mathrm{col}(S_\sigma)$, which contains $c_x$ since $t_x\in S_\sigma$. So $v_\sigma$ has the $1$-type $(c_\sigma,\mathrm{col}(S_\sigma))$, the $1$-type of $\sigma$, and this is in $\Pi$ (by (3), or by the choice of $\sigma_\rho$). The point $r$ sees the points $v_\sigma$, $\sigma\in T$, among them $x$ as $\sigma_x\in T$; their colours form $\mathrm{col}(T)$, so its $1$-type is $(c,\mathrm{col}(T))\in\Pi$ by (4). The successors of $x$ are all points, of the colours $c_\sigma$ ($\sigma\in\Sigma$) and $c$. Each of them is the colour of a $1$-type in $\Pi$, by what was just shown, and conversely the colour of each $\rho\in\Pi$ is the colour of $\sigma_\rho\in\Sigma$. So these colours form $\mathrm{col}(\Pi)$, and $x$ has the $1$-type $t_x$. Hence every point $u_\rho$ has the $1$-type $\rho$, also when $u_\rho=x$.
+
+\emph{The $2$-types and the $3$-type.} For $\sigma\ne\sigma_x$, $v_\sigma$ sees $x$ (of $1$-type $t_x$) and the points $u_\rho$, $\rho\in S_\sigma$; so its $2$-type is $(c_\sigma,\{t_x\}\cup S_\sigma)=\sigma$. The point $x$ sees all points; their $1$-types are all in $\Pi$, and every $\rho\in\Pi$ occurs, at $u_\rho$; so its $2$-type is $(c_x,\Pi)=\sigma_x$. Finally $r$ sees exactly the points $v_\sigma$, $\sigma\in T$, so its $3$-type is $(c,T)=\tau$. The frame has $|\Sigma|+1\le|T|+|\Pi|+1$ points.
+
+(c) The count is a computation from (b): $\sigma_x$ determines $\Pi$, and given $\Pi$ the $2$-types allowed in $T$ are those of condition (3); the enumeration runs over all $\sigma_x$ and all sets $T$ of allowed $2$-types containing $\sigma_x$ and satisfying (4). The description is proved as follows. Suppose both colours occur in the frame. By (a) and condition (2), every $1$-type of $\Pi$ contains $c_x$ in its second component, and at most one colour is missed by some point. If colour $1$ can be missed, then $c_x=0$, since otherwise every point sees the colour $1$ of $x$. So the $1$-types are among $g_0$, $g_1$, $d_1$, $e_0$, and $t_x=(0,\{0,1\})=g_0$. Condition (3) then says that the $2$-types of the successors of $r$ are among the sixteen. If no point misses a colour, every point has the type $g_0$ or $g_1$; then (3) and (4) force $T=\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\}$, and these are the complete types.
+\end{proof}
+\evidence{One AI referee check (S219), which recomputed the count with its own encoding ($131{,}520$ types, $65{,}760$ up to exchange), checked sufficiency with a different construction on all $131{,}520$ types (at most $17$ points) and necessity on all labelled frames with a central point and at most five points ($1{,}416$ types). A script (\texttt{prop219\_check.py}) enumerates the types, builds the frame of the proof for $3{,}000$ random types and checks necessity on all frames with a central point and at most four points and on random ones with five to seven points.}
+
+\begin{remark}[the structure in random frames]\label{rem:three-types-random}
+By \cref{prop:three-types}(a), in a random frame with a valuation under which some point misses colour $1$, no point misses colour $0$. Let $W$ be the set of the points of colour $1$ and $M$ the set of the points that see no point of $W$. Then the points of type $d_1$ are $W\cap M$, those of type $g_1$ are $W\setminus M$, those of type $e_0$ are $M\setminus W$, and all others have the type $g_0$. For a point that sees a point of type $g_0$, the $2$-type is its colour together with three bits: whether it sees $W\setminus M$, $W\cap M$ and $M\setminus W$. So realising a $3$-type is the existence of a set $W$ and a point $r$ with prescribed patterns of arrows. All the first- and second-moment arguments of this chapter and the next two are instances of this.
+\end{remark}
+
+\begin{remark}[what was known first]\label{rem:three-types-known}
+At $p=\frac12$, a first computation found frames that are not absent for about $0.8\%$ of the $131{,}520$ types: the classes with at most five non-central points that are not absent, the frame $\F_t$ of \Sref{208} and the frames of \Sref{210}, and a sample of anchor frames. The sample, as first drawn, contained frames that are not anchor frames and credited the two kernel types of \cref{def:special-types} and their exchanges to frames that are not absent; this is impossible by \Sref{225}. The regenerated list has $758$ normal forms. Frames such as $\F_t$ (ten non-central points) and the frame of \Sref{214} ($16$ points) are needed even for types of $K_5$, so the classification cannot be done frame by frame. The current table is in \cref{ch:the-finite-frame-property-at-depth-three}.
+\end{remark}
+
+\subsection{The global formulae}\label{sec:global-formulae}
+
+The formulae of depth $3$ that speak only about the whole frame are settled by the kernel formula. Let $\kappa$ be the kernel formula of \cref{prop:depth-two}(b), and $\kappa'$ the result of substituting $\neg p$ for $p$ in it. Let $\mathcal U_1$ be the set of the Boolean combinations of formulae $\A\alpha$ with $\alpha$ of depth at most $1$; they have depth at most $3$. Up to equivalence in $\MLr$ ($\Emod p$ is $\neg\A\neg p$), $\kappa$ and $\kappa'$ are in $\mathcal U_1$, and so is the depth-$3$ form of $\chi_\F$ (\cref{prop:depth-two}(b)) for every frame $\F$ with two points. Each $1$-type is defined by a formula of depth $1$, and over $KD$ a formula of depth at most $1$ is a disjunction of $1$-types. The \emph{profile} of a valuation on a $2$-step complete frame is the set of the $1$-types of its points.
+
+\begin{proposition}\stno{206}\label{prop:global-depth-three}
+\begin{enumerate}[label=(\alph*)]
+\item Thirteen profiles occur on frames of $\C$:
+\[
+\{e_0\},\ \{e_1\},\ \{g_0,g_1\},\quad\{g_0,d_1\},\ \{g_0,g_1,d_1\},\ \{g_0,g_1,e_0\},\ \{g_0,d_1,e_0\},\ \{g_0,g_1,d_1,e_0\},
+\]
+and the five obtained from the last five by exchanging the colours: $\{g_1,d_0\}$, $\{g_0,g_1,d_0\}$, $\{g_0,g_1,e_1\}$, $\{g_1,d_0,e_1\}$, $\{g_0,g_1,d_0,e_1\}$. A valuation on a $2$-step complete frame has the profile $\{g_0,d_1\}$ iff the set of its points of colour $1$ is a kernel.
+\item Eleven of them occur on anchor frames, which are present for every $p$: all but $\{g_0,d_1\}$ and $\{g_1,d_0\}$. These two occur on no frame of $\Cna$, by (a), since a frame with a kernel is absent (\Sref{3}).
+\item For every $p$ and every $\varphi\in\mathcal U_1$:
+\[
+\varphi\in\MLas\iff\varphi\in L\iff\varphi\in\Lam\iff\varphi\in\MLr\oplus\kappa\iff\varphi\text{ holds for each of the eleven profiles of (b)}
+\]
+(the last notion is defined in the proof). The same holds for $\MLd$ and for every $\MLas_A$. So on the global formulae with one variable, Conjecture~4.5 and the finite frame property hold, membership in $\MLas$ is decided by a table of eleven lines, and $\kappa$ is the only axiom needed beyond $\MLr$ ($\kappa'$ is a substitution instance of it).
+\item \emph{(A test case.)} Let $t=(1,\{(0,\{g_0,g_1,d_1\})\})$: the point has colour $1$, and every successor has colour $0$ and sees points of the types $g_0$, $g_1$, $d_1$ and of no other type. Then $t$ is realised on $K_5$, which has no kernel and is absent (\Sref{5}); and $t$ is realised on no anchor frame, under any valuation and at any point. Moreover, at $p=\frac12$, $t$ is realised on none of the $772$ classes of frames with one to five non-central points that are not absent (a computation).
+\end{enumerate}
+\end{proposition}
+
+Here $K_5$ is frame $1$ with two non-central points: the absent arrows among them are $y_1\to y_2$, $y_2\to y_1$ and the loop at $y_2$. With $p$ true at $y_1$ and $y_2$, the point $y_2$ sees only $x$, the point $y_1$ sees $x$ and itself, and $x$ sees everything; so $x$, $y_1$, $y_2$ have the $1$-types $g_0$, $g_1$, $d_1$, the $2$-type of $x$ is $(0,\{g_0,g_1,d_1\})$, and $y_2$ has the type $t$.
+
+\begin{proof}
+(a) Let $\Hh\in\C$ have the central point $x$, and fix a valuation. If only one colour occurs, the profile is $\{e_0\}$ or $\{e_1\}$. Let both occur and let $x$ have the colour $0$. Every point has an arrow to $x$, so no point misses the colour $0$: the types $d_0$ and $e_1$ do not occur. The point $x$ has arrows to all points, so its type is $g_0$; and some point has the colour $1$, so $g_1$ or $d_1$ occurs. That leaves $\{g_0\}$ together with a non-empty subset of $\{g_1,d_1\}$, with or without $e_0$: six profiles, among them $\{g_0,g_1\}$. If $x$ has the colour $1$, exchanging the colours gives six profiles, among them again $\{g_0,g_1\}$. With the two of one colour these are thirteen. Each occurs: the eleven of (b) on anchor frames, and $\{g_0,d_1\}$ on $K_2$ ($x$ of colour $0$, $y$ of colour $1$), and its exchange.
+
+\emph{The kernel profile.} On a $2$-step complete frame let $P$ be the set of the points of colour $1$. The profile is $\{g_0,d_1\}$ iff both colours occur, no point of $P$ has an arrow into $P$, and every point outside $P$ has an arrow into $P$ and one to a point outside $P$. If the profile is $\{g_0,d_1\}$, the first three conditions hold, and they say that $P$ is a kernel. Conversely let $P$ be a kernel. A point of $P$ has a successor, since the frame is $2$-step complete, and it lies outside $P$; so the points of $P$ have the type $d_1$, and the colour $0$ occurs. A point $v$ outside $P$ has an arrow into $P$. If all its successors were in $P$, every point two steps from $v$ would be a successor of a point of $P$, hence outside $P$, and no point of $P$ would be two steps from $v$, against $2$-step completeness. So $v$ has the type $g_0$.
+
+(b) Anchor frames are defined in \cref{sec:depth-two}, and are present for every $p$ (\cref{lem:anchor-construction}). A valuation is given by the colours of $x,y_1,y_2,\dots$ in this order.
+\begin{itemize}
+\item $\{e_0\}$, $\{e_1\}$, $\{g_0,g_1\}$: the complete frame with one non-central point, with the colours $00$, $11$ and $01$; it is an anchor frame with $S=\emptyset$.
+\item $\{g_0,g_1,e_0\}$: frame $11$ (two non-central points; the only absent arrow among them is $y_2\to y_1$), colours $0,1,0$; $S=\{y_1\}$, $c_\emptyset=y_2$, $c_{\{y_1\}}=x$.
+\item $\{g_0,d_1,e_0\}$: frame $10$ (absent among the non-central points: the loop at $y_1$ and $y_2\to y_1$), colours $0,1,0$; $S=\{y_1\}$, $c_\emptyset=y_2$, $c_{\{y_1\}}=x$.
+\item $\{g_0,g_1,d_1\}$: frame $434$ with three non-central points (absent among them: the loop at $y_1$, $y_1\to y_3$, $y_2\to y_1$, $y_3\to y_1$), colours $0,1,0,1$; $S=\{y_1\}$, $c_\emptyset=y_2$, $c_{\{y_1\}}=x$, and $y_3$ a further point of $B$.
+\item $\{g_0,g_1,d_1,e_0\}$: frame $65447647004$ with six non-central points, colours $0,1,0,0,0,0,1$. The anchors are $y_1,y_2$, without arrows among them; $B=\{x,y_3,y_4,y_5,y_6\}$ has all arrows; $y_1$ and $y_2$ have arrows to $y_3,y_4,y_5$; $y_3\to y_1$ and $y_4\to y_2$; there are no other arrows. So the absent arrows among the non-central points are the loops at $y_1,y_2$, $y_1\to y_2$, $y_2\to y_1$, $y_1\to y_6$, $y_2\to y_6$, $y_3\to y_2$, $y_4\to y_1$, $y_5\to y_1$, $y_5\to y_2$, $y_6\to y_1$, $y_6\to y_2$. Here $c_{\{y_1\}}=y_3$, $c_{\{y_2\}}=y_4$, $c_\emptyset=y_5$, $c_S=x$, and $y_6$ is a further point of $B$.
+\end{itemize}
+In each case $B$ has all arrows, loops included, $c_\alpha$ has arrows to exactly the anchors in $\alpha$, and every anchor has an arrow to every $c_\alpha$. The $1$-types are read off. For example, for frame $434$: $y_1$ sees $x$ and $y_2$, of colour $0$, so it has the type $d_1$; $y_2$ sees $x,y_2,y_3$, so it has the type $g_0$; $y_3$ sees $x,y_2,y_3$, so it has the type $g_1$; and $x$ has the type $g_0$. The five other profiles are obtained by exchanging the colours.
+
+(c) For a profile $\mathcal Q$ let
+\[
+\mathrm{desc}_{\mathcal Q}=\bigwedge_{\rho\in\mathcal Q}\Emod\rho\wedge\A\bigvee_{\rho\in\mathcal Q}\rho,
+\]
+a formula of $\mathcal U_1$, where each $1$-type $\rho$ stands for its defining formula. We use three facts about $\MLr$.
+\begin{enumerate}[label=(\arabic*)]
+\item The disjunction of $\mathrm{desc}_{\mathcal Q}$ over the thirteen profiles is in $\MLr$: it is valid on every frame of $\C$ by (a), and $\MLr$ is the logic of $\C$ (\cref{rem:between-prior}).
+\item Let $\alpha$ have depth at most $1$. If $\alpha$ holds at every $1$-type of $\mathcal Q$, then $\MLr\vdash\mathrm{desc}_{\mathcal Q}\to\A\alpha$, from $\A\bigvee_{\rho\in\mathcal Q}\rho$, since $\rho\to\alpha$ is a theorem of $KD$ for these $\rho$. If $\alpha$ fails at some $\rho_0\in\mathcal Q$, then $\MLr\vdash\mathrm{desc}_{\mathcal Q}\to\neg\A\alpha$, from $\Emod\rho_0$ and $\rho_0\to\neg\alpha$. So for $\varphi\in\mathcal U_1$ and each $\mathcal Q$, $\MLr$ proves $\mathrm{desc}_{\mathcal Q}\to\varphi$ or $\mathrm{desc}_{\mathcal Q}\to\neg\varphi$. We say that $\varphi$ \emph{holds for the profile} $\mathcal Q$ in the first case, that is, when $\varphi$ is true after each $\A\alpha$ in it is evaluated in this way.
+\item $\kappa$ is equivalent in $\MLr$ to $\neg\mathrm{desc}_{\{g_0,d_1\}}$, and $\kappa'$ to $\neg\mathrm{desc}_{\{g_1,d_0\}}$: the formula under the negation in $\kappa$ is $\Emod p\wedge\Emod\neg p\wedge\A\bigl((\neg p\to g_0)\wedge(p\to d_1)\bigr)$.
+\end{enumerate}
+Let $\varphi\in\mathcal U_1$. If $\varphi$ holds for each of the eleven profiles, then by (1), (2) and (3), $\varphi\in\MLr\oplus\kappa$. This logic is contained in $L$, since $\kappa$ is interderivable over $\MLr$ with a substitution instance of $\chi_{K_2}$ (\cref{prop:depth-two}(b)) and $K_2$ is absent for every $p$ (\Sref{3}); and $L\subseteq\MLas\subseteq\Lam$ (\cref{prop:between}(b)). If $\varphi$ fails for one of the eleven profiles $\mathcal Q$, take the anchor frame of (b) with its valuation. Its profile is $\mathcal Q$, and on a frame with a central point $\A\alpha$ holds at a point iff $\alpha$ holds at all points; so $\varphi$ is false at every point. The frame is present, so $\varphi\notin\Lam$, and so $\varphi$ is in none of the logics. For $\MLd$ and $\MLas_A$ the same argument applies, as in \cref{prop:depth-two}(a), with $\kappa\in\MLas\subseteq\MLd,\MLas_A$ and anchor frames validating all of them.
+
+(d) The type $t$ on $K_5$ was shown above. Let $\F$ be an anchor frame with anchors $S$ and complement $B$, with a valuation, and suppose a point $w$ has the type $t$. If $S=\emptyset$, the frame is complete and every point sees every colour that occurs; but $w$ has the colour $1$ and sees only the colour $0$. So $S\ne\emptyset$, and there is a covering point $c_\emptyset\in B$ that has no arrow to an anchor and receives an arrow from every anchor, by (A2); it receives an arrow from every point of $B$ as well, by (A1). So $c_\emptyset$ is a successor of $w$, and its $2$-type is $(0,\{g_0,g_1,d_1\})$: it has a successor of type $d_1$. But its successors are points of $B$, and a point of $B$ has a loop by (A1), so it sees its own colour and is not of type $d_1$. This is a contradiction. The last claim of (d) is a computation over the classification of \cref{ch:the-classification-of-small-frames}.
+\end{proof}
+\evidence{One AI referee check (S206), which reproduced every computation with its own programs: the thirteen profiles, eleven of them on the classes that are not absent; the kernel equivalence on all $6{,}080$ $2$-step complete frames with at most four points; the frames of (b), classified present by the anchor rule; and $t$ on none of the $772$ classes that are not absent. A script (\texttt{prop206\_check.py}) checks the profiles on all frames of $\C$ with at most three non-central points, the anchor frames of (b), and $t$ on $K_5$ and on none of the $346$ labelled frames with (A1), (A2) and at most four non-central points.}
+
+\begin{remark}[what (c) covers, and what (d) shows]\label{rem:global-depth-three}
+The formulae $\chi_\F$, in their depth-$3$ form, speak about the profile only: they say which $1$-types occur when the points of $\F$ are the colours. With one variable there are two colours and thirteen consistent profiles, and the kernel profile and its exchange are the only ones excluded almost surely. With $m$ variables the same analysis asks which profiles over $2^m$ colours are realised almost surely; for the profiles with one $1$-type for each colour this is the question which frames with $2^m$ points are absent.
+
+The local part of depth $3$, the $2$-types of the successors of one point, is of another kind. There are thousands of $3$-types even on small frames ($5{,}962$ on the frames of $\C$ with at most five non-central points, $5{,}362$ of them on frames without a kernel and $418$ on frames that are not absent), and many can only be realised on large frames. The type $t$ is the simplest example. By (d), the formula $\neg\hat t$ is valid on every anchor frame and, at $p=\frac12$, on every frame with at most five non-central points that is not absent; yet a direct search finds $t$ in most random frames with $60$ to $150$ points. In a random frame it is realised through an independent set $I$ of about $\log_2n$ points that contains the point and receives an arrow from every successor of it, with $p$ true on $I$ and on the points that no point of $I$ sees. A single point cannot play the role of $I$, since every successor of the point would have to see it; this is why anchor frames fail. So $t$ was a test case for the finite frame property: if random frames realise it with probability not tending to $0$ and no frame of $\Cna$ realises it, then $\MLas\ne\Lam$. \Sref{207} proves that random frames realise $t$, and \Sref{208} that a present frame realises it, so the test case does not refute the finite frame property.
+
+Whether $\kappa$ is the only new axiom for all of $\mathrm{Fm}_{3,1}$ is not settled by (c). By \cref{prop:types}, $\MLas$ and $\MLr\oplus\kappa$ agree on $\mathrm{Fm}_{3,1}$ iff $p_n(\tau)\not\to0$ for every $3$-type $\tau$ with one variable that is realised by a frame of $\C$ without a kernel. For the $3$-types of $K_5$ this holds for $\MLas$ (\Sref{207}, \Sref{211}, \Sref{213}), though not for $\MLd$ (\Sref{209}). It fails in general: a $3$-type realised by a frame with four non-central points and no kernel is almost surely not realised at any size (\Sref{215}).
+\end{remark}
+
+\section{The logic \texorpdfstring{$L$}{L} at depth three}\label{sec:L-depth-three}
+
+Recall that $\mathfrak A$ is the set of the absent frames of $\C$, $L=\MLr\oplus\{\chi_\F:\F\in\mathfrak A\}$ and $L\subseteq\MLas\subseteq\Lam$ (\cref{prop:between}). This section shows that at depth $3$ with one variable, all the $\chi_\F$ together add only $\kappa$ to $\MLr$, for every $p$. The tools are the simple frames of \cref{def:simple}, which have no proper congruence and so no image other than themselves and the frame with one point and a loop (\cref{prop:congruences}), and the one-point extensions $\F^{O,\ell}$ and twins of \cref{def:one-point-extension}.
+
+For a $3$-type $\tau=(c,T)$ realised by a frame of $\C$, the $2$-type $\sigma_x=(c_x,\Pi)\in T$ of the central point gives the set $\Pi$ of the $1$-types of the frame, and $t_x=(c_x,\mathrm{col}(\Pi))$ (\cref{prop:three-types}(b)). Two families of types play a special role.
+
+\begin{definition}\label{def:special-types}
+Let $\sigma_K=(0,\{g_0,d_1\})$. The two \emph{kernel types} are
+\[
+(1,\{\sigma_K\})\qquad\text{and}\qquad(0,\{\sigma_K,(1,\{g_0\})\}).
+\]
+The two \emph{complete types} are $(c,\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\})$, $c\in\{0,1\}$.
+\end{definition}
+
+All four are normal forms. With $\Pi=\{g_0,d_1\}$, condition (3) of \cref{prop:three-types}(b) allows only $\sigma_K$ and $(1,\{g_0\})$ in $T$, and $(0,\{\sigma_K\})$ fails condition (4); so the kernel types are the two types of $\C$ with $\sigma_x=\sigma_K$. In a frame of $\C$ that realises a kernel type, $\Pi=\{g_0,d_1\}$, so the points of colour $1$ form a kernel. In a realisation of a complete type every point sees both colours.
+
+\begin{theorem}\stno{225}\label{thm:L-depth-three}
+Parts (a) to (d) hold for every $p\in(0,1)$; part (e) is for $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Definable images.)} A formula $\varphi$ is in $L$ iff there are finitely many frames $\F_1,\dots,\F_m\in\mathfrak A$ and, for each $i$, formulae $\psi_{i,s}$ ($s$ a point of $\F_i$) in the variables of $\varphi$, such that on every frame of $\C$, under every valuation that refutes $\varphi$ somewhere, for some $i$ the sets defined by the $\psi_{i,s}$ form an $\F_i$-partition.
+\item \emph{(Simple frames of every size.)} Let a $3$-type $\tau$ with one variable be realised at a non-central point $r$ of a simple frame $\G$ with $j\ge5$ non-central points. Then $\tau$ is realised at a non-central point of a simple frame with $N$ non-central points for every $N\ge j$. Consequently $\neg\hat\tau\notin L$.
+\item \emph{(All types but four; a computation.)} Of the $65{,}761$ normal forms of \cref{prop:three-types}(c), all except the two kernel types and the two complete types are realised at a non-central point of a simple frame with at least $6$ non-central points. This part is proved by a computer search that produces, for each of the $65{,}757$ normal forms, such a frame. The kernel types are realised by no simple frame with two or more non-central points. The complete types are realised by complete frames, which are present.
+\item \emph{(The logic $L$ at depth $3$ with one variable.)} For every $\varphi\in\mathrm{Fm}_{3,1}$,
+\[
+\varphi\in L\iff\varphi\in\MLr\oplus\kappa .
+\]
+Equivalently, for a $3$-type $\tau$ with one variable, $\neg\hat\tau\in L$ iff $\tau$ is realised by no frame of $\C$ or is a kernel type or the exchange of one. The formulae $\chi_\F$ of all the absent frames together contribute nothing at depth $3$ with one variable beyond $\kappa$, the formula of $K_2$.
+\item \emph{(At $p=\frac12$.)} For a $3$-type $\tau$ with one variable that frames of $\C$ realise and that is not a kernel type or the exchange of one:
+\[
+\neg\hat\tau\in\MLas\iff\neg\hat\tau\in\MLas\setminus L\iff p_n(\tau)\to0 .
+\]
+In particular every normal form shown never realised gives a formula of $\MLas\setminus L$. In the table of \cref{ch:the-finite-frame-property-at-depth-three}, $11{,}076$ normal forms are never realised: the two kernel types and $11{,}074$ others, namely $3{,}840$ by \Sref{220}, $1{,}984$ more by \Sref{221}, $\tau^*$ by \Sref{215}, $5{,}248$ more by \Sref{236} and $\upsilon_1$ by \Sref{232}. So these $11{,}074$ types give formulae of $\MLas\setminus L$, and so will every type shown never realised in future. Up to exchanging the colours, the kernel types are the only $3$-types with one variable whose negations are in $L\setminus\MLr$.
+\end{enumerate}
+\end{theorem}
+
+\statementfigure{225}{Left: the $65{,}761$ normal forms of the $3$-types with one variable; all but four are realised on simple frames of every sufficiently large size (the computation finds frames with $6$ to $23$ non-central points), so their negations are not in $L$; the two kernel types force a map onto $K_2$, and the two complete types are realised on present complete frames. Right: the step of part (b), a new point $w$ with the $1$-type of the central point that no old point sees, which keeps all old types and, if it is not a twin, simplicity.}{fig:225}
+
+\Cref{fig:225} shows the division of the normal forms and the step of part (b).
+
+\begin{proof}
+(a) $L$ is the normal extension of $\MLr$ by the formulae $\chi_\F$, $\F\in\mathfrak A$. By the deduction theorem for normal extensions \cite[Section~3.6]{CZ97}, $\varphi\in L$ iff there are finitely many substitution instances $\gamma_1,\dots,\gamma_m$ of such formulae and an $n$ with $\MLr\vdash\bigwedge_k\Box^{\le n}\gamma_k\to\varphi$, where $\Box^{\le n}\gamma=\gamma\wedge\Box\gamma\wedge\dots\wedge\Box^n\gamma$. $\MLr$ is the logic of $\C$ (\cref{rem:between-prior}), and frames of $\C$ are $2$-step complete, so $\MLr\vdash\A\gamma\to\Box^l\gamma$ for every $l\ge0$: on such a frame $\A\gamma$ at a point says that $\gamma$ holds everywhere. Hence $\varphi\in L$ iff $\MLr\vdash\A\bigwedge_k\gamma_k\to\varphi$ for some such instances. Variables of the $\gamma_k$ that do not occur in $\varphi$ may be replaced by $\bot$; this is a substitution, which preserves derivability and does not change $\varphi$. So the $\gamma_k$ may be taken to be $\chi_{\F_i}$ with formulae $\psi_{i,s}$ in the variables of $\varphi$ substituted for its variables $p_s$. Again because $\MLr$ is the logic of $\C$, the derivability holds iff on every frame of $\C$, under every valuation, $\varphi$ holds wherever all the $\gamma_k$ hold everywhere. On a $2$-step complete frame, $\chi_\F$ with the $\psi_s$ substituted fails at some point iff the sets defined by the $\psi_s$ form an $\F$-partition, by the proof of \cref{lem:chi}. Taking the contrapositive gives (a).
+
+(b) Write $V$ for the set of the non-central points of $\G$, $c_x$ for the colour of $x$ and $c'$ for the other colour. If $c'$ occurs in $\G$, fix a point $y'\in V$ of colour $c'$; it is non-central, as $x$ has the colour $c_x$. Add a point $w$ of colour $c_x$ with a loop, arrows to and from $x$, arrows to the points of a set $U\subseteq V$ with $y'\in U\ne V$, and no arrow from an old non-central point to $w$. This is $\G^{O,1}$ with $O=V\setminus U\ne\emptyset$.
+
+\emph{The type of $r$ does not change.} No old non-central point sees $w$, so the successors of $r$ and of every old non-central point are as before; only $x$ also sees $w$. The $1$-type of $w$ is $(c_x,\{c_x\}\cup\mathrm{col}(U))=t_x$, the $1$-type of $x$, because $U$ contains a point of colour $c'$ when $c'$ occurs. So the $1$-type of $x$ does not change ($c_x$ was already among the colours it sees), the $1$-types of all old points stay the same, and the $2$-type of $x$, whose second component is the set of all $1$-types, does not change either, as $t_x$ was already in it. The $2$-types of the old non-central points depend only on the $1$-types of their successors, so they do not change. The $3$-type of $r$ depends on its colour and on the $2$-types of its successors, so it is still $\tau$.
+
+\emph{Simplicity.} By \cref{thm:one-point-extensions}(b), $\G^{O,1}$ is simple if $(O,1)$ is a twin of no $z\in V$. With $\ell=1$, $(O,1)$ is a twin of $z$ only if $z$ has a loop and $O\setminus\{z\}=N(z)\setminus\{z\}$, which leaves at most two sets $O$ for each $z$; so at most $2j$ choices of $U$ give twins. There are $2^{j-1}-1$ sets $U$ with $y'\in U\ne V$ (and $2^j-1$ sets $U\ne V$ if $c'$ does not occur), and $2^{j-1}-1>2j$ for $j\ge5$. So a suitable $U$ exists. Repeating, with $j$ growing at each step, gives simple frames with $N$ non-central points for every $N\ge j$, with $\tau$ at $r$.
+
+\emph{Consequence.} Suppose $\neg\hat\tau\in L$. A derivation uses finitely many axioms $\chi_\F$, $\F\in\mathfrak A$. Let $N$ exceed the number of points of each of these frames, and let $\G_N$ be the simple frame just built, with $N$ non-central points. It has a central point, so it validates $\MLr$ and is $2$-step complete. Its p-morphic images are itself, which is larger than every $\F$ used, and the frame with one point and a loop, which is present and so not in $\mathfrak A$. By \cref{lem:chi}, $\G_N$ validates every axiom $\chi_\F$ used, and since the rules of a normal logic preserve validity in a frame, it validates $\neg\hat\tau$. But $r$ has the type $\tau$ in $\G_N$, a contradiction.
+
+(c) \emph{The computation.} A program (\texttt{thm225\_check.py}) finds, for each of the $65{,}757$ other normal forms, a frame of the family $T_k$ of \cref{thm:one-point-extensions}(d) that realises the type at a non-central point. The frames of $T_k$ are built from $K_2$ by extensions $\F^{O,\ell}$ with $O\ne\emptyset$ that are not twins, so they are simple by \cref{thm:one-point-extensions}(b),(d). For $65{,}701$ normal forms the frame comes from a targeted search: the construction in the proof of \cref{prop:three-types}(b), with the points added in an order in which each new point sees only earlier ones, and random choices repeated until each step is an admissible extension. For the other $56$ it comes from random frames of $T_k$. The program then extends each frame by copies of $t_x$ as in (b) to at least $6$ non-central points, checks at each step against the definition that the extension is not a twin, and computes the type on the final frame. The frames found have between $6$ and $23$ non-central points. For each type the program records the sequence of extensions and the point, so each result can be checked with the definitions alone.
+
+\emph{The kernel types.} In a frame of $\C$ that realises a kernel type, $\Pi=\{g_0,d_1\}$ for every admissible $\sigma_x$, by \cref{prop:three-types}(b). So every point of colour $0$ sees a point of colour $1$ and one of colour $0$, and no point of colour $1$ sees a point of colour $1$. The division into the points of colour $0$ (with $x$) and the points of colour $1$ is then a congruence (\cref{prop:congruences}(b)), with the quotient $K_2$. In a frame with at least two non-central points it is proper, so the frame is not simple.
+
+\emph{The complete types.} A complete frame (all arrows, loops included) with at least one point of each colour realises them, at a point of colour $c$; the program finds the complete frame with two points, where the point is $x$ for $c=0$. For (d) it does not matter whether the point is central. Complete frames are present for every $p$: divide the points of $\G_n$ into $m$ parts of equal size; a point has no arrow into a given part with probability $(1-p)^{n/m}$, so by a union bound the division fails to be a partition onto the complete frame with $m$ points with probability at most $nm(1-p)^{n/m}\to0$.
+
+(d) By \cref{sec:types}, $\varphi$ is equivalent in $K$ to $\bigwedge_{\tau\in T_\varphi}\neg\hat\tau$. Since $L$ and $\MLr\oplus\kappa$ are normal logics, $\varphi$ belongs to either of them iff $\neg\hat\tau$ does for every $\tau\in T_\varphi$. Exchanging the colours is the invertible substitution $p\mapsto\neg p$, so $\neg\hat\tau$ is in either logic iff the negation of the exchanged type is; we may therefore take $\tau$ to be a normal form, or not realised by a frame of $\C$.
+\begin{itemize}
+\item If no frame of $\C$ realises $\tau$, then $\neg\hat\tau\in\MLr$ (\cref{prop:types}(b)).
+\item If $\tau$ is a kernel type, then $\neg\hat\tau\in\MLr\oplus\kappa$. On a frame of $\C$, under a valuation with a point of type $\tau$, the points of colour $1$ form a kernel, as in (c), so $\kappa$ fails everywhere (\cref{prop:global-depth-three}(a)). Hence $\MLr\vdash\A\kappa\to\neg\hat\tau$, because $\MLr$ is the logic of $\C$. And $\kappa\in L$: $\kappa$ is interderivable over $\MLr$ with a substitution instance of $\chi_{K_2}$ (\cref{prop:depth-two}(b)), and $K_2$ is absent for every $p$ (\Sref{3}).
+\item If $\tau$ is a complete type, then $\neg\hat\tau\notin\Lam\supseteq L$, since a present frame refutes it.
+\item Otherwise $\neg\hat\tau\notin L$ by (b) and (c).
+\end{itemize}
+So $\neg\hat\tau\in L$ iff $\tau$ is not realised by a frame of $\C$ or is a kernel type (up to exchange), iff $\neg\hat\tau\in\MLr\oplus\kappa$; for the last equivalence use $\MLr\oplus\kappa\subseteq L$. Hence the two logics have the same formulae in $\mathrm{Fm}_{3,1}$.
+
+(e) By \cref{prop:types}(a), $\neg\hat\tau\in\MLas$ iff $p_n(\tau)\to0$, and by (d), $\neg\hat\tau\notin L$ for the types in question. The counts are those of the table of \cref{ch:the-finite-frame-property-at-depth-three}; the program of (c) confirms that none of the $5{,}825$ types of \Sref{220}, \Sref{221} and \Sref{215} is a kernel type; the types of \Sref{236} and $\upsilon_1$ of \Sref{232} are not kernel types, since their set of $1$-types of successors of successors is not $\{g_0,d_1\}$. The last sentence is (d).
+\end{proof}
+\evidence{Two AI referee checks (S225). The first checked (a), (b), (d) and (e) by hand, ran the program, and with its own code checked $200$ random normal forms (membership in $T_k$ step by step, the type, simplicity by brute force up to nine points, further extensions to nine non-central points), and on $150$ random simple frames not from $T_k$ that the step of (b) keeps the $3$-types of the old points. The second checked (a) and (b) by hand, (b) also on $16{,}856$ extensions of $60$ random simple frames, and (c) by recomputing the type on all $65{,}757$ frames, by an exact search for proper congruences on $600$ of them, by its own enumeration of \cref{prop:three-types}, and on the kernel types on all frames with two and three non-central points; it did not check the section number cited in \cite{CZ97}. The program also checks the $53$ frames it finds with seven points for simplicity by brute force. A self-contained note on this theorem was refereed by a further AI session.}
+
+\begin{remark}\label{rem:L-depth-three}
+\emph{Conjecture~4.5.} \Sref{216} showed $L\ne\MLas$ with one formula. Here, at depth $3$ with one variable, $L$ adds to $\MLr$ only the kernel formula, while $\MLas$ adds the negations of at least $11{,}076$ types, $11{,}074$ of them not kernel types (\cref{ch:the-finite-frame-property-at-depth-three}). Each of these, and each type proved never realised later, is an axiom of $\MLas$ that no set of formulae $\chi_\F$ yields. The reason is uniform: almost every $3$-type with one variable occurs in simple frames of every size, and a simple frame has no absent image except possibly itself. Such a formula $\neg\hat\tau$ is nevertheless a consequence of the $\chi_\F$ over finite frames: every frame of $\C$ that realises $\tau$ is absent, since a realisation pulls back along p-morphisms.
+
+\emph{The complete types.} They are not realised by any frame of $T_k$, since in such a frame the point $y_1$ has the central point as its only successor and so misses a colour. Nor are they realised by a simple frame with at least two non-central points: under a valuation that realises a complete type every point sees both colours, so the division by colour is a congruence (\cref{prop:congruences}(b)) with two blocks, which is proper.
+
+\emph{Every $p$.} Parts (a) to (d) are combinatorics of finite frames and modal logic, and use only that $K_2$ is absent and complete frames are present, both for every $p$. Part (e) is for $p=\frac12$ through its use of \Sref{215}, \Sref{220}, \Sref{221}, \Sref{232} and \Sref{236}. For the $8{,}192$ types of \Sref{221} and \Sref{236} its conclusion holds for every $p\in(0,1)$ by \Sref{237}, so the analogue of Conjecture~4.5 fails for every $p$.
+
+\emph{Part (a) beyond depth $3$.} Part (a) holds for all formulae. It turns the question whether $\varphi\in L$ into a question about finite frames: does every refutation of $\varphi$ carry one of finitely many definable partitions onto absent frames? \Sref{216} and part (b) use only its easy direction, through simple frames.
+
+\emph{Other numbers of variables.} The step of (b) carries over to any number of variables: let $w$ copy the $0$-type of $x$, and let $U$ meet every $0$-type present. The number of choices is then $\prod_i(2^{a_i}-1)-1$, with $a_i$ the number of non-central points of the $i$-th $0$-type, and it must exceed $2j$. This holds after enough steps, since each step adds a point of the $0$-type of $x$, but not for every starting frame. The computation in (c) is for one variable only.
+\end{remark}
+
+% Chapter 12, part B: The type t of K_5. Drafted from statements 207, 208, 210; not reviewed by a person.
+
+\section{The type \texorpdfstring{$t$}{t} of \texorpdfstring{$K_5$}{K5}}\label{sec:type-t}
+
+Recall from \Sref{206} the $3$-type
+\[
+t=\bigl(1,\{(0,\{g_0,g_1,d_1\})\}\bigr):
+\]
+a point of type $t$ has the colour $1$, has a successor, and every successor has the colour $0$ and successors of exactly the $1$-types $g_0$, $g_1$ and $d_1$. The formula $\neg\hat t$ (\cref{sec:types}) says that a point does not have the type $t$. By \Sref{206}, $t$ is realised on $K_5$, which is absent (\cref{thm:K5}), and on no anchor frame. At $p=\frac12$ a computation shows that it is realised on no frame of $\Cna$ with at most five non-central points. So $\neg\hat t$ is valid on all the small frames of $\Cna$ that are known, and it is a test case for the finite frame property (\cref{prop:types}). This section settles it. Random frames almost surely realise $t$ (\Sref{207}), so $\neg\hat t\notin\MLas$. A frame $\F_t$ with ten non-central points is present and realises $t$ (\Sref{208}), so $t\in\mathcal N_{3,1}$ and $\neg\hat t\notin\Lam$ either. Its construction gives sixteen present frames (\Sref{210}), and with them $80$ seven-point classes that the classifier had left open.
+
+Throughout the section $p=\frac12$. Logarithms are to base $2$. A set $S$ of points is \emph{independent} if no point of $S$ has an arrow to a point of $S$, loops included.
+
+\subsection{Random frames realise \texorpdfstring{$t$}{t}}
+
+For a set $S$ of points and a point $w\in S$ let $D_{S,w}$ be the event that
+\begin{itemize}
+\item[($A_S$)] $S$ is independent, and
+\item[($B_{S,w}$)] there is no point $v\notin S$ such that $w\to v$ and $v$ has no arrow into $S$.
+\end{itemize}
+Let $U$ be the set of the points outside $S$ that receive no arrow from $S$, and $T$ the set of the other points outside $S$. Let $G_{S,w}$ be the event that
+\begin{itemize}
+\item[(g1)] every point outside $S$ has an arrow into $U$, and
+\item[(g2)] every point has an arrow into $T$.
+\end{itemize}
+
+\begin{lemma}\label{lem:t-configuration}
+On $D_{S,w}\cap G_{S,w}$ the point $w$ has the type $t$ under the valuation that is true exactly on $S\cup U$.
+\end{lemma}
+
+\begin{proof}
+A point of $T$ has the colour $0$, an arrow into $T$ by (g2) and an arrow into $U$ by (g1); its type is $g_0$. A point of $S$ has the colour $1$. Its successors lie in $T$: not in $S$ by $A_S$, and not in $U$ by the definition of $U$. It has one by (g2), so its type is $d_1$. A point of $U$ has the colour $1$, an arrow into $U$ by (g1) and an arrow into $T$ by (g2); its type is $g_1$. The successors of $w$ lie in $T$, and there is one. Such a successor $v$ has the colour $0$ and arrows into $T$ (g2), into $U$ (g1) and into $S$ ($B_{S,w}$). So the $1$-types of the successors of $v$ are exactly $g_0$, $g_1$ and $d_1$, and $w$ has the type $t$.
+\end{proof}
+
+\begin{theorem}\stno{207}\label{thm:t-realised}
+Let $p=\frac12$. The probability that $\G_n$ realises $t$ tends to $1$. Consequently $P_n(\neg\hat t)\to0$, so $\neg\hat t$ belongs to none of the logics $\MLas$, $\MLd$ and $\MLas_A$ ($A$ infinite).
+\end{theorem}
+
+\begin{proof}
+\emph{Parameters.} Let $k$ be the largest integer with $n2^{-k}\ge2.6k$, and put $u=n2^{-k}$ and $\theta=u/k$. Then $\theta\ge2.6$. Since $n2^{-(k+1)}<2.6(k+1)$, we have $\theta<5.2(k+1)/k\le5.3$ for $k\ge52$. As $n\to\infty$, $k\to\infty$, $k\le\log n$ and $u\le5.3k$. Put $\beta=1-2^{-k-1}$ and $M=\binom nk2^{-k^2}$.
+
+Let $Y$ be the number of pairs $(S,w)$ with $|S|=k$ and $w\in S$ for which $D_{S,w}$ holds, and $Y^*$ the number of those for which $D_{S,w}\cap G_{S,w}$ holds. By \cref{lem:t-configuration} it suffices to show $\Pr(Y^*>0)\to1$. The conditional probability $\Pr(G_{S,w}\mid D_{S,w})$ is the same for every pair, so $\E Y^*=\E Y\cdot\Pr(G_{S,w}\mid D_{S,w})$. Since $Y^*\le Y$, the Cauchy--Schwarz inequality gives
+\[
+\Pr(Y^*>0)\ \ge\ \frac{(\E Y^*)^2}{\E[Y^{*2}]}\ \ge\ \frac{(\E Y)^2}{\E[Y^2]}\cdot\Pr(G_{S,w}\mid D_{S,w})^2 .
+\]
+So it suffices to show
+\begin{enumerate}[label=(\arabic*)]
+\item $\E[Y^2]\le(1+o(1))(\E Y)^2$, and
+\item $\Pr(G_{S,w}\mid D_{S,w})\to1$.
+\end{enumerate}
+
+\emph{The first moment.} $A_S$ concerns the $k^2$ arrows inside $S$. For $v\notin S$ the condition of $B_{S,w}$ concerns the arrow $w\to v$ and the $k$ arrows from $v$ into $S$, and it fails with probability $2^{-k-1}$. For different $v$ these are different arrows, none inside $S$. So $\Pr(D_{S,w})=2^{-k^2}\beta^{n-k}$ and $\E Y=kM\beta^{n-k}$. Now $\binom nk\ge(n-k)^k/k!$ and $k!\le e\sqrt k\,(k/e)^k$, so $M\ge(1-k/n)^k(e\theta)^k/(e\sqrt k)$; and $\beta^{n-k}\ge\exp\bigl(-(n-k)2^{-k-1}(1+2^{-k})\bigr)\ge e^{-u/2}(1-o(1))$. Hence
+\[
+\frac{\E Y}k=M\beta^{n-k}\ \ge\ (1-o(1))\,\frac{\exp\bigl(k(1+\ln\theta-\theta/2)\bigr)}{e\sqrt k}\ \ge\ (1-o(1))\,\frac{e^{0.017k}}{e\sqrt k}\ \to\infty,
+\]
+because $f(\theta)=1+\ln\theta-\theta/2$ is concave with $f(2.6)>0.65$ and $f(5.3)>0.017$.
+
+\emph{The second moment.} Let $(S,w)$ and $(S',w')$ be two pairs with $|S\cap S'|=i$. If $S$ and $S'$ are chosen independently and uniformly among the $k$-sets, then $|S\cap S'|=i$ with probability $h_i=\binom ki\binom{n-k}{k-i}/\binom nk$, and $h_i\le\binom ki(k/n)^i$, since a given $i$-set lies in $S'$ with probability at most $(k/n)^i$. So
+\[
+\frac{\E[Y^2]}{(\E Y)^2}\le\sum_{i=0}^kh_i\rho_i,
+\]
+where $\rho_i$ is the largest value of $\Pr(D_{S,w}\cap D_{S',w'})/\Pr(D_{S,w})^2$ over the pairs with $|S\cap S'|=i$. Put $i_0=k-\lceil2\log k\rceil$.
+
+\emph{A bound for every $i$.} Drop from $B_{S,w}$ and $B_{S',w'}$ the conditions for the points $v\in S\cup S'$. What is left concerns, for each of the $n-2k+i$ points $v\notin S\cup S'$, the arrows $w\to v$, $w'\to v$ and the arrows from $v$ into $S\cup S'$. These are independent of the arrows inside $S$ and inside $S'$, of which $2k^2-i^2$ must be absent. Let $\omega_i$ be the probability that $v$ violates neither condition. If $w\ne w'$, each violation has probability $2^{-k-1}$ and both together $\frac14\cdot2^{-(2k-i)}$, so $\omega_i=1-2^{-k}+2^{-2k+i-2}$. If $w=w'$, at least one violation occurs with probability $\frac12\bigl(2\cdot2^{-k}-2^{-(2k-i)}\bigr)$, so $\omega_i=1-2^{-k}+2^{-2k+i-1}$. In both cases $\omega_i\le\beta^2+2^{-2k+i-1}$, so $\omega_i/\beta^2\le1+2^{-2k+i}$ (as $\beta^2\ge\frac12$); and $\omega_i\ge\beta^2$, as $\beta^2=1-2^{-k}+2^{-2k-2}$. Hence
+\[
+\rho_i\le\frac{2^{-2k^2+i^2}\omega_i^{\,n-2k+i}}{2^{-2k^2}\beta^{2(n-k)}}\le2^{i^2}\Bigl(\frac{\omega_i}{\beta^2}\Bigr)^{n}\beta^{-2k}\le2^{i^2}\exp\bigl(u2^{-(k-i)}\bigr)(1+o(1)),
+\]
+since $n2^{-2k+i}=u2^{-(k-i)}$ and $\beta^{-2k}\le\exp(2k2^{-k})$.
+
+\emph{The range $i\le i_0$.} Here $u2^{-(k-i)}\le u/k^2\le5.3/k$, so $\rho_i\le(1+o(1))2^{i^2}$ uniformly in $i$. We have $h_0\le1$, and for $1\le i\le i_0$
+\[
+h_i2^{i^2}\le\binom ki\Bigl(\frac{k2^i}n\Bigr)^i\le\Bigl(\frac{k^22^i}n\Bigr)^i\le\Bigl(\frac{2^k}n\Bigr)^i=u^{-i},
+\]
+because $2^i\le2^k/k^2$. So $\sum_{i\le i_0}h_i\rho_i\le(1+o(1))(1+2/u)=1+o(1)$.
+
+\emph{The range $i>i_0$.} Write $i=k-m$ with $0\le m<\lceil2\log k\rceil$. Drop $B_{S',w'}$ altogether and the conditions of $B_{S,w}$ for $v\in S'$. Then $\Pr(D_{S,w}\cap D_{S',w'})\le2^{-2k^2+i^2}\beta^{n-2k+i}$, so $\rho_i\le2^{i^2}\beta^{-n}$. With $h_i\le\binom km n^m/(m!\binom nk)$ and $2^{i^2}=2^{k^2}2^{-2km+m^2}$,
+\[
+h_i\rho_i\le\frac{\beta^{-n}}M\binom km\frac{(n2^{-2k})^m2^{m^2}}{m!}\le\frac{\beta^{-n}}M\Bigl(k\cdot\frac{u^2}n\cdot2k^2\Bigr)^m,
+\]
+using $2^m\le2k^2$. The bracket is at most $57k^5/n$ and $k\le\log n$, so it tends to $0$, and
+\[
+\sum_{i>i_0}h_i\rho_i\le(1+o(1))\frac{\beta^{-n}}M=(1+o(1))\frac{k\beta^{-k}}{\E Y}\to0
+\]
+by the first moment. Together $\E[Y^2]/(\E Y)^2\le1+o(1)$, which is (1).
+
+\emph{The conditions $G$, given $D$.} Fix $(S,w)$ and condition on $D_{S,w}$. This event is the intersection of $A_S$ with one event for each $v\notin S$, about the arrows $w\to v$ and $v\to S$. So under the condition the arrows not inside $S$ are still independent between different $v$, and all arrows other than those inside $S$, those from $w$ to the outside and those from the outside into $S$ are fair coins.
+\begin{itemize}
+\item \emph{The size of $U$.} A point $v\notin S$ lies in $U$ iff no point of $S$ has an arrow to it. Then in particular $w\not\to v$, and the condition of $B_{S,w}$ for $v$ holds. So $\Pr(v\in U\mid D_{S,w})=2^{-k}/\beta\ge2^{-k}$, independently for different $v$. So $|U|$ dominates a binomial variable with mean $(n-k)2^{-k}\ge2.59k$, and $\Pr(|U|<1.2k)\le e^{-0.37k}$ by Chernoff's bound $\Pr(X\le(1-\delta)\mu)\le e^{-\delta^2\mu/2}$ with $\delta=0.536$. In the same way $|U|\le2u$, and so $|T|\ge n/2$, outside an event of probability $e^{-u/3}(1+o(1))$; the mean of $|U|$ is $(n-k)2^{-k}/\beta$.
+\item \emph{(g1).} The arrows from the points outside $S$ to the points of $U$ are not inside $S$, not from $w$ and not into $S$. So they are fair coins, also given $U$, which depends only on the arrows from $S$. Given $|U|\ge1.2k$, (g1) fails with probability at most $n2^{-1.2k}=u2^{-0.2k}\to0$.
+\item \emph{(g2).} For $v\notin S$ the arrows from $v$ into $T$ are fair coins given $T$, and $v$ has none with probability $2^{-|T|}$. A point $s\in S$ has all its arrows to the outside into $T$. For $s\ne w$ they are fair coins. For $w$, each arrow $w\to v$ is absent with probability at most $1/(2\beta)\le0.51$ under the condition, independently. So, given $|T|\ge n/2$, (g2) fails at some point outside $S$ with probability at most $n2^{-n/2}$; and it fails at some point of $S$ with probability at most $k\cdot0.51^{\,n-k}$, which needs nothing about $T$.
+\end{itemize}
+So
+\[
+\Pr(\neg G_{S,w}\mid D_{S,w})\le\Pr(|U|<1.2k)+\Pr(|T|<n/2)+u2^{-0.2k}+n2^{-n/2}+k\cdot0.51^{\,n-k}\to0,
+\]
+which is (2).
+
+\emph{The consequence.} A frame on which some point has the type $t$ under some valuation refutes $\neg\hat t$. So $P_n(\neg\hat t)\to0$, and $\neg\hat t$ is in no logic of formulae whose probability of validity tends to $1$ along an infinite set of sizes, nor in $\MLd$.
+\end{proof}
+\evidence{One AI referee check (S207), which recomputed $\Pr(D)$, $\omega_i$ in both cases, the two ranges of overlap and the conditional law given $D$; with exact $h_i$ and $\omega_i$ the bound on $\E[Y^2]/(\E Y)^2-1$ is $1.9\cdot10^{-2}$ at $n=2^{60}$ and $10^{-148}$ at $n=2^{1000}$. A script evaluates the bounds of the proof term by term for $n=2^{20}$ to $2^{1000}$ and tests \cref{lem:t-configuration} on $215$ configurations in small random frames; the referee's simulation found $Y^*>0$ in all frames with $512$ and $1{,}024$ points, and $w$ of type $t$ in each of about $6{,}000$ pairs with $D$ and $G$.}
+
+\statementfigure{207}{Left, the configuration of \cref{lem:t-configuration}: an independent set $S\ni w$ of about $\log n$ points, the set $U$ of points that $S$ does not hit, and the rest $T$; every successor of $w$ sees $S$, and the colour $1$ is put on $S\cup U$. Right, the exponent $f(\theta)=1+\ln\theta-\theta/2$ of the first moment, positive on the range $[2.6,5.3]$ of $\theta=n2^{-k}/k$.}{fig:207}
+
+\Cref{fig:207} shows the configuration and the exponent. Three remarks on the proof.
+\begin{itemize}
+\item \emph{What is proved.} \Cref{thm:t-realised} shows $\neg\hat t\notin\MLas$. By itself it does not decide the test case: $\neg\hat t$ separates $\MLas$ from $\Lam$ unless some frame of $\Cna$ realises $t$, and by \Sref{206} such a frame has at least six non-central points and is not an anchor frame. \Sref{208} gives one.
+\item \emph{Why the conditions $G$ are folded into the count.} The number of pairs with $D$ is a power of $n$, and $G$ fails for a given pair with a probability that is only a smaller power of $n$. So a union bound over the pairs with $D$ does not work for all $n$: it fails when $\theta$ is near $2.6$, and $\theta$ ranges over an interval of ratio $2$. Nor can $w$ be fixed: for a fixed $w$ the expected number of sets $S$ tends to $0$. The inequality $\Pr(Y^*>0)\ge(\E Y^*)^2/\E[Y^{*2}]$ with $Y^*\le Y$ avoids both problems.
+\item \emph{Other $p$.} The proof uses $p=\frac12$ only in the numbers. For general $p$ the first moment is of order $\exp\bigl(k(1+\ln\theta-p\theta)\bigr)$ with $u=nq^k=\theta k$, and $|U|$, whose mean is $u$, must exceed $\log_{1/q}n\approx k$ by a factor. So $\theta>1$ and $1+\ln\theta>p\theta$ must hold for all $\theta$ in an interval of ratio $1/q$. The range of $p$ for which this works has not been determined.
+\end{itemize}
+
+\subsection{A present frame that realises \texorpdfstring{$t$}{t}}
+
+In the configuration of \Sref{207} the points fall into $w$, the rest of $S$, $U$ and $T$, and further by their arrows to and from $w$ and into $S\setminus\{w\}$. These classes are the clusters of a partition onto the following frame.
+
+\begin{definition}\label{def:Ft}
+The frame $\F_t$ has the central point $x$ and the ten non-central points
+\[
+w,\quad j,\quad u_1,\ u_0,\quad x_{10},\ x_{01},\quad y_{11},\ y_{10},\ y_{01},\ y_{00}.
+\]
+All arrows among the non-central points, loops included, are present except these $19$:
+\begin{itemize}
+\item $w$ has arrows only to $x_{10}$ and $x_{01}$ (and $x$): the arrows from $w$ to $w,j,u_1,u_0,y_{11},y_{10},y_{01},y_{00}$ are absent;
+\item $j\not\to w,j,u_1,u_0$;
+\item $u_0\not\to w$, $x_{01}\not\to w$, $y_{01}\not\to w$, $y_{00}\not\to w$;
+\item $x_{10}\not\to j$, $y_{10}\not\to j$, $y_{00}\not\to j$.
+\end{itemize}
+\end{definition}
+
+So the first index of $x_{ab}$ or $y_{ab}$ says whether the point has an arrow to $w$, and the second whether it has one to $j$. The points $u_1,u_0$ have arrows to $j$, and $u_a$ has an arrow to $w$ iff $a=1$. The points $x_{ab}$ receive an arrow from $w$ and the points $y_{ab}$ do not. The point $j$ has arrows to all points $x_{ab},y_{ab}$ and to none of $w,j,u_1,u_0$. The central point $x$ plays the role of $x_{11}$.
+
+\begin{theorem}\stno{208}\label{thm:Ft-present}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item $\F_t$ is present.
+\item Hence every p-morphic image of $\F_t$ is present. Among them are five classes with six non-central points that the classifier leaves open; they are listed in \cref{tab:Ft-images}. (That these divisions are congruences with these quotients was checked by computer.)
+\item The type $t$ is realised on $\F_t$, at $w$ under the valuation true at $w,j,u_1,u_0$; and on frame $3346855919$, the first frame of \cref{tab:Ft-images}, which has six non-central points, at the block $\{w\}$ under the valuation true at the blocks $\{w\}$, $\{j\}$, $\{u_0\}$. So $t\in\mathcal N_{3,1}$, and $\neg\hat t\notin\Lam$. By \Sref{206}, six non-central points are the least number on which $t$ occurs on a frame of $\Cna$.
+\end{enumerate}
+\end{theorem}
+
+\begin{table}[htbp]\centering
+\caption{The five seven-point classes of \Sref{208}(b): the missing arrows among the non-central points $y_1,\dots,y_6$, the code, and the blocks of $\F_t$ that form $x$ and $y_1,\dots,y_6$.}\label{tab:Ft-images}
+\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+missing arrows & code & blocks: $x$; $y_1,\dots,y_6$\\
+\midrule
+15 26 35 36 46 54 55 56 63 64 65 66 & 3346855919 & $\{x,u_1,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{x_{01},y_{01}\}$, $\{y_{00}\}$, $\{u_0\}$, $\{j\}$, $\{w\}$\\
+15 26 35 36 54 55 56 63 64 65 66 & 3355244527 & $\{x,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{00}\}$, $\{u_1\}$, $\{j\}$, $\{w\}$\\
+15 26 35 45 46 55 56 63 64 65 66 & 3477010415 & $\{x,u_1,y_{11}\}$; $\{x_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{10}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$\\
+15 26 36 45 46 55 56 63 64 65 66 & 3476944879 & $\{x,u_1,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01}\}$, $\{y_{01}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$\\
+15 26 45 46 55 56 63 64 65 66 & 3477075951 & $\{x,u_1\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{11}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the proof of (a) we keep the notation of the proof of \Sref{207}: $k$ is the largest integer with $u=n2^{-k}\ge2.6k$, $\beta=1-2^{-k-1}$, the events $D_{S,w}=A_S\cap B_{S,w}$ are as there, $Y$ is the number of pairs $(S,w)$ with $D_{S,w}$, and $\E[Y^2]\le(1+o(1))(\E Y)^2$.
+
+Fix $(S,w)$ and put $J=S\setminus\{w\}$. For $v\notin S$ let $c(v),a(v),b(v),e(v)\in\{0,1\}$ say whether $w\to v$, whether $v\to w$, whether $v$ has an arrow into $J$, and whether $v$ receives an arrow from $J$. Put
+\begin{itemize}
+\item $U_a=\{v:c=0,\ e=0,\ a(v)=a\}$ for $a=0,1$, the points that receive no arrow from $S$;
+\item $X_{ab}=\{v:c=1,\ a(v)=a,\ b(v)=b\}$ for $(a,b)=(1,1),(1,0),(0,1)$;
+\item $Y_{ab}=\{v:c=0,\ e=1,\ a(v)=a,\ b(v)=b\}$ for all four $(a,b)$.
+\end{itemize}
+On $B_{S,w}$ no $v$ has $c=1$, $a=0$, $b=0$, so these nine sets divide the points outside $S$. Let $H_{S,w}$ be the event that
+\begin{itemize}
+\item[(h1)] every point outside $S$ has an arrow into each of the nine sets;
+\item[(h2)] every point of $J$ has an arrow into each of the seven sets $X_{ab}$, $Y_{ab}$;
+\item[(h3)] every point of $U_0\cup U_1$ has an arrow into $J$.
+\end{itemize}
+
+\begin{lemma}\label{lem:Ft-partition}
+Let $k\ge2$. On $D_{S,w}\cap H_{S,w}$ the clusters $\{w\}$ for $w$, $J$ for $j$, $U_a$ for $u_a$, $X_{11}$ for $x$, $X_{ab}$ for $x_{ab}$ and $Y_{ab}$ for $y_{ab}$ form an $\F_t$-partition.
+\end{lemma}
+
+\begin{proof}
+The clusters cover all points, and they are non-empty by (h1), since there is a point outside $S$.
+
+\emph{Absent arrows.} From $w$: none into $S$ ($A_S$), and none into $U_a$ or $Y_{ab}$ ($c=0$ there). From $J$: none into $S$ ($A_S$), and none into $U_a$ ($e=0$). From $U_0$, $X_{01}$, $Y_{01}$, $Y_{00}$: none to $w$ ($a=0$). From $X_{10}$, $Y_{10}$, $Y_{00}$: none into $J$ ($b=0$).
+
+\emph{Present arrows.} $w$ has an arrow to every point of $X_{11}$, $X_{10}$, $X_{01}$ ($c=1$), and these sets are non-empty. Every point of $J$ has arrows into $X_{11}$ and into the six other sets $X_{ab}$, $Y_{ab}$ (h2). Every point outside $S$ has arrows into all nine sets (h1). It has one to $w$ if its set has $a=1$, that is, for $U_1$, $X_{11}$, $X_{10}$, $Y_{11}$, $Y_{10}$. It has one into $J$ if its set has $b=1$ ($X_{11}$, $X_{01}$, $Y_{11}$, $Y_{01}$) or is $U_0$ or $U_1$ (h3). These are all the arrows of $\F_t$, with $X_{11}$ as the cluster of the central point: it has arrows into every cluster and receives one from every point.
+\end{proof}
+
+\begin{proof}[Proof of \Sref{208}]
+(a) \emph{The conditional law.} Condition on $D_{S,w}$. As in the proof of \Sref{207}, the arrows inside $S$ are absent. For each $v\notin S$ the arrow $w\to v$ and the $k$ arrows from $v$ into $S$ are uniform on the combinations other than ``$c=1$ and no arrow from $v$ into $S$'', independently for different $v$. All other arrows, from $J$ to the outside and among the points outside $S$, are independent fair coins.
+
+\emph{Sizes.} For $v\notin S$,
+\[
+\Pr(c=1,a=1,b=0)=\Pr(c=0,a,b=0)=\Pr(c=0,e=0,a)=\frac{2^{-k-1}}\beta\qquad(a=0,1):
+\]
+in the first two, the arrows $w\to v$ and $v\to w$ are fixed and $v$ has no arrow into the $k-1$ points of $J$; in the third, the two arrows at $w$ are fixed and no point of $J$ has an arrow to $v$. Let $Q_{a0}=\{v:c=0,\ a(v)=a,\ b=0\}$. So the five numbers $|X_{10}|$, $|Q_{10}|$, $|Q_{00}|$, $|U_1|$, $|U_0|$ are binomial with $n-k$ trials and mean at least $(n-k)2^{-k-1}=u/2-k2^{-k-1}\ge1.299k$ for $k\ge9$. By Chernoff's bound with $\delta=0.153$, each is at least $1.1k$ outside an event of probability $e^{-0.015k}$. The four sets $X_{11}$, $X_{01}$ and $\{v:c=0,a(v)=a,b=1\}$ ($a=0,1$) each have probability at least $\frac14-2^{-k}$ per point, so each has at least $n/5$ points outside an event of probability $e^{-c_0n}$ for a constant $c_0>0$.
+
+\emph{(h3).} A point $v\notin S$ with $c=0$, $e=0$ and $b=0$ has the two arrows at $w$ fixed and no arrow from or into $J$; for either value of $a$ this has probability at most $2^{-2k+1}/\beta$. So (h3) fails with probability at most $4n2^{-2k}=4u2^{-k}\to0$. On (h3), $Y_{a0}=Q_{a0}$ for $a=0,1$, since a point of $Q_{a0}$ with $e=0$ would lie in $U_a$ and have $b=0$. And $Y_{a1}\supseteq\{v:c=0,a(v)=a,b=1\}\setminus(U_0\cup U_1)$ has at least $n/5-2u$ points when $|U_0\cup U_1|\le2u$.
+
+\emph{(h1).} The nine sets are determined by the arrows with an end in $S$. The arrows among the points outside $S$ are fair coins, so a given point outside $S$ has no arrow into a given set of $m$ points with probability $2^{-m}$. So the probability that the sizes are as stated and (h1) fails is at most $9n2^{-1.1k}=9u2^{-0.1k}\to0$.
+
+\emph{(h2).} Let $j'\in J$. The sets $X_{ab}$ do not depend on the arrows from $J$, and $j'$ has no arrow into $X_{ab}$ with probability $2^{-|X_{ab}|}$. For $Y_{ab}$: $j'$ has no arrow into $Y_{ab}$ iff it has no arrow to a point of $\{v:c=0,a(v)=a,b(v)=b\}$, since a point of this set that receives an arrow from $j'$ has $e=1$ and lies in $Y_{ab}$. This has probability $2^{-|\{c=0,a,b\}|}$. Each $X_{ab}$ and each set $\{c=0,a,b\}$ has at least $1.1k$ points under the size conditions above, and these sets do not depend on the arrows from $J$. So the probability that the sizes are as stated and (h2) fails is at most $7k2^{-1.1k}\to0$.
+
+With the event $|U_0\cup U_1|\le2u$ from the proof of \Sref{207}, which has probability at least $1-e^{-u/3}(1+o(1))$,
+\[
+\Pr(\neg H_{S,w}\mid D_{S,w})\le5e^{-0.015k}+4e^{-c_0n}+e^{-u/3}(1+o(1))+4u2^{-k}+9u2^{-0.1k}+7k2^{-1.1k}\to0.
+\]
+
+\emph{Conclusion.} Let $Y^{**}\le Y$ be the number of pairs with $D_{S,w}\cap H_{S,w}$. As in the proof of \Sref{207},
+\[
+\Pr(Y^{**}>0)\ge\frac{(\E Y)^2}{\E[Y^2]}\,\Pr(H_{S,w}\mid D_{S,w})^2\to1,
+\]
+and by \cref{lem:Ft-partition} a frame with $Y^{**}>0$ has an $\F_t$-partition.
+
+(b) If $\G$ has an $\F_t$-partition and $\F'$ is a p-morphic image of $\F_t$, then $\G$ has an $\F'$-partition, since onto p-morphisms compose (\cref{lem:transfer}). The five divisions of \cref{tab:Ft-images} are congruences of $\F_t$, and their quotients are the five classes named (\cref{prop:congruences}).
+
+(c) On $\F_t$ with the valuation true at $w,j,u_1,u_0$: the points $x$, $x_{ab}$, $y_{ab}$ have the colour $0$ and arrows to $x$ (colour $0$) and to $u_1$ (colour $1$), so their type is $g_0$. The points $w$ and $j$ have the colour $1$ and arrows only to points of colour $0$: type $d_1$. The points $u_1,u_0$ have the colour $1$ and arrows to $u_1$ and to $x$: type $g_1$. The successors of $w$ are $x$, $x_{10}$, $x_{01}$. Each has the colour $0$ and arrows to $x$ ($g_0$), to $u_1$ ($g_1$), and to $w$ or $j$ ($d_1$), so its $2$-type is $(0,\{g_0,g_1,d_1\})$. So $w$ has the type $t$. The first frame of \cref{tab:Ft-images} is the quotient in which $u_1$ and $y_{11}$ are put into the central block and $x_{10},y_{10}$ and $x_{01},y_{01}$ are merged. With the valuation true at $\{w\}$, $\{j\}$, $\{u_0\}$ the same verification applies: $u_0$ has a loop and an arrow to the central block, so its type is $g_1$; the successors of $w$ are the central block and the blocks $\{x_{10},y_{10}\}$ and $\{x_{01},y_{01}\}$, each with arrows to the central block, to $\{u_0\}$, and to $\{w\}$ or $\{j\}$. A frame that realises $t$ refutes $\neg\hat t$, and a present frame is not absent; so $\neg\hat t\notin\Lam$.
+\end{proof}
+\evidence{One AI referee check (S208), which went through all $11\times11$ pairs of clusters of \cref{lem:Ft-partition}, recomputed the conditional probabilities and checked the independence used in (h1) and (h2); its own programs confirmed the $19$ absent arrows, the five congruences and their quotients, and that $t$ occurs on $\F_t$ only at $w$ and on no quotient with fewer than six non-central points. A script tests \cref{lem:Ft-partition} on planted configurations ($n=12{,}000$, $k=8$, and $n=26{,}000$, $k=9$). This tests the lemma, not the limit in (a): the bounds of the proof are below $1$ only for $k$ beyond about $110$. A scratch program against the classifier found no absent class among the images of $\F_t$ with at most six non-central points.}
+
+\statementfigure{208}{Left, frame $3346855919$, the image of $\F_t$ in the first row of \cref{tab:Ft-images}, with $p$ true at $w$, $j$, $u_0$; it realises $t$ at $w$. Right, the blocks of the $\F_t$-partition: $w$, $J=S\setminus\{w\}$, the sets $X_{ab}$ that $w$ sees, the sets $Y_{ab}$ that $J$ hits and $w$ does not, and the sets $U_a$ that $S$ does not hit.}{fig:208}
+
+\Cref{fig:208} shows the smallest frame and the blocks. Three remarks.
+\begin{itemize}
+\item \emph{A new way of being present.} In the anchor construction (\cref{lem:anchor-construction}) a cluster is one point, and every other point is sorted by its arrows to and from it. In the constructions with seeds (\cref{ch:presence-by-a-second-moment}) a cluster is an independent set of about $\log n$ points whose non-predecessors form the next cluster. Here both occur in one object: an independent set $S$, and a point $w$ of it that is a cluster on its own, tied to $S$ by the condition that every successor of $w$ sees $S$. The rest of $S$ is a second cluster. The known anchor and seed constructions do not apply directly. With $w$ alone as an anchor, every successor of $w$ would have to see $w$; and a cluster of $w$ with several points would have to be seen by its own successors, like a kernel. This is a remark about those constructions, not a proof that the frames cannot be shown present in another way.
+\item \emph{In the classifier.} The rule \texttt{IndependentSetFrames.imageOfFt} (status MOMENT, placed after the older rules, so that it changes only classes that would be open) holds for the frames isomorphic to $\F_t$ or to one of its quotients. These are $52$ classes with $1$ to $10$ non-central points. The $17$ with at most five non-central points were present already, by the anchor construction and, in one case, by \Sref{58}. Of the $8$ with six non-central points, $5$ were open: those of \cref{tab:Ft-images}. The rule is the first rule for no six-point class.
+\item \emph{What (c) decides.} The type $t$ was the simplest of the $3$-types of $K_5$ that no frame of $\Cna$ with at most five non-central points realises (\Sref{206}). The others are treated in \Sref{209}, \Sref{213}, \Sref{214}, \Sref{211} and \Sref{212}; none of them separates $\MLas$ from $\Lam$. But the example shows how a formula outside $\MLas$ can be valid on all the small frames of $\Cna$ and fail on a larger one.
+\end{itemize}
+
+\subsection{Sixteen frames of the same kind}
+
+The arrows inside $S$ can be prescribed in other ways, and the block left empty by the condition $B_{S,w}$ can be another one. This gives sixteen frames.
+
+\begin{definition}\label{def:Ft-variants}
+Let $z\in\{x_{00},x_{10}\}$ and $\ell,\alpha,g\in\{0,1\}$. The frame $\F(z,\ell,\alpha,g)$ has the central point $x$ and ten non-central points: $w$, $j$, $u_1$, $u_0$, the two points of $\{x_{10},x_{01},x_{00}\}$ other than $z$, and $y_{11},y_{10},y_{01},y_{00}$. Its arrows among the non-central points are these:
+\begin{itemize}
+\item $w$ has arrows to the two points $x_{ab}$, to itself iff $\ell=1$, to $j$ iff $g=1$, and to no other non-central point;
+\item $j$ has arrows to the points $x_{ab}$ and $y_{ab}$, to $w$ iff $\alpha=1$, and none to $j$, $u_1$, $u_0$;
+\item every other point has arrows to all points other than $w$ and $j$; it has an arrow to $w$ iff it is $u_1$ or its first index is $1$, and an arrow to $j$ iff it is $u_1$ or $u_0$ or its second index is $1$.
+\end{itemize}
+\end{definition}
+
+$\F(x_{00},0,0,0)$ is $\F_t$. The number of absent arrows among the non-central points is $19-\ell-\alpha-g$ for $z=x_{00}$ and $20-\ell-\alpha-g$ for $z=x_{10}$.
+
+\begin{theorem}\stno{210}\label{thm:Ft-variants}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item Each of the sixteen frames $\F(z,\ell,\alpha,g)$ is present.
+\item Hence every p-morphic image of one of them is present. By a computer enumeration of their congruences, the images are $610$ classes with $1$ to $10$ non-central points ($1$, $3$, $9$, $21$, $44$, $104$, $172$, $160$, $80$ and $16$ classes). Of the $104$ classes with six non-central points, $80$ were left open by the classifier before \Sref{208}: five for each of the sixteen frames, namely the five of \Sref{208}(b) and $75$ others, with $7$ to $12$ missing arrows ($2$, $11$, $24$, $25$, $11$ and $2$ classes).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) Fix $(z,\ell,\alpha,g)$. The proof is that of \Sref{207} and \Sref{208} with another prescription for the arrows inside $S$ and, for $z=x_{10}$, another excluded combination. The numbers $k$, $u=n2^{-k}\ge2.6k$, $\theta=u/k<5.3$, $\beta=1-2^{-k-1}$ and $M=\binom nk2^{-k^2}$ are as in the proof of \Sref{207}.
+
+\emph{The configuration.} A \emph{marked set} $\sigma$ is a set $S$ of $k$ points with a point $w\in S$ and, if $g=1$, a point $j_0\in J:=S\setminus\{w\}$. There are $m_k\binom nk$ of them, with $m_k=k$ for $g=0$ and $m_k=k(k-1)$ for $g=1$. Let $D_\sigma$ be the event that
+\begin{itemize}
+\item[($A_\sigma$)] the $k^2$ arrows inside $S$ are as prescribed: no arrow from a point of $J$ to a point of $J$; $j'\to w$ for all $j'\in J$ if $\alpha=1$, and for none if $\alpha=0$; $w\to w$ iff $\ell=1$; if $g=0$, no arrow from $w$ into $J$; if $g=1$, $w\to j_0$ and no other arrow from $w$ into $J$;
+\item[($B_\sigma$)] no point $v\notin S$ is \emph{excluded}, where $v$ is excluded if $w\to v$, $v$ has no arrow into $J$, and $v\not\to w$ (for $z=x_{00}$), respectively $v\to w$ (for $z=x_{10}$).
+\end{itemize}
+For $z=x_{00}$, $B_\sigma$ is the condition $B_{S,w}$ of \Sref{207}. In both cases ``$v$ is excluded'' prescribes the arrow $w\to v$ and the $k$ arrows from $v$ into $S$. It has probability $2^{-k-1}$, on arrows that are different for different $v$ and not inside $S$. So $\Pr(D_\sigma)=2^{-k^2}\beta^{n-k}$, as in \Sref{207}, and with $Y$ the number of marked sets with $D_\sigma$, $\E Y/m_k=M\beta^{n-k}\to\infty$.
+
+\emph{The second moment.} Let $\sigma,\sigma'$ be marked sets with $|S\cap S'|=i$. As in \Sref{207}, $\E[Y^2]/(\E Y)^2\le\sum_ih_i\rho_i$, with the same $h_i$ (every set carries the same number $m_k$ of markings) and $\rho_i$ the largest value of $\Pr(D_\sigma\cap D_{\sigma'})/\Pr(D_\sigma)^2$. Two facts are used there, and both hold here.
+\begin{itemize}
+\item \emph{Inside the sets.} $A_\sigma\cap A_{\sigma'}$ prescribes each of the $2k^2-i^2$ arrows inside $S$ or inside $S'$, possibly in two ways that contradict each other. So it has probability at most $2^{-2k^2+i^2}$, and these arrows are different from those below.
+\item \emph{Outside.} For $v\notin S\cup S'$ let $\omega_i$ be the probability that $v$ is excluded neither for $\sigma$ nor for $\sigma'$. Each exclusion has probability $2^{-k-1}$. If $w\ne w'$, both exclusions together have probability at most $2^{-2k+i-2}$. For $z=x_{00}$ it is exactly that: the arrows $w\to v$ and $w'\to v$, and no arrow from $v$ into the $2k-i$ points of $S\cup S'$. For $z=x_{10}$ they need $w\to v$, $w'\to v$, $v\to w$, $v\to w'$ and no arrow from $v$ into $J\cup J'$; this is impossible if $w\in J'$ or $w'\in J$, and otherwise has probability $2^{-4}2^{-(2k-i-2)}$. If $w=w'$, at least one exclusion occurs with probability $2^{-k}-2^{-2k+i-1}$ in both cases; for $z=x_{10}$ this is $\frac14\bigl(2\cdot2^{-(k-1)}-2^{-(2k-i-1)}\bigr)$, from $w\to v$, $v\to w$, and no arrow into $J$ or none into $J'$, where $|J\cup J'|=2k-i-1$. So $\omega_i\le\beta^2+2^{-2k+i-1}$, as in \Sref{207}.
+\end{itemize}
+The lower bound $\omega_i\ge\beta^2$ of \Sref{207} fails in the impossible case, where $\omega_i=1-2^{-k}$. It was used there only for $(\omega_i/\beta^2)^{n-2k+i}\le(\omega_i/\beta^2)^n$, and if $\omega_i<\beta^2$ the left side is at most $1$. In every case $(\omega_i/\beta^2)^{n-2k+i}\le(1+2^{-2k+i})^n$. With these facts the bound $\rho_i\le2^{i^2}\exp(u2^{-(k-i)})(1+o(1))$ for every $i$, and the bound $\rho_i\le2^{i^2}\beta^{-n}$ (drop $B_{\sigma'}$ and the conditions of $B_\sigma$ for $v\in S'$), hold as there. The two ranges $i\le i_0$ and $i>i_0$ give $\sum_{i\le i_0}h_i\rho_i\le1+o(1)$ and $\sum_{i>i_0}h_i\rho_i\le(1+o(1))\beta^{-n}/M=(1+o(1))\beta^{-k}m_k/\E Y\to0$. So $\E[Y^2]\le(1+o(1))(\E Y)^2$.
+
+\emph{The blocks.} Fix $\sigma$. Define $c(v),a(v),b(v),e(v)$, $U_a$ and $Y_{ab}$ as in \Sref{208}, and $X_{ab}=\{v:c=1,\ a(v)=a,\ b(v)=b\}$ for all four $(a,b)$. On $B_\sigma$ the set $X_{00}$ (for $z=x_{00}$), respectively $X_{10}$ (for $z=x_{10}$), is empty, and the other nine sets divide the points outside $S$. Let $H_\sigma$ be the event (h1)--(h3) of \Sref{208} for these nine sets: there the seven sets $X_{ab}$, $Y_{ab}$ are the three sets $X_{ab}$ other than the empty one and the four sets $Y_{ab}$.
+
+\emph{The partition.} We show: on $D_\sigma\cap H_\sigma$, with $k\ge2$, the clusters $\{w\}$ for $w$, $J$ for $j$, $U_a$ for $u_a$, $X_{11}$ for $x$, $X_{ab}$ for $x_{ab}$ and $Y_{ab}$ for $y_{ab}$ form an $\F(z,\ell,\alpha,g)$-partition. The proof is that of \cref{lem:Ft-partition}; the differences are the arrows inside $S$. The cluster $\{w\}$: $w$ has an arrow to itself iff $\ell=1$, an arrow into $J$ iff $g=1$ (to $j_0$), arrows to all points of the three sets $X_{ab}$, which are not empty, and none into $U_a$ or $Y_{ab}$ ($c=0$). The cluster $J$: every point of it has an arrow to $w$ if $\alpha=1$, and none has if $\alpha=0$; none has an arrow into $J$, or into $U_a$ ($e=0$); each has one into every $X_{ab}$ and $Y_{ab}$ (h2). A point outside $S$ has arrows into all nine sets (h1), an arrow to $w$ iff $a=1$, and an arrow into $J$ iff $b=1$ or it lies in $U_0\cup U_1$ (h3). For $z=x_{10}$ the set $X_{00}$ takes the place of $X_{10}$; its points have $a=0$ and $b=0$, and $x_{00}$ has no arrow to $w$ or to $j$.
+
+\emph{$\Pr(H_\sigma\mid D_\sigma)\to1$.} Given $D_\sigma$ the arrows inside $S$ are fixed. For each $v\notin S$ the arrow $w\to v$ and the $k$ arrows from $v$ into $S$ are uniform on the combinations in which $v$ is not excluded, independently for different $v$, and all other arrows are independent fair coins. This is the situation of \Sref{208} with one change for $z=x_{10}$: the five small sets are $X_{00}$, $Q_{10}$, $Q_{00}$, $U_1$, $U_0$, since $\Pr(c=1,a=0,b=0)=2^{-k-1}/\beta$, and the large ones $X_{11}$, $X_{01}$ and $\{c=0,a,b=1\}$ are as before. The estimates of the sizes and of (h1), (h2), (h3) there use only these probabilities and the independence of the arrows from $J$ to the outside and among the points outside $S$, so they hold word for word.
+
+\emph{Conclusion.} With $Y^{**}\le Y$ the number of marked sets with $D_\sigma\cap H_\sigma$, $\Pr(Y^{**}>0)\ge(\E Y)^2\Pr(H_\sigma\mid D_\sigma)^2/\E[Y^2]\to1$, and a frame with $Y^{**}>0$ has a partition.
+
+(b) Images of present frames are present (\cref{lem:transfer}). The images are the quotients by congruences (\cref{prop:congruences}); the counts come from an enumeration of the congruences by computer.
+\end{proof}
+\evidence{One AI referee check (S210), which recomputed $\Pr(D_\sigma)$ and the probabilities of two exclusions in all cases (and found that the lower bound $\omega_i\ge\beta^2$ fails in a case where it is not needed), went through the clusters of the partition for general parameters, and recounted with its own programs the $610$ classes of images and the $80$ open seven-point classes, each an image of exactly one of the sixteen frames. A script tests the partition on planted configurations ($n=12{,}000$, $k=8$), and a unit test of the classifier checks the counts of (b) and that no image with at most five non-central points is absent or oscillating.}
+
+Three remarks.
+\begin{itemize}
+\item \emph{What can be varied.} Any prescription of the $k^2$ arrows inside $S$ has probability $2^{-k^2}$, so the first and second moments do not depend on it. The prescriptions used are those for which $\{w\}$ and $J$ are clusters. A set $J$ with all arrows inside it (a loop at $j$) works in the same way, but the images with at most six non-central points of those frames were all present already. Outside $S$ exactly one of the two blocks $x_{00}$, $x_{10}$ is excluded. Each has $u/2$ points on average, and excluding one is what makes $\E Y$ large for every $n$, since $f(\theta)=1+\ln\theta-\theta/2>0$ on $[2.6,5.3]$. With both excluded the exponent is $1+\ln\theta-\theta\le0$ for every $\theta$. With none excluded, a computer search found that all the images with at most six non-central points are anchor frames, so nothing is gained.
+\item \emph{In the classifier.} The rule \texttt{IndependentSetFrames.imageOfVariant} (status MOMENT, placed after the rule of \Sref{208}, so that it changes only classes that would be open) settles $75$ seven-point classes and no class with fewer points. Of the $78$ classes of images with at most five non-central points, $62$ are anchor frames and $16$ were present by rules of status ANCHORED; of the $104$ with six non-central points, $24$ are anchor frames.
+\item \emph{Other $p$.} As for \Sref{207}, the range of $p$ has not been worked out.
+\end{itemize}
+
+% Chapter 12, part C: The critical type T_2 and convergence. Drafted from statements 209, 213, 214; not reviewed by a person.
+% Local renamings against the fixed notation of the book: the conditions A, R, L, B of S213 are (e1)-(e4); the
+% probability q of S213 is \varrho; \eta (S213) is \epsilon; \gamma_i (S213) is \zeta_i; \pi_i (S213) is \omega_i;
+% \lambda (S213) is \nu; the set W = D u D' u {r,r'} (S213) is D^+; the mean \mu (S213) is M; the small points
+% q_a, u_a of F_2 (S214) are written \mathsf q_a, \mathsf u_a (the labels of the figure); the formula \varphi_{T_2}
+% is \neg\hat T_2 (notation of prop:types); the set A = {n_k} of S209(d) is written out.
+
+\section{The critical type \texorpdfstring{$T_2$}{T2} and convergence}\label{sec:critical-type}
+
+This section is the depth-$3$ analogue of \cref{ch:no-limiting-probability}. There, the characteristic formula of a frame has no limiting probability because a first moment is of order one only when the position of $n$ lies in a narrow window. Here the same happens to a formula of modal depth $3$ in one variable that is not a characteristic formula: the formula $\neg\hat T_2$ that forbids one 3-type of the frame $K_5$.
+
+Throughout the section $p=\frac12$, logarithms are to base $2$, and a random frame $\G=\G_n$ has $n$ points. We use the 1-types $g_0,g_1,d_1$ of \cref{def:one-types} and write 2-types and 3-types as in \cref{sec:three-types}. Put
+\[
+A=(0,\{g_0,g_1,d_1\}),\qquad B=(1,\{g_0,g_1\}),\qquad T_2=(1,\{A,B\}).
+\]
+So a point has the type $T_2$ if it has the colour $1$ and its successors are of two kinds, both occurring: points of colour $0$ whose successors have exactly the 1-types $g_0,g_1,d_1$, and points of colour $1$ whose successors have exactly the 1-types $g_0,g_1$. Recall that $K_5$ is the frame with two non-central points of pattern $1$ (\cref{sec:k5-k9}): the absent arrows among the non-central points are $y_1\to y_2$, $y_2\to y_1$ and the loop at $y_2$. Under the valuation true at $y_1,y_2$ the point $y_1$ has the type $T_2$; see the proof of \cref{thm:T2-critical}(d). The formula $\neg\hat T_2$ (\cref{sec:types}) has depth $3$ and one variable, and it holds at a point iff the point does not have the type $T_2$. $K_5$ is absent (\cref{thm:K5}), so $T_2$ would lie in $\mathcal A_{3,1}$ unless a frame of $\Cna$ realises it; \cref{thm:F2} gives one, so $T_2\in\mathcal N_{3,1}$.
+
+The function
+\[
+g(\theta)=1+\ln\frac\theta2-\frac\theta2
+\]
+governs all three results. It is $-\varphi(\theta/2)$ with $\varphi(r)=r-1-\ln r$, so $g\le0$, with equality only at $\theta=2$; $g$ increases on $(0,2]$ and decreases on $[2,\infty)$. Since $g(2)=g'(2)=0$ and $g''(\theta)=-\theta^{-2}\le-\frac1{16}$ on $[1,4]$,
+\begin{equation}\label{eq:g-quadratic}
+g(\theta)\le-\frac{(\theta-2)^2}{32}\qquad(1\le\theta\le4).
+\end{equation}
+For a size $n$ and an integer $s$ we write $\theta_s=n2^{-s}/s$. As $s$ runs through the integers, $\theta_s/\theta_{s+1}=2(s+1)/s>2$: the values $\theta_s$ form a lattice of ratio a little above $2$, and whether some $\theta_s$ lies near $2$ depends on the position of $n$ (\cref{sec:tools}).
+
+\subsection{Not realised at almost all sizes}
+
+\begin{theorem}\stno{209}\label{thm:T2-critical}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Structure.)} Let a point $r$ have the type $T_2$ in a model on a frame, and let $D$ be the set of the points of type $d_1$. Then $D\ne\emptyset$, no point of $D$ has an arrow to a point of $D$, there is no arrow between $r$ and $D$ in either direction, and there is no point $v\notin D\cup\{r\}$ such that $r\to v$, $v$ has no arrow into $D$, and $v$ receives an arrow from $D$.
+\item \emph{(First moment.)} The probability that $\G_n$ realises $T_2$ is at most $\sum_{s\ge1}e_s(n)$, where
+\begin{equation}\label{eq:209-es}
+e_s(n)=\binom ns(n-s)\,2^{-s^2-2s}\Bigl(1-2^{-s-1}(1-2^{-s})\Bigr)^{n-s-1}.
+\end{equation}
+\item \emph{(Sizes.)} For $s\ge\frac12\log n$,
+\begin{equation}\label{eq:209-estimate}
+e_s(n)\le\frac e{\sqrt{2\pi}}\,\theta_s\sqrt s\;e^{\,s\,g(\theta_s)} .
+\end{equation}
+Consequently the probability of (b) tends to $0$
+\begin{itemize}
+\item along the sizes $n_k=\lceil2.8\,k\,2^k\rceil$, where it is at most $Ce^{-0.05k}$ for a constant $C$;
+\item more generally along every sequence of sizes outside the set
+\[
+W=\bigcup_k\Bigl\{n:\ \Bigl|\frac{n2^{-k}}k-2\Bigr|<8\sqrt{\frac{\ln k}k}\Bigr\},
+\]
+which has density $0$.
+\end{itemize}
+\item \emph{(The logics.)} $\neg\hat T_2\in\MLd$, and $\neg\hat T_2\in\MLas_{\{n_k:k\ge1\}}$. On the other hand $\neg\hat T_2\notin\MLr\oplus\kappa$, because $K_5$ validates $\MLr\oplus\kappa$ and refutes $\neg\hat T_2$.
+\end{enumerate}
+\end{theorem}
+
+So the density logic $\MLd$, and the logic along the sizes $n_k$, contain a formula of depth $3$ with one variable that does not follow from $\MLr$ and the kernel formula $\kappa$ of \cref{prop:depth-two}(b). Whether $\neg\hat T_2$ is in $\MLas$ depends on the sizes in $W$; \cref{thm:T2-realised} shows that it is not.
+
+\begin{proof}
+(a) A point of type $d_1$ has the colour $1$ and all its successors have the colour $0$; so no point of $D$ has an arrow to a point of $D$. The point $r$ has a successor of 2-type $A$, which has a successor of type $d_1$; so $D\ne\emptyset$. A point of 2-type $B$ has the colour $1$ and a successor of type $g_1$, which has the colour $1$; so it is not of type $d_1$. Hence $r$, which has a successor of 2-type $B$, is not in $D$. No successor of $r$ lies in $D$: it would have the colour $1$, hence the 2-type $B$, and so would not be of type $d_1$. No point of $D$ has an arrow to $r$, as $r$ has the colour $1$. Finally let $v\notin D\cup\{r\}$ be a successor of $r$ without an arrow into $D$. Its 2-type is not $A$, since it has no successor of type $d_1$; so it is $B$, and $v$ has the colour $1$. Then $v$ receives no arrow from $D$.
+
+(b) If a point $r$ has the type $T_2$ under some valuation, then by (a) the following event $E_{D,r}$ holds for the set $D$ of the points of type $d_1$, with $s=|D|\ge1$: no arrows inside $D$ ($s^2$ arrows); no arrows between $r$ and $D$ ($2s$ arrows); and for each of the $n-s-1$ points $v\notin D\cup\{r\}$, not all of: $r\to v$, no arrow from $v$ into $D$ ($s$ arrows), some arrow from $D$ to $v$ ($s$ arrows). These arrows are all different, so
+\[
+\Pr(E_{D,r})=2^{-s^2-2s}\Bigl(1-\tfrac12\cdot2^{-s}(1-2^{-s})\Bigr)^{n-s-1},
+\]
+and there are $\binom ns(n-s)$ pairs $(D,r)$ with $|D|=s$.
+
+(c) \emph{The estimate.} Let $s\ge\frac12\log n$ and $u=n2^{-s}=\theta_ss$. Then $\binom ns2^{-s^2}\le u^s/s!\le(eu/s)^s/\sqrt{2\pi s}$, and $(n-s)2^{-2s}\le u^2/n$. The last factor of $e_s$ is at most
+\[
+\exp\Bigl(-\frac u2(1-2^{-s})\Bigl(1-\frac{s+1}n\Bigr)\Bigr)\le e^{-u/2}\exp\Bigl(\frac{u^2}{2n}+(s+1)2^{-s-1}\Bigr)\le e\cdot e^{-u/2},
+\]
+as $u^2\le n$ for $s\ge\frac12\log n$. With $n=\theta_ss2^s$,
+\[
+e_s\le e\cdot\frac{(e\theta_s)^s}{\sqrt{2\pi s}}\cdot\frac{\theta_s^2s^2}{\theta_ss2^s}\,e^{-\theta_ss/2}=\frac e{\sqrt{2\pi}}\,\theta_s\sqrt s\,\exp\bigl(s(1+\ln\theta_s-\ln2-\theta_s/2)\bigr),
+\]
+which is \eqref{eq:209-estimate}.
+
+\emph{The sum.} For $s<\frac12\log n$ we have $2^{-s}>n^{-1/2}$, and $e_s\le n^{s+1}\exp(-(n-s-1)2^{-s-2})\le n^{\log n}e^{-\sqrt n/8}$ for large $n$; there are fewer than $\log n$ such $s$. Now let $s\ge\frac12\log n$; recall $\theta_s/\theta_{s+1}>2$. For the $s$ with $\theta_s\ge8$: $g(\theta_s)\le g(8)<-1.6$, and $\theta e^{sg(\theta)}$ decreases in $\theta\ge8$ for $s\ge2$; so each such term is at most $\frac e{\sqrt{2\pi}}8\sqrt se^{-1.6s}$, and their sum tends to $0$, as $s\ge\frac12\log n$. For the $s$ with $\theta_s\le\frac12$: $g(\theta_s)\le g(\frac12)<-0.63$, and their sum tends to $0$ likewise. There remain at most four values of $s$ with $\frac12<\theta_s<8$, all between $\log n-\log\log n-4$ and $\log n$; for these $e_s\le C\sqrt{\log n}\,e^{s\,g(\theta_s)}$.
+
+\emph{The sizes $n_k$.} For $n=n_k$: $\theta_k\in[2.8,2.8+2^{-k}]$, so $g(\theta_k)\le g(2.8)<-0.063$; $\theta_{k+1}=\theta_kk/(2(k+1))<1.4$ for $k\ge2$, so $g(\theta_{k+1})\le g(1.4)<-0.056$; $\theta_{k-1}\ge5.6$ and $\theta_{k+2}\le0.71$, where $g<-0.39$. So $g(\theta_s)<-0.056$ for all four values, and the sum is at most $C\sqrt ke^{-0.056(k-1)}$, which is at most $C'e^{-0.05k}$.
+
+\emph{Outside $W$.} Let $n\notin W$ be large, and let $s$ be one of the four values. If $\theta_s\notin[1,4]$, then $g(\theta_s)\le\max(g(1),g(4))<-0.19$. If $\theta_s\in[1,4]$, then $|\theta_s-2|\ge8\sqrt{\ln s/s}$ because $n\notin W$, so $s\,g(\theta_s)\le-2\ln s$ by \eqref{eq:g-quadratic}, and $e_s\le Cs^{-3/2}$. So the sum tends to $0$ as $n\to\infty$ outside $W$.
+
+\emph{$W$ has density $0$.} Put $\delta_k=8\sqrt{\ln k/k}$, decreasing for $k\ge3$. The $n$ with $|n2^{-k}/k-2|<\delta_k$ form an interval of length at most $2\delta_kk2^k+1$. Fix $K_0\ge3$ with $\delta_{K_0}\le1$ and let $N$ be large. The intervals with $k<K_0$ have a total length that does not depend on $N$. An interval with $k\ge K_0$ that meets $[1,N]$ begins at $(2-\delta_k)k2^k\ge k2^k$, so $k2^k\le N$. The numbers $k2^k$ at least double from one $k$ to the next, so the sum of these $k2^k$ is at most $2N$, and the total length of these intervals is at most $4\delta_{K_0}N+\log N$. Hence $\limsup_N|W\cap[1,N]|/N\le4\delta_{K_0}$ for every such $K_0$, that is, the density is $0$.
+
+(d) A frame validates $\neg\hat T_2$ iff it does not realise $T_2$. So $P_n(\neg\hat T_2)$ is one minus the probability of (b), and it tends to $1$ along the sizes $n_k$ and along every sequence of sizes outside $W$. Hence for every $\varepsilon>0$ the set $\{n:P_n(\neg\hat T_2)<1-\varepsilon\}$ is contained in $W$ up to finitely many sizes, and has density $0$: $\neg\hat T_2\in\MLd$ (\cref{sec:several-logics}). $K_5$ has a central point, so it validates $\MLr$. It has no kernel: the only set without arrows inside it that contains a non-central point is $\{y_2\}$, and $y_1$ has no arrow to $y_2$. So it validates $\kappa$ (\cref{prop:depth-two}(b)). Under the valuation true at $y_1,y_2$ the point $y_1$ has the colour $1$, and its successors are $x$ (colour $0$; it sees $x,y_1,y_2$, which have the 1-types $g_0,g_1,d_1$; 2-type $A$) and $y_1$ (colour $1$; it sees $x$ and $y_1$, of the 1-types $g_0,g_1$; 2-type $B$). So $y_1$ has the type $T_2$, and $K_5$ refutes $\neg\hat T_2$.
+\end{proof}
+\evidence{One AI referee check (S209), with corrections that were made (among them that the hypothesis ``every point has a successor'' in (a) is superfluous); it checked (a) by brute force on all frames with $3$, $4$ and $5$ points, the estimate of (c) with exact binomials for $n$ up to $2^{700}$, and the bound at $n_k$. A script checks (a) by brute force on all frames with $3$ and $4$ points and on random frames with $5$ to $7$ points, the bound of (b) for $n$ from $2^{20}$ to $2^{641}$, the estimate of (c) and the bound at $n_k$.}
+
+The constants in (c) ($g(8)<-1.6$, $g(2.8)<-0.063$, and so on) are values of the explicit function $g$. The theorem is asymptotic in a strong sense. The bound of (b) is above $1$ for all $n$ below about $2^{39}$, and the intervals that make up $W$ overlap for consecutive $k$ up to $k=991$, so $W$ contains every $n$ up to about $2^{1000}$; numerically, the share of $W$ in $[1,N]$ is still about $0.7$ at $N=2^{2000}$ and about $0.1$ at $N=2^{100000}$. The constant $8$ in the definition of $W$ is generous. At small sizes $T_2$ is realised in most frames: an exhaustive search over all valuations found it in $161$ of $300$ random frames with $8$ points and in $94$ of $100$ with $18$.
+
+\begin{corollary}\label{cor:T2-frames}
+Let $p=\frac12$, and let $\F\in\C$ be a finite frame that realises $T_2$. Then the probability that $\G_n$ has an $\F$-partition tends to $0$ along the sizes $n_k$ and along every sequence of sizes outside $W$. So $\F$ is not present, and it is almost absent (\cref{def:categories}).
+\end{corollary}
+
+\begin{proof}
+A partition is an onto p-morphism, and onto p-morphisms preserve types: the valuation of $\F$ pulled back to $\G_n$ gives a point of type $T_2$ there. Apply \cref{thm:T2-critical}(c).
+\end{proof}
+
+\emph{In the classifier.} Among the $9{,}095$ seven-point classes with at most $14$ missing arrows that the classifier does not call absent, exactly one realises $T_2$: the class $3341613039$, with the absent arrows
+\[
+y_1\to y_5,\ y_2\to y_6,\ y_3\to y_5,\ y_3\to y_6,\ y_4\to y_3,\ y_4\to y_5,\ y_4\to y_6,\ y_5\to y_4,\ y_5\to y_5,\ y_5\to y_6,\ y_6\to y_3,\ y_6\to y_4,\ y_6\to y_5,\ y_6\to y_6
+\]
+among its six non-central points. It was open; by \cref{cor:T2-frames} it has the status almost absent (rule \texttt{CriticalTypes.realisesT2}, placed after the other rules, so that it changes only frames that would otherwise be open). It is the only class with this label for this reason; no class with at most five non-central points is affected. No class that the classifier calls present realises $T_2$, as must be (\cref{cor:T2-frames}); nor does any class it calls oscillating. Whether this class is absent or oscillating is open; it is not an image of the frame $\F_2$ of \cref{thm:F2} (see the remarks after that theorem). These counts come from a scan of the classes with the classifier.
+
+\begin{remark}\label{rem:T2-why-critical}
+\emph{Why $T_2$ is critical.} The type $t$ of \Sref{207} needs an independent set $S$ and a point $w$ of $S$ whose successors all see $S$. For $T_2$ the special point $r$ lies outside $D$ and must have no arrows to or from $D$. Against $t$ this gains a factor of about $n/s$ (the choice of $r$) and costs $4^{-s}$, and it brings the expected number down to about $\sqrt s\,e^{s\,g(\theta_s)}$, which is large only when $n2^{-s}$ is within about $\sqrt{s\ln s}$ of $2s$. As $s$ runs through the integers $\theta_s$ jumps by factors of more than $2$, so for most $n$ no $s$ fits. This is the mechanism of the four frames of \cref{cor:oscillating-at-half}: the outcome depends on the position of $n$.
+
+\emph{The other types of $K_5$.} Up to exchanging the colours, $K_5$ has four 3-types that no frame with at most five non-central points that is not absent realises: $t$ (the point $y_2$), $T_2$ (the point $y_1$), and the types $T_3,T_4$ of the central point under two valuations. Random frames almost surely realise $t$ (\Sref{207}) and $T_3,T_4$ (\Sref{211}). There the point whose successors must all see the set can be chosen among many points; for $T_2$ it is the one point $r$. None of $T_2,T_3,T_4$ occurs on the sixteen frames of \Sref{210}; for $T_2$ it must not, since those frames are present.
+\end{remark}
+
+\subsection{Realised at the critical sizes}
+
+Put
+\[
+n^*_s=\Bigl\lceil\Bigl(2+\sqrt{\tfrac{2\ln s}s}\Bigr)\,s\,2^s\Bigr\rceil .
+\]
+These sizes lie in $W$, just to the right of $\theta_s=2$.
+
+\begin{theorem}\stno{213}\label{thm:T2-realised}
+Let $p=\frac12$. Along the sizes $n^*_s$ the probability that $\G_n$ realises $T_2$ tends to $1$; it is $1-O(s^{-1/4})$.
+\end{theorem}
+
+\begin{corollary}\label{cor:T2-no-limit}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item $P_n(\neg\hat T_2)\to0$ along the sizes $n^*_s$, and $P_n(\neg\hat T_2)\to1$ along the sizes $n_k=\lceil2.8k2^k\rceil$ and outside the set $W$ of density $0$. So $\neg\hat T_2$ has no limiting probability: the zero-one law, and convergence, fail for a formula of modal depth $3$ with one variable.
+\item $\neg\hat T_2\in\MLd\setminus\MLas$. So none of the formulae $\neg\hat t$, $\neg\hat T_2$, $\neg\hat T_3$, $\neg\hat T_4$ of the four 3-types of $K_5$ is in $\MLas$ (\Sref{207}, \Sref{211}), and exactly one of them is in $\MLd$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) A frame validates $\neg\hat T_2$ iff it does not realise $T_2$; apply \cref{thm:T2-realised} and \cref{thm:T2-critical}(c). (b) $\neg\hat T_2\in\MLd$ by \cref{thm:T2-critical}(d), and $\neg\hat T_2\notin\MLas$ by (a). The formulae $\neg\hat t$, $\neg\hat T_3$, $\neg\hat T_4$ have probability tending to $0$ (\Sref{207}, \Sref{211}), so they are not in $\MLd$.
+\end{proof}
+
+Depth $3$ is the least depth at which this can happen: a formula of depth at most $2$, in any number of variables, has the limit $1$ if it is in $\MLr$ and the limit $0$ otherwise, because a refutation on a frame of $\C$ can be copied onto an anchor frame, which is present (\cref{prop:depth-two}(a), for every $p$). Le Bars \cite{LB02} showed that the zero-one law fails for frame validity in modal logic, and the oscillating frames of \cref{ch:no-limiting-probability} give characteristic formulae without a limit; the characteristic formulae use several variables (Le Bars's formula was not examined here). In the terms of \cref{prop:types}, $\liminf_np_n(T_2)=0$ and $\limsup_np_n(T_2)=1$.
+
+The proof uses the following configuration. A \emph{pair} $\tau=(D,r)$ is a set $D$ of $s$ points and a point $r\notin D$. Let $E_\tau$ be the event:
+\begin{enumerate}[label=(e\arabic*)]
+\item\label{e:indep} no point of $D$ has an arrow to a point of $D$;
+\item\label{e:cut} there is no arrow between $r$ and $D$, in either direction;
+\item\label{e:loop} $r\to r$;
+\item\label{e:succ} there is no point $v\notin D\cup\{r\}$ such that $r\to v$ and $v$ has no arrow into $D$.
+\end{enumerate}
+Let $U$ be the set of the points outside $D$ that receive no arrow from $D$ (so $r\in U$), let $U'=\{r\}\cup(U\setminus\{v:r\to v\})$, and let $T'$ be the set of the points outside $D\cup U'$. Let $G_\tau$ be the event: (g1) every point outside $D$ has an arrow into $U'$; (g2) every point has an arrow into $T'$.
+
+\begin{lemma}\label{lem:T2-configuration}
+On $E_\tau\cap G_\tau$ the point $r$ has the type $T_2$ under the valuation true exactly on $D\cup U'$.
+\end{lemma}
+
+\begin{proof}
+The points of $T'$ have the colour $0$ and arrows into $T'$ (g2) and into $U'$ (g1): type $g_0$. The points of $U'$ have the colour $1$ and such arrows: type $g_1$ (for $r$: the loop \ref{e:loop}, and (g2)). A point of $D$ has the colour $1$; it has no arrow into $D$ \ref{e:indep} or into $U'\subseteq U$, and one into $T'$ (g2): type $d_1$. The successors of $r$ are $r$ itself and points $v\notin D\cup\{r\}$ \ref{e:cut}; such a $v$ is not in $U'$, so it is in $T'$. So the successors of $r$ have the 1-types $g_1$ (the point $r$) and $g_0$ only, and there is one of type $g_0$ by (g2): the 2-type of $r$ is $B$. A successor $v\ne r$ of $r$ has the colour $0$ and arrows into $D$ \ref{e:succ}, into $U'$ and into $T'$: 2-type $A$. So $r$ has the colour $1$ and its successors have exactly the 2-types $A$ and $B$.
+\end{proof}
+
+\statementfigure{213}{Left, the configuration of \cref{lem:T2-configuration}: a pair $(D,r)$ with a loop at $r$, no arrows between $r$ and $D$, and every successor of $r$ seeing $D$; the valuation is true on $D\cup U'$. Right, the function $g$ near its maximum $0$ at $\theta=2$: the sizes $n^*_s$ lie just to the right of $\theta=2$, where the expected number of pairs is still of order $s^{1/4}$.}{fig:213}
+
+\begin{proof}[Proof of \cref{thm:T2-realised}]
+Let $n=n^*_s$, $u=n2^{-s}$, $\theta=u/s$ and $\delta=\sqrt{2\ln s/s}$; so $2+\delta\le\theta\le2+\delta+2^{-s}$. Put $\beta=1-2^{-s-1}$. Let $Y$ be the number of pairs with $E_\tau$, and $Y^*\le Y$ the number of those with $E_\tau\cap G_\tau$. By \cref{lem:T2-configuration} it suffices to show $\Pr(Y^*>0)\to1$. By symmetry $\E Y^*=\E Y\cdot\Pr(G_\tau\mid E_\tau)$, and $\E Y^{*2}\le\E Y^2$; so the Cauchy--Schwarz inequality gives, as in the proof of \Sref{207},
+\begin{equation}\label{eq:213-cs}
+\Pr(Y^*>0)\ge\frac{(\E Y^*)^2}{\E Y^{*2}}\ge\frac{(\E Y)^2}{\E Y^2}\,\Pr(G_\tau\mid E_\tau)^2 .
+\end{equation}
+
+\emph{The first moment.} The conditions \ref{e:indep}, \ref{e:cut}, \ref{e:loop} concern $s^2+2s+1$ arrows, and \ref{e:succ}, for each of the $n-s-1$ points $v\notin D\cup\{r\}$, the arrow $r\to v$ and the $s$ arrows from $v$ into $D$; all are different. So $\Pr(E_\tau)=2^{-s^2-2s-1}\beta^{n-s-1}$ and
+\[
+\E Y=\binom ns(n-s)2^{-s^2-2s-1}\beta^{n-s-1}\ge(1-o(1))\,\frac{(e\theta)^s}{\sqrt{2\pi s}}\cdot\frac{u^2}{2n}\cdot e^{-u/2}=(1-o(1))\,\frac{\theta\sqrt s}{2\sqrt{2\pi}}\,e^{s\,g(\theta)},
+\]
+using $\binom ns\ge(1-s^2/n)n^s/s!$, Stirling's formula, $\beta^n\ge(1-o(1))e^{-u/2}$ and $n=\theta s2^s$. As $\ln(1+x)\ge x-x^2/2$, $g(2+\delta)\ge-\delta^2/8$; with $\theta\le2+\delta+2^{-s}$ this gives $s\,g(\theta)\ge-\frac14\ln s-o(1)$, and since $\theta\ge2$,
+\begin{equation}\label{eq:213-first}
+\E Y\ge(1-o(1))\,\frac{s^{1/4}}{\sqrt{2\pi}}\to\infty .
+\end{equation}
+
+\emph{The second moment.} Let $\tau=(D,r)$ and $\tau'=(D',r')$ be pairs with $|D\cap D'|=i$. If $r\in D'$, then \ref{e:loop} for $\tau$ contradicts \ref{e:indep} for $\tau'$; so $\Pr(E_\tau\cap E_{\tau'})=0$ unless $r\notin D'$ and $r'\notin D$. Assume this, and put $D^+=D\cup D'\cup\{r,r'\}$.
+
+\emph{A bound for every $i$.} The arrows prescribed by \ref{e:indep}, \ref{e:cut}, \ref{e:loop} for $\tau$ and $\tau'$ have both ends in $D^+$. Their number is $2s^2-i^2+4s+2$ if $r\ne r'$, and $2s^2-i^2+4s-2i+1$ if $r=r'$. The conditions \ref{e:succ} for $\tau$ and $\tau'$ at a point $v\notin D^+$ concern other arrows. Such a $v$ violates neither with probability $\zeta_i=1-2^{-s}+2^{-2s+i-2}$ if $r\ne r'$ (each violation has probability $2^{-s-1}$, both together $\frac14\cdot2^{-(2s-i)}$), and $\zeta_i=1-2^{-s}+2^{-2s+i-1}$ if $r=r'$. As $\beta^2=1-2^{-s}+2^{-2s-2}\ge\frac12$, in both cases $\beta^2\le\zeta_i\le\beta^2(1+2^{-2s+i})$. Hence
+\[
+\frac{\Pr(E_\tau\cap E_{\tau'})}{\Pr(E_\tau)^2}\le\nu\,2^{i^2}\exp\bigl(u2^{-(s-i)}\bigr)\beta^{-4s-4},\qquad\nu=1\ (r\ne r'),\quad\nu=2^{2i+1}\ (r=r').
+\]
+
+\emph{The range $i\le i_0:=s-\lceil2\log s\rceil$.} Then $u2^{-(s-i)}\le u/s^2$. Given $D$ and $D'$, a uniform $r'$ equals $r$ with probability at most $1/(n-s)$. Let $\omega_i$ be the probability that two independent uniform $s$-sets meet in $i$ points. Then $\omega_0\le1$ and $\omega_i2^{i^2}\le u^{-i}$ for $1\le i\le i_0$, as in the proof of \Sref{207} (this uses only $2^i\le2^s/s^2$). So
+\[
+\sum_{i\le i_0}\omega_i2^{i^2}\,\E\nu\le1+\frac2u+\sum_{i\ge0}\Bigl(\frac4u\Bigr)^i\frac2{n-s}=1+O\Bigl(\frac1s\Bigr),
+\]
+and the factor $\exp(u/s^2)\beta^{-4s-4}$ is $1+O(1/s)$ as well.
+
+\emph{The range $i>i_0$.} Write $i=s-l$ with $0\le l<\lceil2\log s\rceil$. Fix $\tau$ and let $\Sigma=\sum_{\tau'}\Pr(E_\tau\cap E_{\tau'})/\Pr(E_\tau)$ over the $\tau'$ with $|D\cap D'|>i_0$; these pairs contribute $\Sigma/\E Y$ to $\E Y^2/(\E Y)^2$. Drop the conditions \ref{e:succ} for $\tau'$, and those for $\tau$ at the points $v\in D'\cup\{r'\}$. Then $\Pr(E_\tau\cap E_{\tau'})/\Pr(E_\tau)\le\beta^{-s-1}2^{-N}$, where $N$ is the number of the arrows prescribed by \ref{e:indep}, \ref{e:cut}, \ref{e:loop} for $\tau'$ and not for $\tau$: $N=2sl-l^2+2l$ if $r'=r$, and $N=2sl-l^2+2s+1$ if $r'\ne r$. There are at most $(sn)^l/l!$ sets $D'$ for a given $l$, and $(sn)^l2^{-2sl+l^2}\le b^l$ with $b=2s^3u^2/n\to0$ (as $2^l\le2s^2$). So
+\[
+\Sigma\le\beta^{-s-1}\Bigl(\sum_{l\ge0}b^l2^{-2l}+n2^{-2s-1}\sum_{l\ge0}b^l\Bigr)=1+o(1),
+\]
+the term $1$ coming from $\tau'=\tau$. Hence, by \eqref{eq:213-first},
+\[
+\frac{\E Y^2}{(\E Y)^2}\le1+O\Bigl(\frac1s\Bigr)+\frac{1+o(1)}{\E Y}=1+O(s^{-1/4}).
+\]
+
+\emph{The conditions $G_\tau$, given $E_\tau$.} Condition on $E_\tau$. For each $v\notin D\cup\{r\}$ the arrow $r\to v$ and the $s$ arrows from $v$ into $D$ are uniform on the $2^{s+1}-1$ combinations other than ``$r\to v$ and no arrow into $D$'', independently for different $v$; all other arrows that are not fixed are independent fair coins.
+\begin{itemize}
+\item \emph{The size of $U'$.} A point $v\notin D\cup\{r\}$ is in $U'$ iff no point of $D$ has an arrow to it and $r\not\to v$. This has probability $\varrho=2^{-s}\cdot2^s/(2^{s+1}-1)$, independently for different $v$. So $|U'|-1$ is binomial with mean $M=(n-s-1)\varrho$, and $s+\frac12\delta s-1\le M\le s(1+\delta)$ for large $s$; note $\frac12\delta s=\sqrt{s\ln s/2}$. By Chernoff's bound $\Pr(X\le M-x)\le e^{-x^2/(2M)}$ with $x=\frac12\delta s-2\log s-1$. Here $x^2=\frac12s\ln s\,(1-\epsilon)^2$ with $\epsilon=O(\log s/\sqrt{s\ln s})$, so $x^2/(2M)\ge\frac14\ln s\,(1-\epsilon)^2/(1+\delta)=\frac14\ln s-o(1)$. Hence $|U'|\ge s+2\log s$ outside an event of probability $(1+o(1))s^{-1/4}$.
+\item \emph{(g1).} The point $r\in U'$ has its loop. For $v\notin D$, $v\ne r$, the arrows from $v$ to the points of $U'$ are fair coins given $U'$, which depends only on the arrows from $D$ and from $r$. So (g1) fails with probability at most $n2^{-s-2\log s}=u/s^2$ when $|U'|\ge s+2\log s$.
+\item \emph{(g2).} Let $T$ be the set of the points outside $D\cup\{r\}$ that receive an arrow from $D$; then $T\subseteq T'$, and $T$ depends only on the arrows from $D$. The set $U$ has at most $2u$ points outside an event of probability $(1+o(1))e^{-u/3}$; then $|T|\ge n-s-2u$ and $|T'|\ge n/2$. A point $v\notin D$, $v\ne r$, has no arrow into $T'$ with probability $2^{-|T'|}$ given $T'$. Each arrow $r\to v$ with $v\in T$ is absent with probability $2^s/(2^{s+1}-1)=1/(2\beta)\le0.51$, independently. A point of $D$ has all its arrows to points outside $D\cup\{r\}$ into $T\subseteq T'$, and these are fair coins. So (g2) fails with probability at most $n2^{-n/2}+0.51^{\,n-s-2u}+s2^{-(n-s-1)}$ when $|U|\le2u$.
+\end{itemize}
+So $\Pr(\neg G_\tau\mid E_\tau)=O(s^{-1/4})$, and by \eqref{eq:213-cs}
+\[
+\Pr(Y^*>0)\ge\frac{(1-O(s^{-1/4}))^2}{1+O(s^{-1/4})}=1-O(s^{-1/4}).\qedhere
+\]
+\end{proof}
+\evidence{One AI referee check (S213), which re-derived every step, in particular the count of the correlated pairs (the exchange of $r$ with a point of $D$ has probability exactly $0$ because of the loop), recomputed $\E Y$ with the exact sizes ($1.1988$, $1.6119$, $2.5341$, $4.2093$, $7.2524$ for $s=20,10^2,10^3,10^4,10^5$) and checked \cref{lem:T2-configuration} on $720$ pairs in frames with $8$ to $30$ points. A script checks \cref{lem:T2-configuration} on all pairs with $E_\tau$ and $G_\tau$ in random frames with $9$, $11$ and $14$ points, and evaluates the bounds of the proof for $s$ from $20$ to $10^6$.}
+
+\begin{remark}\label{rem:T2-shift}
+\emph{Why the shift $\sqrt{2\ln s/s}$.} At $\theta=2$ exactly the expected number of pairs is about $\sqrt s/\sqrt{2\pi}$, the largest possible. But then $U'$ has about $s$ points on average, and the $n/2$ successors of $r$ must all have an arrow into it, which needs $|U'|\ge s+\log s$; heuristically this holds with probability about $\frac12$. A little above $2$ the set $U'$ is larger by $\frac12\delta s$, many standard deviations if $\delta\sqrt s\to\infty$, while the expected number of pairs falls to about $s^{1/2}e^{-\delta^2s/8}$. With $\delta^2s=2\ln s$ both errors are about $s^{-1/4}$. The convergence is very slow: evaluated numerically, the bounds of the proof give a probability of at least $0.18$ at $s=10^3$, $0.55$ at $s=10^4$, $0.76$ at $s=10^5$ and $0.86$ at $s=10^6$, that is, at sizes near $2^{10000}$ and beyond. Nothing can be simulated at such sizes.
+
+\emph{The second moment is easy here}, unlike the first: two pairs with the same $r$ and nearly the same set, or with the same set and another point, are rare, and exchanging $r$ with a point of $D$ is impossible because of the loop. The difficulty of $T_2$ is that the expected number is at most about $\sqrt s$, and that only in the window.
+
+\emph{The windows.} $P_n(\neg\hat T_2)$ is close to $1$ for most $n$ and falls to $0$ near $n=2s2^s$, once for each $s$. The widths of these windows are not determined: \cref{thm:T2-critical} gives probability tending to $1$ outside $|\theta_s-2|<8\sqrt{\ln s/s}$, and \cref{thm:T2-realised} probability tending to $0$ at one size of each window. This is the gap of \cref{ch:no-limiting-probability} (after \cref{cor:oscillating-at-half}) again.
+\end{remark}
+
+\subsection{An oscillating frame that realises \texorpdfstring{$T_2$}{T2}}
+
+By \cref{cor:T2-frames} no frame that realises $T_2$ is present. A frame read off from the configuration of \cref{thm:T2-realised} is not absent either.
+
+\emph{The frame $\F_2$.} Its points are $w$, $j$, four \emph{small} points $\mathsf q_1,\mathsf q_0,\mathsf u_1,\mathsf u_0$, and ten \emph{big} points $z_a^m$, where $a\in\{1,0\}$ and $m$ is either $\emptyset$ or one of the four small points. The arrows are:
+\begin{itemize}
+\item $w\to w$ and $w\to$ all big points; no others from $w$;
+\item $j\to\mathsf q_1,\mathsf q_0$ and $j\to$ all big points; no others from $j$;
+\item $\mathsf q_a\to w$ iff $a=1$; $\mathsf q_a\to$ all small and all big points; $\mathsf q_a\not\to j$;
+\item $\mathsf u_a$: the same as $\mathsf q_a$, and also $\mathsf u_a\to j$;
+\item $z_a^m\to w$ iff $a=1$; $z_a^m\to j$; $z_a^m\to$ all small points except $m$; $z_a^m\to$ all big points.
+\end{itemize}
+The central point is $z_1^\emptyset$. So $\F_2$ has $15$ non-central points, and $26$ absent arrows among them: $w\to j$, $w\to\mathsf q_1,\mathsf q_0,\mathsf u_1,\mathsf u_0$; $j\to w$, $j\to j$, $j\to\mathsf u_1,\mathsf u_0$; $\mathsf q_1\to j$, $\mathsf q_0\to w$, $\mathsf q_0\to j$, $\mathsf u_0\to w$; $z_a^m\to m$ for the eight big points with $m\ne\emptyset$; and $z_0^m\to w$ for the five points $z_0^m$.
+
+\begin{theorem}\stno{214}\label{thm:F2}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item The point $w$ of $\F_2$ has the type $T_2$ under the valuation true at $w,j,\mathsf u_1,\mathsf u_0$.
+\item Along the sizes $n^*_s$ the probability that $\G_n$ has an $\F_2$-partition tends to $1$; it is $1-O(s^{-1/4})$.
+\item Along the sizes $n_k=\lceil2.8k2^k\rceil$, and along every sequence of sizes outside the set $W$ of \cref{thm:T2-critical}, which has density $0$, that probability tends to $0$.
+\end{enumerate}
+So $\F_2$ is neither absent nor present: the probability of a partition has the lower limit $0$ and the upper limit $1$, and $\F_2$ is oscillating.
+\begin{enumerate}[label=(\alph*),resume]
+\item Hence $\neg\hat T_2\notin\Lam$, in agreement with $\neg\hat T_2\notin\MLas$ (\cref{cor:T2-no-limit}). With \Sref{208} and \Sref{212}: each of the four 3-types $t,T_2,T_3,T_4$ of $K_5$ is realised on a finite frame that is not absent, and each of the four formulae $\neg\hat t,\neg\hat T_2,\neg\hat T_3,\neg\hat T_4$ is outside both $\MLas$ and $\Lam$.
+\end{enumerate}
+\end{theorem}
+
+\statementfigure{214}{Left, a schematic of the frame $\F_2$: $w$ with a loop, $j$, the small points $\mathsf q_1,\mathsf q_0$ (seen by $j$) and $\mathsf u_1,\mathsf u_0$ (not seen by $j$, with arrows to $j$), and the ten big points $z_a^m$, each missing at most one small point; the valuation true at $w,j,\mathsf u_1,\mathsf u_0$ gives $w$ the type $T_2$. Right, the two kinds of sizes: along $n^*_s$ the pairs of \cref{thm:T2-realised} give an $\F_2$-partition, and elsewhere a partition would pull back $T_2$, which \cref{thm:T2-critical} excludes.}{fig:214}
+
+\begin{proof}[Proof of (a)]
+Under the valuation, the big points and $\mathsf q_1,\mathsf q_0$ have the colour $0$ and arrows to the central point and to some $\mathsf u_a$ (a big point misses at most one small point): type $g_0$. The points $\mathsf u_1,\mathsf u_0$ have the colour $1$ and arrows to $\mathsf u_1$ and to the central point: type $g_1$. So has $w$ (its loop, and the big points). The point $j$ has the colour $1$ and arrows only to $\mathsf q_1,\mathsf q_0$ and to big points, all of colour $0$: type $d_1$. The successors of $w$ are $w$ itself, whose successors have the 1-types $g_1$ ($w$) and $g_0$ only, so that its 2-type is $B$; and the ten big points, each with the colour $0$ and arrows to $j$ ($d_1$), to some $\mathsf u_a$ ($g_1$) and to the central point ($g_0$), and to no point of another 1-type: 2-type $A$. So $w$ has the type $(1,\{A,B\})=T_2$.
+\end{proof}
+
+For (b) we use the notation of \cref{thm:T2-realised} and its proof: $n=n^*_s$, $u,\theta,\delta,\beta$, the pairs $\tau=(D,r)$, the events $E_\tau$ and the number $Y$ of pairs with $E_\tau$, for which $\E Y\to\infty$ and $\E Y^2/(\E Y)^2\le1+O(s^{-1/4})$.
+
+\emph{The blocks.} Fix $\tau=(D,r)$. For $v\notin D\cup\{r\}$ let $c(v),a(v),b(v),e(v)\in\{0,1\}$ say whether $r\to v$; whether $v\to r$; whether $v$ has an arrow into $D$; whether $v$ receives an arrow from $D$. Put
+\begin{itemize}
+\item $Q_a=\{v:c(v)=0,\ b(v)=0,\ a(v)=a\}$;
+\item $U_a=\{v:c(v)=0,\ e(v)=0,\ b(v)=1,\ a(v)=a\}$;
+\item for the other points $v\notin D\cup\{r\}$ let $m(v)$ be the set of those of the four sets $Q_1,Q_0,U_1,U_0$ into which $v$ has no arrow, and let $Z_a^m=\{v:a(v)=a,\ m(v)=\{m\}\}$, respectively $Z_a^\emptyset=\{v:a(v)=a,\ m(v)=\emptyset\}$.
+\end{itemize}
+On $E_\tau$ no point has $c=1$ and $b=0$ \ref{e:succ}; so the points outside the four small sets have $b=1$. Let $V_\tau$ be the event:
+\begin{enumerate}[label=(v\arabic*)]
+\item every point outside $D\cup\{r\}$ that is in none of the four small sets has $|m(v)|\le1$, and the points of the four small sets have an arrow into each of them;
+\item every point has an arrow into each of the ten sets $Z_a^m$;
+\item every point of $D$ has an arrow into $Q_1$ and into $Q_0$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:F2-partition}
+On $E_\tau\cap V_\tau$ the clusters $\{r\}$, $D$, $Q_a$, $U_a$, $Z_a^m$ for the points $w,j,\mathsf q_a,\mathsf u_a,z_a^m$ form an $\F_2$-partition.
+\end{lemma}
+
+\begin{proof}
+The sets cover all points by (v1). They are non-empty: the big ones by (v2), and the small ones because a point of $Z_1^\emptyset$ has an arrow into each of them. We check the arrows cluster by cluster (\cref{lem:set-equations}). \emph{$\{r\}$:} its loop \ref{e:loop}; arrows into the ten big sets (v2); none into $D$ \ref{e:cut}; none into the small sets ($c=0$ there). \emph{$D$:} no arrow into $D$ \ref{e:indep}, none to $r$ \ref{e:cut}, none into $U_a$ ($e=0$); arrows into $Q_1,Q_0$ (v3) and into the big sets (v2). \emph{$Q_a$:} an arrow to $r$ iff $a=1$; none into $D$ ($b=0$); arrows into all small sets (v1) and all big sets (v2). \emph{$U_a$:} the same, and an arrow into $D$ ($b=1$). \emph{$Z_a^m$:} an arrow to $r$ iff $a=1$; into $D$ ($b=1$); into every small set except $m$; into all big sets (v2). These are the arrows of $\F_2$ and no others. The cluster $Z_1^\emptyset$ has arrows into every cluster and receives one from every point (v2), as the central point must.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+We show $\Pr(V_\tau\mid E_\tau)\to1$. Condition on $E_\tau$; the conditional law is described in the proof of \cref{thm:T2-realised}.
+\begin{itemize}
+\item \emph{The small sets.} For $v\notin D\cup\{r\}$: $\Pr(v\in Q_a)=\frac12\cdot\frac1{2^{s+1}-1}$ and $\Pr(v\in U_a)=\frac12\cdot2^{-s}\cdot\frac{2^s-1}{2^{s+1}-1}$, independently for different $v$. So the number of points in the union of two of the four sets is binomial with a mean $M_2=(1-O(s2^{-s}))\,u/2\ge s+\frac12\delta s-1$, the mean of $|U'|-1$ in the proof of \cref{thm:T2-realised} up to a factor $1-O(s2^{-s})$. As there, it is at least $s+2\log s$ outside an event of probability $(1+o(1))s^{-1/4}$. Each single set has a binomial number of points with mean $(1+o(1))u/4=(1+o(1))s/2$, which lies between $0.4s$ and $0.6s$ outside an event of probability $2e^{-0.006s}$ (Chernoff's bound with relative deviation $0.19$, for $s$ so large that $\delta\le0.016$). Call these events, for the six pairs and the four single sets, \emph{the sizes}. They hold outside an event of probability $O(s^{-1/4})$.
+\item \emph{(v1).} The four small sets are determined by the arrows with an end in $D\cup\{r\}$; the arrows among the points outside $D\cup\{r\}$ are fair coins independent of these. Given the sizes, a point has no arrow into two given small sets with probability at most $2^{-s-2\log s}$, so some point has $|m(v)|\ge2$ with probability at most $6n2^{-s}/s^2=6u/s^2$. For the at most $2.4s$ points of the small sets the second half of (v1) fails with probability at most $4\cdot2.4s\cdot2^{-0.4s}$.
+\item \emph{(v2).} Given the small sets and the sizes, a point $v$ outside them has $m(v)=\{m\}$ with probability at least $\frac12\cdot2^{-0.6s}$ and $m(v)=\emptyset$ with probability at least $\frac12$, independently of $a(v)$, a fair coin, and of $c(v)$, which is $1$ with probability $1/(2-2^{-s})\ge\frac12$ for these points; and independently for different $v$. So each of the ten big sets has at least $N:=n2^{-0.6s}/20\ge2^{0.4s}$ points with $c=1$, outside an event of probability $10e^{-N/40}$ (Chernoff). The arrows from a point outside $D\cup\{r\}$ to the points of a big set are fair coins given all the sets (such an arrow enters the definition of the sets only if its head is in a small set), so the point misses a given big set with probability at most $2^{-N}$. A point of $D$: its arrows to the points $v$ with $c(v)=1$ are fair coins given the sets and the values $c(v)$ (for these points $e(v)$ does not enter the definitions); again at most $2^{-N}$. The point $r$ has arrows to all points with $c=1$. So (v2) fails with probability at most $10e^{-N/40}+10n2^{-N}$.
+\item \emph{(v3).} $Q_1$ and $Q_0$ do not depend on the arrows from $D$, and have at least $0.4s$ points given the sizes: (v3) fails with probability at most $2s2^{-0.4s}$.
+\end{itemize}
+So $\Pr(\neg V_\tau\mid E_\tau)=O(s^{-1/4})$. Let $Y^{**}\le Y$ be the number of pairs with $E_\tau\cap V_\tau$. As in \eqref{eq:213-cs}, $\Pr(Y^{**}>0)\ge(\E Y)^2\Pr(V_\tau\mid E_\tau)^2/\E Y^2=1-O(s^{-1/4})$, and by \cref{lem:F2-partition} a frame with $Y^{**}>0$ has an $\F_2$-partition.
+\end{proof}
+
+\begin{proof}[Proof of (c) and (d)]
+(c) By (a) and \cref{cor:T2-frames}. (d) $\F_2$ has a central point and is not absent by (b), so it is a frame of $\Cna$ and validates $\Lam$; and $\neg\hat T_2$ fails at $w$ by (a). For $t$, $T_3$, $T_4$ see \Sref{208} and \Sref{212}; that the four formulae are outside $\MLas$ is \Sref{207}, \Sref{211} and \cref{cor:T2-no-limit}.
+\end{proof}
+\evidence{One AI referee check (S214), with corrections to the remarks only. The referee rebuilt the frame and the types ($T_2$ under exactly one of the $2^{16}$ valuations, at $w$), went through all pairs of kinds of clusters, computed the means of the six pairs of small sets with the exact $n^*_s$, and tested \cref{lem:F2-partition} on $32{,}000$ perturbed planted graphs. A script checks the frame (16 points, 26 absent arrows, the central point), part (a) over all $2^{16}$ valuations, and \cref{lem:F2-partition} on random graphs with a planted partition.}
+
+\begin{remark}\label{rem:F2}
+\emph{An oscillating frame found through a type.} $\F_2$ oscillates in the same way as the four frames of \cref{cor:oscillating-at-half}: the expected number of configurations is of order $\sqrt s$ when $n2^{-s}/s$ is within about $\sqrt{\ln s/s}$ of $2$ for an integer $s$, and tends to $0$ otherwise, with the same critical value $2$. What is new is that it was found through a 3-type and not by the classifier, and that it has $15$ non-central points.
+
+\emph{Small blocks.} As for the frame of \Sref{212}, the smallest blocks (about $u/4\approx s/2$ points) are too small to be seen by every point, so the frame has the points $z_a^m$. Here the sizes are critical in a second way: two small blocks together have about $s+\frac12\delta s$ points and must have more than $\log n\approx s+\log s$, so that no point misses both. The shift $\delta$ of \cref{thm:T2-realised} pays for both. The rate is slower than that of \cref{thm:T2-realised}: evaluated numerically, the bounds of the proof give a probability of at least $0.27$ at $s=10^5$, $0.57$ at $s=10^6$ and $0.86$ at $s=10^8$.
+
+\emph{The relation to \Sref{210}.} With $w=r$, $S=D\cup\{r\}$ and $k=s+1$, the event $E_\tau$ is an event of the kind used in \Sref{210} with both blocks excluded. The frame differs from the one that the recipe of \Sref{210} would give: the points seen by $w$ and the other points that see $D$ are not kept apart; the big blocks are split by the small block they miss; and the points with $c=e=b=0$ go to $Q_a$. $\F_2$ does not map onto that ten-point frame (a computation).
+
+\emph{No smaller frame from this one.} Under exactly one of the $2^{16}$ valuations of $\F_2$ some point has the type $T_2$, namely $w$ under the valuation of (a). The coarsest congruence of $\F_2$ whose blocks respect that valuation is trivial (partition refinement from the two colour classes separates all sixteen points; a computation). So no proper p-morphic image of $\F_2$ realises $T_2$. In particular the seven-point class $3341613039$ that realises $T_2$ is not an image of $\F_2$, and whether it is absent or oscillating stays open.
+\end{remark}
+
+% Chapter 12, part D: The types of the central point of K_5. Drafted from statements 211, 212; not reviewed by a person.
+% Local notation (renamed from the statement files to avoid symbols with a fixed meaning in the book):
+% the overlap probability pi_i of S207/S211 is \varpi_i; the factor lambda of S211 is \nu; gamma_i is \xi_i;
+% the count c = [r=r']+[r in S']+[r' in S] is j; the formulae phi_{T_3}, phi_{T_4} are \neg\widehat{T_3}, \neg\widehat{T_4};
+% the index beta in {11,10,01} of the big points of F_x (S212) is \varepsilon, since beta = 1-2^{-k-1} is the constant of S207/S211.
+
+\section{The types of the central point of \texorpdfstring{$K_5$}{K5}}\label{sec:central-types}
+
+The frame $K_5$ (\cref{sec:k5-k9}) has a central point $x$ and two non-central points $y_1,y_2$; the only arrow among $y_1,y_2$ is the loop at $y_1$. We use the $1$-types $g_0,g_1,d_1,e_0$ of \cref{def:one-types} and the notation of \cref{sec:three-types} for $2$-types and $3$-types: a $2$-type is a colour together with the set of the $1$-types of the successors, a $3$-type a colour together with the set of the $2$-types of the successors. Put
+\[
+A=(0,\{g_0,g_1,d_1\}),\quad B=(1,\{g_0,g_1\}),\quad C=(1,\{g_0\}),\qquad T_3=(0,\{A,B,C\}),
+\]
+\[
+A'=(0,\{g_0,g_1,e_0\}),\quad C'=(0,\{g_0\}),\qquad T_4=(0,\{A',B,C'\}).
+\]
+$T_3$ is the $3$-type of the central point $x$ of $K_5$ under the valuation true at $y_1,y_2$. Indeed, $x$ has the colour $0$ and sees every point, so it has the $1$-type $g_0$; $y_1$ has the colour $1$ and sees $x$ and itself, so it has the $1$-type $g_1$; $y_2$ has the colour $1$ and sees only $x$, so it has the $1$-type $d_1$. The $2$-types of $x,y_1,y_2$ are then $A$, $B$ and $C$. Under the valuation true at $y_1$ only, $y_2$ has the $1$-type $e_0$, and the $2$-types of $x,y_1,y_2$ are $A'$, $B$, $C'$; so $T_4$ is the $3$-type of $x$ under that valuation. We write $\neg\widehat{T_3}$ and $\neg\widehat{T_4}$ for the formulae of depth $3$ that hold at a point iff it does not have the type (\cref{sec:types}).
+
+Up to exchanging the colours, $K_5$ has four $3$-types that no frame with at most five non-central points that is not absent realises: the type $t$ of $y_2$ (\Sref{207}), the type $T_2$ of $y_1$ (\Sref{209}), and $T_3$ and $T_4$. This count rests on a computer enumeration recorded with \Sref{209}. This section shows that random frames almost surely realise $T_3$ and $T_4$ (\Sref{211}), and that a finite frame that is not absent realises both (\Sref{212}). Both results are for $p=\frac12$; other values of $p$ have not been worked out. Throughout, $\G$ is a random frame with $n$ points, each of the $n^2$ arrows present independently with probability $\frac12$, and logarithms are to base $2$.
+
+\subsection{Random frames realise \texorpdfstring{$T_3$}{T3} and \texorpdfstring{$T_4$}{T4}}\label{sec:central-types-random}
+
+The configuration extends the one of \Sref{207}: an independent set $S$ and a point $r$ cut off from it, as for $T_2$ in \Sref{209}, and a third point $x_0$ whose successors other than $r$ all see $S$.
+
+\begin{definition}\label{def:central-triple}
+A \emph{triple} $\sigma=(S,x_0,r)$ is a set $S$ of $k$ points of $\G$ and two different points $x_0,r\notin S$. $D_\sigma$ is the event that
+\begin{enumerate}
+\item[($A_S$)] no point of $S$ has an arrow to a point of $S$;
+\item[($R$)] there is no arrow between $r$ and $S$, in either direction;
+\item[($X$)] $x_0\to r$;
+\item[($B$)] there is no point $v\notin S\cup\{r\}$ such that $x_0\to v$ and $v$ has no arrow into $S$ ($v=x_0$ is allowed).
+\end{enumerate}
+Let $U$ be the set of the points outside $S$ that receive no arrow from $S$ (so $r\in U$), and
+\[
+U'=\{r\}\cup\bigl(U\setminus(\{x_0\}\cup\{v:x_0\to v\})\bigr),\qquad T'=\text{the set of the points outside }S\cup U'.
+\]
+$G_\sigma$ is the event that (g1) every point outside $S$ has an arrow into $U'$; (g2) every point has an arrow into $T'$; (g3) $x_0$ has an arrow into $S$.
+\end{definition}
+
+\begin{lemma}\label{lem:central-triple}
+On $D_\sigma\cap G_\sigma$ the point $x_0$ has the type $T_3$ under the valuation true exactly on $S\cup U'$, and the type $T_4$ under the valuation true exactly on $U'$.
+\end{lemma}
+
+\begin{proof}
+Under both valuations the points of $U'$ have the colour $1$ and those of $T'$ the colour $0$; and $x_0\in T'$. A point of $T'$ has arrows into $T'$ (g2) and into $U'$ (g1), so it has the $1$-type $g_0$. A point of $U'$ likewise has the $1$-type $g_1$. A point $s\in S$ has no arrow into $S$ ($A_S$) and none into $U'\subseteq U$; so all its successors are in $T'$, and it has one (g2). So under the first valuation $s$ has the $1$-type $d_1$, under the second $e_0$, and no other point has these $1$-types.
+
+The successors of $x_0$ are of three kinds.
+(i) Points of $S$; there is one (g3). All their successors are in $T'$, of $1$-type $g_0$: $2$-type $C$, respectively $C'$.
+(ii) The point $r$ ($X$). It has the colour $1$, no arrow into $S$ ($R$), and arrows into $U'$ and into $T'$: $2$-type $B$.
+(iii) Points $v\notin S\cup\{r\}$. No successor of $x_0$ other than $r$ lies in $U'$, so $v\in T'$ and $v$ has the colour $0$. It has an arrow into $S$ ($B$), into $U'$ and into $T'$: $2$-type $A$, respectively $A'$. There is such a point (g2).
+So the $2$-types of the successors of $x_0$ are exactly $A,B,C$, respectively $A',B,C'$, and $x_0$ has the colour $0$.
+\end{proof}
+
+\begin{theorem}\stno{211}\label{thm:central-types-realised}
+Let $p=\frac12$. The probability that $\G$ has a point that has the type $T_3$ under one valuation and the type $T_4$ under another tends to $1$.
+\end{theorem}
+
+\begin{corollary}\label{cor:central-types-logics}
+Let $p=\frac12$. Then $P_n(\neg\widehat{T_3})\to0$ and $P_n(\neg\widehat{T_4})\to0$, so neither formula is in $\MLas$, in $\MLd$, or in any $\MLas_A$. Of the four $3$-types of $K_5$ listed above, random frames almost surely realise three, $t$, $T_3$ and $T_4$; the fourth, $T_2$, is almost surely not realised outside a set of sizes of density $0$ (\Sref{209}).
+\end{corollary}
+
+\begin{proof}[Proof of \cref{thm:central-types-realised}]
+\emph{Parameters}, as in \Sref{207}. Let $k$ be the largest integer with $u:=n2^{-k}\ge2.6k$, and $\theta=u/k$; then $\theta\in[2.6,5.3)$ for $k\ge52$. Put $\beta=1-2^{-k-1}$ and $M=\binom nk2^{-k^2}$; as in \Sref{207}, $M\ge(1-o(1))(e\theta)^k/(e\sqrt k)$. Let $Z$ be the number of triples with $D_\sigma$, and $Z^*\le Z$ the number of those with $D_\sigma\cap G_\sigma$. The probability $\Pr(G_\sigma\mid D_\sigma)$ is the same for all triples, so by the second-moment inequality (\cref{sec:tools})
+\[
+\Pr(Z^*>0)\ \ge\ \frac{\E[Z^*]^2}{\E[Z^{*2}]}\ \ge\ \frac{\E[Z]^2\,\Pr(G_\sigma\mid D_\sigma)^2}{\E[Z^2]} .
+\]
+By \cref{lem:central-triple} it suffices to show
+\begin{enumerate}[label=(\arabic*)]
+\item\label{it:211-second} $\E[Z^2]\le(1+o(1))\E[Z]^2$, and
+\item\label{it:211-G} $\Pr(G_\sigma\mid D_\sigma)\to1$.
+\end{enumerate}
+
+\emph{The first moment.} $A_S$ concerns the $k^2$ arrows inside $S$, $R$ the $2k$ arrows between $r$ and $S$, $X$ one arrow, and $B$, for each of the $n-k-1$ points $v\notin S\cup\{r\}$, the arrow $x_0\to v$ and the $k$ arrows from $v$ into $S$; the condition for $v$ is violated with probability $2^{-k-1}$. These arrows are all different. So
+\[
+\Pr(D_\sigma)=2^{-k^2-2k-1}\beta^{n-k-1},\qquad \E[Z]=M\,(n-k)(n-k-1)\,2^{-2k-1}\beta^{n-k-1}\ \ge\ (1-o(1))\,\tfrac12u^2\,Me^{-u/2}\ \to\ \infty,
+\]
+since $Me^{-u/2}\ge(1-o(1))e^{kf(\theta)}/(e\sqrt k)\ge(1-o(1))e^{0.017k}/(e\sqrt k)$ by the first moment of \Sref{207}, with $f(\theta)=1+\ln\theta-\theta/2$.
+
+\emph{The second moment: a general bound.} Let $\sigma,\sigma'$ be triples, $i=|S\cap S'|$ and $W=S\cup S'\cup\{x_0,x_0',r,r'\}$, so $|W|\le2k+4$. Put
+\[
+j=[r=r']+[r\in S']+[r'\in S]\in\{0,1,2\}.
+\]
+\begin{itemize}
+\item \emph{Arrows inside $W$.} $A_S,A_{S'},R,R',X,X'$ prescribe arrows with both ends in $W$. If they do not contradict each other, the number of different prescribed arrows is at least $2k^2-i^2$ (inside $S$ or $S'$); plus $4k$ for $R,R'$ if $j=0$, and at least $4k-2ij-2$ in general; plus $2$ for $X,X'$, or $1$ if $x_0=x_0'$ and $r=r'$. For $R$: an arrow of $R$ lies inside $S'$ only if $r\in S'$, and then it joins $r$ to $S\cap S'$; an arrow of $R$ is one of $R'$ only if $r=r'$, and then it joins $r$ to $S\cap S'$, or if $r\in S'$ and $r'\in S$, and then it is one of the two arrows between $r$ and $r'$. For $X$: the arrow $x_0\to r$ is not inside $S$ and not in $R$, and if it is inside $S'$ or in $R'$ the conditions contradict each other. So
+\[
+\Pr(A_S\cap A_{S'}\cap R\cap R'\cap X\cap X')\le2^{-2k^2+i^2-4k-2}\,\nu,
+\]
+with $\nu=1$ if $j=0$ and $\nu\le2^{2ij+3}$ otherwise. (The exact values are $2^{2i}$, or $2^{2i+1}$ if also $x_0=x_0'$, for $j=1$, and $2^{4i+2}$ for $j=2$.)
+\item \emph{Outside $W$.} Drop the conditions of $B$ and $B'$ for $v\in W$. For $v\notin W$ they concern the arrows $x_0\to v$, $x_0'\to v$ and those from $v$ into $S\cup S'$, which are not among the arrows above. As in \Sref{207} (with $x_0,x_0'$ in the place of the two points there), $v$ violates neither condition with probability $\xi_i=1-2^{-k}+2^{-2k+i-2}$ if $x_0\ne x_0'$ and $\xi_i=1-2^{-k}+2^{-2k+i-1}$ if $x_0=x_0'$; so $\beta^2\le\xi_i\le\beta^2(1+2^{-2k+i})$.
+\end{itemize}
+Hence, as $\beta^{-2|W|}\le\beta^{-4k-8}=1+o(1)$ and $n2^{-2k+i}=u2^{-(k-i)}$,
+\begin{equation}\label{eq:211-general}
+\frac{\Pr(D_\sigma\cap D_{\sigma'})}{\Pr(D_\sigma)^2}\ \le\ \nu\,2^{i^2}\Bigl(\frac{\xi_i}{\beta^2}\Bigr)^{n}\beta^{-2|W|}\ \le\ (1+o(1))\,\nu\,2^{i^2}\exp\bigl(u2^{-(k-i)}\bigr).
+\end{equation}
+$\E[Z^2]/\E[Z]^2$ is the mean of the left side over two independent uniform triples. Put $i_0=k-\lceil2\log k\rceil$, and let $\varpi_i$ be the probability that two independent uniform $k$-sets meet in $i$ points; as in \Sref{207}, $\varpi_0\le1$ and $\varpi_i2^{i^2}\le u^{-i}$ for $1\le i\le i_0$.
+
+\emph{Overlaps $i\le i_0$.} Then $u2^{-(k-i)}\le5.3/k$. Given $S$ and $S'$, the points $r$ and $r'$ are uniform outside $S$, respectively $S'$: so $j\ge1$ has probability at most $(2k+1)/(n-k)$, and $j=2$ at most $k^2/(n-k)^2$. So the mean of $\nu$ is at most $1+2^{2i+3}(2k+1)/(n-k)+2^{4i+3}k^2/(n-k)^2$, and
+\[
+\sum_{i\le i_0}\varpi_i2^{i^2}\E[\nu]\ \le\ 1+\frac2u+\sum_{i\ge0}\Bigl(\frac4u\Bigr)^i\frac{8(2k+1)}{n-k}+\sum_{i\ge0}\Bigl(\frac{16}u\Bigr)^i\frac{8k^2}{(n-k)^2}\ =\ 1+o(1)
+\]
+(the geometric series converge for $u>16$, that is, for $k\ge7$).
+
+\emph{Overlaps $i>i_0$.} Write $i=k-l$ with $0\le l<\lceil2\log k\rceil$. Fix $\sigma$; we bound
+\[
+\Sigma:=\sum_{\sigma'}\frac{\Pr(D_\sigma\cap D_{\sigma'})}{\Pr(D_\sigma)}
+\]
+over the $\sigma'$ with $|S\cap S'|>i_0$, and show $\Sigma=o(\E[Z])$; then these pairs contribute $o(1)$ to $\E[Z^2]/\E[Z]^2$. For a given $l$ there are at most $\binom kl\binom{n-k}l\le(kn)^l/l!$ sets $S'$, and $2^{-(k^2-i^2)}=2^{-2kl+l^2}$. Put $b=kn2^{-2k}\cdot2k^2=2k^3u^2/n\to0$; since $2^l\le2k^2$, $(kn)^l2^{-2kl+l^2}\le b^l$.
+
+\emph{Case I: $x_0'=x_0$.} Drop $B'$, and the conditions of $B$ for $v\in S'\cup\{r'\}$. The remaining conditions of $B$ concern arrows that $A_{S'},R',X'$ do not prescribe. So $\Pr(D_\sigma\cap D_{\sigma'})\le2^{-2k^2+i^2-4k-2}\nu\,\beta^{n-2k-2}$ with $\nu$ as in the general bound, and
+\[
+\frac{\Pr(D_\sigma\cap D_{\sigma'})}{\Pr(D_\sigma)}\le\beta^{-k-1}\,2^{-(k^2-i^2)}\,2^{-2k-1}\nu .
+\]
+We sum $2^{-(k^2-i^2)}2^{-2k-1}\nu$ over the pairs $(S',r')$ with a given $l$, in five groups:
+\begin{center}
+\begin{tabular}{@{}llll@{}}
+\toprule
+$(S',r')$ & number at most & $2^{-2k-1}\nu$ at most & sum at most\\
+\midrule
+$j=0$ & $(kn)^l\cdot n$ & $2^{-2k-1}$ & $b^l\,u^2/(2n)$\\
+$r'=r$ & $(kn)^l$ & $2^{-2k-1}2^{2i+3}=4\cdot2^{-2l}$ & $4b^l$\\
+$r\notin S'$, $r'\in S\setminus S'$ & $(kn)^l\cdot l$ & $4\cdot2^{-2l}$ & $4l\,b^l$\\
+$r\in S'$, $r'\notin S$ & $k^ln^{l-1}\cdot n$ & $4\cdot2^{-2l}$ & $4b^l$\\
+$r\in S'$, $r'\in S\setminus S'$ & $k^ln^{l-1}\cdot l$ & $2^{-2k-1}2^{4i+3}=4\cdot2^{2k-4l}$ & $4l\,b^l\,2^{2k}/n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(If $r\in S'$, then $l\ge1$ and $S'$ consists of $r$, $k-l$ points of $S$ and $l-1$ other points.) For $l=0$ only the first two groups occur, and the second is $\sigma'=\sigma$, with the exact value $1$. For $l\ge1$ the last group dominates: $b\,2^{2k}/n=2k^3$, so it gives at most $8l\,k^3b^{l-1}$. This term is real: if $r$ has no loop, then $S\setminus\{s\}\cup\{r\}$ with $r'=s$ satisfies $A$ and $R$ for every $s\in S$. As $b\to0$, Case I contributes at most $\beta^{-k-1}\bigl(1+o(1)+8k^3(1+o(1))\bigr)\le9k^3$ for large $k$.
+
+\emph{Case II: $x_0'\ne x_0$.} There are at most $n$ points $x_0'$. Keep $B$ and $B'$ for $v\notin W$: now $\xi_i\le1-2^{-k}+2^{-k-2}=1-\frac34\cdot2^{-k}$, so $\xi_i^{\,n-2k-4}\le(1+o(1))e^{-3u/4}$, while $\beta^{-(n-k-1)}\le(1+o(1))e^{u/2}$. So
+\[
+\frac{\Pr(D_\sigma\cap D_{\sigma'})}{\Pr(D_\sigma)}\le(1+o(1))\,e^{-u/4}\,2^{-(k^2-i^2)}\,2^{-2k-1}\nu ,
+\]
+and the sum over $(S',r')$ is bounded by the same table (for $l=0$ the group $r'=r$ is now bounded by $4$). So Case II contributes at most $9k^3\,n\,e^{-u/4}$ for large $k$.
+
+Hence $\Sigma\le9k^3(1+ne^{-u/4})$. Now $k^3/\E[Z]\to0$ by the first moment, and, using $n=\theta k2^k$ and the bound for $M$,
+\[
+\frac{ne^{-u/4}}{\E[Z]}\ \le\ (1+o(1))\,\frac{2ne^{u/4}}{u^2M}\ \le\ (1+o(1))\,\frac{2e}{\theta\sqrt k}\exp\bigl(-k\,h(\theta)\bigr),\qquad h(\theta)=1+\ln\frac\theta2-\frac\theta4 .
+\]
+% The statement file has h(5.3) > 0.65; the value is 0.6496 (the check script gives the minimum 0.6124 on [2.6,5.3]), so 0.64 is written here.
+The function $h$ is concave, with $h(2.6)>0.61$ and $h(5.3)>0.64$, so $h>0.61$ on $[2.6,5.3]$. So $\Sigma=o(\E[Z])$, and together with the overlaps $i\le i_0$ this gives $\E[Z^2]\le(1+o(1))\E[Z]^2$, which is \ref{it:211-second}.
+
+\emph{The conditions $G$, given $D$.} Condition on $D_\sigma$. The arrows of $A_S$, $R$ and $X$ are fixed. For each $v\notin S\cup\{r\}$ (including $v=x_0$) the arrow $x_0\to v$ and the $k$ arrows from $v$ into $S$ are uniform on the $2^{k+1}-1$ combinations other than ``$x_0\to v$ and no arrow into $S$'', independently for different $v$. All other arrows are independent fair coins: those from $S$ to the points outside $S\cup\{r\}$, and those from the points outside $S$ other than $x_0$ to the points outside $S$.
+\begin{itemize}
+\item \emph{The sizes of $U'$ and $U$.} A point $v\notin S\cup\{r,x_0\}$ lies in $U'$ iff no point of $S$ has an arrow to it and $x_0\not\to v$. This has probability $2^{-k}\cdot\frac1{2\beta}\ge2^{-k-1}$, independently for different $v$. The mean is at least $(n-k-2)2^{-k-1}\ge1.299k$ for $k\ge10$, so by Chernoff's bound $|U'|\ge1.1k$ outside an event of probability $e^{-0.015k}$, as in \Sref{208}. $|U|-1$ is binomial with mean $(n-k-1)2^{-k}$, so $|U|\le2u$, and then $|T'|\ge n/2$, outside an event of probability $(1+o(1))e^{-u/3}$.
+\item \emph{(g1).} $x_0$ has the arrow to $r\in U'$. For $v\notin S$, $v\ne x_0$, the arrows from $v$ to the points of $U'$ are fair coins also given $U'$, since $U'$ depends only on the arrows from $S$ and from $x_0$. So (g1) fails with probability at most $n2^{-1.1k}=u2^{-0.1k}$ when $|U'|\ge1.1k$.
+\item \emph{(g2).} For $v\notin S$, $v\ne x_0$: $v$ has no arrow into $T'$ with probability $2^{-|T'|}$, given $T'$. For $x_0$: let $T$ be the set of the points outside $S$ that receive an arrow from $S$. Then $T\subseteq T'$, $T$ depends only on the arrows from $S$, and each arrow $x_0\to v$ with $v\in T$ is absent with probability $\frac1{2\beta}\le0.51$, independently. A point $s\in S$ has all its arrows to the outside into $T\subseteq T'$, and they are fair coins. So, when $|U|\le2u$ (then $|T|=n-k-|U|\ge n-k-2u$ and $|T'|\ge n/2$), (g2) fails with probability at most $n2^{-n/2}+0.51^{\,n-k-2u}+k2^{-(n-k-1)}$.
+\item \emph{(g3).} $x_0$ has no arrow into $S$ with probability at most $2/(2^{k+1}-1)$.
+\end{itemize}
+All these bounds tend to $0$, so $\Pr(\neg G_\sigma\mid D_\sigma)\to0$, which is \ref{it:211-G}.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:central-types-logics}]
+A frame with a point of type $T_3$ under some valuation refutes $\neg\widehat{T_3}$, and likewise for $T_4$; so $P_n(\neg\widehat{T_3})\to0$ and $P_n(\neg\widehat{T_4})\to0$ by \cref{thm:central-types-realised}. A formula with $P_n\to0$ is in none of $\MLas$, $\MLd$, $\MLas_A$ (\cref{sec:several-logics}). The statements on $t$ and $T_2$ are \Sref{207} and \Sref{209}.
+\end{proof}
+
+\begin{remark}\label{rem:central-types-not-critical}
+\emph{Why $T_3$ and $T_4$ are not critical, although the configuration contains the one of $T_2$.} A set $S$ without arrows inside it and a point $r$ without arrows to or from it is what \Sref{209} needs too. There are about $Mu^2/n$ such pairs, a number that grows like $e^{k(1+\ln(\theta/2))}$. For $T_2$ the point $r$ itself must have all its successors see $S$, which costs $e^{-u/2}$ and leaves $e^{k\,g(\theta)}$ with $g(\theta)=1+\ln(\theta/2)-\theta/2\le0$. Here that condition falls on a third point $x_0$, which can be any of $n$ points: the expected number is $\frac12u^2Me^{-u/2}$, larger than the one for $t$ by the factor $u^2/(2k)$.
+
+\emph{The second moment is not that of \Sref{207}.} For a given pair $(S,r)$ the expected number of points $x_0$ is about $\frac n2e^{-u/2}$, which tends to $0$ for $\theta>2\ln2$. So the triples do not come in large families with the same $(S,r)$. But two triples with the same $(S,r)$ are still positively correlated, by the factor $e^{u/4}$ of Case II. That this is harmless is the inequality $h(\theta)>0$.
+
+\emph{Small frames.} None of the sixteen frames of \Sref{210} realises $T_3$ or $T_4$, and neither does any of the $9{,}095$ seven-point classes with at most $14$ missing arrows that the classifier does not call absent (a computer scan). A finite frame that realises both and is not absent is constructed in \Sref{212}; it is large.
+\end{remark}
+
+\evidence{One AI referee check (S211); the referee went through \cref{lem:central-triple} in every case and recounted the prescribed arrows in every position of $r,r',x_0,x_0'$, and its programs confirmed \cref{lem:central-triple} on $342$ triples in random frames with $8$ to $20$ points and a Monte Carlo of $\E[Z]$ (for example $44.82$ against $44.90$ at $n=60$, $k=3$). A script (\texttt{thm211\_check.py}) tests \cref{lem:central-triple} on random frames and evaluates the bounds of the proof for $n=2^{20}$ to $2^{1000}$; the bounds become small from about $n=2^{30}$ on. The count of the four types of $K_5$ was not rechecked by the referee.}
+
+\subsection{A frame that is not absent and realises \texorpdfstring{$T_3$}{T3} and \texorpdfstring{$T_4$}{T4}}\label{sec:central-types-frame}
+
+We read off a finite frame from the configuration of \cref{def:central-triple}, as \Sref{208} does for $t$. Here the frame is much larger, and the partition is found only along a set of sizes.
+
+\begin{definition}\label{def:Fx}
+The frame $\F_x$ has the following $56$ points:
+\begin{itemize}
+\item $x_0$, $r$, $s_1$, $s_0$;
+\item eight \emph{small} points $q_{ab}$ and $u_{ab}$, $a,b\in\{0,1\}$;
+\item $44$ \emph{big} points $z_{ab}^{\varepsilon,m}$: $a,b\in\{0,1\}$, $\varepsilon\in\{11,10,01\}$, and $m=\emptyset$ or, only for $\varepsilon=11$, $m$ one of the eight small points.
+\end{itemize}
+The index $a$ says whether the point has an arrow to $x_0$, $b$ whether it has one to $r$; $\varepsilon$ says whether it has arrows to $s_1$ and to $s_0$; $m$ is the small point it has no arrow to. The arrows are these, and no others:
+\begin{itemize}
+\item $x_0\to r,s_1,s_0$ and all big points (not to itself, not to a small point);
+\item $r\to$ all small and all big points;
+\item $s_1\to x_0$, the four $q_{ab}$ and all big points; $s_0\to$ the four $q_{ab}$ and all big points;
+\item $q_{ab}\to x_0$ iff $a=1$, $q_{ab}\to r$ iff $b=1$, and $q_{ab}\to$ all small and all big points (not to $s_1,s_0$);
+\item $u_{ab}$: as $q_{ab}$, and also $u_{ab}\to s_1,s_0$;
+\item $z_{ab}^{\varepsilon,m}\to x_0$ iff $a=1$, $\to r$ iff $b=1$, $\to s_1,s_0$ according to $\varepsilon$, to all small points except $m$, and to all big points.
+\end{itemize}
+\end{definition}
+
+The central point is $z_{11}^{11,\emptyset}$: it sees every point, and every point sees it. So $\F_x$ has $55$ non-central points, and $128$ arrows among them are absent (a computer count). \Cref{fig:212} shows the frame schematically.
+
+\statementfigure{212}{Left: the frame $\F_x$ in schematic form, with $x_0$, $r$, $s_1,s_0$, the eight small and the $44$ big points (the figure writes $\beta$ for the index $\varepsilon$ of the text); the points of colour $1$ for $T_3$ are filled. Right: the blocks of a triple $(S,x_0,r)$ that form an $\F_x$-partition at the sizes $\lceil5.2k2^k\rceil$, and the origin of the constant $\frac1{64}$.}{fig:212}
+
+\begin{theorem}\stno{212}\label{thm:Fx}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item The point $x_0$ of $\F_x$ has the type $T_3$ under the valuation true at $r,s_1,s_0$ and the four $u_{ab}$, and the type $T_4$ under the valuation true at $r$ and the four $u_{ab}$.
+\item Along the sizes $n_k=\lceil5.2\,k\,2^k\rceil$ the probability that $\G$ has an $\F_x$-partition is at least $\frac1{64}-o(1)$. So $\F_x$ is not absent.
+\item Hence $\neg\widehat{T_3},\neg\widehat{T_4}\notin\Lam$, in agreement with $\neg\widehat{T_3},\neg\widehat{T_4}\notin\MLas$ (\cref{cor:central-types-logics}).
+\end{enumerate}
+\end{theorem}
+
+It is not known whether $\F_x$ is present, that is, whether the probability of a partition tends to $1$ along all sizes.
+
+\begin{proof}[Proof of (a)]
+Under the first valuation, the big points and the $q_{ab}$ have the colour $0$ and arrows to the central point and to some $u_{ab}$ (a big point misses at most one small point): $1$-type $g_0$. So has $x_0$ (arrows to $r$ and to the big points). The point $r$ and the $u_{ab}$ have the colour $1$ and arrows to $u_{11}$ and to the central point: $g_1$. The points $s_1,s_0$ have the colour $1$ and arrows only to $x_0$, the $q_{ab}$ and the big points: $d_1$. The successors of $x_0$ are: $r$, whose successors have the $1$-types $g_0,g_1$ only ($2$-type $B$); $s_1,s_0$, whose successors have the $1$-type $g_0$ only ($C$); and the big points, each with the colour $0$ and arrows to $s_1$ or $s_0$ ($d_1$), to some $u_{ab}$ ($g_1$) and to the central point ($g_0$), and no others ($A$). So $x_0$ has the type $(0,\{A,B,C\})=T_3$. Under the second valuation $s_1,s_0$ have the colour $0$ and the $1$-type $e_0$, and the same verification gives the $2$-types $A',B,C'$, so the type $T_4$.
+\end{proof}
+
+\begin{proof}[Proof of (b)]
+Let $n=n_k$. Then $u:=n2^{-k}\in[5.2k,5.2k+2^{-k}]$ and $n2^{-k-1}<2.6(k+1)$, so $k$ is the parameter of \Sref{207} and \cref{thm:central-types-realised} for this $n$, with $\theta=u/k\to5.2$. We use the triples, the events $D_\sigma$ and the number $Z$ of \cref{thm:central-types-realised}; by its proof, $\E[Z]\to\infty$ and $\E[Z^2]\le(1+o(1))\E[Z]^2$ (here $f(5.2)>0.048$ and $h(5.2)>0.65$).
+
+\emph{The blocks.} Fix a triple $\sigma=(S,x_0,r)$. Put $S_1=\{s\in S:s\to x_0\}$ and $S_0=S\setminus S_1$. For $v\notin S\cup\{x_0,r\}$ let $c(v),a(v),b(v)\in\{0,1\}$ say whether $x_0\to v$, $v\to x_0$ and $v\to r$; let $\varepsilon(v)\in\{11,10,01,00\}$ say whether $v$ has an arrow into $S_1$ and into $S_0$; and let $e(v)$ say whether $v$ receives an arrow from $S$. Put
+\begin{itemize}
+\item $Q_{ab}=\{v:c(v)=0,\ \varepsilon(v)=00,\ a(v)=a,\ b(v)=b\}$;
+\item $U_{ab}=\{v:c(v)=0,\ e(v)=0,\ \varepsilon(v)\ne00,\ a(v)=a,\ b(v)=b\}$;
+\item for the other points $v$ let $m(v)$ be the set of those of the eight sets above that $v$ has no arrow into, and let $Z_{ab}^{\varepsilon,m}=\{v:a(v)=a,\ b(v)=b,\ \varepsilon(v)=\varepsilon,\ m(v)=\{m\}\}$, respectively $m(v)=\emptyset$ for $Z_{ab}^{\varepsilon,\emptyset}$.
+\end{itemize}
+On $D_\sigma$ no point with $c=1$ has $\varepsilon=00$, by condition $B$. Let $H_\sigma$ be the event that
+\begin{enumerate}[label=(h\arabic*),start=0]
+\item[(p)] $x_0\not\to x_0$, $r\not\to r$ and $r\not\to x_0$;
+\item[(s)] $S_1,S_0\ne\emptyset$, and $x_0$ has an arrow into each;
+\item every point of the sets $U_{ab}$ has $\varepsilon=11$;
+\item every point outside $S\cup\{x_0,r\}$ that is in none of the eight small sets has $|m(v)|\le1$, and $m(v)=\emptyset$ if $\varepsilon(v)\ne11$; the points of the eight small sets and $r$ have an arrow into each of the eight small sets;
+\item every point has an arrow into each of the $44$ sets $Z_{ab}^{\varepsilon,m}$;
+\item every point of $S$ has an arrow into each $Q_{ab}$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:Fx-partition}
+On $D_\sigma\cap H_\sigma$ the clusters $\{x_0\}$, $\{r\}$, $S_1$, $S_0$, $Q_{ab}$, $U_{ab}$, $Z_{ab}^{\varepsilon,m}$, for the points $x_0,r,s_1,s_0,q_{ab},u_{ab},z_{ab}^{\varepsilon,m}$ of $\F_x$, are an $\F_x$-partition.
+\end{lemma}
+
+\begin{proof}
+By (h1) the sets cover all points; they are non-empty by (s), by (h1) for $r$, and by (h2). We check the arrows cluster by cluster (\cref{sec:chi}: a point of $P_c$ must see $P_t$ iff $c\to t$ in $\F_x$).
+\emph{$x_0$:} an arrow to $r$ ($X$), into $S_1$ and $S_0$ (s), and into the $44$ big sets (h2); none to itself (p); none into the $Q_{ab}$ and $U_{ab}$ ($c=0$ there).
+\emph{$r$:} none to itself or to $x_0$ (p), none into $S$ ($R$); arrows into all small sets (h1) and all big sets (h2).
+\emph{$S_1$, $S_0$:} a point of $S$ has no arrow into $S$ ($A_S$), none to $r$ ($R$), and none into the $U_{ab}$ ($e=0$ there); it has an arrow to $x_0$ iff it is in $S_1$; it has one into each $Q_{ab}$ (h3) and into each big set (h2).
+\emph{$Q_{ab}$:} arrows to $x_0$ and $r$ according to the indices; none into $S$ ($\varepsilon=00$); arrows into all small sets (h1) and all big sets (h2).
+\emph{$U_{ab}$:} the same, and arrows into $S_1$ and $S_0$ (h0).
+\emph{$Z_{ab}^{\varepsilon,m}$:} arrows to $x_0$, $r$ and into $S_1$, $S_0$ according to the indices; into every small set except $m$, by the definition of $m(v)$ and (h1); into all big sets (h2).
+These are the arrows of $\F_x$ and no others. The cluster $Z_{11}^{11,\emptyset}$ of the central point has arrows into every cluster and receives one from every point (h2).
+\end{proof}
+
+\emph{$\Pr(H_\sigma\mid D_\sigma)\to\frac18$.} Condition on $D_\sigma$. The conditional law is the one in the proof of \cref{thm:central-types-realised}: for $v\notin S\cup\{r\}$ the arrow $x_0\to v$ and the arrows from $v$ into $S$ are uniform on the $2^{k+1}-1$ combinations other than ``$x_0\to v$ and none into $S$'', independently for different $v$; all other arrows that are not fixed are independent fair coins, among them those from $S$ to $x_0$, those from and to $r$ outside $S$, those from $S$ to the outside, and all arrows to $x_0$.
+\begin{itemize}
+\item \emph{(p)} has the probability $\frac{2^k}{2^{k+1}-1}\cdot\frac14\to\frac18$ (for $v=x_0$, the combinations without the loop). We show that the rest has conditional probability tending to $1$. The events below do not involve the three arrows of (p), except that (s) is considered given $x_0\not\to x_0$, where the arrows from $x_0$ into $S$ are fair coins.
+\item \emph{(s) and the sizes of $S_1,S_0$.} $|S_1|$ is binomial with $k$ trials and probability $\frac12$. By Hoeffding's inequality $0.46k\le|S_1|\le0.54k$ outside an event of probability $2e^{-0.0032k}$, and then $x_0$ misses $S_1$ or $S_0$ with probability at most $2\cdot2^{-0.46k}$.
+\item \emph{The small sets.} For $v\notin S\cup\{x_0,r\}$,
+\[
+\Pr(v\in Q_{ab})=\frac14\cdot\frac1{2^{k+1}-1},\qquad \Pr(v\in U_{ab})=\frac14\cdot2^{-k}\cdot\frac{2^k-1}{2^{k+1}-1}
+\]
+(the arrows from $S$ to $v$ are fair coins, independent of the rest), independently for different $v$. Both are $(1+o(1))2^{-k-3}$, so each of the eight sizes is binomial with mean $(1+o(1))\,0.65k$, and by Chernoff's bound (with $\delta=0.153$) it lies in $[0.55k,0.75k]$ outside an event of probability $e^{-0.0076k}+e^{-0.0050k}$. We call this and the bounds for $|S_1|$ \emph{the sizes}.
+\item \emph{(h0).} Given the sizes of $S_1,S_0$, a point with $c=0$ and $e=0$ has $\varepsilon\in\{10,01\}$ with probability at most $2\cdot2^{-0.46k}\cdot2^{-k}$; the expected number of such points is at most $2u2^{-0.46k}\to0$.
+\item \emph{(h1).} The eight small sets are determined by the arrows with an end in $S\cup\{x_0,r\}$; the arrows among the points outside $S\cup\{x_0,r\}$, and from $r$ to them, are fair coins independent of these. Given the sizes, a point has no arrow into two given small sets with probability at most $2^{-1.1k}$, so some point has $|m(v)|\ge2$ with probability at most $28n2^{-1.1k}=28u2^{-0.1k}$. A point with $\varepsilon\in\{10,01\}$ (probability at most $2\cdot2^{-0.46k}$) has no arrow into a given small set with probability at most $2^{-0.55k}$, independently; the expected number of such points and sets is at most $16n2^{-1.01k}=16u2^{-0.01k}$. For the at most $6k+1$ points of the small sets and $r$ the bound is $8(6k+1)2^{-0.55k}$.
+\item \emph{(h2).} Given the small sets and the sizes, a point $v$ outside the small sets with given $a,b$ has $\varepsilon=11$ with probability at least $\frac12$, and then $m(v)=\{m\}$ with probability at least $\frac12\cdot2^{-0.75k}$, or $m(v)=\emptyset$ with probability at least $\frac12$; and it has $\varepsilon=10$ (or $01$) and $m(v)=\emptyset$ with probability at least $\frac14\cdot2^{-0.54k}$; independently for different $v$. The value $c(v)$ is a fair coin given $\varepsilon\ne00$, independent of $a,b,\varepsilon,m$, and a point with $c=1$ is in no small set. So the probability that a given point is in a given big set and has $c=1$ is at least $2^{-0.75k}/32$; with $N:=n2^{-0.75k}/40\ge2^{0.25k}$ the mean number of such points is at least $1.2N$, and by Chernoff's bound each of the $44$ sets has at least $N$ points with $c=1$ outside an event of probability $44e^{-N/40}$. The arrows from a point $w\notin S\cup\{x_0\}$ to the points of a big set are fair coins given all the sets (an arrow $w\to v$ enters the definition of the sets only if $v$ is in a small set), so $w$ misses a big set with probability at most $2^{-N}$. For a point $s\in S$, its arrows to the points $v$ with $c(v)=1$ are fair coins given the sets and the values $c(v)$ (for these points $e(v)$ does not enter), so again at most $2^{-N}$. The point $x_0$ has arrows to the points with $c=1$. So (h2) fails with probability at most $44e^{-N/40}+44n2^{-N}$.
+\item \emph{(h3).} The sets $Q_{ab}$ do not depend on the arrows from $S$, so (h3) fails with probability at most $4k2^{-0.55k}$.
+\end{itemize}
+All these bounds tend to $0$, so $\Pr(H_\sigma\mid D_\sigma)=\frac18+o(1)$.
+
+\emph{Conclusion.} Let $Z^*\le Z$ be the number of triples with $D_\sigma\cap H_\sigma$. By the second-moment inequality,
+\[
+\Pr(Z^*>0)\ \ge\ \frac{\E[Z^*]^2}{\E[Z^{*2}]}\ \ge\ \frac{\E[Z]^2\,\Pr(H_\sigma\mid D_\sigma)^2}{\E[Z^2]}\ \to\ \frac1{64},
+\]
+and by \cref{lem:Fx-partition} a frame with $Z^*>0$ has an $\F_x$-partition. A frame is absent if the probability of a partition tends to $0$ (\cref{def:categories}); so $\F_x$ is not absent.
+\end{proof}
+
+\begin{proof}[Proof of (c)]
+$\F_x$ has a central point and is not absent, so it belongs to $\Cna$ and validates $\Lam$ (\cref{sec:between}). By (a) it refutes $\neg\widehat{T_3}$ and $\neg\widehat{T_4}$ at $x_0$.
+\end{proof}
+
+\begin{remark}\label{rem:Fx-size}
+\emph{Why $56$ points, and why only some sizes.} In \Sref{208} the independent set $S$ is one cluster apart from the distinguished point $w$, because $w$ lies in $S$ and the arrows between $w$ and the rest of $S$ are absent at no extra cost. Here $x_0$ and $r$ lie outside $S$. Prescribing the arrows from $S$ to $x_0$ would cost $2^{-k}$, and the exponent of the first moment would become that of the critical type $T_2$ ($g(\theta)\le0$, \Sref{209}); so $S$ falls into two clusters. The points outside are sorted by their arrows to $x_0$ and to $r$ as well, so the smallest blocks have $u/8$ points on average instead of $u/2$. Since the first moment needs $u<5.36k$ ($f$ has its zero at about $5.357$), these blocks have fewer than $0.67k<\log n$ points, and some points have no arrow into one of them; hence the points $z^{11,m}$. For the sizes $n_k$ a small block has between $0.55k$ and $0.75k$ points: more than $k/2$, so no point misses two of them, and none misses one of them and one of $S_1$, $S_0$ as well. Where $u/8$ is near $k/2$ (that is, $\theta$ near $4$) or below it, points that miss two small blocks appear, in numbers that are neither large nor zero at the threshold. A frame for all sizes would have to deal with this; we do not know whether $\F_x$, or any frame that realises $T_3$, is present.
+
+\emph{The constant $\frac1{64}$} comes from the three arrows of (p), which are free in $D_\sigma$, and the Cauchy--Schwarz step. Putting them into the counted event should give the limit $1$ along $n_k$ (the proof of \cref{thm:central-types-realised} with three more prescribed arrows); this is not needed for (b) and has not been done. The margins are small ($f(5.2)\approx0.049$; exponents $0.0032k$ and $0.01k$), so (b) is a statement about very large $n$ only.
+
+\emph{One configuration, two types.} $T_3$ and $T_4$ come from the same configuration and the same frame, under two valuations, as in \cref{thm:central-types-realised}.
+\end{remark}
+
+\evidence{One AI referee check (S212); the referee rebuilt the frame and the types, went through all pairs of kinds of clusters in \cref{lem:Fx-partition}, and on $600$ graphs with a planted partition (with up to five arrows changed) found that whenever $D_\sigma$ and $H_\sigma$ hold the recomputed blocks are an $\F_x$-partition. A script (\texttt{thm212\_check.py}) builds $\F_x$ ($56$ points, $128$ absent arrows), computes the types of (a) from the definition, and tests \cref{lem:Fx-partition} on planted partitions; the limit in (b) cannot be simulated. Scans of quotients of $\F_x$ with at most eight points ($211$ classes in one run, $287$ quotients in the referee's) found none that the classifier calls absent, oscillating or almost absent (one or two with eight points are left open), and in the first run none realising $t$, $T_2$, $T_3$ or $T_4$; so the classifier does not contradict (b).}
+
+\subsection*{The four types of \texorpdfstring{$K_5$}{K5}}
+
+None of the four $3$-types $t$, $T_2$, $T_3$, $T_4$ of $K_5$ separates $\MLas$ from $\Lam$. For each of them the formula $\neg\hat\tau$ is outside $\MLas$: for $t$, $T_3$, $T_4$ because random frames almost surely realise the type (\Sref{207}, \cref{thm:central-types-realised}), and for $T_2$ because it is almost surely realised along a set of sizes (\Sref{213}). And each type is realised by a finite frame with a central point that is not absent, so $\neg\hat\tau$ is outside $\Lam$ as well: for $t$ by a present frame with ten non-central points (\Sref{208}), for $T_2$ by an oscillating frame with $16$ points (\Sref{214}), and for $T_3$ and $T_4$ by $\F_x$ (\cref{thm:Fx}). In the terms of \cref{prop:types}, all four types lie in $\mathcal N_{3,1}$, although no frame with at most five non-central points that is not absent realises them. A formula of depth $3$ with one variable that separates $\MLas$ from $\Lam$ would have to come from a $3$-type that is consistent with $\MLr\oplus\kappa$ through a frame other than $K_5$. The search for such types is the subject of \cref{ch:the-finite-frame-property-at-depth-three}.
