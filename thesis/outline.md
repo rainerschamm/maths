@@ -1,6 +1,17 @@
-# Outline of the overview document (draft, 11 December 2026)
+# Outline of the monograph, Part 1 (draft, 12 December 2026)
 
 *A plan for one cohesive document, written from the statement review ([statement-review.md](statement-review.md)), the index ([statements/README.md](statements/README.md)) and [logic.md](logic.md). It lists chapters, what each must prove or cite, and the home of every statement. Drafted by an AI session; not reviewed by a person. Nothing here is a new claim.*
+
+## Decisions (12 December 2026)
+
+- **Format: LaTeX.** One monograph, `amsbook` with standard packages only, as for the notes in `note/`, in a new directory `thesis/monograph/` with one file per chapter.
+  - Figures are the SVGs of `statements/images/` converted to PDF. Headless Chrome is the one converter on this machine, so a small script does the conversion.
+  - No TeX is installed here, so the source is written to compile elsewhere.
+- **Part 1 and Part 2.** This monograph is **Part 1**: what is proved, organised as below. **Part 2**, to be written later, takes up the open questions: the types with $g_1$, the finite frame property beyond depth 3, decidability of absence, seven points, and the questions of chapter 15.
+  - To avoid two meanings of "part", the five divisions of Part 1 are called **Sections I to V**. In LaTeX they are `\part` with `\partname` set to "Section".
+- **Appendix A1 has only the six-point theorems that some class needs.** These are theorems without which a present six-point class would have no proof in Part 1, together with the lemmas and earlier theorems their proofs are written against.
+  - A check computed this list. It ran `CentralFrames.classify(6)` and, for each of the 648 present classes, every presence rule of the main chapters, including 184 to 187, 190, 191 and 192. Of the 648, 113 are accepted by no main-chapter rule. Each of those 113 is accepted by exactly one of the theorems listed under A1.
+  - The other six-point theorems (103, 105, 116, 117, 119, 124, 134, 135) are left out of Part 1. Every class they settle has a proof in the main chapters. The concordance names that proof.
 
 ## Aim and spine
 
@@ -12,17 +23,17 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 4. Whether $ML^{as} = \Lambda$ (the finite frame property) is open. It is reduced to types (Proposition 218) and decided type by type at depth 3 with one variable, except for 19,759 normal forms, all of them with $g_1$.
 5. To get there, one must decide which finite frames are absent. That is complete up to six non-central points, and closed but not complete at seven. It needs a set of absence, presence and oscillation theorems, and it shows that a frame's formula can have no limiting probability.
 
-**Proposed title:** *Almost sure frame validity: towards an axiomatisation of $ML^{as}$.*
+**Proposed title:** *Almost sure frame validity: towards an axiomatisation of $ML^{as}$. Part 1.*
 
 ## Conventions for the document
 
 - **Statement numbers.** The global numbers 1 to 238 are kept as labels; the document numbers its own results and gives the repository number in brackets at first mention. A concordance in an appendix maps one to the other.
-- **Depth of treatment.** **Bold** numbers below are main results, proved in full. Plain numbers are steps, proved in full or sketched. Numbers marked (h) are historical steps superseded by a named later statement; they are cited in passing, with what superseded them. Numbers marked (A) go to an appendix: proved there or summarised in a table.
+- **Depth of treatment.** **Bold** numbers below are main results, proved in full. Plain numbers are steps, proved in full or sketched. Numbers marked (h) are historical steps superseded by a named later statement; they are cited in passing, with what superseded them. Numbers marked (A) are proved in appendix A1. Numbers marked (X) are left out of Part 1, because every class they settle is proved in the main chapters.
 - **Range of p.** Each result states its range of $p$, and each chapter opens by saying whether it is for every $p$ or for $p = \tfrac12$.
 - **Evidence.** Each result carries a footnote with its kind of evidence: proof refereed by AI sessions (with the count), computer-checked hypotheses (with the script), or numerics only. The front matter says plainly that no person has reviewed the 2026 work.
 - **Figures.** Figures come from `statements/images/` (named below by statement number) and from the overview figures `three-point-frames.svg`, `four-point-frames.svg` and `five-point-frames.svg`.
 
-## Part I. The question and the logics
+## Section I. The question and the logics
 
 ### Chapter 1. Introduction
 
@@ -72,7 +83,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 - **Homes:** 95, 96, 97 (h), 98, 203, 204, 205, 218.
 - **Figures.** 203, 205.
 
-## Part II. Which frames are absent
+## Section II. Which frames are absent
 
 ### Chapter 4. Absence by structure
 
@@ -150,10 +161,10 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
   5. Seven points: 96,928,992 classes, of which 3,721 are unsettled (3,412 open, 255 almost absent, 54 oscillating).
   6. The classifier as a rule chain: rule order, late rules, what rests on what (from [dependencies.md](dependencies.md)), and the tests that no absence rule and presence rule meet.
   7. Patterns visible in the classification, and the ranges of $p$ where a category changes.
-- **Homes:** none (the statements are homed in chapters 4 to 8 and appendix A1).
+- **Homes:** none. The statements are homed in chapters 4 to 8 and appendix A1. A table gives, for each rule, its class count and where its proof is (chapter, A1, or a general theorem for the rules marked X).
 - **Figures.** `three-point-frames.svg`, `four-point-frames.svg`, `five-point-frames.svg`, and a table of rules with class counts.
 
-## Part III. The characteristic formulae as axioms
+## Section III. The characteristic formulae as axioms
 
 ### Chapter 10. The axiom frames: structure and number
 
@@ -188,7 +199,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 - **Figures.** 171, 173.
 - **Range of p.** Every $p$.
 
-## Part IV. Beyond the characteristic formulae: depth three
+## Section IV. Beyond the characteristic formulae: depth three
 
 ### Chapter 12. Types of depth 3 with one variable
 
@@ -242,11 +253,11 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 - **Homes:** 222 (h), 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 238.
 - **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table.
 
-## Part V. Outlook
+## Section V. Outlook
 
-### Chapter 15. Towards an axiomatisation
+### Chapter 15. Open questions (taken up in Part 2)
 
-- **Purpose.** What an axiomatisation of $ML^{as}$ would have to contain, and what is open.
+- **Purpose.** Close Part 1 with what an axiomatisation of $ML^{as}$ would have to contain, and hand the open questions to Part 2. A short chapter: the questions are stated here and worked on there.
 - **Contents.**
   1. The candidate: $\Lambda$, axiomatised by $ML^r$, the $\chi_F$ and type-forbidding formulae. What the depth-3 evidence says for and against.
   2. Open problems, ranked by their bearing on the goal:
@@ -262,10 +273,27 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 
 ## Appendices
 
-- **A1. The six-point presence and oscillation theorems.**
-  - **Purpose.** The single-class second moments that are not covered by the determined schemes of chapter 6.
-  - **Contents.** One table: the theorem, its classes, its idea in one line, and its coinciding-arrows lemma. Full proofs for those that no general theorem covers (104, 121, 123, 126 to 129, 136, 138, 140, 150, 153, 155, 158); the rest are summarised with a pointer to the theorem that now contains them.
-  - **Homes (A):** 103, 104, 105 (h), 107 (h), 112, 113, 114, 115 (h), 116, 117 (h), 118, 119, 120, 121, 122, 123, 124, 125, 126, 127, 128, 129, 130, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140 (h), 141, 142, 143, 149, 150, 152, 153, 154, 155, 156, 157, 158.
+- **A1. The six-point presence theorems that some class needs.**
+  - **Purpose.** Complete the proof of the six-point classification. These are the 113 present classes that no presence theorem of chapters 6 and 7 accepts.
+  - **Contents.**
+    - A table of the 113 classes, each with its theorem.
+    - Then the theorems, grouped by kind, each with its coinciding-arrows lemma:
+      - seed and class: 112 with 113, 114, 130, 132, 133, 149;
+      - the chain on frame 15831: 125, 126, 127, 128, 129;
+      - two parts: 153 with 152, 158 with 156 and 157;
+      - anchor and seed: 107, 139, 140, 142, 143, 150;
+      - mutual pairs: 115, 118, 131, 141, 155 with 154;
+      - triangles and cycles: 121 with 120, 123 with 122, 136, 138 with 137;
+      - two choices: 104.
+    - Classes needed per theorem (of the 113): 104: 1; 112/114: 15; 118: 1; 121: 1; 123: 3; 126 to 129: 1 each; 130: 6; 131: 2; 132: 4; 133: 2; 136: 1; 138: 4; 139: 24; 141: 4; 142: 31; 143: 7; 149: 5; 150: 4; 153, 155, 158: 1 each. A class accepted by two of these theorems is counted under each.
+    - These theorems are included only because other proofs are written against them; their own classes have proofs elsewhere:
+      - 107: 139, 149 and 150 are written as changes to it;
+      - 115: 155 is written as changes to it;
+      - 125: the full second moment behind 126 to 133 and 153;
+      - 140: 142 takes over its estimates.
+    - A note on what the general theorems (184 to 187, 190, 191) would need in order to absorb these classes. This is a question for Part 2.
+  - **Homes (A):** 104, 107, 112, 113, 114, 115, 118, 120, 121, 122, 123, 125, 126, 127, 128, 129, 130, 131, 132, 133, 136, 137, 138, 139, 140, 141, 142, 143, 149, 150, 152, 153, 154, 155, 156, 157, 158.
+  - **Not in Part 1 (X):** 103, 105, 116, 117, 119, 124, 134, 135. Their classes are proved in the main chapters (by 184 to 187, 191 and the older rules of chapters 6 and 7); the concordance lists them with that proof.
 - **A2. Computations and software.** The Java classifier, the check scripts, the kinds of evidence and what each does not show (from [REVIEW.md](../REVIEW.md), section 4), and how to reproduce every count.
 - **A3. The 2002 thesis.** What it proved, what it labelled by growth rate, and the corrections (Corrections.txt; pages 34 and 35).
 - **A4. Concordance.** Repository number to document number to chapter, for all 238 statements, with the AI-check counts.
@@ -273,18 +301,18 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 
 ## Rough length
 
-| Part | Chapters | Pages (estimate) |
+| Section | Chapters | Pages (estimate) |
 |---|---|---|
 | I | 1–3 | 25 |
 | II | 4–9 | 110 |
 | III | 10–11 | 45 |
 | IV | 12–14 | 80 |
 | V | 15 | 8 |
-| Appendices | A1–A5 | 60 |
-| Total | | about 330 |
+| Appendices | A1–A5 | 50 |
+| Total | | about 320 |
 
-Most of the length is in proofs that already exist in the statement files. The new writing is the introductions, the bridges between chapters, chapter 9 and chapter 15.
+Most of the length is in proofs that already exist in the statement files. The new writing is the introductions, the bridges between chapters, chapter 9 and chapter 15. With the smaller appendix A1 the estimate is about 300 pages.
 
 ## Checked
 
-Every statement from 1 to 238 has exactly one home above. `python3` over this file's "Homes" lines finds 238 distinct numbers, with no number missing and none repeated.
+Every statement from 1 to 238 has exactly one home above, counting the list "Not in Part 1 (X)" as a home. A script over this file's "Homes" and "Not in Part 1" lines finds 238 distinct numbers, with no number missing and none repeated. The list for A1 comes from a run of a scratch program over `CentralFrames.classify(6)` on 12 December 2026. The program was not kept; it takes 5 seconds and is easy to rebuild from the rule chain in `CentralFrames.status`.
