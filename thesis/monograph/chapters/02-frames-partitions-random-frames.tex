@@ -55,9 +55,9 @@ Two special cases are used often. Collapsing a set $T$ of non-central points int
 
 \section{Characteristic formulae}\label{sec:chi}
 
-On a $2$-step complete frame the modality $\A\psi:=\Box\Box\psi$ is universal: it holds at a point if and only if $\psi$ holds at every point. We write $\E\psi:=\Diamond\Diamond\psi$. For a finite frame $\F$ with points $s_1,\dots,s_k$ and propositional variables $p_1,\dots,p_k$ let
+On a $2$-step complete frame the modality $\A\psi:=\Box\Box\psi$ is universal: it holds at a point if and only if $\psi$ holds at every point. We write $\Emod\psi:=\Diamond\Diamond\psi$ (and keep $\E$ for expectation). For a finite frame $\F$ with points $s_1,\dots,s_k$ and propositional variables $p_1,\dots,p_k$ let
 \begin{gather*}
-\delta_\F=\bigwedge_i\E p_i\wedge\bigvee_ip_i\wedge\bigwedge_{i\ne j}(p_i\to\neg p_j)\wedge\bigwedge_{s_i\to s_j}(p_i\to\Diamond p_j)\wedge\bigwedge_{s_i\not\to s_j}(p_i\to\neg\Diamond p_j),\\
+\delta_\F=\bigwedge_i\Emod p_i\wedge\bigvee_ip_i\wedge\bigwedge_{i\ne j}(p_i\to\neg p_j)\wedge\bigwedge_{s_i\to s_j}(p_i\to\Diamond p_j)\wedge\bigwedge_{s_i\not\to s_j}(p_i\to\neg\Diamond p_j),\\
 \chi_\F=\neg\A\delta_\F
 \end{gather*}
 \cite[Definition~2.2]{Gor20}. The formula $\chi_\F$ has $k$ variables and modal depth $4$. Over $\MLr$ it is interderivable with a formula of depth $3$ in $\lceil\log_2k\rceil$ variables (\Sref{205}).
@@ -67,7 +67,7 @@ Let $\G$ be $2$-step complete and $\F$ finite. Then $\G\not\models\chi_\F$ if an
 \end{lemma}
 
 \begin{proof}
-$\G$ refutes $\chi_\F$ if and only if under some valuation $\delta_\F$ holds at every point of $\G$. Then the sets $V(p_i)$ are non-empty (by $\E p_i$) and partition the points of $\G$. By the last two groups of conjuncts, the map $u\mapsto s_i$ for $u\in V(p_i)$ is a p-morphism onto $\F$. Conversely, the fibres of an onto p-morphism give such a valuation.
+$\G$ refutes $\chi_\F$ if and only if under some valuation $\delta_\F$ holds at every point of $\G$. Then the sets $V(p_i)$ are non-empty (by $\Emod p_i$) and partition the points of $\G$. By the last two groups of conjuncts, the map $u\mapsto s_i$ for $u\in V(p_i)$ is a p-morphism onto $\F$. Conversely, the fibres of an onto p-morphism give such a valuation.
 \end{proof}
 
 If $\F$ itself is $2$-step complete, the direction ``$\G\onto\F$ implies $\G\not\models\chi_\F$'' holds for every frame $\G$, since $\F\not\models\chi_\F$ and validity is preserved by onto p-morphisms.
@@ -101,7 +101,7 @@ If $\F\onto\F'$, then $\chi_{\F'}\vdash_K\chi_\F$. Consequently, if $\F'$-partit
 \end{lemma}
 
 \begin{proof}
-Let $h:\F\onto\F'$, with points $s_i$ of $\F$ and $s'_k$ of $\F'$, and substitute $p'_k:=\bigvee_{h(s_i)=s'_k}p_i$ in $\delta_{\F'}$. Then $\delta_\F$ implies the substituted $\delta_{\F'}$ in $K$: (onto) gives the conjuncts $\E p'_k$, (back) the conjuncts with $\Diamond$, and (forth) those with $\neg\Diamond$. So $\A\delta_\F\to\A\delta_{\F'}[p'/\ldots]$ is a theorem of $K$, and contraposition and substitution give $\chi_{\F'}\vdash_K\chi_\F$. For the second claim, compose p-morphisms: a frame with an $\F$-partition has an $\F'$-partition.
+Let $h:\F\onto\F'$, with points $s_i$ of $\F$ and $s'_k$ of $\F'$, and substitute $p'_k:=\bigvee_{h(s_i)=s'_k}p_i$ in $\delta_{\F'}$. Then $\delta_\F$ implies the substituted $\delta_{\F'}$ in $K$: (onto) gives the conjuncts $\Emod p'_k$, (back) the conjuncts with $\Diamond$, and (forth) those with $\neg\Diamond$. So $\A\delta_\F\to\A\delta_{\F'}[p'/\ldots]$ is a theorem of $K$, and contraposition and substitution give $\chi_{\F'}\vdash_K\chi_\F$. For the second claim, compose p-morphisms: a frame with an $\F$-partition has an $\F'$-partition.
 \end{proof}
 \evidence{One AI referee check (S9). The transfer rule of the classifier was checked against an independent enumeration of the set partitions of six points on all $291{,}968$ classes.}
 

@@ -504,3 +504,15 @@ The statements 103, 105, 116, 117, 119, 124, 134 and 135 are left out of Part 1,
 
 Each chapter goes to an independent AI referee. Not reviewed by a person.
 
+
+205. Chapter 4 of the monograph, absence by structure (12 December 2026). It covers the 34 statements 1–7, 13–28, 50, 65–70, 75, 76, 99 and 102, with figures for statements 3, 17, 25, 27 and 99 (PDFs in `thesis/monograph/figures/`, made by `scripts/figures.py`).
+- **Drafting.** Three AI sessions drafted it in parallel from the statement files under a common brief, and the parts were assembled with an opening that gives the six-point counts per rule from dependencies.md. Where a statement file and its recorded referee note disagree, the referee's version is used (65, 67, 75, 76), and statement 13 is given in its corrected form.
+- **Referees.** Two independent AI sessions refereed the chapter, one per half. They found no mathematical errors. One frame description was wrong: frame 30171 does not lack the arrow $y_2\to y_3$. There were eleven wording findings, among them two:
+  - The nested-kernel count is an upper bound for the expected number of partitions of frame 107, not equal to it.
+  - At six points the other cut-off theorems settle no classes, because those classes are settled earlier, not because the first-moment criterion overtakes them.
+  All findings were fixed.
+- **Notation.** The modality $\Diamond\Diamond$ now has its own macro `\Emod`, separate from expectation `\E`, in chapters 2 and 3.
+- **Statement files.** Statement 102 says that its referee's count of 259 remaining cases was the count at the time of that check (267 now).
+- **Check script.** `scripts/check.py` now reads the labels defined through `\statementfigure`.
+
+Not reviewed by a person.

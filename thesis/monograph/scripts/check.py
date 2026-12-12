@@ -60,6 +60,7 @@ def main():
     stno_at = defaultdict(list)
     for f, t in texts.items():
         defined.update(re.findall(r'\\label\{([^}]+)\}', t))
+        defined.update(re.findall(r'\\statementfigure\{\d+\}\{(?:[^{}]|\{[^{}]*\})*\}\{([^}]+)\}', t))
         for n in re.findall(r'\\stno\{(\d+)\}', t):
             defined.add('st:' + n)
             stno_at[int(n)].append(f)

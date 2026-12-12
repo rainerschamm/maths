@@ -1,19 +1,1397 @@
 % Chapter 4 of Part 1. Plan: thesis/outline.md, chapter 4.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** The absence theorems that need no calculation beyond one first moment: kernels, sparse frames, merged hosts, cycles, and frames without a sink.
-% - **Contents.**
-%   1. Kernels: random frames have no kernel (1, with 2); frames with a kernel are absent (**3**, 4; 6 (h) superseded by 3); this gives rule KERNEL, 108,154 six-point classes.
-%   2. The three-point frames $K_5$ and $K_9$ (5, 7).
-%   3. Cycle frames and their images (14 (h) superseded by 17, 15, 16: infinitely many independent axioms); frame 20 (13 (h)).
-%   4. The sparse-frame theorem (**17**, with 18, 19; 50 for a subset of the points); eighteen independent axioms from four points (20).
-%   5. Merged hosts (21, 22 with 23 and 24, **25**, 26) and critical cycles (**27**, 28).
-%   6. No sink: frames without a sink, or with an initial component of the absent graph that is not a single sink, are absent (**99**, **102**).
-%   7. Absence from a small sub-configuration: 65, 66, 67, 68, 69, 70, 75, 76. They are needed for five points and for TRANSFER; at six points 66 and 67 still decide 30 classes.
-% - **Homes:** 1, 2, 3, 4, 5, 6 (h), 7, 13 (h), 14 (h), 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 50, 65, 66, 67, 68, 69, 70, 75, 76, 99, 102.
-% - **Figures.** 003, 017, 025, 027, 099.
-% - **Range of p.** Every $p$ unless stated.
+% STATUS: refereed by two AI sessions (12 December 2026; no mathematical errors; one wrong frame description (30171) and eleven wording findings, all fixed), not reviewed by a person.
+% Sources: statements 1-7, 13-28, 50, 65-70, 75, 76, 99, 102. Parts A to C drafted by AI sessions from the statement
+% files, assembled and edited; counts of six-point classes from thesis/dependencies.md.
 
 \chapter{Absence by structure}\label{ch:absence-by-structure}
 
-% To be written.
+This chapter collects the absence theorems that need no more than one first-moment estimate, chosen to fit the structure of the frame. They are the oldest results of the new work and the ones that carry most of the classification. Of the $291{,}968$ classes of frames with six points:
+\begin{itemize}
+\item $108{,}154$ are settled by the kernel theorem (\cref{sec:kernels});
+\item $151{,}733$ by transfer from an absent image (\cref{lem:transfer}) with the absence results for three to five points;
+\item $30{,}687$ by the sparse-frame theorems (\cref{sec:sparse});
+\item $311$ by merged hosts and $4$ by critical cycles (\cref{sec:merged-critical});
+\item $30$ by the cut-off theorems (\cref{sec:sub-configurations}).
+\end{itemize}
+Together that is $290{,}919$ classes. The counts give, for each rule of the classifier, the classes it settles first in the order in which the rules are applied (\cref{ch:the-classification-of-small-frames}).
+
+Every result of this chapter holds for every $p$ unless it says otherwise. Some of the theorems of \cref{sec:sub-configurations} are for $p=\frac12$.
+
+The common pattern of the proofs is this. By \cref{lem:set-equations}, a partition is a family of sets that satisfy $Z(P_t)=\bigcup_{c\in N_t}P_c$. The arrows that $\F$ lacks force some clusters to be small, of about $L$ points or fewer, and force arrows to be absent between them and other clusters. A first moment over these small configurations then shows that they almost surely do not exist. Two simple counting facts recur:
+\begin{itemize}
+\item a set of $k$ points with no arrows inside it has probability $q^{k^2}$;
+\item a given point misses all of a set of $k$ points with probability $q^k$.
+\end{itemize}
+The difficulty is always to find the configuration that every partition must contain and whose expected number tends to $0$.
+
+% Chapter 4, part A: kernels, the three-point frames K_5 and K_9, cycle frames. Drafted from statements 1, 2, 3, 4, 5, 6, 7, 13, 14, 15, 16; not reviewed by a person.
+
+\section{Kernels}\label{sec:kernels}
+
+Throughout this chapter $\G_n$ is the random frame of \cref{sec:random-frames}, $q=1-p$ and $L=\log_{1/q}n$, so that $q^L=1/n$. For an $\F$-partition with prescribed clusters $(P_t)_{t\in\F}$ the arrows between different ordered pairs of clusters are independent, so the probability that given disjoint non-empty sets covering the points of $\G_n$ form an $\F$-partition is
+\begin{equation}\label{eq:Phi}
+\Phi=\prod_{c\to t}\bigl(1-q^{|P_t|}\bigr)^{|P_c|}\prod_{c\not\to t}q^{|P_c|\,|P_t|},
+\end{equation}
+the products running over ordered pairs $(c,t)$ of points of $\F$, equal or not. The first product says that every point of $P_c$ sees $P_t$, the second that no point of $P_c$ does. Every factor is at most $1$, so any subset of the factors gives an upper bound, and the expected number of $\F$-partitions is the sum of $\Phi$ over all choices of the clusters. By the first moment, $\Pr(\G_n\onto\F)$ is at most that sum.
+
+Recall from \cref{sec:frames} that a \emph{kernel} of a frame is a non-empty set $A$ with no arrows inside it, loops included, such that every point outside $A$ sees $A$. By \eqref{eq:kernel-K2} a frame with a central point maps onto $K_2$ if and only if it has a kernel. The kernel theorem below is due to Le Bars \cite{LB02}, as Goranko \cite{Gor20} reports; the proof here was found independently and gives an explicit rate for every $p$. The loops make the difference: in random digraphs without loops, kernels almost surely exist (Fernandez de la Vega \cite{FdlV90}). There an independent set of $k$ points needs $k(k-1)$ absent arrows; here it needs $k^2$, and the extra factor $q^k$ is of order $(\log n)/n$ at the relevant $k$.
+
+We write $\pi(k;u)=u^ke^{-u}/k!$ for the Poisson probabilities, $u_k=nq^k$, and $\varphi(r)=r-1-\ln r$. The function $\varphi$ is non-negative, decreasing on $(0,1]$, increasing on $[1,\infty)$, and zero only at $r=1$. For $k\ge1$ and $r>0$, Stirling's bound $k!\ge\sqrt{2\pi k}\,(k/e)^k$ gives
+\begin{equation}\label{eq:poisson-stirling}
+\pi(k;rk)=\frac{k^ke^{-k}}{k!}\,e^{-k\varphi(r)}\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le1 .
+\end{equation}
+
+\begin{lemma}\stno{2}\label{lem:poisson-sum}
+Let $\delta=\min(\varphi(q),\varphi(1/q))>0$. Then
+\[
+\sum_{k>L/2}\pi(k;u_k)\le\frac{2}{\sqrt{\pi L}}+\frac{e^{-\delta L/2}}{1-e^{-\delta}} .
+\]
+\end{lemma}
+
+\begin{proof}
+Put $r_k=u_k/k=nq^k/k$. Since $r_{k+1}/r_k=qk/(k+1)<q$, the sequence shrinks by more than a factor $q$ at each step, so at most two values of $k$ have $r_k$ in the interval $(q,1/q)$. For every other $k$, $\varphi(r_k)\ge\delta$. For the at most two exceptional $k>L/2$, \eqref{eq:poisson-stirling} gives $\pi(k;u_k)\le1/\sqrt{2\pi k}\le1/\sqrt{\pi L}$. For all other $k>L/2$ it gives $\pi(k;u_k)\le e^{-\delta k}$, and $\sum_{k>L/2}e^{-\delta k}\le e^{-\delta L/2}/(1-e^{-\delta})$.
+\end{proof}
+\evidence{Two AI referee checks (S2). The bound was also checked numerically for $q=0.1,0.5,0.9$ and $n$ up to $10^{15}$.}
+
+\begin{theorem}\stno{1}\label{thm:no-kernels}
+Let $Z_n$ be the number of kernels of $\G_n$. Then
+\[
+\E Z_n=\sum_{k=1}^n\binom nk q^{k^2}(1-q^k)^{n-k}\le\frac{2\sqrt e}{\sqrt{\pi L}}\,(1+o(1))=O\Bigl(\frac1{\sqrt{\log n}}\Bigr).
+\]
+Consequently $\Pr(\G_n\text{ has a kernel})\to0$.
+\end{theorem}
+
+The formula for $\E Z_n$ is exact: a fixed set of $k$ points is independent with probability $q^{k^2}$, and independently of that each of the other $n-k$ points sends an arrow into it with probability $1-q^k$.
+
+\begin{proof}
+Write $T_k=\binom nkq^{k^2}(1-q^k)^{n-k}$. We use
+\begin{equation}\label{eq:kernel-basic}
+\binom nk\le\frac{n^k}{k!}\le n^k,\qquad n^kq^{k^2}=q^{k(k-L)},\qquad 1-z\le e^{-z},
+\end{equation}
+and split the sum into three ranges of $k$. Assume that $n$ is large enough that $4L\le\sqrt n$.
+
+\emph{Small sets, $k\le L/2$.} Here $q^k\ge q^{L/2}=n^{-1/2}$ and $n-k\ge n/2$, so $(1-q^k)^{n-k}\le e^{-\sqrt n/2}$. By \eqref{eq:kernel-basic}, $\binom nkq^{k^2}\le q^{k(k-L)}\le q^{-L^2/4}=n^{L/4}$. Hence
+\begin{equation}\label{eq:kernel-small}
+\sum_{k\le L/2}T_k\le\frac L2\,n^{L/4}e^{-\sqrt n/2}.
+\end{equation}
+
+\emph{Large sets, $k>2L$.} Here $k-L>L$, so $\binom nkq^{k^2}\le q^{kL}=n^{-k}$, and
+\begin{equation}\label{eq:kernel-large}
+\sum_{k>2L}T_k\le\sum_{k>2L}n^{-k}\le2n^{-2L}.
+\end{equation}
+
+\emph{The middle range, $L/2<k\le2L$.} Here $q^k<n^{-1/2}$, so
+\[
+(n-k)q^k\ge nq^k-2Ln^{-1/2}\ge u_k-\tfrac12 .
+\]
+Since $n^kq^{k^2}=u_k^{\,k}$, \eqref{eq:kernel-basic} gives $T_k\le\frac{u_k^{\,k}}{k!}e^{-u_k+\frac12}=\sqrt e\,\pi(k;u_k)$, and \cref{lem:poisson-sum} gives
+\begin{equation}\label{eq:kernel-middle}
+\sum_{L/2<k\le2L}T_k\le\sqrt e\Bigl(\frac2{\sqrt{\pi L}}+\frac{e^{-\delta L/2}}{1-e^{-\delta}}\Bigr).
+\end{equation}
+
+The bounds \eqref{eq:kernel-small} and \eqref{eq:kernel-large} tend to $0$ faster than any power of $1/n$, because $n^L=e^{O((\log n)^2)}$. So \eqref{eq:kernel-middle} dominates, which proves the bound on $\E Z_n$. Finally $\Pr(Z_n\ge1)\le\E Z_n$.
+\end{proof}
+\evidence{Two AI referee checks (S1). For $p=\frac12$ the exact values of $\E Z_n$ were computed for $n$ up to $10^{12}$ and lie below the bound; the list of three-point frames with a kernel was checked against a brute-force search for p-morphisms onto $K_2$.}
+
+The rate is sharp. For $p=\frac12$ the computed values of $\E Z_n$ have peaks of height about $1/\sqrt{2\pi k}$ with $k\approx\log_2n-\log_2\log_2n$, so $\E Z_n$ is of order $1/\sqrt{\log n}$ along a sequence of sizes; between the peaks it is much smaller.
+
+\begin{theorem}\stno{3}\label{thm:kernel-absent}
+Let $\F$ be a finite frame with a kernel. Then $\Pr(\G_n\onto\F)\le\E Z_n\to0$. In particular every frame of $\C$ with a kernel is absent, for every $p$.
+\end{theorem}
+
+\begin{proof}
+Let $Y$ be a kernel of $\F$, let $\G$ be any frame with an onto p-morphism $f:\G\onto\F$, and put $A=f^{-1}(Y)$. We show that $A$ is a kernel of $\G$.
+\begin{itemize}
+\item $A$ is non-empty, because $f$ is onto and $Y$ is non-empty.
+\item $A$ is independent. If $s,t\in A$ and $s\to t$, then $f(s)\to f(t)$ by (forth), with both in $Y$. This contradicts the independence of $Y$.
+\item Every point outside $A$ sees $A$. Let $s\notin A$. Then $f(s)\notin Y$, so $f(s)\to y$ for some $y\in Y$. By (back) there is $t$ with $s\to t$ and $f(t)=y$, so $t\in A$.
+\end{itemize}
+Hence every frame with an $\F$-partition has a kernel, and $\Pr(\G_n\onto\F)\le\Pr(Z_n\ge1)\le\E Z_n\to0$ by \cref{thm:no-kernels}.
+\end{proof}
+\evidence{Two AI referee checks (S3). The proof needs no central point; the classifier tests exactly this hypothesis (rule KERNEL).}
+
+\statementfigure{3}{Left, a frame with a central point and a kernel; right, the preimage of the kernel under an onto p-morphism is a kernel of the random frame, so the frame maps onto $K_2$.}{fig:3}
+
+\Cref{fig:3} shows the argument. In the classifier this is the rule KERNEL. It settles $108{,}154$ of the six-point classes on its own. At three points it settles eight of the sixteen frames, patterns $0,2,3,4,6,7,12,14$: those in which some $y_i$ without a loop receives an arrow from the other non-central point, and pattern $0$, which has no arrows at all among $y_1,y_2$.
+
+\begin{corollary}\stno{4}\label{cor:kernel-axioms}
+If $\F\in\C$ has a kernel, then $\chi_\F\in\MLas\setminus\MLr$.
+\end{corollary}
+
+\begin{proof}
+$\chi_\F\notin\MLr$ by \cref{cor:chi-not-in-MLr}. By \cref{thm:kernel-absent}, $\F$ is absent, so $\chi_\F\in\MLas$ by \eqref{eq:chi-partition}.
+\end{proof}
+\evidence{One AI referee check (S4).}
+
+All these formulae follow from one. A frame $\F\in\C$ with a kernel maps onto $K_2$ by \eqref{eq:kernel-K2}, so $\chi_{K_2}\vdash_K\chi_\F$ by \cref{lem:transfer}. In particular $K_2$ is the only axiom frame with a kernel. This is noted by Goranko \cite{Gor20}, where $K_3\onto K_2$ is the running example.
+
+\begin{remark}\label{rem:kernel-expectation}
+The expected number of partitions can grow while their probability tends to $0$. Take pattern $7$ (the arrows $y_1\to y_1$, $y_1\to y_2$ and $y_2\to y_1$; the loop at $y_2$ is absent, and $\{y_2\}$ is a kernel). If $\G_n$ has a kernel $A$, the remaining points can be split between the clusters of $x$ and $y_1$ in about $2^n$ ways, and almost every split is a partition. So the expected number of partitions is roughly $\Pr(\text{kernel})\cdot2^n$, which grows. Of the eight three-point frames with a kernel, four (patterns $3,7,12,14$) have a growing expected number of partitions. This was the first sign that counting partitions does not decide absence (\cref{sec:tools}).
+\end{remark}
+
+The first proof of absence for pattern $6$ was a direct first moment; it is now a special case of \cref{thm:kernel-absent}.
+
+\begin{theorem}[superseded by \Sref{3}]\stno{6}\label{thm:K6}
+Let $K_6$ be the frame with code $6$: the arrows $y_1\to y_2$ and $y_2\to y_1$ are present and the loops at $y_1$ and $y_2$ are absent. For every $p$ the expected number of $K_6$-partitions of $\G_n$ is $O(1/\log n)$, so $K_6$ is absent.
+\end{theorem}
+
+\begin{proof}[Sketch]
+In \eqref{eq:Phi} keep the factors $q^{k_1^2}q^{k_2^2}$ (no arrows inside the clusters of $y_1$ and $y_2$) and the requirement that every point of the cluster of $x$ sees both. The resulting double sum is at most the square of a sum of the kind bounded in \cref{lem:poisson-sum}. Since $\{y_2\}$ is a kernel of $K_6$, \cref{thm:kernel-absent} gives the absence directly.
+\end{proof}
+\evidence{One AI referee check (S6). For $p=\frac12$ the computed expectation has peaks of height about $1/(2\pi\log_2n)$, so the rate cannot be improved.}
+
+\section{The three-point frames \texorpdfstring{$K_5$}{K5} and \texorpdfstring{$K_9$}{K9}}\label{sec:k5-k9}
+
+A frame of $\C$ with two non-central points is given by its pattern, the code of \cref{sec:frames} for $m=2$: bit $0$ is the loop at $y_1$, bit $1$ the arrow $y_1\to y_2$, bit $2$ the arrow $y_2\to y_1$, and bit $3$ the loop at $y_2$. Following the thesis, which treats $K_3$ (pattern $0$) and $K_4$ (pattern $2$), we write $K_N$ for the frame with pattern $N$; the subscript is not a number of points. Of the sixteen patterns, eight have a kernel (\cref{sec:kernels}). Five more, patterns $5,10,11,13,15$, are present (\Sref{8}). The remaining three are patterns $1$ and $8$, which are mirror images, and pattern $9$:
+\begin{itemize}
+\item $K_5$ (pattern $1$): the only arrow among $y_1,y_2$ is the loop at $y_1$. The absent arrows are $y_1\to y_2$, $y_2\to y_1$ and the loop at $y_2$.
+\item $K_9$ (pattern $9$): both loops are present, and there are no arrows between $y_1$ and $y_2$. The absent arrows are $y_1\to y_2$ and $y_2\to y_1$.
+\end{itemize}
+Neither has a kernel: in $K_9$ every point has a loop, and in $K_5$ the only loopless point $y_2$ is not seen by $y_1$. So \cref{thm:kernel-absent} does not apply, and their absence needs a direct first moment. Neither maps onto $K_2$. The smaller images of $K_5$ and $K_9$ are the one-point reflexive frame and, for $K_9$ only, the complete two-point frame (the quotient with the block $\{y_1,y_2\}$); both are present (\cref{sec:cycle-frames}). So $K_5$ and $K_9$ are the two axiom frames with two non-central points (\cref{cor:axiom-frames}).
+
+\begin{theorem}\stno{5}\label{thm:K5}
+For every $p$ the expected number of $K_5$-partitions of $\G_n$ is $O((\log n)^3/n)$. So $K_5$ is absent, and $\chi_{K_5}\in\MLas\setminus\MLr$.
+\end{theorem}
+
+\begin{proof}
+Fix non-empty disjoint clusters covering the points: $P_1$ of size $a$ (sent to $x$), $P_2$ of size $t$ (sent to $y_1$) and $P_3$ of size $s$ (sent to $y_2$), with $a+t+s=n$. By \eqref{eq:Phi},
+\[
+\Phi=(1-q^a)^a(1-q^t)^a(1-q^s)^a\cdot(1-q^a)^t(1-q^t)^tq^{ts}\cdot(1-q^a)^sq^{st}q^{s^2},
+\]
+the three groups being the arrows leaving $P_1$, $P_2$ and $P_3$. We keep three factors:
+\begin{equation}\label{eq:K5-Phi}
+\Phi\le q^{s^2}\cdot q^{2st}\cdot(1-q^s)^a .
+\end{equation}
+In words: $P_3$ has no arrows inside it, there are no arrows between $P_2$ and $P_3$ in either direction, and every point of $P_1$ sends an arrow into $P_3$. The clusters can be chosen in $\binom ns\binom{n-s}t$ ways. Writing $N=n-s$, so that $a=N-t$,
+\begin{equation}\label{eq:K5-sum}
+\E X_n\le\sum_{s=1}^{n-2}\binom nsq^{s^2}\sum_{t=1}^{N-1}\binom Nt\bigl(q^{2s}\bigr)^t(1-q^s)^{N-t},
+\end{equation}
+where $X_n$ is the number of $K_5$-partitions.
+
+\emph{Step 1: the sum over $t$.} Put $x=q^{2s}$ and $y=1-q^s$. Adding the non-negative term $t=N$ and using the binomial theorem and the mean value theorem for $z\mapsto z^N$ on $[y,x+y]$,
+\[
+\sum_{t=1}^{N-1}\binom Ntx^ty^{N-t}\le(x+y)^N-y^N\le Nx(x+y)^{N-1}.
+\]
+Now $x+y=1-q^s(1-q^s)\le e^{-q^s(1-q^s)}$ and $N\le n$, so
+\begin{equation}\label{eq:K5-Ts}
+\E X_n\le\sum_{s=1}^{n-2}T_s,\qquad T_s=\binom nsq^{s^2}\cdot nq^{2s}\cdot e^{-(n-s-1)q^s(1-q^s)} .
+\end{equation}
+The condition $t\ge1$ is what produces the extra factor $nq^{2s}$. Without it, the sum would contain the term $t=0$, the expected number of kernels of size $s$, which tends to $0$ only like $1/\sqrt{\log n}$.
+
+\emph{Step 2: small clusters, $s\le L/2$.} Here $q^s\ge n^{-1/2}$ and $1-q^s\ge1-q=p$. For $n$ large enough that $L/2+1\le n/2$ we have $n-s-1\ge n/2$. With $\binom ns\le n^s$ and $q^{s^2}q^{2s}\le1$, $T_s\le n^{s+1}e^{-\frac p2\sqrt n}\le n^{L/2+1}e^{-\frac p2\sqrt n}$, and
+\begin{equation}\label{eq:K5-small}
+\sum_{s\le L/2}T_s\le\frac L2\,n^{L/2+1}e^{-\frac p2\sqrt n}.
+\end{equation}
+Since $n^{L/2+1}=e^{O((\log n)^2)}$, this tends to $0$ faster than any power of $n$.
+
+\emph{Step 3: larger clusters, $s>L/2$.} Put $u=nq^s$. Then $n^sq^{s^2}=u^s$ and $nq^{2s}=u^2/n$. For the exponent in \eqref{eq:K5-Ts},
+\[
+(n-s-1)q^s(1-q^s)\ge nq^s-(s+1)q^s-nq^{2s}\ge u-C-1,
+\]
+where $C=\sup_{s\ge1}(s+1)q^s<\infty$, and $nq^{2s}<1$ because $s>L/2$. With $\binom ns\le n^s/s!$,
+\begin{equation}\label{eq:K5-large}
+T_s\le e^{C+1}\cdot\frac{u^s}{s!}\cdot\frac{u^2}n\cdot e^{-u}=\frac{e^{C+1}}n\,(s+1)(s+2)\cdot\frac{u^{s+2}e^{-u}}{(s+2)!},
+\end{equation}
+and the last fraction is a Poisson probability, at most $1$.
+\begin{itemize}
+\item For $L/2<s\le2L$, \eqref{eq:K5-large} gives $T_s\le e^{C+1}(s+1)(s+2)/n$. There are at most $2L$ such $s$, each with $(s+1)(s+2)\le(2L+2)^2$, so
+\[
+\sum_{L/2<s\le2L}T_s\le\frac{e^{C+1}\,2L\,(2L+2)^2}n .
+\]
+\item For $s>2L$ we have $u<1/n$, so the middle expression in \eqref{eq:K5-large} gives $T_s\le e^{C+1}u^{s+2}/n\le e^{C+1}n^{-(s+3)}$, and $\sum_{s>2L}T_s\le2e^{C+1}n^{-4}$.
+\end{itemize}
+
+Adding the three ranges, for all sufficiently large $n$
+\[
+\E X_n\le\frac L2\,n^{L/2+1}e^{-\frac p2\sqrt n}+\frac{e^{C+1}\,2L\,(2L+2)^2}n+\frac{2e^{C+1}}{n^4},
+\]
+and the middle term, $O((\log n)^3/n)$, dominates. The last claim follows from \cref{cor:chi-not-in-MLr} and \eqref{eq:chi-partition}.
+\end{proof}
+\evidence{One AI referee check (S5). For $p=\frac12$ and $n=6,10,20,40$ the chain of inequalities in Step 1 was verified in exact rational arithmetic; the exact expected number, computed up to $n=10^6$, is far below the bound (about $10^{-71}$ at $n=10^6$).}
+
+The bound is crude: \eqref{eq:K5-Phi} throws away the factor $(1-q^t)^a$, which forces $P_2$ to be large as well. The same proof covers $K_3$ word for word, since \eqref{eq:K5-Phi} uses only that $y_2$ has no loop, that there are no arrows between $y_1$ and $y_2$, and that $x\to y_2$. It does not cover $K_4$, which has the arrow $y_1\to y_2$.
+
+For $K_9$ both non-central clusters must be large, and the bound is a sum over pairs of sizes. Two facts about Poisson probabilities are needed.
+
+\begin{lemma}\label{lem:K9-poisson}
+\begin{enumerate}[label=(\alph*)]
+\item (Diagonal.) With $\delta=\min(\varphi(q),\varphi(1/q))$,
+\[
+\sum_{k>L/2}\pi(k;u_k)^2\le\frac2{\pi L}+\frac{e^{-\delta L}}{1-e^{-2\delta}} .
+\]
+\item (Off the diagonal.) Let $\delta'=\min(\varphi(q^{1/4}),\varphi(q^{-1/4}))>0$ and suppose $L\ge4/\ln(1/q)$. Then for all $k_1\ne k_2$ with $k_1,k_2>L/2$,
+\[
+\pi(k_2;u_{k_1})\,\pi(k_1;u_{k_2})\le e^{-\delta'L/2} .
+\]
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) As in the proof of \cref{lem:poisson-sum}, at most two values of $k$ have $r_k=u_k/k$ in $(q,1/q)$, and for those $\pi(k;u_k)^2\le1/(2\pi k)\le1/(\pi L)$ by \eqref{eq:poisson-stirling}. For all others $\pi(k;u_k)^2\le e^{-2\delta k}$, and $\sum_{k>L/2}e^{-2\delta k}\le e^{-\delta L}/(1-e^{-2\delta})$.
+
+(b) By symmetry let $k_1<k_2$, and put $d=k_2-k_1\ge1$. Write $u_{k_1}=r'k_2$ and $u_{k_2}=r''k_1$. Then
+\[
+\frac{r'}{r''}=\frac{u_{k_1}}{u_{k_2}}\cdot\frac{k_1}{k_2}=\frac{q^{-d}}{1+d/k_1}\ge\bigl(q^{-1}e^{-2/L}\bigr)^d\ge q^{-1/2},
+\]
+using $1+d/k_1\le e^{d/k_1}\le e^{2d/L}$, and $e^{-2/L}\ge q^{1/2}$ because $L\ge4/\ln(1/q)$. So $r'$ and $r''$ cannot both lie in $(q^{1/4},q^{-1/4})$: if $r''>q^{1/4}$ then $r'>q^{-1/4}$. Hence $\varphi(r')\ge\delta'$ or $\varphi(r'')\ge\delta'$. By \eqref{eq:poisson-stirling} one of the two Poisson probabilities is at most $e^{-\delta'k}$ with $k>L/2$, and the other is at most $1$.
+\end{proof}
+
+\begin{theorem}\stno{7}\label{thm:K9}
+For every $p$ the expected number of $K_9$-partitions of $\G_n$ is at most $\frac{2e}{\pi L}(1+o(1))=O(1/\log n)$. So $K_9$ is absent, and $\chi_{K_9}\in\MLas\setminus\MLr$.
+\end{theorem}
+
+\begin{proof}
+Fix non-empty disjoint clusters $P_1,P_2,P_3$ of sizes $a,k_1,k_2$ (sent to $x,y_1,y_2$), with $a+k_1+k_2=n$. By \eqref{eq:Phi},
+\[
+\Phi=(1-q^a)^a(1-q^{k_1})^a(1-q^{k_2})^a\cdot(1-q^a)^{k_1}(1-q^{k_1})^{k_1}q^{k_1k_2}\cdot(1-q^a)^{k_2}q^{k_1k_2}(1-q^{k_2})^{k_2}.
+\]
+Keeping four factors,
+\begin{equation}\label{eq:K9-Phi}
+\Phi\le q^{2k_1k_2}(1-q^{k_1})^a(1-q^{k_2})^a\le q^{2k_1k_2}e^{-a(q^{k_1}+q^{k_2})} .
+\end{equation}
+In words: there are no arrows between $P_2$ and $P_3$ in either direction, and every point of $P_1$ sends an arrow into each of them. The number of ways to choose the clusters is $M=\frac{n!}{a!\,k_1!\,k_2!}$, and
+\begin{equation}\label{eq:K9-M}
+M\le\frac{n^{k_1+k_2}}{k_1!\,k_2!},\qquad M\le3^n .
+\end{equation}
+So $\E X_n\le\sum M\Phi$ over all pairs $(k_1,k_2)$, where $X_n$ is the number of $K_9$-partitions. We split the pairs into four cases. Throughout, $n$ is large enough that $2L\le n/4$, $4L\le\frac12\sqrt n$ and $L\ge4/\ln(1/q)$.
+
+\emph{Case B: $\min(k_1,k_2)\le L/2$.} By symmetry we bound the pairs with $k_1\le L/2$ and double the result. Fix such a $k_1$ and put $N=n-k_1$. Using only $\Phi\le q^{2k_1k_2}(1-q^{k_1})^a$ and the binomial theorem,
+\[
+\sum_{k_2}\binom N{k_2}\bigl(q^{2k_1}\bigr)^{k_2}(1-q^{k_1})^{N-k_2}\le\bigl(1-q^{k_1}+q^{2k_1}\bigr)^N\le e^{-Nq^{k_1}(1-q^{k_1})}\le e^{-\frac p2\sqrt n},
+\]
+because $N\ge n/2$, $q^{k_1}\ge n^{-1/2}$ and $1-q^{k_1}\ge p$. With $\binom n{k_1}\le n^{L/2}$, the pairs of case B contribute at most $2\cdot\frac L2\cdot n^{L/2}e^{-\frac p2\sqrt n}$.
+
+In the remaining cases both clusters have more than $L/2$ points, so $q^{k_i}<n^{-1/2}$ and $nq^{2k_i}<1$.
+
+\emph{Case A: both larger than $L/2$, and $\max(k_1,k_2)>n/4$.} Then $2k_1k_2>Ln/4$, so $q^{2k_1k_2}\le n^{-n/4}$, and by \eqref{eq:K9-M} case A contributes at most $n^2\,3^n\,n^{-n/4}$.
+
+\emph{Case C: both in $(L/2,n/4]$, and $\max(k_1,k_2)>2L$.} Here $a\ge n/2$. Let $s$ be the smaller and $t>2L$ the larger of the two. By \eqref{eq:K9-M}, $Mq^{2st}\le n^{s+t}q^{2st}$.
+\begin{itemize}
+\item If $s\le3L/4$: $n^{s+t}q^{2st}=n^s(nq^{2s})^t\le n^{3L/4}$, and $aq^s\ge\frac n2n^{-3/4}$, so each term is at most $n^{3L/4}e^{-n^{1/4}/2}$.
+\item If $s>3L/4$: $n^{s+t}q^{2st}=q^{2st-L(s+t)}$. The exponent $2st-L(s+t)$ increases in $s$ and in $t$ (since $2t>L$ and $2s>L$), so it is at least its value $L^2/4$ at $s=3L/4$, $t=2L$. So each term is at most $q^{L^2/4}=n^{-L/4}$.
+\end{itemize}
+There are at most $n^2$ pairs, so case C contributes at most $n^2\bigl(n^{3L/4}e^{-n^{1/4}/2}+n^{-L/4}\bigr)$.
+
+\emph{Case D: both in $(L/2,2L]$.} This is the case that matters. Here $a\ge n-4L$ and $q^{k_i}<n^{-1/2}$, so $aq^{k_i}\ge u_{k_i}-4Ln^{-1/2}\ge u_{k_i}-\frac12$. The counting factor splits crosswise:
+\[
+n^{k_1+k_2}q^{2k_1k_2}=\bigl(nq^{k_1}\bigr)^{k_2}\bigl(nq^{k_2}\bigr)^{k_1}=u_{k_1}^{\,k_2}\,u_{k_2}^{\,k_1}.
+\]
+With \eqref{eq:K9-Phi} and \eqref{eq:K9-M},
+\begin{equation}\label{eq:K9-cross}
+M\Phi\le\frac{u_{k_1}^{\,k_2}}{k_2!}e^{-u_{k_1}+\frac12}\cdot\frac{u_{k_2}^{\,k_1}}{k_1!}e^{-u_{k_2}+\frac12}=e\cdot\pi(k_2;u_{k_1})\cdot\pi(k_1;u_{k_2}) .
+\end{equation}
+Each Poisson probability pairs the size of one cluster with the parameter of the other. For $k_1=k_2$ apply \cref{lem:K9-poisson}(a); for $k_1\ne k_2$ apply \cref{lem:K9-poisson}(b), to at most $(2L)^2$ pairs. Case D contributes at most
+\[
+e\Bigl(\frac2{\pi L}+\frac{e^{-\delta L}}{1-e^{-2\delta}}+4L^2e^{-\delta'L/2}\Bigr).
+\]
+
+The bounds of cases A, B and C tend to $0$ faster than any power of $1/n$, because $n^L=e^{O((\log n)^2)}$. In case D the last two terms are $O(L^2n^{-c})$ for a constant $c>0$, since $e^{-L}=n^{-1/\ln(1/q)}$. So the first term dominates, and $\E X_n\le\frac{2e}{\pi L}(1+o(1))$. The last claim follows as for \cref{thm:K5}.
+\end{proof}
+\evidence{Two AI referee checks (S7). For $p=\frac12$ the exact expected number was computed for $n$ up to $10^{15}$, and over all off-diagonal pairs of case D at these $n$ it was checked that $r'/r''\ge q^{-1/2}$ and that $\max(\varphi(r'),\varphi(r''))\ge\delta'$; an independent evaluation for $q\in\{0.3,0.5,0.7\}$ and $n$ up to $10^{30}$ stays below $2e/(\pi L)$.}
+
+The off-diagonal terms are what distinguish $K_9$ from $K_6$. For $K_6$ the factor $q^{k_1^2+k_2^2}$ makes the double sum a square. Here the factor $q^{2k_1k_2}$ only splits crosswise, and off the diagonal the two Poisson probabilities would need $u_{k_1}\approx k_2$ and $u_{k_2}\approx k_1$ at once; but $u_{k_1}$ and $u_{k_2}$ differ by at least a factor $1/q$ while $k_1$ and $k_2$ are nearly equal. The bound is asymptotic in a strong sense: for $p=\frac12$, $\delta'\approx0.014$, so $4L^2e^{-\delta'L/2}$ becomes small only for astronomically large $n$, although the off-diagonal part is small much earlier in computation. $K_9$ is the frame $Z_2$ of the family $Z_k$ of \cref{ch:the-axiom-frames} (\Sref{168}), and $K_2=Z_1$; a direct proof of absence for every $Z_k$ is \Sref{173}.
+
+With \cref{thm:kernel-absent,thm:K5,thm:K9} and \Sref{8}, all sixteen three-point frames are classified, for every $p$: patterns $0,1,2,3,4,6,7,8,9,12,14$ are absent and patterns $5,10,11,13,15$ present. By \cref{thm:independence}, $\chi_{K_5}$ and $\chi_{K_9}$ do not follow from $\MLr$ together with the formulae $\chi_{\F_1}$ of the frames $\F_1$ that are not images of $K_5$ (respectively $K_9$); in particular they are not consequences of $\chi_{K_2}$.
+
+\section{Cycle frames}\label{sec:cycle-frames}
+
+For $m\ge1$ let $C_m$ be the frame of $\C$ with non-central points $y_1,\dots,y_m$ in which the only arrows among the $y_i$ are
+\[
+y_1\to y_2\to\dots\to y_m\to y_1 .
+\]
+For $m\ge2$ no $y_i$ has a loop; $C_1$ is the complete frame with two points; $C_2$ is $K_6$; and $C_3$ is frame $98$ (the absent arrows among $y_1,y_2,y_3$ are the three loops and $y_2\to y_1$, $y_3\to y_2$, $y_1\to y_3$). The cycle frames were the first infinite family of axiom frames found. Their absence is now a special case of the sparse-frame theorem, \Sref{17}, and the frames $Z_k$ of \Sref{168} give an axiom frame of every size with a shorter proof; the cycle frames remain of interest for their images and as an answer to Proposition~4.7 of \cite{Gor20}.
+
+The first four-point frame proved absent without a kernel was frame $20$.
+
+\begin{theorem}[superseded by \Sref{17}]\stno{13}\label{thm:frame-20}
+Let frame $20$ be the frame of $\C$ in which the only arrows among $y_1,y_2,y_3$ are $y_1\to y_3$ and the loop at $y_2$. For every $p$ and all sufficiently large $n$, the expected number of its partitions is at most
+\[
+\tfrac32L\,(2n)^{\frac32L+1}e^{-pn^{1/4}}+2^{1+\frac32L}n^{1-\frac3{16}L},
+\]
+which tends to $0$ faster than any power of $n$. So frame $20$ is absent. Its only proper image is the one-point reflexive frame, which is present, so it is an axiom frame.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Let the clusters be $A$ and $P_1,P_2,P_3$, of sizes $a,k_1,k_2,k_3$, and $s=k_1+k_3$. In \eqref{eq:Phi} keep the absent arrows inside $P_1$, inside $P_3$ and from $P_3$ to $P_1$; those between $P_2$ and $P_1\cup P_3$ in both directions; and the required arrows from $A$ into $P_1$ and into $P_3$. Since $k_1^2+k_3^2+k_1k_3\ge\frac34s^2$, this gives $\Phi\le q^{\frac34s^2}(q^{2s})^{k_2}\bigl((1-q^{k_1})(1-q^{k_3})\bigr)^a$. The sum over $k_2$ is bounded by the binomial theorem as in \cref{thm:K5}, with $q^{k_1}+q^{k_3}\ge2q^{s/2}$. For $s\le\frac32L$ the required arrows give the factor $e^{-pn^{1/4}}$; for $s>\frac32L$ the factor $q^{\frac34s^2}$ beats $\binom ns2^s$ and leaves a geometric series with ratio $2n^{-1/8}$.
+\end{proof}
+\evidence{One AI referee check (S13), which reproduced the exact first moments for $p=\frac12$ (about $10^{-50}$ at $n=10^3$).}
+
+\begin{theorem}[superseded by \Sref{17}]\stno{14}\label{thm:cycle-frames}
+Let $\F\in\C$ have $m\ge3$ non-central points such that no $y_i$ has a loop and for all $i\ne j$ at most one of the arrows $y_i\to y_j$, $y_j\to y_i$ is present. Then for every $p$ and all sufficiently large $n$ the expected number of $\F$-partitions of $\G_n$ is at most
+\[
+\tfrac52L\,(mn)^{\frac52L}e^{-n^{1/6}/2}+2\bigl(mn^{-1/4}\bigr)^{\frac52L},
+\]
+which tends to $0$ faster than any power of $n$. So $\F$ is absent. In particular $C_m$ is absent for every $m\ge3$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Let the non-central clusters have sizes $k_1,\dots,k_m$ with sum $s$. In \eqref{eq:Phi} keep the factors $q^{k_i^2}$ (no loops), $q^{k_ik_j}$ for each $i<j$ (an absent direction), and $(1-q^{k_i})^a$ (the central cluster sees $P_i$). Since $\sum_ik_i^2+\sum_{i<j}k_ik_j\ge\frac12s^2$, and the clusters can be chosen in at most $\binom nsm^s$ ways, the expectation is at most $\sum_sT_s$ with $T_s=\binom nsm^sq^{s^2/2}(1-q^{\lfloor s/m\rfloor})^{n-s}$, keeping only the smallest cluster. For $s\le\frac52L$ the smallest cluster has at most $\frac56L$ points because $m\ge3$, which gives the factor $e^{-n^{1/6}/2}$; for $s>\frac52L$, $T_s\le(mn^{-1/4})^s$.
+\end{proof}
+\evidence{One AI referee check (S14), which reproduced the exact first moments of $C_3$ and $C_5$ for $p=\frac12$ and $n\le160$.}
+
+The hypothesis $m\ge3$ is used only for the smallest cluster: with two clusters both can have about $L$ points. Those frames (patterns $0,2,4$) have kernels. A finite digraph without odd directed cycles has a kernel (Richardson's theorem), so the frames of \cref{thm:cycle-frames} not already covered by \cref{thm:kernel-absent} are among those whose non-central part contains an odd directed cycle; $C_m$ with $m$ odd is the simplest example, and among the four-point frames the only one is frame $98$.
+
+\begin{theorem}\stno{15}\label{thm:cycle-images}
+Let $m\ge1$. The p-morphic images of $C_m$ are, up to isomorphism, exactly
+\begin{enumerate}[label=(\alph*)]
+\item the one-point reflexive frame;
+\item $C_d$ for each divisor $d$ of $m$ (including $C_1$ and $C_m$);
+\item $K_2$, if and only if $m$ is even.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $h:C_m\onto\F$ be onto, write $\F=(W,R')$ and $c=h(x)$, and take indices of the $y_i$ modulo $m$. The successors of $y_i$ in $C_m$ are $x$ and $y_{i+1}$. The point $c$ is central in $\F$: $x$ has arrows to and from every point and a loop, so by (forth) and surjectivity $c$ has arrows to and from every point of $W$, itself included.
+
+\emph{Case 1: $h(y_i)=c$ for some $i$.} Since $c$ has an arrow to every $w\in W$, (back) at $y_i$ says that every $w\in W$ is the image of a successor of $y_i$. So $W\subseteq\{c,h(y_{i+1})\}$. If $|W|=1$ we have (a). Otherwise $W=\{c,d\}$ with $d\ne c$. If $d$ has a loop, all four arrows are present and $\F=C_1$, which is in (b). Suppose that $d$ has no loop; then $\F=K_2$, and we show that $m$ is even. Let $j$ be arbitrary.
+\begin{itemize}
+\item If $h(y_j)=d$, then $h(y_{j+1})\ne d$ by (forth), since $d$ has no loop. So $h(y_{j+1})=c$.
+\item If $h(y_j)=c$, then by (back) some successor of $y_j$ is sent to $d$. It is not $x$, so $h(y_{j+1})=d$.
+\end{itemize}
+So $c$ and $d$ alternate around the cycle, which is possible only if $m$ is even. That is (c).
+
+\emph{Case 2: no $y_i$ is sent to $c$.} Put $W'=W\setminus\{c\}$, so $h$ maps $\{y_1,\dots,y_m\}$ onto $W'$. Let $w=h(y_i)$. By (forth), $w\to h(y_{i+1})\in W'$. By (back), every successor of $w$ is the image of a successor of $y_i$, so it is $c$ or $h(y_{i+1})$. Hence $w$ has exactly one successor in $W'$. Call it $\sigma(w)$; it depends only on $w$, and $h(y_{i+1})=\sigma(h(y_i))$ for all $i$. So $h(y_{1+t})=\sigma^t(w_1)$ with $w_1=h(y_1)$, and $\sigma^m(w_1)=w_1$. The sequence $w_1,\sigma(w_1),\sigma^2(w_1),\dots$ is therefore periodic from the start. Let $d$ be its period. Then $d$ divides $m$, the points $w_1,\dots,\sigma^{d-1}(w_1)$ are distinct, and they are all of $W'$ because $h$ is onto. The arrows inside $W'$ are exactly $w\to\sigma(w)$, a directed cycle of length $d$. With the central point $c$ this is $C_d$, which is (b).
+
+\emph{Converse.} Sending everything to one point gives (a). For $d\mid m$, the map $x\mapsto x$, $y_i\mapsto y_{i\bmod d}$ (with representatives $1,\dots,d$) is an onto p-morphism $C_m\onto C_d$. For even $m$, the $y_i$ with even $i$ form a kernel, so $C_m\onto K_2$ by \eqref{eq:kernel-K2}.
+\end{proof}
+\evidence{One AI referee check (S15), with a brute-force enumeration of all divisions of $C_m$ into blocks for $m=1,\dots,10$, which gives exactly the images stated.}
+
+\begin{corollary}\stno{16}\label{cor:cycle-axioms}
+Let $p$ be fixed, and let $r$ range over the odd primes.
+\begin{enumerate}[label=(\alph*)]
+\item Each $C_r$ is an axiom frame: it is absent, and its only smaller images, the one-point reflexive frame and $C_1$, are present.
+\item Let $\Phi_C=\{\chi_{C_r}:r\text{ an odd prime}\}$. Then $\Phi_C\subseteq\MLas\setminus\MLr$, and for every odd prime $r$,
+\[
+\MLr\cup\bigl(\Phi_C\setminus\{\chi_{C_r}\}\bigr)\not\models\chi_{C_r}.
+\]
+The same holds with $\chi_{K_2}$, $\chi_{K_5}$, $\chi_{K_9}$ and $\chi_{20}$ added on the left.
+\item For the other $m\ge2$ the formula $\chi_{C_m}$ is in $\MLas$ but redundant: for even $m$ it follows from $\chi_{K_2}$, and for odd composite $m$ from $\chi_{C_r}$ for any prime $r$ dividing $m$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(a) $C_r$ is absent by \cref{thm:cycle-frames} (or \Sref{17}). By \cref{thm:cycle-images} its images are the one-point reflexive frame, $C_1$ and $C_r$. Both smaller ones are present. A frame maps onto the reflexive point exactly when every point has a successor, which fails in $\G_n$ with probability at most $nq^n$. For $C_1$, split the points into two halves; they form a $C_1$-partition when every point has a successor in each half, which fails with probability at most $2nq^{\lfloor n/2\rfloor}$ (this is \Sref{10} without anchors).
+
+(b) $\chi_{C_r}\in\MLas$ by (a) and \eqref{eq:chi-partition}, and $\chi_{C_r}\notin\MLr$ by \cref{cor:chi-not-in-MLr}. For the independence, $C_r$ is a counter-model, as in \cref{thm:independence}. It validates $\MLr$ (\cref{cor:chi-not-in-MLr}). It is $2$-step complete, and by \cref{thm:cycle-images} neither $C_{r'}$ for an odd prime $r'\ne r$, nor $K_2$, $K_5$, $K_9$ or frame $20$, is an image of $C_r$; so $C_r$ validates their formulae by \cref{lem:chi}. And $C_r\not\models\chi_{C_r}$.
+
+(c) By \cref{thm:cycle-images}, $C_m$ maps onto $K_2$ for even $m$ and onto $C_r$ for $r\mid m$. Apply \cref{lem:transfer}.
+\end{proof}
+\evidence{One AI referee check (S16). The claims about Proposition~4.7 of \cite{Gor20} below were not checked by it.}
+
+So the axiom frames are not bounded in size: there is one with $r+1$ points for every odd prime $r$. In the notation of \cite{Gor20}, $\Phi_C$ is an infinite set of almost surely valid formulae none of which follows from the others over $\MLr$. This is what Proposition~4.7 there asserts for the frames $F_n$ (a central point and a path $1\to2\to\dots\to n$); unless we misread the definitions, those frames have kernels and so all map onto $K_2$ (\cref{ch:introduction}). Such a family supports Goranko's Conjecture~4.8, that $\MLas$ is not finitely axiomatisable over $\MLr$, but does not prove it, since a finite axiomatisation need not consist of formulae $\chi_\F$. The conjecture is proved in \cref{ch:not-finitely-axiomatisable} (\Sref{171}), with the frames $Z_k$. Frame $98=C_3$ is one of the eighteen sparse four-point axiom frames of \Sref{20}.
+
+% Chapter 4, part B: The sparse-frame theorem; merged hosts and critical cycles. Drafted from statements 17-28 and 50; not reviewed by a person.
+
+\section{The sparse-frame theorem}\label{sec:sparse}
+
+The kernel theorem and its relatives each look for one configuration of a fixed shape. The sparse-frame theorem is different: it uses only the number of absent arrows of $\F$ and one local condition. Its proof never counts partitions. It shows instead that two events about sets of points almost surely fail, and that every partition would need one of them.
+
+Throughout this section $\F\in\C$ has the central point $x$ and $m\ge1$ non-central points $y_1,\dots,y_m$. We write $y_i\to y_j$ if the arrow is present in $\F$ and $y_i\not\to y_j$ if not; $i=j$ is the loop. We put
+\[
+\lambda=\frac{2m+1}{2m+2},\qquad k_0=\lceil\lambda L\rceil .
+\]
+
+\begin{definition}\label{def:host}
+A non-central point $c$ is a \emph{host} (for $y_j$) if $c\ne y_j$, the arrow $c\to y_j$ is absent, and every other arrow between $c$ and the non-central points is present: $c\to y_i$ for all $y_i\ne y_j$ (the loop at $c$ included), and $y_i\to c$ for all $i$ (including $y_j\to c$).
+\end{definition}
+
+So a host misses exactly one of its $2m-1$ possible arrows to and from non-central points, and the missing one leads out of it. The two hypotheses of the theorem are
+\begin{description}
+\item[(S1)] at least $m+1$ of the $m^2$ possible arrows among the non-central points (loops included) are absent;
+\item[(S2)] $\F$ has no host.
+\end{description}
+
+\begin{lemma}\stno{18}\label{lem:no-small-clusters}
+Let $E_A$ be the event that there are a set $P$ of points with $1\le|P|<k_0$ and a set $U$ of $m-1$ points, disjoint from $P$, for which no point $w\notin P\cup U$ has all of the following properties:
+\begin{enumerate}[label=(\alph*)]
+\item no arrow from $w$ to a point of $P$;
+\item an arrow from some point of $P$ to $w$;
+\item a loop at $w$;
+\item arrows $w\to u$ and $u\to w$ for every $u\in U$.
+\end{enumerate}
+Then, for large $n$,
+\[
+\Pr(E_A)\le n^{k_0+m}\exp\Bigl(-\tfrac12p^{2m}n^{1-\lambda}\Bigr),\qquad 1-\lambda=\frac1{2m+2}.
+\]
+Moreover, let $\G\notin E_A$ and let $(A,P_1,\dots,P_m)$ be an $\F$-partition of $\G$. If the non-central point $y_j$ has no host, then $|P_j|\ge k_0$. In particular, if $\F$ satisfies (S2), every cluster $P_1,\dots,P_m$ has at least $k_0$ points.
+\end{lemma}
+
+The event $E_A$ depends only on $m$, $p$ and $n$, not on the frame. \Cref{thm:sparse-subset,thm:critical-cycles} rely on this.
+
+\begin{proof}
+\emph{The probability.} Fix $P$ with $|P|=k<k_0$ and $U$. For a point $w\notin P\cup U$ the four properties concern the $k$ arrows from $w$ to $P$, the $k$ arrows from $P$ to $w$, the loop at $w$, and the $2(m-1)$ arrows between $w$ and $U$. These are distinct arrows, so
+\[
+\Pr(w\text{ has (a)--(d)})=q^{k}(1-q^{k})\,p\,p^{2(m-1)}\ge q^kp^{2m}\ge p^{2m}n^{-\lambda},
+\]
+using $1-q^k\ge p$ and $k<\lambda L$. For different $w$ the arrows involved are different, so the events are independent. For $n$ so large that $n-k_0-m\ge n/2$,
+\[
+\Pr(\text{no }w\text{ has (a)--(d)})\le\bigl(1-p^{2m}n^{-\lambda}\bigr)^{n/2}\le\exp\Bigl(-\tfrac12p^{2m}n^{1-\lambda}\Bigr).
+\]
+There are at most $n^{k+m-1}$ pairs $(P,U)$ with $|P|=k$, and fewer than $k_0\le n$ values of $k$. A union bound gives the claim.
+
+\emph{The consequence.} Suppose $|P_j|<k_0$. Choose one point $u_i\in P_i$ for every $i\ne j$, and let $U$ be the set of these $m-1$ points. Since $\G\notin E_A$, there is a point $w\notin P_j\cup U$ with (a)--(d). The point $w$ is not in $P_j$, by choice. It is not in $A$: since $x\to y_j$, every point of $A$ has a successor in $P_j$, which contradicts (a). So $w\in P_c$ for some $c\ne j$. Now read off the arrows of $y_c$ in $\F$:
+\begin{itemize}
+\item $y_c\not\to y_j$, since otherwise $w$ would have a successor in $P_j$, contradicting (a);
+\item $y_j\to y_c$, since by (b) there is an arrow from $P_j$ to $P_c$;
+\item $y_c\to y_c$, since by (c) there is an arrow inside $P_c$;
+\item for $i\notin\{j,c\}$, $y_c\to y_i$ and $y_i\to y_c$, since by (d) there are arrows $w\to u_i$ and $u_i\to w$ between $P_c$ and $P_i$.
+\end{itemize}
+So $y_c$ is a host for $y_j$. This argument uses no hypothesis on $\F$ other than that $y_j$ has no host.
+\end{proof}
+\evidence{Two AI referee checks (S18).}
+
+In words: a small set $P$ leaves many points that send no arrow into it. In a random frame these points show every possible pattern of the other arrows. All of them must lie in clusters that may miss $P_j$, and the richest of them force such a cluster to have all its other arrows, that is, to be a host.
+
+\begin{lemma}\stno{19}\label{lem:not-all-large}
+Assume (S1). Let $E_B$ be the event that there are disjoint sets $S_1,\dots,S_m$ of points, each of exactly $k_0$ points, with no arrow from $S_i$ to $S_j$ whenever $y_i\not\to y_j$ (including $i=j$). Then $\Pr(E_B)\le n^{-k_0/2}$ for every $n$.
+\end{lemma}
+
+\begin{proof}
+There are at most $n^{mk_0}$ such tuples. Let $f\ge m+1$ be the number of absent arrows among the non-central points. For a fixed tuple, each absent arrow $y_i\not\to y_j$ forbids $k_0^2$ arrows of $\G$, and these sets of arrows are disjoint for different pairs $(i,j)$. So the tuple has the property with probability $q^{fk_0^2}$, and
+\[
+\Pr(E_B)\le n^{mk_0}q^{fk_0^2}=q^{\,k_0(fk_0-mL)}.
+\]
+Now $fk_0\ge(m+1)\lambda L=\frac{2m+1}2L=mL+\frac L2$. Hence $\Pr(E_B)\le q^{k_0L/2}=n^{-k_0/2}$.
+\end{proof}
+\evidence{One AI referee check (S19).}
+
+\begin{theorem}[the sparse-frame theorem]\stno{17}\label{thm:sparse}
+Let $\F\in\C$ have $m$ non-central points and satisfy (S1) and (S2). Then for every fixed $p\in(0,1)$ and all sufficiently large $n$,
+\[
+\Pr(\G\text{ has an }\F\text{-partition})\le n^{k_0+m}\exp\Bigl(-\tfrac12p^{2m}n^{\frac1{2m+2}}\Bigr)+n^{-k_0/2}.
+\]
+So $\F$ is absent, and $\chi_\F\in\MLas\setminus\MLr$.
+\end{theorem}
+
+The first term tends to $0$ faster than any power of $n$; the second is $e^{-c(\log n)^2}$. The theorem bounds the probability that a partition exists, not the expected number of partitions, and the latter can grow (\cref{rem:sparse}).
+
+\begin{proof}
+Let $E_A$ and $E_B$ be the events of \cref{lem:no-small-clusters,lem:not-all-large}. Suppose $\G\notin E_A\cup E_B$ has an $\F$-partition $(A,P_1,\dots,P_m)$. By \cref{lem:no-small-clusters} and (S2), every $P_i$ has at least $k_0$ points. Choose $S_i\subseteq P_i$ with exactly $k_0$ points. If $y_i\not\to y_j$ there is no arrow from $P_i$ to $P_j$, so none from $S_i$ to $S_j$. Thus $\G\in E_B$, a contradiction. Therefore
+\[
+\Pr(\G\text{ has an }\F\text{-partition})\le\Pr(E_A)+\Pr(E_B),
+\]
+and the two lemmas bound these terms. The last claim follows by \eqref{eq:chi-partition} and \cref{cor:chi-not-in-MLr}.
+\end{proof}
+\evidence{One AI referee check (S17). The classifier's test of (S1) and (S2) (rule SPARSE) was compared with an independent implementation on all frames with up to five points and all $291{,}968$ six-point classes; no frame it accepts satisfies a presence rule or is the image of one that does, and a unit test checks that no frame with at most five points satisfies both this theorem and the anchor construction (\Sref{10}).}
+
+\statementfigure{17}{Left: frame $20$, in which $7$ of the $9$ arrows among $y_1,y_2,y_3$ are absent and no point is a host. Right: the two steps of the proof; without a host no cluster is smaller than $k_0$ (\cref{lem:no-small-clusters}), and with $m+1$ absent arrows the clusters cannot all have $k_0$ points (\cref{lem:not-all-large}).}{fig:17}
+
+\Cref{fig:17} shows the two steps for frame $20$. The proof rests only on the definition of an $\F$-partition and the independence of the arrows; it uses no earlier statement and no estimate of the number of partitions.
+
+\begin{remark}\label{rem:sparse}
+\emph{Both hypotheses are needed for the proof.} (S1): with exactly $m$ absent arrows the proof and the rate fail. The frames $K_6$ and $K_9$ (two non-central points, two absent arrows, no host) are absent, but their expected numbers of partitions decay only like $1/\log n$ (\Sref{6}, \Sref{7}), and the sets of \cref{lem:not-all-large}, of about $L$ points with the required missing arrows, then exist with probability of order $1/\log n$. The kernel frame $K_2$ ($m=1$, one absent arrow) and frames $311$ and $371$ (\cref{thm:critical-cycles}) also have exactly $m$ absent arrows and no host. These are the \emph{critical} frames; they need a Poisson estimate as in \Sref{7}. (S2): a host really allows a small cluster. The present frames with codes $10$ and $11$ (two non-central points; $y_2\not\to y_1$, and in code $10$ also no loop at $y_1$) have $y_2$ as a host for $y_1$, and the construction of \Sref{8} makes $P_1$ a single point, with the host's cluster the set of points that send no arrow to it. With three non-central points, frame $91$ (absent: $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$ and the loop at $y_3$; $y_1$ is a host for $y_3$) is present, and frames $93$ and $107$ have a host and are absent only by \cref{thm:merged-hosts}.
+
+\emph{Probability, not expectation.} Frames $27$, $31$ and $283$ satisfy (S1) and (S2), so they are absent, yet their expected numbers of partitions grow. Frame $27$ has among $y_1,y_2,y_3$ only the arrows $y_1\to y_1$, $y_1\to y_2$, $y_2\to y_1$ and $y_2\to y_2$. At $p=\frac12$, $\log_{10}$ of its expected number is $1.2$, $1.6$ and $1.9$ at $n=40,80,160$, about $n/2$. The reason: take a single point $v$ without a loop as $P_3$, put the points with an arrow to $v$ into $A$, and split the points with no arrow to or from $v$ between $P_1$ and $P_2$ in any way. Counting these with their probabilities gives about $nq\,(p+2q^2)^n$, which is $n/2$ at $p=\frac12$; the factor $2$ is the free choice between $P_1$ and $P_2$. But such a partition exists only if no point has ``no arrow to $v$, but an arrow from $v$'', which has probability $(1-pq)^n$. Those are exactly the points of \cref{lem:no-small-clusters}, and frame $27$ has no host for them.
+
+\emph{The bound is asymptotic.} At $p=\frac12$ the right-hand side of \cref{thm:sparse} drops below $1$ only for $n$ beyond about $10^{32}$ ($m=2$), $10^{51}$ ($m=3$) and $10^{73}$ ($m=4$), because \cref{lem:no-small-clusters} trades $\exp(-n^{1/(2m+2)})$ against $n^{k_0}$. For the eighteen four-point frames of \cref{cor:eighteen-axioms} the exact expected numbers of partitions are below $10^{-14}$ already at $n=10^3$.
+\end{remark}
+
+The proof of \cref{thm:sparse} uses (S2) for one point at a time, and (S1) only for the clusters to which \cref{lem:not-all-large} is applied. So it gives more.
+
+\begin{theorem}\stno{50}\label{thm:sparse-subset}
+Let $\F\in\C$ have $m$ non-central points, and let $Y'$ be a non-empty set of $m'$ non-central points such that
+\begin{description}
+\item[(S1$'$)] more than $m'$ of the possible arrows among the points of $Y'$ (loops included) are absent, and
+\item[(S2$'$)] no point of $Y'$ has a host in $\F$.
+\end{description}
+Then $\F$ is absent, with the bound of \cref{thm:sparse}, where $\lambda$, $k_0$ and $E_A$ are defined with $m$.
+\end{theorem}
+
+Hosts in (S2$'$) are taken in the whole frame, relative to all $m$ non-central points.
+
+\begin{proof}
+By \cref{lem:no-small-clusters}, outside $E_A$ every cluster $P_y$ with $y\in Y'$ has at least $k_0$ points. Choose $S_y\subseteq P_y$ with exactly $k_0$ points for $y\in Y'$. As in \cref{lem:not-all-large}, the probability that there are $m'$ disjoint sets of $k_0$ points with no arrow from $S_y$ to $S_{y'}$ whenever $y\not\to y'$ is at most
+\[
+n^{m'k_0}q^{fk_0^2}=q^{\,k_0(fk_0-m'L)},
+\]
+where $f\ge m'+1$ is the number of absent arrows among the points of $Y'$. Now
+\[
+fk_0\ge(m'+1)\frac{2m+1}{2m+2}L\ge m'L+\frac L2,
+\]
+because $(m'+1)(2m+1)\ge(2m'+1)(m+1)$ is equivalent to $m\ge m'$. So the probability is at most $n^{-k_0/2}$.
+\end{proof}
+\evidence{One AI referee check (S50). The classifier's rule tests exactly (S1$'$) and (S2$'$).}
+
+\Cref{thm:sparse} is the case where $Y'$ is the set of all non-central points. The subset form allows the frame to have hosts, as long as some set of points without hosts is already too sparse. It adds nothing with two or three non-central points, and settles $9$ further frames with four.
+
+\medskip
+
+The classifier tests (S1) and (S2) on all frames up to relabelling. With two, three and four non-central points it finds:
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+non-central points & classes & (S1) and (S2) hold & of these, not absent by kernel or transfer\\
+\midrule
+$2$ & $10$ & $3$: $K_3$, $K_5$, $K_4$ (codes $0$, $1$, $2$) & $1$: $K_5$\\
+$3$ & $104$ & $71$ & $18$\\
+$4$ & $3044$ & $2705$ & $361$\\
+\bottomrule
+\end{tabular}
+\end{center}
+With \cref{thm:sparse-subset} the rule SPARSE covers $370$ classes with four non-central points. The eighteen new frames with three non-central points have the codes
+\[
+20,\ 21,\ 28,\ 29,\ 73,\ 82,\ 83,\ 89,\ 98,\ 99,\ 105,\ 113,\ 115,\ 121,\ 211,\ 214,\ 285,\ 309.
+\]
+They are exactly the frames whose expected numbers of partitions were seen to decay fast in the numerical study of the four-point frames.
+
+\begin{corollary}\stno{20}\label{cor:eighteen-axioms}
+The eighteen frames listed above are axiom frames. So each of their formulae $\chi_\F$ is in $\MLas\setminus\MLr$ and does not follow from $\MLr$ together with the formulae of all other absent frames.
+\end{corollary}
+
+\begin{proof}
+They are absent by \cref{thm:sparse}. None of them has a kernel or maps onto $K_5$ or $K_9$, and the frames with at most two non-central points are classified, so none has a smaller absent p-morphic image. Apply \cref{cor:axiom-frames}.
+\end{proof}
+\evidence{One AI referee check (S20), which recounted the table with the classifier: $104$ classes, $71$ satisfying (S1) and (S2), the $18$ new ones as listed, and their images with two non-central points only present frames.}
+
+Some earlier results are special cases of \cref{thm:sparse}: $K_5$ (\Sref{5}), with a better rate than the $O((\log n)^3/n)$ proved there; frame $20$ (\Sref{13}) and frame $98=C_3$; and \Sref{14}, since a loopless oriented graph on $m\ge3$ points has at least $m+\binom m2\ge m+1$ absent arrows, and no host, because a host has a loop.
+
+\section{Merged hosts and critical cycles}\label{sec:merged-critical}
+
+The sparse-frame theorem leaves two kinds of four-point frames: frames with a host, where a cluster may be small, and frames with exactly $m$ absent arrows, where the clusters can all be of size about $L$. This section deals with one family of each. In both, a first moment over a configuration of sets of points has to be computed to the end, and the answer is a negative power of $\log n$, not of $n$.
+
+We use the Poisson notation of \Sref{2}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$ and $\varphi(r)=r-1-\ln r$. We use \eqref{eq:poisson-stirling} in the form: for $k\ge1$ and $r>0$,
+\begin{equation}\label{eq:poisson-bound}
+\pi(k;rk)\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le e^{-k\varphi(r)}\le1 .
+\end{equation}
+We also put $\delta=\min(\varphi(q),\varphi(1/q))$.
+
+\subsection{Merged hosts}
+
+\begin{lemma}\stno{21}\label{lem:merging}
+Let $(P_t)_{t\in\F}$ be an $\F$-partition of $\G$, and for a set $S$ of points of $\F$ let $P_S=\bigcup_{t\in S}P_t$. Let $S,T$ be sets of points of $\F$.
+\begin{enumerate}[label=(\arabic*)]
+\item If $\F$ has no arrow from a point of $S$ to a point of $T$, then $\G$ has no arrow from $P_S$ to $P_T$.
+\item If every point of $S$ has an arrow in $\F$ to some point of $T$, then every point of $P_S$ has a successor in $P_T$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Both are immediate from the definition: an absent arrow $s\not\to t$ forbids all arrows from $P_s$ to $P_t$, and a present arrow $s\to t$ gives every point of $P_s$ a successor in $P_t$.
+\end{proof}
+\evidence{One AI referee check (S21).}
+
+So unions of clusters inherit some of the conditions. If the conditions inherited by two unions $P_S$, $P_T$ almost surely cannot be met by any two sets of points, then $\F$ is absent. This is weaker than a p-morphism onto a smaller frame (\cref{lem:transfer}), because only some of the conditions have to carry over.
+
+The new configuration is a nested kernel. Its count needs a bound for an inner sum. For $k\ge1$ and $u>0$ put
+\[
+a_w=a_w(k,u)=\frac{(uq^w)^w\,e^{-kq^w}}{w!},\qquad D(k,u)=\pi(k;u)\sum_{w\ge1}a_w,\qquad C_1=2+\frac1{e^\delta-1}.
+\]
+(The $a_w$ here are not the numbers $a_k$ of \cref{sec:tools}.)
+
+\begin{lemma}\stno{24}\label{lem:inner-sum}
+There is $k_*$, depending only on $q$, such that for all $k\ge k_*$ and $u>0$, with $\rho=u/k$:
+\begin{enumerate}[label=(\alph*)]
+\item if $\rho\le q$, then $D(k,u)\le C_1e^{-\delta k}$;
+\item if $q<\rho<1/q$, then $D(k,u)\le\dfrac{2C_1+1}{\sqrt{2\pi k}}$;
+\item if $\rho\ge1/q$, then $D(k,u)\le e^{-\delta k/2}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{A basic sum.} Let $z>0$ and $z_w=zq^w$. Then
+\begin{equation}\label{eq:basic-sum}
+\sum_{w\ge1}\pi(w;z_w)\le C_1 .
+\end{equation}
+Indeed, put $r_w=z_w/w$. Since $r_{w+1}/r_w=q\,w/(w+1)<q$, at most two values of $w$ have $r_w\in(q,1/q)$; for them use $\pi\le1$. For all others $\varphi(r_w)\ge\delta$, so $\pi(w;z_w)\le e^{-\delta w}$ by \eqref{eq:poisson-bound}, and $\sum_{w\ge1}e^{-\delta w}=1/(e^\delta-1)$.
+
+\emph{The case $u\le k$} (this covers (a) and part of (b)). With $t_w=uq^w$,
+\[
+a_w=\pi(w;t_w)\,e^{(u-k)q^w}\le\pi(w;t_w),
+\]
+so $\sum_wa_w\le C_1$ by \eqref{eq:basic-sum}, and $D(k,u)\le C_1\pi(k;u)$. If $\rho\le q$, \eqref{eq:poisson-bound} gives $\pi(k;u)\le e^{-\delta k}$, which is (a). If $q<\rho\le1$, it gives $\pi(k;u)\le1/\sqrt{2\pi k}$, within (b).
+
+\emph{The case $k<u<k/q$} (the rest of (b)). Here $1<\rho<1/q$. With $z_w=kq^w$,
+\[
+a_w=\rho^w\,\pi(w;z_w).
+\]
+Let $w_1=\lceil2\log_{1/q}k\rceil+1$. For $w\ge w_1$ we have $q^w\le qk^{-2}$, so $\rho z_w\le1/k$ and $a_w\le(\rho z_w)^w\le k^{-w}$; these terms add up to at most $1$. For $w<w_1$, $a_w\le\rho^{w_1}\pi(w;z_w)$, and by \eqref{eq:basic-sum} these add up to at most $C_1\rho^{w_1}$. So $\sum_wa_w\le C_1\rho^{w_1}+1$.
+
+For the Poisson factor we need a lower bound on $\varphi$. For $y\ge0$ one has $\ln(1+y)\le y-\frac{y^2}{2(1+y)}$: both sides vanish at $0$, and the derivatives satisfy $\frac1{1+y}\le\frac{y^2+2y+2}{2(1+y)^2}$. With $y=\rho-1$ and $\rho\le1/q$ this gives $\varphi(\rho)\ge\frac q2(\rho-1)^2$. Also $\rho^{w_1}\le e^{w_1(\rho-1)}$. Therefore
+\[
+e^{-k\varphi(\rho)}\rho^{w_1}\le\exp\Bigl(-\frac{qk}2y^2+w_1y\Bigr)\le\exp\Bigl(\frac{w_1^2}{2qk}\Bigr)\le2
+\]
+as soon as $w_1^2\le2qk\ln2$, which holds for $k\ge k_*$ because $w_1=O(\log k)$. With \eqref{eq:poisson-bound},
+\[
+D(k,u)\le\frac{e^{-k\varphi(\rho)}}{\sqrt{2\pi k}}\bigl(C_1\rho^{w_1}+1\bigr)\le\frac{2C_1+1}{\sqrt{2\pi k}} .
+\]
+
+\emph{The case $u\ge k/q$}, that is (c). Drop $e^{-kq^w}$ and $w!$: $a_w\le u^wq^{w^2}=q^{w(w-\ell)}$ with $\ell=\log_{1/q}u>0$. Each term is at most $q^{-\ell^2/4}$, and for $w\ge\ell+1$ it is at most $q^w$. So
+\[
+\sum_{w\ge1}a_w\le(\ell+1)\,q^{-\ell^2/4}+\frac1p=:B(u),\qquad\ln B(u)\le c\,(1+\ln^2u)
+\]
+for a constant $c$ depending only on $q$. Now $\ln u=\ln\rho+\ln k$, so $1+\ln^2u\le(2+2\ln^2k)(1+\ln^2\rho)$. On the other hand $c'=\inf_{\rho\ge1/q}\varphi(\rho)/(1+\ln^2\rho)$ is positive, because the quotient is continuous and positive and tends to infinity. So
+\[
+\ln B(u)\le c\,(2+2\ln^2k)(1+\ln^2\rho)\le\frac{c'k}2(1+\ln^2\rho)\le\frac{k\varphi(\rho)}2
+\]
+for $k\ge k_*$. With \eqref{eq:poisson-bound}, $D(k,u)\le e^{-k\varphi(\rho)}B(u)\le e^{-k\varphi(\rho)/2}\le e^{-\delta k/2}$.
+\end{proof}
+\evidence{One AI referee check (S24), which recomputed the constants at $p=\frac12$: $\delta\approx0.193$, $C_1\approx6.7$. Part (b) was also checked numerically at $p=\frac12$ for $20\le k<400$ and $k<u<2k$; the largest value of $\sqrt k\,D(k,u)$ found was $0.16$.}
+
+\begin{theorem}\stno{23}\label{thm:nested-kernels}
+Let $N_n$ be the number of pairs $(U,W)$ of disjoint non-empty sets of points of $\G$ such that
+\begin{enumerate}[label=(\roman*)]
+\item $U$ is independent;
+\item $W$ is independent;
+\item there is no arrow from $W$ to $U$;
+\item every point of $U$ has a successor in $W$;
+\item every point outside $U\cup W$ has a successor in $U$.
+\end{enumerate}
+Then for every fixed $p\in(0,1)$
+\[
+\E N_n\le\frac{2\sqrt e\,(2C_1+1)}{\sqrt{\pi L}}\,(1+o(1))=O\Bigl(\frac1{\sqrt{\log n}}\Bigr).
+\]
+\end{theorem}
+
+In words: $U$ is a kernel of the frame with $W$ removed, $W$ is a kernel of the frame induced on $U\cup W$, and no arrow goes from $W$ to $U$.
+
+\begin{proof}
+For fixed disjoint $U$, $W$ with $|U|=k$ and $|W|=w$, the five conditions concern disjoint sets of arrows: the $k^2$ arrows inside $U$, the $w^2$ inside $W$, the $wk$ from $W$ to $U$, the arrows from $U$ to $W$, and the arrows from the other $n-k-w$ points to $U$. So
+\[
+\E N_n=\sum_{k,w\ge1}X(k,w),\qquad X(k,w)=\binom nk\binom{n-k}w\,q^{k^2+w^2+wk}\,(1-q^w)^k\,(1-q^k)^{n-k-w}.
+\]
+Without $W$ this is the kernel sum of \Sref{1}; the new factors are $\binom{n-k}wq^{w^2+wk}(1-q^w)^k$. As in \Sref{1} we use
+\begin{equation}\label{eq:nested-basic}
+\binom nk\le\frac{n^k}{k!}\le n^k,\qquad n^kq^{k^2}=q^{k(k-L)}\le n^{L/4},\qquad1-z\le e^{-z}.
+\end{equation}
+Assume $n$ is so large that $8L\le\sqrt n$ and $L/2\ge k_*$. Split the pairs $(k,w)$ into four ranges.
+
+\emph{Range A: $w>2L$.} By \eqref{eq:nested-basic}, $\binom nkq^{k^2}\le n^{L/4}$ and $\binom{n-k}wq^{w^2}\le(nq^w)^w\le n^{-w}$. So $X(k,w)\le n^{L/4}n^{-w}$, and summing over at most $n$ values of $k$ and all $w>2L$ gives at most $2n^{1+L/4-2L}$.
+
+\emph{Range B: $w\le2L$ and $k>2L$.} Now $\binom nkq^{k^2}\le q^{k(k-L)}\le n^{-k}$ and $\binom{n-k}wq^{w^2}\le n^{L/4}$, so the sum over this range is at most $2L\cdot n^{L/4}\cdot2n^{-2L}$.
+
+\emph{Range C: $w\le2L$ and $k\le L/2$.} Here $n-k-w\ge n/2$ and $q^k\ge n^{-1/2}$, so $(1-q^k)^{n-k-w}\le e^{-\sqrt n/2}$. By \eqref{eq:nested-basic} the other factors are at most $n^{L/4}\cdot n^{L/4}$. There are at most $L^2$ such pairs, so the sum is at most $L^2n^{L/2}e^{-\sqrt n/2}$.
+
+\emph{Range D: $L/2<k\le2L$ and $1\le w\le2L$.} This is the range that matters. Here $q^k<n^{-1/2}$ and $k+w\le4L$, so $(n-k-w)q^k\ge u_k-4Ln^{-1/2}\ge u_k-\frac12$. By \eqref{eq:nested-basic}, and since $n^kq^{k^2}=u_k^{\,k}$ and $n^wq^{wk}=u_k^{\,w}$,
+\[
+X(k,w)\le\frac{u_k^{\,k}}{k!}e^{-u_k+\frac12}\cdot\frac{u_k^{\,w}q^{w^2}}{w!}(1-q^w)^k\le\sqrt e\;\pi(k;u_k)\;a_w(k,u_k).
+\]
+Summing over $w$ gives $\sum_wX(k,w)\le\sqrt e\,D(k,u_k)$. Now sum over $k$ with \cref{lem:inner-sum}. Put $\rho_k=u_k/k$. Since $\rho_{k+1}/\rho_k<q$, at most two values of $k$ have $\rho_k\in(q,1/q)$. For them, (b) and $k>L/2$ give $D\le(2C_1+1)/\sqrt{\pi L}$. For all other $k$, (a) and (c) give $D\le(C_1+1)e^{-\delta k/2}$. Hence the sum over range D is at most
+\[
+\sqrt e\left(\frac{2(2C_1+1)}{\sqrt{\pi L}}+\frac{(C_1+1)\,e^{-\delta L/4}}{1-e^{-\delta/2}}\right).
+\]
+
+The bounds for ranges A, B and C tend to $0$ faster than any power of $1/n$, and the second term for range D is $O(n^{-c})$. The first term for range D dominates.
+\end{proof}
+\evidence{One AI referee check (S23). The exact expectation was computed by direct summation at $p=\frac12$ for $n$ from $10^2$ to $10^{12}$ and compared with the first-moment sum of frame $107$ computed by different code; the two agree.}
+
+\begin{remark}\label{rem:nested-kernels}
+The expected count of nested kernels is an upper bound for the expected number of partitions of frame $107$ (\cref{thm:merged-hosts}), and agrees with it numerically: given $U=P_2$ and $W=P_3$, the rest of a partition is forced, since $P_1$ is the set of points outside $W$ with no arrow into $W$ and $A$ is the rest. At $p=\frac12$, $\log_{10}\E N_n$ is $-1.02$, $-1.41$, $-1.64$, $-1.60$, $-1.87$, $-2.29$ at $n=10^2,10^4,\dots,10^{12}$. The values oscillate like the kernel count, so no bound better than $1/\sqrt{\log n}$ along all $n$ can be expected. The closed form is asymptotic: at $p=\frac12$ the constant $2\sqrt e(2C_1+1)/\sqrt\pi$ is about $27$, but the range-D bound before \cref{lem:inner-sum} is applied is below $1$ from $n=100$ on.
+
+Two Poisson estimates are needed because the configuration is a kernel problem twice. The outer factor $\pi(k;u_k)$ is the kernel term: $U$ has about $L$ points. Given $U$, every point of $W$ must send no arrow into $U$, which has probability $q^k$, so there are about $u_k\approx k$ candidates for $W$. Among them $W$ has to be an independent set into which every point of $U$ sends an arrow. That is a kernel problem again, among about $\log n$ points instead of $n$, and its count is the inner sum.
+\end{remark}
+
+\begin{proposition}\stno{22}\label{prop:pairs-of-sets}
+In a random frame the expected number of pairs $(S,T)$ of disjoint non-empty sets of points of each of the following three types tends to $0$. Hence almost surely there is no such pair.
+\begin{description}
+\item[Type 1.] $S$ is independent, there are no arrows between $S$ and $T$ in either direction, and every point outside $S\cup T$ has a successor in $S$. The expected number is $O((\log n)^3/n)$.
+\item[Type 2.] There are no arrows between $S$ and $T$ in either direction, and every point outside $S\cup T$ has a successor in $S$ and a successor in $T$. The expected number is $O(1/\log n)$.
+\item[Type 3 (nested kernel).] $S$ and $T$ are independent, there is no arrow from $T$ to $S$, every point of $S$ has a successor in $T$, and every point outside $S\cup T$ has a successor in $S$. The expected number is $O(1/\sqrt{\log n})$.
+\end{description}
+\end{proposition}
+
+\begin{proof}
+Types 1 and 2 are what the proofs for $K_5$ and $K_9$ really show.
+
+For type 1, a fixed pair with $|S|=s$ and $|T|=t$ has the three properties with probability $q^{s^2}q^{2st}(1-q^s)^{n-s-t}$, so the expected number is
+\[
+\sum_{s\ge1}\binom nsq^{s^2}\sum_{t\ge1}\binom{n-s}t\bigl(q^{2s}\bigr)^t(1-q^s)^{n-s-t}.
+\]
+This is the sum bounded in the proof of \Sref{5} (there the term $t=n-s$ is added in its first step). Everything after that point in the proof is a bound on this sum, and gives $O((\log n)^3/n)$.
+
+For type 2, a fixed pair with sizes $k_1,k_2$ has the properties with probability $q^{2k_1k_2}(1-q^{k_1})^a(1-q^{k_2})^a$, where $a=n-k_1-k_2$. This is the probability bounded in the proof of \Sref{7}, and the number of pairs is the multinomial coefficient used there. The four cases of that proof bound the sum by $\frac{2e}{\pi L}(1+o(1))$. (That proof has $a\ge1$; the extra terms with $a=0$ fall under its cases A and B, whose bounds do not use $a\ge1$.)
+
+Type 3 is \cref{thm:nested-kernels}.
+\end{proof}
+\evidence{One AI referee check (S22), which also checked that the extra terms of type 1 and the terms $a=0$ of type 2 are covered by the proofs of \Sref{5} and \Sref{7}.}
+
+\begin{theorem}\stno{25}\label{thm:merged-hosts}
+Let $\F\in\C$, and suppose there are disjoint non-empty sets $S,T$ of non-central points such that, with $R$ the set of all other points of $\F$ (the central point included), one of the following holds in $\F$:
+\begin{enumerate}[label=(\arabic*)]
+\item $S$ is independent, there are no arrows between $S$ and $T$, and every point of $R$ has an arrow into $S$;
+\item there are no arrows between $S$ and $T$, and every point of $R$ has an arrow into $S$ and an arrow into $T$;
+\item $S$ and $T$ are independent, there is no arrow from $T$ to $S$, every point of $S$ has an arrow into $T$, and every point of $R$ has an arrow into $S$.
+\end{enumerate}
+Then $\F$ is absent, and $\chi_\F\in\MLas\setminus\MLr$.
+\end{theorem}
+
+\begin{proof}
+Given an $\F$-partition of $\G$, \cref{lem:merging} shows that $(P_S,P_T)$ is a pair of type 1, 2 or 3 in $\G$. The sets are disjoint and non-empty, and the points outside $P_S\cup P_T$ are exactly those of $P_R$. By \cref{prop:pairs-of-sets} such pairs almost surely do not exist. The last claim follows by \eqref{eq:chi-partition} and \cref{cor:chi-not-in-MLr}.
+\end{proof}
+\evidence{One AI referee check (S25). The classifier's rule MERGED tests exactly the three cases, and a unit test checks that no frame with at most five points satisfies both this theorem and the anchor construction (\Sref{10}).}
+
+\statementfigure{25}{Left: frame $93$, with the host $y_1$ for $y_2$. Right: the host is merged with $x$ into $P_R$; then $P_S=P_3$ and $P_T=P_2$ form a pair of type~1 of \cref{prop:pairs-of-sets}, and no domination from outside is required on $P_T$.}{fig:25}
+
+Frame $93$ has, among $y_1,y_2,y_3$, the absent arrows $y_1\to y_2$, $y_2\to y_3$, $y_3\to y_2$ and the loop at $y_3$; so $y_1$ is a host for $y_2$. Take $S=\{y_3\}$ and $T=\{y_2\}$, so $R=\{x,y_1\}$. Then $y_3$ has no loop, neither $y_2\to y_3$ nor $y_3\to y_2$ is present, and $x\to y_3$, $y_1\to y_3$. This is case (1), and the probability of a partition is $O((\log n)^3/n)$; numerically the expected number behaves like $(\log n)^2/n$.
+
+Frame $107$ has the absent arrows $y_1\to y_3$, $y_3\to y_2$ and the loops at $y_2$ and $y_3$; so $y_1$ is a host for $y_3$. Take $S=\{y_2\}$ and $T=\{y_3\}$, so $R=\{x,y_1\}$. Then $y_2$ and $y_3$ have no loops, $y_3\not\to y_2$, $y_2\to y_3$, and $x\to y_2$, $y_1\to y_2$. This is case (3), and the probability of a partition is $O(1/\sqrt{\log n})$.
+
+In both frames the host $y_1$ ends up in $R$ with the central point: that is the merging (\cref{fig:25}). The cluster that the host has no arrow into becomes $T$, the set on which no domination from outside is required.
+
+\begin{corollary}\stno{26}\label{cor:frames-93-107}
+Frames $93$ and $107$ are axiom frames. So $\chi_{93}$ and $\chi_{107}$ are in $\MLas\setminus\MLr$, and neither follows from $\MLr$ together with the formulae of all other absent frames.
+\end{corollary}
+
+\begin{proof}
+They are absent by \cref{thm:merged-hosts}, as shown above. Neither has a kernel or maps onto $K_5$ or $K_9$, and the frames with at most two non-central points are classified. Apply \cref{cor:axiom-frames}.
+\end{proof}
+\evidence{One AI referee check (S26).}
+
+With the eighteen frames of \cref{cor:eighteen-axioms}, frames with three non-central points now give $20$ independent axioms.
+
+\subsection{Critical cycles}
+
+\begin{theorem}\stno{27}\label{thm:critical-cycles}
+Let $\F\in\C$ have $m$ non-central points, and let $z_1,\dots,z_\ell$ be $\ell\ge3$ distinct non-central points such that, with indices taken modulo $\ell$:
+\begin{description}
+\item[(C1)] no $z_i$ has a host;
+\item[(C2)] every point of $\F$ other than $z_1,\dots,z_\ell$ has an arrow to every $z_i$;
+\item[(C3)] for every $i$, at least one of the arrows $z_i\to z_{i+1}$ and $z_{i+1}\to z_i$ is absent.
+\end{description}
+Then for every fixed $p\in(0,1)$, with $E_A$ the event of \cref{lem:no-small-clusters},
+\[
+\Pr(\G\text{ has an }\F\text{-partition})\le\Pr(E_A)+\frac{2\,e^{\ell/2}}{(\pi L)^{\ell/2}}\,(1+o(1))=O\bigl((\log n)^{-\ell/2}\bigr).
+\]
+\end{theorem}
+
+Loops play no role in the hypotheses, except through (C1).
+
+\emph{Reduction to tuples of sets.} Fix for every $i$ one absent arrow between $z_i$ and $z_{i+1}$ and call it the \emph{forbidden direction} of the pair. Because $\ell\ge3$, the $\ell$ pairs $\{z_i,z_{i+1}\}$ are different. Let $N_n$ be the number of $\ell$-tuples $(Q_1,\dots,Q_\ell)$ of disjoint sets of points of $\G$, each with at least $k_0$ points, such that
+\begin{description}
+\item[(T1)] there is no arrow between $Q_i$ and $Q_{i+1}$ in the forbidden direction, for every $i$;
+\item[(T2)] every point outside $Q_1\cup\dots\cup Q_\ell$ has a successor in every $Q_i$.
+\end{description}
+Suppose $\G\notin E_A$ has an $\F$-partition, and let $Q_i$ be the cluster of $z_i$. By (C1) and \cref{lem:no-small-clusters}, $|Q_i|\ge k_0$. (T1) holds because an absent arrow of $\F$ forbids all arrows between the two clusters in that direction. (T2) holds by (C2): a point outside the $Q_i$ lies in the cluster of a point of $\F$ that has an arrow to $z_i$. Hence
+\begin{equation}\label{eq:cycle-reduction}
+\Pr(\G\text{ has an }\F\text{-partition})\le\Pr(E_A)+\E N_n .
+\end{equation}
+For fixed sets with sizes $k_1,\dots,k_\ell$ and $s=\sum_ik_i$, (T1) and (T2) concern disjoint sets of arrows. So
+\[
+\E N_n=\sum_{k_1,\dots,k_\ell\ge k_0}X(k),\qquad X(k)=\frac{n!}{(n-s)!\,\prod_ik_i!}\;q^{\sum_ik_ik_{i+1}}\;\prod_i(1-q^{k_i})^{n-s}.
+\]
+
+\emph{Two facts about Poisson probabilities.} Let $\delta'=\min(\varphi(q^{1/4}),\varphi(q^{-1/4}))$.
+
+\begin{description}
+\item[Fact 1 (diagonal).]
+\[
+\sum_{k>L/2}\pi(k;u_k)^\ell\le\frac2{(\pi L)^{\ell/2}}+\frac{e^{-\ell\delta L/2}}{1-e^{-\ell\delta}} .
+\]
+Put $r_k=u_k/k$. Since $r_{k+1}/r_k<q$, at most two $k$ have $r_k\in(q,1/q)$, and for them $\pi(k;u_k)^\ell\le(2\pi k)^{-\ell/2}\le(\pi L)^{-\ell/2}$ by \eqref{eq:poisson-bound}. For all others $\pi(k;u_k)^\ell\le e^{-\ell\delta k}$.
+
+\item[Fact 2 (off the diagonal).] Let $L\ge L_0$, where $L_0$ depends only on $q$, and let $k_1,\dots,k_\ell\in(L/2,2L]$, not all equal. Then
+\[
+\prod_{i=1}^\ell\pi\bigl(k_i;u_{k_{i+1}}\bigr)\le e^{-\delta'L/2}.
+\]
+Write $u_{k_{i+1}}=r_ik_i$. By \eqref{eq:poisson-bound} each factor is at most $1$, and a factor with $r_i\notin(q^{1/4},q^{-1/4})$ is at most $e^{-\delta'k_i}\le e^{-\delta'L/2}$. So it is enough to show: if all $r_i$ lie in $(q^{1/4},q^{-1/4})$, then all $k_i$ are equal. Assume this. Then every $u_{k_j}$ lies between $q^{1/4}L/2$ and $2Lq^{-1/4}$, so for all $i,j$
+\[
+q^{\,k_i-k_j}=\frac{u_{k_i}}{u_{k_j}}\le4q^{-1/2},\qquad\text{hence}\qquad|k_i-k_j|\le c_0:=\tfrac12+\log_{1/q}4 .
+\]
+Since all $k_i>L/2$, this gives $k_i/k_j\le1+2c_0/L\le q^{-1/4}$ for $L\ge L_0$. Now
+\[
+\frac{r_i}{r_{i+1}}=\frac{u_{k_{i+1}}}{u_{k_{i+2}}}\cdot\frac{k_{i+1}}{k_i}=q^{\,k_{i+1}-k_{i+2}}\cdot\frac{k_{i+1}}{k_i}.
+\]
+If $k_{i+1}>k_{i+2}$ the right-hand side is at most $q\cdot q^{-1/4}=q^{3/4}$; if $k_{i+1}<k_{i+2}$ it is at least $q^{-3/4}$. But two numbers in $(q^{1/4},q^{-1/4})$ have a ratio strictly between $q^{1/2}$ and $q^{-1/2}$. So $k_{i+1}=k_{i+2}$ for every $i$.
+\end{description}
+
+\begin{proof}[Proof of \cref{thm:critical-cycles}]
+By \eqref{eq:cycle-reduction} it remains to bound $\E N_n$. Put $\varepsilon=1-\lambda=\frac1{2m+2}$. Since $m\ge\ell\ge3$, $\varepsilon\le\frac18$ and $\ell\varepsilon<\frac12$. Assume $n$ is so large that $L\ge L_0$ and $2\ell Ln^{-1/2}\le\frac12$.
+
+\emph{Range I: some $k_i$ is larger than $2L$.} Let $K=\max_ik_i>2L$. Use $n!/(n-s)!\le n^s$ and drop the other factors:
+\[
+X(k)\le n^sq^{\sum_ik_ik_{i+1}}=q^{E},\qquad E=\sum_ik_i(k_{i+1}-L).
+\]
+Write $d_i=k_i-L$, so $d_i\ge-\varepsilon L$, and let $D$ be the sum of the positive $d_i$. Then $E=L\sum_id_i+\sum_id_id_{i+1}$. Here $\sum_id_i\ge D-\ell\varepsilon L$. In $\sum_id_id_{i+1}$ a product of two numbers of the same sign is non-negative, and a product of a positive $d_i$ with a negative neighbour is at least $-\varepsilon L\,d_i$; each $d_i$ has two neighbours. So $\sum_id_id_{i+1}\ge-2\varepsilon LD$, and
+\[
+E\ge(1-2\varepsilon)LD-\ell\varepsilon L^2\ge\tfrac34LD-\tfrac12L^2 .
+\]
+Since $D\ge K-L>K/2$ and $L<K/2$, this gives $E\ge\frac38KL-\frac14KL=\frac18KL$, so $X(k)\le n^{-K/8}$. There are at most $\ell K^{\ell-1}$ size vectors with maximum $K$. Hence the sum over range I is at most $\sum_{K>2L}\ell K^{\ell-1}n^{-K/8}\le n^{-L/8}$ for large $n$.
+
+\emph{Range II: all $k_i$ are in $[k_0,2L]$.} Then $s\le2\ell L$ and $q^{k_i}\le n^{-\lambda}\le n^{-1/2}$, so
+\[
+(n-s)\,q^{k_i}\ge u_{k_i}-2\ell Ln^{-1/2}\ge u_{k_i}-\tfrac12 .
+\]
+With $n!/(n-s)!\le n^s$ and $1-z\le e^{-z}$,
+\[
+X(k)\le e^{\ell/2}\prod_i\frac{n^{k_i}q^{k_ik_{i+1}}}{k_i!}\,e^{-u_{k_i}}.
+\]
+Now $n^{k_i}q^{k_ik_{i+1}}=(nq^{k_{i+1}})^{k_i}=u_{k_{i+1}}^{\,k_i}$, and in the product over the cycle every $e^{-u_{k_j}}$ occurs exactly once. So the factors can be regrouped as
+\begin{equation}\label{eq:cycle-poisson}
+X(k)\le e^{\ell/2}\prod_{i=1}^\ell\pi\bigl(k_i;u_{k_{i+1}}\bigr).
+\end{equation}
+Each Poisson probability pairs the size of one cluster with the parameter of the next one around the cycle. Since $k_0>L/2$, Facts 1 and 2 apply. The vectors with all $k_i$ equal contribute at most $e^{\ell/2}\sum_{k>L/2}\pi(k;u_k)^\ell$, and there are at most $(2L)^\ell$ other vectors. Hence the sum over range II is at most
+\[
+e^{\ell/2}\left(\frac2{(\pi L)^{\ell/2}}+\frac{e^{-\ell\delta L/2}}{1-e^{-\ell\delta}}+(2L)^\ell e^{-\delta'L/2}\right).
+\]
+
+The bound for range I and the last two terms for range II are $O(L^\ell n^{-c})$ for a constant $c>0$, because $e^{-L}=n^{-1/\ln(1/q)}$. The first term for range II dominates.
+\end{proof}
+\evidence{Two AI referee checks (S27); the second re-derived both ranges and Facts 1 and 2, evaluated $\E N_n$ exactly ($\ell=3$) and by a transfer-matrix bracket ($\ell=4$) for $q\in\{0.3,0.5,0.7\}$ and $n$ from $10^3$ to $10^{30}$, below both bounds of the proof, and tested about $52{,}000$ random size vectors with no violation. The classifier's rule CYCLE tests exactly (C1) to (C3), compared with an independent search for Hamiltonian cycles of absent arrows; a unit test checks that no frame with at most five points satisfies both this theorem and the anchor construction (\Sref{10}).}
+
+\statementfigure{27}{Left: frame $371$, in which $y_1\to y_2\to y_3\to y_1$ and the loops are the only arrows among the non-central points, so each pair has one absent direction and there is no host. Right: by \cref{lem:no-small-clusters} each cluster $Q_i$ has at least $k_0$ points, and the count regroups around the cycle into Poisson factors that pair one size with the next parameter.}{fig:27}
+
+\begin{remark}\label{rem:critical-cycles}
+\emph{Why \cref{lem:no-small-clusters} is needed} (\cref{fig:27}). The sum over tuples of all sizes is small too, numerically, but no direct bound for tuples with a small set was found. If $Q_1$ is small, the other points split into those with a successor in $Q_1$ and those without, and the second kind can go to $Q_2$ or to $Q_3$; bounding each choice separately overcounts. \Cref{lem:no-small-clusters} removes these cases before any counting is done.
+
+\emph{The bound is asymptotic in two ways.} $\Pr(E_A)$ is below $1$ only for $n$ beyond about $10^{51}$ (for $m=3$, $p=\frac12$). And the sets counted by $N_n$ have at least $k_0=\lceil\frac78L\rceil$ points, while the typical size is about $L-\log_{1/q}L$, which exceeds $\frac78L$ only from about $n=10^{13}$ on. For smaller $n$ the restricted count is far below the true one; the theorem is still correct there, because $\Pr(E_A)$ is not small. At $p=\frac12$ and $n=10^6,10^{12},10^{30}$ the exact expected number of triples with (T1) and (T2) (sets of any size) has $\log_{10}$ equal to $-2.98$, $-4.24$, $-4.57$, and agrees with the expected number of partitions of frames $311$ and $371$: the conditions of a partition that (T1) and (T2) leave out cost almost nothing once the clusters have about $L$ points.
+
+\emph{Other cycle lengths.} For $\ell=1$ the statement would be about kernels, and for $\ell=2$ about the pairs of type~2 of \cref{prop:pairs-of-sets}; those cases are \Sref{1} and \Sref{7}, proved without \cref{lem:no-small-clusters}. Fact 2 is the argument of \Sref{7} extended from two factors to a cycle. With three non-central points only $\ell=3$ occurs. For every $k\ge3$ the frames $Z_k$ of \Sref{168} (\cref{ch:the-axiom-frames}) satisfy (C1) to (C3), and this is one of the results on which \Sref{171} rests.
+\end{remark}
+
+\begin{corollary}\stno{28}\label{cor:frames-311-371}
+Frames $311$ and $371$ are absent: for both,
+\[
+\Pr(\G\text{ has a partition})\le\Pr(E_A)+\frac{2e^{3/2}}{(\pi L)^{3/2}}(1+o(1)).
+\]
+They are axiom frames, so $\chi_{311}$ and $\chi_{371}$ are in $\MLas\setminus\MLr$, and neither follows from $\MLr$ together with the formulae of all other absent frames.
+\end{corollary}
+
+\begin{proof}
+Take $z_i=y_i$ and $\ell=m=3$ in \cref{thm:critical-cycles}. In frame $311$ the absent arrows among the non-central points are $y_2\to y_1$, $y_3\to y_1$ and $y_3\to y_2$; in frame $371$ they are $y_1\to y_3$, $y_2\to y_1$ and $y_3\to y_2$.
+\begin{itemize}
+\item (C2) holds because the only other point is the central one.
+\item (C3): in both frames every pair $y_i,y_j$ is joined in exactly one direction.
+\item (C1): a host has all its arrows from the non-central points. In frame $311$, $y_1$ receives no arrow from $y_2$, $y_2$ none from $y_3$, and $y_3$ lacks two outgoing arrows. In frame $371$ each $y_i$ receives no arrow from $y_{i+1}$. So neither frame has a host.
+\end{itemize}
+Neither frame has a kernel or maps onto $K_5$ or $K_9$, and the frames with at most two non-central points are classified, so neither has a smaller absent image. Apply \cref{cor:axiom-frames}.
+\end{proof}
+\evidence{One AI referee check (S28), which checked the arrow lists against the codes and (C1) to (C3) by hand.}
+
+Frames with three non-central points now give $22$ axioms: the eighteen sparse frames, $93$ and $107$, and $311$ and $371$. These are all of them (\cref{ch:the-classification-of-small-frames}).
+
+% Chapter 4, part C: Frames without a sink; absence from a small sub-configuration. Drafted from statements 99, 102, 65, 66, 67, 68, 69, 70, 75, 76; not reviewed by a person.
+
+\section{Frames without a sink}\label{sec:no-sink}
+
+The theorems of the previous sections each need a particular shape of the frame. The two results of this section cover a large part of all frames at once. They use nothing beyond \Sref{3}, \Sref{7}, \Sref{17} and \Sref{27} and transfer (\cref{lem:transfer}), but they show where absence comes from in most frames: a point that not every point can reach.
+
+\begin{definition}\label{def:sink}
+Let $\F$ be a frame with a central point $x$ and non-central points $y_1,\dots,y_k$, $k\ge1$. A non-central point $s$ is a \emph{sink} if every non-central point, $s$ itself included, has an arrow to $s$. So a sink has a loop, and no non-central point misses it; the central point has an arrow to $s$ anyway. A non-central point $s$ is a \emph{source} if it has an arrow to every non-central point, itself included.
+
+The \emph{absent graph} $D$ of $\F$ is the digraph on $y_1,\dots,y_k$ whose arcs are the absent arrows $y_i\not\to y_j$ with $i\ne j$. A strong component $C$ of $D$ is \emph{initial} if no arc of $D$ enters $C$ from outside, and \emph{terminal} if no arc leaves it.
+\end{definition}
+
+\begin{theorem}\stno{99}\label{thm:no-sink}
+Let $\F$ be a finite frame with a central point and at least one non-central point. If $\F$ has no sink, then $\F$ is absent, for every fixed $p\in(0,1)$. Equivalently, every frame with a central point that is not absent has a sink.
+\end{theorem}
+
+\begin{proof}
+Let $y_1,\dots,y_k$ be the non-central points, $k\ge1$. Call $y$ a \emph{receiver} if every non-central point other than $y$ has an arrow to $y$. A sink is a receiver with a loop.
+
+\emph{Case A: there is a receiver $y$.} It is not a sink, so $y$ has no loop. Then $\{y\}$ is a kernel: it is independent, and every other point sees it. So $\F$ is absent by \Sref{3}; this also covers $k=1$. In terms of images: sending $y$ to the non-central point of $K_2$ and every other point to the central point is an onto p-morphism (\cref{eq:kernel-K2}), and $\F$ is absent by \cref{lem:transfer}.
+
+\emph{Case B: there is no receiver.} Then $k\ge2$, and every $y_i$ has an absent arrow $z\to y_i$ from some non-central point $z\ne y_i$. These are $k$ different absent arrows, since their heads differ.
+\begin{itemize}
+\item \emph{$\F$ has no host.} A host (\Sref{17}) receives arrows from all non-central points, so it would be a receiver.
+\item \emph{If at least $k+1$ arrows among the non-central points are absent} (loops included), the sparse-frame theorem \Sref{17} applies: (S1) holds, and (S2) is the previous point.
+\item \emph{Otherwise} exactly $k$ arrows are absent. Then no loop is absent, and every $y_i$ has exactly one absent incoming arrow, from a point $\alpha(y_i)\ne y_i$. Following $\alpha$ from any point must eventually repeat a point, so there is a cycle $z_1,\dots,z_\ell$ with $\ell\ge2$ and $z_i\not\to z_{i+1}$ (indices modulo $\ell$), and every point other than the predecessor of $z_i$ on the cycle has an arrow to $z_i$.
+  \begin{itemize}
+  \item If $\ell\ge3$, the critical-cycle theorem \Sref{27} applies to $z_1,\dots,z_\ell$: (C1) no $z_i$ has a host, since there is no host at all; (C2) every other point has an arrow to every $z_i$; (C3) $z_i\not\to z_{i+1}$.
+  \item If $\ell=2$, then $z_1\not\to z_2$ and $z_2\not\to z_1$, both have loops, and every other point has arrows to both. Send $z_1,z_2$ to the two non-central points of $K_9$ (loops, no arrows between them) and every other point to the central point. Forth: an arrow between distinct points among $z_1,z_2$ does not exist, the loops go to loops, and every other arrow ends at the central point or starts there. Back: a point other than $z_1,z_2$ has arrows to $z_1$, to $z_2$ and to the central point; $z_i$ has its loop and an arrow to the central point. So $\F\onto K_9$, which is absent for every $p$ (\Sref{7}), and $\F$ is absent by \cref{lem:transfer}.\qedhere
+  \end{itemize}
+\end{itemize}
+\end{proof}
+\evidence{Two AI referee checks (S99). Every class with at most five non-central points that has no sink is classified absent at $p=\frac12$ (a unit test of the classifier), and the step of the proof that applies was determined by machine for every such class.}
+
+\statementfigure{99}{Left, a frame with three non-central points and no sink: each non-central point lacks an incoming arrow or its loop. Right, the four cases of the proof: a receiver without a loop (a kernel), a sparse frame without a host, a critical cycle, and a cycle of length two that maps onto $K_9$.}{fig:99}
+
+\Cref{fig:99} shows the cases. The step of the proof that applies was determined by machine for every class without a sink. With $k=1,\dots,5$ non-central points, case~A applies in $1$, $3$, $26$, $576$ and $38{,}186$ classes; the sparse-frame theorem in $0$, $2$, $42$, $1{,}758$ and $210{,}237$; a critical cycle in $0$, $0$, $1$, $2$ and $6$ (in six of these the cycle does not contain all non-central points); and $K_9$ in $0$, $1$, $1$, $4$ and $7$.
+
+\begin{corollary}\label{cor:no-sink-axiom-frames}
+Let $\F$ be an axiom frame with at least two non-central points and no sink. Then the absent graph of $\F$ is strongly connected.
+\end{corollary}
+
+\begin{proof}
+Let $k\ge2$. A receiver without a loop would make $\F$ map onto the smaller absent frame $K_2$ (case~A), so there is no receiver: every point of the absent graph $D$ has an incoming arc. Suppose $D$ is not strongly connected, and let $C$ be an initial strong component of $D$ (every digraph has one); $C$ is a proper subset. Let $\F_C$ be the frame with the central point and the points of $C$. Sending every point outside $C$ to the central point is an onto p-morphism $\F\onto\F_C$. Forth is clear, since the central point has arrows to and from everything. Back holds because a point $w\notin C$ has arrows to every point of $C$ (no arc of $D$ enters $C$ from outside) and to the central point. If $|C|=1$, then $C=\{c\}$ has no incoming arc at all, which contradicts the first sentence. If $|C|\ge2$, $\F_C$ has no receiver, because $C$ is strongly connected; so it has no sink and is absent by \cref{thm:no-sink}. It is smaller than $\F$, so $\F$ is not an axiom frame.
+\end{proof}
+
+\begin{table}[htbp]\centering
+\caption{Frames without a sink, by the number of non-central points. Counts of classes; the axiom frames are those at $p=\frac12$.}\label{tab:no-sink}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+non-central points & 1 & 2 & 3 & 4 & 5 \\
+\midrule
+classes & 2 & 10 & 104 & 3{,}044 & 291{,}968 \\
+classes without a sink & 1 & 6 & 70 & 2{,}340 & 248{,}436 \\
+axiom frames & 1 & 2 & 22 & 408 & 31{,}403 \\
+axiom frames without a sink & 1 & 2 & 12 & 284 & 26{,}761 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{remark}\label{rem:no-sink}
+\Cref{tab:no-sink} shows how much the theorem covers. All these frames had been classified absent before, by a kernel, by transfer, by the sparse-frame theorem, by critical cycles, or as $K_5$ or $K_9$; the theorem gives one reason for all of them. Among labelled frames the share without a sink tends to $1$ as the number of points grows, since a given point is a sink only if all $k$ arrows into it from the non-central points are present; for classes the same holds, because almost all frames have no symmetry.
+
+With five non-central points the $26{,}761$ axiom frames without a sink are exactly the axiom frames whose absent graph is strongly connected (\cref{cor:no-sink-axiom-frames}). The other $4{,}642$ axiom frames all have one or more sinks.
+
+The frames with at least two non-central points whose absent graph is strongly connected have no receiver, so the theorem covers them. Among them are the cycle frames, $K_9$, and the critical cycles whose absent graph is strongly connected. Not every critical cycle is of this kind: a further point with all arrows is a sink.
+
+The mirror condition does not suffice. There are present frames in which every non-central point misses some other non-central point, for example frame $91$ (the arrows $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$ and the loop at $y_3$ are absent) and frame $347$ (the same without the missing loop). The reason is that p-morphisms look forwards: a cluster that every point must reach is costly, while a cluster from which some arrows are missing is cheap.
+\end{remark}
+
+The proof of the corollary gives more. It is enough that one initial component of the absent graph is not a single sink.
+
+\begin{theorem}\stno{102}\label{thm:initial-components}
+Let $\F$ be a frame with a central point and at least one non-central point. If some initial strong component of the absent graph of $\F$ is not a single sink, then $\F$ is absent, for every $p\in(0,1)$. Equivalently, in a frame that is not absent, every initial strong component of the absent graph is a single sink.
+\end{theorem}
+
+\begin{proof}
+Let $C$ be an initial component that is not a single sink, and let $\F_C$ be the frame with the central point $x$ and the points of $C$. Sending every non-central point outside $C$ to $x$ is an onto p-morphism $\F\onto\F_C$. (In the terms of \cref{sec:frames}, it collapses the complement of $C$ into the block of $x$; that is a congruence because every point outside $C$ has an arrow to every point of $C$.) Forth: arrows within $C$ are kept, and every other arrow goes to an arrow from or to $x$, which has all arrows. Back: a point $w\notin C$, central or not, has an arrow to every point of $C$, because no arc of $D$ enters $C$ from outside, and an arrow to $x$; a point of $C$ has its arrows within $C$ and an arrow to $x$.
+
+If $|C|\ge2$, every point of $C$ has an absent arrow from another point of $C$, since $C$ is strongly connected. So no non-central point of $\F_C$ receives arrows from all non-central points: $\F_C$ has no sink, and it is absent by \cref{thm:no-sink}. If $C=\{c\}$, then $c$ has no absent arrow from any other non-central point; as $c$ is not a sink, it has no loop, and $\F_C$ is the kernel frame $K_2$, which is absent (\Sref{3}). In both cases $\F$ is absent by \cref{lem:transfer}.
+\end{proof}
+\evidence{Two AI referee checks (S102). The first check reproduced the counts of \cref{rem:initial-components}.}
+
+Every digraph has an initial strong component, and if $\F$ has no sink none of them is a single sink. So \cref{thm:initial-components} contains the statement of \cref{thm:no-sink}. Its proof uses \cref{thm:no-sink}, so it strengthens that theorem rather than reproving it.
+
+The \emph{converse} $\F^{-1}$ of $\F$ has all arrows reversed. Its absent graph is $D$ reversed, so its initial components are the terminal components of $D$, and its sinks are the sources of $\F$. Hence:
+
+\begin{corollary}\label{cor:converses}
+If some terminal strong component of the absent graph of $\F$ is not a single source, in particular if $\F$ has no source, then $\F^{-1}$ is absent, for every $p$.
+\end{corollary}
+
+\begin{remark}\label{rem:initial-components}
+With $1,\dots,5$ non-central points, \cref{thm:initial-components} covers $1$, $7$, $81$, $2{,}535$ and $256{,}865$ classes, against $1$, $6$, $70$, $2{,}340$ and $248{,}436$ for \cref{thm:no-sink}. All of them were classified absent before, by other rules.
+
+At $p=\frac12$ the converse of every axiom frame with at most five non-central points is absent. \Cref{cor:converses} explains this for $1$, $2$, $20$, $394$ and $31{,}136$ of the $1$, $2$, $22$, $408$ and $31{,}403$ axiom frames; most of these ($31{,}071$ with five non-central points) have no source at all. For the remaining $2$, $14$ and $267$ the converse is absent by other theorems, case by case; all of them have one or two sources, and no common reason was found. \Cref{ch:the-axiom-frames} returns to this.
+
+A source $s$ can always be collapsed: sending $s$ to the central point is an onto p-morphism $\F\onto\F\setminus s$. Forth is clear, and back from $s$ uses only the arrows out of $s$ to the other points; the loop at $s$ is not needed, so any non-central point with arrows to all other non-central points can be collapsed. So if $\F\setminus s$ is absent, so is $\F$, and an axiom frame with a source $s$ has $\F\setminus s$ not absent. Sinks cannot be collapsed in this way. That is the asymmetry behind \cref{thm:no-sink}.
+\end{remark}
+
+\section{Absence from a small sub-configuration}\label{sec:sub-configurations}
+
+The theorems of this section prove absence from a small part of the set equations \eqref{eq:set-equations}: two or three clusters and how they must be cut off from each other. They were needed for the classification of the frames with four non-central points, and through transfer (\cref{lem:transfer}) for all frames that map onto those. At five non-central points only \Sref{66} and \Sref{67} still decide classes, $30$ together; the others decide no such class, because every class they would cover is already settled by a kernel, by transfer or by the sparse-frame theorems. Several of them hold only for $p=\frac12$; each states its range.
+
+We begin with a summation lemma used by most of them, and recall the notation of \cref{sec:tools}: $a_k=\binom nkq^{k^2}$ is the expected number of independent $k$-sets, $U_k=nq^k$ and $\mu_c=nq^c$.
+
+\subsection{A summation lemma}
+
+Given that a $k$-set $S$ is independent, the size $X=|Z(S)\setminus S|$ is binomial with $n-k$ trials and success probability $q^k$, so its mean is about $U_k$; and the set $Z(S)\setminus S$ is determined by the arrows that end in $S$. For $0\le\rho\le1$ and $r\ge0$,
+\begin{equation}\label{eq:pgf-X}
+\E[\rho^X]=\bigl(1-q^k(1-\rho)\bigr)^{n-k},\qquad \E[X^r\rho^X]\le C_r\,(1+U_k)^r\,e^{-(1-\rho)U_k}
+\end{equation}
+for all $k$ and all large $n$, with $C_r$ depending only on $r$.
+
+\begin{lemma}\stno{65}\label{lem:weighted-sums}
+Let $\varphi$ be a function on $(0,\infty)$ with $\varphi(\gamma)\le A+B\ln^+\gamma-\theta\gamma$ for constants $A,B\ge0$ and $\theta>0$, and with $\sup_{\gamma>0}(1+\ln\gamma+\varphi(\gamma))>-\infty$. Then for every $r\ge0$
+\[
+\sum_{k\ge1}a_k\,(1+U_k)^r\,e^{L\varphi(U_k/L)}\le\exp\Bigl(L\sup_{\gamma>0}\bigl(1+\ln\gamma+\varphi(\gamma)\bigr)+O(\log^2L)\Bigr),
+\]
+where the constant in $O(\cdot)$ depends on $\varphi$ and $r$. In particular, for $0<\theta\le1$,
+\[
+\sum_ka_k\,(1+U_k)^r\,e^{-\theta U_k}\le\exp\Bigl(L\ln\frac1\theta+O(\log^2L)\Bigr),
+\]
+which for $p=\frac12$ is $n^{\log_2(1/\theta)+o(1)}$.
+\end{lemma}
+
+\begin{proof}
+We split the sum into three ranges, as in steps 1, 2 and 5 of the proof of \Sref{52}(b). For $k>L$ we have $a_k\le U_k^k/k!\le1/k!$, and the other factors are at most $2^re^{AL}$; these terms sum to $O(e^{AL}/\lfloor L\rfloor!)$, which is negligible. For $U_k>L^3$ we have $k<L$ and $a_k\le(eU_k/k)^k\le e^{L\ln U_k}$ for large $n$, and the factor $e^{-\theta U_k}$ contained in $e^{L\varphi(U_k/L)}$ dominates all the others. For $1\le U_k\le L^3$, put $\gamma=U_k/L$. Then $L-3\log_{1/q}L\le k\le L$, and $a_k\le(eU_k/k)^k=\exp\bigl(k(1+\ln\gamma)+k\ln(L/k)\bigr)\le\exp\bigl(L(1+\ln\gamma)+O(\log^2L)\bigr)$, since $|1+\ln\gamma|=O(\log L)$ and $L-k=O(\log L)$. There are at most $3\log_{1/q}L+1$ such $k$, and the factor $(1+U_k)^r\le(1+L^3)^r$ is $e^{O(\log L)}$. The last claim follows with $\varphi(\gamma)=-\theta\gamma$, for which the supremum of $1+\ln\gamma-\theta\gamma$ is $\ln(1/\theta)$, at $\gamma=1/\theta$.
+\end{proof}
+\evidence{One AI referee check (S65), which added the condition that the supremum be finite.}
+
+\begin{remark}\label{rem:large-clusters}
+\emph{Clusters without a host are not small.} By \Sref{18} there is an event $E_A$ whose probability tends to $0$ and outside which, in every $\F$-partition, the cluster of every non-central point that has no host has at least $k_0=\lceil\lambda L\rceil$ points, where $\lambda=\frac{2m+1}{2m+2}$ and $m$ is the number of non-central points. For $m=4$ we have $\lambda=\frac9{10}$, and for $m\ge4$ every such cluster has at least $\frac9{10}L$ points. \Cref{thm:cut-off-piece,thm:cut-off-cluster} use this with $q=\frac12$; in their proofs $k_0$ stands for $\lceil0.9L\rceil$, which is a lower bound on the size of these clusters when $m\ge4$. For $m=3$ ($\lambda=\frac78$) the proofs go through with the exponents recomputed, as noted after each. \Cref{thm:isolated-pair} uses $E_A$ for every $p$; \cref{thm:two-seeds,thm:cut-off-chain,thm:independent-exception,thm:two-clusters} do not use it.
+\end{remark}
+
+\subsection{A piece of the class, or a large cluster, is cut off}
+
+In the next two theorems $s$ is a point without a loop, so its cluster $S$ is independent, and its class $Z(S)\setminus S$ is made of the clusters of the points in $N_s\setminus\{s\}$. The class is a random set of about $U_{|S|}$ points, and the theorems use that it cannot be cut in a prescribed way.
+
+\begin{theorem}\stno{66}\label{thm:cut-off-piece}
+Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,t$ such that
+\begin{itemize}
+\item $s$ has no loop and $N_s=\{s,c,t\}$;
+\item $c$ has no host;
+\item $t$ has no arrow to $c$.
+\end{itemize}
+Then $\F$-partitions almost surely do not exist.
+\end{theorem}
+
+\begin{proof}
+Take an $\F$-partition of a frame outside $E_A$, and write $S,C,T$ for the clusters of $s,c,t$. By \cref{lem:set-equations}, $S$ is independent and $Z(S)\setminus S=C\cup T$. Also $|C|\ge k_0$ (\cref{rem:large-clusters}), $T\ne\emptyset$, and no point of $T$ sends an arrow into $C$. Moreover, depending on $\F$, either every point of $C$ sends an arrow into $T$ or none does, and the same holds for the points of $S$.
+
+So there are an independent set $S$ and a subset $T$ of $Z'=Z(S)\setminus S$ with $1\le|T|\le|Z'|-k_0$ that satisfy these conditions. Let $N$ be the number of such pairs $(S,T)$. Condition on $S$ and $Z'$, with $|S|=k$ and $|Z'|=z$. The conditions on a set $T\subseteq Z'$ of $t$ points concern the arrows from $T$ to $Z'\setminus T$, from $Z'\setminus T$ to $T$, and from $S$ to $T$. None of these ends in $S$, so they are independent of the conditioning, and their probability is at most
+\[
+2^{-t(z-t)}\,(1-2^{-t})^{(z-t)+k},
+\]
+because ``every point of $Y$ sends an arrow into $T$'' has probability $(1-2^{-t})^{|Y|}$, and ``no point of $Y$ does'' has probability $2^{-t|Y|}\le(1-2^{-t})^{|Y|}$. Hence, with $X=|Z(S)\setminus S|$,
+\[
+\E N\le\sum_ka_k\,\E\Bigl[\sum_{t=1}^{X-k_0}\binom Xt\,2^{-t(X-t)}\,(1-2^{-t})^{X-t+k}\Bigr].
+\]
+\begin{itemize}
+\item \emph{$t=1$.} The term is $X\,2^{-(X-1)}\,2^{-(X-1)-k}=4X\,4^{-X}\,U_k/n$, and $4^{-X}\le2^{-k_0}2^{-X}$ because $X>k_0$. By \eqref{eq:pgf-X} and \cref{lem:weighted-sums} with $\theta=\frac12$, this part of $\E N$ is at most $n^{-1}\cdot n^{-0.9}\cdot n^{1+o(1)}=n^{-0.9+o(1)}$.
+\item \emph{$t=2$.} The term is at most $16X^2\bigl(\frac3{16}\bigr)^X\bigl(\frac34\bigr)^k$. Here $\bigl(\frac34\bigr)^k\le n^{-0.415}(1+U_k)^{0.415}$, and $\bigl(\frac3{16}\bigr)^X\le\bigl(\frac38\bigr)^{k_0}2^{-X}\le n^{-1.27}2^{-X}$. By \cref{lem:weighted-sums} this part is at most $n^{-0.415-1.27+1+o(1)}=n^{-0.69+o(1)}$.
+\item \emph{$t\ge3$.} Then $\min(t,X-t)\ge3$. For $u=\min(t,X-t)$ we have $\binom Xt\le X^u$ and $t(X-t)=u(X-u)$, and, since the exponent is convex in $u$ and each $u$ arises from at most two values of $t$, $\sum_{t}X^u2^{-u(X-u)}\le CX^32^{-3X}$ for $X\ge k_0$. Since $2^{-3X}\le2^{-2k_0}2^{-X}$, by \cref{lem:weighted-sums} this part is at most $n^{-1.8+1+o(1)}$.
+\end{itemize}
+So $\E N\to0$, and with $\Pr(E_A)\to0$ the theorem follows.
+\end{proof}
+\evidence{One AI referee check (S66). The classifier tests exactly these hypotheses; an independent implementation agreed on all classes with up to five non-central points.}
+
+The proof is written for $m\ge4$ non-central points. For $m=3$, where $\lambda=\frac78$, the three parts have exponents $-0.875$, $-0.653$ and $-0.75$, so the theorem holds there too. With four non-central points it applies to seven frames. In each, $s$ is the point without a loop whose set $N_s$ has three elements, $t$ is the point with a host, and the host is $y_1$; the point $c$ has no host because the only point besides $c$ itself with no arrow to $c$ is $t$, which misses other points as well.
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+frame & absent arrows & $s$ & $c$ & $t$ \\
+\midrule
+4919 & 14 23 24 33 34 42 43 44 & $y_3$ & $y_2$ & $y_4$ \\
+5591 & 14 22 32 34 42 43 44 & $y_2$ & $y_3$ & $y_4$ \\
+7095 & 14 23 33 42 43 44 & $y_3$ & $y_2$ & $y_4$ \\
+13627 & 13 23 24 32 34 43 44 & $y_4$ & $y_2$ & $y_3$ \\
+13691 & 13 24 32 34 43 44 & $y_4$ & $y_2$ & $y_3$ \\
+30011 & 13 23 24 32 34 44 & $y_4$ & $y_2$ & $y_3$ \\
+30075 & 13 24 32 34 44 & $y_4$ & $y_2$ & $y_3$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Here ``14'' stands for the absent arrow $y_1\to y_4$. The reason for absence is this. The class $Z(S)\setminus S$ is a random set of about $U$ points. For it to split into a part $C$ of at least $0.9L$ points and a part $T$ that sends nothing into $C$, each point of $T$ has to avoid $0.9L$ given points, which has probability $n^{-0.9}$, and there are only about $L$ candidates for it.
+
+\begin{theorem}\stno{67}\label{thm:cut-off-cluster}
+Let $p=\frac12$. Let $\F$ have distinct non-central points $s,t,w$ such that
+\begin{itemize}
+\item $s$ has no loop and $N_s=\{s,t\}$;
+\item $w$ has no host and receives no arrow from $s$;
+\item $t$ has no arrow to $w$, or $w$ has no arrow to $t$.
+\end{itemize}
+Then $\F$-partitions almost surely do not exist.
+\end{theorem}
+
+The points must be distinct: with $w=s$ the hypotheses would hold literally for frames that are not absent, such as $215$ and $221$. The proof uses that the cluster of $w$ lies outside $S\cup T$.
+
+\begin{proof}
+In a partition of a frame outside $E_A$: $S$ is independent, $T=Z(S)\setminus S$ is the cluster of $t$, and the cluster $Q$ of $w$ has at least $k_0$ points, lies outside $S\cup T$, receives no arrow from $S$, and receives no arrow from $T$ (or sends none to $T$). Also, either every point of $S$ sends an arrow into $T$ or none does.
+
+Condition on $S$ being independent and $Z(S)\setminus S=T$, with $|S|=k$ and $|T|=t$. Call a point outside $S\cup T$ \emph{eligible} if it receives no arrow from $S$ and none from $T$ (respectively, sends none to $T$). Each point is eligible with probability $2^{-k-t}$, independently, and independently of the conditioning. There must be at least $k_0$ eligible points. By Chernoff's bound the probability of that is at most
+\[
+R(k,t)=\begin{cases}e^{-\mu}\bigl(\frac{e\mu}{k_0}\bigr)^{k_0}&\text{if }\mu<k_0,\\ 1&\text{if }\mu\ge k_0,\end{cases}\qquad\mu=n2^{-k-t}=U_k2^{-t},
+\]
+and $R(k,t)$ decreases as $t$ grows. If $t=1$, the condition on the arrows from $S$ to $T$ has probability $2^{-k}=U_k/n$. So the expected number of such configurations is at most
+\[
+\sum_ka_k\Bigl[\Pr(X=1)\,\frac{U_k}n\,R(k,1)+\sum_{t\ge2}\Pr(X=t)\,R(k,t)\Bigr].
+\]
+Write $\gamma=U_k/L$ and $\lambda=0.9$.
+\begin{itemize}
+\item \emph{$t=1$.} $\Pr(X=1)\le eU_ke^{-U_k}$, and $R(k,1)\le e^{Lr_1(\gamma)}$ with $r_1(\gamma)=\lambda\bigl(1+\ln\frac\gamma{2\lambda}\bigr)-\frac\gamma2$ for $\gamma<2\lambda$ and $r_1(\gamma)=0$ otherwise. The supremum of $1+\ln\gamma-\gamma+r_1(\gamma)$ is $-0.0799$, near $\gamma=1.27$. By \cref{lem:weighted-sums} this part is at most $n^{-1}e^{-0.079L+o(L)}$.
+\item \emph{$t=2$.} $\Pr(X=2)\le U_k^2e^{-U_k}$, and $R(k,2)\le e^{Lr_2(\gamma)}$ with $r_2(\gamma)=\lambda\bigl(1+\ln\frac\gamma{4\lambda}\bigr)-\frac\gamma4$ for $\gamma<4\lambda$ and $r_2(\gamma)=0$ otherwise. The supremum of $1+\ln\gamma-\gamma+r_2(\gamma)$ is $-0.357$, near $\gamma=1.52$.
+\item \emph{$3\le t\le L/100$.} Here $R(k,t)\le R(k,2)$, and $\Pr(X\le L/100)\le e^{-U_k}e^{L\eta(\gamma)}$ with $\eta(\gamma)=\frac1{100}\bigl(1+\ln(100\gamma)\bigr)$ for $\gamma\ge\frac1{100}$. The supremum of $1+\ln\gamma-\gamma+r_2(\gamma)+\eta(\gamma)$ is below $-0.28$. For $\gamma<\frac1{100}$ the factor $a_k$ alone is at most $e^{L(1+\ln\gamma)+o(L)}\le e^{-3L}$.
+\item \emph{$t>L/100$.} If $U_k\le L^3$, then $\mu\le L^3n^{-1/100}$ and $R\le n^{-L/300}$, against $a_k\le e^{4L\ln L}$. If $U_k>L^3$, either $X<U_k/2$, which has probability at most $e^{-U_k/9}$, or $\mu\le U_k2^{-U_k/2}$ and $R\le2^{-U_kk_0/3}$; both beat $a_k\le e^{L\ln U_k}$. For $k>L$, $a_k\le1/k!$.
+\end{itemize}
+So the expected number tends to $0$.
+\end{proof}
+\evidence{One AI referee check (S67), which recomputed the three suprema ($-0.0799$, $-0.3573$, $-0.297$) and corrected the statement (the points distinct; $R=1$ for $\mu\ge k_0$). The classifier tests exactly these hypotheses.}
+
+For $m=3$, with $\lambda=\frac78$, the three suprema are $-0.071$, $-0.336$ and $-0.276$, so the theorem holds there too. With four non-central points it applies to three frames, all with $s=y_4$, $t=y_2$, $w=y_3$:
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+frame & absent arrows & cut between $t$ and $w$ \\
+\midrule
+15677 & 12 23 24 32 43 44 & both directions \\
+15741 & 12 24 32 43 44 & $w\not\to t$ \\
+16189 & 12 23 24 43 44 & $t\not\to w$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+The cluster $Q$ of $w$ has to lie among the points that receive no arrow from $S$. There are about $U$ of those, where $U$ is also the expected size of the class $T$. The cut between $T$ and $Q$ halves the candidates for $Q$ with every point of $T$. So $T$ must be very small, which is unlikely unless $U$ is small, and then there are not enough candidates for $Q$.
+
+\subsection{Two seeds, two isolated clusters, and a chain}
+
+\begin{theorem}\stno{68}\label{thm:two-seeds}
+Let $\F$ have distinct non-central points $s,s',t$ such that $s$ and $s'$ have no loops, $N_s=\{s,t\}$ and $N_{s'}=\{s',t\}$. Then for every fixed $p\in(0,1)$ the probability of an $\F$-partition is at most $n^{-1+o(1)}$.
+\end{theorem}
+
+\begin{proof}
+In a partition, the clusters $S,S'$ of $s,s'$ are disjoint independent sets, and $Z(S)\setminus S=Z(S')\setminus S'=T$, the cluster of $t$. So $T\ne\emptyset$, no point of $T$ sends an arrow into $S'$, and every point outside $S'\cup T$ sends one.
+
+Condition on $S$ being independent and $Z(S)\setminus S=T$ with $|T|=t$. The expected number of sets $S'$ of $k'$ points, disjoint from $S\cup T$, that are independent, receive no arrow from $T$ and receive an arrow from every point outside $S'\cup T$, is at most
+\[
+a_{k'}\,q^{tk'}\,(1-q^{k'})^{n-k'-t}.
+\]
+These conditions concern arrows that end in $S'$, so they are independent of the conditioning. Let $\rho=L^3/n$ and $t\le L^2$, and note that $q^{tk'}=(U_{k'}/n)^t$.
+
+If $U_{k'}\le L^3$, then $q^{tk'}\le\rho^t$ and the last factor is at most $2e^{-U_{k'}}$; by \cref{lem:weighted-sums} with $\theta=1$, these $k'$ contribute at most $\rho^te^{O(\log^2L)}$ (for $k'>L$ use $a_{k'}\le1/k'!$). If $U_{k'}>L^3$, then $k'\le L$, the last factor is at most $e^{-\frac34U_{k'}}$, and $U_{k'}^{\,t}e^{-U_{k'}/2}\le(2t/e)^t\le L^{3t}$; so the term is at most $\rho^t\,a_{k'}e^{-U_{k'}/4}\le\rho^te^{-L^3/5}$, since $a_{k'}\le e^{L\ln U_{k'}}$. So the sum over $k'$ is at most $\rho^te^{O(\log^2L)}$. For $t>L^2$, $a_{k'}q^{tk'}\le(nq^{L^2})^{k'}$, and the sum over $k'$ is at most $2n^{1-L}$, against $\sum_ka_k\le n^{L/4+1}$.
+
+Hence the expected number of triples $(S,T,S')$ is at most
+\[
+e^{O(\log^2L)}\sum_ka_k\,\E\bigl[\rho^X;\,X\ge1\bigr]+o(1)\le e^{O(\log^2L)}\,\rho\sum_ka_kU_k\,e^{-(1-\rho)U_k}+o(1)=n^{-1+o(1)},
+\]
+using $\E[\rho^X;X\ge1]\le\rho\,(n-k)q^k\bigl(1-q^k(1-\rho)\bigr)^{n-k-1}$ and \cref{lem:weighted-sums} with $\theta=1-\rho$, for which $L\ln\frac1\theta=o(1)$.
+\end{proof}
+\evidence{One AI referee check (S68).}
+
+With four non-central points it applies to frame $30171$: the arrows $y_1\to y_3$, $y_3\to y_2$, $y_3\to y_4$ and the loops at $y_2$ and $y_4$ are absent. So $y_2$ and $y_4$ have no loops, $N_{y_2}=\{y_2,y_3\}$ and $N_{y_4}=\{y_4,y_3\}$. For one seed, an independent set that receives an arrow from all but a few points is not unusual: it exists with about the probability of a kernel times the number of exceptions allowed. Two disjoint ones with the \emph{same} non-empty set of exceptions need that set to avoid the second seed as well, and each of its points does so with probability about $1/n$.
+
+The next two theorems concern two clusters with no arrows between them, as in $K_9$, together with a set of exceptions that both clusters must accept.
+
+\begin{theorem}\stno{69}\label{thm:isolated-pair}
+Let $\F$ have distinct non-central points $r,q',t$ such that
+\begin{itemize}
+\item $r$ and $q'$ have loops, no arrows between them in either direction, and no hosts;
+\item $N_r\subseteq\{q',t\}$ and $N_{q'}\subseteq\{r,t\}$;
+\item at least two of the arrows $t\to r$, $t\to q'$, $r\to t$, $q'\to t$ are absent.
+\end{itemize}
+Then for every fixed $p\in(0,1)$ the probability of an $\F$-partition tends to $0$.
+\end{theorem}
+
+\begin{proof}
+In a partition of a frame outside the event $E_A$ of \Sref{18}, the clusters $R,Q,T$ of $r,q',t$ satisfy: $|R|,|Q|\ge k_0=\lceil\lambda L\rceil$; there are no arrows between $R$ and $Q$; every point outside $R\cup Q\cup T$ sends an arrow into $R$ and into $Q$; and two of the four blocks of arrows between $T$ and $R$, $Q$ are empty, each of at least $tk_0$ arrows. Count the triples $(R,Q,T)$ of disjoint sets with these properties, with sizes $k_1,k_2,t$ and $a=n-k_1-k_2$. Their expected number is at most
+\[
+\sum_{k_1,k_2,t}\frac{n!}{k_1!\,k_2!\,a!}\binom at\cdot q^{2k_1k_2}\,(1-q^{k_1})^{a-t}(1-q^{k_2})^{a-t}\cdot q^{2k_0t}.
+\]
+Since $(1-q^k)^{-1}\le1/p$, the sum over $t\ge1$ of $\binom at\bigl(q^{2k_0}/p^2\bigr)^t$ is at most $\exp(nq^{2k_0}/p^2)-1\le2n^{1-2\lambda}/p^2$. What remains is the sum for the pairs of type~2 in \Sref{22}, which is $O(1/\log n)$. So the expected number of triples is $O(n^{1-2\lambda}/\log n)$; with $\lambda=\frac9{10}$ it is $O(n^{-0.8}/\log n)$.
+\end{proof}
+\evidence{One AI referee check (S69): correct for every $p$, every number of non-central points and every $n$.}
+
+With four non-central points it applies to four frames:
+\begin{center}
+\begin{tabular}{@{}llccl@{}}
+\toprule
+frame & absent arrows & $r,q'$ & $t$ & absent between $t$ and the pair \\
+\midrule
+7607 & 14 23 32 42 43 44 & $y_2,y_3$ & $y_4$ & $t\to r$, $t\to q'$ \\
+40375 & 14 23 32 42 43 & $y_2,y_3$ & $y_4$ & $t\to r$, $t\to q'$ \\
+15671 & 14 23 24 32 43 44 & $y_2,y_3$ & $y_4$ & $r\to t$, $t\to q'$ \\
+38845 & 12 23 34 42 43 & $y_3,y_4$ & $y_2$ & $t\to r$, $q'\to t$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Two clusters with loops and no arrows between them are the situation of $K_9$, which is absent, with probability of a partition of order $1/\log n$. Here the two clusters also have to agree on a non-empty set of exceptions that is cut off from them twice, and each point of that set costs a factor $n^{-0.8}$.
+
+\Cref{thm:isolated-pair} needs both $r$ and $q'$ without a host, because the proof uses that their clusters are large. In the next theorem nothing of this kind is assumed, and the sum is over all sizes. The set of exceptions is now cut off from the pair only once, so it can have about $\log_{1/q}L$ points. But it has to be independent and to receive an arrow from every point of the pair, and that costs a power of $L$. This is enough, because the pair alone already has probability $O(1/L)$ (\Sref{7}).
+
+\begin{theorem}\stno{75}\label{thm:independent-exception}
+Let $\F$ have distinct non-central points $r,q',t$ such that
+\begin{itemize}
+\item there are no arrows between $r$ and $q'$, in either direction;
+\item $N_r\subseteq\{q',t\}$ and $N_{q'}\subseteq\{r,t\}$;
+\item $t$ has no loop and no arrow to $q'$;
+\item $r$ and $q'$ have arrows to $t$.
+\end{itemize}
+Then for every fixed $p\in(0,1)$ the probability of an $\F$-partition is $O(L^{-1-\eta})$ for a constant $\eta=\eta(q)>0$.
+\end{theorem}
+
+With four non-central points the theorem applies to frame $15799$ (the arrows $y_1\to y_4$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$ and the loop at $y_4$ are absent), with $r=y_2$, $q'=y_3$, $t=y_4$: there are no arrows between $y_2$ and $y_3$; $N_{y_2}=\{y_3\}$ and $N_{y_3}=\{y_2,y_4\}$; $y_4$ has no loop and no arrow to $y_3$; and $y_2\to y_4$, $y_3\to y_4$ are present. It applies also to frames $6121$ (absent arrows 12 13 21 34 42 43 44) and $15783$ (absent arrows 14 21 23 32 43 44), which are absent already by \Sref{17}.
+
+\begin{proof}
+We use the notation and the two facts of the proof of \Sref{7}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$, $\varphi(r)=r-1-\ln r$, and
+\begin{equation}\label{eq:poisson-bound-75}
+\pi(k;rk)\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le\frac1{\sqrt{2\pi k}}\qquad(k\ge1,\ r>0).
+\end{equation}
+
+\emph{What a partition needs.} Let $R,Q,T$ be the clusters of $r,q',t$, with $k_1,k_2,j\ge1$ points, and let $a=n-k_1-k_2-j$ be the number of the other points. In a partition:
+\begin{enumerate}[label=(\roman*)]
+\item there are no arrows between $R$ and $Q$;
+\item $T$ is independent, and no point of $T$ sends an arrow into $Q$;
+\item each of the $a$ other points sends an arrow into $R$ and into $Q$ (their images are not in $N_r\cup N_{q'}$);
+\item every point of $R\cup Q$ sends an arrow into $T$.
+\end{enumerate}
+These concern disjoint sets of arrows. So the expected number of such triples is $\sum M\Phi$, with
+\[
+M=\frac{n!}{a!\,k_1!\,k_2!\,j!},\qquad\Phi=q^{2k_1k_2}\cdot q^{j^2+jk_2}\cdot(1-q^{k_1})^a(1-q^{k_2})^a\cdot(1-q^j)^{k_1+k_2}.
+\]
+
+\emph{Large $T$.} The expected number of independent sets with more than $2L$ points is at most $\sum_{j>2L}\binom njq^{j^2}\le\sum_{j>2L}(nq^j)^j\le2n^{-2L}$. So the probability of a partition in which $T$ has more than $2L$ points is at most $2n^{-2L}$, and the probability of one with $|T|\le2L$ is at most the sum of $M\Phi$ over the sizes with $j\le2L$. From here on $j\le2L$; there are at most $n^{2L+1}$ such sets $T$, of all sizes together.
+
+\emph{Cases A, B, C: the pair does not have the typical size.} In these cases bound the factors of (ii) and (iv) by $1$. What remains is the expression for $K_9$ in the proof of \Sref{7}, on the $n-j$ points outside $T$, and the estimates there apply with the following changes. Throughout, $n$ is so large that $18L\le\frac12\sqrt n$.
+\begin{itemize}
+\item \emph{B: $\min(k_1,k_2)\le L/2$.} As in case B there, for fixed $T$ the sum is at most $L\,n^{L/2}e^{-\frac p2\sqrt n}$ (now $N=n-k_1-j\ge n/2$). With the choices of $T$, at most $L\,n^{3L}e^{-\frac p2\sqrt n}$.
+\item \emph{A: both larger than $L/2$, and $\max(k_1,k_2)>n/4$.} Then $q^{2k_1k_2}\le n^{-n/4}$, and there are at most $4^n$ triples of sets: at most $4^nn^{-n/4}$.
+\item \emph{C: both in $(L/2,n/4]$, and $\max(k_1,k_2)>8L$.} Let $s$ be the smaller and $t'$ the larger of $k_1,k_2$; then $a\ge n/3$. If $s\le3L/4$, the term for the pair is at most $n^{3L/4}e^{-n^{1/4}/3}$. If $s>3L/4$, it is at most $q^{2st'-L(s+t')}\le q^{(12-\frac{35}4)L^2}=n^{-13L/4}$. With at most $n^2$ pairs of sizes and the choices of $T$: at most $n^{2L+3}\bigl(n^{3L/4}e^{-n^{1/4}/3}+n^{-13L/4}\bigr)$.
+\end{itemize}
+All three tend to $0$ faster than any power of $1/n$.
+
+\emph{Case D: both $k_1,k_2$ in $(L/2,8L]$, and $j\le2L$.} Here $a\ge n-18L$ and $q^{k_i}<n^{-1/2}$, so $a\,q^{k_i}\ge u_{k_i}-\frac12$. With $M\le n^{k_1+k_2+j}/(k_1!\,k_2!\,j!)$, $n^{k_1+k_2}q^{2k_1k_2}=u_{k_1}^{k_2}u_{k_2}^{k_1}$ and $n^jq^{jk_2}=u_{k_2}^{\,j}$,
+\begin{equation}\label{eq:case-D-75}
+M\Phi\le e\cdot\frac{u_{k_1}^{k_2}e^{-u_{k_1}}}{k_2!}\cdot\frac{u_{k_2}^{k_1+j}e^{-u_{k_2}}}{k_1!\,j!}\cdot q^{j^2}(1-q^j)^{k_1+k_2}=e\cdot\pi(k_2;u_{k_1})\cdot\pi(k_1+j;u_{k_2})\cdot W_j,
+\end{equation}
+where
+\[
+W_j=\binom{k_1+j}j\,q^{j^2}\,(1-q^j)^{k_1+k_2}.
+\]
+So the set $T$ changes the term for $K_9$ in two ways: the second Poisson probability is taken at $k_1+j$ instead of $k_1$ (the points that send no arrow into $Q$ are those of $R$ and of $T$), and there is the weight $W_j$.
+
+\emph{The weight.} Put $J_1=\frac12\log_{1/q}L$ and $J_2=\varepsilon L$ with $\varepsilon=\min\bigl(\frac1{100},\frac1{20}\ln\frac1q\bigr)$, and let $n$ be so large that $J_1<J_2$ (for $q$ close to $1$ this needs a very large $n$).
+\begin{itemize}
+\item For $j\le J_2$: let $y=(k_1+k_2)q^j$ and $\rho=\frac{k_1+j}{k_1+k_2}$. Since $k_1\le8L$, $k_2>L/2$ and $j\le L/100$, we have $\rho\le0.95$. With $\binom{k_1+j}j\le\bigl(\frac{e(k_1+j)}j\bigr)^j$ and $(1-q^j)^{k_1+k_2}\le e^{-y}$,
+\[
+W_j\le\Bigl(\frac{\rho\,e\,y}j\Bigr)^je^{-y}\le\rho^j\le0.95^j,
+\]
+because $y^je^{-y}\le(j/e)^j$ for all $y>0$.
+\item For $j\le J_1$ more is true. Then $y\ge Lq^{J_1}=\sqrt L\ge j$, and $y^je^{-y}$ decreases for $y\ge j$, so $W_j\le(e\sqrt L)^je^{-\sqrt L}\le e^{-\sqrt L/2}$ for large $n$.
+\item For $J_2<j\le2L$: $W_j\le2^{10L}q^{\varepsilon^2L^2}$.
+\end{itemize}
+Hence, for all $k_1,k_2$ of case D,
+\[
+\sum_{j=1}^{2L}W_j\le J_1e^{-\sqrt L/2}+20\cdot0.95^{J_1}+2L\,2^{10L}q^{\varepsilon^2L^2}\le21\,L^{-2\eta}=:\varepsilon_n,\qquad\eta=\frac{\ln(1/0.95)}{4\ln(1/q)},
+\]
+for large $n$; note that $0.95^{J_1}=L^{-2\eta}$.
+
+\emph{The diagonal $k_1=k_2=k$.} As in Fact~1 of the proof of \Sref{7}, at most two values of $k>L/2$ have $u_k/k$ in $(q,1/q)$. For those, \eqref{eq:poisson-bound-75} gives $\pi(k;u_k)\le1/\sqrt{\pi L}$ and $\pi(k+j;u_k)\le1/\sqrt{\pi L}$. For all other $k$, $\pi(k;u_k)\le e^{-\delta L/2}$ with $\delta=\min(\varphi(q),\varphi(1/q))$, and $\pi(k+j;u_k)\le1$. So by \eqref{eq:case-D-75} the diagonal contributes at most
+\[
+e\Bigl(\frac2{\pi L}+8L\,e^{-\delta L/2}\Bigr)\varepsilon_n.
+\]
+
+\emph{Off the diagonal, $k_1\ne k_2$, and $j\le J_2$.} Write $u_{k_1}=r'k_2$ and $u_{k_2}=r''(k_1+j)$. As in Fact~2 of the proof of \Sref{7}, with $L\ge4/\ln\frac1q$ so that $q^{-1}e^{-2/L}\ge q^{-1/2}$:
+\begin{itemize}
+\item if $k_1<k_2$ and $d=k_2-k_1$, then $\dfrac{r'}{r''}=q^{-d}\,\dfrac{k_1+j}{k_2}\ge\dfrac{q^{-d}}{1+d/k_1}\ge\bigl(q^{-1}e^{-2/L}\bigr)^d\ge q^{-1/2}$;
+\item if $k_1>k_2$ and $d=k_1-k_2$, then $\dfrac{r''}{r'}=\dfrac{q^{-d}}{1+(d+j)/k_2}\ge\bigl(q^{-1}e^{-2/L}\bigr)^de^{-2j/L}\ge q^{-1/2}\,q^{1/10}=q^{-2/5}$, because $2j/L\le2\varepsilon\le\frac1{10}\ln\frac1q$.
+\end{itemize}
+In both cases $r'$ and $r''$ cannot both lie in $(q^{1/5},q^{-1/5})$. With $\delta''=\min\bigl(\varphi(q^{1/5}),\varphi(q^{-1/5})\bigr)>0$, one of the two Poisson probabilities in \eqref{eq:case-D-75} is at most $e^{-\delta''L/2}$ by \eqref{eq:poisson-bound-75}, and the other and $W_j$ are at most $1$. There are at most $64L^2J_2$ such terms. The terms with $j>J_2$ are at most $e\cdot2^{10L}q^{\varepsilon^2L^2}$ each.
+
+\emph{Conclusion.} The diagonal of case D dominates, and the probability of a partition is at most
+\[
+\frac{2e}{\pi L}\,\varepsilon_n\,(1+o(1))=O\bigl(L^{-1-2\eta}\bigr).\qedhere
+\]
+\end{proof}
+\evidence{One AI referee check (S75): correct for every $p$ and every $n$; the proof gives $O(L^{-1-2\eta})$, slightly more than stated. For $p=\frac12$ the exact expected number of triples for frame $15799$ was computed numerically.}
+
+\begin{remark}\label{rem:independent-exception}
+For $p=\frac12$ the exact expected number of triples for frame $15799$ is about $0.1/L^2$ at its largest. The bound of the proof is $O(L^{-1.04})$: the estimate $W_j\le0.95^j$ is crude, since for typical sizes $\rho\approx\frac12$, and then $\sum_jW_j$ is about $(\log L)/L$. The exception set must be independent. If $t$ had a loop, the factor $q^{j^2}$ would be missing, $T$ could have about $L$ points, and the weight would be exponentially large. That is the situation of frames $40699$ (absent arrows 13 31 42 43) and $46973$ (absent arrows 12 24 34 43), which are present (\Sref{79}).
+\end{remark}
+
+The last two theorems are for $p=\frac12$. In both, the expected count has exponent $0$ at the best sizes, and absence comes from a negative power of $L$, as for $K_5$ and $K_9$.
+
+\begin{theorem}\stno{70}\label{thm:cut-off-chain}
+Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,y$ such that
+\begin{itemize}
+\item $s$ has no loop and $N_s=\{s,c\}$;
+\item $N_c=\{y\}$;
+\item $s$ has no arrow to $y$, or $c$ has no arrow to $y$.
+\end{itemize}
+Then the probability of an $\F$-partition is at most $(3+o(1))/L$.
+\end{theorem}
+
+Without the third condition the statement is false: frames $221$, $30653$ (absent arrows 12 23 34 44) and $15831$ (absent arrows 14 22 32 43 44) satisfy the first two and are present.
+
+\begin{proof}
+In a partition, with $S,C,Y$ the clusters of $s,c,y$: $S$ is independent, $C=Z(S)\setminus S$, and $Y=Z(C)$. Further, either no point of $S$ sends an arrow into $Y$ or every point of $S$ does, and the same for $C$; and at least one of the two is ``none''. Let $N$ be the number of triples $(S,C,Y)$ with these properties.
+
+Condition on $S$ being independent and $Z(S)\setminus S=C$, with sizes $k$ and $c$. The remaining conditions concern arrows that end in $C$ or in $Y$. A given set $Y$ of $y$ points is $Z(C)$ with probability $2^{-cy}(1-2^{-c})^{n-y}$, and the conditions on the arrows from $S$ and $C$ to $Y$ then have probability $W_y$, where
+\[
+W_1=2^{-k-c},\qquad W_2\le4^{-m}\bigl(\tfrac34\bigr)^{m'}\ \text{ with }\{m,m'\}=\{k,c\},\qquad W_y\le2^{-y\min(k,c)}.
+\]
+(For $y=1$ each of the two blocks is ``all present'' or ``all absent''.) So
+\[
+\E N\le\sum_{k,c}a_k\,\Pr(X=c)\sum_{y\ge1}\binom{n-k-c}y2^{-cy}(1-2^{-c})^{n-y}\,W_y.
+\]
+
+\emph{The terms outside the main range.} Since $W_y\le2^{-y}$, the inner sum is at most $\E[2^{-|Z(C)|}]\le e^{-\mu_c/3}$, and also at most $\mu_c$. As in the proof of \Sref{52}(b): the $k>L$ contribute at most $2/\lfloor L\rfloor!$; for $U_k>L^3$, either $c<U_k/2$, which has probability $e^{-U_k/9}$, or $\mu_c\le n2^{-L^3/2}$; and for $L-3\log_2L\le k\le L$ and $c<L-2\log_2L$ the inner sum is at most $e^{-L^2/3}$, against $a_k\le e^{4L\ln L}$. All this is $o(1/L)$. The \emph{main range} is $L-3\log_2L\le k\le L$ and $c\ge L-2\log_2L$.
+
+\emph{A bound for $a_k\Pr(X=c)$.} Write $U=U_k$. Since $a_k\le U^k/k!$, and $\Pr(X=c)\le(1+o(1))U^ce^{-U}/c!$ in the main range when $c\le\sqrt n$ (for $c>\sqrt n$ use $\Pr(X=c)\le U^c/c!$), Stirling's formula gives
+\[
+a_k\,\Pr(X=c)\,2^{-k-c}\le\frac{1+o(1)}{2\pi\sqrt{kc}}\Bigl(\frac{eU}{2k}\Bigr)^k\Bigl(\frac{eU}{2c}\Bigr)^ce^{-U}.
+\]
+As a function of $U>0$ the product on the right is largest at $U=k+c$, where it equals $\bigl(\frac{k+c}{2k}\bigr)^k\bigl(\frac{k+c}{2c}\bigr)^c\le1$; and it falls off at least like $\exp\bigl(-\frac{(U-k-c)^2}{2\max(U,k+c)}\bigr)$. In particular $a_k\Pr(X=c)\le2^{k+c}$.
+
+\emph{The term $y=1$.} It is $(1+o(1))\,a_k\Pr(X=c)\,\mu_ce^{-\mu_c}\,2^{-k-c}$, so by the bound above at most
+\[
+\frac{1+o(1)}{2\pi\sqrt{kc}}\;\mu_ce^{-\mu_c}\;\exp\Bigl(-\frac{(U_k-k-c)^2}{2\max(U_k,k+c)}\Bigr).
+\]
+The numbers $\mu_c=2^{L-c}$ form a geometric sequence with ratio $2$, so $\sum_c\mu_ce^{-\mu_c}\le3$. The numbers $U_k=2^{L-k}$ do too, and $k+c\ge2L-5\log_2L$, so for each $c$ at most three values of $k$ have $U_k$ between $\frac12(k+c)$ and $2(k+c)$; for the others the exponential factor is at most $e^{-L/5}$. With $\sqrt{kc}\ge L-3\log_2L$, the sum over the main range is at most $\frac9{2\pi L}(1+o(1))$.
+
+\emph{The terms $y\ge2$.} With $a_k\Pr(X=c)\le2^{k+c}$ and $\mu_ce^{-\mu_c}\le1$, the term $y=2$ is at most $\mu_c\,2^{k+c}4^{-m}\bigl(\frac34\bigr)^{m'}$, which is $\mu_c\,(U_k/\mu_c)\bigl(\frac34\bigr)^c$ or $\mu_c\,(\mu_c/U_k)\bigl(\frac34\bigr)^k$; in both cases it is $n^{-0.41+o(1)}$ and summable over $c$. The terms $y\ge3$ are at most $U_k^{y-1}n2^{-(y-1)c}$, which is $n^{-1+o(1)}$ for $y=3$, and smaller for larger $y$.
+
+Together $\E N\le\frac9{2\pi L}(1+o(1))<\frac3L$.
+\end{proof}
+\evidence{One AI referee check (S70): correct, with probability at most $\frac9{2\pi L}(1+o(1))$ at every $n$. The exact sum for frame $15739$ was computed numerically: the largest value of $L\cdot\E N$ over a period of $L$ is $0.16$ to $0.21$ for $L$ between about $20$ and $640$.}
+
+With four non-central points it applies to six frames:
+\begin{center}
+\begin{tabular}{@{}llcccl@{}}
+\toprule
+frame & absent arrows & $s$ & $c$ & $y$ & cut \\
+\midrule
+15739 & 13 24 32 43 44 & $y_4$ & $y_2$ & $y_3$ & $s\not\to y$ \\
+15675 & 13 23 24 32 43 44 & $y_4$ & $y_2$ & $y_3$ & both \\
+14715 & 13 24 32 33 43 44 & $y_4$ & $y_2$ & $y_3$ & $s\not\to y$ \\
+30141 & 12 23 32 34 44 & $y_4$ & $y_3$ & $y_2$ & $c\not\to y$ \\
+13655 & 14 22 24 32 34 43 44 & $y_2$ & $y_3$ & $y_4$ & both \\
+13783 & 14 22 32 34 43 44 & $y_2$ & $y_3$ & $y_4$ & $c\not\to y$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+So $\E N\approx0.2/\log_2n$ for frame $15739$, within the bound $3/L$. The reason is this. $Y=Z(C)$ is a forced set, and the cut makes each of its points cost a factor $1/n$. So $Y$ is a single point, and then $S$, $C$ and that point are tied together in the way of $K_9$: the count is of order $1$ at the level of powers of $n$, and a factor $1/\log n$ is left from the two cluster sizes having to match. Like $K_5$ and $K_9$, these frames are absent, but only just.
+
+\begin{theorem}\stno{76}\label{thm:two-clusters}
+Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,a,b$ such that
+\begin{itemize}
+\item $s$ has no loop and $N_s=\{s,c\}$;
+\item $N_c=\emptyset$;
+\item $N_a=N_b=\{c\}$.
+\end{itemize}
+Then the probability of an $\F$-partition is at most $300/L$ for large $n$.
+\end{theorem}
+
+The points must be distinct, in particular $a\ne b$: with $a=b$ the hypotheses would hold for present frames such as $215$ and $30191$ (absent arrows 21 32 34 44). With four non-central points the theorem applies only to frame $29951$, in which the arrows $y_3\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$ are absent; take $s=y_4$, $c=y_3$, $a=y_1$, $b=y_2$. Then $N_{y_4}=\{y_3,y_4\}$, $N_{y_3}=\emptyset$ and $N_{y_1}=N_{y_2}=\{y_3\}$.
+
+The idea is as follows. With $S,C$ the clusters of $s,c$: $S$ is independent, $C=Z(S)\setminus S$, and $C$ receives an arrow from every point. Let $B$ be the set of points outside $S\cup C$ that receive no arrow from $C$. The clusters $P_a$ and $P_b$ are disjoint subsets of $B$, and each receives an arrow from every point outside $C$. A set receives an arrow from almost all $n$ points only if it has about $L$ points, so $B$ needs about $2L$ points. But $|B|$ has mean $\mu=n2^{-|C|}$, and $C$ receives an arrow from every point only with probability $e^{-\mu}$. So $B$ must be about twice as large as is affordable. With the best sizes the exponent of the expected number is $0$, and the powers of $L$ decide. It matters that the proof counts the sets $S$ and not the partitions: a set $B$ of $2L$ points can be divided in about $4^L=n^2$ ways, and the expected number of partitions grows like a power of $n$. The proof uses, for each size of $B$, the smaller of $1$ and the expected number of ways to divide it.
+
+\begin{proof}
+Throughout $q=\frac12$, $\pi(r;u)=u^re^{-u}/r!$, and $\varphi(\rho)=\rho-1-\ln\rho$. Recall from the proof of \Sref{7} that $\pi(r;u)\le1/\sqrt{2\pi r}$ for $r\ge1$, and $\pi(r;\rho r)\le e^{-r\varphi(\rho)}$. Two identities will be used:
+\begin{equation}\label{eq:identities-76}
+\frac1u\,\pi(r;u)=\frac1r\,\pi(r-1;u),\qquad\frac{u^{k+c}e^{-u}}{k!\,c!}=2^{k+c}\,\pi\bigl(k;\tfrac u2\bigr)\,\pi\bigl(c;\tfrac u2\bigr).
+\end{equation}
+
+\emph{What a partition needs.} Let $N$ be the number of sets $S$ such that, with $C=Z(S)\setminus S$ and $B$ as above,
+\begin{enumerate}[label=(n\arabic*)]
+\item $S$ is independent;
+\item every point sends an arrow into $C$;
+\item there are disjoint non-empty sets $P_a,P_b\subseteq B$ such that every point outside $C$ sends an arrow into $P_a$ and into $P_b$.
+\end{enumerate}
+By \cref{lem:set-equations} a partition gives such a set, so the probability of a partition is at most $\E N$.
+
+Condition on $S$ being independent and $Z(S)\setminus S=C$, with $|S|=k$ and $|C|=c$; this concerns arrows that end in $S$. Then:
+\begin{itemize}
+\item (n2) concerns arrows that end in $C$, and has probability $(1-2^{-c})^n\le e^{-\mu_c}$;
+\item $B$ is determined by the arrows from $C$ to the points outside $S\cup C$, and $|B|$ is binomial with $n-k-c$ trials and success probability $2^{-c}$;
+\item given $B$ with $|B|=b$, (n3) concerns arrows from points outside $C$ into $B$. For given $P_a,P_b$ of $i$ and $j$ points it has probability $\bigl((1-2^{-i})(1-2^{-j})\bigr)^{n-c}\le\exp\bigl(-(n-c)(2^{-i}+2^{-j})\bigr)\le\exp\bigl(-2(n-c)2^{-b/2}\bigr)$, because $i+j\le b$. There are at most $3^b$ pairs. So (n3) has probability at most $\min(1,V_b)$ with $V_b=3^b\exp\bigl(-2(n-c)2^{-b/2}\bigr)$, and probability $0$ if $b\le1$.
+\end{itemize}
+The three are independent. With $X=|Z(S)\setminus S|$ as in \cref{lem:weighted-sums},
+\begin{equation}\label{eq:EN-76}
+\E N\le\sum_ka_k\sum_c\Pr(X=c)\,(1-2^{-c})^n\,I_c,\qquad I_c=\sum_{b\ge2}\Pr(|B|=b)\,\min(1,V_b).
+\end{equation}
+There are two bounds for $I_c$. First, $I_c\le\Pr(|B|\ge2)\le\mu_c^2$. Second, let $b_0$ be the largest integer with $b_0\le2L-2\log_2L-8$. For $b\le b_0$ and $c\le n/32$ we have $2^{-b/2}\ge16L/n$, so
+\begin{equation}\label{eq:Vb-76}
+V_b\le3^{2L}e^{-31L}\le e^{-28L}.
+\end{equation}
+``Negligible'' below means $o(1/L)$; all the terms so called are in fact at most a negative power of $n$.
+
+\emph{Step 1: $k>L$ is negligible.} Then $a_k\le U_k^k/k!\le1/k!$, and the rest of \eqref{eq:EN-76} is at most $1$.
+
+\emph{Step 2: $U_k\ge100L$ is negligible.} For $U_k>L^3$ this is as in step 2 of the proof of \Sref{52}(b), with $I_c\le\mu_c^2$ in place of the bound used there. For $100L\le U_k\le L^3$ we have $k\ge L/2$ and $a_k\le(eU_k/k)^k\le e^{L\ln(2eU_k/L)}$. The $c<U_k/2$ together have probability at most $e^{-U_k/9}$ (Chernoff). For $c\ge U_k/2$, $I_c\le\mu_c^2\le n^22^{-U_k}$. Now $U/9-L\ln(2eU/L)$ increases with $U$ for $U\ge9L$ and is at least $4.8L$ at $U=100L$; and $U\ln2-L\ln(2eU/L)-2L\ln2\ge60L$ there. So each such $k$ contributes at most $2e^{-4.8L}$, and there are at most $L+1$ of them.
+
+\emph{Step 3: the main range, $1\le U_k<100L$.} Then $L-\log_2(100L)\le k\le L$ and $a_k\le e^{7L}$.
+\begin{itemize}
+\item \emph{$c<L-2\log_2L$.} Then $e^{-\mu_c}\le e^{-L^2}$: negligible.
+\item \emph{$c>\sqrt n$.} Then $I_c\le\mu_c^2\le n^24^{-\sqrt n}$: negligible.
+\item \emph{$L-2\log_2L\le c\le\sqrt n$.} Here $\Pr(X=c)\le(1+o(1))\,U_k^ce^{-U_k}/c!$, so by \eqref{eq:identities-76}, with $U=U_k$ and $\mu=\mu_c$,
+\begin{equation}\label{eq:akX-76}
+a_k\Pr(X=c)\le(1+o(1))\,2^{k+c}\,\pi\bigl(k;\tfrac U2\bigr)\pi\bigl(c;\tfrac U2\bigr)=(1+o(1))\,\frac{n^2}{U\mu}\,\pi\bigl(k;\tfrac U2\bigr)\pi\bigl(c;\tfrac U2\bigr).
+\end{equation}
+Split $I_c$ at $b_0$.
+
+\emph{The part $b\le b_0$.} By \eqref{eq:Vb-76} and $\sum_{b\ge2}\Pr(|B|=b)\le\min(1,\mu^2)$, this part of $(1-2^{-c})^nI_c$ is at most $\min(1,\mu^2)e^{-28L}$. With \eqref{eq:akX-76} and $U\ge1$ the term is at most $2n^2\min(\mu^{-1},\mu)\,e^{-28L}\le2n^2e^{-28L}\le n^{-38}$. There are at most $L\sqrt n$ such terms: negligible.
+
+\emph{The part $b>b_0$.} For $b\le\sqrt n$,
+\[
+(1-2^{-c})^n\,\Pr(|B|=b)\le\frac{\mu^b}{b!}(1-2^{-c})^{2n-k-c-b}\le(1+o(1))\frac{\mu^be^{-2\mu}}{b!}=(1+o(1))\,2^{-b}\,\pi(b;2\mu),
+\]
+and the $b>\sqrt n$ are negligible: for them $\Pr(|B|=b)\le\mu^b/b!\le(eL^2/\sqrt n)^{\sqrt n}$, since $\mu\le L^2$, while $a_k\le e^{7L}$ and $\sum_c\Pr(X=c)\le1$. Now $2^{-b}\le2^{-(b_0+1)}2^{-(b-b_0-1)}$ and $2^{-(b_0+1)}\le256L^2/n^2$. With \eqref{eq:akX-76} and both identities of \eqref{eq:identities-76},
+\[
+\text{term}\le(1+o(1))\cdot256L^2\cdot\frac{\pi(k-1;\frac U2)}{2k}\cdot\pi\bigl(c;\tfrac U2\bigr)\cdot\sum_{b>b_0}2^{-(b-b_0-1)}\,\frac2b\,\pi(b-1;2\mu).
+\]
+Since $b>b_0\ge\frac32L$, we have $\frac2b\pi(b-1;2\mu)\le\frac2{b\sqrt{2\pi(b-1)}}\le\frac12L^{-3/2}$; also $\sum_{b>b_0}2^{-(b-b_0-1)}\le2$ and $2k\ge1.9L$. So
+\[
+\text{term}\le140\,L^{-1/2}\;\pi\bigl(k-1;\tfrac{U_k}2\bigr)\;\pi\bigl(c;\tfrac{U_k}2\bigr).
+\]
+\end{itemize}
+
+\emph{Summing.} For fixed $k$, $\sum_c\pi(c;\frac{U_k}2)\le1$. Put $\rho_k=\frac{U_k}{2(k-1)}$. Since $\rho_{k+1}/\rho_k<\frac12$, at most two values of $k$ have $\rho_k\in(\frac12,2)$; for those, $\pi(k-1;\frac{U_k}2)\le1/\sqrt{2\pi(k-1)}\le1/\sqrt{\pi L}$. For the others, $\pi(k-1;\frac{U_k}2)\le e^{-(k-1)\delta}$ with $\delta=\min(\varphi(\frac12),\varphi(2))>0.19$. Hence
+\[
+\E N\le140\,L^{-1/2}\Bigl(\frac2{\sqrt{\pi L}}+L\,e^{-0.09L}\Bigr)(1+o(1))+o(1/L)\le\frac{300}L
+\]
+for large $n$.
+\end{proof}
+\evidence{One AI referee check (S76), which also corrected the statement (the four points distinct) and notes that the proof gives $158/L$ at every $n$. The bound \eqref{eq:EN-76} was evaluated numerically for frame $29951$, with the exact expected number of pairs in place of $V_b$.}
+
+\begin{remark}\label{rem:two-clusters}
+The true order is $L^{-3/2}$. The proof gives away a factor $\sqrt L$ by summing $\pi(c;\frac U2)$ over all $c$, although only about $\log L$ values of $c$ have $\mu_c$ large enough. Evaluated numerically, with the exact expected number of pairs in place of $V_b$, the largest value over a period of $L$ of the bound \eqref{eq:EN-76} times $L^{3/2}$ is $0.021$, $0.015$, $0.013$, $0.012$, $0.011$, $0.012$, $0.012$ at $L\approx12,16,24,32,48,64,96$. As for \cref{thm:cut-off-chain} and $K_9$, the exponent of the count is $0$ at the best sizes ($U=2L$, $\mu=L$, $|B|\approx2L-2\log_2L$), and the frame is absent because of the polynomial factors. Unlike the four frames of \Sref{73}, no choice brings in a growing factor, since $B$ is forced by $S$. With a single point $a$ with $N_a=\{c\}$ instead of two, the frame is frame $215$, which is present (\Sref{45}): there $B$ needs only about $L$ points, and the exponent is positive. Frame $29951$ has a later role: it is an axiom frame without an axiom one-point extension at $p=\frac12$ (\cref{ch:the-axiom-frames}).
+\end{remark}
