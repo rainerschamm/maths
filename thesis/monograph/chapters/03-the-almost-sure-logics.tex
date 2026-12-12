@@ -1,0 +1,269 @@
+% Chapter 3 of Part 1. Plan: thesis/outline.md, chapter 3.
+% STATUS: refereed by an AI session (12 December 2026; no mathematical errors; nine findings on wording, scope and attribution, all fixed), not reviewed by a person.
+% Sources: statements 95, 96, 97, 98, 203, 204, 205, 218; thesis/logic.md sections 1 to 3.
+
+\chapter{The almost sure logics}\label{ch:the-almost-sure-logics}
+
+This chapter places $\MLas$ among the other logics before any frame is classified. Everything here holds for every fixed $p\in(0,1)$, with these exceptions: \cref{prop:several-logics}(c),(d), the counts after \cref{rem:no-central-point} and the examples in the remarks are for $p=\frac12$; \cref{prop:complexity}(a),(b) need $p$ to be computable. The results are elementary given the facts of \cref{ch:frames-partitions-random-frames}; the depth-two result, \cref{prop:depth-two}, uses one presence theorem from \cref{ch:presence-by-construction}.
+
+Throughout, $\C$ is the class of finite frames with a central point, $\mathfrak A\subseteq\C$ the absent ones, and $\Cna=\C\setminus\mathfrak A$ the ones that are not absent. For a normal logic $M$, $\Fr_\C(M)$ is the set of frames of $\C$ that validate $M$. We use three facts from \cref{ch:frames-partitions-random-frames}.
+\begin{enumerate}[label=(F\arabic*)]
+\item\label{F:chi} Random frames are almost surely $2$-step complete, and for a $2$-step complete $\G$, $\G\not\models\chi_\F$ iff $\G\onto\F$ (\cref{lem:chi}).
+\item\label{F:pres} Onto p-morphisms preserve validity.
+\item\label{F:central} A frame with a central point is $2$-step complete, and validates $\MLr$ (\cref{cor:chi-not-in-MLr}).
+\end{enumerate}
+
+\section{The finite frames of $\MLas$}\label{sec:frames-of-MLas}
+
+\begin{proposition}\stno{95}\label{prop:frames-of-MLas}
+Let $\F\in\C$. Then $\F\models\MLas$ if and only if $\F$ is not absent. In particular, the present and the oscillating frames validate $\MLas$.
+\end{proposition}
+
+\begin{proof}
+Let $\F$ be not absent: there are $\varepsilon>0$ and infinitely many $n$ with $\Pr(\G_n\onto\F)\ge\varepsilon$. Let $\varphi\in\MLas$. For one of these $n$, $P_n(\varphi)>1-\varepsilon$, so some frame $\G$ validates $\varphi$ and has $\F$ as a p-morphic image. By \ref{F:pres}, $\F\models\varphi$.
+
+Let $\F$ be absent. By \ref{F:chi},
+\[
+P_n(\chi_\F)\ge1-\Pr(\G_n\onto\F)-\Pr(\G_n\text{ is not 2-step complete})\to1,
+\]
+so $\chi_\F\in\MLas$. And $\F\not\models\chi_\F$ by \ref{F:chi} and \ref{F:central}, since $\F$ is a p-morphic image of itself.
+\end{proof}
+\evidence{Elementary. One AI referee check (S95), which found that the thesis's ``diameter 2'' must be read as $2$-step completeness (\cref{rem:thesis-chain}).}
+
+This is, in substance, Goranko's statement that the formulae $\chi_\F$ of the absent frames capture $\MLas$ over finite frames \cite[Proposition~4.6]{Gor20}, which we have not compared line by line. It is restated because the frames that are neither absent nor present fall on the side of the frames of $\MLas$.
+
+\begin{remark}\label{rem:no-central-point}
+The first half of the proof does not use the central point: every finite frame that is not absent validates $\MLas$. The converse needs it. In the basic language, random frames almost surely have no partition onto the disjoint union of two reflexive points, since a $2$-step complete frame cannot map onto it. Yet it validates $\MLas$, because disjoint unions preserve validity and the one-point reflexive frame is present. With the universal modality $\A$ in the language it does not validate $\MLas$. So which finite frames validate $\MLas$ depends on the language in general; for frames with a central point it does not. A finite frame onto which random frames map with probability not tending to $0$ has a central point: an image of a $2$-step complete frame is $2$-step complete, and a $2$-step complete frame without a central point has its $\chi$ in $\MLr$.
+\end{remark}
+
+At $p=\frac12$, the classes of frames of $\C$ that validate $\MLas$ number $3$, $12$, $78$ and $678$ among those with $2$, $3$, $4$ and $5$ non-central points (\cref{tab:intro-classification}).
+
+\section{More than one almost sure logic}\label{sec:several-logics}
+
+For an infinite set $A$ of sizes let
+\[
+\MLas_A=\{\varphi:\ P_n(\varphi)\to1\text{ as }n\to\infty\text{ in }A\},
+\]
+and let $\MLd$ be the set of formulae $\varphi$ such that, for every $\varepsilon>0$, the set $\{n:P_n(\varphi)<1-\varepsilon\}$ has density $0$. So $\MLas=\MLas_{\mathbb N}$, and $\MLd$ is validity at almost all sizes.
+
+\begin{proposition}\stno{96}\label{prop:several-logics}
+\begin{enumerate}[label=(\alph*)]
+\item Each $\MLas_A$, and $\MLd$, is a normal modal logic. $\MLas\subseteq\MLd$; $\MLas\subseteq\MLas_A$ for every $A$; and $A\subseteq B$ implies $\MLas_B\subseteq\MLas_A$.
+\item For $\F\in\C$: $\F\models\MLas_A$ iff the probability of an $\F$-partition does not tend to $0$ along $A$; and $\F\models\MLd$ iff there is no set of sizes of density $1$ along which it tends to $0$.
+\item Let $p=\frac12$ and let $\F$ be one of the frames $13111$, $14139$, $15159$, $30077$. There are infinite sets $A$, $B$ of sizes, $B$ of density $1$, with $\chi_\F\in\MLas_B\setminus\MLas_A$, $\F\models\MLas_A$ and $\F\not\models\MLas_B$.
+\item At $p=\frac12$, $\MLas\subsetneq\MLd$. The formulae $\chi_\F$ of the frames in (c), and of the six frames of \Sref{94}, are in $\MLd$ and not in $\MLas$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Formulae valid in all frames have $P_n=1$. If $\G\models\varphi$ and $\G\models\varphi\to\psi$, then $\G\models\psi$; so $P_n(\psi)\ge P_n(\varphi)+P_n(\varphi\to\psi)-1$. This gives modus ponens for $\MLas_A$, and for $\MLd$ because a union of two sets of density $0$ has density $0$. If $\G\models\varphi$, then $\G\models\Box\varphi$ and $\G\models\varphi^\sigma$ for every substitution $\sigma$, so $P_n$ does not decrease under necessitation and substitution. The inclusions are clear.
+
+(b) For $\MLas_A$, as in the proof of \cref{prop:frames-of-MLas}, along $A$. For $\MLd$ we use a standard fact about sequences $\pi_n\in[0,1]$: $\pi_n\to0$ along a set of density $1$ iff for every $\varepsilon>0$ the set $\{n:\pi_n\ge\varepsilon\}$ has density $0$. (For ``if'', choose $N_k$ increasing so fast that $\{n\ge N_k:\pi_n\ge1/k\}$ has relative density below $1/k$ in every initial segment beyond $N_k$, and remove these sets.) Suppose the probability of a partition tends to $0$ along no set of density $1$. Then there are $\varepsilon>0$ and a set $D$ of positive upper density on which it is at least $\varepsilon$. For $\varphi\in\MLd$, the set where $P_n(\varphi)<1-\varepsilon/2$ has density $0$, so some $n\in D$ has $P_n(\varphi)\ge1-\varepsilon/2$. Then a frame with $n$ points validates $\varphi$ and maps onto $\F$, and $\F\models\varphi$. Conversely, if it tends to $0$ along a set of density $1$, then $\chi_\F\in\MLd$ and $\F\not\models\chi_\F$.
+
+(c) By \Sref{72} there is a set $B$ of density $1$ along which the probability of an $\F$-partition tends to $0$. By \Sref{73} (see \Sref{74}) there is a sequence $A$ along which it tends to $1$. Apply (b) and \ref{F:chi}.
+
+(d) From (b) and (c), and for the six frames from \Sref{92} and \Sref{93}.
+\end{proof}
+\evidence{Elementary. One AI referee check (S96). Parts (c) and (d) rest on S72, S73 (with S74), S92, S93 and S94 (\cref{ch:no-limiting-probability}).}
+
+\begin{remark}
+By the fact used in (b), $\varphi\in\MLd$ iff $\varphi\in\MLas_A$ for some set $A$ of density $1$. So $\MLd$ is the directed union of the logics $\MLas_A$ over the sets $A$ of density $1$, while $\MLas$ is the intersection of all $\MLas_A$. For other values of $p$, frames $215$ and $221$ oscillate on sets of sizes of positive lower density (\Sref{54}, \Sref{56}); then even $\MLd$ does not contain their formulae. The logics $\MLas_A$, for the sets $A$ of sizes whose position lies in a given interval, differ. At $p=\frac12$ and depth~$3$ with one variable there is also a formula that is not a characteristic formula, ``not $T_2$'', which is in $\MLd$ (\Sref{209}) and not in $\MLas$ (\Sref{213}).
+\end{remark}
+
+\section{Between $L$ and $\Lam$}\label{sec:between}
+
+Let
+\begin{gather*}
+L=\MLr\oplus\{\chi_\F:\F\in\mathfrak A\},\qquad
+\Lam=\{\varphi:\ \F\models\varphi\text{ for every }\F\in\Cna\},\\
+K^u=K\oplus(\Box\Box p\to\Box\Box\Box p)\oplus\Diamond\Diamond\top .
+\end{gather*}
+$L$ is the least normal logic containing $\MLr$ and the formulae of the absent frames: the axiomatisation of Conjecture~4.5. $\Lam$ is the logic of the finite frames of $\MLas$ with a central point. Both axioms of $K^u$ are valid on every $2$-step complete frame, and they are theorems of $\MLr$, so $K^u\subseteq\MLr$. In $K^u$, $\A\alpha\to\A\Box\alpha$ is a theorem for every $\alpha$.
+
+\begin{proposition}\stno{203}\label{prop:between}
+\begin{enumerate}[label=(\alph*)]
+\item (A Jankov lemma.) If a finite frame $\F$ refutes a formula $\varphi$, then $\chi_\F\in K^u\oplus\varphi$. So for every normal logic $M\supseteq K^u$ and every finite frame $\F$: if $\F\not\models M$, then $\chi_\F\in M$.
+\item $L\subseteq\MLas\subseteq\Lam$, and $\Fr_\C(L)=\Fr_\C(\MLas)=\Fr_\C(\Lam)=\Cna$.
+\item The normal logics $M\supseteq\MLr$ with $\Fr_\C(M)=\Cna$ are exactly the normal logics $M$ with $L\subseteq M\subseteq\Lam$.
+\item The following are equivalent: (1) $L=\Lam$; (2) $L$ is complete with respect to its frames in $\C$; (3) $L=\MLas$ (Conjecture~4.5) and $\MLas=\Lam$ (the finite frame property).
+\item Conjecture~4.5 holds iff $\MLas$ is axiomatised over $\MLr$ by characteristic formulae of finite frames at all. If it holds, the \emph{bounded-image property} holds: for every $\varphi\in\MLas$ there is a bound $b$ such that every frame of $\C$ that refutes $\varphi$ has an absent p-morphic image with at most $b$ points.
+\end{enumerate}
+\end{proposition}
+
+So $L$ is the least and $\Lam$ the greatest normal extension of $\MLr$ whose frames in $\C$ are exactly the frames that are not absent, and $\MLas$ lies between them. Conjecture~4.5 says that $\MLas$ is the least. The finite frame property says that it is the greatest. The first is a question about what can be derived from the $\chi_\F$. The second asks whether a formula that fails with positive probability in random frames already fails on a frame of $\C$ that is not absent.
+
+\begin{proof}
+(a) Let $\F$ have the points $s_1,\dots,s_n$, and let $\F,V,s_w\not\models\varphi(q_1,\dots,q_m)$. Let $\sigma$ be the substitution $q_l\mapsto\bigvee\{p_i:s_i\in V(q_l)\}$ (the empty disjunction is $\bot$), and for a formula $\psi$ in $q_1,\dots,q_m$ let $T(\psi)=\{i:\F,V,s_i\models\psi\}$. We show by induction on $\psi$ that
+\[
+\A\delta_\F\to\A(p_i\to\psi^\sigma)\quad(i\in T(\psi)),\qquad
+\A\delta_\F\to\A(p_i\to\neg\psi^\sigma)\quad(i\notin T(\psi))
+\]
+are theorems of $K^u$.
+\begin{itemize}
+\item \emph{Variables.} If $s_i\in V(q_l)$, then $p_i\to q_l^\sigma$ is a tautology. If not, then $\delta_\F\to(p_i\to\neg p_j)$ for every $j$ with $s_j\in V(q_l)$, so $\delta_\F\to(p_i\to\neg q_l^\sigma)$; and $\A$ is normal.
+\item \emph{Boolean connectives.} Propositional reasoning under $\A$.
+\item \emph{$\psi=\Box\theta$, $i\in T(\Box\theta)$.} Then $j\in T(\theta)$ for every $j$ with $s_i\to s_j$. Put $\beta=\bigwedge_{j:s_i\to s_j}(p_j\to\theta^\sigma)\wedge\bigvee_jp_j$. By the induction hypothesis and $\A\alpha\to\A\Box\alpha$, $\A\delta_\F\to\A\Box\beta$. Also $\delta_\F\wedge p_i\to\Box\bigwedge_{j:s_i\not\to s_j}\neg p_j$. In $K$, $\Box\beta\wedge\Box\bigwedge_{j:s_i\not\to s_j}\neg p_j\to\Box\theta^\sigma$: at a successor some $p_j$ holds, and then $s_i\to s_j$, hence $\theta^\sigma$. So $\A\delta_\F\to\A(p_i\to\Box\theta^\sigma)$.
+\item \emph{$\psi=\Box\theta$, $i\notin T(\Box\theta)$.} There is $j$ with $s_i\to s_j$ and $j\notin T(\theta)$. Then $\delta_\F\wedge p_i\to\Diamond p_j$ and $\A\delta_\F\to\A\Box(p_j\to\neg\theta^\sigma)$, so $\A\delta_\F\to\A(p_i\to\Diamond\neg\theta^\sigma)$.
+\end{itemize}
+For $\psi=\varphi$ and $i=w$ this gives $\A\delta_\F\to\A(p_w\to\neg\varphi^\sigma)$ in $K^u$. In $K^u\oplus\varphi$, $\varphi^\sigma$ and $\A\varphi^\sigma$ are theorems, so $\A\delta_\F\to\A\neg p_w$, hence $\A\delta_\F\to\A\A\neg p_w$, that is $\A\neg\E p_w$. But $\delta_\F\to\E p_w$, so $\A\delta_\F\to\A\E p_w$. Together $\A\delta_\F\to\A\bot$, and $\neg\A\bot$ is $\Diamond\Diamond\top$. So $\chi_\F=\neg\A\delta_\F$ is a theorem of $K^u\oplus\varphi$. For the second sentence: if $\F\not\models M$, some $\varphi\in M$ is refuted on $\F$, and $K^u\oplus\varphi\subseteq M$.
+
+(b) $\MLas$ is a normal logic (\cref{prop:several-logics}(a)) that contains $\MLr$ (\cref{sec:random-frames}) and $\chi_\F$ for $\F\in\mathfrak A$ (\cref{prop:frames-of-MLas}); so $L\subseteq\MLas$. Every frame of $\Cna$ validates $\MLas$ (\cref{prop:frames-of-MLas}), so $\MLas\subseteq\Lam$. Hence
+\[
+\Cna\subseteq\Fr_\C(\Lam)\subseteq\Fr_\C(\MLas)\subseteq\Fr_\C(L),
+\]
+the first by the definition of $\Lam$, the others by the inclusions of the logics. A frame $\F\in\mathfrak A$ refutes $\chi_\F\in L$, so $\Fr_\C(L)\subseteq\Cna$.
+
+(c) If $L\subseteq M\subseteq\Lam$, then $\Cna=\Fr_\C(\Lam)\subseteq\Fr_\C(M)\subseteq\Fr_\C(L)=\Cna$. Conversely, let $M\supseteq\MLr$ with $\Fr_\C(M)=\Cna$. Every frame of $\Cna$ validates $M$, so $M\subseteq\Lam$. Every $\F\in\mathfrak A$ refutes $M$, so $\chi_\F\in M$ by (a), since $K^u\subseteq\MLr\subseteq M$; hence $L\subseteq M$.
+
+(d) By (b), the formulae valid on all frames of $\Fr_\C(L)$ form $\Lam$, so (2) says $\Lam\subseteq L$, which with $L\subseteq\Lam$ is (1). By (b), $L=\Lam$ iff $L=\MLas$ and $\MLas=\Lam$.
+
+(e) Suppose $\MLas=\MLr\oplus\{\chi_\F:\F\in\mathfrak X\}$ for a set $\mathfrak X$ of finite frames, and let $\F\in\mathfrak X$. If $\F$ has no central point, $\chi_\F\in\MLr$ (\cref{cor:chi-not-in-MLr}). If it has one, it refutes $\chi_\F\in\MLas$, so it is absent by \cref{prop:frames-of-MLas}, and $\chi_\F\in L$. So $\MLas\subseteq L$. For the second sentence: a derivation of $\varphi\in L$ uses the formulae of finitely many absent frames, say of a set $\Sigma$. A frame of $\C$ that refutes $\varphi$ validates $\MLr$, so it refutes some $\chi_\F$ with $\F\in\Sigma$, and then maps onto $\F$ by \ref{F:chi}. Take for $b$ the largest size in $\Sigma$.
+\end{proof}
+\evidence{Two AI referee checks (S203). The first went through the induction of (a) line by line and tested (a) by program: over all classes of frames with at most four points that validate the two axioms of $K^u$, all frames $\F$ with at most three points and 400 formulae, there was no counterexample; without the two axioms of $K^u$ there are $53{,}800$, so both are needed.}
+
+\begin{remark}[Prior work]\label{rem:between-prior}
+Goranko and Kapron \cite{GK03} prove that $\MLr$ has the finite frame property and characterise its finite frames. In the basic language, a finite frame validates $\MLr$ iff it is a disjoint union of frames of $\C$. We derive this directly: disjoint unions preserve validity; conversely, from the theorems $\A p\to p$, $p\to\A\E p$ and $\A p\to\A\Box p$ of $\MLr$, every point-generated subframe of a frame of $\MLr$ is $2$-step complete, and a $2$-step complete frame without a central point refutes its own $\chi$, which is in $\MLr$. So $\MLr$ is the logic of $\C$, every finite frame of a normal extension $M\supseteq\MLr$ is a disjoint union of frames of $\Fr_\C(M)$, and $\Lam$ is also the logic of all finite frames of $\MLas$. In the language with a universal modality, Goranko \cite{Gor20} has the semantic form of (a) (Proposition~4.2), the derivability of $\chi_\G$ from $\chi_\F$ when $\G\onto\F$ (his Lemma~2.4, due to Zolin, and Proposition~4.4), and the fact that every formula of $\MLas$ follows from the conjectured axioms over finite frames (Proposition~4.6), which is $\MLas\subseteq\Lam$ with $\Fr(L)=\Fr(\MLas)$. New here are the syntactic lemma (a) in the basic language with $\Box\Box$ for the universal modality, the description (c) of the interval, and the splitting (d) of ``$L$ has the finite frame property'' into two separate questions. If $\MLas=\Lam$, then $\MLas$ is Kripke complete, which would answer a question of Zolin reported in \cite{Gor20}.
+\end{remark}
+
+We shall see that the first half of (d)(3) fails, for every $p$ (\cref{ch:conjecture-4-5-fails}), and so does the bounded-image property of (e). The second half, the finite frame property, is open (\cref{ch:the-finite-frame-property-at-depth-three}).
+
+\begin{corollary}[conditional part superseded by \Sref{171}]\stno{97}\label{cor:L-not-finite}
+$L$ is not finitely axiomatisable over $\MLr$, for every $p$. More generally, if a set $\mathfrak B\subseteq\mathfrak A$ contains absent frames of unbounded size, each of whose proper p-morphic images is not absent, then $\MLr\oplus\{\chi_\F:\F\in\mathfrak B\}$ is not finitely axiomatisable over $\MLr$. Hence, if Conjecture~4.5 holds, $\MLas$ is not finitely axiomatisable over $\MLr$.
+\end{corollary}
+
+\begin{proof}
+Suppose the logic were $\MLr\oplus\psi$. A derivation of $\psi$ uses the formulae of finitely many frames of $\mathfrak B$, say of a set $\Sigma$. Take $\F\in\mathfrak B$ with more points than every frame of $\Sigma$. No frame of $\Sigma$ is an image of $\F$, since its proper images are not absent and it is larger than the frames of $\Sigma$. So $\F\models\chi_{\F'}$ for $\F'\in\Sigma$ by \ref{F:chi} and \ref{F:central}, and $\F\models\MLr$. The rules of a normal logic preserve validity in a frame, so $\F\models\psi$, while $\chi_\F$ is in the logic and $\F\not\models\chi_\F$. For the first sentence, take for $\mathfrak B$ the frames $Z_k$ of \Sref{168}, which are absent for every $p$ and whose proper images are all present.
+\end{proof}
+\evidence{Elementary. One AI referee check (S97). In the repository it is stated for the odd prime cycle frames $C_r$ (\Sref{16}); the frames $Z_k$ of \Sref{168} do as well, at every size and for every $p$.}
+
+\Cref{cor:L-not-finite} gave Conjecture~4.8 only under Conjecture~4.5. \Sref{171} proves Conjecture~4.8 without it, and Conjecture~4.5 is false.
+
+\section{Absence and the arithmetical hierarchy}\label{sec:complexity}
+
+\begin{proposition}\stno{98}\label{prop:complexity}
+Let $0<p<1$ be computable.
+\begin{enumerate}[label=(\alph*)]
+\item $\MLas$ and $\mathfrak A$ are $\Pi^0_3$ sets.
+\item $\mathfrak A$ is many-one reducible to $\MLas$, by $\F\mapsto\chi_\F$ for $\F\in\C$ and $\F\mapsto\bot$ for the other finite frames. Hence if $\MLas$ is r.e.\ or decidable, so is $\mathfrak A$.
+\item If $\MLas$ were finitely axiomatisable over $\MLr$, then $\mathfrak A$ would be decidable. (This holds for every $p$.)
+\item $L$ is r.e.\ if and only if $\mathfrak A$ is.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $P_n(\varphi)$ is the sum of $p^{|R|}q^{n^2-|R|}$ over the frames $(\{1,\dots,n\},R)$ that validate $\varphi$, and validity in a finite frame is decidable; so $P_n(\varphi)$ is a computable real, uniformly in $\varphi$ and $n$. Let $r_{n,k}$ be a rational with $|r_{n,k}-P_n(\varphi)|<\frac1{2k}$, computed from $\varphi,n,k$, and let $D(n,k)$ be the decidable relation $r_{n,k}\ge1-\frac1k$. Then $P_n\ge1-\frac1{2k}$ implies $D(n,k)$, which implies $P_n\ge1-\frac3{2k}$. Hence $\varphi\in\MLas$ iff $\forall k\,\exists N\,\forall n\ge N\ D(n,k)$, a $\Pi^0_3$ condition. The same works for $\mathfrak A$, with the probability that a random frame maps onto $\F$.
+
+(b) For $\F\in\C$, $\F\in\mathfrak A$ iff $\chi_\F\in\MLas$, by the two halves of the proof of \cref{prop:frames-of-MLas}. Having a central point is decidable, and $\bot\notin\MLas$.
+
+(c) If $\MLas=\MLr\oplus\psi$, then for $\F\in\C$: $\F\models\MLr$, so $\F\in\mathfrak A$ iff $\F\not\models\psi$ (\cref{prop:frames-of-MLas}), which is decidable.
+
+(d) ``Only if'': $\F\in\mathfrak A$ iff $\chi_\F\in L$ for $\F\in\C$, by \cref{prop:between}(b) and \ref{F:chi}. ``If'': the axioms of Goranko and Kapron for $\MLr$ \cite{GK03} with the $\chi_\F$, $\F\in\mathfrak A$, form an r.e.\ set, and so do the theorems of a normal logic with r.e.\ axioms.
+\end{proof}
+\evidence{Elementary. One AI referee check (S98).}
+
+The hypothesis of (c) is false by \Sref{171}, so (c) now says nothing; whether absence is decidable is open. Decidable families of absent frames are known: the frames with a kernel, and those covered by \Sref{14}, \Sref{17}, \Sref{27} or the criterion \Sref{88}. Together they contain most of the known absent frames. The classification of \cref{ch:the-classification-of-small-frames}, which needs many different arguments and at its margins depends on powers of $\log n$, gives no hint of a single decision procedure.
+
+\section{First-order definable formulae}\label{sec:first-order}
+
+Two classical facts are used. First, the extension axioms hold almost surely in random frames, for every fixed $p$, and they axiomatise the complete theory of $\F^r$. So for every first-order sentence $\alpha$ in the language of one binary relation, the probability that $\G_n\models\alpha$ tends to $1$ if $\F^r\models\alpha$ and to $0$ otherwise \cite{GKLT69,Fag76}; the limit does not depend on $p$. Second, every Sahlqvist formula has a first-order frame correspondent \cite{BdRV01}.
+
+\begin{proposition}\stno{204}\label{prop:first-order}
+Let $\varphi$ be a modal formula and $\alpha$ a first-order sentence.
+\begin{enumerate}[label=(\alph*)]
+\item If $\F\models\varphi\Leftrightarrow\F\models\alpha$ for every finite frame $\F$, then $P_n(\varphi)$ tends to $0$ or to $1$, with the same limit for every $p$.
+\item If moreover $\F^r\models\varphi\Leftrightarrow\F^r\models\alpha$, then $\varphi\in\MLas$ iff $\varphi\in\MLr$; the same holds for $\MLd$ and every $\MLas_A$.
+\item In particular (b) holds for every Sahlqvist formula, and for every formula that defines a first-order condition on all frames.
+\item Hence no formula of $\MLas\setminus\MLr$ has a first-order frame condition on the finite frames together with $\F^r$; a formula without a limiting probability has none even on the finite frames alone; and neither has a formula whose limiting probability exists for one $p$ and differs, or does not exist, for another.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) $P_n(\varphi)=P_n(\alpha)$ for every $n$, and the first fact. (b) $P_n(\varphi)=P_n(\alpha)\to1$ iff $\F^r\models\alpha$ iff $\F^r\models\varphi$ iff $\varphi\in\MLr$. If $\varphi\notin\MLr$, then $P_n(\varphi)\to0$, and $\varphi$ is in none of the logics; if $\varphi\in\MLr$, it is in all of them. (c) The second fact. (d) From (a) and (b).
+\end{proof}
+\evidence{Elementary. One AI referee check (S204).}
+
+Parts (a) and (b) are known at $p=\frac12$: Goranko \cite[Proposition~4.1(i) and Section~2.2]{Gor20}. What is added is the statement for every $p$, the other logics, and (d), which turns the classification into examples. The characteristic formulae of the absent frames, of the oscillating frames, and of frames $215$ and $221$ (whose status changes with $p$) are not first-order definable, even on the finite frames in the second and third case. So what $\MLas$ adds to $\MLr$, and every failure of the zero-one law, lies in the part of modal logic that is not first-order definable.
+
+\section{Depth two}\label{sec:depth-two}
+
+Write $M_{\le d}$ for the formulae of modal depth at most $d$ in a logic $M$. An \emph{anchor frame} is a frame $\F\in\C$ with a set $S$ of non-central points (the \emph{anchors}), with complement $B\ni x$, such that
+\begin{enumerate}[label=(A\arabic*)]
+\item all arrows among the points of $B$ are present, loops included; and
+\item for every set $\alpha\subseteq S$ there is a \emph{covering point} $c_\alpha\in B$ that has arrows to exactly the anchors in $\alpha$ and receives an arrow from every anchor.
+\end{enumerate}
+Anchor frames are present for every $p$ (\Sref{10}, \cref{ch:presence-by-construction}).
+
+\begin{proposition}\stno{205}\label{prop:depth-two}
+\begin{enumerate}[label=(\alph*)]
+\item $\MLr_{\le2}=L_{\le2}=\MLas_{\le2}=\Lam_{\le2}$, and the same holds for $\MLd$ and every $\MLas_A$. More precisely, a formula of depth at most $2$ that is refuted on some frame of $\C$ is refuted on an anchor frame.
+\item Let
+\[
+\kappa=\neg\Bigl(\Diamond\Diamond p\wedge\Diamond\Diamond\neg p\wedge\Box\Box\bigl((\neg p\to\Diamond\neg p\wedge\Diamond p)\wedge(p\to\Diamond\neg p\wedge\Box\neg p)\bigr)\Bigr).
+\]
+A $2$-step complete frame refutes $\kappa$ iff it maps onto $K_2$, iff it has a kernel. So $\kappa\in\MLas\setminus\MLr$, and the logics differ at depth $3$ with one variable. More generally, for every finite frame $\F$, $\chi_\F$ is interderivable over $\MLr$ with a formula of depth $3$ in $\lceil\log_2|\F|\rceil$ variables.
+\end{enumerate}
+\end{proposition}
+
+So for formulae of depth at most $2$, Conjecture~4.5 holds, $\MLas$ has the finite frame property, membership in $\MLas$ is decidable (since $\MLr$ is \cite{GK03}), and every formula has limiting probability $0$ or $1$: a formula of depth at most $2$ outside $\MLr$ is refuted on an anchor frame, which is present, so its probability of validity tends to $0$.
+
+\begin{proof}
+(a) By \cref{prop:between}(b) it suffices to show $\Lam_{\le2}\subseteq\MLr$. Let $\varphi$ have depth at most $2$, in the variables $q_1,\dots,q_m$, and $\varphi\notin\MLr$. By the finite frame property of $\MLr$ \cite{GK03}, $\varphi$ is refuted on a finite frame of $\MLr$, which is a disjoint union of frames of $\C$ (\cref{rem:between-prior}); so it is refuted on one of them, $\Hh\in\C$ with central point $x_0$, at a point $w$ under a valuation $V$.
+
+\emph{Types.} The \emph{colour} $c(u)$ of a point is the set of the variables true at it. Its \emph{1-type} is $(c(u),S(u))$, where $S(u)$ is the set of the colours of its successors; its \emph{2-type} is $(c(u),\Pi(u))$, where $\Pi(u)$ is the set of the 1-types of its successors. Two pointed models with the same 2-type satisfy the same formulae of depth at most $2$.
+
+Let $k^*=c(x_0)$, let $K$ be the set of the colours that occur in $\Hh$, and $\Pi=\Pi(w)$. Every point has an arrow to $x_0$, so $k^*\in S$ for every 1-type $(c,S)$ of $\Hh$. The 1-type of $x_0$ is $\pi_0=(k^*,K)$, and $\pi_0\in\Pi$ since $w\to x_0$.
+
+\emph{The frame $\F$.} Its points are the anchors $w'$ and $y_\pi$ ($\pi\in\Pi$), forming the set $S_a$; a covering point $c_\alpha$ for every $\alpha\subseteq S_a$, with $x:=c_{S_a}$; and an extra point $e_k$ for every colour $k\in K$. Let $B$ be the set of the covering and the extra points. The arrows are: all arrows among the points of $B$, loops included; from every anchor to every covering point; from $c_\alpha$ to the anchors in $\alpha$; from $w'$ to every $y_\pi$; from $y_\pi$, $\pi=(c,S)$, to $e_k$ for every $k\in S$; and no others. Then $x$ is central, the anchors have no loops, and (A1), (A2) hold, so $\F$ is an anchor frame.
+
+\emph{The valuation.} Give $w'$ the colour $c(w)$, $y_\pi$ the colour $c$ of $\pi=(c,S)$, every covering point the colour $k^*$, and $e_k$ the colour $k$. A covering point sees all of $B$ (all colours of $K$) and some anchors (colours in $K$), so its 1-type is $\pi_0$. The point $y_\pi$ sees the covering points (colour $k^*$) and the $e_k$ with $k\in S$; as $k^*\in S$, its 1-type is $\pi$. The successors of $w'$ are the covering points and the $y_\pi$, of 1-types $\pi_0$ and all $\pi\in\Pi$, which is exactly $\Pi$. So $w'$ has the 2-type of $w$, and $\F$ refutes $\varphi$ at $w'$. Since $\F$ is present, it validates $\MLas$, $\MLd$ and every $\MLas_A$, so $\varphi$ is outside all of them.
+
+(b) Write the points of $K_2$ as $s_1=x$ and $s_2=y$, and substitute $p$ for $p_2$ and $\neg p$ for $p_1$ in $\chi_{K_2}$. The conjuncts $\bigvee_ip_i$ and $p_i\to\neg p_j$ become tautologies, and on a $2$-step complete frame the result is equivalent to $\kappa$. A valuation refuting $\chi_{K_2}$ makes exactly one of $p_1,p_2$ true at each point, so a $2$-step complete frame refutes $\kappa$ iff it refutes $\chi_{K_2}$, iff it maps onto $K_2$ (\cref{lem:chi}), iff it has a kernel \eqref{eq:kernel-K2}. $K_2$ is absent for every $p$ (\Sref{3}), so $\kappa\in\MLas$; and $K_2\models\MLr$ refutes $\kappa$.
+
+For the general statement: in $\MLr$, $\A(\E\gamma\wedge\gamma')\leftrightarrow\E\gamma\wedge\A\gamma'$ is a theorem, so $\chi_\F$ is equivalent over $\MLr$ to $\neg(\bigwedge_i\E p_i\wedge\A\delta')$, where $\delta'$ is $\delta_\F$ without the conjuncts $\E p_i$; this has depth $3$. To reduce the variables, let $r=\lceil\log_2|\F|\rceil$ and let $\gamma_1,\dots,\gamma_{2^r}$ be the complete conjunctions of literals in new variables $v_1,\dots,v_r$. Put $\rho_i=\gamma_i$ for $i<|\F|$ and $\rho_{|\F|}=\bigvee_{j\ge|\F|}\gamma_j$, and substitute $\rho_i$ for $p_i$. The result follows from $\chi_\F$ by substitution. Conversely, substitute for $v_l$ the disjunction of the $p_i$ such that $v_l$ occurs positively in $\gamma_i$. Under $\A\delta'$ exactly one $p_i$ holds at every point reached in two or three steps, and there the substituted $\rho_i$ is equivalent to $p_i$. So $\chi_\F$ is derivable from the depth-$3$ formula over $\MLr$.
+\end{proof}
+\evidence{One AI referee check (S205), which read the proof of \Sref{10} with this frame in mind and simulated the partition on random frames with $1{,}500$ and $3{,}000$ points. A script checks the construction on random small frames and part (b) on all $6{,}079$ $2$-step complete frames with $2$ to $4$ points.}
+
+\begin{remark}
+The construction stops at depth $2$. At depth $3$ the 1-types seen by a covering point matter, and a covering point that sees no anchor sees only points of $B$, which all have the 1-type of a point that sees every colour; the central point of $\Hh$ may see more. Part (b) shows that depth $2$ is best possible. It does not reduce Conjecture~4.5 to depth $3$: $L_{\le3}=\MLas_{\le3}$ would not by itself give $L=\MLas$. But it shows that every characteristic formula has an equivalent of depth $3$.
+\end{remark}
+
+\section{The finite frame property, type by type}\label{sec:types}
+
+Fix $m$ propositional variables. The \emph{$0$-type} of a point under a valuation is the set of the variables true at it; its \emph{$(k+1)$-type} is the pair of its $0$-type and the set of the $k$-types of its successors. For each $d$ there are finitely many $d$-types. For each $d$-type $\tau$ there is a formula $\hat\tau$ of depth at most $d$ that holds at a point exactly when the point has type $\tau$: for $\tau=(c,S)$ take $\hat c\wedge\bigwedge_{\sigma\in S}\Diamond\hat\sigma\wedge\Box\bigvee_{\sigma\in S}\hat\sigma$. The truth of a formula of depth at most $d$ at a point depends only on the $d$-type of the point. For a formula $\varphi$ of depth at most $d$ let $T_\varphi$ be the set of the $d$-types at whose points $\varphi$ is false. A frame \emph{realises} $\tau$ if some point has type $\tau$ under some valuation, and
+\[
+p_n(\tau)=\Pr(\G_n\text{ realises }\tau).
+\]
+We divide the $d$-types with $m$ variables into three sets:
+\begin{itemize}
+\item $\mathcal N_{d,m}$: those realised by some frame of $\Cna$;
+\item $\mathcal Z_{d,m}$: those realised by no frame of $\C$;
+\item $\mathcal A_{d,m}$: the others, realised by frames of $\C$, all of them absent.
+\end{itemize}
+
+\begin{proposition}\stno{218}\label{prop:types}
+\begin{enumerate}[label=(\alph*)]
+\item For $\varphi$ of depth at most $d$ in $m$ variables: $\varphi\in\MLas$ iff $p_n(\tau)\to0$ for every $\tau\in T_\varphi$.
+\item $p_n(\tau)\to0$ for every $\tau\in\mathcal Z_{d,m}$, and $\limsup_np_n(\tau)>0$ for every $\tau\in\mathcal N_{d,m}$.
+\item $\MLas$ and $\Lam$ contain the same formulae of depth at most $d$ in $m$ variables iff $p_n(\tau)\to0$ for every $\tau\in\mathcal A_{d,m}$. So $\MLas=\Lam$ iff this holds for all $d$ and $m$.
+\item For $\tau\in\mathcal A_{d,m}$ with $p_n(\tau)\to0$, $\neg\hat\tau\in\MLas\setminus\MLr$. For $\tau\in\mathcal A_{d,m}$ with $\limsup_np_n(\tau)>0$, $\neg\hat\tau\in\Lam\setminus\MLas$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) A frame refutes $\varphi$ iff some point has, under some valuation, a type in $T_\varphi$. So $\Pr(\G_n\not\models\varphi)$ lies between $\max_{\tau\in T_\varphi}p_n(\tau)$ and $\sum_{\tau\in T_\varphi}p_n(\tau)$, and $T_\varphi$ is finite.
+
+(b) Let $\tau\in\mathcal Z_{d,m}$. Then $\neg\hat\tau$ is valid on every frame of $\C$. $\MLr$ is the logic of $\C$ (\cref{rem:between-prior}), so $\neg\hat\tau\in\MLr\subseteq\MLas$, that is $p_n(\tau)\to0$. Let $\tau\in\mathcal N_{d,m}$ be realised by $\F\in\Cna$. If $\G_n\onto\F$, the valuation pulled back along the p-morphism gives a point of type $\tau$, since onto p-morphisms preserve types. So $p_n(\tau)\ge\Pr(\G_n\onto\F)$, whose upper limit is positive.
+
+(c) Suppose $p_n(\tau)\to0$ for every $\tau\in\mathcal A_{d,m}$, and let $\varphi\in\Lam$ have depth at most $d$. Every frame of $\Cna$ validates $\varphi$, so $T_\varphi\cap\mathcal N_{d,m}=\emptyset$, and $\varphi\in\MLas$ by (a) and (b). Conversely, if $\tau\in\mathcal A_{d,m}$ has $p_n(\tau)\not\to0$, then $\neg\hat\tau$ is valid on every frame of $\Cna$, so it is in $\Lam$, and it is not in $\MLas$ by (a), since $T_{\neg\hat\tau}=\{\tau\}$.
+
+(d) As in (c); and a frame of $\C$ realises $\tau$, so it refutes $\neg\hat\tau$, while every frame of $\C$ validates $\MLr$.
+\end{proof}
+\evidence{Elementary. Two AI referee checks (S218).}
+
+At depth at most $2$ the set $\mathcal A_{d,m}$ is empty, by \cref{prop:depth-two}(a) applied to $\neg\hat\tau$. So the finite frame property is a question about types of depth $3$ and more. For each type of $\mathcal A_{d,m}$ three things can happen:
+\begin{enumerate}
+\item $p_n(\tau)\to0$, which gives an axiom $\neg\hat\tau$ of $\MLas$;
+\item $\tau$ is realised after all by a frame of $\Cna$ not yet known, so that $\tau$ was in $\mathcal N_{d,m}$;
+\item neither, which is a counterexample to the finite frame property.
+\end{enumerate}
+Section~IV decides this for most 3-types with one variable. Some types turned out to be of the first kind. Since $L$ at depth $3$ with one variable is only $\MLr\oplus\kappa$ (\Sref{225}), their formulae refute Conjecture~4.5 (\cref{ch:conjecture-4-5-fails}). Others that looked like candidates for the third kind turned out to be of the second (\cref{ch:types-of-depth-three,ch:the-finite-frame-property-at-depth-three}).

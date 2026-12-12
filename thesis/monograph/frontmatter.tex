@@ -1,0 +1,21 @@
+% Front matter of Part 1: status of the work and a short preface.
+
+\chapter*{Status of this text}
+
+This is a draft. Its results come from two sources. The first is the author's MSc dissertation of 2002 \cite{Sch02}, which posed the question and treated the frames with three points. The second is work done in November and December 2026, in which the proofs were drafted by AI sessions (Claude, Anthropic) under the author's direction.
+
+Every result of the 2026 work was checked by at least one further AI session acting as an independent referee. The footnote marked \emph{Evidence} at each result gives the number of such checks and any computer checks. \textbf{No result of the 2026 work has been reviewed by a person.} The classification of the frames with up to seven points rests also on a computer program, the classifier, whose rules implement the theorems. That program has unit tests, and two AI sessions with independent enumerators ran it over the seven-point frames. Where a statement is supported only by computation or numerics, the text says so.
+
+A reader who wants to check the main claims should start with three results. \Cref{st:217}, with \cref{st:225,st:237}, refutes Conjecture~4.5 of Goranko \cite{Gor20}. \Cref{st:171} proves his Conjecture~4.8.
+
+Each result carries a marker such as \textsf{\small[S171]}. It is the number of the statement in the repository that accompanies this text: \texttt{thesis/statements/171-*.md} holds that statement, its proof, its checks and its history. \Cref{app:concordance} maps the repository numbers to the numbers used here.
+
+This is Part~1. It sets out what is proved. Part~2, to be written, will take up the open questions listed in \cref{ch:open-questions}.
+
+\chapter*{Preface}
+
+A modal formula is \emph{almost surely valid in the finite} if the probability that a random finite frame validates it tends to $1$ as the number of points grows. These formulae form a normal modal logic, $\MLas$. The question that runs through this text is how to axiomatise it.
+
+Over the logic $\MLr$ of the countable random frame, the natural candidates for axioms are the characteristic formulae $\chi_\F$ of the finite frames $\F$ with a central point onto which random frames almost surely do not map. We call such frames \emph{absent}. Goranko conjectured that these formulae axiomatise $\MLas$ (Conjecture~4.5 of \cite{Gor20}), and that no finite set of formulae does (Conjecture~4.8). We prove the second conjecture and refute the first, at $p=\frac12$ and in its analogue for every other arrow probability $p$. The first is refuted by formulae of modal depth $3$ in one variable which forbid a configuration of points, a \emph{3-type}, that random frames almost surely do not contain. What remains is the finite frame property: whether $\MLas$ is the logic of its finite frames. At depth $3$ with one variable it is settled for every type except some of those that contain one particular configuration, the 1-type $g_1$.
+
+To get there we need to know which frames are absent. Most of the length of the text is a theory of absence, presence and oscillation of finite frames. It is complete, for the uniform distribution, for the frames with up to six points. Along the way we meet frames whose characteristic formula has no limiting probability at all, and a formula of depth $3$ in one variable with the same property.

@@ -1,0 +1,188 @@
+% Chapter 1 of Part 1. Plan: thesis/outline.md, chapter 1.
+% STATUS: refereed by an AI session (12 December 2026; ten findings, all fixed), not reviewed by a person.
+% Sources: README.md sections 1, 2, 5; thesis/logic.md; the statements cited.
+
+\chapter{Introduction}\label{ch:introduction}
+
+\section{Almost sure validity}\label{sec:intro-question}
+
+A \emph{zero-one law} for a logic says that every sentence of the logic is, in the limit, either almost surely true or almost surely false in a random finite structure. Glebskii, Kogan, Liogon'kii and Talanov \cite{GKLT69}, and independently Fagin \cite{Fag76}, proved such a law for first-order logic. A finite structure is chosen uniformly among the structures on $\{1,\dots,n\}$, and the probability of every first-order sentence tends to $0$ or to $1$ as $n\to\infty$. The almost surely true sentences are then the theory of a single countable structure, the random structure. That theory is axiomatised by the extension axioms and is decidable.
+
+Modal logic can be read in two ways over a frame $\F=\langle W,R\rangle$, a set of points with a binary relation of \emph{arrows}.
+\begin{itemize}
+\item A formula can be \emph{true at a point} of a model, under a fixed valuation of its variables. This is a first-order property of the model.
+\item A formula can be \emph{valid in the frame}, true at every point under every valuation. This is a universal monadic second-order property of the frame: the variables range over sets of points.
+\end{itemize}
+Halpern and Kapron \cite{HK94} studied zero-one laws for modal logic and claimed one for validity in frames. That claim was refuted by Le Bars \cite{LB02}, who gave a modal formula whose probability of frame validity has no limit (we know his result through Goranko's report \cite{Gor20}). So it is not true of every formula that its frame validity is almost surely true or almost surely false. But the formulae that are almost surely valid still form a logic, and it is natural to ask what that logic is.
+
+Throughout, a \emph{random frame} $\G_n$ has the points $1,\dots,n$, and each of the $n^2$ possible arrows, loops included, is present independently with probability $p$, where $0<p<1$ is fixed. We write $q=1-p$. The uniform distribution is $p=\tfrac12$. For a modal formula $\varphi$ in the basic language with one diamond let
+\[
+P_n(\varphi)=\Pr(\G_n\models\varphi),\qquad
+\MLas=\MLas_p=\{\varphi:\ P_n(\varphi)\to1\text{ as }n\to\infty\}.
+\]
+$\MLas$ is a normal modal logic, the \emph{almost sure logic} of finite frames \cite{Gor20}. Let $\MLr$ be the logic of the countable random frame. That frame is the unique countable frame that satisfies all the extension axioms, and it does not depend on $p$. Goranko and Kapron \cite{GK03} axiomatised $\MLr$ and showed that it has the finite frame property. Every formula of $\MLr$ is almost surely valid, so $\MLr\subseteq\MLas$. The inclusion is strict, and the difference between the two logics is the subject of this text.
+
+\section{Characteristic formulae and absent frames}\label{sec:intro-chi}
+
+A point of a frame is \emph{central} if it has arrows to and from every point, itself included. Random frames are almost surely \emph{2-step complete}: for all points $u,v$, equal or not, there is a point $z$ with $u\to z\to v$. On 2-step complete frames the modality $\A=\Box\Box$ is universal. With it, each finite frame $\F$ has a \emph{characteristic formula} $\chi_\F$ with this property: a 2-step complete frame $\G$ refutes $\chi_\F$ if and only if $\F$ is a p-morphic image of $\G$, written $\G\onto\F$. A p-morphism from $\G$ onto $\F$ is the same as a partition of the points of $\G$ into classes, one for each point of $\F$, with conditions on the arrows between the classes. We call it an \emph{$\F$-partition} (\cref{ch:frames-partitions-random-frames}).
+
+$\chi_\F$ is outside $\MLr$ exactly when $\F$ has a central point. For such a frame there are three possibilities:
+\begin{itemize}
+\item $\F$ is \emph{absent}: $\Pr(\G_n\onto\F)\to0$. Then $\chi_\F\in\MLas\setminus\MLr$.
+\item $\F$ is \emph{present}: $\Pr(\G_n\onto\F)\to1$.
+\item Neither: the probability has no limit, or a limit strictly between $0$ and $1$.
+\end{itemize}
+A frame without a central point is absent for a trivial reason, since its formula is in $\MLr$. So only the frames with a central point are of interest.
+
+Let $\C$ be the class of finite frames with a central point, $\Cna$ the frames of $\C$ that are not absent, and
+\[
+L=\MLr\oplus\{\chi_\F:\ \F\in\C\text{ absent}\},\qquad \Lam=\text{the logic of }\Cna .
+\]
+Goranko \cite[Proposition~4.6]{Gor20} showed that the formulae $\chi_\F$ of the absent frames capture $\MLas$ semantically over finite frames. He made two conjectures:
+\begin{itemize}
+\item \textbf{Conjecture 4.5.} $\MLas=L$: the characteristic formulae of the absent frames axiomatise $\MLas$ over $\MLr$.
+\item \textbf{Conjecture 4.8.} $\MLas$ is not finitely axiomatisable over $\MLr$.
+\end{itemize}
+Goranko works with the uniform distribution, $p=\tfrac12$. The definitions make sense for every $p$, and we write $L_p$ and $\MLas_p$ when the dependence on $p$ matters.
+
+Only the \emph{minimal} absent frames matter, those without a smaller absent p-morphic image: $\chi_\F$ follows from $\chi_{\F'}$ whenever $\F\onto\F'$ (\cite[Propositions~4.2 and~4.4]{Gor20}; \Sref{12} here). The minimal absent frames give independent axioms. We call them \emph{axiom frames}. The simplest is the frame $K_2$: a central point $x$ and one point $y$ without a loop. A $2$-step complete frame maps onto $K_2$ exactly when it has a kernel, a non-empty set with no arrows inside it that every other point sees. Random frames almost surely have none (Le Bars \cite{LB02}; \Sref{1} here), so $K_2$ is absent and its formula $\kappa$ (\Sref{205}) is in $\MLas\setminus\MLr$. The loops make the difference: in random digraphs without loops, kernels almost surely exist (Fernandez de la Vega \cite{FdlV90}).
+
+\section{The main results}\label{sec:intro-results}
+
+We state the main results here in summary form, each with a reference to the place where it is proved.
+
+\subsection*{The position of $\MLas$}
+
+\begin{introtheorem}[\Cref{st:95,st:203}]\label{intro:position}
+For every $p$:
+\begin{enumerate}[label=(\alph*)]
+\item A finite frame with a central point validates $\MLas$ if and only if it is not absent.
+\item $L\subseteq\MLas\subseteq\Lam$. These two logics are the least and the greatest normal extensions of $\MLr$ whose finite frames with a central point are exactly the frames that are not absent.
+\end{enumerate}
+\end{introtheorem}
+
+So Conjecture~4.5 says that $\MLas$ is the least such logic. The \emph{finite frame property}, $\MLas=\Lam$, says that it is the greatest. Both hold if and only if $L=\Lam$.
+
+\subsection*{Conjecture 4.8}
+
+\begin{introtheorem}[\Cref{st:171}]\label{intro:48}
+For every $p$, $\MLas$ is not finitely axiomatisable over $\MLr$. More precisely, there are frames $Z_k$, $k\ge1$, each with a central point and $k$ further points, all arrows present except a cycle of absent arrows through the $k$ points. These frames are absent, and every formula of $\MLas$ with $n$ variables and modal depth $d$ is valid on $Z_k$ once $k>d\cdot2^n$.
+\end{introtheorem}
+
+The proof is short once two facts are in place. First, $Z_k$ is absent (\Sref{173}). Second, $Z_k$ with one more arrow is present (\Sref{85}). A formula with few variables and small depth cannot single out the point where that arrow is added.
+
+\subsection*{Conjecture 4.5}
+
+\begin{introtheorem}[\Cref{st:216,st:217,st:225,st:237}]\label{intro:45}
+For every $p\in(0,1)$, $L_p\subsetneq\MLas_p$. There is a formula $\varphi^\ddagger$ of modal depth $3$ in one variable that is almost surely valid at every $p$ but is not derivable from $\MLr$ and the characteristic formulae of the absent frames.
+\end{introtheorem}
+
+The formula $\varphi^\ddagger$ says that no point has a certain \emph{3-type}: a description, up to modal depth $3$, of a point, its successors and their successors. Random frames almost surely contain no point of that type, which is a first-moment estimate. It is not in $L$ because it fails on frames of every size that have no proper p-morphic image other than the one-point frame, so no finite set of formulae $\chi_\F$ can derive it. The first proof was at $p=\tfrac12$, with a different type (\Sref{216}). The simplest proof is \Sref{217}, again at $p=\tfrac12$, and \Sref{237} gives the result for every $p$. That $L$ is exactly characterised at depth~3 with one variable is \Sref{225}:
+
+\begin{introtheorem}[\Cref{st:205,st:225}]\label{intro:depth}
+\begin{enumerate}[label=(\alph*)]
+\item At modal depth at most $2$ the four logics $\MLr$, $L$, $\MLas$, $\Lam$ coincide, for every $p$.
+\item At depth $3$ with one variable, $L=\MLr\oplus\kappa$ for every $p$. The characteristic formulae of all the absent frames contribute nothing there beyond the formula of $K_2$. (Computer-assisted: for each of the $65{,}761$ normal forms of the 3-types a simple frame realising it was found by a program.)
+\end{enumerate}
+\end{introtheorem}
+
+So everything that $\MLas$ adds to $\MLr$ begins at depth~$3$. At depth~$3$ with one variable, every 3-type that is realised by some finite frame with a central point and that random frames almost surely avoid gives an axiom of $\MLas$ outside $L$, except the two kernel types.
+
+\subsection*{Convergence fails at depth 3}
+
+At depth $2$, every formula has limiting probability $0$ or $1$ by \cref{intro:depth}(a). At depth $3$ this fails already for one variable:
+
+\begin{introtheorem}[\Cref{st:209,st:213,st:214}]\label{intro:nolimit}
+At $p=\tfrac12$ there is a formula $\varphi_{T_2}$ of depth $3$ in one variable with $P_n(\varphi_{T_2})\to1$ outside a set of sizes $n$ of density $0$, and $P_n(\varphi_{T_2})\to0$ along an infinite set of sizes. A frame with $16$ points that refutes it oscillates: its probability of a partition tends to $1$ along one infinite set of sizes and to $0$ along another.
+\end{introtheorem}
+
+So there is more than one reasonable ``almost sure'' logic. Besides $\MLas$ there is the logic $\MLd$ of the formulae valid with probability tending to $1$ outside a set of sizes of density $0$ (\Sref{96}), and $\varphi_{T_2}\in\MLd\setminus\MLas$ (\Sref{213}). Characteristic formulae alone already show this: four frames with five points have no limiting probability at $p=\tfrac12$ (\Sref{74}).
+
+\subsection*{The finite frame property}
+
+Whether $\MLas=\Lam$ is open. It reduces to 3-types and their analogues at higher depth (\Sref{218}): $\MLas=\Lam$ fails if and only if some type is realised by finite frames with a central point, by none that is not absent, and yet with probability not tending to $0$ in random frames. At depth $3$ with one variable we decide this type by type. The 3-types with one variable that frames with a central point realise have $65{,}761$ normal forms under exchanging the truth values of the variable ($65{,}760$ orbits; the two complete types are exchanges of each other and both count). At $p=\tfrac12$ they split as follows; the split rests on computer checks of the hypotheses of the general theorems over all normal forms (\cref{ch:the-finite-frame-property-at-depth-three}):
+\begin{itemize}
+\item $11{,}076$ are almost surely not realised by random frames. Their negations are in $\MLas$, and outside $L$ except for the two kernel types.
+\item $34{,}926$ are realised by finite frames that are known not to be absent. Their negations are outside $\Lam$.
+\item $19{,}759$ are unclassified, all of them types that contain the 1-type $g_1$. Every type without $g_1$ is classified (\Sref{238}).
+\end{itemize}
+No classified type is a counterexample to the finite frame property (\cref{ch:the-finite-frame-property-at-depth-three}).
+
+\subsection*{Which frames are absent}
+
+All of this needs a theory of which finite frames are absent. The theory consists of general theorems for absence, among them a first-moment criterion for any frame (\Sref{88}) and the fact that a frame without a \emph{sink} is absent (\Sref{99}). It has general theorems for presence: constructions for every $p$ (\Sref{85}, \Sref{190}) and second moments over \emph{determined schemes} at $p=\tfrac12$ (\Sref{184}). And it has the frames in between. For the frames with few points it is complete. The counts in \cref{tab:intro-classification} are up to relabelling of the non-central points and for $p=\tfrac12$.
+
+\begin{table}[htbp]\centering
+\caption{The classification of the frames with a central point and $m$ further points, $p=\frac12$ (\cref{ch:the-classification-of-small-frames}).}\label{tab:intro-classification}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$ & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+frames & 10 & 104 & 3{,}044 & 291{,}968 & 96{,}928{,}992 \\
+absent & 7 & 92 & 2{,}966 & 291{,}290 & 96{,}919{,}897 \\
+present & 3 & 12 & 74 & 648 & 5{,}374 \\
+no limiting probability & 0 & 0 & 4 & 30 & 54 \\
+absent at almost all sizes only & 0 & 0 & 0 & 0 & 255 \\
+open & 0 & 0 & 0 & 0 & 3{,}412 \\
+axiom frames (minimal absent) & 2 & 22 & 408 & 31{,}403 & about $1.137\cdot10^7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection*{How many axioms}
+
+Let $N_k$ be the number of axiom frames with $k$ non-central points, up to relabelling. For every $p$ and all large $k$:
+
+\begin{introtheorem}[\Cref{st:196,st:199}]\label{intro:count}
+$\log_2N_k=k^2-k\log_2k+O(k)$, with $\log_2N_k\ge k^2-k\log_2k-0.143k-o(k)$. The share of the axiom frames among the labelled frames with $k$ non-central points is at least $3^{-k-o(k)}$ and, for every $\delta>0$, at most $\exp(-k^{1-\delta})$.
+\end{introtheorem}
+
+The lower bound comes from \emph{simple} frames, those without a sink and with only trivial congruences, which are all axiom frames. Their share is $3^{-k}$ up to a factor $2^{o(k)}$ (\Sref{199}).
+
+\section{Methods}\label{sec:intro-methods}
+
+An $\F$-partition of a random frame is a solution of a system of set equations (\Sref{38}). The methods of Section~II estimate the probability that such a solution exists; those of Section~IV the probability that a type is realised.
+
+\begin{description}
+\item[Absence] is shown by a first moment. Bound the expected number of partitions, or of configurations that every partition must contain, and show that it tends to $0$. The difficulty is to find the right configuration. A partition of a random frame has some small classes, of about $\log n$ points, whose sizes are forced by the arrows that $\F$ lacks; the large classes are determined by the small ones. The criterion of \cref{ch:the-first-moment-criterion} turns this into a calculation on the frame $\F$. In its basic form the criterion does not depend on $p$.
+\item[Presence] is shown either by a construction or by a second moment.
+  \begin{itemize}
+  \item A construction builds a partition from a small covering set, and works for every $p$ (\cref{ch:presence-by-construction}).
+  \item A second moment counts candidate configurations, usually independent sets with prescribed neighbourhoods, from which a partition is determined. It shows that their number is concentrated (\cref{ch:presence-by-a-second-moment}). Overlapping configurations are controlled by lemmas on coinciding absent arrows.
+  \end{itemize}
+\item[Oscillation] arises when the expected number of the forced configurations is bounded away from $0$ along some sizes (for the frames of \Sref{74} it grows like $\sqrt{\log n}$ there) and tends to $0$ along others. The reason is arithmetic: the sizes of the small classes must be integers near $\log_{1/q}n$ (\cref{ch:no-limiting-probability}). For six frames with six points at $p=\frac12$ the upper limit is exactly $1-e^{-0.0899}\approx0.0860$, by a Poisson limit (\Sref{161}).
+\item[At depth 3] the same tools are applied to configurations of points with prescribed 1-types. Some types are excluded because they force three blocks of about $\log n$ points each, at a cost of $2^{-\Theta((\log n)^2)}$; others are realised through a near-dominating set of about $\log n-\log\log n$ points. A realised type is turned into a finite frame that is not absent by reading off the configuration as a frame and proving that frame not absent (\cref{ch:types-of-depth-three,ch:conjecture-4-5-fails,ch:the-finite-frame-property-at-depth-three}).
+\end{description}
+
+\section{Relation to the literature}\label{sec:intro-literature}
+
+We compared our work with Goranko and Kapron \cite{GK03} and Goranko \cite{Gor20} after the first results were written; Le Bars \cite{LB02} we know only through Goranko's report.
+\begin{itemize}
+\item The kernel theorem, that $\chi_{K_2}\in\MLas$, is due to Le Bars, as Goranko \cite{Gor20} reports. We have not seen his proof. Ours (\Sref{1}) was found independently and gives an explicit rate for every $p$. That double kernels are almost surely absent is in \cite{GK03}.
+\item The facts that $\G\onto\F$ implies $\chi_\F\models\chi_\G$, and that only minimal frames are needed, are Propositions~4.2 and~4.4 of \cite{Gor20}.
+\item Proposition~4.7 of \cite{Gor20} gives frames $F_n$: a central point and a path $1\to2\to\dots\to n$. It states that their formulae are independent. Unless we misread the definitions, every $F_n$ has the kernel $\{n,n-2,n-4,\dots\}$ and so maps onto $K_2$; a computer search confirms this for $n\le7$. The cycle frames of \Sref{16} give a family for which the statement holds.
+\item Le Bars's formula has no limiting probability. For characteristic formulae of frames with a central point we find the same, at $p=\tfrac12$ (\Sref{74}) and for other $p$ (\cref{ch:no-limiting-probability}).
+\item Frame validity is the dual of an existential monadic second-order property. Non-convergence for monadic second-order logic on random graphs goes back to Kaufmann and Shelah \cite{KS85} (cited from secondary sources; not read by us). We use none of that work.
+\end{itemize}
+Whether \cref{intro:48} is new in its form over $\MLr$ should be checked by a reader who knows the area. Over the basic modal logic $K$ the corresponding statement is elementary.
+
+\section{The 2002 thesis}\label{sec:intro-thesis}
+
+This text continues the author's MSc dissertation of 2002 \cite{Sch02}. The dissertation surveyed zero-one laws and set the goal of axiomatising the almost surely valid modal formulae. For the sixteen frames with a central point and two further points (three points in all) it computed the expected number of partitions, and labelled the frames by the growth of that number. It proved one case, the frame $K_4$. What the growth of the expectation means for the existence of a partition was left open.
+
+The first lesson of the new work was that it can mean little. An expectation that grows says nothing by itself, and the four-point frame $215$ needed a second moment to be shown present (\Sref{45}). \Cref{app:the-2002-thesis} lists what the dissertation contains and how its labels compare with the classification here.
+
+\section{How this text is organised}\label{sec:intro-organisation}
+
+The text has five Sections.
+\begin{description}
+\item[Section~I] (\cref{ch:introduction,ch:frames-partitions-random-frames,ch:the-almost-sure-logics}) sets up frames, partitions and random frames, and places $\MLas$ among the other logics.
+\item[Section~II] (\cref{ch:absence-by-structure,ch:the-first-moment-criterion,ch:presence-by-a-second-moment,ch:presence-by-construction,ch:no-limiting-probability,ch:the-classification-of-small-frames}) is the theory of absent, present and oscillating frames, and the classification of the frames with up to seven points.
+\item[Section~III] (\cref{ch:the-axiom-frames,ch:not-finitely-axiomatisable}) studies the characteristic formulae as axioms: what the axiom frames look like, how many there are, and why no finite set of formulae suffices.
+\item[Section~IV] (\cref{ch:types-of-depth-three,ch:conjecture-4-5-fails,ch:the-finite-frame-property-at-depth-three}) goes beyond the characteristic formulae. It covers 3-types, the refutation of Conjecture~4.5 and the finite frame property at depth~$3$.
+\item[Section~V] (\cref{ch:open-questions}) lists the open questions that Part~2 will take up.
+\end{description}
+
+A reader interested in the logic can read \cref{ch:frames-partitions-random-frames,ch:the-almost-sure-logics}, then Sections~III and~IV, and use Section~II as a reference. Section~III needs only a few presence and absence results from Section~II, and these are named where they are used.
+
+Some results hold for every $p$, others only for $p=\tfrac12$. Each chapter says at its start which. The six-point classification also needs a number of theorems that settle one or a few frames each and are not covered by a general theorem. They are in \cref{app:six-point-theorems}.

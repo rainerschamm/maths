@@ -21,7 +21,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 2. $ML^{as}$ is not finitely axiomatisable (Theorem 171, Goranko's Conjecture 4.8).
 3. $L \ne ML^{as}$ for every $p$ (Theorems 216, 217, 237 with 225, Goranko's Conjecture 4.5), so the $\chi_F$ are not enough. Formulae that forbid a 3-type are a second kind of axiom.
 4. Whether $ML^{as} = \Lambda$ (the finite frame property) is open. It is reduced to types (Proposition 218) and decided type by type at depth 3 with one variable, except for 19,759 normal forms, all of them with $g_1$.
-5. To get there, one must decide which finite frames are absent. That is complete up to six non-central points, and closed but not complete at seven. It needs a set of absence, presence and oscillation theorems, and it shows that a frame's formula can have no limiting probability.
+5. To get there, one must decide which finite frames are absent. That is complete for frames of up to six points (the central point and five others), and closed but not complete at seven points. It needs a set of absence, presence and oscillation theorems, and it shows that a frame's formula can have no limiting probability.
 
 **Proposed title:** *Almost sure frame validity: towards an axiomatisation of $ML^{as}$. Part 1.*
 

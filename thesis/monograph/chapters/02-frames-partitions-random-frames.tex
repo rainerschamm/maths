@@ -1,0 +1,224 @@
+% Chapter 2 of Part 1. Plan: thesis/outline.md, chapter 2.
+% STATUS: refereed by an AI session (12 December 2026; ten findings, all fixed), not reviewed by a person.
+% Sources: statements 9, 11, 12, 38, 167; thesis/logic.md section 0 (the repaired chain of the 2002 thesis);
+% thesis/note/conjecture-4-5-fails.tex, section 2; the notation of thesis/statements/README.md.
+
+\chapter{Frames, partitions and random frames}\label{ch:frames-partitions-random-frames}
+
+This chapter fixes the definitions used throughout. \Cref{sec:frames,sec:chi} do not involve $p$; the rest holds for every fixed $p\in(0,1)$, except the ranges of $p$ quoted in the remark of \cref{sec:set-equations}. \Cref{sec:frames,sec:chi} restate and repair the chain of results by which the 2002 thesis \cite{Sch02} connects frame validity with partitions; the repairs are those of \cref{rem:thesis-chain}.
+
+\section{Frames, p-morphisms and congruences}\label{sec:frames}
+
+A \emph{frame} is a pair $\F=(W,R)$ with $R\subseteq W\times W$. We write $u\to v$ for $uRv$ and call $v$ a \emph{successor} of $u$; \emph{$u$ sees a set $X$} if $u$ has an arrow to some point of $X$. All frames are finite unless said otherwise. A point $x$ is \emph{central} if $x\to u$ and $u\to x$ for every point $u$, itself included. A frame is \emph{$2$-step complete} if for all points $u,v$, equal or not, there is a point $z$ with $u\to z\to v$. A frame with a central point is $2$-step complete. We write $\C$ for the class of finite frames with a central point.
+
+A frame of $\C$ is written with its central point $x$ and its \emph{non-central} points $y_1,\dots,y_m$. Since all arrows to and from $x$ are present, such a frame is determined by the arrows among $y_1,\dots,y_m$. We name it by an integer \emph{code}: bit $(i-1)m+(j-1)$ of the code is $1$ exactly when $y_i\to y_j$. For $m=2$ the code is the \emph{pattern} used by the Java programs of the 2002 thesis; the thesis itself names these frames $K_3$, $K_4$, and so on. Frames are counted up to relabelling of the non-central points. In the figures, frames are drawn by their \emph{absent} arrows, in red, since these are fewer and carry the structure.
+
+A map $f$ from a frame $\G$ onto a frame $\F$ is a \emph{p-morphism} if it satisfies
+\begin{description}
+\item[(forth)] $u\to v$ implies $f(u)\to f(v)$, and
+\item[(back)] $f(u)\to b$ implies $u\to v$ for some $v$ with $f(v)=b$.
+\end{description}
+All p-morphisms in this text are onto; we write $\G\onto\F$ if there is one and call $\F$ a \emph{p-morphic image} of $\G$. Onto p-morphisms preserve the validity of modal formulae \cite{BdRV01}, also with the universal modality.
+
+A \emph{congruence} of $\F$ is a division of its points into blocks such that for any two blocks $B,C$, equal or not, either every point of $B$ sees $C$ or no point of $B$ does. The \emph{quotient} $\F/\theta$ has the blocks as points, with an arrow $B\to C$ in the first case. For a frame of $\C$ we write the blocks as $A\ni x$ and $B_1,\dots,B_r$; the congruence is \emph{proper} if it has at least two blocks and fewer blocks than $\F$ has points.
+
+\begin{proposition}\stno{167}\label{prop:congruences}
+Let $\F\in\C$.
+\begin{enumerate}[label=(\alph*)]
+\item The p-morphic images of $\F$ are, up to isomorphism, the quotients of $\F$ by its congruences, and the block $A$ of $x$ is a central point of the quotient. In particular every p-morphic image of $\F$ is in $\C$.
+\item A division into blocks $A\ni x$, $B_1,\dots,B_r$ is a congruence if and only if
+  \begin{enumerate}[label=(\roman*)]
+  \item every point of $A$ sees every $B_j$, and
+  \item for all $i,j$, either every point of $B_i$ sees $B_j$ or none does.
+  \end{enumerate}
+\item For a non-central block $C$ let $M(C)$ be the set of points that do not see $C$. In a congruence, $M(C)$ is a union of non-central blocks.
+\item A p-morphic image of $\F$ with as many points as $\F$ is isomorphic to $\F$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(a) Let $h$ be an onto p-morphism, and take its fibres as blocks. Suppose $u$ sees the fibre of $c$. Then $h(u)\to c$ by (forth), and by (back) every $u'$ with $h(u')=h(u)$ sees the fibre of $c$. So the fibres form a congruence, and $h$ induces an isomorphism from the quotient onto the image. Conversely, the quotient map of a congruence satisfies (forth) by the definition of the arrows of the quotient, and (back) by the clause ``every point''. The block of $x$ has arrows to and from every block, and a loop.
+
+(b) Every point has an arrow to $x$ and so sees $A$; the condition is automatic for the target $A$. For the source $A$ and a target $B_j$, the point $x$ sees $B_j$, so the alternative ``none'' is excluded; that is (i). The remaining pairs are (ii).
+
+(c) By the definition each block lies inside $M(C)$ or is disjoint from it, and $A$ is disjoint from it by (b)(i).
+
+(d) An onto map between frames of the same size is a bijection, and a bijective p-morphism is an isomorphism: (back) gives $u\to v$ whenever $f(u)\to f(v)$.
+\end{proof}
+\evidence{One AI referee check (S167). Parts (a) to (c) are standard; the classifier enumerates images this way (\cref{app:computations-and-software}). Part (d) here is the remark to S11; part (d) of S167, the criterion for axiom frames, follows \cref{cor:axiom-frames} below.}
+
+Two special cases are used often. Collapsing a set $T$ of non-central points into the block of $x$, with every other point a block of its own, is a congruence if and only if every point of $T$ sees every point outside $T$. A division into $A$ and a single block $C$ is a congruence if and only if every point of $A$ sees $C$, and either every point of $C$ sees $C$ (the quotient is the complete frame with two points) or no point of $C$ does. In the second case $C$ is a \emph{kernel}: a non-empty set with no arrows inside it, loops included, that every point outside it sees. The quotient is the frame $K_2$ with a central point $x$ and one point $y$ without a loop. So
+\begin{equation}\label{eq:kernel-K2}
+\G\onto K_2\iff\G\text{ has a kernel}\qquad(\G\text{ with a central point, or }2\text{-step complete}).
+\end{equation}
+(For a $2$-step complete $\G$ with a kernel $C$: every point has a successor, and a successor of a point of $C$ lies outside $C$, so every point of $C$ sees the complement $A$; $A$ is non-empty for the same reason; and a point of $A$ cannot have all its successors in the independent set $C$, so it sees both blocks.)
+
+\section{Characteristic formulae}\label{sec:chi}
+
+On a $2$-step complete frame the modality $\A\psi:=\Box\Box\psi$ is universal: it holds at a point if and only if $\psi$ holds at every point. We write $\E\psi:=\Diamond\Diamond\psi$. For a finite frame $\F$ with points $s_1,\dots,s_k$ and propositional variables $p_1,\dots,p_k$ let
+\begin{gather*}
+\delta_\F=\bigwedge_i\E p_i\wedge\bigvee_ip_i\wedge\bigwedge_{i\ne j}(p_i\to\neg p_j)\wedge\bigwedge_{s_i\to s_j}(p_i\to\Diamond p_j)\wedge\bigwedge_{s_i\not\to s_j}(p_i\to\neg\Diamond p_j),\\
+\chi_\F=\neg\A\delta_\F
+\end{gather*}
+\cite[Definition~2.2]{Gor20}. The formula $\chi_\F$ has $k$ variables and modal depth $4$. Over $\MLr$ it is interderivable with a formula of depth $3$ in $\lceil\log_2k\rceil$ variables (\Sref{205}).
+
+\begin{lemma}\label{lem:chi}
+Let $\G$ be $2$-step complete and $\F$ finite. Then $\G\not\models\chi_\F$ if and only if $\G\onto\F$.
+\end{lemma}
+
+\begin{proof}
+$\G$ refutes $\chi_\F$ if and only if under some valuation $\delta_\F$ holds at every point of $\G$. Then the sets $V(p_i)$ are non-empty (by $\E p_i$) and partition the points of $\G$. By the last two groups of conjuncts, the map $u\mapsto s_i$ for $u\in V(p_i)$ is a p-morphism onto $\F$. Conversely, the fibres of an onto p-morphism give such a valuation.
+\end{proof}
+
+If $\F$ itself is $2$-step complete, the direction ``$\G\onto\F$ implies $\G\not\models\chi_\F$'' holds for every frame $\G$, since $\F\not\models\chi_\F$ and validity is preserved by onto p-morphisms.
+
+The fibres of a p-morphism $\G\onto\F$ are the \emph{$\F$-partition} of $\G$: a partition of the points of $\G$ into non-empty \emph{clusters} $A=P_x$ and $P_{y}$, one for each point of $\F$. In the language of partitions, (forth) and (back) say: if $c\to t$ in $\F$, every point of $P_c$ sees $P_t$; if $c\not\to t$, no point of $P_c$ does.
+
+Let $\F^r$ be the countable random frame: the unique countable frame that satisfies every extension axiom. These say: for finite sets $U_1,U_2,U_3,U_4$ of points with $U_1\cap U_3=\emptyset$ and $U_2\cap U_4=\emptyset$ there is a point $z$ outside $U_1\cup\dots\cup U_4$ with arrows to the points of $U_1$, from the points of $U_2$, not to the points of $U_3$ and not from the points of $U_4$, and with or without a loop as prescribed. Its logic is $\MLr$.
+
+\begin{theorem}[\cite{Sch02}, Theorem~3.30]\label{thm:central-image}
+A finite frame is a p-morphic image of $\F^r$ if and only if it has a central point.
+\end{theorem}
+
+\begin{proof}
+(Only if.) Let $g:\F^r\onto\F$, and pick a point in each fibre. An extension axiom gives a point $z$ with a loop and with arrows to and from all of them. By (forth), $g(z)$ has arrows to and from every point of $\F$ and a loop, so it is central.
+
+(If.) Let $c$ be central in $\F$. We build a countable frame $\Hh$ with an onto p-morphism $h:\Hh\onto\F$ that satisfies every extension axiom; then $\Hh\cong\F^r$. Start with a copy of $\F$, with $h$ the identity on it. At each stage, for every extension condition over the finite set of points built so far, add a fresh witness with the prescribed arrows and label it $c$; (forth) holds for it because $c$ has all arrows. Then, for each witness $z$ of that stage and each point $t$ of $\F$, add a fresh point labelled $t$, with an arrow from $z$ and arrows to the points of the copy of $\F$ that $t$ reaches; this restores (back) at $z$ and keeps (forth). Every finite set of points lies in some stage, so every extension axiom holds in the union.
+\end{proof}
+
+The 2002 thesis states this without proof (\cref{rem:thesis-chain}). With \cref{lem:chi}, and since $\F^r$ is $2$-step complete, it gives:
+
+\begin{corollary}\label{cor:chi-not-in-MLr}
+Let $\F$ be finite. Then $\chi_\F\notin\MLr$ if and only if $\F\in\C$. Every frame of $\C$ validates $\MLr$.
+\end{corollary}
+
+\begin{proof}
+$\chi_\F\notin\MLr$ iff $\F^r\not\models\chi_\F$ iff $\F^r\onto\F$ (\cref{lem:chi}) iff $\F\in\C$ (\cref{thm:central-image}). If $\F\in\C$, then $\F$ is an image of $\F^r$, and validity is preserved.
+\end{proof}
+
+\begin{lemma}\stno{9}\label{lem:transfer}
+If $\F\onto\F'$, then $\chi_{\F'}\vdash_K\chi_\F$. Consequently, if $\F'$-partitions of random frames almost surely do not exist, then neither do $\F$-partitions.
+\end{lemma}
+
+\begin{proof}
+Let $h:\F\onto\F'$, with points $s_i$ of $\F$ and $s'_k$ of $\F'$, and substitute $p'_k:=\bigvee_{h(s_i)=s'_k}p_i$ in $\delta_{\F'}$. Then $\delta_\F$ implies the substituted $\delta_{\F'}$ in $K$: (onto) gives the conjuncts $\E p'_k$, (back) the conjuncts with $\Diamond$, and (forth) those with $\neg\Diamond$. So $\A\delta_\F\to\A\delta_{\F'}[p'/\ldots]$ is a theorem of $K$, and contraposition and substitution give $\chi_{\F'}\vdash_K\chi_\F$. For the second claim, compose p-morphisms: a frame with an $\F$-partition has an $\F'$-partition.
+\end{proof}
+\evidence{One AI referee check (S9). The transfer rule of the classifier was checked against an independent enumeration of the set partitions of six points on all $291{,}968$ classes.}
+
+So a frame that maps onto a smaller absent frame gives no new axiom. The converse also holds, in a strong form:
+
+\begin{theorem}[in substance {\cite[Proposition~4.4]{Gor20}}]\stno{11}\label{thm:independence}
+Let $\F\in\C$, and let $\Gamma$ consist of $\MLr$ and the formulae $\chi_{\F_1}$ for all finite frames $\F_1$ that are not p-morphic images of $\F$. Then $\Gamma\not\models\chi_\F$.
+\end{theorem}
+
+\begin{proof}
+$\F$ is a counter-model. It validates $\MLr$ (\cref{cor:chi-not-in-MLr}). It is $2$-step complete, so by \cref{lem:chi} it validates $\chi_{\F_1}$ for every $\F_1$ that is not an image of $\F$. And it refutes $\chi_\F$, since the identity is an onto p-morphism.
+\end{proof}
+\evidence{One AI referee check (S11).}
+
+\section{Random frames and almost sure validity}\label{sec:random-frames}
+
+Fix $p\in(0,1)$ and let $q=1-p$. The random frame $\G=\G_n$ has the points $1,\dots,n$, and each of the $n^2$ possible arrows, loops included, is present independently with probability $p$. We put
+\[
+L=\log_{1/q}n,\qquad\text{so that }q^{L}=\frac1n .
+\]
+$\G_n$ is $2$-step complete with probability at least $1-n^2(1-p^2)^{n-2}$: for given $u,v$, each of the $n-2$ other points $z$ gives a path $u\to z\to v$ with probability $p^2$, independently. So, by \cref{lem:chi},
+\begin{equation}\label{eq:chi-partition}
+\bigl|\,P_n(\chi_\F)-\Pr(\G_n\text{ has no }\F\text{-partition})\,\bigr|\to0
+\end{equation}
+for every finite $\F$. The axioms of $\MLr$ given by Goranko and Kapron \cite{GK03} are almost surely valid \cite{Gor20}, for every fixed $p$ (the thesis, Theorems~3.5 and~3.21, with $\min(p,q)$ in place of $\frac12$), so $\MLr\subseteq\MLas$.
+
+\begin{definition}\label{def:categories}
+Let $\F\in\C$ and $\pi_n=\Pr(\G_n\onto\F)$. Then $\F$ is
+\begin{itemize}
+\item \emph{absent} if $\pi_n\to0$;
+\item \emph{present} if $\pi_n\to1$;
+\item \emph{oscillating} if $\pi_n$ has no limit;
+\item \emph{almost absent} if $\pi_n\to0$ along a set of sizes of density $1$. This is a holding label for a frame that is absent or oscillating, where it is not known which.
+\end{itemize}
+\end{definition}
+
+The first three categories exclude each other, but they are not exhaustive: $\pi_n$ could converge to a number strictly between $0$ and $1$. No frame is known to do that. Every oscillating frame found has $\liminf\pi_n=0$. All categories depend on $p$. By \eqref{eq:chi-partition}, $\F$ is absent if and only if $\chi_\F\in\MLas$, for every $p$; by \cref{cor:chi-not-in-MLr}, an absent frame of $\C$ gives a formula of $\MLas\setminus\MLr$.
+
+An \emph{axiom frame} is a minimal absent frame: absent, with no smaller absent p-morphic image.
+
+\begin{corollary}\stno{12}\label{cor:axiom-frames}
+Let $\mathcal A$ be the set of formulae $\chi_\F$ with $\F\in\C$ absent. For an absent frame $\F$ the following are equivalent:
+\begin{enumerate}[label=(\alph*)]
+\item $\chi_\F$ follows from $\MLr$ together with the formulae of $\mathcal A$ that come from absent frames not isomorphic to $\F$;
+\item $\F$ has a smaller absent p-morphic image.
+\end{enumerate}
+So the axiom frames give axioms each of which is independent of all the others at once.
+\end{corollary}
+
+\begin{proof}
+(b)$\Rightarrow$(a) is \cref{lem:transfer}. For (a)$\Rightarrow$(b), suppose that $\F$ has no smaller absent image. Its only other images are isomorphic to $\F$ (\cref{prop:congruences}(d)), and they give the same formula up to renaming the variables. So no formula of $\mathcal A$ other than $\chi_\F$ comes from an image of $\F$, and \cref{thm:independence} shows that $\chi_\F$ does not follow from them.
+\end{proof}
+\evidence{One AI referee check (S12), which also recounted the axiom frames with three and four non-central points.}
+
+By \cref{prop:congruences}, $\F$ is an axiom frame if and only if it is absent and no quotient by a proper congruence is absent. The quotient with a single block is the frame with one point and a loop. That frame is present, because every point of $\G_n$ has a successor with probability at least $1-n(1-p)^n$, and then the map onto the single point is a p-morphism. The axiom frames with two, three, four and five non-central points number $2$, $22$, $408$ and $31{,}403$ at $p=\frac12$, and $K_2$ is the only one with one non-central point (\cref{ch:the-classification-of-small-frames}).
+
+\begin{remark}\label{rem:thesis-chain}
+The 2002 thesis connects absence with almost sure validity through its Lemmas~3.23 and~3.26 and Theorems~3.30 to~3.34. Four repairs are needed, none of them fatal.
+\begin{itemize}
+\item Lemma~3.23 reads $\A$ as $\Box\Box$ on frames of diameter $2$. That is false: two points $a\leftrightarrow b$ without loops have diameter $2$, yet $\Box\Box p$ holds at $a$ when $p$ is true only at $a$. The right hypothesis is $2$-step completeness, which random frames have almost surely and frames of $\C$ always.
+\item The same applies to Lemma~3.26, which is \cref{lem:chi}.
+\item Theorem~3.30 has no proof in the thesis; the proof above supplies one.
+\item The p-morphisms of Definition~3.31 and Theorem~3.34 must be onto. Without that, Theorem~3.34 is false (map one reflexive point into two disjoint reflexive points), and its proof uses Lemma~3.26 without that lemma's hypothesis. With onto maps, Theorem~3.34 holds over all frames, and even syntactically (\cref{lem:transfer}); Theorem~3.32 holds without its hypothesis $\varepsilon_m$; and the expected count of Theorem~3.33 is exact.
+\end{itemize}
+The 2002 files are left unchanged; \cref{app:the-2002-thesis} says more.
+\end{remark}
+
+\section{Partitions as solutions of set equations}\label{sec:set-equations}
+
+For a set $S$ of points of $\G$ let
+\[
+Z(S)=\{u:\ u\text{ has no arrow into }S\}.
+\]
+For a point $t$ of $\F$ let $N_t$ be the set of points of $\F$ that have no arrow to $t$. So $N_x=\emptyset$, and $t\in N_t$ exactly when $t$ has no loop.
+
+\begin{lemma}\stno{38}\label{lem:set-equations}
+A family of non-empty disjoint sets $(P_t)_{t\in\F}$ that covers $\G$ is an $\F$-partition if and only if
+\begin{equation}\label{eq:set-equations}
+Z(P_t)=\bigcup_{c\in N_t}P_c\qquad\text{for every point }t\text{ of }\F.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The family is an $\F$-partition iff for all points $c,t$ of $\F$: $P_c\cap Z(P_t)=\emptyset$ when $c\to t$, and $P_c\subseteq Z(P_t)$ when $c\not\to t$. Since the $P_c$ are disjoint and cover $\G$, this says exactly that $Z(P_t)$ is the union of the $P_c$ with $c\in N_t$.
+\end{proof}
+\evidence{One AI referee check (S38), with a brute-force test on $340{,}032$ pairs of an onto map and a random frame. The central point plays no role: the lemma holds for every finite $\F$.}
+
+\Cref{lem:set-equations} is the starting point of every proof in Section~II. In a random frame, a set $P$ of $k$ points typically has $|Z(P)|\approx nq^k$: each of the other points misses all of $P$ with probability $q^k$. So the sizes in \eqref{eq:set-equations} are tied together, and four ranges of $k$ behave differently:
+
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+$|P|=k$ & typical $|Z(P)|$ \\
+\midrule
+bounded & a constant fraction of $n$ \\
+$\theta L$ with $0<\theta<1$ & about $n^{1-\theta}$ \\
+$L-\log_{1/q}(aL)$, exact up to $O(1)$ & about $aL$ \\
+at least $(1+\varepsilon)L$ & empty \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+A frame is easy to realise when \eqref{eq:set-equations} can be solved with sizes from this table, each set having its typical size. The third row is the delicate one. It needs $k$ to be right up to a bounded error, which can be arranged only for a set whose size we choose, not for a set that is itself defined as some $Z(\cdot)$. Such a chosen set is called a \emph{seed}, and the set $Z(S)\setminus S$ that a seed $S$ forces is its \emph{class}.
+
+\begin{remark*}
+Two frames with three non-central points show the difference. For frame $221$ (code $221$: the arrows among $y_1,y_2,y_3$ are all present except $y_1\to y_2$, $y_2\to y_3$ and the loop at $y_3$) we have $N_{y_3}=\{y_2,y_3\}$, $N_{y_2}=\{y_1\}$ and $N_{y_1}=\emptyset$. So $P_3$ is independent with $Z(P_3)\setminus P_3=P_2$, $Z(P_2)=P_1$ and $Z(P_1)=\emptyset$. Take $P_3$ in the third row with $1/e<a<1$ (so that independent sets of that size exist); then $P_2$ is in the second row and $P_1$ in the fourth. This gives presence for $p<1-1/e$ (\Sref{32}). For frame $215$ (all arrows except $y_2\to y_1$, $y_2\to y_3$ and the loop at $y_3$) we have $N_{y_1}=\{y_2\}$, $N_{y_3}=\{y_2,y_3\}$ and $N_{y_2}=\emptyset$. Now the same set $P_2$ has to be both $Z(P_1)$ and $Z(P_3)\setminus P_3$, and to lie in the fourth row. No choice of typical sizes does that, which is why frame $215$ needed a second moment (\Sref{45}). Allowing atypical sizes at a cost, frame $221$ is present for $p<0.9313$ and oscillates beyond (\Sref{56}); frame $215$ is present for $p<0.7485$ (\Sref{53}).
+\end{remark*}
+
+\section{Tools from probability}\label{sec:tools}
+
+The estimates in this text use a small set of tools. We collect the notation here.
+\begin{itemize}
+\item \emph{Independent sets.} A set is \emph{independent} if it has no arrows inside it, loops included. The expected number of independent $k$-sets is $a_k=\binom nkq^{k^2}$. Since $\log_{1/q}a_k\approx kL-k^2-k\log_{1/q}k$, it is largest near $k=L/2$, and it tends to $0$ for $k\ge(1+\varepsilon)L$.
+\item \emph{Missed sets.} For a set $X$ of $k$ points, $|Z(X)\setminus X|$ is binomial with $n-k$ trials and mean $(n-k)q^k\approx U_k:=nq^k$. We also write $\mu_c=nq^c$.
+\item \emph{The lattice.} The values of $U_k/L$ as $k$ ranges over the integers lie in $\Lam_n=\{nq^{i}/L:i\in\mathbb Z\}$, a geometric lattice with ratio $1/q$. The \emph{position} of $n$ is the fractional part of $\log_{1/q}(n/L)$. Whether a frame has a partition can depend on the position, and this is the source of oscillation (\cref{ch:no-limiting-probability}).
+\item \emph{First moment.} If $X\ge0$ is integer-valued, $\Pr(X>0)\le\E X$. Absence is always proved this way, by finding a configuration $X$ counts that every partition must contain.
+\item \emph{Second moment.} If $\E X>0$, then $\Pr(X=0)\le\Var X/(\E X)^2$. Presence at $p=\frac12$ is mostly proved this way. The variance is a sum over pairs of configurations by the size of their overlap, and the overlaps are controlled by lemmas on \emph{coinciding absent arrows}, which bound the arrows that two overlapping configurations must both lack.
+\item \emph{Poisson limits.} Where the expected number of configurations stays bounded, a Poisson approximation can give the limit exactly (\Sref{161}).
+\item \emph{Expectation is not probability.} The expected number of partitions can grow while partitions almost surely do not exist, because the expectation is carried by rare frames with very many partitions. All proofs here work with the probability; expected counts are used only as upper bounds or as the first step of a second moment. The 2002 thesis labelled frames by the growth of the expected count; \cref{app:the-2002-thesis} compares those labels with the classification.
+\end{itemize}

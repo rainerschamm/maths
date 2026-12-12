@@ -491,3 +491,16 @@ The work was done in conversation with Claude Code. A typical step was: compute 
 That list was computed with a scratch program, which was not kept. It ran every presence rule of the main chapters over the 648 present six-point classes. 113 of them are accepted by none of those rules, and each of the 113 is accepted by exactly one of 25 single-class theorems. The 25 are 104, 112/114, 118, 121, 123, 126 to 133, 136, 138, 139, 141, 142, 143, 149, 150, 153, 155 and 158. A1 also needs the statements their proofs are written against: 107, 113, 115, 120, 122, 125, 137, 140, 152, 154, 156 and 157.
 
 The statements 103, 105, 116, 117, 119, 124, 134 and 135 are left out of Part 1, because all their classes are proved in the main chapters. A plan, not new mathematics; not reviewed by a person.
+
+204. The monograph begins (12 December 2026). At the user's request: a LaTeX monograph, Part 1 (the open questions are left for a Part 2), in `thesis/monograph/`, organised as in `thesis/outline.md`. This step:
+- **Set-up.** The preamble and macros, the main file with five Sections and fifteen chapters, skeleton files for every chapter and appendix (each with its plan from the outline as a comment), the front matter (a status note saying that no result of the 2026 work has been reviewed by a person) and the bibliography.
+- **Scripts.** A check script that needs no TeX (references, the homes of the outline against the `\stno` markers, progress, figures), and a figure script that converts the statement SVGs to PDF with headless Chrome, tested on one image.
+- **Chapters 1 to 3.** Chapter 1 is the introduction. Chapter 2 covers frames, congruences, characteristic formulae, random frames, set equations and the tools; it includes the repaired chain of the 2002 thesis from logic.md section 0, among it a proof of Theorem 3.30. Chapter 3, the almost sure logics, has statements 95 to 98, 203 to 205 and 218. Corollary 97 is stated for any family of absent frames of unbounded size whose proper images are not absent, with the frames $Z_k$ as the instance. Proposition 98(d) now reads "$L$ is r.e. iff the absent frames are", since its old hypothesis, Conjecture 4.5, is false.
+- **Referees.** Each chapter was refereed by an independent AI session, and all findings were fixed.
+  - Chapter 1, ten findings: block sizes at depth 3 are about $\log n$, not $(\log n)^2$; the kernel/$K_2$ equivalence needs 2-step completeness; the computer-assisted parts are now marked; the shares of axiom frames are among labelled frames; and the literature is cited as actually read.
+  - Chapter 2, ten findings: $\chi_F$ has modal depth 4, not 3; the extension axioms are stated in their standard form; the remark on frame 221 is corrected.
+  - Chapter 3: no mathematical errors, and nine findings on scope and attribution.
+- **Corrections while drafting.** Random frames almost surely have no central point; frames without a central point are trivially absent; Corollary 94 is about six-point frames; the outline said "six non-central points" where six points (five non-central) was meant, now corrected.
+
+Each chapter goes to an independent AI referee. Not reviewed by a person.
+

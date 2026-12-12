@@ -1,0 +1,66 @@
+% Preamble of the monograph, Part 1. Standard packages only (TeX Live).
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage[hidelinks]{hyperref}
+\usepackage[capitalise,nameinlink]{cleveref}
+
+% Results share one counter per chapter. cleveref is loaded before \newtheorem, as it requires.
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Question}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem*{remark*}{Remark}
+% Unnumbered summary theorems of the introduction (Theorems A, B, ...).
+\newtheorem{introtheorem}{Theorem}
+\renewcommand{\theintrotheorem}{\Alph{introtheorem}}
+\crefname{introtheorem}{Theorem}{Theorems}
+
+% The five divisions of Part 1 are called Sections (the whole is Part 1 of two).
+\renewcommand{\partname}{Section}
+
+% Statement numbers of the repository (thesis/statements/NNN-*.md).
+% \stno{171} at the start of a result: labels it st:171 and prints the marker [S171].
+\newcommand{\stno}[1]{\label{st:#1}\textsf{\small[S#1]}\ }
+% \Sref{171}: a reference to the result with repository number 171, by its number in this book.
+\newcommand{\Sref}[1]{\cref{st:#1}}
+% \Snum{171}: the bare number in this book, for lists.
+\newcommand{\Snum}[1]{\ref{st:#1}}
+% Evidence: a footnote saying how a result was checked.
+\newcommand{\evidence}[1]{\footnote{\emph{Evidence.} #1}}
+
+% Figures from thesis/statements/images, converted to PDF by scripts/figures.py.
+% \statementfigure{217}{caption}{label}
+\newcommand{\statementfigure}[3]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\textwidth]{figures/#1.pdf}
+  \caption{#2 (The image of statement S#1.)}\label{#3}
+  \end{figure}}
+
+% Logics and frames.
+\newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
+\newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
+\newcommand{\MLd}{\mathrm{ML}^{\mathrm{d}}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\Hh}{\mathcal{H}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Cna}{\mathcal{C}_{\mathrm{na}}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\E}{\mathbf{E}}
+\renewcommand{\Pr}{\mathbf{P}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Fr}{\mathrm{Fr}}
+\newcommand{\Fm}{\mathrm{Fm}}
