@@ -1,18 +1,134 @@
 % Chapter 9 of Part 1. Plan: thesis/outline.md, chapter 9.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** The census, as the evidence that the theorems of chapters 4 to 8 decide small frames.
-% - **Contents.**
-%   1. Three points: the sixteen frames, with the 2002 table corrected.
-%   2. Four points: 92 absent, 12 present.
-%   3. Five points: 2,966 absent, 74 present, 4 oscillating.
-%   4. Six points: 291,968 classes (291,290 absent, 648 present, 30 oscillating, none open).
-%   5. Seven points: 96,928,992 classes, of which 3,721 are unsettled (3,412 open, 255 almost absent, 54 oscillating).
-%   6. The classifier as a rule chain: rule order, late rules, what rests on what (from [dependencies.md](dependencies.md)), and the tests that no absence rule and presence rule meet.
-%   7. Patterns visible in the classification, and the ranges of $p$ where a category changes.
-% - **Homes:** none. The statements are homed in chapters 4 to 8 and appendix A1. A table gives, for each rule, its class count and where its proof is (chapter, A1, or a general theorem for the rules marked X).
-% - **Figures.** `three-point-frames.svg`, `four-point-frames.svg`, `five-point-frames.svg`, and a table of rules with class counts.
+% STATUS: refereed by an AI session (13 December 2026; all counts confirmed by re-running the classifier; the description of the classifier, its tests and the theorem column corrected), not reviewed by a person.
+% Sources: thesis/classification.md, thesis/six-point-frames.md, thesis/dependencies.md, thesis/seven-point-classes.tsv,
+% thesis/seven-point-unsettled.txt, java/.../CentralFrames.java (status, withCompletePoints), and the output of
+% `CentralFrames m all` for m = 3 to 6 (13 December 2026). No statements are homed here.
 
 \chapter{The classification of small frames}\label{ch:the-classification-of-small-frames}
 
-% To be written.
+This chapter puts the theorems of \cref{ch:absence-by-structure,ch:the-first-moment-criterion,ch:presence-by-a-second-moment,ch:presence-by-construction,ch:no-limiting-probability} to work on all frames with a central point and up to six non-central points. Everything here is for $p=\frac12$, except where a range of $p$ is given (\cref{sec:census-p}). Frames are counted up to relabelling of the non-central points, as \emph{classes}.
+
+The classification is done by a program, the \emph{classifier}. For each class it applies the theorems as a chain of rules and records the first rule that settles the class. Each rule checks the hypotheses of one theorem, or of a few related ones, for the given frame. So the classification is only as good as the theorems and the program together. \Cref{sec:classifier} describes the program and how it was tested; \cref{app:computations-and-software} has the details.
+
+\section{The counts}\label{sec:census-counts}
+
+\begin{table}[htbp]\centering
+\caption{The classes of frames with a central point and $m$ non-central points, by status, at $p=\frac12$. For $m\le5$ every class is absent, present or oscillating; for $m=6$ the last three rows are the classes that are neither absent nor present.}\label{tab:census}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$ & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+classes & 10 & 104 & 3{,}044 & 291{,}968 & 96{,}928{,}992 \\
+absent & 7 & 92 & 2{,}966 & 291{,}290 & 96{,}919{,}897 \\
+present & 3 & 12 & 74 & 648 & 5{,}374 \\
+oscillating & 0 & 0 & 4 & 30 & 54 \\
+absent at almost all sizes only & 0 & 0 & 0 & 0 & 255 \\
+open & 0 & 0 & 0 & 0 & 3{,}412 \\
+\midrule
+axiom frames (minimal absent) & 2 & 22 & 408 & 31{,}403 & about $1.137\cdot10^{7}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\Cref{tab:census} gives the counts. The axiom frames are the absent frames with no smaller absent image (\cref{cor:axiom-frames}); with one non-central point there is one, $K_2$. For $m=6$ the number of axiom frames lies between $11{,}370{,}175$ and $11{,}373{,}842$, depending on how the unsettled classes fall.
+
+\Cref{tab:census-rules} shows which rule settles each class first. The absence rules come first in the chain, so the figures for them show how far simple structure goes: with five non-central points, the kernel theorem, transfer from a smaller absent image and the sparse-frame theorems settle $290{,}574$ of the $291{,}290$ absent classes.
+
+\begin{table}[htbp]\centering
+\caption{The first rule that settles a class, by number $m$ of non-central points ($p=\frac12$). For $m=6$ the late rules of \cref{sec:classifier} are included in the statuses they give. The counts are by the first rule of the classifier; for $23$ classes with five non-central points that rule is a repository statement not reproduced in this book (the lemma on adding a source, the tree frames and four single-class theorems), and these classes are covered by later rules (\cref{app:six-point-theorems}, \Sref{184} to \Sref{191}).}\label{tab:census-rules}
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+status & theorems & $m=2$ & 3 & 4 & 5 & 6 \\
+\midrule
+KERNEL & \Sref{3} & 5 & 47 & 1{,}238 & 108{,}154 & 33{,}775{,}137 \\
+TRANSFER & \cref{lem:transfer} & 0 & 23 & 1{,}320 & 151{,}733 & 51{,}774{,}585 \\
+BESPOKE & \Sref{5}, \Sref{7} & 2 & 0 & 0 & 0 & 0 \\
+SPARSE & \Sref{17}, \Sref{50} & 0 & 18 & 370 & 30{,}687 & 11{,}320{,}781 \\
+MERGED & \Sref{25} & 0 & 2 & 11 & 311 & 44{,}583 \\
+CYCLE & \Sref{27} & 0 & 2 & 4 & 4 & 9 \\
+CUTOFF & \cref{sec:sub-configurations,sec:seed-anchor-cutoffs} & 0 & 0 & 23 & 41 & 350 \\
+CRITERION & \Sref{88} & 0 & 0 & 0 & 101 & 958 \\
+LEAVES & \Sref{90} and refinements & 0 & 0 & 0 & 236 & 3{,}494 \\
+TIE & \cref{sec:ties} & 0 & 0 & 0 & 23 & 0 \\
+\midrule
+ANCHOR & \Sref{10} & 3 & 9 & 21 & 51 & 207 \\
+SEED & \cref{sec:seeds,sec:out-forests} & 0 & 2 & 11 & 30 & 84 \\
+MOMENT & \cref{ch:presence-by-a-second-moment}, \Sref{83}, \cref{app:six-point-theorems}; for $m=6$ also \Sref{208}, \Sref{210} & 0 & 1 & 11 & 79 & 377 \\
+ANCHORED & \Sref{58}, \Sref{85}, \Sref{86}, \Sref{190}, \cref{app:six-point-theorems} & 0 & 0 & 26 & 409 & 4{,}517 \\
+CHAIN & \Sref{59}, \cref{app:six-point-theorems} & 0 & 0 & 5 & 47 & 136 \\
+SOURCE & \cref{app:six-point-theorems} & 0 & 0 & 0 & 29 & 29 \\
+JOIN & \Sref{100}, \Sref{101}, \Sref{192} & 0 & 0 & 0 & 3 & 24 \\
+\midrule
+OSCILLATING & \cref{ch:no-limiting-probability}, \Sref{83}(b) & 0 & 0 & 4 & 30 & 54 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\subsection*{Two and three non-central points}
+
+The sixteen frames with two non-central points (ten classes) are the frames of the 2002 thesis. Eight have a kernel (patterns $0,2,3,4,6,7,12,14$) and are absent by \Sref{3}. Three more (two classes) are absent by their own theorems: $K_5$ (pattern $1$, and its mirror image, pattern $8$; \Sref{5}) and $K_9$ (pattern $9$; \Sref{7}). The remaining five, patterns $5,10,11,13,15$, are present by \Sref{8}, an instance of the anchor construction (\Sref{10}). \Cref{fig:three-point-frames} shows them.
+
+\overviewfigure{three-point-frames}{The sixteen frames with two non-central points, by pattern, with their classification. The theorem numbers in the figure are repository statement numbers ([S$N$]).}{fig:three-point-frames}
+
+With three non-central points (\cref{fig:four-point-frames}) the last frame to be settled was frame $215$, which needed the second moment of \Sref{45}. Of the $92$ absent classes, $22$ are axiom frames: the eighteen sparse frames of \Sref{20}, frames $93$ and $107$ (\Sref{26}) and frames $311$ and $371$ (\Sref{28}).
+
+\overviewfigure{four-point-frames}{The $104$ classes of frames with three non-central points, in rows by the number of missing arrows among the non-central points, coloured by the rule that settles them (\cref{tab:census-rules}). Unlike the other figures of this book, these overview figures draw the arrows that are present; the theorem numbers in the legend are repository statement numbers ([S$N$]).}{fig:four-point-frames}
+
+\subsection*{Four and five non-central points}
+
+With four non-central points (\cref{fig:five-point-frames}) the classification became complete with the oscillating frames of \Sref{74}. With five non-central points it is complete as well: every one of the $291{,}968$ classes is absent, present or oscillating. Of the absent ones, $337$ are settled only by the first-moment criterion and its refinements ($101$ by \Sref{88}, $236$ by the rule LEAVES), $23$ by the ties of \cref{sec:ties} and $11$ by the cut-offs of \cref{sec:seed-anchor-cutoffs}. The present ones need the whole of \cref{ch:presence-by-a-second-moment,ch:presence-by-construction}; $113$ of them are settled only by the single-class theorems of \cref{app:six-point-theorems}. The $30$ oscillating ones are the sixteen of \Sref{83}(b), the eight of \Sref{147} and the six of \Sref{94}.
+
+\overviewfigure{five-point-frames}{The $3{,}044$ classes of frames with four non-central points, arranged as in \cref{fig:four-point-frames}. The figure is dense; the electronic version can be zoomed.}{fig:five-point-frames}
+
+\subsection*{Six non-central points}
+
+All $96{,}928{,}992$ classes with six non-central points were classified, by two AI sessions with different enumerators. Their class counts agree with Burnside's lemma for every number of missing arrows, and their lists of unsettled classes agree exactly. Classes with complete points are treated by the rules of \cref{sec:complete-points} and \Sref{166}.
+
+$3{,}721$ classes are neither absent nor present: $3{,}412$ open, $255$ absent at almost all sizes only, and $54$ oscillating. All have $5$ to $14$ missing arrows. We call the seven-point classification \emph{closed but not complete}: no further seven-point theorems are planned, and the unsettled classes are listed by shape in the repository for anyone who wants to continue. Most of the open classes sit at the boundary of the anchor construction: they have one or two \emph{hosted} points over a frame of anchor type, and at six points the corresponding classes needed a theorem for every one or few classes. Of the $255$ classes absent at almost all sizes only, one has this label by \Sref{209} (it realises the 3-type $T_2$ of \cref{ch:types-of-depth-three}); the others satisfy the hypotheses of \Sref{71} or \Sref{92}, and by analogy with \Sref{146} and \Sref{147} some of them look oscillating and some absent, which is not proved.
+
+\section{The classifier}\label{sec:classifier}
+
+The classifier is the Java program \texttt{CentralFrames} (\cref{app:computations-and-software}). For a frame with a central point it applies the rules in a fixed order and returns the status of the first rule that applies. The order is roughly the following (the code interleaves some rules of the same kind).
+\begin{enumerate}
+\item \emph{Absence rules.} The kernel rule, transfer (an absent proper image; the images are enumerated as the quotients of \cref{prop:congruences}), the bespoke rules for $K_5$ and $K_9$, the sparse-frame theorems, merged hosts, critical cycles, the cut-off theorems of \cref{sec:sub-configurations}, the criterion (CRITERION, then LEAVES), the ties, and the cut-offs of \cref{sec:seed-anchor-cutoffs}.
+\item \emph{Presence rules.} The anchor construction, the seed theorems, the second-moment theorems, the anchored families, the chains, the sources and the joins, and the single-class theorems of \cref{app:six-point-theorems}.
+\item \emph{Oscillation and almost absence.} The rules of \cref{ch:no-limiting-probability}, and \Sref{71} and \Sref{92} for the label \emph{almost absent}.
+\item \emph{Late rules.} Rules added after the six-point classification was complete: the determined schemes (\Sref{184} to \Sref{187}), the out-forests with hosts (\Sref{190}), the pair roots (\Sref{191}), the joins of schemes (\Sref{192}), the images of the frames of \Sref{208}, \Sref{210} and \Sref{178}, and \Sref{209}. Each is placed after the older rules, so that it changes only frames that would otherwise be open; that is why they settle no six-point class first.
+\end{enumerate}
+For frames with complete points (non-central points with all arrows), the rules of \Sref{59}, \Sref{61}, \Sref{62}, \Sref{77} and \Sref{79} are applied to the frame with its complete points removed (\Sref{82}); after the oscillation rules, the presence rules from the single-class theorems on and the oscillation rules of \Sref{94} and \Sref{147} are applied to that reduced frame (\Sref{165}, \Sref{166}). Absence needs no such step: the reduced frame is an image, so transfer applies.
+
+The order matters for the counts in \cref{tab:census-rules}; it would matter for the statuses only if an absence rule and a presence rule applied to the same frame, which would mean that one of the theorems or its implementation is wrong. The program has unit tests for this. For every class with five non-central points, no class satisfies both one of the older absence rules and one of the presence rules (including their variants for complete points), and the oscillation rules meet neither side; the late presence rules accept no absent or oscillating class with up to five non-central points; and the rules of \Sref{165} and \Sref{166} are tested on the six-point classes with a complete point. Not covered are pairs of rules on frames with six non-central points, where the late rules apply. A frame to which two rules of the same kind apply is counted under the first.
+
+\emph{What rests on what.} The repository records, for each rule, the statements that justify it and the closure of the statements they use. $166$ of the $238$ statements are in the closure of the rules used for the frames with five non-central points; the other $72$ are about the logic, the axioms, and results that the classifier does not use. By weight, the classification rests on old, short, general results: the kernel theorem, transfer with the absence results for up to four non-central points, and the sparse-frame theorems settle together $290{,}574$ of the $291{,}968$ classes with five non-central points, and with merged hosts, critical cycles and the cut-offs of \cref{sec:sub-configurations} $290{,}919$. By fragility, the risk lies in the long tail: a number of present classes and the newest absent ones rest on a single rule, often a theorem written for one or a few classes.
+
+\emph{Evidence.} The proofs behind the rules are refereed by AI sessions, and the rules by unit tests and by independent re-implementations where these were made (the transfer rule against an enumeration of set partitions; the kernel, sparse-frame, merged-host, critical-cycle, cut-off and older second-moment rules against independent implementations; the criterion against an implementation written from the text; planted tests for the presence theorems; and the two seven-point enumerations). No person has reviewed the program.
+
+\section{Patterns}\label{sec:census-patterns}
+
+Three regularities are visible in the classes with up to four non-central points. None of them is a theorem as stated; they are observations, and \cref{ch:the-axiom-frames} returns to the ones that became theorems.
+\begin{itemize}
+\item \emph{Many missing arrows force absence.} With $m=2,3,4$ non-central points every frame with at least $3$, $5$, $8$ missing arrows among them is absent. The largest number of missing arrows of a present frame is $2$, $4$, $7$. The sparse-frame theorem explains most of this: without a host, $m+1$ missing arrows suffice for absence.
+\item \emph{Hosts.} A point has a host if some other point has every arrow to and from the non-central points except the one to it (\cref{def:host}). Without a host a frame is almost always absent ($2{,}769$ of $2{,}778$ with four non-central points), and almost every present frame has a host ($65$ of $74$). A host is what lets a cluster be small, and every construction of a partition uses a small cluster.
+\item \emph{Loops.} With enough points without a loop every frame is absent: two or more for $m\le3$, three or more for $m=4$. The cluster of a point without a loop is an independent set, of at most about $L$ points, and a frame cannot accommodate many such clusters.
+\end{itemize}
+The first pattern was refined by \Sref{99}: a frame without a sink is absent.
+
+\section{Other values of \texorpdfstring{$p$}{p}}\label{sec:census-p}
+
+Most proofs hold for every fixed $p$, and then so does the category. \Cref{tab:census-p} lists the frames for which the range of $p$ is known to matter.
+
+\begin{table}[htbp]\centering
+\caption{Frames whose category changes with $p$.}\label{tab:census-p}
+\begin{tabular}{@{}p{4.2cm}p{2.4cm}p{3cm}p{2.6cm}@{}}
+\toprule
+frames & present & oscillating & absent \\
+\midrule
+$215$ and $30207$ (type E) & $p<0.7485$ (\Sref{53}) & $0.7486<p<0.9509$ (\Sref{54}) & probably for $p>0.951$; proved except near one position of $n$ \\
+$221$ & $p<p_0$ (\Sref{56}) & $p>p_0$ (\Sref{56}) & never \\
+$30651$, $30655$ (\Sref{57}) & $p<p_0$ & $p>p_0$ & never \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Here $p_0=1-1/(e\gamma_+)\approx0.93132$. For type E, the presence for $\frac12<p<0.7485$ and the lower limit $0$ of the oscillation rest on floating-point computations (\Sref{53}, \Sref{54}). The theorems that are proved only for $p=\frac12$ have exponents that depend on $p$, and the category may change. So the classification of this chapter, and with it the set of axiom frames, belongs to $p=\frac12$.

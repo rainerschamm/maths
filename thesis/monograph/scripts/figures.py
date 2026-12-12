@@ -16,25 +16,37 @@ W, H = 760, 460   # the size of every statement image (draw.py)
 
 
 def used():
-    nums = set()
+    nums, names = set(), set()
     for f in glob.glob(os.path.join(MONO, 'chapters', '*.tex')) + glob.glob(os.path.join(MONO, 'appendices', '*.tex')):
         for line in open(f):
             if line.lstrip().startswith('%'):
                 continue
             nums.update(int(n) for n in re.findall(r'\\statementfigure\{(\d+)\}', line))
-    return sorted(nums)
+            names.update(re.findall(r'\\overviewfigure\{([a-z0-9-]+)\}', line))
+    return sorted(nums) + sorted(names)
+
+
+def svg_size(svg):
+    head = open(svg).read(2000)
+    m = re.search(r'<svg[^>]*\bwidth="([\d.]+)"[^>]*\bheight="([\d.]+)"', head)
+    return (float(m.group(1)), float(m.group(2))) if m else (W, H)
 
 
 def convert(n):
-    svg = os.path.abspath(os.path.join(IMAGES, f'{n:03d}.svg'))
-    pdf = os.path.join(OUT, f'{n}.pdf')
+    if isinstance(n, str):   # an overview figure thesis/<name>.svg
+        svg = os.path.abspath(os.path.join(MONO, '..', f'{n}.svg'))
+        pdf = os.path.join(OUT, f'{n}.pdf')
+    else:
+        svg = os.path.abspath(os.path.join(IMAGES, f'{n:03d}.svg'))
+        pdf = os.path.join(OUT, f'{n}.pdf')
+    w, h = svg_size(svg)
     if os.path.exists(pdf) and os.path.getmtime(pdf) >= os.path.getmtime(svg):
         return False
     with tempfile.TemporaryDirectory() as tmp:
         html = os.path.join(tmp, 'page.html')
         with open(html, 'w') as fh:
-            fh.write(f'<!doctype html><html><head><style>@page{{size:{W}px {H}px;margin:0}}'
-                     f'html,body{{margin:0;padding:0}}img{{display:block;width:{W}px;height:{H}px}}</style></head>'
+            fh.write(f'<!doctype html><html><head><style>@page{{size:{w}px {h}px;margin:0}}'
+                     f'html,body{{margin:0;padding:0}}img{{display:block;width:{w}px;height:{h}px}}</style></head>'
                      f'<body><img src="file://{svg}"></body></html>')
         subprocess.run([CHROME, '--headless=new', '--disable-gpu', '--no-pdf-header-footer',
                         '--allow-file-access-from-files', f'--user-data-dir={tmp}/profile',
@@ -45,8 +57,8 @@ def convert(n):
 
 def main():
     os.makedirs(OUT, exist_ok=True)
-    nums = sorted(int(os.path.basename(f)[:3]) for f in glob.glob(os.path.join(IMAGES, '*.svg'))) \
-        if '--all' in sys.argv else used()
+    nums = sorted(int(os.path.basename(f)[:3]) for f in glob.glob(os.path.join(IMAGES, '*.svg'))) + \
+        [n for n in used() if isinstance(n, str)] if '--all' in sys.argv else used()
     made = [n for n in nums if convert(n)]
     print(f'{len(nums)} figures used; {len(made)} converted: {made}')
 

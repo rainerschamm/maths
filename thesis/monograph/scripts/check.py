@@ -44,6 +44,27 @@ def homes():
     return h
 
 
+def figure_labels(t):
+    """The third argument of each \\statementfigure / \\overviewfigure, with brace matching."""
+    out = []
+    for m in re.finditer(r'\\(statementfigure|overviewfigure)\{', t):
+        i, args = m.end() - 1, []
+        while len(args) < 3 and i < len(t) and t[i] == '{':
+            depth, j = 0, i
+            while j < len(t):
+                depth += (t[j] == '{') - (t[j] == '}')
+                if depth == 0:
+                    break
+                j += 1
+            args.append(t[i + 1:j])
+            i = j + 1
+            while i < len(t) and t[i] in ' \n':
+                i += 1
+        if len(args) == 3:
+            out.append(args[2])
+    return out
+
+
 def file_key(path):
     b = os.path.basename(path)
     if b[:2].isdigit():
@@ -60,7 +81,7 @@ def main():
     stno_at = defaultdict(list)
     for f, t in texts.items():
         defined.update(re.findall(r'\\label\{([^}]+)\}', t))
-        defined.update(re.findall(r'\\statementfigure\{\d+\}\{(?:[^{}]|\{[^{}]*\})*\}\{([^}]+)\}', t))
+        defined.update(figure_labels(t))
         for n in re.findall(r'\\stno\{(\d+)\}', t):
             defined.add('st:' + n)
             stno_at[int(n)].append(f)
@@ -105,6 +126,12 @@ def main():
     figs = set()
     for t in texts.values():
         figs.update(int(n) for n in re.findall(r'\\statementfigure\{(\d+)\}', t))
+    ov = set()
+    for t in texts.values():
+        ov.update(re.findall(r'\\overviewfigure\{([a-z0-9-]+)\}', t))
+    for name in sorted(ov):
+        if not os.path.exists(os.path.join(MONO, 'figures', f'{name}.pdf')):
+            print(f'  overview figure without PDF (run figures.py): {name}')
     nopdf = [n for n in sorted(figs) if not os.path.exists(os.path.join(MONO, 'figures', f'{n}.pdf'))]
     nosvg = [n for n in sorted(figs) if not os.path.exists(os.path.join(MONO, '..', 'statements', 'images', f'{n:03d}.svg'))]
     print(f'figures: {len(figs)} used' + (f'; without PDF (run figures.py): {nopdf}' if nopdf else '') +

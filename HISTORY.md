@@ -571,3 +571,36 @@ Not reviewed by a person.
   - About ten wording points.
 
 Not reviewed by a person.
+
+210. Chapter 9 of the monograph, the classification of small frames (13 December 2026). Written directly, with no drafting sessions, from classification.md, six-point-frames.md, dependencies.md, the seven-point files and fresh runs of `CentralFrames m all`. It contains:
+- the counts by status and by first rule for two to six non-central points;
+- the three overview figures (`\overviewfigure`, which `scripts/figures.py` now converts as well);
+- the classifier as a rule chain, with the evidence for it;
+- the patterns, and the frames whose category changes with $p$.
+
+The seven-point paragraph of classification.md mixes counts from several dates, so the current counts were taken from seven-point-classes.tsv.
+
+One independent AI session refereed the chapter. It confirmed every count by re-running the classifier and part of the seven-point enumeration, and checked about 190 claims. Its corrections, all made:
+- The chapter's description of how frames with complete points are classified was wrong.
+- The tests of the classifier are stronger than first stated: a test over all classes with five non-central points checks that no class meets both an absence rule and a presence rule.
+- The theorem column of the rule table now names appendix A1 and Theorem 83, and says that 23 classes with five non-central points are first settled by repository statements not in Part 1 and covered by later rules.
+- Smaller points: the three-point frame count, the TIE count (0) at six non-central points, and the thresholds written as $p_0=1-1/(e\gamma_+)$.
+
+Not reviewed by a person.
+
+211. Chapter 10 of the monograph, the axiom frames: structure and number (13 December 2026). It covers the 23 statements 168–170, 172, 174–177, 181–183, 188, 189, 193–202, with figures for 168, 175, 182, 189, 196, 199 and 200.
+- **Drafting.** Six AI sessions drafted it in parallel. The historical lower bounds (174, 181, 193, 194, 195) are given as statements with the idea of the proof. Theorem 189 is given in full, with its regime-1 count extracted as a lemma, which Theorem 199 now cites.
+- **Referees.** Two independent AI sessions refereed it and checked about 200 claims. They found no mathematical error. They recomputed:
+  - the constants $0.143=\log_23-\log_2e$, $\Sigma(21)\le1.0196$ and $2^{38}$;
+  - the congruences of $Z_k$, by brute force up to $k=6$;
+  - the class counts.
+  
+  Their corrections, all made:
+  - The regime-1 lemma was extracted for 199 but was not cited there.
+  - The fact that a simple frame has exactly one point without arrows was proved twice; it is now one lemma.
+  - A doubt about the interval in Lemma 201 was unfounded, and a sentence now shows why the file's interval suffices.
+  - The opening said that non-simple axiom frames are "about as numerous"; the proved share is $2^k$ smaller.
+  - Six wording points.
+- **Class 16056311.** The statement file of 177 cites Corollary 105, which is not in Part 1. The chapter certifies the class by Theorem 185 instead, and one referee re-ran that check. Statement 177 now notes this.
+
+Not reviewed by a person.

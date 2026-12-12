@@ -47,6 +47,14 @@
   \caption{#2 (The image of statement S#1.)}\label{#3}
   \end{figure}}
 
+% Overview figures thesis/<name>.svg, converted to figures/<name>.pdf by scripts/figures.py.
+% \overviewfigure{four-point-frames}{caption}{label}
+\newcommand{\overviewfigure}[3]{%
+  \begin{figure}[htbp]\centering
+  \includegraphics[width=\textwidth,height=0.8\textheight,keepaspectratio]{figures/#1.pdf}
+  \caption{#2}\label{#3}
+  \end{figure}}
+
 % Logics and frames.
 \newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
 \newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
