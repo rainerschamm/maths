@@ -2,7 +2,7 @@
 
 *Formerly Corollary 3 of second-moment-theorem.md. Range of $p$: all p. First needed for the five-point frames ([five-point-frames.md](../five-point-frames.md)). [Index and notation](README.md).*
 
-**Corollary 56.** Frame 221 is present for $q>1/(e\gamma_+)\approx0.0687$. For $q<0.0686$ the probability of a 221-partition has $\liminf0$ and $\limsup1$.
+**Corollary 56.** Frame 221 is present for $q>1/(e\gamma_+)\approx0.0687$. For $q<1/(e\gamma_+)\approx0.068677$ the probability (*corrected 13 December 2026, from the referee of chapter 6 of the monograph: the proof gives every such $q$; it said $q<0.0686$*) of a 221-partition has $\liminf0$ and $\limsup1$.
 
 *Proof.* By [Theorem 55](055-frame-221-every-p.md), with its exponent $\psi$ and the number $\gamma_+\approx5.357$ defined there. For $q>1/(e\gamma_+)$ every $\Lambda_n$ has a point in a closed subinterval of $(\frac1e,\gamma_+)$ that depends only on $q$, so $\psi\ge\delta$ throughout. For smaller $q$ there are positions where $\Lambda_n$ has no point in $[\frac1e,\gamma_+]$, so $\psi<0$; and positions where it contains $2$, so $\psi=2\ln2$. **Q.E.D.**
 

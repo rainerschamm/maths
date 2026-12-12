@@ -534,3 +534,15 @@ Not reviewed by a person.
 - **Check script.** `scripts/check.py` now reports references to statements that are not in Part 1.
 
 Not reviewed by a person.
+
+207. Chapter 6 of the monograph, presence by a second moment (13 December 2026). It covers the 35 statements 29–37, 45–49, 51–53, 55, 56, 59, 62–64, 77–80, 178–180, 184–187 and 191, with figures for 45, 52, 59, 184 and 191.
+- **Drafting.** Seven AI sessions drafted it in parallel. The parts were assembled with their cross-references linked: the steps of the proofs of 52 and 55, and the lemmas of the proof of 184, which are now numbered lemmas. Their notation was harmonised: the configuration probability is $\gamma$, the overlap matrix $\eta$, and the Poisson probability $\pi(r;u)$.
+- **Referees.** Two independent AI sessions refereed the chapter, one per half, and checked about 280 claims. They ran the checkers of 184, 186 and 191 and decoded every frame code. They found no mathematical error that changes a result. Their findings:
+  - **Corollary 53** (type E present for $p<0.7485$) rests, for $\frac12<p<0.7485$, on a floating-point grid in $q$. The grid needs the continuity of a minimum in $q$ between grid points, and an observed but unproved monotonicity. The corollary is now marked as a computation in that range, in the chapter, in statement 53, in chapter 2 and in the README. For $p\le\frac12$ it is proved by hand.
+  - **Corollary 56:** the oscillation holds for every $q<1/(e\gamma_+)\approx0.068677$. The statement file said $q<0.0686$, and the file and the outline are corrected.
+  - **Theorem 187:** a wrong sentence in the proof ("$(mj/U)^y$ is bounded") is replaced by the correct bound, which leaves the result as it was.
+  - **Classifier wording:** the schemes come after all the older rules of the classifier, not after every rule.
+  - About twenty smaller findings.
+  All were fixed.
+
+Not reviewed by a person.

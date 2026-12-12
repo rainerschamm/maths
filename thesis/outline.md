@@ -142,7 +142,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 
 - **Purpose.** Frames whose formula has no asymptotic probability, at $p = \tfrac12$ and as a function of $p$. This is the reason there are several almost sure logics (chapter 3).
 - **Contents.**
-  1. Through the lattice $\Lambda_n$: type E oscillates for $0.0491 < q < 0.2514$ (54); frame 221 below $q = 0.0687$ (56, homed in chapter 6).
+  1. Through the lattice $\Lambda_n$: type E oscillates for $0.0491 < q < 0.2514$ (54); frame 221 below $q = 1/(e\gamma_+)\approx0.068677$ (56, homed in chapter 6).
   2. Absent at almost all sizes (71, 72) and present at the exceptional sizes (73), giving four five-point frames without a limit (**74**).
   3. A different kind: 93, and **94** (six six-point frames). For these the upper limit is exactly $1 - e^{-0.0899} = 0.0860$, by a Poisson limit: 159, 160 (h), **161**.
   4. Upper limit 1 by a cut-off (147); complete points (166).
