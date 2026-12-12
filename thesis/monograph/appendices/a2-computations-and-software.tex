@@ -8,7 +8,7 @@ Several results of this book rest in part on computation. This appendix says wha
 
 \section{The classifier}
 
-The Java program \texttt{CentralFrames} (package \texttt{com.corbalab.thesis}, built and tested with Maven) classifies the frames with a central point and up to six non-central points. For each class it applies the theorems as a chain of rules and returns the status of the first rule that applies (\cref{sec:classifier}). Each rule checks the hypotheses of one theorem, or of a few related ones, for the given frame. Transfer enumerates the p-morphic images as the quotients of \cref{prop:congruences}.
+The Java program \texttt{CentralFrames} (package \texttt{com.corbalab.thesis}, built and tested with Maven) classifies frames with a central point. It lists all classes with up to five non-central points; its rule chain also runs on a single frame of any size, and was run on all classes with six non-central points and, through samples, on frames with up to nine (\cref{rem:axiom-share-sample}). For each class it applies the theorems as a chain of rules and returns the status of the first rule that applies (\cref{sec:classifier}). Each rule checks the hypotheses of one theorem, or of a few related ones, for the given frame. Transfer enumerates the p-morphic images as the quotients of \cref{prop:congruences}.
 
 \begin{itemize}
 \item \texttt{CentralFrames m all} lists every class with $m-1$ non-central points with its status; \texttt{CentralFrames 6} gives the counts for five non-central points in a few seconds.

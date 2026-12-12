@@ -673,3 +673,33 @@ Not reviewed by a person.
   - **Smaller points.** A wrong sentence about the table of 143. Two monotonicity sentences pointing the wrong way (157(a), 158). Kind labels in 142. The event $E_*$ defined twice. Wording about 115 and the triangles. Notation, partly fixed: the point $x$ in 129, the cluster $Y$ in 133 and the varying meaning of $\nu$ are still to do.
 
 Not reviewed by a person.
+
+217. Notation fixes in appendix A1 and a consistency pass over the monograph (12 December 2026).
+- **A1 notation.**
+  - In 129 the point x, which clashed with the central point, is now r, with cluster R.
+  - In 133's lemma the generic letters are P, Q, so they no longer collide with the cluster Y.
+  - 132 and 133 now use 125's names: ν for the number of forbidden arrows, ϱ and π₀ for the probabilities.
+- **The pass.** Four independent AI sessions read the whole book: notation in chapters 4–8, notation in chapters 9–15, A1 against itself and chapter 6, and claims across the book. They proposed 151 edits, and I added 6. All 157 were applied mechanically, each checked to match exactly once. Among them:
+  - one name per object across chapters (the set Zv(v), the lattice Λ_n, "cluster" rather than "class" for the sets of a configuration, "axiom frame", "limiting probability", "almost absent");
+  - the macros \Sref and \eqref;
+  - a false sentence in chapter 1 (statement 225(c) finds simple frames for all normal forms but the two kernel and two complete types);
+  - floating-point markers for 53 repeated in chapters 6 and 7;
+  - pointers where a proof uses a later chapter (83, 146, and chapter 4 using the proof of 52(b));
+  - the exact upper limit 0.0860 credited to 161, not the superseded 160;
+  - in A1, a wrong list of the theorems written against 125, a leftover x in 129, an undefined set V in 104, and stray parentheses;
+  - the outline: "at least one" theorem for each of the 113 classes, and the two planned figures marked as not drawn.
+- **References to ordinary sections** now print with § (cleveref), so they cannot be confused with the five Sections I–V.
+- **Checked consistent:** every headline count (classification at four to seven points, the 65,761 normal forms and their split, the A1 table) and every repeated constant.
+- **Left as judgement items:** these are notation reuses, each defined where it is used.
+  - κ and Λ also name arrow counts;
+  - Φ_m in chapter 5 against Φ_2 in chapter 6;
+  - A and e_0 used locally in chapter 6;
+  - "seed" and "class" also used for points of F in chapters 6 and 7;
+  - the labels (A1)–(A5) reused in statement 39;
+  - "free" defined three times in chapter 7;
+  - two sets W of density 0 (constants 8 and 5);
+  - δ and γ for the same 1-type formulae in chapter 13;
+  - the absent-arrow notation (13 24 vs y_i ↛ y_j);
+  - no "superseded" tags on 77 and 79 (contained in 186 and 191).
+
+Not reviewed by a person.

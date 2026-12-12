@@ -338,7 +338,7 @@ Every point of $S\setminus R_0$ is a pendant or paid, and at least one point is 
 
 \emph{An example where the arrows from small clusters matter.} Class $18216815$ has five non-central points, with the absent arrows $y_1\to y_5$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_2$, $y_5\to y_3$ and $y_5\to y_4$. Take $S=\{y_3,y_5\}$. The large points are the central point, $y_1$, $y_2$ and $y_4$, and their patterns are all four subsets of $S$. But $y_3\not\to y_2$ and $y_5\not\to y_4$ (and $y_5\not\to y_2$), so $G^{*}$ consists of the central point and $y_1$, and $\Pi^{*}_S=\{S,\{y_3\}\}$. Hence $S\setminus\{y_3\}=\{y_5\}\notin\Pi^{*}_S$: $y_3$ is forced. As $y_2\not\to y_3$, the set is excluded by \ref{cond:E3}.
 
-\emph{What it settles.} For frames with two, three and four non-central points the criterion of \Sref{88} alone holds for $3$, $72$ and $2755$ classes; all of them were already known to be absent by other theorems, some only for $p=\frac12$. Of the $291{,}290$ absent classes with five non-central points it holds for $286{,}025$. In the order of the classifier it is the first rule that applies for $101$ of them (rule CRITERION); each of these $101$ classes has exactly one point with a host (\cref{def:host}). For none of them is it the only absence rule that applies: the rule LEAVES, which extends it, applies too (\cref{ch:the-classification-of-small-frames}).
+\emph{What it settles.} For frames with two, three and four non-central points the criterion of \Sref{88} alone holds for $3$, $72$ and $2{,}755$ classes; all of them were already known to be absent by other theorems, some only for $p=\frac12$. Of the $291{,}290$ absent classes with five non-central points it holds for $286{,}025$. In the order of the classifier it is the first rule that applies for $101$ of them (rule CRITERION); each of these $101$ classes has exactly one point with a host (\cref{def:host}). For none of them is it the only absence rule that applies: the rule LEAVES, which extends it, applies too (\cref{ch:the-classification-of-small-frames}).
 
 \emph{What it does not settle.} A forced cluster that hangs by a single absent arrow on a cluster of a cycle, and is not otherwise paid for. This is the subject of \Sref{90}, which settles further classes for $p=\frac12$. The criterion fails for the present frames $215$ and $221$ of \cref{sec:set-equations}, the anchor frames and the complete frame for real reasons, not by a narrow margin: for frame $215$, for instance, the single absent pair $y_2\not\to y_1$ would have to pay twice.
 \end{remark}
@@ -354,7 +354,7 @@ Every point of $S\setminus R_0$ is a pendant or paid, and at least one point is 
 
 In a sharply bounded set (\Sref{88}) every small cluster outside the core is a pendant or is paid. This leaves out one common situation: a forced cluster that hangs on a cluster of the core by a single absent arrow and is not otherwise paid for. Such a cluster is called a \emph{leaf}. Summing over its sizes cancels part of the forcing of the core cluster, and then nothing holds the size of the core cluster as firmly as before; by \Sref{87} the core cluster is counted more often by a power of $n$. This section shows that the frame is still absent when this power of $n$ is outweighed by the paid clusters. The price is that the condition now depends on $p$.
 
-Two further limits on a leaf matter. If a second forced cluster hangs on the leaf (a \emph{chain}), it needs about $L$ points among the points that the leaf misses, so the leaf cannot be large. If the leaf is forced and its points are tied to other clusters by further absent arrows, its at least about $L$ points must be found among the points that the core cluster misses, each at a price. \Cref{lem:capped-clusters} extends \Sref{87} to cycles that carry such clusters, and \Cref{thm:criterion-with-leaves} is the criterion. We use the notation of \cref{sec:criterion}: $\omega=\ln(1/q)$, $L=\log_{1/q}n$, and
+Two further limits on a leaf matter. If a second forced cluster hangs on the leaf (a \emph{chain}), it needs about $L$ points among the points that the leaf misses, so the leaf cannot be large. If the leaf is forced and its points are tied to other clusters by further absent arrows, its at least about $L$ points must be found among the points that the core cluster misses, each at a price. \Cref{lem:capped-clusters} extends \Sref{87} to cycles that carry such clusters, and \cref{thm:criterion-with-leaves} is the criterion. We use the notation of \cref{sec:criterion}: $\omega=\ln(1/q)$, $L=\log_{1/q}n$, and
 \[
 K=\bigl\lfloor L-\log_{1/q}L\bigr\rfloor,\qquad \varphi(x)=x-1-\ln x\ \ (x>0).
 \]
@@ -553,7 +553,7 @@ If there are no leaves, the left side of (S) is $0$ and, as $\gamma_u\ge e_u-1\g
 \begin{theorem}\stno{90}\label{thm:criterion-with-leaves}
 Let $0<p<1$ and let $\F$ be a frame with a central point. Suppose that every $S\subsetneq V$ is excluded, crudely bounded, or sharply bounded with leaves for this $p$. Then there are constants $\varepsilon>0$ and $C$, depending on $\F$ and $p$, with
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le n^{-\varepsilon}(\log n)^C
+\Pr(\G_n\text{ has an }\F\text{-partition})\le n^{-\varepsilon}(\log n)^C
 \]
 for all large $n$. In particular $\F$ is absent for this $p$.
 \end{theorem}
@@ -1066,7 +1066,7 @@ For class $16236157$ the criterion is sharp for the first moment of the set $S_0
 
 A \emph{tie} is a set $S$ of small points for which the true first-moment exponent in powers of $n$ is exactly $0$. In the cases closest to the criterion the requirement (S) of \Sref{90} fails only just: the costs of the core equal the gains of the paid points, so that the powers of $n$ cancel. In others (\Sref{106}, \Sref{111}) the bookkeeping of the criterion does not show the equality, and the exponent is computed directly. What is left are powers of $\log n$, and they can go either way: some frames with a tie are absent, others oscillate.
 
-This section has one general result and four special ones. \Cref{st:92} says that a tie through a capped or tied leaf costs absence only at a set of sizes of density $0$: such a frame is almost absent in the sense of \cref{def:categories}. At the exceptional sizes the first-moment bound is a power of $\log n$, and the theorem cannot tell an absent frame from an oscillating one; both occur. \Cref{st:91,st:106,st:145,st:111} treat four shapes of a single failing set $S_0$ and prove absence at all sizes: their proofs keep the factors $(\log n)^{-1/2}$ that Stirling's formula gives for each cluster whose size is prescribed, and these factors win against the polynomial gains. Each of the four is general in form, but each settles few classes: the rule TIE settles $16$, $2$, $1$ and $4$ classes with five non-central points by \Sref{91}, \Sref{106}, \Sref{145} and \Sref{111}, and for each of them it is both the first rule and the only rule that settles them (\cref{ch:the-classification-of-small-frames}). All four are for $p=\frac12$.
+This section has one general result and four special ones. \Sref{92} says that a tie through a capped or tied leaf costs absence only at a set of sizes of density $0$: such a frame is almost absent in the sense of \cref{def:categories}. At the exceptional sizes the first-moment bound is a power of $\log n$, and the theorem cannot tell an absent frame from an oscillating one; both occur. \Cref{st:91,st:106,st:145,st:111} treat four shapes of a single failing set $S_0$ and prove absence at all sizes: their proofs keep the factors $(\log n)^{-1/2}$ that Stirling's formula gives for each cluster whose size is prescribed, and these factors win against the polynomial gains. Each of the four is general in form, but each settles few classes: the rule TIE settles $16$, $2$, $1$ and $4$ classes with five non-central points by \Sref{91}, \Sref{106}, \Sref{145} and \Sref{111}, and for each of them it is both the first rule and the only rule that settles them (\cref{ch:the-classification-of-small-frames}). All four are for $p=\frac12$.
 
 \subsection*{Notation}
 
@@ -1105,7 +1105,7 @@ So $g(n)$ is small exactly when $nq^k$ is close to $2K$ for some integer $k$: th
 \begin{theorem}\stno{92}\label{thm:ties-almost-absent}
 Let $0<p<1$ and let $\F$ be a frame with a central point. Suppose that every $S\subsetneq V$ is excluded, crudely bounded, sharply bounded with leaves, or sharply bounded with equality, for this $p$. Then there is a constant $C$ with
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le(\log n)^C\,e^{-Kg(n)}
+\Pr(\G_n\text{ has an }\F\text{-partition})\le(\log n)^C\,e^{-Kg(n)}
 \]
 for all large $n$. Hence the probability tends to $0$ along every sequence of sizes with $g(n)\ge2(C+1)\ln L/L$, and these are all sizes outside a set of density $0$. In particular $\F$ is almost absent for this $p$.
 \end{theorem}
@@ -1128,9 +1128,9 @@ For the sizes $n$ with a given value of $K$ and a given $k$ this is an interval 
 \evidence{Two AI referee checks (S92); the second also checked \Sref{89}(b) in all four of its cases. A unit test of the classifier checks that the four frames of \Sref{71} satisfy the hypothesis for $p=\frac12$.}
 
 \begin{remark}\label{rem:ties-almost-absent}
-\emph{The frames of \Sref{71}.} The four frames 13111, 14139, 15159 and 30077 with four non-central points (absent arrows 14 23 24 33 34 43 44; 13 23 24 34 43 44; 14 23 24 33 43 44; 12 24 32 34 44) satisfy the hypothesis. For them the exceptional position is the one found in \Sref{71}: there it is $n2^{-k}=2L$, here $n2^{-k}=2K$; the two differ by a relative $\log L/L$, far inside the window of relative width $\sqrt{\log L/L}$, and the two bounds differ by a power of $L$ at most. These frames oscillate (\Sref{74}): at the exceptional sizes a partition exists with probability tending to $1$. So the conclusion of \Cref{st:92} cannot in general be improved to absence. (The hypotheses of \Sref{71} are more general: $163$ classes with five non-central points satisfy them and not those of \Cref{st:92}, among them the sixteen oscillating ones.)
+\emph{The frames of \Sref{71}.} The four frames 13111, 14139, 15159 and 30077 with four non-central points (absent arrows 14 23 24 33 34 43 44; 13 23 24 34 43 44; 14 23 24 33 43 44; 12 24 32 34 44) satisfy the hypothesis. For them the exceptional position is the one found in \Sref{71}: there it is $n2^{-k}=2L$, here $n2^{-k}=2K$; the two differ by a relative $\log L/L$, far inside the window of relative width $\sqrt{\log L/L}$, and the two bounds differ by a power of $L$ at most. These frames oscillate (\Sref{74}): at the exceptional sizes a partition exists with probability tending to $1$. So the conclusion of \Sref{92} cannot in general be improved to absence. (The hypotheses of \Sref{71} are more general: $163$ classes with five non-central points satisfy them and not those of \Sref{92}, among them the sixteen oscillating ones.)
 
-\emph{Five non-central points.} The hypothesis holds for $20$ classes with five non-central points that are not settled as absent by the theorems before \Sref{91}, and for $32$ that are absent by a kernel or by a smaller absent image. Fourteen of the twenty are chains with a hosted point, absent at all sizes by \Sref{91}. The other six are 16096495, 16103279, 16113007, 20315515, 20446587 and 20446843 (absent arrows 15 24 25 34 35 43 45 55; 15 23 32 35 43 45 55; 15 23 25 34 43 45 55; 13 23 25 43 45 53 54; 13 23 25 45 53 54; 13 23 24 45 53 54). They first had the status ALMOST\_ABSENT; by \Sref{93} and \Sref{94} (\cref{ch:no-limiting-probability}) they oscillate, with upper limit exactly $1-e^{-0.0899}=0.0860$ (\Sref{159} to \Sref{161}). So among the classes with five non-central points none keeps the label almost absent.
+\emph{Five non-central points.} The hypothesis holds for $20$ classes with five non-central points that are not settled as absent by the theorems before \Sref{91}, and for $32$ that are absent by a kernel or by a smaller absent image. Fourteen of the twenty are chains with a hosted point, absent at all sizes by \Sref{91}. The other six are 16096495, 16103279, 16113007, 20315515, 20446587 and 20446843 (absent arrows 15 24 25 34 35 43 45 55; 15 23 32 35 43 45 55; 15 23 25 34 43 45 55; 13 23 25 43 45 53 54; 13 23 25 45 53 54; 13 23 24 45 53 54). They first had the status ALMOST\_ABSENT; by \Sref{93} and \Sref{94} (\cref{ch:no-limiting-probability}) they oscillate, with upper limit exactly $1-e^{-0.0899}\approx0.0860$ (\Sref{159} to \Sref{161}). So among the classes with five non-central points none keeps the label almost absent.
 
 \emph{Three behaviours at the exceptional sizes.} Among frames that satisfy the theorem, the expected number of configurations of the failing set at the best sizes behaves in three ways. For the frames of \Sref{71} it grows like $0.18\sqrt L$, and they oscillate with upper limit $1$. For the chains of \Sref{91} it falls like $L^{-3/2}$, and they are absent. For class 16103279 (two clusters with no arrows between them, a forced cluster hanging on one of them, and a hosted point tied to all three) it rises towards a constant of about $0.09$; the frame oscillates with an upper limit strictly between $0$ and $1$. The theorem does not tell these apart; what does is a count of polynomial factors at the position where the powers of $n$ cancel, one factor $K^{-1/2}$ for each cluster whose size is pinned to a lattice point or to a large deviation, against the polynomial gain of a single-point cluster.
 
@@ -1151,7 +1151,7 @@ Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a
 \end{enumerate}
 Then, for a constant $C$ and all large $n$,
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le\frac C{\sqrt{\log n}}.
+\Pr(\G_n\text{ has an }\F\text{-partition})\le\frac C{\sqrt{\log n}}.
 \]
 In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
@@ -1252,7 +1252,7 @@ This is the claim.
 
 \subsection{Two leaves in one region}
 
-Like \Cref{st:91}, the next theorem treats a frame for which the criterion fails for exactly one set $S_0$, at a tie. Here $S_0$ has five points: a chain of three clusters and two \emph{leaves} that must both fit into the set of points that receive no arrow from the last cluster of the chain.
+Like \Sref{91}, the next theorem treats a frame for which the criterion fails for exactly one set $S_0$, at a tie. Here $S_0$ has five points: a chain of three clusters and two \emph{leaves} that must both fit into the set of points that receive no arrow from the last cluster of the chain.
 
 \begin{theorem}\stno{106}\label{thm:two-leaves-tie}
 Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a set $S_0=\{s,c,b,l_1,l_2\}$ of five points such that
@@ -1263,7 +1263,7 @@ Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a
 \end{enumerate}
 Then, for a constant $C$ and all large $n$,
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le\frac C{(\log n)^2}.
+\Pr(\G_n\text{ has an }\F\text{-partition})\le\frac C{(\log n)^2}.
 \]
 In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
@@ -1329,7 +1329,7 @@ because $2+2\ln x-x=2\ln2-2\varphi(\frac x2)$, $1+\ln w-w=-\varphi(w)$ and $2+2\
 \end{equation}
 The exponent is $0$ only for $x=2$, $w=1$, $y=1$; this is the tie. The sum over $a,\ell,i\ge-A$ of $e^{-K(\cdots)}x^{a+\ell}w^i/y$ is bounded by a constant:
 \begin{itemize}
-\item \emph{Lower bounds on the lattice} ($\mu\in[1,2.1]$): $2\varphi(x/2)\ge|a|/2$ for $|a|\ge3$ (Step 3 of the proof of \Cref{st:91}); $\varphi(w)\ge|\ell|/5$ for $\ell\le-1$ or $\ell\ge3$; $\varphi(y)\ge|i|/5$ for $i\le-1$ or $i\ge3$. (For an index $j\le-1$ the argument is at least $2^{|j|}$ and $\varphi(2^{|j|})=2^{|j|}-1-|j|\ln2\ge|j|/5$, with $\varphi(2)=0.307$; for index $3$ the argument is at most $2.1/8$ and $\varphi(2.1/8)=0.600$; for an index $j\ge4$, $\varphi(z)\ge\ln(1/z)-1\ge j\ln2-\ln2.1-1\ge j/5$.)
+\item \emph{Lower bounds on the lattice} ($\mu\in[1,2.1]$): $2\varphi(x/2)\ge|a|/2$ for $|a|\ge3$ (Step 3 of the proof of \Sref{91}); $\varphi(w)\ge|\ell|/5$ for $\ell\le-1$ or $\ell\ge3$; $\varphi(y)\ge|i|/5$ for $i\le-1$ or $i\ge3$. (For an index $j\le-1$ the argument is at least $2^{|j|}$ and $\varphi(2^{|j|})=2^{|j|}-1-|j|\ln2\ge|j|/5$, with $\varphi(2)=0.307$; for index $3$ the argument is at most $2.1/8$ and $\varphi(2.1/8)=0.600$; for an index $j\ge4$, $\varphi(z)\ge\ln(1/z)-1\ge j\ln2-\ln2.1-1\ge j/5$.)
 \item \emph{Prefactors.} Each of $x^a$, $x^\ell$, $w^i$ has the form $\beta^j$ with $\beta=\mu2^{-k}$ for two indices $j,k\ge-A$. It exceeds $1$ only if $\beta>1$ and $j>0$, which needs $k\le1$, so $\beta\le2^{A+2}$ and $\beta^j\le2^{(A+2)j}$; or if $\beta<1$ and $j<0$, so $|j|\le A$ and $\beta^j\le2^{A|k|}$. In both cases $\beta^j\le2^{(A+2)(|j|+|k|)}$, and $1/y\le2^{|i|+1}$. So the prefactor of a term is at most $e^{O(\log L)(|a|+|\ell|+|i|+1)}$.
 \item Call an index \emph{out of range} if $a\notin\{-2,\dots,2\}$, $\ell\notin\{0,1,2\}$, $i\notin\{0,1,2\}$ respectively. If at least one index is out of range, the exponent is at least $K\sigma/5$, where $\sigma\ge1$ is the sum of the absolute values of the out-of-range indices, while the prefactor is at most $e^{O(\log L)(\sigma+5)}$ because the in-range indices are bounded. As $K/5\gg\log L$, these terms add up to $o(1)$. The $45$ terms with all indices in range have exponent at most $0$ and bounded prefactors.
 \end{itemize}
@@ -1351,7 +1351,7 @@ So $T\le C_0K^{-2}$, which is the claim.
 
 \subsection{A mutual pair, a node and two leaves}
 
-The next theorem is \Cref{st:106} with the head of the chain changed. There the head is a point $s$ without a loop and a point $c$ hanging on it; here it is a \emph{mutual pair} $r,q$, with no arrows between them in either direction.
+The next theorem is \Sref{106} with the head of the chain changed. There the head is a point $s$ without a loop and a point $c$ hanging on it; here it is a \emph{mutual pair} $r,q$, with no arrows between them in either direction.
 
 \begin{theorem}\stno{145}\label{thm:pair-two-leaves-tie}
 Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a set $S_0=\{r,q,b,l_1,l_2\}$ of five points such that
@@ -1362,7 +1362,7 @@ Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a
 \end{enumerate}
 Then, for a constant $C$ and all large $n$,
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le\frac C{(\log n)^2}.
+\Pr(\G_n\text{ has an }\F\text{-partition})\le\frac C{(\log n)^2}.
 \]
 In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
@@ -1375,12 +1375,12 @@ The class 18841591, with five non-central points (absent arrows 14 41 52 53 54),
 Take $r=y_1$, $q=y_4$, $b=y_5$, $l_1=y_2$, $l_2=y_3$: there is no arrow between $y_1$ and $y_4$ (14, 41), $y_5\not\to y_4$ (54), and $y_5\not\to y_2$, $y_5\not\to y_3$ (52, 53). The classifier checks hypotheses (1) to (3): the only set not covered by \Sref{88} and \Sref{90} is $S_0=\{y_1,\dots,y_5\}$; it is not excluded (the only large point is the central one, which has arrows to and from every point), and all five of its points are forced (the only pattern of a large point is $S_0$ itself). In fact every set $S\ne S_0$ is excluded, so for those sets only \Sref{88} is used.
 \end{proof}
 
-In the notation of \cref{lem:set-equations} the clusters are $R=P_1$, $Q=P_4$, $T=P_5$, $V_1=P_2$, $V_2=P_3$, with $Z(R)=Q$, $Z(Q)=R\cup T$, $Z(T)=\emptyset$ and $Z(V_1)=Z(V_2)=T$: the class is frame 40699 (absent arrows 13 31 42 43; type B of \Sref{79}) with the point $v$ doubled, and $T$ small.
+In the notation of \cref{lem:set-equations} the clusters are $R=P_1$, $Q=P_4$, $T=P_5$, $V_1=P_2$, $V_2=P_3$, with $Z(R)=Q$, $Z(Q)=R\cup T$, $Z(T)=\emptyset$ and $Z(V_1)=Z(V_2)=T$: the class is frame $40699$ (absent arrows 13 31 42 43; type B of \Sref{79}) with the point $v$ doubled, and $T$ small.
 
 \begin{proof}[Proof of \cref{thm:pair-two-leaves-tie}]
-This is the proof of \Cref{st:106} with $(P_s,P_c,P_b)$ replaced by $(P_r,P_q,P_b)$; we give what changes. Write $r'=|P_r|$, $q'=|P_q|$, $b'=|P_b|$. As there, the sets $S\ne S_0$ contribute at most $L^Cn^{-\varepsilon}$, the bad configurations at most $n^{-Mb_j}$, and every point outside the five small clusters lies in a large cluster whose point has arrows to all points of $S_0$.
+This is the proof of \Sref{106} with $(P_s,P_c,P_b)$ replaced by $(P_r,P_q,P_b)$; we give what changes. Write $r'=|P_r|$, $q'=|P_q|$, $b'=|P_b|$. As there, the sets $S\ne S_0$ contribute at most $L^Cn^{-\varepsilon}$, the bad configurations at most $n^{-Mb_j}$, and every point outside the five small clusters lies in a large cluster whose point has arrows to all points of $S_0$.
 
-\emph{Reduction.} If a partition has the small clusters $P_r,P_q,P_b,P_{l_1},P_{l_2}$, let $R$ be the set of points outside $P_r\cup P_q\cup P_b$ that receive no arrow from $P_b$. Then (n2$'$) and (n3) hold as in \Cref{st:106}, with $(P_r,P_q,P_b)$ in place of $(P_s,P_c,P_b)$ (the leaves lie in $R$ because $b\not\to l_1,l_2$), and (n1) becomes: no arrow from $P_r$ to $P_q$, none from $P_q$ to $P_r$, and none between $P_q$ and $P_b$ in the absent direction (if both arrows between $q$ and $b$ are absent, we use one of them). We condition on the arrows out of $P_b$ to points outside $P_r\cup P_q\cup P_b$, which determine $R$. An arrow of (n1) from $P_b$ to $P_q$, used when $b\not\to q$, ends inside $P_q$, so it is not used to define $R$; the three events are therefore independent given $R$, and independent of the conditioning. Now $\Pr(\text{n1})=2^{-2r'q'-q'b'}$, and
+\emph{Reduction.} If a partition has the small clusters $P_r,P_q,P_b,P_{l_1},P_{l_2}$, let $R$ be the set of points outside $P_r\cup P_q\cup P_b$ that receive no arrow from $P_b$. Then (n2$'$) and (n3) hold as in \Sref{106}, with $(P_r,P_q,P_b)$ in place of $(P_s,P_c,P_b)$ (the leaves lie in $R$ because $b\not\to l_1,l_2$), and (n1) becomes: no arrow from $P_r$ to $P_q$, none from $P_q$ to $P_r$, and none between $P_q$ and $P_b$ in the absent direction (if both arrows between $q$ and $b$ are absent, we use one of them). We condition on the arrows out of $P_b$ to points outside $P_r\cup P_q\cup P_b$, which determine $R$. An arrow of (n1) from $P_b$ to $P_q$, used when $b\not\to q$, ends inside $P_q$, so it is not used to define $R$; the three events are therefore independent given $R$, and independent of the conditioning. Now $\Pr(\text{n1})=2^{-2r'q'-q'b'}$, and
 \[
 n^{r'}2^{-r'q'}=u_{q'}^{r'},\qquad n^{q'}2^{-r'q'}=u_{r'}^{q'},\qquad n^{b'}2^{-q'b'}=u_{q'}^{b'}.
 \]
@@ -1388,7 +1388,7 @@ So the contribution of the good configurations is at most $2T(1+o(1))$, with
 \[
 T=\sum_{r',q',b'\ge K_1}g(u_{q'},r')\,g(u_{r'},q')\,e^{-u_{r'}-u_{q'}}\,g(u_{q'},b')\,e^{-u_{b'}}\,m(b'),
 \]
-where $m(b')$ is exactly the quantity of \Cref{st:106}. Its bounds \eqref{eq:106-a} and \eqref{eq:106-b} apply without change, since they use only that $R$ is binomial with mean at most $u_{b'}$ and the definition of $N_2$. So $T\le T_{\mathrm a}+T_{\mathrm b}+T_{\mathrm c}$ as there, and it remains to show $T\le C_0K^{-2}$.
+where $m(b')$ is exactly the quantity of \Sref{106}. Its bounds \eqref{eq:106-a} and \eqref{eq:106-b} apply without change, since they use only that $R$ is binomial with mean at most $u_{b'}$ and the definition of $N_2$. So $T\le T_{\mathrm a}+T_{\mathrm b}+T_{\mathrm c}$ as there, and it remains to show $T\le C_0K^{-2}$.
 
 \emph{The head.} Write $r'=K+a$, $q'=K+\ell$, $b'=K+i$ with $a,\ell,i\ge-A$, and $x=u_{r'}/K=\mu2^{-a}$, $w=u_{q'}/K=\mu2^{-\ell}$, $y=u_{b'}/K=\mu2^{-i}$. By \eqref{eq:tie-shift} and Stirling's bound,
 \[
@@ -1398,28 +1398,28 @@ The factor of the head and of $b$ in a term of $T$ is therefore at most $(2\pi K
 \begin{equation}\label{eq:145-H}
 H=(1+\ln w)+(1+\ln x)+(1+\ln w)-x-w-y=-\varphi(x)+\Bigl(2\ln2-2\varphi\bigl(\tfrac w2\bigr)\Bigr)-y,
 \end{equation}
-using $1+\ln x-x=-\varphi(x)$ and $2+2\ln w-w=2\ln2-2\varphi(\frac w2)$. In \Cref{st:106} the same factor is $(2\pi K)^{-3/2}x^{a+\ell}w^ie^{KH'}$ with $H'=(2\ln2-2\varphi(\frac x2))-\varphi(w)-y$. The two have the same form: $2\ln2-y$ minus two non-negative terms that vanish together at one point of the lattice ($x=1$, $w=2$ here; $x=2$, $w=1$ there). The estimates of \Cref{st:106} for the head use only $H'\le2\ln2-y$, the location of its zero and the size of the prefactors; we check these for $H$.
+using $1+\ln x-x=-\varphi(x)$ and $2+2\ln w-w=2\ln2-2\varphi(\frac w2)$. In \Sref{106} the same factor is $(2\pi K)^{-3/2}x^{a+\ell}w^ie^{KH'}$ with $H'=(2\ln2-2\varphi(\frac x2))-\varphi(w)-y$. The two have the same form: $2\ln2-y$ minus two non-negative terms that vanish together at one point of the lattice ($x=1$, $w=2$ here; $x=2$, $w=1$ there). The estimates of \Sref{106} for the head use only $H'\le2\ln2-y$, the location of its zero and the size of the prefactors; we check these for $H$.
 
 \emph{$T_{\mathrm b}$.} With \eqref{eq:106-b}, a term of $T_{\mathrm b}$ is at most
 \[
 \frac C{K^2}\cdot\frac1y\cdot e^{-K(\varphi(x)+2\varphi(w/2)+2\varphi(y))}\,w^{a+i}x^\ell,
 \]
-because $H+(2+2\ln\frac y2-y)=-\varphi(x)-2\varphi(\frac w2)-2\varphi(y)$. The exponent is $0$ only for $x=1$, $w=2$, $y=1$, that is $\mu=1$ with $(a,\ell,i)=(0,-1,0)$ or $\mu=2$ with $(a,\ell,i)=(1,0,1)$; this is the tie. On the lattice, $\varphi(\mu2^{-a})\ge|a|/5$ for $a\le-1$ or $a\ge3$; $\varphi(\mu2^{-i})\ge|i|/5$ for $i\le-1$ or $i\ge3$; and $2\varphi(\mu2^{-\ell-1})\ge2|\ell+1|/5$ for $\ell\le-2$ or $\ell\ge2$; these are the bounds of \Cref{st:106} with $\ell+1$ in place of $\ell$. The prefactors $w^a$, $w^i$, $x^\ell$ and $1/y$ are bounded as there, by $2^{3(A+2)(|a|+|\ell|+|i|)+|i|+1}=e^{O(\log L)(|a|+|\ell|+|i|+1)}$. Call an index out of range if $a\notin\{0,1,2\}$, $\ell\notin\{-1,0,1\}$, $i\notin\{0,1,2\}$ respectively. If one is out of range, the exponent is at least $K\sigma/5$, with $\sigma\ge1$ the sum of the absolute values of the out-of-range indices (with $|\ell+1|$ for $\ell$), and the prefactor is at most $e^{O(\log L)(\sigma+6)}$; these terms add up to $o(1)$. The $27$ terms with all indices in range have exponent at most $0$ and bounded prefactors. Hence $T_{\mathrm b}\le C_0K^{-2}/3$.
+because $H+(2+2\ln\frac y2-y)=-\varphi(x)-2\varphi(\frac w2)-2\varphi(y)$. The exponent is $0$ only for $x=1$, $w=2$, $y=1$, that is $\mu=1$ with $(a,\ell,i)=(0,-1,0)$ or $\mu=2$ with $(a,\ell,i)=(1,0,1)$; this is the tie. On the lattice, $\varphi(\mu2^{-a})\ge|a|/5$ for $a\le-1$ or $a\ge3$; $\varphi(\mu2^{-i})\ge|i|/5$ for $i\le-1$ or $i\ge3$; and $2\varphi(\mu2^{-\ell-1})\ge2|\ell+1|/5$ for $\ell\le-2$ or $\ell\ge2$; these are the bounds of \Sref{106} with $\ell+1$ in place of $\ell$. The prefactors $w^a$, $w^i$, $x^\ell$ and $1/y$ are bounded as there, by $2^{3(A+2)(|a|+|\ell|+|i|)+|i|+1}=e^{O(\log L)(|a|+|\ell|+|i|+1)}$. Call an index out of range if $a\notin\{0,1,2\}$, $\ell\notin\{-1,0,1\}$, $i\notin\{0,1,2\}$ respectively. If one is out of range, the exponent is at least $K\sigma/5$, with $\sigma\ge1$ the sum of the absolute values of the out-of-range indices (with $|\ell+1|$ for $\ell$), and the prefactor is at most $e^{O(\log L)(\sigma+6)}$; these terms add up to $o(1)$. The $27$ terms with all indices in range have exponent at most $0$ and bounded prefactors. Hence $T_{\mathrm b}\le C_0K^{-2}/3$.
 
 \emph{$T_{\mathrm c}$} ($u_{b'}>1.9K$). A term is at most the prefactor times $e^{KH}$, and $H\le2\ln2-y<2\ln2-1.9<-0.51$, with the decay in $i$ from $-Ky$. So $T_{\mathrm c}\le e^{-0.5K}$.
 
 \emph{$T_{\mathrm a}$} (small regions). By \eqref{eq:106-a}, a term is at most the prefactor times $L^{O(1)}$ times $e^{K(H-4+2(1+\ln y))}$, and $H-2+2\ln y\le2\ln2-y+2\ln y-2\le4\ln2-4<-1.2$ (maximum at $y=2$). So $T_{\mathrm a}\le e^{-K}$.
 
-So $T\le C_0K^{-2}$, and the theorem follows as \Cref{st:106}.
+So $T\le C_0K^{-2}$, and the theorem follows as \Sref{106}.
 \end{proof}
 \evidence{Two AI referee checks (S145). The first verified the reduction to $S_0$ set by set with its own implementation, every exponent and the lattice and prefactor bounds, and recomputed the capped sum for class 18841591 exactly; the second found the rate $K^{-2}$ sharp: at the worst positions of $n$ the capped sum satisfies $T\cdot K^2\to0.0089$.}
 
 \begin{remark}\label{rem:pair-two-leaves-tie}
-\emph{Why it is a tie.} The mutual pair $R,Q$ with $|R|\approx K$ and $|Q|\approx K-1$ (so $u_{|R|}\approx K$ and $u_{|Q|}\approx2K$) costs nothing at the exponential scale. The region $Z(Q)\setminus R$, of mean $u_{|Q|}\approx2K$, must be exactly the cluster $T$; the cheapest is $|T|\approx K$, a lower deviation. Then $T$ must leave room for two leaves of about $K$ points each in the set of points that receive no arrow from it, which has mean about $K$: that set must be twice its mean. The exponents add up to exactly $0$ at one position of $n$ per period ($\mu=1$), and what is left are the four factors $K^{-1/2}$ of the prescribed sizes $r',q',b'$ and $|R|\approx2K$. The direction of the absent arrow between $q$ and $b$ does not matter, as in \Cref{st:106}. The uncapped expected number of partitions grows roughly like $n^4$, for the same reason as there.
+\emph{Why it is a tie.} The mutual pair $R,Q$ with $|R|\approx K$ and $|Q|\approx K-1$ (so $u_{|R|}\approx K$ and $u_{|Q|}\approx2K$) costs nothing at the exponential scale. The region $Z(Q)\setminus R$, of mean $u_{|Q|}\approx2K$, must be exactly the cluster $T$; the cheapest is $|T|\approx K$, a lower deviation. Then $T$ must leave room for two leaves of about $K$ points each in the set of points that receive no arrow from it, which has mean about $K$: that set must be twice its mean. The exponents add up to exactly $0$ at one position of $n$ per period ($\mu=1$), and what is left are the four factors $K^{-1/2}$ of the prescribed sizes $r',q',b'$ and $|R|\approx2K$. The direction of the absent arrow between $q$ and $b$ does not matter, as in \Sref{106}. The uncapped expected number of partitions grows roughly like $n^4$, for the same reason as there.
 
-\emph{A sibling the method does not reach.} Class 20904703 (absent arrows 24 31 42 53 54) is frame 40699 with a point missed by $v$. Its leaf $V$, inside the set of points that receive no arrow from $T$, must in turn leave room for a leaf $X$ of its own, so $V$ is a free subset of that region and not just a size condition on it, and the capped first moment over $(R,Q,T)$ and $V$ grows. That class is present (\Sref{155}).
+\emph{A sibling the method does not reach.} Class $20904703$ (absent arrows 24 31 42 53 54) is frame $40699$ with a point missed by $v$. Its leaf $V$, inside the set of points that receive no arrow from $T$, must in turn leave room for a leaf $X$ of its own, so $V$ is a free subset of that region and not just a size condition on it, and the capped first moment over $(R,Q,T)$ and $V$ grows. That class is present (\Sref{155}).
 
-\emph{An axiom frame.} Class 18841591 has neither a kernel nor a smaller absent p-morphic image, so it is an axiom frame (\cref{cor:axiom-frames}). Among the classes with at most five non-central points the hypotheses of \Cref{st:145} hold only for it and for classes that are already absent by a kernel, by transfer or by the sparse-frame theorem; they hold for no present or oscillating class.
+\emph{An axiom frame.} Class 18841591 has neither a kernel nor a smaller absent p-morphic image, so it is an axiom frame (\cref{cor:axiom-frames}). Among the classes with at most five non-central points the hypotheses of \Sref{145} hold only for it and for classes that are already absent by a kernel, by transfer or by the sparse-frame theorem; they hold for no present or oscillating class.
 \end{remark}
 
 \subsection{A seed pinned to forced cycles}
@@ -1437,7 +1437,7 @@ Let $p=\frac12$ and let $\F$ be a frame with a central point. Suppose there is a
 \end{enumerate}
 Then, for a constant $C$ and all large $n$,
 \[
-\Pr(\G\text{ has an }\F\text{-partition})\le\frac C{(\log n)^{3/2}}.
+\Pr(\G_n\text{ has an }\F\text{-partition})\le\frac C{(\log n)^{3/2}}.
 \]
 In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
@@ -1498,7 +1498,7 @@ The four classes with five non-central points 8189935, 8255215, 8257011 and 8371
 \end{corollary}
 
 \begin{proof}
-The classifier checks the hypotheses of \Cref{st:111} for them. For example, class 8189935 has the absent arrows 15 32 42 43 54 55. The only set that the criterion leaves uncovered is $S_0=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large ($y_1$ has the pattern $\{y_2,y_3,y_4\}$, as $y_1\not\to y_5$). Its forced points are $y_2,y_3,y_4$, a cycle of absent arrows of length three (32, 43, 42); $z=y_5$ has no loop, $y_5\not\to y_4$ (so $t_0=y_4$), and $y_2,y_3,y_4$ all have arrows to $y_5$. The other three classes have the same shape: 8255215 (absent arrows 15 24 32 43 54 55; the cycle $y_2,y_3,y_4$ with 32, 43, 24), 8257011 (absent arrows 13 14 25 43 54 55; $S_0=\{y_1,y_3,y_4,y_5\}$, the cycle $y_1,y_3,y_4$ with 13, 43, 14) and 8371927 (absent arrows 14 21 24 35 54 55; $S_0=\{y_1,y_2,y_4,y_5\}$, the cycle $y_1,y_2,y_4$ with 21, 24, 14).
+The classifier checks the hypotheses of \Sref{111} for them. For example, class 8189935 has the absent arrows 15 32 42 43 54 55. The only set that the criterion leaves uncovered is $S_0=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large ($y_1$ has the pattern $\{y_2,y_3,y_4\}$, as $y_1\not\to y_5$). Its forced points are $y_2,y_3,y_4$, a cycle of absent arrows of length three (32, 43, 42); $z=y_5$ has no loop, $y_5\not\to y_4$ (so $t_0=y_4$), and $y_2,y_3,y_4$ all have arrows to $y_5$. The other three classes have the same shape: 8255215 (absent arrows 15 24 32 43 54 55; the cycle $y_2,y_3,y_4$ with 32, 43, 24), 8257011 (absent arrows 13 14 25 43 54 55; $S_0=\{y_1,y_3,y_4,y_5\}$, the cycle $y_1,y_3,y_4$ with 13, 43, 14) and 8371927 (absent arrows 14 21 24 35 54 55; $S_0=\{y_1,y_2,y_4,y_5\}$, the cycle $y_1,y_2,y_4$ with 21, 24, 14).
 \end{proof}
 
 \begin{remark}\label{rem:seed-forced-cycles}
@@ -1529,7 +1529,7 @@ Then the probability that $\G_n$ has an $\F$-partition tends to $0$ along all $n
 \end{theorem}
 
 \begin{proof}
-We use the proof of \Sref{71} and change only its term with $|P_y|=1$. Write $S=P_s$, $C=P_c$, $Y=P_y$, $k=|S|$, and $\gamma=U_k/L$.
+We use the proof of \Sref{71}, given in \cref{ch:no-limiting-probability}, and change only its term with $|P_y|=1$. Write $S=P_s$, $C=P_c$, $Y=P_y$, $k=|S|$, and $\gamma=U_k/L$.
 
 \emph{What \Sref{71} already gives.} Its proof bounds the probability of a partition by the sum of: an event of probability $e^{-L^2/4}$; the parts with $|Y|=2$ and $|Y|\ge3$, which are $n^{-0.415+o(1)}$ and $n^{-1+o(1)}$; the part with $|Y|=1$ and $U_k\notin[1,L^3]$, which is $o(1)$ (as in \cref{lem:weighted-sums}); and, for each $k$ with $1\le U_k\le L^3$, the expected number $T_k$ of pairs $(S,v)$ with $|S|=k$, $v\notin S$, for which the following event $E_1(S,v)$ holds:
 \begin{quote}
@@ -1584,7 +1584,7 @@ The exceptional sizes of \Sref{71} ($\gamma\approx2$) are not the worst for this
 \emph{Why $y\not\to b$ is needed.} If $y$ has an arrow to $b$, the pool loses only the factor $\frac12$ for the arrow $x\to v$, its expected size is $U_k/2$, and the exponent becomes $\psi_O(\gamma)+\min\bigl(0,1+\ln\frac\gamma2-\frac\gamma2\bigr)$, whose maximum is $0$, at $\gamma=2$: exactly the situation of \Sref{71}. The six-point classes of that kind are oscillating (\Sref{147}, \cref{ch:no-limiting-probability}).
 
 \begin{corollary}\label{cor:cut-off-missed-by-anchor-classes}
-Let $p=\frac12$. The eight six-point classes in the table below are absent, and they are minimal absent frames, so their formulae are irredundant axioms (\cref{cor:axiom-frames}).
+Let $p=\frac12$. The eight six-point classes in the table below are absent, and they are axiom frames, so their formulae are independent axioms (\cref{cor:axiom-frames}).
 \end{corollary}
 
 In each of the eight classes the non-central points are $s,c,y,b$ and a fifth point $a$ that is a host for $y$ (\cref{def:host}). The absent arrows are $a\to y$, $c\to s$, $c\to y$, the loop at $s$, $s\to b$, $y\to s$, $y\to b$, and further ones as listed; the last column gives $(s,c,y,a,b)$ as indices $i$ of $y_i$.
@@ -1609,7 +1609,7 @@ class & absent arrows & further absent arrows & $(s,c,y,a,b)$ \\
 In each class $N_s=\{s,c,y\}$, $N_c=\emptyset$, $c\not\to y$, $s\not\to b$, $y\not\to b$ and $N_b=\{s,y\}$, so \cref{thm:cut-off-missed-by-anchor} applies. Every proper p-morphic image of these frames has at most four non-central points. Each of the eight maps onto one of the oscillating frames $13111$, $14139$, $15159$, $30077$ of \Sref{71}, and all its other proper images are present. So none of the eight has a smaller absent image, and \cref{cor:axiom-frames} applies.
 \end{proof}
 
-Before this theorem the eight classes were known only to be absent at almost all sizes (\Sref{71}). Among all classes with at most six points the rule accepts $16$ classes with four non-central points and $982$ six-point classes; apart from the eight above, all were absent already by earlier rules.
+Before this theorem the eight classes were known only to be absent at almost all sizes (\Sref{71}). Among all classes with at most six points the rule accepts $16$ classes with four non-central points and $982$ with five; apart from the eight above, all were absent already by earlier rules.
 
 \subsection{A seed, the points that miss its class, and a cut-off source}
 
@@ -1731,10 +1731,10 @@ In the second case the bound falls geometrically in $j$, and in the other two th
 \emph{Why the expected number misleads here.} The plain expected number of partitions of these frames grows with $L$ in the range that can be computed. It counts every subset $Q$ of the pool $\Pi$ as a separate candidate cluster; the expected number of $e$-subsets of a pool of Poisson size with mean $\nu<e$ is $\nu^e/e!$, which can be large although a pool of $e$ points is rare. Taking the whole pool, with (B6) to (B8) and the factor $e^{-\nu}$, counts each partition once per $(S,C,Y)$, which is determined by $S$.
 
 \begin{corollary}\label{cor:chain-source-classes}
-Let $p=\frac12$. The six-point classes $3667631$ (absent arrows $15$, $22$, $24$, $32$, $45$, $53$, $54$, $55$; $s,c,y,z=y_2,y_3,y_5,y_4$, with no loop at $y$) and $8246779$ (absent arrows $13$, $25$, $32$, $34$, $43$, $54$, $55$; $s,c,y,z=y_5,y_2,y_3,y_4$, with a loop at $y$) are absent. They have no kernel and no smaller absent image, so they are minimal absent frames.
+Let $p=\frac12$. The six-point classes $3667631$ (absent arrows $15$, $22$, $24$, $32$, $45$, $53$, $54$, $55$; $s,c,y,z=y_2,y_3,y_5,y_4$, with no loop at $y$) and $8246779$ (absent arrows $13$, $25$, $32$, $34$, $43$, $54$, $55$; $s,c,y,z=y_5,y_2,y_3,y_4$, with a loop at $y$) are absent. They have no kernel and no smaller absent image, so they are axiom frames (\cref{cor:axiom-frames}).
 \end{corollary}
 
-In both classes the remaining point $y_1$ is a host for $y$; it plays no role in the proof. Among all classes with at most six points, the rule that tests (A1) to (A4) over all assignments of $s,c,y,z$ accepts no class with three non-central points, two with four (both absent by \cref{thm:sparse}), and $128$ six-point classes: the two of the corollary and $126$ that were absent already by earlier rules. No accepted frame is present, oscillating or almost absent.
+In both classes the remaining point $y_1$ is a host for $y$; it plays no role in the proof. Among all classes with at most six points, the rule that tests (A1) to (A4) over all assignments of $s,c,y,z$ accepts no class with three non-central points, two with four (both absent by \cref{thm:sparse}), and $128$ with five: the two of the corollary and $126$ that were absent already by earlier rules. No accepted frame is present, oscillating or almost absent.
 
 \subsection{A seed and an anchor with no arrows between them}
 
@@ -1845,14 +1845,14 @@ for large $n$.
 \emph{Relation to the criterion.} The criterion (\Sref{88}, \Sref{90}) fails for class $3530231$ because the set of small clusters $\{V,S\}$ is a tie at the quadratic order: the exponent is $-\beta(1-\beta)L^2$ with $\beta=b/L$, zero at both ends. The proof above resolves both ends at the linear order: $\beta\to1$ is Region II ($-0.118L$), and $\beta\to0$ is Region III ($-bL$: a mutual pair $V,Q$ with a tiny seed, each seed point costing a factor $n^{-1}$).
 
 \begin{corollary}\label{cor:missed-anchor-and-seed-class}
-Let $p=\frac12$. The six-point class $3530231$ (absent arrows $14$, $25$, $34$, $43$, $45$, $53$, $54$, $55$) is absent, and it is a minimal absent frame.
+Let $p=\frac12$. The six-point class $3530231$ (absent arrows $14$, $25$, $34$, $43$, $45$, $53$, $54$, $55$) is absent, and it is an axiom frame.
 \end{corollary}
 
 \begin{proof}
-Take $y=y_4$, $s=y_5$, $z=y_3$. Then $y_5$ has no loop; the arrows $y_4\to y_5$, $y_5\to y_4$, $y_3\to y_4$, $y_4\to y_3$ and $y_5\to y_3$ are absent; $y_1\to y_5$, $y_2\to y_4$, $y_3\to y_5$; and $y_1,y_2,y_3\to y_3$. So \cref{thm:missed-anchor-and-seed} applies. The class has a loop at $y_4$, no kernel and no smaller absent image, so by \cref{cor:axiom-frames} it is a minimal absent frame.
+Take $y=y_4$, $s=y_5$, $z=y_3$. Then $y_5$ has no loop; the arrows $y_4\to y_5$, $y_5\to y_4$, $y_3\to y_4$, $y_4\to y_3$ and $y_5\to y_3$ are absent; $y_1\to y_5$, $y_2\to y_4$, $y_3\to y_5$; and $y_1,y_2,y_3\to y_3$. So \cref{thm:missed-anchor-and-seed} applies. The class has a loop at $y_4$, no kernel and no smaller absent image, so by \cref{cor:axiom-frames} it is an axiom frame.
 \end{proof}
 
-The point $y_1$ is a host for $y=y_4$. Among all classes with at most six points the rule accepts $2$ classes with three non-central points, $96$ with four and $9{,}210$ six-point classes; all of them except $3530231$ were absent already by earlier rules, and none is present, oscillating or almost absent.
+The point $y_1$ is a host for $y=y_4$. Among all classes with at most six points the rule accepts $2$ classes with three non-central points, $96$ with four and $9{,}210$ with five; all of them except $3530231$ were absent already by earlier rules, and none is present, oscillating or almost absent.
 
 \section{What the criterion cannot see}\label{sec:criterion-limits}
 

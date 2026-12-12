@@ -10,7 +10,7 @@
 - **Part 1 and Part 2.** This monograph is **Part 1**: what is proved, organised as below. **Part 2**, to be written later, takes up the open questions: the types with $g_1$, the finite frame property beyond depth 3, decidability of absence, seven points, and the questions of chapter 15.
   - To avoid two meanings of "part", the five divisions of Part 1 are called **Sections I to V**. In LaTeX they are `\part` with `\partname` set to "Section".
 - **Appendix A1 has only the six-point theorems that some class needs.** These are theorems without which a present six-point class would have no proof in Part 1, together with the lemmas and earlier theorems their proofs are written against.
-  - A check computed this list. It ran `CentralFrames.classify(6)` and, for each of the 648 present classes, every presence rule of the main chapters, including 184 to 187, 190, 191 and 192. Of the 648, 113 are accepted by no main-chapter rule. Each of those 113 is accepted by exactly one of the theorems listed under A1.
+  - A check computed this list. It ran `CentralFrames.classify(6)` and, for each of the 648 present classes, every presence rule of the main chapters, including 184 to 187, 190, 191 and 192. Of the 648, 113 are accepted by no main-chapter rule. Each of those 113 is accepted by at least one of the theorems listed under A1.
   - The other six-point theorems (103, 105, 116, 117, 119, 124, 134, 135) are left out of Part 1. Every class they settle has a proof in the main chapters. The concordance names that proof.
 
 ## Aim and spine
@@ -50,7 +50,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
     - 196 and 199 (counting the axiom frames).
   - What is open: the finite frame property, the types with $g_1$, seven points, and decidability of absence.
   - What came from the 2002 thesis (the sixteen 3-point frames, $K_4$) and what is new.
-- **Figure.** The map of results (a new drawing: the chain $ML^r \subseteq L \subsetneq ML^{as} \subseteq \Lambda$ with the theorem at each step).
+- **Figure** (planned, not drawn yet). The map of results (a new drawing: the chain $ML^r \subseteq L \subsetneq ML^{as} \subseteq \Lambda$ with the theorem at each step).
 
 ### Chapter 2. Frames, partitions and random frames
 
@@ -251,7 +251,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
   3. The table of 65,761 normal forms: 11,076 never realised, 34,926 not absent, 19,759 unclassified (17,911 open, 1,846 critical, 2 without a D). How it is reproduced (`depth3_table.py`).
   4. The types with $g_1$: patterns A, B, C, with C done by 236. A plan for A and B.
 - **Homes:** 222 (h), 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 238.
-- **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table.
+- **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table (planned, not drawn yet).
 
 ## Section V. Outlook
 

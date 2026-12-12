@@ -66,7 +66,7 @@ So Conjecture~4.5 says that $\MLas$ is the least such logic. The \emph{finite fr
 \subsection*{Conjecture 4.8}
 
 \begin{introtheorem}[\Cref{st:171}]\label{intro:48}
-For every $p$, $\MLas$ is not finitely axiomatisable over $\MLr$. More precisely, there are frames $Z_k$, $k\ge1$, each with a central point and $k$ further points, all arrows present except a cycle of absent arrows through the $k$ points. These frames are absent, and every formula of $\MLas$ with $n$ variables and modal depth $d$ is valid on $Z_k$ once $k>d\cdot2^n$.
+For every $p$, $\MLas$ is not finitely axiomatisable over $\MLr$. More precisely, there are frames $Z_k$, $k\ge1$, each with a central point and $k$ further points, all arrows present except a cycle of absent arrows through the $k$ points. These frames are absent, and every formula of $\MLas$ with $r$ variables and modal depth $d$ is valid on $Z_k$ once $k>d\cdot2^r$.
 \end{introtheorem}
 
 The proof is short once two facts are in place. First, $Z_k$ is absent (\Sref{173}). Second, $Z_k$ with one more arrow is present (\Sref{85}). A formula with few variables and small depth cannot single out the point where that arrow is added.
@@ -82,7 +82,7 @@ The formula $\varphi^\ddagger$ says that no point has a certain \emph{3-type}: a
 \begin{introtheorem}[\Cref{st:205,st:225}]\label{intro:depth}
 \begin{enumerate}[label=(\alph*)]
 \item At modal depth at most $2$ the four logics $\MLr$, $L$, $\MLas$, $\Lam$ coincide, for every $p$.
-\item At depth $3$ with one variable, $L=\MLr\oplus\kappa$ for every $p$. The characteristic formulae of all the absent frames contribute nothing there beyond the formula of $K_2$. (Computer-assisted: for each of the $65{,}761$ normal forms of the 3-types a simple frame realising it was found by a program.)
+\item At depth $3$ with one variable, $L=\MLr\oplus\kappa$ for every $p$. The characteristic formulae of all the absent frames contribute nothing there beyond the formula of $K_2$. (Computer-assisted: for each of the $65{,}761$ normal forms of the 3-types except the two kernel types and the two complete types, a simple frame realising it was found by a program.)
 \end{enumerate}
 \end{introtheorem}
 
@@ -93,10 +93,10 @@ So everything that $\MLas$ adds to $\MLr$ begins at depth~$3$. At depth~$3$ with
 At depth $2$, every formula has limiting probability $0$ or $1$ by \cref{intro:depth}(a). At depth $3$ this fails already for one variable:
 
 \begin{introtheorem}[\Cref{st:209,st:213,st:214}]\label{intro:nolimit}
-At $p=\tfrac12$ there is a formula $\varphi_{T_2}$ of depth $3$ in one variable with $P_n(\varphi_{T_2})\to1$ outside a set of sizes $n$ of density $0$, and $P_n(\varphi_{T_2})\to0$ along an infinite set of sizes. A frame with $16$ points that refutes it oscillates: its probability of a partition tends to $1$ along one infinite set of sizes and to $0$ along another.
+At $p=\tfrac12$ there is a formula $\neg\hat T_2$ of depth $3$ in one variable with $P_n(\neg\hat T_2)\to1$ outside a set of sizes $n$ of density $0$, and $P_n(\neg\hat T_2)\to0$ along an infinite set of sizes. A frame with $16$ points that refutes it oscillates: its probability of a partition tends to $1$ along one infinite set of sizes and to $0$ along another.
 \end{introtheorem}
 
-So there is more than one reasonable ``almost sure'' logic. Besides $\MLas$ there is the logic $\MLd$ of the formulae valid with probability tending to $1$ outside a set of sizes of density $0$ (\Sref{96}), and $\varphi_{T_2}\in\MLd\setminus\MLas$ (\Sref{213}). Characteristic formulae alone already show this: four frames with five points have no limiting probability at $p=\tfrac12$ (\Sref{74}).
+So there is more than one reasonable ``almost sure'' logic. Besides $\MLas$ there is the logic $\MLd$ of the formulae valid with probability tending to $1$ outside a set of sizes of density $0$ (\Sref{96}), and $\neg\hat T_2\in\MLd\setminus\MLas$ (\Sref{213}). Characteristic formulae alone already show this: four frames with five points have no limiting probability at $p=\tfrac12$ (\Sref{74}).
 
 \subsection*{The finite frame property}
 
@@ -122,7 +122,7 @@ frames & 10 & 104 & 3{,}044 & 291{,}968 & 96{,}928{,}992 \\
 absent & 7 & 92 & 2{,}966 & 291{,}290 & 96{,}919{,}897 \\
 present & 3 & 12 & 74 & 648 & 5{,}374 \\
 no limiting probability & 0 & 0 & 4 & 30 & 54 \\
-absent at almost all sizes only & 0 & 0 & 0 & 0 & 255 \\
+almost absent & 0 & 0 & 0 & 0 & 255 \\
 open & 0 & 0 & 0 & 0 & 3{,}412 \\
 axiom frames (minimal absent) & 2 & 22 & 408 & 31{,}403 & about $1.137\cdot10^7$ \\
 \bottomrule

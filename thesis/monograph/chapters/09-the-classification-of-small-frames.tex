@@ -6,7 +6,7 @@
 
 \chapter{The classification of small frames}\label{ch:the-classification-of-small-frames}
 
-This chapter puts the theorems of \cref{ch:absence-by-structure,ch:the-first-moment-criterion,ch:presence-by-a-second-moment,ch:presence-by-construction,ch:no-limiting-probability} to work on all frames with a central point and up to six non-central points. Everything here is for $p=\frac12$, except where a range of $p$ is given (\cref{sec:census-p}). Frames are counted up to relabelling of the non-central points, as \emph{classes}.
+This chapter puts the theorems of \cref{ch:absence-by-structure,ch:the-first-moment-criterion,ch:presence-by-a-second-moment,ch:presence-by-construction,ch:no-limiting-probability} to work on all frames with a central point and up to six non-central points. Everything here is for $p=\frac12$, except where a range of $p$ is given (\cref{sec:census-p}). Frames are counted up to relabelling of the non-central points, as \emph{classes}. A class is also named by its number of points with the central point included: a \emph{six-point} class has five non-central points, a \emph{seven-point} class six.
 
 The classification is done by a program, the \emph{classifier}. For each class it applies the theorems as a chain of rules and records the first rule that settles the class. Each rule checks the hypotheses of one theorem, or of a few related ones, for the given frame. So the classification is only as good as the theorems and the program together. \Cref{sec:classifier} describes the program and how it was tested; \cref{app:computations-and-software} has the details.
 
@@ -22,7 +22,7 @@ classes & 10 & 104 & 3{,}044 & 291{,}968 & 96{,}928{,}992 \\
 absent & 7 & 92 & 2{,}966 & 291{,}290 & 96{,}919{,}897 \\
 present & 3 & 12 & 74 & 648 & 5{,}374 \\
 oscillating & 0 & 0 & 4 & 30 & 54 \\
-absent at almost all sizes only & 0 & 0 & 0 & 0 & 255 \\
+almost absent & 0 & 0 & 0 & 0 & 255 \\
 open & 0 & 0 & 0 & 0 & 3{,}412 \\
 \midrule
 axiom frames (minimal absent) & 2 & 22 & 408 & 31{,}403 & about $1.137\cdot10^{7}$ \\
@@ -85,7 +85,7 @@ With four non-central points (\cref{fig:five-point-frames}) the classification b
 
 All $96{,}928{,}992$ classes with six non-central points were classified, by two AI sessions with different enumerators. Their class counts agree with Burnside's lemma for every number of missing arrows, and their lists of unsettled classes agree exactly. Classes with complete points are treated by the rules of \cref{sec:complete-points} and \Sref{166}.
 
-$3{,}721$ classes are neither absent nor present: $3{,}412$ open, $255$ absent at almost all sizes only, and $54$ oscillating. All have $5$ to $14$ missing arrows. We call the seven-point classification \emph{closed but not complete}: no further seven-point theorems are planned, and the unsettled classes are listed by shape in the repository for anyone who wants to continue. Most of the open classes sit at the boundary of the anchor construction: they have one or two \emph{hosted} points over a frame of anchor type, and at six points the corresponding classes needed a theorem for every one or few classes. Of the $255$ classes absent at almost all sizes only, one has this label by \Sref{209} (it realises the 3-type $T_2$ of \cref{ch:types-of-depth-three}); the others satisfy the hypotheses of \Sref{71} or \Sref{92}, and by analogy with \Sref{146} and \Sref{147} some of them look oscillating and some absent, which is not proved.
+$3{,}721$ classes are neither absent nor present: $3{,}412$ open, $255$ almost absent (absent at almost all sizes, \cref{def:categories}), and $54$ oscillating. All have $5$ to $14$ missing arrows. We call the seven-point classification \emph{closed but not complete}: no further seven-point theorems are planned, and the unsettled classes are listed by shape in the repository for anyone who wants to continue. Most of the open classes sit at the boundary of the anchor construction: they have one or two \emph{hosted} points over a frame of anchor type, and at six points the corresponding classes needed a theorem for every one or few classes. Of the $255$ classes absent at almost all sizes only, one has this label by \Sref{209} (it realises the 3-type $T_2$ of \cref{ch:types-of-depth-three}); the others satisfy the hypotheses of \Sref{71} or \Sref{92}, and by analogy with \Sref{146} and \Sref{147} some of them look oscillating and some absent, which is not proved.
 
 \section{The classifier}\label{sec:classifier}
 

@@ -34,7 +34,7 @@ Throughout this chapter $\G_n$ is the random frame of \cref{sec:random-frames}, 
 \end{equation}
 the products running over ordered pairs $(c,t)$ of points of $\F$, equal or not. The first product says that every point of $P_c$ sees $P_t$, the second that no point of $P_c$ does. Every factor is at most $1$, so any subset of the factors gives an upper bound, and the expected number of $\F$-partitions is the sum of $\Phi$ over all choices of the clusters. By the first moment, $\Pr(\G_n\onto\F)$ is at most that sum.
 
-Recall from \cref{sec:frames} that a \emph{kernel} of a frame is a non-empty set $A$ with no arrows inside it, loops included, such that every point outside $A$ sees $A$. By \eqref{eq:kernel-K2} a frame with a central point maps onto $K_2$ if and only if it has a kernel. The kernel theorem below is due to Le Bars \cite{LB02}, as Goranko \cite{Gor20} reports; the proof here was found independently and gives an explicit rate for every $p$. The loops make the difference: in random digraphs without loops, kernels almost surely exist (Fernandez de la Vega \cite{FdlV90}). There an independent set of $k$ points needs $k(k-1)$ absent arrows; here it needs $k^2$, and the extra factor $q^k$ is of order $(\log n)/n$ at the relevant $k$.
+Recall from \cref{sec:frames} that a \emph{kernel} of a frame is a non-empty set $C$ with no arrows inside it, loops included, such that every point outside $C$ sees $C$. By \eqref{eq:kernel-K2} a frame with a central point maps onto $K_2$ if and only if it has a kernel. The kernel theorem below is due to Le Bars \cite{LB02}, as Goranko \cite{Gor20} reports; the proof here was found independently and gives an explicit rate for every $p$. The loops make the difference: in random digraphs without loops, kernels almost surely exist (Fernandez de la Vega \cite{FdlV90}). There an independent set of $k$ points needs $k(k-1)$ absent arrows; here it needs $k^2$, and the extra factor $q^k$ is of order $(\log n)/n$ at the relevant $k$.
 
 We write $\pi(k;u)=u^ke^{-u}/k!$ for the Poisson probabilities, $u_k=nq^k$, and $\varphi(r)=r-1-\ln r$. The function $\varphi$ is non-negative, decreasing on $(0,1]$, increasing on $[1,\infty)$, and zero only at $r=1$. For $k\ge1$ and $r>0$, Stirling's bound $k!\ge\sqrt{2\pi k}\,(k/e)^k$ gives
 \begin{equation}\label{eq:poisson-stirling}
@@ -100,11 +100,11 @@ Let $\F$ be a finite frame with a kernel. Then $\Pr(\G_n\onto\F)\le\E Z_n\to0$. 
 \end{theorem}
 
 \begin{proof}
-Let $Y$ be a kernel of $\F$, let $\G$ be any frame with an onto p-morphism $f:\G\onto\F$, and put $A=f^{-1}(Y)$. We show that $A$ is a kernel of $\G$.
+Let $Y$ be a kernel of $\F$, let $\G$ be any frame with an onto p-morphism $f:\G\onto\F$, and put $C=f^{-1}(Y)$. We show that $C$ is a kernel of $\G$.
 \begin{itemize}
-\item $A$ is non-empty, because $f$ is onto and $Y$ is non-empty.
-\item $A$ is independent. If $s,t\in A$ and $s\to t$, then $f(s)\to f(t)$ by (forth), with both in $Y$. This contradicts the independence of $Y$.
-\item Every point outside $A$ sees $A$. Let $s\notin A$. Then $f(s)\notin Y$, so $f(s)\to y$ for some $y\in Y$. By (back) there is $t$ with $s\to t$ and $f(t)=y$, so $t\in A$.
+\item $C$ is non-empty, because $f$ is onto and $Y$ is non-empty.
+\item $C$ is independent. If $s,t\in C$ and $s\to t$, then $f(s)\to f(t)$ by (forth), with both in $Y$. This contradicts the independence of $Y$.
+\item Every point outside $C$ sees $C$. Let $s\notin C$. Then $f(s)\notin Y$, so $f(s)\to y$ for some $y\in Y$. By (back) there is $t$ with $s\to t$ and $f(t)=y$, so $t\in C$.
 \end{itemize}
 Hence every frame with an $\F$-partition has a kernel, and $\Pr(\G_n\onto\F)\le\Pr(Z_n\ge1)\le\E Z_n\to0$ by \cref{thm:no-kernels}.
 \end{proof}
@@ -877,15 +877,15 @@ Let $\F$ be a finite frame with a central point and at least one non-central poi
 \begin{proof}
 Let $y_1,\dots,y_k$ be the non-central points, $k\ge1$. Call $y$ a \emph{receiver} if every non-central point other than $y$ has an arrow to $y$. A sink is a receiver with a loop.
 
-\emph{Case A: there is a receiver $y$.} It is not a sink, so $y$ has no loop. Then $\{y\}$ is a kernel: it is independent, and every other point sees it. So $\F$ is absent by \Sref{3}; this also covers $k=1$. In terms of images: sending $y$ to the non-central point of $K_2$ and every other point to the central point is an onto p-morphism (\cref{eq:kernel-K2}), and $\F$ is absent by \cref{lem:transfer}.
+\emph{Case A: there is a receiver $y$.} It is not a sink, so $y$ has no loop. Then $\{y\}$ is a kernel: it is independent, and every other point sees it. So $\F$ is absent by \Sref{3}; this also covers $k=1$. In terms of images: sending $y$ to the non-central point of $K_2$ and every other point to the central point is an onto p-morphism \eqref{eq:kernel-K2}, and $\F$ is absent by \cref{lem:transfer}.
 
 \emph{Case B: there is no receiver.} Then $k\ge2$, and every $y_i$ has an absent arrow $z\to y_i$ from some non-central point $z\ne y_i$. These are $k$ different absent arrows, since their heads differ.
 \begin{itemize}
-\item \emph{$\F$ has no host.} A host (\Sref{17}) receives arrows from all non-central points, so it would be a receiver.
-\item \emph{If at least $k+1$ arrows among the non-central points are absent} (loops included), the sparse-frame theorem \Sref{17} applies: (S1) holds, and (S2) is the previous point.
+\item \emph{$\F$ has no host.} A host (\cref{def:host}) receives arrows from all non-central points, so it would be a receiver.
+\item \emph{If at least $k+1$ arrows among the non-central points are absent} (loops included), the sparse-frame theorem (\Sref{17}) applies: (S1) holds, and (S2) is the previous point.
 \item \emph{Otherwise} exactly $k$ arrows are absent. Then no loop is absent, and every $y_i$ has exactly one absent incoming arrow, from a point $\alpha(y_i)\ne y_i$. Following $\alpha$ from any point must eventually repeat a point, so there is a cycle $z_1,\dots,z_\ell$ with $\ell\ge2$ and $z_i\not\to z_{i+1}$ (indices modulo $\ell$), and every point other than the predecessor of $z_i$ on the cycle has an arrow to $z_i$.
   \begin{itemize}
-  \item If $\ell\ge3$, the critical-cycle theorem \Sref{27} applies to $z_1,\dots,z_\ell$: (C1) no $z_i$ has a host, since there is no host at all; (C2) every other point has an arrow to every $z_i$; (C3) $z_i\not\to z_{i+1}$.
+  \item If $\ell\ge3$, the critical-cycle theorem (\Sref{27}) applies to $z_1,\dots,z_\ell$: (C1) no $z_i$ has a host, since there is no host at all; (C2) every other point has an arrow to every $z_i$; (C3) $z_i\not\to z_{i+1}$.
   \item If $\ell=2$, then $z_1\not\to z_2$ and $z_2\not\to z_1$, both have loops, and every other point has arrows to both. Send $z_1,z_2$ to the two non-central points of $K_9$ (loops, no arrows between them) and every other point to the central point. Forth: an arrow between distinct points among $z_1,z_2$ does not exist, the loops go to loops, and every other arrow ends at the central point or starts there. Back: a point other than $z_1,z_2$ has arrows to $z_1$, to $z_2$ and to the central point; $z_i$ has its loop and an arrow to the central point. So $\F\onto K_9$, which is absent for every $p$ (\Sref{7}), and $\F$ is absent by \cref{lem:transfer}.\qedhere
   \end{itemize}
 \end{itemize}
@@ -972,9 +972,9 @@ Given that a $k$-set $S$ is independent, the size $X=|Z(S)\setminus S|$ is binom
 for all $k$ and all large $n$, with $C_r$ depending only on $r$.
 
 \begin{lemma}\stno{65}\label{lem:weighted-sums}
-Let $\varphi$ be a function on $(0,\infty)$ with $\varphi(\gamma)\le A+B\ln^+\gamma-\theta\gamma$ for constants $A,B\ge0$ and $\theta>0$, and with $\sup_{\gamma>0}(1+\ln\gamma+\varphi(\gamma))>-\infty$. Then for every $r\ge0$
+Let $\psi$ be a function on $(0,\infty)$ with $\psi(\gamma)\le A+B\ln^+\gamma-\theta\gamma$ for constants $A,B\ge0$ and $\theta>0$, and with $\sup_{\gamma>0}(1+\ln\gamma+\psi(\gamma))>-\infty$. Then for every $r\ge0$
 \[
-\sum_{k\ge1}a_k\,(1+U_k)^r\,e^{L\varphi(U_k/L)}\le\exp\Bigl(L\sup_{\gamma>0}\bigl(1+\ln\gamma+\varphi(\gamma)\bigr)+O(\log^2L)\Bigr),
+\sum_{k\ge1}a_k\,(1+U_k)^r\,e^{L\psi(U_k/L)}\le\exp\Bigl(L\sup_{\gamma>0}\bigl(1+\ln\gamma+\psi(\gamma)\bigr)+O(\log^2L)\Bigr),
 \]
 where the constant in $O(\cdot)$ depends on $\varphi$ and $r$. In particular, for $0<\theta\le1$,
 \[
@@ -984,7 +984,7 @@ which for $p=\frac12$ is $n^{\log_2(1/\theta)+o(1)}$.
 \end{lemma}
 
 \begin{proof}
-We split the sum into three ranges, as in steps 1, 2 and 5 of the proof of \Sref{52}(b). For $k>L$ we have $a_k\le U_k^k/k!\le1/k!$, and the other factors are at most $2^re^{AL}$; these terms sum to $O(e^{AL}/\lfloor L\rfloor!)$, which is negligible. For $U_k>L^3$ we have $k<L$ and $a_k\le(eU_k/k)^k\le e^{L\ln U_k}$ for large $n$, and the factor $e^{-\theta U_k}$ contained in $e^{L\varphi(U_k/L)}$ dominates all the others. For $1\le U_k\le L^3$, put $\gamma=U_k/L$. Then $L-3\log_{1/q}L\le k\le L$, and $a_k\le(eU_k/k)^k=\exp\bigl(k(1+\ln\gamma)+k\ln(L/k)\bigr)\le\exp\bigl(L(1+\ln\gamma)+O(\log^2L)\bigr)$, since $|1+\ln\gamma|=O(\log L)$ and $L-k=O(\log L)$. There are at most $3\log_{1/q}L+1$ such $k$, and the factor $(1+U_k)^r\le(1+L^3)^r$ is $e^{O(\log L)}$. The last claim follows with $\varphi(\gamma)=-\theta\gamma$, for which the supremum of $1+\ln\gamma-\theta\gamma$ is $\ln(1/\theta)$, at $\gamma=1/\theta$.
+We split the sum into three ranges, as in steps 1, 2 and 5 of the proof of \Sref{52}(b) in \cref{ch:presence-by-a-second-moment} (those steps bound sums over cluster sizes and use nothing proved later). For $k>L$ we have $a_k\le U_k^k/k!\le1/k!$, and the other factors are at most $2^re^{AL}$; these terms sum to $O(e^{AL}/\lfloor L\rfloor!)$, which is negligible. For $U_k>L^3$ we have $k<L$ and $a_k\le(eU_k/k)^k\le e^{L\ln U_k}$ for large $n$, and the factor $e^{-\theta U_k}$ contained in $e^{L\psi(U_k/L)}$ dominates all the others. For $1\le U_k\le L^3$, put $\gamma=U_k/L$. Then $L-3\log_{1/q}L\le k\le L$, and $a_k\le(eU_k/k)^k=\exp\bigl(k(1+\ln\gamma)+k\ln(L/k)\bigr)\le\exp\bigl(L(1+\ln\gamma)+O(\log^2L)\bigr)$, since $|1+\ln\gamma|=O(\log L)$ and $L-k=O(\log L)$. There are at most $3\log_{1/q}L+1$ such $k$, and the factor $(1+U_k)^r\le(1+L^3)^r$ is $e^{O(\log L)}$. The last claim follows with $\psi(\gamma)=-\theta\gamma$, for which the supremum of $1+\ln\gamma-\theta\gamma$ is $\ln(1/\theta)$, at $\gamma=1/\theta$.
 \end{proof}
 \evidence{One AI referee check (S65), which added the condition that the supremum be finite.}
 
@@ -1171,7 +1171,7 @@ Then for every fixed $p\in(0,1)$ the probability of an $\F$-partition is $O(L^{-
 With four non-central points the theorem applies to frame $15799$ (the arrows $y_1\to y_4$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$ and the loop at $y_4$ are absent), with $r=y_2$, $q'=y_3$, $t=y_4$: there are no arrows between $y_2$ and $y_3$; $N_{y_2}=\{y_3\}$ and $N_{y_3}=\{y_2,y_4\}$; $y_4$ has no loop and no arrow to $y_3$; and $y_2\to y_4$, $y_3\to y_4$ are present. It applies also to frames $6121$ (absent arrows 12 13 21 34 42 43 44) and $15783$ (absent arrows 14 21 23 32 43 44), which are absent already by \Sref{17}.
 
 \begin{proof}
-We use the notation and the two facts of the proof of \Sref{7}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$, $\varphi(r)=r-1-\ln r$, and
+We use the notation of \cref{sec:kernels} and the two facts of \cref{lem:K9-poisson}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$, $\varphi(r)=r-1-\ln r$, and
 \begin{equation}\label{eq:poisson-bound-75}
 \pi(k;rk)\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le\frac1{\sqrt{2\pi k}}\qquad(k\ge1,\ r>0).
 \end{equation}
@@ -1224,12 +1224,12 @@ Hence, for all $k_1,k_2$ of case D,
 \]
 for large $n$; note that $0.95^{J_1}=L^{-2\eta}$.
 
-\emph{The diagonal $k_1=k_2=k$.} As in Fact~1 of the proof of \Sref{7}, at most two values of $k>L/2$ have $u_k/k$ in $(q,1/q)$. For those, \eqref{eq:poisson-bound-75} gives $\pi(k;u_k)\le1/\sqrt{\pi L}$ and $\pi(k+j;u_k)\le1/\sqrt{\pi L}$. For all other $k$, $\pi(k;u_k)\le e^{-\delta L/2}$ with $\delta=\min(\varphi(q),\varphi(1/q))$, and $\pi(k+j;u_k)\le1$. So by \eqref{eq:case-D-75} the diagonal contributes at most
+\emph{The diagonal $k_1=k_2=k$.} As in \cref{lem:K9-poisson}(a), at most two values of $k>L/2$ have $u_k/k$ in $(q,1/q)$. For those, \eqref{eq:poisson-bound-75} gives $\pi(k;u_k)\le1/\sqrt{\pi L}$ and $\pi(k+j;u_k)\le1/\sqrt{\pi L}$. For all other $k$, $\pi(k;u_k)\le e^{-\delta L/2}$ with $\delta=\min(\varphi(q),\varphi(1/q))$, and $\pi(k+j;u_k)\le1$. So by \eqref{eq:case-D-75} the diagonal contributes at most
 \[
 e\Bigl(\frac2{\pi L}+8L\,e^{-\delta L/2}\Bigr)\varepsilon_n.
 \]
 
-\emph{Off the diagonal, $k_1\ne k_2$, and $j\le J_2$.} Write $u_{k_1}=r'k_2$ and $u_{k_2}=r''(k_1+j)$. As in Fact~2 of the proof of \Sref{7}, with $L\ge4/\ln\frac1q$ so that $q^{-1}e^{-2/L}\ge q^{-1/2}$:
+\emph{Off the diagonal, $k_1\ne k_2$, and $j\le J_2$.} Write $u_{k_1}=r'k_2$ and $u_{k_2}=r''(k_1+j)$. As in \cref{lem:K9-poisson}(b), with $L\ge4/\ln\frac1q$ so that $q^{-1}e^{-2/L}\ge q^{-1/2}$:
 \begin{itemize}
 \item if $k_1<k_2$ and $d=k_2-k_1$, then $\dfrac{r'}{r''}=q^{-d}\,\dfrac{k_1+j}{k_2}\ge\dfrac{q^{-d}}{1+d/k_1}\ge\bigl(q^{-1}e^{-2/L}\bigr)^d\ge q^{-1/2}$;
 \item if $k_1>k_2$ and $d=k_1-k_2$, then $\dfrac{r''}{r'}=\dfrac{q^{-d}}{1+(d+j)/k_2}\ge\bigl(q^{-1}e^{-2/L}\bigr)^de^{-2j/L}\ge q^{-1/2}\,q^{1/10}=q^{-2/5}$, because $2j/L\le2\varepsilon\le\frac1{10}\ln\frac1q$.
@@ -1325,7 +1325,7 @@ The points must be distinct, in particular $a\ne b$: with $a=b$ the hypotheses w
 The idea is as follows. With $S,C$ the clusters of $s,c$: $S$ is independent, $C=Z(S)\setminus S$, and $C$ receives an arrow from every point. Let $B$ be the set of points outside $S\cup C$ that receive no arrow from $C$. The clusters $P_a$ and $P_b$ are disjoint subsets of $B$, and each receives an arrow from every point outside $C$. A set receives an arrow from almost all $n$ points only if it has about $L$ points, so $B$ needs about $2L$ points. But $|B|$ has mean $\mu=n2^{-|C|}$, and $C$ receives an arrow from every point only with probability $e^{-\mu}$. So $B$ must be about twice as large as is affordable. With the best sizes the exponent of the expected number is $0$, and the powers of $L$ decide. It matters that the proof counts the sets $S$ and not the partitions: a set $B$ of $2L$ points can be divided in about $4^L=n^2$ ways, and the expected number of partitions grows like a power of $n$. The proof uses, for each size of $B$, the smaller of $1$ and the expected number of ways to divide it.
 
 \begin{proof}
-Throughout $q=\frac12$, $\pi(r;u)=u^re^{-u}/r!$, and $\varphi(\rho)=\rho-1-\ln\rho$. Recall from the proof of \Sref{7} that $\pi(r;u)\le1/\sqrt{2\pi r}$ for $r\ge1$, and $\pi(r;\rho r)\le e^{-r\varphi(\rho)}$. Two identities will be used:
+Throughout $q=\frac12$, $\pi(r;u)=u^re^{-u}/r!$, and $\varphi(\rho)=\rho-1-\ln\rho$. Recall from \eqref{eq:poisson-stirling} and \eqref{eq:poisson-bound} that $\pi(r;u)\le1/\sqrt{2\pi r}$ for $r\ge1$, and $\pi(r;\rho r)\le e^{-r\varphi(\rho)}$. Two identities will be used:
 \begin{equation}\label{eq:identities-76}
 \frac1u\,\pi(r;u)=\frac1r\,\pi(r-1;u),\qquad\frac{u^{k+c}e^{-u}}{k!\,c!}=2^{k+c}\,\pi\bigl(k;\tfrac u2\bigr)\,\pi\bigl(c;\tfrac u2\bigr).
 \end{equation}

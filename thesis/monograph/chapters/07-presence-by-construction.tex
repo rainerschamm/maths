@@ -1110,7 +1110,7 @@ Frame $\F$ & proved present in & range of $p$ & size of the non-central clusters
 \midrule
 $221$ & \Sref{55}, \Sref{56} & $p<0.9313$ & $O(L)$, and one cluster of at most $2n^{2/3}$ points\\
 $319$ & \Sref{36} & every $p$ & $O(L)$\\
-$215$ & \Sref{45}, \Sref{53} & $p<0.7485$ & $O(L)$\\
+$215$ & \Sref{45}, \Sref{53} & $p<0.7485$ (above $\frac12$ by a floating-point computation) & $O(L)$\\
 $16253$, $30203$, $30653$, $30139$, $15831$ & \Sref{59} & $p=\frac12$ & $O(L^2)$, except one cluster of at most $n^{0.6}$ points in $30139$, one of at most $2n2^{-\sqrt L/8}$ points in $30653$, and the cluster $Z(T)\setminus T$ of $15831$, with between $n/(2L^2)$ and $n/L^2$ points\\
 $40703$ & \Sref{61} & every $p$ & $O(L)$\\
 $30639$, $16239$ & \Sref{62} & $p=\frac12$ & $O(L)$\\
@@ -1153,7 +1153,7 @@ The loop at $y$ and the arrows between $y$ and the points $s$, $c$, $b_i$ are re
 \item If $y$ has arrows to $s$ and to $c$, then $\F$ is present.
 \item If $y$ has an arrow to $c$ and none to $s$, and $c$ has no arrow to $y$, then the probability of an $\F$-partition tends to $1$ along every increasing sequence of sizes $n$ for which there are an integer $k$ with $|n2^{-k}-2L|\le K\sqrt L$, for a fixed $K>0$; and it tends to $0$ along a set of sizes of density $1$. So $\F$ is oscillating, with upper limit $1$ and lower limit $0$.
 \end{enumerate}
-For $r=0$, (a) is \Sref{64} and (b) is \Sref{73} with \Sref{74}.
+For $r=0$, (a) is \Sref{64} and (b) is \Sref{73} with \Sref{74}. The proof of (b) uses \Sref{71} to \Sref{73}, which are proved in \cref{ch:no-limiting-probability} independently of this chapter.
 \end{theorem}
 
 Part~(b) is the reason why the frames of \Sref{74} (four frames with four non-central points) have no limiting probability; with further points it gives sixteen oscillating classes with five non-central points. The mechanism, a lattice point near $2$ at a set of sizes of density $0$, is explained in \cref{ch:no-limiting-probability}.
@@ -1284,7 +1284,7 @@ So the cover is an $\F^{+r}$-partition.
 \emph{Size of $X$ in the applications.} At $p=\frac12$, $\nu n=n/(8(r+1))$ for $a=1$ and $n/(32(r+1))$ for $a=3$, while $|X|\le40L$ in every application. So the condition holds for $n\ge n_0(r)$.
 \end{remark}
 
-The last tool concerns the joins of \Sref{100}. Recall its notation: $V$ is the set of points of $\G$, $D$ is the event that every point has more than $pn/2$ successors, $s_n=(\log n)^{2}$, a configuration $\omega$ for the first part $\F_X$ has the union $U_\omega$ of at most $s_n$ points, (X) is the condition of plentiful small partitions, and for a set $U$ of points $H_U$ is the event that there are disjoint non-empty sets $Q_u\subseteq V\setminus U$, $u$ a non-central point of the second part $\F_Y$, of total size at most $pn/8$, with $Z(Q_u)=\bigcup_{c\in N_u}Q_c$ for every $u$; (Y) is the condition $\max_{|U|\le s_n}\Pr(\neg H_U)\to0$. Condition (Y) allows the clusters of the second part to have together up to $pn/8$ points. With the clusters of the first part this is less than $\frac{pn}{2(r+1)}$ only for $r\le2$, so \cref{lem:adding-complete-points} could add at most two complete points. In fact the clusters that the proofs of (Y) produce are much smaller.
+The last tool concerns the joins of \Sref{100}. Recall its notation: $V$ is the set of points of $\G$, $\mathcal D$ is the event that every point has more than $pn/2$ successors, $s_n=(\log n)^{2}$, a configuration $\omega$ for the first part $\F_X$ has the union $U_\omega$ of at most $s_n$ points, (X) is the condition of plentiful small partitions, and for a set $U$ of points $H_U$ is the event that there are disjoint non-empty sets $Q_u\subseteq V\setminus U$, $u$ a non-central point of the second part $\F_Y$, of total size at most $pn/8$, with $Z(Q_u)=\bigcup_{c\in N_u}Q_c$ for every $u$; (Y) is the condition $\max_{|U|\le s_n}\Pr(\neg H_U)\to0$. Condition (Y) allows the clusters of the second part to have together up to $pn/8$ points. With the clusters of the first part this is less than $\frac{pn}{2(r+1)}$ only for $r\le2$, so \cref{lem:adding-complete-points} could add at most two complete points. In fact the clusters that the proofs of (Y) produce are much smaller.
 
 For a sequence $\beta_n\le pn/8$ let $H^{\beta}_U$ be the event $H_U$ with ``of total size at most $pn/8$'' replaced by ``of total size at most $\beta_n$'', and let (Y$_\beta$) be the condition $\max_{|U|\le s_n}\Pr(\neg H^{\beta}_U)\to0$.
 
@@ -1293,12 +1293,12 @@ Two frames with two non-central points occur as parts: frame $5$, with the absen
 \begin{lemma}\stno{164}\label{lem:join-small-clusters}
 \begin{enumerate}[label=(\alph*)]
 \item Let $0<p<1$. If $\F_X$ satisfies (X) and $\F_Y$ satisfies (Y$_\beta$), then with probability tending to $1$ the random frame has an $\F_X\bowtie\F_Y$-partition whose non-central clusters have together at most $s_n+\beta_n$ points.
-\item Let $p=\frac12$. Then (Y$_\beta$) holds with $\beta_n=s_n$ for the frames $215$, $46973$, $40699$, $5$ and $11$, and with $\beta_n=(1+\theta_2)L+2n^{1-\alpha}$ for frame $221$, where $\theta_1,\theta_2$ are the constants of \Sref{32} and $\alpha=q\theta_1/8>0$ is the constant of the proof of \Sref{34}. These are the six frames that the classifier accepts as the second part of a join.
+\item Let $p=\frac12$. Then (Y$_\beta$) holds with $\beta_n=s_n$ for the frames $215$, $46973$, $40699$, $5$ and $11$, and with $\beta_n=(1+\theta_2)L+2n^{1-\alpha}$ for frame $221$, where $\theta_1,\theta_2$ are the constants of \Sref{32} and $\alpha=q\theta_1/8>0$ is the constant called $a$ in the proof of \Sref{34}. These are the six frames that the classifier accepts as the second part of a join.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-(a) The proof of \Sref{100} is used word for word with $H^{\beta}_U$ in place of $H_U$. In its first step (compatible pieces give a partition), the central cluster $A$ misses at most $s_n+\beta_n\le s_n+pn/8<pn/2$ points, so $Z(A)=\emptyset$ on $D$ as before; and the non-central clusters are the clusters of the configuration, inside $U_\omega$, and the sets $Q_u$, together at most $s_n+\beta_n$ points. In the second step (the correlation inequality) the only property of $H_U$ that is used is this: for fixed arrows inside $V\setminus U$, it is a union, over the families $(Q_u)$ of disjoint non-empty subsets of $V\setminus U$ that satisfy the conditions on those arrows, of events that are increasing in the arrows from $U$ to $V\setminus U$. Restricting the families to those of total size at most $\beta_n$ gives a union over fewer families of the same events; it is still increasing. The third step (counting) is unchanged, with the maximum of $\Pr(\neg H^{\beta}_U)$ in place of that of $\Pr(\neg H_U)$.
+(a) The proof of \Sref{100} is used word for word with $H^{\beta}_U$ in place of $H_U$. In its first step (compatible pieces give a partition), the central cluster $A$ misses at most $s_n+\beta_n\le s_n+pn/8<pn/2$ points, so $Z(A)=\emptyset$ on $\mathcal D$ as before; and the non-central clusters are the clusters of the configuration, inside $U_\omega$, and the sets $Q_u$, together at most $s_n+\beta_n$ points. In the second step (the correlation inequality) the only property of $H_U$ that is used is this: for fixed arrows inside $V\setminus U$, it is a union, over the families $(Q_u)$ of disjoint non-empty subsets of $V\setminus U$ that satisfy the conditions on those arrows, of events that are increasing in the arrows from $U$ to $V\setminus U$. Restricting the families to those of total size at most $\beta_n$ gives a union over fewer families of the same events; it is still increasing. The third step (counting) is unchanged, with the maximum of $\Pr(\neg H^{\beta}_U)$ in place of that of $\Pr(\neg H_U)$.
 
 (b) In each proof of (Y) the witnesses are named, and their sizes can be read off.
 \begin{itemize}
@@ -1379,7 +1379,7 @@ The proofs state only lower bounds for these clusters; the upper bounds are the 
 \[
 O(L^{3})+O\bigl(n^{15/16}\bigr)+\frac{2n}{L\log_2L}+\frac{2n}{L^{2}}+\frac nL=o(n)
 \]
-points; the largest term that occurs in the table is $n/L$, in \Sref{143}. For $n\ge n_0(r)$ this is at most $\frac n{4(r+1)}=\frac{pn}{2(r+1)}$, and on the event $D_r$ of \cref{lem:adding-complete-points} the frame has an $\F^{+r}$-partition. For the first two rows the partitions with small clusters are those of \cref{lem:join-small-clusters}.
+points; the largest term that occurs in the table is $n/L$, in \Sref{143}. For $n\ge n_0(r)$ this is at most $\frac n{4(r+1)}=\frac{pn}{2(r+1)}$, and on the event $D_r$ of \cref{lem:adding-complete-points} the frame has an $\F^{+r}$-partition. For the first row the partitions with small clusters are those of \cref{lem:join-small-clusters}.
 
 \emph{Class L.} In each of these proofs the central cluster of the partition constructed is given by a formula, and it satisfies \eqref{eq:central-cut-out}.
 \begin{itemize}

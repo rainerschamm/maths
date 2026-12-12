@@ -18,10 +18,11 @@
   - Every statement has exactly one home in the outline, and its `\stno` appears only there and at most once.
   - Every figure exists.
   - It also shows progress per chapter.
+- `scripts/concordance.py`: writes appendix A4 (`appendices/a4-concordance.tex`) from the outline and the statement index; A4 is not edited by hand.
 
 ## Building
 
-No TeX is installed on this machine. On a machine with TeX Live, run `latexmk -pdf main.tex` in this directory, after `python3 scripts/figures.py` here. Until every chapter is written, the references to statements in later chapters print as "??".
+No TeX is installed on this machine. On a machine with TeX Live, run `latexmk -pdf main.tex` in this directory, after `python3 scripts/figures.py` here.
 
 ## Conventions
 

@@ -5,11 +5,11 @@
 
 \chapter{The six-point presence theorems that some class needs}\label{app:six-point-theorems}
 
-Of the $648$ present classes of frames with five non-central points, $535$ are accepted by a presence theorem of \cref{ch:presence-by-a-second-moment,ch:presence-by-construction}. The other $113$ are accepted only by theorems written for one or a few classes. This appendix gives those theorems, and the lemmas and earlier theorems their proofs are written against, so that every present class with at most five non-central points has a proof in this book. All results are for $p=\frac12$ unless stated.
+Of the $648$ present classes of frames with five non-central points, $535$ are accepted by a presence theorem of the main chapters. The other $113$ are accepted only by theorems written for one or a few classes. This appendix gives those theorems, and the lemmas and earlier theorems their proofs are written against, so that every present class with at most five non-central points has a proof in this book. All results are for $p=\frac12$ unless stated.
 
 The list was found by running every presence rule of the main chapters over all present classes with five non-central points (the late rules of \Sref{184} to \Sref{187}, \Sref{190}, \Sref{191} and \Sref{192} included) and recording the classes accepted by none. Each of the $113$ is accepted by at least one of the theorems below. \Cref{tab:A1-classes} lists them with the status the classifier gives and the theorems of this appendix that accept them; ``$112/114$'' is the rule that combines the two theorems, and a theorem whose proof is written as changes to another is listed with it.
 
-The theorems fall into seven groups: a seed without a loop and its class (\cref{sec:A1-seed-class,sec:A1-seed-class-more}), the chain on frame $15831$ (\cref{sec:A1-15831}), classes with two parts (\cref{sec:A1-two-parts}), an anchor with a seed (\cref{sec:A1-anchor-seed,sec:A1-anchor-seed-more}), mutual pairs (\cref{sec:A1-mutual-pairs,sec:A1-mutual-pairs-more}), triangles and cycles (\cref{sec:A1-triangles}), and one frame with two choices (\cref{sec:A1-two-choices}). Some of them are included only because other proofs are written against them; their own classes have proofs elsewhere: \Sref{107} (for \Sref{139}, \Sref{149}, \Sref{150}), \Sref{115} (for \Sref{155}) and \Sref{140} (for \Sref{142}). \Sref{125} is needed twice over: \Sref{126} to \Sref{133} and \Sref{153} are written against it, and it is the full proof for frame $15831$ itself, which \Sref{59} only sketches.
+The theorems fall into seven groups: a seed without a loop and its class (\cref{sec:A1-seed-class,sec:A1-seed-class-more}), the chain on frame $15831$ (\cref{sec:A1-15831}), classes with two parts (\cref{sec:A1-two-parts}), an anchor with a seed (\cref{sec:A1-anchor-seed,sec:A1-anchor-seed-more}), mutual pairs (\cref{sec:A1-mutual-pairs,sec:A1-mutual-pairs-more}), triangles and cycles (\cref{sec:A1-triangles}), and one frame with two choices (\cref{sec:A1-two-choices}). Some of them are included only because other proofs are written against them; their own classes have proofs elsewhere: \Sref{107} (for \Sref{139}, \Sref{149}, \Sref{150}), \Sref{115} (for \Sref{155}) and \Sref{140} (for \Sref{142}). \Sref{125} is needed twice over: \Sref{126} to \Sref{129}, \Sref{132} and \Sref{133} are written against it, and it is the full proof for frame $15831$ itself, which \Sref{59} only sketches.
 
 What the general theorems of \cref{ch:presence-by-a-second-moment} would need in order to absorb these classes is a question for Part~2 (\cref{q:general-rule}).
 
@@ -576,7 +576,7 @@ U:=n2^{-k}\le2\sqrt2\,L,\qquad\mu:=n2^{-c}\le L,\qquad\lambda:=n2^{-\ell}\le0.8\
 \]
 and let $b=\lceil1.5L\rceil$, $r=\lceil1.3L\rceil$, $f=\lceil L\rceil$ and $\nu=n2^{-f}\le1$. So $U/L\in(\sqrt2,2\sqrt2]$, $\mu/L\in(\frac12,1]$, $\lambda/L\in(0.4,0.8]$, $\lambda_2/L\in(\frac1{2\sqrt2},\frac1{\sqrt2}]$, and $L-\log_2L-2<k,c,\ell,d\le L\le f\le L+1$. Put $M=L+1$. Every class below has at most $1.5M$ points, and each of $2^{-k},2^{-c},2^{-\ell},2^{-d},2^{-f}$ is at most $3L/n$.
 
-A \emph{configuration} is a tuple $\omega=(S,C,P,Q,D,T,E)$ of disjoint sets with sizes $k,c,\ell,b-\ell,d,r-d,f$. Write $B=P\cup Q$, $R=D\cup T$, $\mathcal U=S\cup C\cup B\cup R\cup E$, $Y=V\setminus(S\cup C\cup B)$ and $O=Y\setminus(R\cup E)$, with $n_O=|O|$. Let $G_\omega$ be the event that
+A \emph{configuration} is a tuple $\omega=(S,C,P,Q,D,T,E)$ of disjoint sets with sizes $k,c,\ell,b-\ell,d,r-d,f$. Write $B=P\cup Q$, $R=D\cup T$, $\mathcal U=S\cup C\cup B\cup R\cup E$, $Y$ for the set of the points outside $S\cup C\cup B$, and $O=Y\setminus(R\cup E)$, with $n_O=|O|$. Let $G_\omega$ be the event that
 \begin{enumerate}[label=(g\arabic*)]
 \item no point of $C$ sends an arrow into $S$, and every point of $B\cup Y$ sends one;
 \item every point sends an arrow into $C$;
@@ -755,7 +755,7 @@ S\text{ independent},\quad Z(S)=S\cup C,\qquad Z(C)=T,\qquad T\text{ independent
 Let $p=\frac12$. Frame $15831$ is present.
 \end{theorem}
 
-In the classifier the frame is recognised by the rule \texttt{chainSeed15831} (status CHAIN), whose proof is this theorem; \Sref{59} gives the first moment and only a sketch of the second. At six points the rules \texttt{chainSeed}, \texttt{chainSeed5} and \texttt{chainSeed15831} together are the first rule to settle $5$ classes and the only rule for none. The theorem is in this appendix because the proofs of \Sref{126} to \Sref{129} are written against it.
+In the classifier the frame is recognised by the rule \texttt{chainSeed15831} (status CHAIN), whose proof is this theorem; \Sref{59} gives the first moment and only a sketch of the second. At six points the rules \texttt{chainSeed}, \texttt{chainSeed5} and \texttt{chainSeed15831} together are the first rule to settle $5$ classes and the only rule for none. The theorem is in this appendix because the proofs of \Sref{126} to \Sref{129}, \Sref{132} and \Sref{133} are written against it.
 
 \begin{proof}
 \emph{Sizes and configurations.} Let $k$ be the smallest integer with $U=n2^{-k}\le2\sqrt2\,L$, let $y=\lceil2\log_2L\rceil$, and let $c$ be the smallest integer with $\mu=n2^{-c}\le2y$. So
@@ -1299,15 +1299,15 @@ A first look at this class asked, for a given seed, for an independent set among
 
 \subsection{A seed whose class contains a second independent set}
 
-Class $8109821$ has five non-central points, and among them the arrows $y_1\to y_2$, $y_2\to y_4$, $y_3\to y_5$, $y_5\to y_4$ and the loops at $y_4$ and $y_5$ are absent. Write $s=y_4$, $x=y_2$, $t=y_5$, $w_1=y_1$, $w_2=y_3$: $s$ and $t$ have no loop, $x$ and $t$ have no arrow to $s$, $w_1$ has no arrow to $x$, and $w_2$ has no arrow to $t$. So
+Class $8109821$ has five non-central points, and among them the arrows $y_1\to y_2$, $y_2\to y_4$, $y_3\to y_5$, $y_5\to y_4$ and the loops at $y_4$ and $y_5$ are absent. Write $s=y_4$, $r=y_2$, $t=y_5$, $w_1=y_1$, $w_2=y_3$: $s$ and $t$ have no loop, $r$ and $t$ have no arrow to $s$, $w_1$ has no arrow to $r$, and $w_2$ has no arrow to $t$. So
 \[
-N_s=\{s,x,t\},\qquad N_x=\{w_1\},\qquad N_t=\{t,w_2\},\qquad N_{w_1}=N_{w_2}=\emptyset,
+N_s=\{s,r,t\},\qquad N_r=\{w_1\},\qquad N_t=\{t,w_2\},\qquad N_{w_1}=N_{w_2}=\emptyset,
 \]
-and a partition is a cover by clusters $S,X,T,V_1,V_2,A$ with
+and a partition is a cover by clusters $S,R,T,V_1,V_2,A$ with
 \[
-S\text{ independent},\quad Z(S)=S\cup X\cup T,\quad Z(X)=V_1,\quad T\text{ independent},\quad Z(T)=T\cup V_2,\quad Z(V_1)=Z(V_2)=Z(A)=\emptyset .
+S\text{ independent},\quad Z(S)=S\cup R\cup T,\quad Z(R)=V_1,\quad T\text{ independent},\quad Z(T)=T\cup V_2,\quad Z(V_1)=Z(V_2)=Z(A)=\emptyset .
 \]
-Here the class of the seed is $X\cup T$: it contains a second independent set $T$. As in \Sref{126} to \Sref{128}, $T$ is small, no point may miss both $X$ and $T$ (since $Z(X)\cap Z(T)=V_1\cap(T\cup V_2)=\emptyset$), and $T$ is not determined by the seed: the seed determines $X\cup T$, but not how it is divided.
+Here the class of the seed is $R\cup T$: it contains a second independent set $T$. As in \Sref{126} to \Sref{128}, $T$ is small, no point may miss both $R$ and $T$ (since $Z(R)\cap Z(T)=V_1\cap(T\cup V_2)=\emptyset$), and $T$ is not determined by the seed: the seed determines $R\cup T$, but not how it is divided.
 
 \begin{theorem}\stno{129}\label{thm:A1-seed-inner-set}
 Let $p=\frac12$. Class $8109821$ is present.
@@ -1316,31 +1316,31 @@ Let $p=\frac12$. Class $8109821$ is present.
 The classifier rule is \texttt{seedClassInnerSet} (status CHAIN); at six points it is the first and the only rule to settle one class, this one.
 
 \begin{proof}
-The proof follows \Sref{128}. The letter $x$ is a point of the frame; the size of $X$ is written $k_X$, and the cells are $x_{PQ'}=|P\cap Q'|$ for $P\in\{S,X,T\}$, $Q'\in\{S',X',T'\}$.
+The proof follows \Sref{128}. The point $r$ has the cluster $R$, and the size of $R$ is written $k_R$, and the cells are $x_{PQ'}=|P\cap Q'|$ for $P\in\{S,R,T\}$, $Q'\in\{S',R',T'\}$.
 
-\emph{Sizes and configurations.} Let $k$ be the smallest integer with $U=n2^{-k}\le2\sqrt2\,L$, $k_X$ the smallest integer with $\mu=n2^{-k_X}\le4L$, and $y=\lceil2\log_2L\rceil+1$; put $\alpha=n2^{-(k_X+y)}\in(\frac1{2L},\frac2L]$ and $\beta=n2^{-(k+y)}\in(\frac1{3L},\frac{\sqrt2}L]$. These are the sizes of \Sref{128} with $X$ in place of $C$. A configuration is a triple $\omega=(S,X,T)$ of disjoint sets of sizes $k,k_X,y$, with union $\mathcal U$ and $O$ the rest. The forbidden pairs are
+\emph{Sizes and configurations.} Let $k$ be the smallest integer with $U=n2^{-k}\le2\sqrt2\,L$, $k_R$ the smallest integer with $\mu=n2^{-k_R}\le4L$, and $y=\lceil2\log_2L\rceil+1$; put $\alpha=n2^{-(k_R+y)}\in(\frac1{2L},\frac2L]$ and $\beta=n2^{-(k+y)}\in(\frac1{3L},\frac{\sqrt2}L]$. These are the sizes of \Sref{128} with $R$ in place of $C$. A configuration is a triple $\omega=(S,R,T)$ of disjoint sets of sizes $k,k_R,y$, with union $\mathcal U$ and $O$ the rest. The forbidden pairs are
 \[
-S\to S,\qquad X\to S,\qquad T\to S,\qquad T\to T,
+S\to S,\qquad R\to S,\qquad T\to S,\qquad T\to T,
 \]
-with $\nu=k^{2}+k_Xk+yk+y^{2}$ forbidden arrows, and $G_\omega$ is the event that
+with $\nu=k^{2}+k_Rk+yk+y^{2}$ forbidden arrows, and $G_\omega$ is the event that
 \begin{itemize}
 \item[(f)] no forbidden arrow is present;
 \item[(d1)] every point of $O$ sends an arrow into $S$;
-\item[(d2)] every point of $S\cup X\cup T$ sends an arrow into $X$;
-\item[(d3)] every point of $S\cup X$ sends an arrow into $T$;
-\item[(d4)] every point of $O$ sends an arrow into $X\cup T$.
+\item[(d2)] every point of $S\cup R\cup T$ sends an arrow into $R$;
+\item[(d3)] every point of $S\cup R$ sends an arrow into $T$;
+\item[(d4)] every point of $O$ sends an arrow into $R\cup T$.
 \end{itemize}
-As before the requirements concern disjoint sets of arrows, and with $|\mathcal U|=k+k_X+y$,
+As before the requirements concern disjoint sets of arrows, and with $|\mathcal U|=k+k_R+y$,
 \[
-\pi_0:=\Pr(G_\omega)=2^{-\nu}(1-2^{-k})^{n-|\mathcal U|}(1-2^{-k_X})^{|\mathcal U|}(1-2^{-y})^{k+k_X}(1-2^{-(k_X+y)})^{n-|\mathcal U|}.
+\pi_0:=\Pr(G_\omega)=2^{-\nu}(1-2^{-k})^{n-|\mathcal U|}(1-2^{-k_R})^{|\mathcal U|}(1-2^{-y})^{k+k_R}(1-2^{-(k_R+y)})^{n-|\mathcal U|}.
 \]
-If $G_\omega$ holds, then $X\cup T=Z(S)\setminus S$ by (f) and (d1): $S$ and $T$ determine $X$.
+If $G_\omega$ holds, then $R\cup T=Z(S)\setminus S$ by (f) and (d1): $S$ and $T$ determine $R$.
 
-\emph{Step 1.} We have $n^{k}2^{-k^{2}}=U^{k}$, $n^{k_X}2^{-k_Xk}=U^{k_X}$ and $n^{y}2^{-yk-y^{2}}=\beta^{y}$; the four powers of $1-\cdots$ in $\pi_0$ are at least $\frac12e^{-U}$, $1-12L^{2}/n$, $1-1/L$ and $\frac14$. So
+\emph{Step 1.} We have $n^{k}2^{-k^{2}}=U^{k}$, $n^{k_R}2^{-k_Rk}=U^{k_R}$ and $n^{y}2^{-yk-y^{2}}=\beta^{y}$; the four powers of $1-\cdots$ in $\pi_0$ are at least $\frac12e^{-U}$, $1-12L^{2}/n$, $1-1/L$ and $\frac14$. So
 \[
-\E[W'']\ge C_0\cdot\frac{U^{k}}{k!}\cdot\frac{U^{k_X}e^{-U}}{k_X!}\cdot\frac{\beta^{y}}{y!},
+\E[W'']\ge C_0\cdot\frac{U^{k}}{k!}\cdot\frac{U^{k_R}e^{-U}}{k_R!}\cdot\frac{\beta^{y}}{y!},
 \]
-which is the bound of \Sref{128} with $k_X$ in place of $c$. The first two factors are bounded as in \Sref{126} ($k_X$ is defined as $c$ is there; that the class of $S$ has $k_X+y$ points does not enter, since the $y$ points of $T$ are paid for in $\beta^{y}$), and $\beta^{y}/y!\ge e^{-C\log^{2}L}$. So $\E[W'']\ge e^{1.25L-C_1\log^{2}L}$.
+which is the bound of \Sref{128} with $k_R$ in place of $c$. The first two factors are bounded as in \Sref{126} ($k_R$ is defined as $c$ is there; that the class of $S$ has $k_R+y$ points does not enter, since the $y$ points of $T$ are paid for in $\beta^{y}$), and $\beta^{y}/y!\ge e^{-C\log^{2}L}$. So $\E[W'']\ge e^{1.25L-C_1\log^{2}L}$.
 
 \emph{Step 2.} Cells, $a$, $i=x_{SS'}$, $\Lambda$, and close and far pairs are as in \Sref{125}.
 
@@ -1349,9 +1349,9 @@ In the setting of the proof of \Sref{129}, if $i\le\frac34M$ then $\Lambda\le\fr
 \end{lemma}
 
 \begin{proof}
-$\Lambda$ is the sum of the products $x_{PP'}x_{QQ'}$ over the $16$ pairs of a forbidden pair $P\to Q$ of $\omega$ and one, $P'\to Q'$, of $\omega'$. Nine of these pairs combine two of $S\to S$, $X\to S$, $T\to S$ with two of $S'\to S'$, $X'\to S'$, $T'\to S'$; they give $i$ times each of the nine cells:
+$\Lambda$ is the sum of the products $x_{PP'}x_{QQ'}$ over the $16$ pairs of a forbidden pair $P\to Q$ of $\omega$ and one, $P'\to Q'$, of $\omega'$. Nine of these pairs combine two of $S\to S$, $R\to S$, $T\to S$ with two of $S'\to S'$, $R'\to S'$, $T'\to S'$; they give $i$ times each of the nine cells:
 \[
-i\,\bigl(i+x_{SX'}+x_{ST'}+x_{XS'}+x_{XX'}+x_{XT'}+x_{TS'}+x_{TX'}+x_{TT'}\bigr)=i\,a .
+i\,\bigl(i+x_{SR'}+x_{ST'}+x_{RS'}+x_{RR'}+x_{RT'}+x_{TS'}+x_{TR'}+x_{TT'}\bigr)=i\,a .
 \]
 The seven others involve $T\to T$ or $T'\to T'$:
 \begin{center}
@@ -1360,10 +1360,10 @@ The seven others involve $T\to T$ or $T'\to T'$:
 forbidden pairs of $\omega$, $\omega'$ & product & attached to\\
 \midrule
 $S\to S$, $T'\to T'$ & $x_{ST'}^{2}$ & $x_{ST'}$\\
-$X\to S$, $T'\to T'$ & $x_{XT'}\,x_{ST'}$ & $x_{XT'}$\\
+$R\to S$, $T'\to T'$ & $x_{RT'}\,x_{ST'}$ & $x_{RT'}$\\
 $T\to S$, $T'\to T'$ & $x_{TT'}\,x_{ST'}$ & $x_{TT'}$\\
 $T\to T$, $S'\to S'$ & $x_{TS'}^{2}$ & $x_{TS'}$\\
-$T\to T$, $X'\to S'$ & $x_{TX'}\,x_{TS'}$ & $x_{TX'}$\\
+$T\to T$, $R'\to S'$ & $x_{TR'}\,x_{TS'}$ & $x_{TR'}$\\
 $T\to T$, $T'\to S'$ & $x_{TT'}\,x_{TS'}$ & $x_{TT'}$\\
 $T\to T$, $T'\to T'$ & $x_{TT'}^{2}$ & $x_{TT'}$\\
 \bottomrule
@@ -1371,22 +1371,22 @@ $T\to T$, $T'\to T'$ & $x_{TT'}^{2}$ & $x_{TT'}$\\
 \end{center}
 So
 \[
-Ma-\Lambda=(M-i)\,a-x_{ST'}^{2}-x_{XT'}x_{ST'}-x_{TS'}^{2}-x_{TX'}x_{TS'}-x_{TT'}\,(x_{ST'}+x_{TS'}+x_{TT'}) .
+Ma-\Lambda=(M-i)\,a-x_{ST'}^{2}-x_{RT'}x_{ST'}-x_{TS'}^{2}-x_{TR'}x_{TS'}-x_{TT'}\,(x_{ST'}+x_{TS'}+x_{TT'}) .
 \]
-Each of the five cells $x_{ST'},x_{XT'},x_{TS'},x_{TX'},x_{TT'}$ is at most $y$, and with the products attached as in the table each such cell is multiplied by at most $2y$ (for $x_{TT'}$: $x_{ST'}\le y$ and $x_{TS'}+x_{TT'}\le|T|=y$). So $Ma-\Lambda\ge(M-i-2y)\,a\ge(\frac14M-2y)\,a\ge\frac15Ma$ for large $n$.
+Each of the five cells $x_{ST'},x_{RT'},x_{TS'},x_{TR'},x_{TT'}$ is at most $y$, and with the products attached as in the table each such cell is multiplied by at most $2y$ (for $x_{TT'}$: $x_{ST'}\le y$ and $x_{TS'}+x_{TT'}\le|T|=y$). So $Ma-\Lambda\ge(M-i-2y)\,a\ge(\frac14M-2y)\,a\ge\frac15Ma$ for large $n$.
 \end{proof}
 
-\emph{The far pairs.} As in \Sref{128}: a point $v\notin\mathcal U\cup\mathcal U'$ has two requirements for $\omega$, an arrow into $S$ and an arrow into $X\cup T$; $\varrho=(1-2^{-k})(1-2^{-(k_X+y)})$; and
+\emph{The far pairs.} As in \Sref{128}: a point $v\notin\mathcal U\cup\mathcal U'$ has two requirements for $\omega$, an arrow into $S$ and an arrow into $R\cup T$; $\varrho=(1-2^{-k})(1-2^{-(k_R+y)})$; and
 \[
-\pi_0\ge2^{-\nu}\varrho^{\,n}(1-2^{-k_X})^{|\mathcal U|}(1-2^{-y})^{k+k_X}\ge(1-2/L)\,2^{-\nu}\varrho^{\,n}.
+\pi_0\ge2^{-\nu}\varrho^{\,n}(1-2^{-k_R})^{|\mathcal U|}(1-2^{-y})^{k+k_R}\ge(1-2/L)\,2^{-\nu}\varrho^{\,n}.
 \]
 So \eqref{eq:A1-15831-far} holds, and with \cref{lem:A1-inner-set-coinciding} the far pairs contribute at most $(1+o(1))\E[W'']^{2}$.
 
-\emph{The close pairs.} Let $i>\frac34M$. For $S'$, the sets $S'_{\mathrm{old}}$, $S'_{\mathrm{new}}$, $m=k-i<\frac14M$ and the kinds a (in $O$) and u (in $X\cup T$) with numbers $m_{\mathrm a},m_{\mathrm u}$ are as in \Sref{125}. For $T'$ let $T'_{\mathrm{new}}=T'\setminus T$, $j=|T'_{\mathrm{new}}|$, and call $z\in T'_{\mathrm{new}}$ of \emph{kind a} if $z\in O$, of \emph{kind x} if $z\in X$, and of \emph{kind s} if $z\in S\setminus S'$, with numbers $j_{\mathrm a},j_{\mathrm x},j_{\mathrm s}$; $j_{\mathrm s}\le m$.
+\emph{The close pairs.} Let $i>\frac34M$. For $S'$, the sets $S'_{\mathrm{old}}$, $S'_{\mathrm{new}}$, $m=k-i<\frac14M$ and the kinds a (in $O$) and u (in $R\cup T$) with numbers $m_{\mathrm a},m_{\mathrm u}$ are as in \Sref{125}. For $T'$ let $T'_{\mathrm{new}}=T'\setminus T$, $j=|T'_{\mathrm{new}}|$, and call $z\in T'_{\mathrm{new}}$ of \emph{kind a} if $z\in O$, of \emph{kind r} if $z\in R$, and of \emph{kind s} if $z\in S\setminus S'$, with numbers $j_{\mathrm a},j_{\mathrm r},j_{\mathrm s}$; $j_{\mathrm s}\le m$.
 
-We have $m+j\ge1$: if $m=0$ and $j=0$ then $S'=S$ and $T'=T$, hence $X'=X$ on $G_\omega\wedge G_{\omega'}$, and $\omega'=\omega$.
+We have $m+j\ge1$: if $m=0$ and $j=0$ then $S'=S$ and $T'=T$, hence $R'=R$ on $G_\omega\wedge G_{\omega'}$, and $\omega'=\omega$.
 
-Fix $\omega$, $S'$ and $T'$, and let $\mathcal U_0=\mathcal U\cup S'\cup T'$. We bound the sum of $\Pr(G_\omega\wedge G_{\omega'})$ over the configurations $\omega'=(S',X^{*},T')$.
+Fix $\omega$, $S'$ and $T'$, and let $\mathcal U_0=\mathcal U\cup S'\cup T'$. We bound the sum of $\Pr(G_\omega\wedge G_{\omega'})$ over the configurations $\omega'=(S',R^{*},T')$.
 
 \emph{The device.} $G^{-}_\omega$ is the event: (f), and (d1) for the points outside $\mathcal U_0$. The dropped requirements (d2), (d3), (d4) have probabilities at least $1-12L^{2}/n$, $1-1/L$ and $1-\alpha\ge1-2/L$, and at most $2M$ requirements (d1) are dropped (those of the points of $S'\cup T'$ outside $\mathcal U$), each of probability at least $1-3L/n$; so $\Pr(G^{-}_\omega)\le(1+o(1))\pi_0$. $G^{-}_\omega$ concerns only the forbidden arrows of $\omega$ and arrows that begin outside $\mathcal U_0$ and end in $S$.
 
@@ -1395,36 +1395,36 @@ Fix $\omega$, $S'$ and $T'$, and let $\mathcal U_0=\mathcal U\cup S'\cup T'$. We
 \emph{The cost arrows of $T'$.} If $G_{\omega'}$ holds, $T'$ is independent and sends no arrow into $S'$. Take
 \begin{itemize}
 \item for $z\in T'_{\mathrm{new}}$ of kind a: the $k$ arrows from $z$ to the points of $S'$, and the $y$ arrows from the points of $T'$ to $z$ (the loop at $z$ among them). None is forbidden for $\omega$, because $z\notin\mathcal U$.
-\item for $z\in T'_{\mathrm{new}}$ of kind x: the $y$ arrows from the points of $T'$ to $z$. None is forbidden for $\omega$, because no forbidden arrow of $\omega$ ends in $X$.
+\item for $z\in T'_{\mathrm{new}}$ of kind r: the $y$ arrows from the points of $T'$ to $z$. None is forbidden for $\omega$, because no forbidden arrow of $\omega$ ends in $R$.
 \item for $z$ of kind s: none.
 \end{itemize}
-These are $j_{\mathrm a}(k+y)+j_{\mathrm x}y$ different arrows (those into different points $z$ are different, and an arrow from $z$ into $S'$ is not an arrow into a point of $T'$). They begin in $T'\subseteq\mathcal U_0$. None has both ends in $S'$, so none is a cost arrow of $S'$. They do not depend on $X^{*}$.
+These are $j_{\mathrm a}(k+y)+j_{\mathrm r}y$ different arrows (those into different points $z$ are different, and an arrow from $z$ into $S'$ is not an arrow into a point of $T'$). They begin in $T'\subseteq\mathcal U_0$. None has both ends in $S'$, so none is a cost arrow of $S'$. They do not depend on $R^{*}$.
 
-\emph{One pair, and the sum over $X^{*}$.} All cost arrows begin in $\mathcal U_0$ and none is forbidden for $\omega$; so they are independent of $G^{-}_\omega$, and
+\emph{One pair, and the sum over $R^{*}$.} All cost arrows begin in $\mathcal U_0$ and none is forbidden for $\omega$; so they are independent of $G^{-}_\omega$, and
 \[
-\Pr\bigl(G^{-}_\omega\text{ and no cost arrow is present}\bigr)\le(1+o(1))\,\pi_0\;2^{-i(2m_{\mathrm a}+m_{\mathrm u})}\;2^{-j_{\mathrm a}(k+y)-j_{\mathrm x}y}.
+\Pr\bigl(G^{-}_\omega\text{ and no cost arrow is present}\bigr)\le(1+o(1))\,\pi_0\;2^{-i(2m_{\mathrm a}+m_{\mathrm u})}\;2^{-j_{\mathrm a}(k+y)-j_{\mathrm r}y}.
 \]
-For fixed $S'$ and $T'$ the events $G_\omega\wedge G_{\omega'}$ with different $X^{*}$ exclude each other ($X^{*}=Z(S')\setminus(S'\cup T')$), and all of them lie in the event on the left, which does not depend on $X^{*}$. So the sum over $X^{*}$ is at most the right side.
+For fixed $S'$ and $T'$ the events $G_\omega\wedge G_{\omega'}$ with different $R^{*}$ exclude each other ($R^{*}=Z(S')\setminus(S'\cup T')$), and all of them lie in the event on the left, which does not depend on $R^{*}$. So the sum over $R^{*}$ is at most the right side.
 
-\emph{Counting and summing.} Fix $\omega$ and the numbers $m_{\mathrm a},m_{\mathrm u},j_{\mathrm a},j_{\mathrm x},j_{\mathrm s}$. $S'$ can be chosen in at most $M^{m}n^{m_{\mathrm a}}(2M)^{m_{\mathrm u}}$ ways. For $T'$: its old points in $\binom yj\le y^{j}$ ways, its new points of kind a in at most $n^{j_{\mathrm a}}$ ways, of kind x in at most $M^{j_{\mathrm x}}$ ways, of kind s in at most $m^{j_{\mathrm s}}\le M^{j_{\mathrm s}}$ ways. With $2^{-i}\le n^{-3/4}$, $n2^{-(k+y)}=\beta\le\sqrt2/L$ and $M2^{-y}\le M/(2L^{2})\le1/L$, the close pairs with these numbers contribute at most
+\emph{Counting and summing.} Fix $\omega$ and the numbers $m_{\mathrm a},m_{\mathrm u},j_{\mathrm a},j_{\mathrm r},j_{\mathrm s}$. $S'$ can be chosen in at most $M^{m}n^{m_{\mathrm a}}(2M)^{m_{\mathrm u}}$ ways. For $T'$: its old points in $\binom yj\le y^{j}$ ways, its new points of kind a in at most $n^{j_{\mathrm a}}$ ways, of kind r in at most $M^{j_{\mathrm r}}$ ways, of kind s in at most $m^{j_{\mathrm s}}\le M^{j_{\mathrm s}}$ ways. With $2^{-i}\le n^{-3/4}$, $n2^{-(k+y)}=\beta\le\sqrt2/L$ and $M2^{-y}\le M/(2L^{2})\le1/L$, the close pairs with these numbers contribute at most
 \[
-2\pi_0\,\bigl(2M^{2}n^{-1/2}\bigr)^{m}\,(yM)^{j_{\mathrm s}}\Bigl(\frac{\sqrt2\,y}L\Bigr)^{j_{\mathrm a}}\Bigl(\frac yL\Bigr)^{j_{\mathrm x}}\le2\pi_0\,\bigl(2yM^{3}n^{-1/2}\bigr)^{m}\Bigl(\frac{2y}L\Bigr)^{j_{\mathrm a}+j_{\mathrm x}}.
+2\pi_0\,\bigl(2M^{2}n^{-1/2}\bigr)^{m}\,(yM)^{j_{\mathrm s}}\Bigl(\frac{\sqrt2\,y}L\Bigr)^{j_{\mathrm a}}\Bigl(\frac yL\Bigr)^{j_{\mathrm r}}\le2\pi_0\,\bigl(2yM^{3}n^{-1/2}\bigr)^{m}\Bigl(\frac{2y}L\Bigr)^{j_{\mathrm a}+j_{\mathrm r}}.
 \]
-Summing over the numbers with $m+j\ge1$ (if $m=0$ then $j_{\mathrm s}=0$ and $j_{\mathrm a}+j_{\mathrm x}=j\ge1$) and over $\omega$, the close pairs contribute at most $C_2\,\frac{\log L}L\,\E[W'']$. So $\E[W''^{2}]\le(1+o(1))\E[W'']^{2}+(1+o(1))\E[W'']$.
+Summing over the numbers with $m+j\ge1$ (if $m=0$ then $j_{\mathrm s}=0$ and $j_{\mathrm a}+j_{\mathrm r}=j\ge1$) and over $\omega$, the close pairs contribute at most $C_2\,\frac{\log L}L\,\E[W'']$. So $\E[W''^{2}]\le(1+o(1))\E[W'']^{2}+(1+o(1))\E[W'']$.
 
-\emph{Step 3.} As in \Sref{126}, with $X$ in place of $C$: $V_1$ is the set of points of $O$ that send no arrow into $X$, $V_2$ the set of those that send none into $T$, and $A=O\setminus(V_1\cup V_2)$. By (d4) they are disjoint, the points of $V_1$ send arrows into $T$ and those of $V_2$ into $X$. As there, $|V_1|\ge1.5L$, $|V_2|\ge n/(10L^{2})$, $|A|\ge n/2$, and every point sends an arrow into each of the three, outside an event of probability at most $2n^{-0.07}$. The family $S,X,T,V_1,V_2,A$ is a partition by \cref{lem:set-equations}:
+\emph{Step 3.} As in \Sref{126}, with $R$ in place of $C$: $V_1$ is the set of points of $O$ that send no arrow into $R$, $V_2$ the set of those that send none into $T$, and $A=O\setminus(V_1\cup V_2)$. By (d4) they are disjoint, the points of $V_1$ send arrows into $T$ and those of $V_2$ into $R$. As there, $|V_1|\ge1.5L$, $|V_2|\ge n/(10L^{2})$, $|A|\ge n/2$, and every point sends an arrow into each of the three, outside an event of probability at most $2n^{-0.07}$. The family $S,R,T,V_1,V_2,A$ is a partition by \cref{lem:set-equations}:
 \begin{itemize}
-\item $Z(S)=S\cup X\cup T$: by (f) and (d1);
-\item $Z(X)=V_1$: the points of $S\cup X\cup T$ send an arrow into $X$ by (d2), and a point of $O$ sends one exactly if it is not in $V_1$;
-\item $Z(T)=T\cup V_2$: the points of $T$ send no arrow into $T$ by (f), those of $S\cup X$ send one by (d3), and a point of $O$ sends one exactly if it is not in $V_2$;
+\item $Z(S)=S\cup R\cup T$: by (f) and (d1);
+\item $Z(R)=V_1$: the points of $S\cup R\cup T$ send an arrow into $R$ by (d2), and a point of $O$ sends one exactly if it is not in $V_1$;
+\item $Z(T)=T\cup V_2$: the points of $T$ send no arrow into $T$ by (f), those of $S\cup R$ send one by (d3), and a point of $O$ sends one exactly if it is not in $V_2$;
 \item $Z(V_1)=Z(V_2)=Z(A)=\emptyset$.
 \end{itemize}
 The end of the proof is as in \Sref{125}.
 \end{proof}
-\evidence{Two AI referee checks (S129). The first re-derived the lemma and tested it arrow by arrow on $1{,}831$ pairs (largest $\Lambda/(Ma)=0.751$); it checked the cost arrows case by case and by brute force on $39{,}993$ close pairs, and found, as a control, that for every point of kind x the arrows from the point into $S'$ included one forbidden for $\omega$, so they could not have been used; it checked all $36$ pairs of clusters in step~3 on $3{,}000$ sampled frames and recomputed the expected numbers. The second, by a different model, confirmed the proof.}
+\evidence{Two AI referee checks (S129). The first re-derived the lemma and tested it arrow by arrow on $1{,}831$ pairs (largest $\Lambda/(Ma)=0.751$); it checked the cost arrows case by case and by brute force on $39{,}993$ close pairs, and found, as a control, that for every point of kind r the arrows from the point into $S'$ included one forbidden for $\omega$, so they could not have been used; it checked all $36$ pairs of clusters in step~3 on $3{,}000$ sampled frames and recomputed the expected numbers. The second, by a different model, confirmed the proof.}
 
 \begin{remark}\label{rem:A1-seed-inner-set}
-The seed is $y_4$. The point $y_5$ has no loop either; its cluster is the small set $T$, and the cluster of $y_3$, the only other point with no arrow to $y_5$, is the large set $V_2$. The class $X\cup T$ of the seed has about $L+\log_2L$ points; $X$ has $L-\log_2L-O(1)$ of them, so that $V_1=Z(X)$ has $2L$ to $4L$ points. A new point of $T'$ that lies in $X$ (kind x) is the cheapest change: $T'$ is then another small independent subset of nearly the same class. Its cost arrows are the $y$ arrows from $T'$ to it, which leaves a factor $M2^{-y}\le1/L$; the arrows from it into $S$ cannot be used, since they are already forbidden for $\omega$. Numerically the expected number exceeds $1$ at all sizes from about $L=98$. Deleting $y_2$ or $y_3$ gives an absent frame, which is no contradiction: without $x$ the set $T$ would be the whole class, about $L$ independent points, and without $w_2$ it would be a kernel of the whole frame.
+The seed is $y_4$. The point $y_5$ has no loop either; its cluster is the small set $T$, and the cluster of $y_3$, the only other point with no arrow to $y_5$, is the large set $V_2$. The class $R\cup T$ of the seed has about $L+\log_2L$ points; $R$ has $L-\log_2L-O(1)$ of them, so that $V_1=Z(R)$ has $2L$ to $4L$ points. A new point of $T'$ that lies in $R$ (kind r) is the cheapest change: $T'$ is then another small independent subset of nearly the same class. Its cost arrows are the $y$ arrows from $T'$ to it, which leaves a factor $M2^{-y}\le1/L$; the arrows from it into $S$ cannot be used, since they are already forbidden for $\omega$. Numerically the expected number exceeds $1$ at all sizes from about $L=98$. Deleting $y_2$ or $y_3$ gives an absent frame, which is no contradiction: without $r$ the set $T$ would be the whole class, about $L$ independent points, and without $w_2$ it would be a kernel of the whole frame.
 \end{remark}
 
 
@@ -1483,22 +1483,22 @@ $16242555$ & $13\ 23\ 32\ 34\ 45\ 55$ & $y_5,y_4,y_3$ & yes & $y_1$ Z, $y_2$ B\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here ``$15$'' is the absent arrow $y_1\to y_5$, and so on. In the classifier the theorem is the rule \texttt{CentralFrames.seedClassTypedAtT} (status CHAIN). By the counts of the dependency map it is the first rule for $5$ classes with five non-central points and the only presence rule for $4$ of them. The classes $3667887$, $4128687$, $8252911$ and $16242555$ have no other proof in this book; $16244603$ is also accepted by a presence rule of the main chapters.
+Here ``$15$'' is the absent arrow $y_1\to y_5$, and so on. In the classifier the theorem is the rule \texttt{CentralFrames.seedClassTypedAtT} (status CHAIN). By the counts of the dependency map of the repository (\texttt{thesis/dependencies.md}) it is the first rule for $5$ classes with five non-central points and the only presence rule for $4$ of them. The classes $3667887$, $4128687$, $8252911$ and $16242555$ have no other proof in this book; $16244603$ is also accepted by a presence rule of the main chapters.
 
 The construction needs (R5). With $|T|\approx2\log_2L$, the set $Z(T)$ contains about $n/L^{2}$ points outside $S\cup C\cup T$, and all of them must lie in clusters of types Z or B. A cluster of type B receives no arrow from $T$, so it can only take the points of $Z(T)$ that receive no arrow from $T$, about a fraction $L^{-2}$ of them; a cluster of type Z must take the rest. The theorem says nothing about frames without (R5). Some of them (for instance with $t$ looped and no point of type Z or B, where $Z(T)=\emptyset$) need a large $T$ and a different proof. Only differences at $t$ are allowed: a further point with an absent arrow to or from $s$ or $c$ would have to be cut out of a pool defined by arrows that end in $S$ or $C$, which the conditioning on the configuration below has already fixed. Such points need other constructions (\Sref{112} and \Sref{126} to \Sref{129}).
 
 \begin{proof}
 \emph{Sizes, configurations, the event $G_\omega$.} Exactly as in \Sref{125}: $k$ is the smallest integer with $U=n2^{-k}\le2\sqrt2\,L$, $y=\lceil2\log_2L\rceil$, and $c$ the smallest integer with $\mu=n2^{-c}\le2y$. A configuration is a triple $\omega=(S,C,T)$ of disjoint sets of sizes $k,c,y$; $\mathcal U=S\cup C\cup T$, and $O$ is the set of the other points.
 
-If $t$ has no loop, the forbidden pairs ($S\to S$, $C\to S$, $T\to C$, $T\to T$), the event $G_\omega$ with its requirements (f), (d1), (d2), (d3), its probability $\pi$ and the number $W''$ of configurations for which $G_\omega$ holds are those of \Sref{125}, word for word.
+If $t$ has no loop, the forbidden pairs ($S\to S$, $C\to S$, $T\to C$, $T\to T$), the event $G_\omega$ with its requirements (f), (d1), (d2), (d3), its probability $\pi_0$ and the number $W''$ of configurations for which $G_\omega$ holds are those of \Sref{125}, word for word.
 
-If $t$ has a loop, the forbidden pairs are $S\to S$, $C\to S$ and $T\to C$ only, so $F=k^{2}+ck+yc$; and $G_\omega$ has the requirements (f), (d1), (d2), (d3) of \Sref{125} and
+If $t$ has a loop, the forbidden pairs are $S\to S$, $C\to S$ and $T\to C$ only, so $\nu=k^{2}+ck+yc$; and $G_\omega$ has the requirements (f), (d1), (d2), (d3) of \Sref{125} and
 \begin{itemize}
 \item[(d4)] every point of $T$ sends an arrow into $T$ (loops count).
 \end{itemize}
 The arrows of (d4) begin and end in $T$; the other requirements concern arrows that end in $S$ or $C$, or arrows from $S\cup C$ to $T$. So all requirements still concern disjoint sets of arrows, and
 \[
-\pi=2^{-F}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-y}(1-2^{-y})^{k+c}(1-2^{-y})^{y}.
+\pi_0=2^{-\nu}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-y}(1-2^{-y})^{k+c}(1-2^{-y})^{y}.
 \]
 In both cases $S$ determines the configuration: $C=Z(S)\setminus S$ by (f) and (d1), and $T=Z(C)$ by (f) and (d2), since the forbidden pair $T\to C$ is there in both cases.
 
@@ -1507,8 +1507,8 @@ In both cases $S$ determines the configuration: $C=Z(S)\setminus S$ by (f) and (
 \emph{Step 2: the second moment of $W''$.} Without a loop at $t$ this is step~2 of \Sref{125}, unchanged: $\E[W''^{2}]\le(1+o(1))\E[W'']^{2}+(1+o(1))\E[W'']$. With a loop at $t$ the same proof works with three changes.
 \begin{itemize}
 \item \emph{The lemma on coinciding forbidden arrows.} $\Lambda$ is now the sum of the products $x_{XX'}x_{YY'}$ over the nine pairs of forbidden pairs from $\{S\to S,C\to S,T\to C\}$; these are nine of the sixteen products of the lemma in the proof of \Sref{125}. Dropping the other seven products from $\Lambda$ only increases $Ma-\Lambda$. So the identity there becomes an inequality ``$\ge$'' with the same right-hand side, and $\Lambda\le\frac45Ma$ when $i\le\frac34M$, as before.
-\item \emph{The far pairs.} For a point $v\notin\mathcal U\cup\mathcal U'$ the requirements are those of \Sref{125}, since (d4) concerns only points of $T$. The lower bound for $\pi$ becomes $\pi\ge2^{-F}e_0^{\,n}(1-2^{-y})^{k+c+y}\ge(1-3/L)\,2^{-F}e_0^{\,n}$, with $e_0=(1-2^{-k})(1-2^{-c})$, and the bound $\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\pi^{2}2^{\Lambda}\Delta$ of \Sref{125} holds as before. The rest is unchanged.
-\item \emph{The close pairs.} The cost arrows are those of \Sref{125}: they begin in $U_0=\mathcal U\cup S'$ and are not forbidden for $\omega$, because an arrow is forbidden only if it ends in $S$ and begins in $S\cup C$, or ends in $C$ and begins in $T$. The event $G^{-}_\omega$ now also drops (d4), a requirement of points of $T\subseteq U_0$, and still $\Pr(G^{-}_\omega)\le(1+o(1))\pi$, since the dropped factor is $(1-2^{-y})^{-(k+c+y)}(1-3L/n)^{-2|U_0|}=1+o(1)$.
+\item \emph{The far pairs.} For a point $v\notin\mathcal U\cup\mathcal U'$ the requirements are those of \Sref{125}, since (d4) concerns only points of $T$. The lower bound for $\pi_0$ becomes $\pi_0\ge2^{-\nu}\varrho^{\,n}(1-2^{-y})^{k+c+y}\ge(1-3/L)\,2^{-\nu}\varrho^{\,n}$, with $\varrho=(1-2^{-k})(1-2^{-c})$, and the bound $\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\pi_0^{2}2^{\Lambda}\Delta$ of \Sref{125} holds as before. The rest is unchanged.
+\item \emph{The close pairs.} The cost arrows are those of \Sref{125}: they begin in $U_0=\mathcal U\cup S'$ and are not forbidden for $\omega$, because an arrow is forbidden only if it ends in $S$ and begins in $S\cup C$, or ends in $C$ and begins in $T$. The event $G^{-}_\omega$ now also drops (d4), a requirement of points of $T\subseteq U_0$, and still $\Pr(G^{-}_\omega)\le(1+o(1))\pi_0$, since the dropped factor is $(1-2^{-y})^{-(k+c+y)}(1-3L/n)^{-2|U_0|}=1+o(1)$.
 \end{itemize}
 
 \emph{Step 3: a good configuration gives a partition, with probability near $1$.} Fix $\omega$ and condition on $G_\omega$. This involves only arrows that end in $\mathcal U$ (for (d4), arrows inside $T$). In particular no arrow that ends in $O$ has been looked at, and no arrow from $O$ to $T$.
@@ -1550,7 +1550,7 @@ Let $W$ be the number of configurations for which $G_\omega$ holds and this succ
 \evidence{Two AI referee checks (S132). The first checked the hypotheses against what the proof uses, every ``not looked at'' claim of step~3 and every ordered pair of clusters, ran an independent version of the hypotheses over all classes with three to five non-central points (same result; none of them absent by any rule), and simulated class $16244603$ (all independent sets, the clusters as in the proof, a direct check of the definition): partitions in $3$ of $30$ frames with $n=40$, $1$ of $20$ with $n=50$ and $2$ of $10$ with $n=60$, and the direct check never failed. The exact expected numbers were computed by \texttt{thm132\_133\_expected.py}.}
 
 \begin{remark}
-With the sizes of the proof, the exact expected number $\E[W'']=N\pi$, evaluated on both sides of every jump of the integer sizes, exceeds $1$ at all sizes from about $L=144.7$ when $t$ has no loop (these are the values of \Sref{125}), and at all sizes $L\ge20$ that were scanned when $t$ has a loop. The theorem is asymptotic; no proof uses these numbers.
+With the sizes of the proof, the exact expected number $\E[W'']=N\pi_0$, evaluated on both sides of every jump of the integer sizes, exceeds $1$ at all sizes from about $L=144.7$ when $t$ has no loop (these are the values of \Sref{125}), and at all sizes $L\ge20$ that were scanned when $t$ has a loop. The theorem is asymptotic; no proof uses these numbers.
 \end{remark}
 
 \subsection{A three-level chain}
@@ -1610,7 +1610,7 @@ and $c$ the smallest integer with $\mu:=n2^{-c}\le(2\ln2)\,\ell$. So
 \[
 \sqrt2L<U\le2\sqrt2L,\qquad y<\tau\le2y\ (\alpha),\quad\tfrac y2<\tau\le y\ (\beta),\qquad(\ln2)\,\ell<\mu\le(2\ln2)\,\ell,
 \]
-and $L-\log_2(2\sqrt2L)\le k\le L$, $L-\log_2(2L)-1\le c\le L$, $L-\log_2(2y)\le\ell\le L$; also $2^{-k},2^{-c},2^{-\ell}\le3L/n$ and $2^{-y}\le L^{-2}$. ()
+and $L-\log_2(2\sqrt2L)\le k\le L$, $L-\log_2(2L)-1\le c\le L$, $L-\log_2(2y)\le\ell\le L$; also $2^{-k},2^{-c},2^{-\ell}\le3L/n$ and $2^{-y}\le L^{-2}$.
 
 \emph{Configurations.} A configuration is a quadruple $\omega=(S,C,T,Y)$ of disjoint sets of sizes $k,c,\ell,y$; $\mathcal U$ is their union and $O$ the set of the other points. Its forbidden pairs are
 \begin{center}
@@ -1623,7 +1623,7 @@ $\beta$ & $S\to S$, $C\to S$, $T\to C$, $T\to Y$, and $Y\to Y$ if $u$ has no loo
 \bottomrule
 \end{tabular}
 \end{center}
-with forbidden arrows as in \Sref{125} (loops included for $S\to S$ and $Y\to Y$); $F$ is their number. Let $G_\omega$ be the event that
+with forbidden arrows as in \Sref{125} (loops included for $S\to S$ and $Y\to Y$); $\nu$ is their number. Let $G_\omega$ be the event that
 \begin{itemize}
 \item[(f)] no forbidden arrow is present;
 \item[(d1)] every point outside $S\cup C$ sends an arrow into $S$;
@@ -1636,11 +1636,11 @@ with forbidden arrows as in \Sref{125} (loops included for $S\to S$ and $Y\to Y$
 \emph{Disjointness.} Sort the arrows by the set in which they end. Into $S$: the forbidden arrows from $S\cup C$, and the arrows of (d1), which begin outside $S\cup C$. Into $C$: the forbidden arrows from $T$, and those of (d2), which begin outside $T$. Into $T$: in variant $\alpha$ the forbidden arrows from $Y$ and those of (d3), which begin outside $Y$; in variant $\beta$ only those of (d3). Into $Y$: the forbidden arrows (from $Y$ if $u$ has no loop, and from $T$ in variant $\beta$) and those of (d4), which begin in $S\cup C\cup T$ ($\alpha$) or $S\cup C$ ($\beta$), together with $Y$ exactly when $u$ has a loop, and then $Y\to Y$ is not forbidden. Into $O$: only (d5). So the requirements concern disjoint sets of arrows. With $\varepsilon_Y=1$ if $u$ has a loop and $\varepsilon_Y=0$ otherwise,
 \[
 \begin{aligned}
-\pi_\alpha&=2^{-F}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-\ell}(1-2^{-\ell})^{n-y}(1-2^{-y})^{k+c+\ell+\varepsilon_Yy},\\
-\pi_\beta&=2^{-F}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-\ell}(1-2^{-\ell})^{n}(1-2^{-\ell})^{n-k-c-\ell-y}(1-2^{-y})^{k+c+\varepsilon_Yy}.
+\pi_\alpha&=2^{-\nu}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-\ell}(1-2^{-\ell})^{n-y}(1-2^{-y})^{k+c+\ell+\varepsilon_Yy},\\
+\pi_\beta&=2^{-\nu}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n-\ell}(1-2^{-\ell})^{n}(1-2^{-\ell})^{n-k-c-\ell-y}(1-2^{-y})^{k+c+\varepsilon_Yy}.
 \end{aligned}
 \]
-Let $\pi$ be $\pi_\alpha$ or $\pi_\beta$, and $W''$ the number of configurations for which $G_\omega$ holds; $\E[W'']=N\pi$ with $N=n!/(k!\,c!\,\ell!\,y!\,(n-|\mathcal U|)!)$.
+Let $\pi_0$ be $\pi_\alpha$ or $\pi_\beta$, and $W''$ the number of configurations for which $G_\omega$ holds; $\E[W'']=N\pi_0$ with $N=n!/(k!\,c!\,\ell!\,y!\,(n-|\mathcal U|)!)$.
 
 \emph{$S$ determines the configuration.} If $G_\omega$ holds, then $C=Z(S)\setminus S$ by (f) and (d1), and $T=Z(C)$ by (f) and (d2). In variant $\alpha$, $Y=Z(T)$ by (f) and (d3). In variant $\beta$, $Y$ is the set of the points outside $S\cup C\cup T$ that receive no arrow from $T$, by (f) and (d5).
 
@@ -1662,14 +1662,14 @@ Write $U=\gamma L$ with $\gamma\in(\sqrt2,2\sqrt2\,]$.
 \end{itemize}
 So $\E[W'']\ge\exp\bigl(L(\Phi_1(\gamma)-0.0597)-C_1\log^{2}L\bigr)$, and $\Phi_1(\gamma)=2+2\ln\gamma-\gamma\ge1.251$ on $(\sqrt2,2\sqrt2\,]$, as in \Sref{125}. This gives \eqref{eq:133-first}.
 
-\emph{Step 2: the second moment of $W''$.} For two configurations $\omega,\omega'$ there are sixteen cells $x_{XY'}$ ($X\in\{S,C,T,Y\}$, $Y'\in\{S',C',T',Y'\}$); let $a$ be their sum and $i=x_{SS'}$. The nine cells with $X\in\{S,C,T\}$ and $Y'\in\{S',C',T'\}$ are the \emph{large cells}, with sum $a_L$; the seven cells in the row of $Y$ or the column of $Y'$ are the \emph{small cells}, each at most $y$. Every row sum and column sum is at most $L<M$. A pair with $\omega'\ne\omega$ is \emph{close} if $i>\frac34M$ and \emph{far} otherwise.
+\emph{Step 2: the second moment of $W''$.} For two configurations $\omega,\omega'$ there are sixteen cells $x_{PQ'}$ ($P\in\{S,C,T,Y\}$, $Q'\in\{S',C',T',Y'\}$); let $a$ be their sum and $i=x_{SS'}$. The nine cells with $P\in\{S,C,T\}$ and $Q'\in\{S',C',T'\}$ are the \emph{large cells}, with sum $a_L$; the seven cells in the row of $Y$ or the column of $Y'$ are the \emph{small cells}, each at most $y$. Every row sum and column sum is at most $L<M$. A pair with $\omega'\ne\omega$ is \emph{close} if $i>\frac34M$ and \emph{far} otherwise.
 
 \begin{lemma}[coinciding forbidden arrows for \Sref{133}]\label{lem:133-coinciding}
 If $i\le\frac34M$, then $\Lambda\le\frac9{10}Ma_L+16\,y\,a$. So $\Lambda\le\frac{10}{11}Ma$ for large $n$.
 \end{lemma}
 
 \begin{proof}
-$\Lambda$ is the sum of the products $x_{XX'}x_{YY'}$ over the pairs of a forbidden pair $X\to Y$ of $\omega$ and a forbidden pair $X'\to Y'$ of $\omega'$ (as in \Sref{125}, for $S\to S$ and $Y\to Y$ this counts ordered pairs of points, loops included). There are at most five forbidden pairs on each side, so at most $25$ products. A product in which a forbidden pair involves $Y$ (or $Y'$) contains a cell of the row of $Y$ (or of the column of $Y'$), that is, a small cell.
+$\Lambda$ is the sum of the products $x_{PP'}x_{QQ'}$ over the pairs of a forbidden pair $P\to Q$ of $\omega$ and a forbidden pair $P'\to Q'$ of $\omega'$ (as in \Sref{125}, for $S\to S$ and $Y\to Y$ this counts ordered pairs of points, loops included). There are at most five forbidden pairs on each side, so at most $25$ products. A product in which a forbidden pair involves $Y$ (or $Y'$) contains a cell of the row of $Y$ (or of the column of $Y'$), that is, a small cell.
 
 \emph{The products of large cells} come from the pairs of forbidden pairs from $\{S\to S,C\to S,T\to C\}$:
 \[
@@ -1702,14 +1702,14 @@ The worst case of the lemma is the pair with $C'=C$, $T'=T$ and $|S\cap S'|=\fra
 
 \emph{The far pairs.} As in \Sref{125}, with these changes.
 \begin{itemize}
-\item \emph{The events $E_v$.} For $v\notin\mathcal U\cup\mathcal U'$, $E_v$ is the event that $v$ sends an arrow into $S$, into $C$ and into $T$, and in variant $\beta$ also that $v$ receives an arrow from $T$. These are the requirements of $v$ in (d1), (d2), (d3) and (d5). The arrows concerned join $v$ to $\mathcal U$; they are different for different $v$, and none of them is forbidden for $\omega$ or $\omega'$, since forbidden arrows join two points of $\mathcal U\cup\mathcal U'$. Let $e_0=\Pr(E_v)$: $e_0=(1-2^{-k})(1-2^{-c})(1-2^{-\ell})$ in variant $\alpha$ and $e_0=(1-2^{-k})(1-2^{-c})(1-2^{-\ell})^{2}$ in variant $\beta$. As $e_0\ge\frac12$, $\Pr(E_v\wedge E'_v)=e_0^{2}-(1-e_0)^{2}+\Pr(\neg E_v\wedge\neg E'_v)\le e_0^{2}\bigl(1+4\Pr(\neg E_v\wedge\neg E'_v)\bigr)$, as in \Sref{125}.
+\item \emph{The events $E_v$.} For $v\notin\mathcal U\cup\mathcal U'$, $E_v$ is the event that $v$ sends an arrow into $S$, into $C$ and into $T$, and in variant $\beta$ also that $v$ receives an arrow from $T$. These are the requirements of $v$ in (d1), (d2), (d3) and (d5). The arrows concerned join $v$ to $\mathcal U$; they are different for different $v$, and none of them is forbidden for $\omega$ or $\omega'$, since forbidden arrows join two points of $\mathcal U\cup\mathcal U'$. Let $\varrho=\Pr(E_v)$: $\varrho=(1-2^{-k})(1-2^{-c})(1-2^{-\ell})$ in variant $\alpha$ and $\varrho=(1-2^{-k})(1-2^{-c})(1-2^{-\ell})^{2}$ in variant $\beta$. As $\varrho\ge\frac12$, $\Pr(E_v\wedge E'_v)=\varrho^{2}-(1-\varrho)^{2}+\Pr(\neg E_v\wedge\neg E'_v)\le \varrho^{2}\bigl(1+4\Pr(\neg E_v\wedge\neg E'_v)\bigr)$, as in \Sref{125}.
 \item \emph{The probability $\Pr(\neg E_v\wedge\neg E'_v)$} is at most the sum, over a failing requirement of $\omega$ (no arrow from $v$ into $X$, $X\in\{S,C,T\}$, or no arrow from $T$ to $v$) and a failing requirement of $\omega'$, of the probability that both fail. These are at most $4\times4=16$ terms. Each is $2^{-|X|}2^{-(|X'|-|X\cap X'|)}$ or smaller; when one requirement is an arrow into $X$ and the other an arrow out of $X'$, the arrows are different and the term is $2^{-|X|-|X'|}$. And $2^{-|X|}\le3L/n$ for $X\in\{S,C,T\}$. Say that the pair has a \emph{large overlap} if $|X\cap X'|>|X'|-2\log_2L$ for some $X\in\{S,C,T\}$ and $X'\in\{S',C',T'\}$. Then
 \[
-\prod_v\Pr(E_v\wedge E'_v)\le e_0^{\,2(n-|\mathcal U\cup\mathcal U'|)}\Delta,\qquad\Delta\le e^{192/L}\ \text{without a large overlap},\qquad\Delta\le e^{192L}\ \text{always}.
+\prod_v\Pr(E_v\wedge E'_v)\le \varrho^{\,2(n-|\mathcal U\cup\mathcal U'|)}\Delta,\qquad\Delta\le e^{192/L}\ \text{without a large overlap},\qquad\Delta\le e^{192L}\ \text{always}.
 \]
-\item \emph{A lower bound for $\pi$.} Every factor of $\pi$ is at least the corresponding power of $e_0$ or of $1-2^{-y}$, and the exponents of $1-2^{-y}$ add up to at most $3L+y$. So $\pi\ge2^{-F}e_0^{\,n}(1-2^{-y})^{3L+y}\ge(1-4/L)\,2^{-F}e_0^{\,n}$. With $|\mathcal U\cup\mathcal U'|\le8M$ this gives, as in \Sref{125},
+\item \emph{A lower bound for $\pi_0$.} Every factor of $\pi_0$ is at least the corresponding power of $\varrho$ or of $1-2^{-y}$, and the exponents of $1-2^{-y}$ add up to at most $3L+y$. So $\pi_0\ge2^{-\nu}\varrho^{\,n}(1-2^{-y})^{3L+y}\ge(1-4/L)\,2^{-\nu}\varrho^{\,n}$. With $|\mathcal U\cup\mathcal U'|\le8M$ this gives, as in \Sref{125},
 \[
-\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi^{2}\,2^{\Lambda}\,\Delta .
+\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi_0^{2}\,2^{\Lambda}\,\Delta .
 \]
 \item \emph{Counting.} As in \Sref{125}, with four sets: the number of $\omega'$ with given cells of sum $a$ is at most $(1+o(1))N(M^{2}/n)^{a}$. There are at most $(a+1)^{16}$ patterns of cells with a given $a$, and at most $(4M)^{16}$ in all.
 \item \emph{Summing.} The pairs with $a=0$ have $\Lambda=0$ and no large overlap (as $k,c,\ell>2\log_2L$), and contribute at most $(1+o(1))\E[W'']^{2}$. For $a\ge1$, \cref{lem:133-coinciding} gives $2^{\Lambda}\le(2n)^{10a/11}$, so the pairs with given cells contribute at most $2\E[W'']^{2}(2M^{2}n^{-1/11})^{a}\Delta$. A large overlap has more than $L-4\log_2L>L/3$ points, all counted in $a$, and then $e^{192L}(2M^{2}n^{-1/11})^{a}\le n^{-L/40}$. So the far pairs with $a\ge1$ contribute at most
@@ -1718,11 +1718,11 @@ The worst case of the lemma is the pair with $C'=C$, $T'=T$ and $|S\cap S'|=\fra
 \]
 \end{itemize}
 
-\emph{The close pairs.} As in \Sref{125}, with these changes. Let $i>\frac34M$, $m=k-i\ge1$ (for $m=0$, $S'=S$ and the pair cannot occur), and call a new point of $S'$, that is a point of $S'\setminus S$, of \emph{kind a} if it lies in $O$ and of \emph{kind u} if it lies in $C\cup T\cup Y$; let $m_a$ and $m_u$ be their numbers. The points of kind u can be chosen in at most $(3M)^{m_u}$ ways.
+\emph{The close pairs.} As in \Sref{125}, with these changes. Let $i>\frac34M$, $m=k-i\ge1$ (for $m=0$, $S'=S$ and the pair cannot occur), and call a new point of $S'$, that is a point of $S'\setminus S$, of \emph{kind a} if it lies in $O$ and of \emph{kind u} if it lies in $C\cup T\cup Y$; let $m_{\mathrm a}$ and $m_{\mathrm u}$ be their numbers. The points of kind u can be chosen in at most $(3M)^{m_{\mathrm u}}$ ways.
 \begin{itemize}
-\item \emph{The cost arrows} are those of \Sref{125}: for every new point $z$ the $i$ arrows from the points of $S\cap S'$ to $z$, and for $z$ of kind a also the $i$ arrows from $z$ to the points of $S\cap S'$; $i(2m_a+m_u)$ arrows, all absent if $G_{\omega'}$ holds. None is forbidden for $\omega$: an arrow forbidden for $\omega$ that begins in $S$ ends in $S$, and $z\notin S$; and forbidden arrows join two points of $\mathcal U$, while a point of kind a is not in $\mathcal U$.
-\item \emph{One pair.} Let $U_0=\mathcal U\cup S'$, and let $G^{-}_\omega$ be (f) together with the requirements (d1), (d2), (d3), (d5) of the points outside $U_0$; so (d4) and all requirements of the points of $U_0$ are dropped. The dropped factor of $\pi$ is at most $(1-3L/n)^{-4|U_0|}(1-2^{-y})^{-(3L+y)}=1+o(1)$, so $\Pr(G^{-}_\omega)\le(1+o(1))\pi$. Every arrow involved in $G^{-}_\omega$ is forbidden for $\omega$ or has an end outside $U_0$ (the arrows of (d5) go from $T$ to a point outside $U_0$). The cost arrows join two points of $U_0$ and are not forbidden for $\omega$; so they are independent of $G^{-}_\omega$, and $\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi\,2^{-i(2m_a+m_u)}$.
-\item For a fixed $S'$ the events $G_{\omega'}$, over the configurations $\omega'$ with first set $S'$, exclude each other, because $S'$ determines the configuration. The old points can be chosen in $\binom km\le M^{m}$ ways and the new points of kind a in at most $n^{m_a}$ ways; with $2^{-i}\le n^{-3/4}$ the close pairs with given $m$ contribute at most $2\pi(m+1)(3M^{2}n^{-1/2})^{m}$, and all close pairs at most $n^{-1/3}\E[W'']$.
+\item \emph{The cost arrows} are those of \Sref{125}: for every new point $z$ the $i$ arrows from the points of $S\cap S'$ to $z$, and for $z$ of kind a also the $i$ arrows from $z$ to the points of $S\cap S'$; $i(2m_{\mathrm a}+m_{\mathrm u})$ arrows, all absent if $G_{\omega'}$ holds. None is forbidden for $\omega$: an arrow forbidden for $\omega$ that begins in $S$ ends in $S$, and $z\notin S$; and forbidden arrows join two points of $\mathcal U$, while a point of kind a is not in $\mathcal U$.
+\item \emph{One pair.} Let $U_0=\mathcal U\cup S'$, and let $G^{-}_\omega$ be (f) together with the requirements (d1), (d2), (d3), (d5) of the points outside $U_0$; so (d4) and all requirements of the points of $U_0$ are dropped. The dropped factor of $\pi_0$ is at most $(1-3L/n)^{-4|U_0|}(1-2^{-y})^{-(3L+y)}=1+o(1)$, so $\Pr(G^{-}_\omega)\le(1+o(1))\pi_0$. Every arrow involved in $G^{-}_\omega$ is forbidden for $\omega$ or has an end outside $U_0$ (the arrows of (d5) go from $T$ to a point outside $U_0$). The cost arrows join two points of $U_0$ and are not forbidden for $\omega$; so they are independent of $G^{-}_\omega$, and $\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi_0\,2^{-i(2m_{\mathrm a}+m_{\mathrm u})}$.
+\item For a fixed $S'$ the events $G_{\omega'}$, over the configurations $\omega'$ with first set $S'$, exclude each other, because $S'$ determines the configuration. The old points can be chosen in $\binom km\le M^{m}$ ways and the new points of kind a in at most $n^{m_{\mathrm a}}$ ways; with $2^{-i}\le n^{-3/4}$ the close pairs with given $m$ contribute at most $2\pi_0(m+1)(3M^{2}n^{-1/2})^{m}$, and all close pairs at most $n^{-1/3}\E[W'']$.
 \end{itemize}
 So $\E[W''^{2}]\le(1+o(1))\E[W'']^{2}+(1+o(1))\E[W'']$.
 
@@ -1806,7 +1806,6 @@ We write $\Phi_1(\gamma)=2+2\ln\gamma-\gamma$ as in \cref{sec:frame-215}, and $\
 \[
 \alpha L<U\le2\alpha L,\quad\gamma\in(\alpha,2\alpha],\quad L-\log_2(4\alpha L)<k<L,\quad\tfrac32<\mu\le3,\quad L-2<c<L,\quad L\le j<3L .
 \]
-()
 
 \emph{Configurations.} A configuration is $\omega=(S,C,T,Q)$, four disjoint sets of sizes $k,c,3,j$; $\mathcal U$ is their union, and $|\mathcal U|<6L$. Its forbidden pairs are
 \[
@@ -2421,7 +2420,7 @@ with $\varepsilon_n\to0$ not depending on $\omega$ (the bounds of \cref{lem:A1-c
 
 \section{An anchor with a seed}\label{sec:A1-anchor-seed}
 
-The theorems of this section extend \Sref{64} (\cref{thm:anchor-with-seed}): the cluster of a hosted point $y$ is a single point $v$, the \emph{anchor}; an independent set $S$ of prescribed size, the \emph{seed}, determines its class $Z(S)\setminus S$; and the clusters of the other points are read off from $S$ and from the arrows into $v$. Chapter~\ref{ch:presence-by-a-second-moment} only sketches the proof of \Sref{64}. The proofs here are written against its details, so we first give it in full (\cref{sec:A1-64-full}).
+The theorems of this section extend \Sref{64}: the cluster of a hosted point $y$ is a single point $v$, the \emph{anchor}; an independent set $S$ of prescribed size, the \emph{seed}, determines its class $Z(S)\setminus S$; and the clusters of the other points are read off from $S$ and from the arrows into $v$. \Cref{ch:presence-by-a-second-moment} only sketches the proof of \Sref{64}. The proofs here are written against its details, so we first give it in full (\cref{sec:A1-64-full}).
 
 \Sref{107} adds a fifth non-central point $z$ that only the seed point $s$ (and possibly $y$) misses. Its cluster is taken to be \emph{all} the candidates, with a prescribed size. \Sref{139} drops the arrow $z\to y$ and contains \Sref{107}. \Sref{140} splits the class of the seed into two clusters, told apart by the anchor. Later proofs build on these: \Sref{149} (a seed chain with a source) and \Sref{150} are written as changes to \Sref{107}, and \Sref{142} takes over the estimates of \Sref{140}. \Sref{142}, \Sref{143} and \Sref{150} follow in \cref{sec:A1-anchor-seed-more}.
 
@@ -2455,7 +2454,7 @@ Let $W$ be the number of configurations for which $H_\omega$ holds. The six requ
 \[
 F_\omega=(T\times S)\cup\bigl((T\cup\{v\})\times\{v\}\bigr),\qquad |F_\omega|=f:=(k+c)k+k+c+1,
 \]
-(h5) concerns arrows from outside $T$ into $S$, and (h6) arrows into $C$. So, writing $\vartheta$ for the probability of $H_\omega$ (the letter $\pi$ is reserved for the Poisson probabilities),
+(h5) concerns arrows from outside $T$ into $S$, and (h6) arrows into $C$. So, writing $\vartheta$ for the probability of $H_\omega$,
 \begin{equation}\label{eq:A1-64-theta}
 \vartheta:=\Pr(H_\omega)=2^{-f}(1-2^{-k})^{n-k-c}(1-2^{-c})^{n},\qquad \E[W]=N\vartheta,\qquad N=n\binom{n-1}{k}\binom{n-1-k}{c}.
 \end{equation}
@@ -2516,7 +2515,7 @@ Then $\Delta\le e^{16U}\le e^{46L}$ in every case. Say that the pair has a \emph
 \end{equation}
 where the $o(1)$ depends only on $n$.
 
-\emph{The number $\Lambda$.} Let $a_1=|S\cap C'|$, $a_2=|C\cap C'|$, $a_3=|C\cap S'|$ and $A=a_1+a_2+a_3$, so that $|T\cap T'|=i+A$. Let $\nu$ be the number of the following three statements that hold: $v'\in S$; $v\in S'$; $v=v'$. The third excludes the other two, so $\nu\le2$. The set $F_\omega\cap F_{\omega'}$ is the union of four parts: $(T\cap T')\times(S\cap S')$, with $(i+A)i$ elements; $\bigl(T\cap(T'\cup\{v'\})\bigr)\times\{v'\}$ if $v'\in S$; $\bigl((T\cup\{v\})\cap T'\bigr)\times\{v\}$ if $v\in S'$; and $\bigl((T\cup\{v\})\cap(T'\cup\{v'\})\bigr)\times\{v\}$ if $v=v'$. Each of the last three has at most $i+A+1$ elements. Hence
+\emph{The number $\Lambda$.} Let $a_1=|S\cap C'|$, $a_2=|C\cap C'|$, $a_3=|C\cap S'|$ and $A=a_1+a_2+a_3$, so that $|T\cap T'|=i+A$. Let $\nu$ be the number of the following three statements that hold: $v'\in S$; $v\in S'$; $v=v'$. (In the sketch of \cref{ch:presence-by-a-second-moment} this number is called $z$.) The third excludes the other two, so $\nu\le2$. The set $F_\omega\cap F_{\omega'}$ is the union of four parts: $(T\cap T')\times(S\cap S')$, with $(i+A)i$ elements; $\bigl(T\cap(T'\cup\{v'\})\bigr)\times\{v'\}$ if $v'\in S$; $\bigl((T\cup\{v\})\cap T'\bigr)\times\{v\}$ if $v\in S'$; and $\bigl((T\cup\{v\})\cap(T'\cup\{v'\})\bigr)\times\{v\}$ if $v=v'$. Each of the last three has at most $i+A+1$ elements. Hence
 \begin{equation}\label{eq:A1-64-Lambda}
 \Lambda\le i^{2}+iA+\nu\,(i+A+1).
 \end{equation}
@@ -2563,7 +2562,7 @@ Compared with the proof of \Sref{45}, one range of $|S\cap S'|$ fewer is needed:
 
 \subsection{A source that only the seed misses}
 
-\Sref{107} extends \Sref{64} by a point $z$ that only the seed point $s$ misses, and possibly $y$. A general lemma on adding such a source (not included in this book) does not apply: it needs at least $(1+\delta)L$ candidates for the new cluster, but here the cluster must lie among the points that send an arrow to the anchor, so it has only about $U/2$ candidates ($U/4$ if $y\not\to z$), less than $(1+\delta)L$ at some positions of $n$. Instead the new cluster is taken to be \emph{all} of these candidates, with a prescribed size, and the proof of \Sref{64} is repeated with one more determined level.
+\Sref{107} extends \Sref{64} by a point $z$ that only the seed point $s$ misses, and possibly $y$. The general device for adding such a source (a repository statement not reproduced in Part~1; see \cref{sec:A1-two-choices}) does not apply: it needs at least $(1+\delta)L$ candidates for the new cluster, but here the cluster must lie among the points that send an arrow to the anchor, so it has only about $U/2$ candidates ($U/4$ if $y\not\to z$), less than $(1+\delta)L$ at some positions of $n$. Instead the new cluster is taken to be \emph{all} of these candidates, with a prescribed size, and the proof of \Sref{64} is repeated with one more determined level.
 
 \begin{theorem}\stno{107}\label{thm:anchor-seed-source}
 Let $p=\frac12$. Let $\F$ have exactly five non-central points $y,h,s,c,z$ such that
@@ -2894,7 +2893,7 @@ This section continues \cref{sec:A1-anchor-seed}. In \Sref{64} and its extension
 \item \Sref{143}: frame $215$ with a complete point and a further point $y$ that misses exactly one arrow to or from frame $215$. The cluster of $y$ is a \emph{thin anchor}, a set of about $\log_2L$ points.
 \item \Sref{150}: the anchor is a set of three points that lies inside the class of the seed.
 \end{itemize}
-All three are for $p=\frac12$. Throughout, $L=\log_2n$, and statements hold for large $n$. For a point $v$, $\mathrm{Pre}(v)$ is the set of points other than $v$ that send an arrow to $v$, and $\mathrm{Zv}(v)$ the set of points other than $v$ that send none. Hosts are as in \cref{def:host}, and the sets $N_t$ are those of \cref{lem:set-equations}: a cover of the points by disjoint non-empty sets $P_x$ and $P_t$ is an $\F$-partition as soon as $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every non-central $t$ and $Z(P_x)=\emptyset$. In the lists of absent arrows, ``$14$'' stands for the absent arrow $y_1\to y_4$. A pair of configurations has a \emph{large overlap} if $|X\cap X'|>|X'|-2\log_2L$ for a set $X$ of the one and a set $X'$ of the other, as in \Sref{48}.
+All three are for $p=\frac12$. Throughout, $L=\log_2n$, and ``for large $n$'' is understood. For a point $v$, $\mathrm{Pre}(v)$ is the set of points other than $v$ that send an arrow to $v$, and $\mathrm{Zv}(v)$ the set of points other than $v$ that send none. Hosts are as in \cref{def:host}, and the sets $N_t$ are those of \cref{lem:set-equations}: a cover of the points by disjoint non-empty sets $P_x$ and $P_t$ is an $\F$-partition as soon as $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every non-central $t$ and $Z(P_x)=\emptyset$. In the lists of absent arrows, ``$14$'' stands for the absent arrow $y_1\to y_4$. A pair of configurations has a \emph{large overlap} if $|X\cap X'|>|X'|-2\log_2L$ for a set $X$ of the one and a set $X'$ of the other, as in \Sref{48}.
 
 Two facts are used repeatedly. First, by Chernoff's bound and a union bound over the $n^2$ pairs $(v,w)$, the event $E_*$ of \eqref{eq:A1-Estar}, restated here,
 \begin{equation*}
@@ -3457,9 +3456,9 @@ and relative to $(\E W)^2$ the sum over $1\le m\le L/2$ is $O\bigl(bL^3/(n\E W)\
 
 This section extends \Sref{79}, on the frames $46973$ and $40699$, to frames with five non-central points; the next (\cref{sec:A1-mutual-pairs-more}) treats further frames with a mutual pair. All results are for $p=\frac12$. The core is the same throughout: two points $\mathsf r,\mathsf q$ with loops and no arrows between them, and a third point $\mathsf t$ with a loop and no arrow to $\mathsf q$, so that $N_{\mathsf r}=\{\mathsf q\}$ and $N_{\mathsf q}=\{\mathsf r,\mathsf t\}$. With $R,Q,T$ the clusters of $\mathsf r,\mathsf q,\mathsf t$, the set $R$ determines the rest: $Q=Z(R)$ and $T=Z(Q)\setminus R$. The overlaps of two configurations are controlled by \Sref{80}, applied as it stands or to fewer sets, and by the near and the swapped pairs of the proof of \Sref{79}.
 
-Notation is that of the proof of \Sref{79}: $L=\log_2n$, $M=L+1$; $r$, $g=r-1$, $t$ are the sizes of $R$, $Q$, $T$ (the letter $q$ is kept for $1-p$, so the statement files' $q$ for the size of $Q$ is written $g$ here); $\rho=n2^{-r}\in(\frac L{\sqrt2},\sqrt2L]$ and $\varsigma=n2^{-g}=2\rho$; ``for large $n$'' is understood, and $C_0,C_1,\dots$ are absolute constants.
+Notation is that of the proof of \Sref{79}: $L=\log_2n$, $M=L+1$; $r$, $g=r-1$, $t$ are the sizes of $R$, $Q$, $T$ (the letter $q$ is kept for $1-p$, so the size of $Q$ is $g$, as in \cref{sec:mutual-pairs}); $\rho=n2^{-r}\in(\frac L{\sqrt2},\sqrt2L]$ and $\varsigma=n2^{-g}=2\rho$; ``for large $n$'' is understood, and $C_0,C_1,\dots$ are absolute constants.
 
-The three results of this section play different roles. \Cref{st:118} is needed for one class with five non-central points, $20445039$, which no theorem of the main chapters accepts; \Cref{st:131} is needed for two, $8255343$ and $16119663$. \Cref{st:115} is not needed for any class: its class is accepted by \Sref{118} and by \Sref{191}. It is included because it is where \cref{lem:mutual-pair-coinciding} is first carried over to a fourth set of any size, a step that the proof of \Sref{155} repeats.
+The three results of this section play different roles. \Sref{118} is needed for one class with five non-central points, $20445039$, which no theorem of the main chapters accepts; \Sref{131} is needed for two, $8255343$ and $16119663$. \Sref{115} is not needed for any class: its class is accepted by \Sref{118} and by \Sref{191}. It is included because it is where \cref{lem:mutual-pair-coinciding} is first carried over to a fourth set of any size, a step that the proof of \Sref{155} repeats.
 
 \subsection{Frame 46973 with its last point doubled}
 

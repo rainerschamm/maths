@@ -91,7 +91,7 @@ $N_2=[c=1\text{ and }r_S=0]+\#\{\sigma=(c_\sigma,X)\in W:c_\sigma=1,\ d_1\notin 
 \end{itemize}
 \end{definition}
 
-(The number $\lambda$ here is local to this section; it is not the $\lambda$ of the classification of small frames.) As will be seen, $2^{-k}\lambda$ is the probability that a point is \emph{forbidden}, $\theta m_ek$ is the typical number of points of type $e_0$, and $N_2$ counts the special points that are cut off from $S$ in both directions, each of which costs a factor $n^{-1}$.
+(The number $\lambda$ here, and its analogues in \cref{sec:more-realisation}, has no relation to the $\lambda$ used in the proofs of \cref{ch:absence-by-structure}.) As will be seen, $2^{-k}\lambda$ is the probability that a point is \emph{forbidden}, $\theta m_ek$ is the typical number of points of type $e_0$, and $N_2$ counts the special points that are cut off from $S$ in both directions, each of which costs a factor $n^{-1}$.
 
 \begin{theorem}\stno{223}\label{thm:realisation-criterion}
 Let $p=\frac12$. Let $\tau=(c,T)$ be a $3$-type, $\Sigma$ a scheme for $\tau$ and $\theta>0$ such that
@@ -572,7 +572,7 @@ and take the valuation true exactly on $S\cup W\cup P_1$. Let $D_Z$ be the event
 \end{itemize}
 This is the configuration of \Sref{223} without $G$ ($h=0$), with a forbidden event that concerns only $r$. Each special point $x$ has $\ell_x$ blocks of $k$ prescribed arrows: one for $S\not\to x$ if $x$ has the colour $1$, one for $x\not\to S$ if $x$ has no arrows into $S$, and one for $S\to x$ or $S\not\to x$ if $x$ is designated and $\delta\ne\mathrm{rand}$. So $\ell_x=2$ for exactly $N_2$ points. The event in (X5) for $v\notin Z$ has probability $\nu=2^{-k}\lambda$. With $u=n2^{-k}$ and $M=\binom nk2^{-k^2}$, as in \Sref{223},
 \[
-\E Y=M\,e^{-u\lambda}\prod_{x\in P}n^{1-c_x}\cdot2^{O(\log k)},\qquad
+\E Y=M\,e^{-u\lambda}\prod_{x\in P}n^{1-\ell_x}\cdot2^{O(\log k)},\qquad
 \log\E Y\ge k\Bigl(\frac{1+\ln\theta-\theta\lambda}{\ln2}-N_2\Bigr)+O(\log k)\to\infty
 \]
 by (K2), where $Y$ is the number of configurations with $D_Z$.
@@ -582,7 +582,7 @@ Under (K2), $\E[Y^2]\le(1+o(1))(\E Y)^2$ along $n_k$.
 \end{lemma}
 
 \begin{proof}
-This is \cref{lem:223-second} in the proof of \Sref{223} with $h=0$. Its proof uses only the following, all of which hold here: the forbidden event of a point outside $Z\cup Z'$ concerns the arrows between it and $Z\cup Z'$; being forbidden for $Z'$ needs no arrow into $S'\setminus Z$; the arrows prescribed by both $Z$ and $Z'$ number at most $i^2+i\ell_Q+\alpha_0$; and $c_\rho\le2$ for every role $\rho$, with $c_\rho=2$ only for the $N_2$ special points with two blocks. The set $W$ is defined from the arrows and adds no prescription, so no correlation.
+This is \cref{lem:223-second} in the proof of \Sref{223} with $h=0$. Its proof uses only the following, all of which hold here: the forbidden event of a point outside $Z\cup Z'$ concerns the arrows between it and $Z\cup Z'$; being forbidden for $Z'$ needs no arrow into $S'\setminus Z$; the arrows prescribed by both $Z$ and $Z'$ number at most $i^2+i\ell_Q+\alpha_0$; and $\ell_\rho\le2$ for every role $\rho$, with $\ell_\rho=2$ only for the $N_2$ special points with two blocks. The set $W$ is defined from the arrows and adds no prescription, so no correlation.
 \end{proof}
 
 \emph{The structure given $D_Z$.} As in \Sref{223}: given $D_Z$ the prescribed arrows are fixed; the pattern of each point $v\notin Z$ (its arrows into $S\cup P$ and the arrows from $P$ to $v$) is uniform on the patterns that are not forbidden, independently; the arrows from $S$ to points outside $Z$ are fair coins, independent of the patterns, and so are all other arrows. A point $v\notin Z$ is \emph{bulk} if it has an arrow into $S$ and is not in $W$. Fix $\varepsilon>0$ with $(1-\varepsilon)\theta2^{-e}>1+\varepsilon$; this uses $\theta>2^e$.
@@ -653,8 +653,9 @@ This section is the depth-$3$ analogue of \cref{ch:no-limiting-probability}, and
 
 Throughout the section $p=\frac12$, logarithms are to base $2$, and $\G_n$ is the random frame with $n$ points, each of the $n^2$ arrows (loops included) present independently with probability $\frac12$. We use the $1$-types $g_0,g_1,d_1,e_0$ of \cref{def:one-types} and write $2$- and $3$-types as in \cref{sec:three-types}. In this section
 \[
-A=(0,\{g_0,d_1,e_0\}).
+A=(0,\{g_0,d_1,e_0\}),
 \]
+which is not the $2$-type $A=(0,\{g_0,g_1,d_1\})$ of \cref{sec:critical-type,sec:first-witness}.
 
 \begin{definition}\label{def:tau2}
 The types $\tau_2$, $\tau_2'$, $\tau_2''$ are
@@ -1391,7 +1392,7 @@ The refutation of Conjecture~4.5 by $\neg\hat\upsilon_1$ is, like the others in 
 
 \emph{$\upsilon_2$ and $\upsilon_3$.} The type $\upsilon_3$ frees the successors of $r$ in $D$, which removes the cost $2^{-k}$ but keeps the witness $y_C$. Its first moment behaves like that of $\tau_2$: numerically its largest value over a period is $2^{-2.35}$ near $2^{40}$ and $2^{-2.19}$ near $2^{640}$. The type $\upsilon_2$ frees the successors of $r$ in $E$. Its first moment grows like $k$ in the window: numerically $2^{2.7}$ near $2^{40}$ and $2^{7.1}$ near $2^{640}$. That is the regime of $T_2$ (\cref{thm:T2-critical,thm:T2-realised}). \Sref{235} shows that both are realised along $\lceil2k2^k\rceil$, $\upsilon_3$ with probability at least $0.0143$ and $\upsilon_2$ with probability tending to $1$, and \Sref{238} gives frames that are not absent.
 
-\emph{The types $\psi_1,\psi_2,\psi_3$.} In each, the cost of order $2^{-k}$ on the successors of $r$ in $D$ disappears without a compensating witness. So the first moment is larger by a factor of order $2^k$, with exponent $2kg(\theta)+k\ln2$, which is positive for $\theta$ between about $0.77$ and $4.1$, a range wider than a factor $2$. For $\psi_1$ and $\psi_2$ this is the right picture: \Sref{233} shows that they are realised with probability tending to $1$ at all sizes. For $\psi_3$ it is misleading: there the first moment over $(D,r,y_C,y_B)$ is large only because, given $D$, $y_C$ and $y_B$, about $n/4$ points can serve as $r$; counted without $r$ it behaves like the first moment of $T_2$ (\Sref{233}, \Sref{235}).
+\emph{The types $\psi_1,\psi_2,\psi_3$.} In each, the cost of order $2^{-k}$ on the successors of $r$ in $D$ disappears without a compensating witness. So the first moment is larger by a factor of order $2^k$, with exponent $2kg(\theta)+k\ln2$, which is positive for $\theta$ between about $0.77$ and $4.15$, a range wider than a factor $2$. For $\psi_1$ and $\psi_2$ this is the right picture: \Sref{233} shows that they are realised with probability tending to $1$ at all sizes. For $\psi_3$ it is misleading: there the first moment over $(D,r,y_C,y_B)$ is large only because, given $D$, $y_C$ and $y_B$, about $n/4$ points can serve as $r$; counted without $r$ it behaves like the first moment of $T_2$ (\Sref{233}, \Sref{235}).
 \end{remark}
 
 % Chapter 14, part E: Two types realised at all sizes. Drafted from statements 233, 234; not reviewed by a person.

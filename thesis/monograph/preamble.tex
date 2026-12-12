@@ -28,6 +28,11 @@
 
 % The five divisions of Part 1 are called Sections (the whole is Part 1 of two).
 \renewcommand{\partname}{Section}
+% So that references to ordinary sections are not confused with the five Sections: \cref prints them with a paragraph sign.
+\crefname{section}{\S}{\S\S}
+\Crefname{section}{\S}{\S\S}
+\crefname{subsection}{\S}{\S\S}
+\Crefname{subsection}{\S}{\S\S}
 
 % Statement numbers of the repository (thesis/statements/NNN-*.md).
 % \stno{171} at the start of a result: labels it st:171 and prints the marker [S171].

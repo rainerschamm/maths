@@ -26,7 +26,7 @@ Let $0.0491<q<0.2514$, that is, $0.7486<p<0.9509$. Then for every frame $\F$ of 
 \[
 \liminf_{n\to\infty}\Pr(\G_n\onto\F)=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\onto\F)=1 .
 \]
-So $\chi_\F$ has no asymptotic probability: it is valid in almost all frames of some sizes and in almost none of others. The half $\limsup=1$ is proved in closed form, for $q_0<q<1$ with $q_0=0.0490381$. The half $\liminf=0$ rests on a floating-point computation of an explicit function of $q$ (see the proof).
+So $\chi_\F$ has no limiting probability: it is valid in almost all frames of some sizes and in almost none of others. The half $\limsup=1$ is proved in closed form, for $q_0<q<1$ with $q_0=0.0490381$. The half $\liminf=0$ rests on a floating-point computation of an explicit function of $q$ (see the proof).
 \end{corollary}
 
 \begin{proof}
@@ -305,7 +305,7 @@ Let $p=\frac12$ and let $\F$ be one of the frames $13111$, $14139$, $15159$, $30
 \[
 \liminf_{n\to\infty}\Pr(\G_n\onto\F)=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\onto\F)=1 .
 \]
-So $\chi_\F$ has no asymptotic probability at $p=\frac12$: it is valid in almost all frames of most sizes, and fails in almost all frames of infinitely many other sizes. These frames are oscillating (\cref{def:categories}).
+So $\chi_\F$ has no limiting probability at $p=\frac12$: it is valid in almost all frames of most sizes, and fails in almost all frames of infinitely many other sizes. These frames are oscillating (\cref{def:categories}).
 \end{corollary}
 
 \begin{proof}
@@ -331,7 +331,7 @@ So there is a size $n_k$ between $2^{k+1}k$ and $2^{k+2}k$ with $|\phi_k(n_k)|<1
 \item \emph{In the classifier.} Before \cref{thm:present-at-exceptional-sizes} these four frames had the holding label \emph{almost absent}; they now have the status OSCILLATING. The same classifier rule, which also uses \Sref{83}, is the first rule for $16$ classes with five non-central points.
 \end{itemize}
 
-\emph{An open point: the gap between the two halves.} \Cref{thm:present-at-exceptional-sizes} needs a lattice point $\gamma$ with $|\gamma-2|\le KL^{-1/2}$, and \cref{cor:almost-absent-density} needs that no lattice point lies within $2KL^{-1/2}\log L$ of $2$. For the sizes in between, where the point of $\Lam_n$ nearest to $2$ satisfies $KL^{-1/2}<|\gamma-2|<K'L^{-1/2}\log L$, the expected number of configurations lies between a negative power of $L$ and $\sqrt L$, and neither argument applies as written. What is proved is $\liminf=0$, $\limsup=1$, and convergence to $0$ on a set of sizes of natural density $1$. The referee of \cref{thm:almost-absent} noted that its error term is in fact $O(\log L)$, so that \cref{cor:almost-absent-density} would need only $|\gamma-2|\ge K'\sqrt{\log L/L}$ and the gap would shrink to $KL^{-1/2}<|\gamma-2|<K'\sqrt{\log L/L}$; this has not been written out. The same mechanism, a first moment of order one inside a window of sizes of density zero, comes back at depth~$3$ (\cref{ch:types-of-depth-three}: \Sref{209} and \Sref{213}).
+\emph{An open point: the gap between the two halves.} \Cref{thm:present-at-exceptional-sizes} needs a lattice point $\gamma$ with $|\gamma-2|\le KL^{-1/2}$, and \cref{cor:almost-absent-density} needs that no lattice point lies within $2KL^{-1/2}\log L$ of $2$. For the sizes in between, where the point of $\Lam_n$ nearest to $2$ satisfies $KL^{-1/2}<|\gamma-2|<K'L^{-1/2}\log L$, the expected number of configurations lies between a negative power of $L$ and $\sqrt L$, and neither argument applies as written. What is proved is $\liminf=0$, $\limsup=1$, and convergence to $0$ on a set of sizes of natural density $1$. The referee of \cref{thm:almost-absent} noted that its error term is in fact $O(\log L)$, so that \cref{cor:almost-absent-density} would need only $|\gamma-2|\ge K'\sqrt{\log L/L}$ and the gap would shrink to $KL^{-1/2}<|\gamma-2|<K'\sqrt{\log L/L}$; this has not been written out. The same mechanism, a first moment of order one inside a window of sizes of density $0$, comes back at depth~$3$ (\cref{ch:types-of-depth-three}: \Sref{209} and \Sref{213}).
 
 % Chapter 8, part B1: Oscillation with an upper limit below one. Drafted from statements 93, 94, 159; not reviewed by a person.
 
@@ -500,14 +500,14 @@ It remains to sum over $v'$; the set $T'$ is determined by $R'$ and $Q'$. If $v'
 (5M+2)\sum_\omega\sum_{m\ge1}2\varpi_t\Bigl(\frac{13L^{3}}n\Bigr)^{m}\le\frac{C_5L^{4}}n\,\E W.
 \]
 
-\emph{The swapped pairs.} The same, with the argument for swapped pairs in the proof of \cref{thm:mutual-pair-frames}: $|R'|=r>g=|Q|$ holds here too, and the fourth class is empty. Again the arrows that end in $v$ are not used. If $v\in M'$, it gets the factor $2^{-(g-j)}$ in place of $4^{-(g-j)}$, which multiplies the sum over the sets $M'$ by at most $1+m'2^{g-j}/n\le2$; if $v\in J'$, it gets $2^{-r}$, which adds the term $2^{-r}=\rho/n$ to the sum for $J'$. The bound $2\varpi_t(8L^{3}/n)^{m'}$ becomes $4\varpi_t(8L^{3}/n)^{m'}$, and the sum over $v'$ is as for the near pairs: at most $\frac{C_5L^{4}}n\E W$.
+\emph{The swapped pairs.} The same, with the argument for swapped pairs in the proof of \cref{thm:mutual-pair-frames}: $|R'|=r>g=|Q|$ holds here too, and the fourth cluster is empty. Again the arrows that end in $v$ are not used. If $v\in M'$, it gets the factor $2^{-(g-j)}$ in place of $4^{-(g-j)}$, which multiplies the sum over the sets $M'$ by at most $1+m'2^{g-j}/n\le2$; if $v\in J'$, it gets $2^{-r}$, which adds the term $2^{-r}=\rho/n$ to the sum for $J'$. The bound $2\varpi_t(8L^{3}/n)^{m'}$ becomes $4\varpi_t(8L^{3}/n)^{m'}$, and the sum over $v'$ is as for the near pairs: at most $\frac{C_5L^{4}}n\E W$.
 
 This proves \eqref{eq:93-second}.
 \end{proof}
 \evidence{Two AI referee checks (S93). The first carried the changes through the far, near and swapped arguments of \cref{thm:mutual-pair-frames}, confirmed the formula for $\varpi_t$ by enumerating all $2^{25}$ frames on five points for four choices of the sizes, and confirmed the passage to a partition by planting configurations in small frames for all sixteen classes. The second found step~1 complete, and step~2 proved in full by part~(c) of \Sref{160}, which uses the window only through facts that hold for the sizes $\mathcal N_g$ as well.}
 
 \begin{remark}\label{rem:mutual-pair-hosted}
-(a) \emph{How fully this is written out.} The sizes, the configurations, the passage to a partition, step~1 and the treatment of the point $v$ in step~2 are written out. The bound \eqref{eq:93-pair} for one far pair and the sums for the near and swapped pairs are those of \cref{thm:mutual-pair-frames}, with the changes stated; \cref{lem:mutual-pair-coinciding} is used as it stands, with an empty fourth class. A self-contained version of step~2, with a wider window for $|T|$, is part of the proof of \Sref{160} in \cref{sec:poisson-limit}.
+(a) \emph{How fully this is written out.} The sizes, the configurations, the passage to a partition, step~1 and the treatment of the point $v$ in step~2 are written out. The bound \eqref{eq:93-pair} for one far pair and the sums for the near and swapped pairs are those of \cref{thm:mutual-pair-frames}, with the changes stated; \cref{lem:mutual-pair-coinciding} is used as it stands, with an empty fourth cluster. A self-contained version of step~2, with a wider window for $|T|$, is part of the proof of \Sref{160} in \cref{sec:poisson-limit}.
 
 (b) \emph{The numbers.} The constant $c_*$ of the proof is small, because step~1 uses only some of the sizes and crude constants. Numerically, the expected number of configurations of all sizes at the best sizes $n$ is $0.049$, $0.039$, $0.046$, $0.054$, $0.061$, $0.067$ at $L\approx20,\dots,640$ and $0.085$ at $L\approx40960$. \Sref{160} shows that the upper limit is at least $\lambda^*/(1+\lambda^*)=0.0825$, and \Sref{161} gives exactly $0.0860$.
 
@@ -523,7 +523,7 @@ Let $p=\frac12$ and let $\F$ satisfy the hypotheses of \Sref{92} and of \Sref{93
 \[
 \liminf_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})\ge c_*>0 .
 \]
-So $\chi_\F$ has no asymptotic probability, and $\F$ is oscillating. This holds for the six classes $16096495$, $16103279$, $16113007$, $20315515$, $20446587$ and $20446843$ of \cref{tab:limsup-below-one}.
+So $\chi_\F$ has no limiting probability, and $\F$ is oscillating. This holds for the six classes $16096495$, $16103279$, $16113007$, $20315515$, $20446587$ and $20446843$ of \cref{tab:limsup-below-one}.
 \end{corollary}
 
 \begin{proof}
@@ -537,7 +537,7 @@ By \Sref{92} the probability tends to $0$ along every sequence of sizes outside 
 
 \emph{The two theorems are consistent.} The sizes of $\mathcal N_g$ must be exceptional in the sense of \Sref{92}. They are. For $n\in\mathcal N_g$ and $k=g$ we have $n2^{-k}=\varsigma=2g+O(\sqrt g)$, and the number $K=\lfloor L-\log_2L\rfloor$ of \Sref{92} is $g$ or $g+1$. So $n2^{-k}/(2K)=1+O(g^{-1/2})$, and $\varphi$ of it is $O(1/g)$, below the threshold $2(C+1)\ln L/L$ of \Sref{92}.
 
-\emph{How this differs from \Sref{74}.} There the upper limit is $1$: at the exceptional sizes the expected number of configurations grows like $\sqrt L$, and a partition exists almost surely. Here the expected number at the best sizes stays bounded, and the probability of a partition never comes close to $1$. By \Sref{159} below the upper limit is at most $0.0899$; by \Sref{160} and \Sref{161} it is exactly $1-e^{-\lambda^*}=0.0860$. In terms of the formula: $\chi_\F$ is valid in almost all frames of most sizes, and at the sizes of $\mathcal N_g$ it fails in a positive proportion of the frames, about one in twelve.
+\emph{How this differs from \Sref{74}.} There the upper limit is $1$: at the exceptional sizes the expected number of configurations grows like $\sqrt L$, and a partition exists almost surely. Here the expected number at the best sizes stays bounded, and the probability of a partition never comes close to $1$. By \Sref{159} below the upper limit is at most $0.0899$; by \Sref{161} (which supersedes the lower bound of \Sref{160}) it is exactly $1-e^{-\lambda^*}\approx0.0860$. In terms of the formula: $\chi_\F$ is valid in almost all frames of most sizes, and at the sizes of $\mathcal N_g$ it fails in a positive proportion of the frames, about one in twelve.
 
 \emph{In the classifier.} These six classes have the status OSCILLATING (rule \texttt{anchoredMutualPair} together with \texttt{criterionWithTies}), and this rule is the first rule for exactly these six classes with five non-central points (\cref{ch:the-classification-of-small-frames}). The other oscillating classes with five non-central points, sixteen by \Sref{83}(b) (which extends \Sref{71} and \Sref{73}) and eight by \Sref{147}, have upper limit $1$.
 
@@ -766,14 +766,14 @@ and every factor $1-2^{-|X|}$ that occurs is at least $1-3L/n$ by (S3). The numb
 
 \emph{$v$ and $R$ determine the configuration.} On $H_\omega$, $Z(R)=Q$ by (f) and (d1), and $Z(Q)=R\cup T$ by (f) and (d2). So $Q=Z(R)$ and $T=Z(Z(R))\setminus R$. Hence for given $(v,R)$ at most one configuration has its event, and for given $(v,R,Q)$ the events $H_\omega$ with different $T$ are disjoint.
 
-\emph{The event $E_*$.} For a point $v$ let $\mathrm{Pre}(v)$ be the set of points other than $v$ with an arrow to $v$, as in \cref{sec:complete-points}, and $\mathrm{Non}(v)$ the set of points other than $v$ without one. Let $E_*$ be the event that for all points $v,w$ (equal or not), $w$ has at least $5L$ successors in $\mathrm{Pre}(v)$ and at least $5L$ successors in $\mathrm{Non}(v)$.
+\emph{The event $E_*$.} For a point $v$ let $\mathrm{Pre}(v)$ be the set of points other than $v$ with an arrow to $v$, as in \cref{sec:complete-points}, and $\mathrm{Zv}(v)$ the set of points other than $v$ without one. Let $E_*$ be the event that for all points $v,w$ (equal or not), $w$ has at least $5L$ successors in $\mathrm{Pre}(v)$ and at least $5L$ successors in $\mathrm{Zv}(v)$.
 
 \begin{corollary}[superseded by \Sref{161}]\stno{160}\label{cor:window-moments}
 Let $p=\frac12$, let $\F$ satisfy (P1) to (P3) of \Sref{93}, fix $A\ge1$, and let $W=W_{k,A}$ be the number of configurations of the window above whose event holds.
 \begin{enumerate}
 \item[(a)] $\Pr(\neg E_*)\le2n^2e^{-(n-2)/32}$. On $E_*$, every configuration $\omega=(v,R,Q,T)$ with $H_\omega$ gives an $\F$-partition with
 \[
-P_y=\{v\},\quad P_r=R,\quad P_{q'}=Q,\quad P_t=T,\quad P_h=\mathrm{Non}(v)\setminus\mathcal U,\quad P_x=\mathrm{Pre}(v)\setminus\mathcal U,
+P_y=\{v\},\quad P_r=R,\quad P_{q'}=Q,\quad P_t=T,\quad P_h=\mathrm{Zv}(v)\setminus\mathcal U,\quad P_x=\mathrm{Pre}(v)\setminus\mathcal U,
 \]
 and different configurations give different partitions. In particular $\Pr(\text{an }\F\text{-partition exists})\ge\Pr(W>0)-\Pr(\neg E_*)$.
 \item[(b)] Let $Y$ be a Poisson variable with mean $\mu$. Uniformly over the $n$ that satisfy \eqref{eq:pl-window},
@@ -797,9 +797,9 @@ With $a=a^*$ the upper limit of the probability is at least $\lambda^*/(1+\lambd
 As a bound on the upper limit, (d) is superseded by \Sref{161}, which gives $1-e^{-\lambda(a)}$ at the sizes $n_k$ and the exact upper limit $1-e^{-\lambda^*}$. Parts (a) to (c) are the steps that \Sref{161} uses. They hold for all sixteen classes with five non-central points that satisfy (P1) to (P3), and for every real $a$: nothing depends on the sign of $a$. The second moment of \Sref{93} has the same shape; there the window has only $\sqrt k$ sizes for $T$ and the first moment is bounded crudely, which gives a positive constant that is not computed.
 
 \begin{proof}
-\emph{(a)} For $z\notin\{v,w\}$ the arrows $w\to z$ and $z\to v$ are two different arrows, and for different $z$ they are different again. So the number of successors of $w$ in $\mathrm{Pre}(v)$ is at least a binomial variable with $n-2$ trials and success probability $\frac14$, and the same holds for $\mathrm{Non}(v)$. By Chernoff's bound $\Pr(\mathrm{Bin}(N,\frac14)\le N/8)\le e^{-N/32}$, and $5L\le(n-2)/8$. There are $n^2$ pairs $(v,w)$ and two sets, which gives the bound on $\Pr(\neg E_*)$.
+\emph{(a)} For $z\notin\{v,w\}$ the arrows $w\to z$ and $z\to v$ are two different arrows, and for different $z$ they are different again. So the number of successors of $w$ in $\mathrm{Pre}(v)$ is at least a binomial variable with $n-2$ trials and success probability $\frac14$, and the same holds for $\mathrm{Zv}(v)$. By Chernoff's bound $\Pr(\mathrm{Bin}(N,\frac14)\le N/8)\le e^{-N/32}$, and $5L\le(n-2)/8$. There are $n^2$ pairs $(v,w)$ and two sets, which gives the bound on $\Pr(\neg E_*)$.
 
-Suppose $E_*$ and $H_\omega$ hold, and define the sets as in the statement. They are disjoint and cover all points. They are not empty, since $|\mathrm{Pre}(v)|,|\mathrm{Non}(v)|\ge5L>|\mathcal U|$ by (S6). We check \eqref{eq:set-equations} for every point $c$ of $\F$. $Z(P_r)=Z(R)=Q=P_{q'}$ and $Z(P_{q'})=R\cup T$, as shown above; $Z(P_t)=\emptyset$ by (d3). Every point has at least $5L>|\mathcal U|$ successors in $\mathrm{Non}(v)$ and in $\mathrm{Pre}(v)$, so it sends an arrow into $P_h$ and into $P_x$, and $Z(P_h)=Z(P_x)=\emptyset$. Finally, $Z(P_y)$ consists of $\mathrm{Non}(v)$ and of $v$ if $v$ has no loop. By (a), $R$, $Q$, $T$ lie in $\mathrm{Non}(v)$ exactly when $r$, $q'$, $t$ have no arrow to $y$, and $v$ has no loop exactly when $y$ has none; so $Z(P_y)=\bigcup_{c\in N_y}P_c$. By \cref{lem:set-equations} this is an $\F$-partition. It contains $\omega$ as $(P_y,P_r,P_{q'},P_t)$, so different configurations give different partitions.
+Suppose $E_*$ and $H_\omega$ hold, and define the sets as in the statement. They are disjoint and cover all points. They are not empty, since $|\mathrm{Pre}(v)|,|\mathrm{Zv}(v)|\ge5L>|\mathcal U|$ by (S6). We check \eqref{eq:set-equations} for every point $c$ of $\F$. $Z(P_r)=Z(R)=Q=P_{q'}$ and $Z(P_{q'})=R\cup T$, as shown above; $Z(P_t)=\emptyset$ by (d3). Every point has at least $5L>|\mathcal U|$ successors in $\mathrm{Zv}(v)$ and in $\mathrm{Pre}(v)$, so it sends an arrow into $P_h$ and into $P_x$, and $Z(P_h)=Z(P_x)=\emptyset$. Finally, $Z(P_y)$ consists of $\mathrm{Zv}(v)$ and of $v$ if $v$ has no loop. By (a), $R$, $Q$, $T$ lie in $\mathrm{Zv}(v)$ exactly when $r$, $q'$, $t$ have no arrow to $y$, and $v$ has no loop exactly when $y$ has none; so $Z(P_y)=\bigcup_{c\in N_y}P_c$. By \cref{lem:set-equations} this is an $\F$-partition. It contains $\omega$ as $(P_y,P_r,P_{q'},P_t)$, so different configurations give different partitions.
 
 \emph{(b)} \emph{Lower bound.} $(n)_{s+1}\ge n^{s+1}(1-(s+1)^2/n)$. In \eqref{eq:pl-rho}, $(1-2^{-k-1})^{n-k}\ge(1-2^{-k-1})^n$ and $(1-2^{-k})^{n-k-1-t}\ge(1-2^{-k})^n$; and $(1-x)^n\ge e^{-nx-nx^2}$ for $0\le x\le\frac12$, with $nx^2\le9L^2/n$ for $x\le3L/n$. Since $\beta_t+s+1=(s+1)(k+1)$ (both are $2k^2+4k+2+tk+t$) and $\log_2\mu=L-k-1$,
 \[
@@ -1058,7 +1058,7 @@ The left side does not depend on $A$; letting $A\to\infty$, $d_{TV}(X_n,Z_{\lamb
 
 \emph{Part 4.} Claim~1 and Claim~2 use only (P1) to (P3), since \Sref{160} is proved for all frames with these properties. By \Sref{160}(a), $\Pr(\text{partition})\ge\Pr(W_{k,A}>0)-\Pr(\neg E_*)$; by Claim~2, $\Pr(W_{k,A}>0)=1-e^{-\E W_{k,A}}+o(1)$; and $\E W_{k,A}\to\lambda_A(a)$ by \Sref{160}(b). So the lower limit is at least $1-e^{-\lambda_A(a)}$ for every $A$; let $A\to\infty$.
 \end{proof}
-\evidence{Two AI referee checks (S161), the second on a different model. They confirmed that every requirement of $H_\omega$ concerns arrows that end in $S_\omega$ (so $b_3=0$), that the classes of pairs cover every ordered pair that shares a point, the comparison of $X_n$ with the configuration counts, and parts 2 to 4; $a^*$, $\lambda^*$ and $1-e^{-\lambda^*}=0.085963$ were recomputed, and an exact $\E W_{20,5}=0.013956$ at $k=20$, $a=a^*$ (scripts/thm161\_poisson\_limit.py).}
+\evidence{Two AI referee checks (S161), the second on a different model. They confirmed that every requirement of $H_\omega$ concerns arrows that end in $S_\omega$ (so $b_3=0$), that the classes of pairs cover every ordered pair that shares a point, the comparison of $X_n$ with the configuration counts, and parts 2 to 4; $a^*$, $\lambda^*$ and $1-e^{-\lambda^*}=0.085963$ were recomputed, and an exact $\E W_{20,5}=0.013956$ at $k=20$, $a=a^*$ (\texttt{thm161\_poisson\_limit.py}).}
 
 \begin{remark}\label{rem:poisson-limit}
 \emph{Why Chen--Stein.} Once step~1 is known, factorial moments would also work, but they would need the pair analysis of \Sref{160} for $k$-tuples of configurations. With a dependency graph, Chen--Stein needs only pairs. A lower bound for all factorial moments is easy (tuples with pairwise disjoint point sets are independent by step~1), but the upper bound is what Chen--Stein supplies.
@@ -1192,7 +1192,7 @@ So $\Pr(\text{an $\F$-partition exists})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})$, and t
 
 For an oscillating frame two things have to be carried over to $\F^{+r}$, the frame $\F$ with $r$ further complete points (\cref{def:complete-point}): that the probability is small at most sizes, and that it is not small at the good sizes. The first is free, because an $\F^{+r}$-partition gives an $\F$-partition. The second needs the partition found at the good sizes to be divisible. In \Sref{93} and \Sref{147} that partition has an anchor and a host, so the tool is \cref{lem:complete-beside-anchor} and not \cref{lem:adding-complete-points}. The frames of \Sref{73} are not treated here: \cref{thm:anchor-families}~(b) already allows further points.
 
-Write $P_n(\Hh)$ for the probability that a random frame with $n$ points has an $\Hh$-partition. Part (b) below uses the notation of \Sref{93} and \Sref{161}, except that the integer called $g$ in \Sref{93} is called $k$ here, as in \Sref{161}; so the sets $\mathcal N_g$ of \Sref{93} are written $\mathcal N_k$, and the sizes of part 1 of \Sref{161} are $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$. The real number $a$ is the parameter of \Sref{161}, and $\lambda(a)=\varphi_0(a)^{2}\Phi(a)$, with $\varphi_0$ and $\Phi$ the standard normal density and distribution function, is the Poisson mean there; $\lambda^{*}=\max_a\lambda(a)=0.0899$.
+Write $P_n(\Hh)$ for the probability that a random frame with $n$ points has an $\Hh$-partition. Part (b) below uses the notation of \Sref{93} and \Sref{161}, except that the integer called $g$ in \Sref{93} is called $k$ here, as in \Sref{161}; so the sets $\mathcal N_g$ of \Sref{93} are written $\mathcal N_k$, and the sizes of part 1 of \Sref{161} are $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$. The real number $a$ is the parameter of \Sref{161}, and $\lambda(a)=\phi(a)^{2}\Phi(a)$, with $\phi$ and $\Phi$ the standard normal density and distribution function, is the Poisson mean there; $\lambda^{*}=\max_a\lambda(a)=0.0899$.
 
 \begin{corollary}\stno{166}\label{cor:oscillating-complete-points}
 Let $p=\frac12$ and $r\ge1$.

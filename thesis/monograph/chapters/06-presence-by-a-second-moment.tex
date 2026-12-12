@@ -9,7 +9,7 @@ A frame is present if random frames almost surely have a partition onto it. To p
 
 The variance is a sum over pairs of configurations, sorted by how many points they share. Pairs that share few points are nearly independent. Pairs that share many points are rare, because they must lack the same arrows many times over. The work is in the middle range, and in lemmas that bound how many absent arrows two overlapping configurations must have in common (\emph{coinciding-arrows lemmas}).
 
-\Cref{sec:frame-215} carries out the method for frame $215$, the frame that showed in the four-point classification that the expectation alone is not enough, and for the family of type~E frames at every $p$. \Cref{sec:frame-221-319} treats frames $221$ and $319$. \Cref{sec:chains-from-seed,sec:mutual-pairs} extend the method to configurations determined by one independent set together with an anchor or a choice. \Cref{sec:determined-schemes,sec:scheme-extensions} systematise all of these into \emph{determined schemes}: a general presence criterion whose hypotheses a program checks for a given frame. \Cref{sec:hand-proofs-seven} gives two seven-point frames proved by hand.
+\Cref{sec:frame-215} carries out the method for frame $215$, the frame that showed in the four-point classification that the expectation alone is not enough, and for the family of type~E frames at every $p$. \Cref{sec:frame-221-319} treats frames $221$ and $319$. \Cref{sec:chains-from-seed,sec:mutual-pairs} extend the method to configurations determined by one independent set together with an anchor or a choice. \Cref{sec:determined-schemes,sec:scheme-extensions} systematise all of these into \emph{determined schemes}: a general presence criterion whose hypotheses a program checks for a given frame. \Cref{sec:hand-proofs-seven} gives three seven-point frames proved by hand.
 
 Most results of this chapter are for $p=\frac12$; the type~E frames and frames $221$ and $319$ are treated for every $p$, and there the answer depends on $p$. In the classifier these theorems are the rules MOMENT and CHAIN. At six points each of the older rules is the first to settle only a few classes ($1$ for frame $215$, $5$ for the chains, $2$, $2$ and $1$ for the rules of \Sref{62}, \Sref{79} and \Sref{77}), and none is the only rule that applies to any class: another presence rule applies as well. At seven points the schemes settle $132$ classes that no earlier rule settles (\Sref{184} to \Sref{187}), and \Sref{191} settles $37$ more.
 
@@ -318,7 +318,7 @@ because $mc/U\le m$, so that the first sum is at most $(m+1)m^{m}\le(2m)^{m}$.
 Let $p=\frac12$. The probability that $\G_n$ has a $215$-partition tends to $1$. So frame $215$ is present, and $\chi_{215}$ is almost surely not valid.
 \end{theorem}
 
-By \Sref{53} the same holds for every $p<0.7485$.
+By \Sref{53} the same holds for every $p<0.7485$ (for $\frac12<p<0.7485$ through a floating-point computation).
 
 \begin{proof}
 We use \eqref{eq:215-ratio} and split the sum into five ranges of $i$. There are at most $L+1$ terms.
@@ -370,18 +370,18 @@ As \cref{lem:215-determined}(1). The points of the clusters $A$, $P_t$ and $P_{b
 
 \emph{The lattice.} Let $L=\log_{1/q}n$. For an integer $i$, $nq^{i}$ is the expected number of points that send no arrow into a given set of $i$ points. Measured in units of $L$, these numbers form the lattice of \cref{sec:tools},
 \[
-\Lambda_n=\Bigl\{\frac{n\,q^{i}}{L}:i\in\mathbb Z\Bigr\}=\bigl\{q^{\,i-\theta_n}:i\in\mathbb Z\bigr\},
+\Lam_n=\Bigl\{\frac{n\,q^{i}}{L}:i\in\mathbb Z\Bigr\}=\bigl\{q^{\,i-\theta_n}:i\in\mathbb Z\bigr\},
 \]
-where the position $\theta_n$ is the fractional part of $\log_{1/q}(n/L)$. Neighbouring points of $\Lambda_n$ differ by the factor $q$. As $n$ grows, $\log_{1/q}(n/L)$ tends to infinity in steps that tend to $0$, so every interval of positions contains $\theta_n$ for infinitely many $n$. Put
+where the position $\theta_n$ is the fractional part of $\log_{1/q}(n/L)$. Neighbouring points of $\Lam_n$ differ by the factor $q$. As $n$ grows, $\log_{1/q}(n/L)$ tends to infinity in steps that tend to $0$, so every interval of positions contains $\theta_n$ for infinitely many $n$. Put
 \[
 \Phi_1(\gamma)=2+2\ln\gamma-\gamma,\qquad\Phi_2(\beta)=1+\ln\beta-2\beta,\qquad G(\beta)=\begin{cases}\Phi_2(\beta)&\beta\le1,\\-\beta&\beta\ge1,\end{cases}
 \]
 \[
-\Psi(n)=\max_{\gamma\in\Lambda_n}\Phi_1(\gamma)+\max_{\beta\in\Lambda_n}G(\beta),\qquad\Psi^{-}(n)=\max_{\gamma\in\Lambda_n}\Phi_1(\gamma)+\max_{\beta\in\Lambda_n,\ \beta\le1}\Phi_2(\beta).
+\Psi(n)=\max_{\gamma\in\Lam_n}\Phi_1(\gamma)+\max_{\beta\in\Lam_n}G(\beta),\qquad\Psi^{-}(n)=\max_{\gamma\in\Lam_n}\Phi_1(\gamma)+\max_{\beta\in\Lam_n,\ \beta\le1}\Phi_2(\beta).
 \]
 So $\Psi^{-}\le\Psi$, and both depend on $n$ only through the position $\theta_n$. The largest possible values are $\Phi_1(2)=2\ln2$ and $\Phi_2(\frac12)=-\ln2$.
 
-\emph{Where the terms come from.} Take an independent set $S$ of $k$ points with $nq^{k}=\gamma L$, and ask that $C$ has $c$ points with $nq^{c}=\beta L$ and that $P$ has about $L$ points. There are about $e^{L(1+\ln\gamma)}$ independent sets of this size. That $|C|=c\approx L$ where about $\gamma L$ are expected has probability about $e^{L(1+\ln\gamma-\gamma)}$; that every point sends an arrow into $C$, about $e^{-\beta L}$; and that $|P|\approx L$ where about $\beta L$ are expected, about $e^{L(1+\ln\beta-\beta)}$. The product is $e^{L(\Phi_1(\gamma)+\Phi_2(\beta))}$. An independent seed with its class is worth at most $e^{2\ln2\cdot L}$, and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$. What is left is at most $e^{\ln2\cdot L}$, and only if $\gamma=2$ and $\beta=\frac12$ can both be taken. But $\gamma$ and $\beta$ must be points of $\Lambda_n$. For $q$ close to $1$ the lattice is fine and nothing is lost; for small $q$ it is coarse, and at some positions every choice is bad.
+\emph{Where the terms come from.} Take an independent set $S$ of $k$ points with $nq^{k}=\gamma L$, and ask that $C$ has $c$ points with $nq^{c}=\beta L$ and that $P$ has about $L$ points. There are about $e^{L(1+\ln\gamma)}$ independent sets of this size. That $|C|=c\approx L$ where about $\gamma L$ are expected has probability about $e^{L(1+\ln\gamma-\gamma)}$; that every point sends an arrow into $C$, about $e^{-\beta L}$; and that $|P|\approx L$ where about $\beta L$ are expected, about $e^{L(1+\ln\beta-\beta)}$. The product is $e^{L(\Phi_1(\gamma)+\Phi_2(\beta))}$. An independent seed with its class is worth at most $e^{2\ln2\cdot L}$, and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$. What is left is at most $e^{\ln2\cdot L}$, and only if $\gamma=2$ and $\beta=\frac12$ can both be taken. But $\gamma$ and $\beta$ must be points of $\Lam_n$. For $q$ close to $1$ the lattice is fine and nothing is lost; for small $q$ it is coarse, and at some positions every choice is bad.
 
 \begin{theorem}\stno{52}\label{thm:type-E}
 Let $\F$ be a frame of type E, let $0<q<1$ and $\delta>0$, and let $(n_i)$ be an increasing sequence of sizes.
@@ -394,7 +394,7 @@ Let $\F$ be a frame of type E, let $0<q<1$ and $\delta>0$, and let $(n_i)$ be an
 \end{enumerate}
 \end{theorem}
 
-\statementfigure{52}{Left, a frame of type E with two complete points $b_1,b_2$, drawn by its absent arrows $c\to s$, $c\to t$ and the loop at $s$. Right, the exponent: seed and class are worth at most $e^{2\ln2\cdot L}$ (at $\gamma=2$) and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$ (at $\beta=\frac12$), but $\gamma$ and $\beta$ must lie on the lattice $\Lambda_n$, which is coarse when $q$ is small.}{fig:52}
+\statementfigure{52}{Left, a frame of type E with two complete points $b_1,b_2$, drawn by its absent arrows $c\to s$, $c\to t$ and the loop at $s$. Right, the exponent: seed and class are worth at most $e^{2\ln2\cdot L}$ (at $\gamma=2$) and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$ (at $\beta=\frac12$), but $\gamma$ and $\beta$ must lie on the lattice $\Lam_n$, which is coarse when $q$ is small.}{fig:52}
 
 \Cref{fig:52} illustrates the exponent. The smallest and largest values of $\Psi$ over all positions are as follows.
 \begin{center}
@@ -463,17 +463,17 @@ h(j;\mu_c)-2\mu_c-\nu_j\le L\,G(\beta)+O(\log L\cdot\log\log L).
 \item If $\beta<1$ and $j=L-x<L$: the derivative of $h(r;\mu_c)$ in $r$ is $\ln\frac{\mu_c}r$, at most $\ln\frac Lq$ in absolute value for $\frac L2\le r\le L$. So $h(j;\mu_c)\le h(L;\mu_c)+x\ln\frac Lq$, while $\nu_j=e^{\ell x}$; and $x\ln\frac Lq-e^{\ell x}=O(\log L\cdot\log\log L)$ for all $x\ge0$.
 \end{itemize}
 
-\emph{Together.} There are at most $L^{6}$ terms in the main range, and $\gamma=U_k/L$ and $\beta=\mu_c/L$ are points of $\Lambda_n$. So
+\emph{Together.} There are at most $L^{6}$ terms in the main range, and $\gamma=U_k/L$ and $\beta=\mu_c/L$ are points of $\Lam_n$. So
 \[
 \E Y_n\le e^{-\frac14L\ln L}+\exp\bigl(L\,\Psi(n)+O(\log^{2}L)\bigr).
 \]
-Since $\Lambda_n$ has a point in $[1,\frac1q)$, $\Psi(n)$ is bounded below by a constant that depends only on $q$, and the first term can be absorbed. This is~(b).
+Since $\Lam_n$ has a point in $[1,\frac1q)$, $\Psi(n)$ is bounded below by a constant that depends only on $q$, and the first term can be absorbed. This is~(b).
 \end{proof}
 
 \begin{proof}[Proof of (a): the second moment]
 This is the proof of \cref{thm:215-present}, with other sizes and with constants that depend on $q$ and $\delta$. We list the changes; everything not mentioned is as there.
 
-\emph{Sizes.} Let $\gamma^{*}$ be a point of $\Lambda_n$ where $\Phi_1$ is largest, and $\beta^{*}\le1$ a point of $\Lambda_n$ where $\Phi_2$ is largest among the points $\le1$. Let $k$ and $c$ be the integers with $U=nq^{k}=\gamma^{*}L$ and $\mu=nq^{c}=\beta^{*}L$, and let $j=\lceil L\rceil$ and $\nu=nq^{j}\in(q,1]$. From $\Psi^{-}(n)\ge\delta$, $\Phi_2\le-\ln2$ and $\Phi_1\le2\ln2$ we get
+\emph{Sizes.} Let $\gamma^{*}$ be a point of $\Lam_n$ where $\Phi_1$ is largest, and $\beta^{*}\le1$ a point of $\Lam_n$ where $\Phi_2$ is largest among the points $\le1$. Let $k$ and $c$ be the integers with $U=nq^{k}=\gamma^{*}L$ and $\mu=nq^{c}=\beta^{*}L$, and let $j=\lceil L\rceil$ and $\nu=nq^{j}\in(q,1]$. From $\Psi^{-}(n)\ge\delta$, $\Phi_2\le-\ln2$ and $\Phi_1\le2\ln2$ we get
 \[
 \Phi_1(\gamma^{*})\ge\ln2,\ \text{ so }\ \tfrac34\le\gamma^{*}\le4.2;\qquad\Phi_2(\beta^{*})\ge\delta-2\ln2,\ \text{ so }\ \beta_\delta\le\beta^{*}\le1
 \]
@@ -500,7 +500,7 @@ Since $k\le L$, $(eU/k)^{k}\ge(e\gamma^{*})^{k}$, and $e\gamma^{*}>1$ with $k\ge
 \evidence{One AI referee check (S52): part~(b) is correct, and part~(a) is correct with a complete list of changes to \Sref{45} (every use of $q=\frac12$ there is covered); for $q\ne\frac12$ the second moment has not been written out a second time. The table was computed by a script evaluating $\Psi$ over the positions; the referee corrected the threshold and four entries by evaluating $\Psi^-$ exactly at the kinks, which a grid of positions overestimates.}
 
 \begin{remark}[an example and the third range]\label{rem:type-E}
-\emph{An example that can be checked by hand: $q=0.1$.} If $\Lambda_n$ contains $5.117$, its points are $\dots,51.17,\ 5.117,\ 0.5117,\ 0.0512,\dots$. The largest value of $\Phi_1$ is $0.148$, taken at $5.117$ and at $0.5117$ alike, and the largest value of $G$ is $G(0.5117)=-0.693$. So $\Psi=-0.545$, and $\E Y_n\approx n^{-0.24}$. If instead $\Lambda_n$ contains $2.5$, then $\Phi_1(2.5)=1.333$ and $\Phi_2(0.25)=-0.886$, so $\Psi^{-}=0.446$. The two kinds of sizes alternate: $\log_{10}(n/L)$ has fractional part near $0.71$ in the first case and near $0.40$ in the second.
+\emph{An example that can be checked by hand: $q=0.1$.} If $\Lam_n$ contains $5.117$, its points are $\dots,51.17,\ 5.117,\ 0.5117,\ 0.0512,\dots$. The largest value of $\Phi_1$ is $0.148$, taken at $5.117$ and at $0.5117$ alike, and the largest value of $G$ is $G(0.5117)=-0.693$. So $\Psi=-0.545$, and $\E Y_n\approx n^{-0.24}$. If instead $\Lam_n$ contains $2.5$, then $\Phi_1(2.5)=1.333$ and $\Phi_2(0.25)=-0.886$, so $\Psi^{-}=0.446$. The two kinds of sizes alternate: $\log_{10}(n/L)$ has fractional part near $0.71$ in the first case and near $0.40$ in the second.
 
 \emph{The third range.} For $q<0.0490$, $\Psi\le0$ at every position, so by~(b) the probability of a partition tends to $0$ along every sequence of sizes that stays away from the one position where $\Psi=0$. That position is $\theta=0$: the lattice contains $1$, and $\gamma=\beta=1$ gives $\Phi_1(1)+G(1)=0$. There the bound of~(b) says nothing. The exact sum does: for $q=0.03$ its largest value over a period is $e^{-6.1}$, $e^{-6.6}$ and $e^{-7.3}$ at $L\approx30$, $60$ and $120$, falling roughly like $1/L$. So these frames are very probably absent for $p>0.951$, but this last step is computed, not proved.
 
@@ -527,7 +527,7 @@ Let $q>0.2515$, that is, $p<0.7485$; in particular $p=\frac12$. Then every frame
 \begin{proof}
 By \cref{thm:type-E}(a) it suffices that $\Psi^{-}(n)\ge\delta$ for all $n$, for some $\delta>0$ depending on $q$.
 
-For $q\ge\frac12$ this holds by hand. The lattice $\Lambda_n$ has ratio $1/q\le2$, so it has a point $\gamma$ in $(\sqrt2,2\sqrt2\,]$ and a point $\beta$ in $(\frac1{2\sqrt2},\frac1{\sqrt2}]$, and $\beta\le1$. On these intervals $\Phi_1(\gamma)+\Phi_2(\beta)\ge0.49$, by the computation in the proof of \cref{lem:215-first-moment}, which does not depend on $q$.
+For $q\ge\frac12$ this holds by hand. The lattice $\Lam_n$ has ratio $1/q\le2$, so it has a point $\gamma$ in $(\sqrt2,2\sqrt2\,]$ and a point $\beta$ in $(\frac1{2\sqrt2},\frac1{\sqrt2}]$, and $\beta\le1$. On these intervals $\Phi_1(\gamma)+\Phi_2(\beta)\ge0.49$, by the computation in the proof of \cref{lem:215-first-moment}, which does not depend on $q$.
 
 For $0.2515<q<\frac12$ it rests on a computation. On each piece of positions between kinks $\Psi^-$ is concave, so its minimum over the position is attained at a kink, and it can be evaluated exactly there. This minimum, evaluated in floating point at the grid values of $q$ with step $10^{-4}$ (about $2{,}485$ of them), is positive throughout: it is $1.4\cdot10^{-5}$ at $q=0.2515$, $0.0006$ at $0.2516$, $0.0030$ at $0.252$, and at least $0.48$ from $q=0.4$ on. Near the threshold the minimum is the explicit function $K(q)=\Phi_1(\gamma_t)+\max_jG(\gamma_tq^j)$, with $\gamma_t=2\ell q/(1-q)$ and $\ell=\ln(1/q)$, and numerically $K$ is increasing there (not proved). Its root is $q^*=0.2514976353$, so $0.2515$ is on the safe side by $2.4\cdot10^{-6}$ in $q$. Between the grid points the claim needs the continuity of this minimum in $q$, which is not proved here; so for $0.2515<q<\frac12$ the corollary is a computation, not a proof.
 \end{proof}
@@ -816,7 +816,7 @@ with $g_0=1$. The term $i=j$ is $1/\E X$. For $1\le i\le j-1$, $w_i\le(16j)^jn^{
 
 In the frames of this section one independent set, together with an anchor or a choice, determines the whole partition, and the overlaps of two configurations in the second moment are paid for by coinciding-arrows lemmas. This pattern is systematised by the determined schemes of \Sref{184} later in this chapter.
 
-Throughout the section $p=q=\frac12$ and $L=\log_2n$. We use the notation of \cref{sec:frame-215}: $a_k$ is the expected number of independent $k$-sets, $U=U_k=n2^{-k}$ and $\mu=\mu_c=n2^{-c}$ are the expected sizes of $Z(X)$ for sets $X$ of $k$ and of $c$ points, $\Lambda_n=\{n2^{-i}/L:i\in\mathbb Z\}$ is the set of possible values of $U_k/L$, and
+Throughout the section $p=q=\frac12$ and $L=\log_2n$. We use the notation of \cref{sec:frame-215}: $a_k$ is the expected number of independent $k$-sets, $U=U_k=n2^{-k}$ and $\mu=\mu_c=n2^{-c}$ are the expected sizes of $Z(X)$ for sets $X$ of $k$ and of $c$ points, $\Lam_n=\{n2^{-i}/L:i\in\mathbb Z\}$ is the set of possible values of $U_k/L$, and
 \[
 \Phi_1(\gamma)=2+2\ln\gamma-\gamma
 \]
@@ -862,7 +862,7 @@ $16253$ & $y_2$ & $P_1=Z(C)$; $P_3$: the points outside $S\cup C\cup P_1$ that r
 Frame $30653$ is the chain mentioned after \Sref{44}. The clusters $P_2$ in $30203$ and $P_3$ in $16253$ are the largest possible choice, not forced: a point that receives no arrow from $C$ (respectively from $S$) could also be put into $A$. This does no harm, since we count the sets $S$.
 
 \begin{proof}[Proof for frames $16253$, $30203$ and $30653$]
-Let $c$ be the integer for which $\mu=n2^{-c}$ lies in the interval of the table; then $L-2\log_2L-1\le c\le L$. Choose $k$ with $U=n2^{-k}=\gamma L$, where $\gamma\in\Lambda_n$ has $\Phi_1(\gamma)\ge\delta>0$, and for frame $16253$ in addition $\gamma\ge1.6$. Such a $\gamma$ exists for every $n$: $\Lambda_n$ has a point in $[1.6,3.2)$, and $\Phi_1\ge1.12$ there. Let $W''$ be the number of independent $k$-sets $S$ with $|Z(S)\setminus S|=c$, and $W$ the number of those that give a partition.
+Let $c$ be the integer for which $\mu=n2^{-c}$ lies in the interval of the table; then $L-2\log_2L-1\le c\le L$. Choose $k$ with $U=n2^{-k}=\gamma L$, where $\gamma\in\Lam_n$ has $\Phi_1(\gamma)\ge\delta>0$, and for frame $16253$ in addition $\gamma\ge1.6$. Such a $\gamma$ exists for every $n$: $\Lam_n$ has a point in $[1.6,3.2)$, and $\Phi_1\ge1.12$ there. Let $W''$ be the number of independent $k$-sets $S$ with $|Z(S)\setminus S|=c$, and $W$ the number of those that give a partition.
 
 \emph{The second moment of $W''$.} This is the proof of \Sref{55}(a): its step~1 (the lower bound for $\E[W'']$) and its step~3 (the second moment of $W''$, split by $i=|S\cap S'|$), with the following changes, needed because $c$ may now be larger than $U$.
 \begin{itemize}
@@ -883,7 +883,7 @@ In each case the rest $A$ has at least $n/2$ points and receives an arrow from e
 So $\E[W]\ge(1-\varepsilon_n)\E[W'']$ with $\varepsilon_n\to0$, and $\Pr(W=0)\to0$ as in \Sref{55}.
 \end{proof}
 
-For $30203$ and $30653$ the proof needs only a point of $\Lambda_n$ with $\Phi_1>0$, that is in $(0.4639,5.357)$; such a point exists for every $n$ when $q>0.087$. For $16253$ the window is $(1.6,5.357)$, and the proof as written needs $q>0.3$. Only $p=\frac12$ is claimed.
+For $30203$ and $30653$ the proof needs only a point of $\Lam_n$ with $\Phi_1>0$, that is in $(0.4639,5.357)$; such a point exists for every $n$ when $q>0.087$. For $16253$ the window is $(1.6,5.357)$, and the proof as written needs $q>0.3$. Only $p=\frac12$ is claimed.
 
 \subsubsection*{Frame 30139}
 
@@ -899,7 +899,7 @@ If $T$ were a single point, $S$ would have to receive an arrow from every other 
 \end{itemize}
 
 \begin{proof}[Proof for frame $30139$]
-Let $\gamma\in\Lambda_n\cap(\frac12,1]$, let $k$ be the integer with $U=n2^{-k}=\gamma L$, and let $c=\min(\lfloor U\rfloor,\lfloor0.45L\rfloor)$. Let $W''$ be the number of independent $k$-sets $S$ with $|Z(S)\setminus S|=c$, and $W$ the number of those that give a partition.
+Let $\gamma\in\Lam_n\cap(\frac12,1]$, let $k$ be the integer with $U=n2^{-k}=\gamma L$, and let $c=\min(\lfloor U\rfloor,\lfloor0.45L\rfloor)$. Let $W''$ be the number of independent $k$-sets $S$ with $|Z(S)\setminus S|=c$, and $W$ the number of those that give a partition.
 
 \emph{The second moment of $W''$.} Since $c\le U$, steps~1 and~3 of the proof of \Sref{55}(a) apply as they stand. In step~1, with $\chi=c/L$,
 \[
@@ -1053,7 +1053,7 @@ As for frame $215$, the theorem speaks only of very large frames: for frame $162
 
 \subsection{An anchor with a seed without a loop}
 
-The last theorem of this section adds an \emph{anchor}: the cluster of one point $y$ is a single point $v$, and the clusters of the other points are read off from $S$ and from the arrows into $v$. It was the first theorem of this kind. It is the case without further points of \Sref{83}(a), which carries the classifier rule \texttt{anchorSeed}, and the technique of an anchor together with a seed is used again in \Sref{83} and in many of the six-point theorems of \cref{app:six-point-theorems}. We state it and sketch the proof.
+The last theorem of this section adds an \emph{anchor}: the cluster of one point $y$ is a single point $v$, and the clusters of the other points are read off from $S$ and from the arrows into $v$. It was the first theorem of this kind. It is the case without further points of \Sref{83}(a), which carries the classifier rule \texttt{anchorSeed}, and the technique of an anchor together with a seed is used again in \Sref{83} and in many of the six-point theorems of \cref{app:six-point-theorems}. We state it and sketch the proof; \cref{sec:A1-64-full} gives it in full.
 
 Recall that a non-central point $h$ is a \emph{host} for $y$ (\cref{def:host}) if $h\ne y$, $h$ has no arrow to $y$, and every other arrow between $h$ and the non-central points is present.
 
@@ -1093,7 +1093,7 @@ for large $n$, since $\Phi_1$ is concave with $\Phi_1(\sqrt2)=1.2789$ and $\Phi_
 
 \emph{The second moment.} Split the pairs $(\omega,\omega')$ by $m=k-|S\cap S'|$. For $m>L/2$ one keeps the prescribed arrows of both configurations and the requirements of the points outside both, and bounds the number $\Lambda$ of arrows prescribed by both by $\Lambda\le i^{2}+iA+z(i+A+1)$, where $A$ is the total overlap of the other sets and $z\le2$ counts the coincidences of $v$ or $v'$ with the seed of the other configuration or with each other; these pairs contribute at most $(1+o(1))\E[W]^{2}$. For $1\le m\le L/2$, at most $n$ configurations belong to a given $S'$, and a crude bound gives a contribution of $\frac{14n}{\E[W]}\bigl(8L^{4}/\sqrt n\bigr)^{m}\E[W]^2$ for each $m$, which is $o(\E[W]^{2})$ because $\E[W]\ge n^{0.8}$. For $S=S'$ the pairs contribute $(1+o(1))\E[W]$. So $\E[W^{2}]\le(1+o(1))\E[W]^{2}+(1+o(1))\E[W]$, and Chebyshev's inequality gives $\Pr(W=0)\to0$.
 \end{proof}
-\evidence{One AI referee check (S64): correct for $p=\frac12$ and written out in full in the statement file; the bound for $\Lambda$ was confirmed by brute force on $200{,}000$ pairs. Simulations with all independent sets and all anchors found a partition in $22$ to $24$ of $24$ frames with $n=256$ for each of the five frames.}
+\evidence{One AI referee check (S64): correct for $p=\frac12$ and written out in full in the statement file and in \cref{sec:A1-64-full}; the bound for $\Lambda$ was confirmed by brute force on $200{,}000$ pairs. Simulations with all independent sets and all anchors found a partition in $22$ to $24$ of $24$ frames with $n=256$ for each of the five frames.}
 
 Compared with the proof of \Sref{45}, the full proof needs one range of $|S\cap S'|$ fewer: because $\E[W]\ge n^{0.8}$, the crude bound of the middle range reaches down to $|S\cap S'|\ge k-L/2$, where the first range takes over. For $p\ne\frac12$ the exponent is $\ln\frac1q+\Phi_1(\gamma)+\ln\pi_s+\ln\pi_c$, where $\pi_s$ and $\pi_c$ are $p$ or $q$ according to the sides of $s$ and $c$, so the five frames then differ from each other; only $p=\frac12$ is claimed. \Sref{83}(a) allows further points and is the form the classifier uses.
 
@@ -1113,11 +1113,11 @@ In both cases the overlaps of two configurations are controlled by a lemma on th
 
 \subsubsection*{Coinciding absent arrows of two chain configurations}
 
-A \emph{chain configuration} is a tuple $\omega=(S,C,P,Q,D)$ of disjoint sets of points. Its \emph{forbidden pairs} are the pairs of classes
+A \emph{chain configuration} is a tuple $\omega=(S,C,P,Q,D)$ of disjoint sets of points. Its \emph{forbidden pairs} are the pairs of sets
 \[
 C\to S,\qquad C\to P,\qquad C\to Q,\qquad P\to D,\qquad S\to S,
 \]
-and its \emph{forbidden arrows} are the arrows $u\to w$ with $u\in X$ and $w\in Y$ for a forbidden pair $X\to Y$. Let $\omega'=(S',C',P',Q',D')$ be a second chain configuration. For a class $X$ of $\omega$ and a class $Y'$ of $\omega'$ write $x_{XY'}=|X\cap Y'|$, and call $X\cap Y'$ a \emph{cell}. Let
+and its \emph{forbidden arrows} are the arrows $u\to w$ with $u\in X$ and $w\in Y$ for a forbidden pair $X\to Y$. Let $\omega'=(S',C',P',Q',D')$ be a second chain configuration. For a set $X$ of $\omega$ and a set $Y'$ of $\omega'$ write $x_{XY'}=|X\cap Y'|$, and call $X\cap Y'$ a \emph{cell}. Let
 \begin{itemize}
 \item $i=x_{SS'}$;
 \item $a$ be the sum of the $x_{XY'}$ over the $24$ cells other than $S\cap S'$;
@@ -1134,7 +1134,7 @@ Let $M>0$. Suppose that $|S|,|C|,|P|,|D|\le M$ and $|S|+|P|+|Q|\le2.41\,M$, and 
 The lemma plays the role that the bound for $\Lambda$ plays in \Sref{48} and \Sref{63}. Only the factor $0.92<1$ matters: each point of a cell other than $S\cap S'$ costs a factor of about $1/n$ in the number of pairs of configurations, and gains at most $2^{\kappa}$ for a charge $\kappa$; a gain of $2^{M}\approx n$ per point would cancel the cost.
 
 \begin{proof}
-An arrow $u\to w$ is forbidden for both configurations if and only if $u\in X\cap X'$ and $w\in Y\cap Y'$ for a forbidden pair $X\to Y$ of $\omega$ and a forbidden pair $X'\to Y'$ of $\omega'$. So $\Lambda$ is the sum of the products $x_{XX'}\,x_{YY'}$ over all pairs of forbidden pairs. The classes that occur as $X$ are $C,P,S$, and those that occur as $Y$ are $S,P,Q,D$.
+An arrow $u\to w$ is forbidden for both configurations if and only if $u\in X\cap X'$ and $w\in Y\cap Y'$ for a forbidden pair $X\to Y$ of $\omega$ and a forbidden pair $X'\to Y'$ of $\omega'$. So $\Lambda$ is the sum of the products $x_{XX'}\,x_{YY'}$ over all pairs of forbidden pairs. The sets that occur as $X$ are $C,P,S$, and those that occur as $Y$ are $S,P,Q,D$.
 
 \emph{The products with a factor $i$.} The product for $(S\to S,\ S'\to S')$ is $i^{2}$. The other products in which $Y\cap Y'=S\cap S'$ are $i\,(x_{CC'}+x_{CS'}+x_{SC'})\le i\,a$. No other product contains $i$, because $S\cap S'$ can be the cell $X\cap X'$ only for the pair $(S\to S,\ S'\to S')$.
 
@@ -1183,7 +1183,7 @@ $D\cap D'$ & & $0.72\,x_{PP'}/M$ & $0.72$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The bounds in the last column use that the cells in one class add up to at most the size of that class: $x_{CC'}+x_{CS'}\le|C|$, $x_{CC'}+x_{SC'}\le|C'|$, $x_{CP'}+x_{SP'}\le|P'|$ and $x_{PC'}+x_{PS'}\le|P|$, all at most $M$. Every cell has $\kappa\le0.92\,M$, and the cells that do not appear have $\kappa=0$. Hence $\Lambda_0\le0.92\,M\,a$.
+The bounds in the last column use that the cells in one set add up to at most the size of that set: $x_{CC'}+x_{CS'}\le|C|$, $x_{CC'}+x_{SC'}\le|C'|$, $x_{CP'}+x_{SP'}\le|P'|$ and $x_{PC'}+x_{PS'}\le|P|$, all at most $M$. Every cell has $\kappa\le0.92\,M$, and the cells that do not appear have $\kappa=0$. Hence $\Lambda_0\le0.92\,M\,a$.
 \end{proof}
 \evidence{One AI referee check (S78), which derived the list of products and every $\kappa$ again. Arrow-by-arrow counts of $\Lambda$ for random pairs of configurations (40{,}000 pairs, and 30{,}421 in the referee pass) found no violation; a numerical search over overlap patterns gave a largest value of $\Lambda_0/(Ma)$ of about $0.74$ with $|Q|=0.4M$, and $0.77$ with $|Q|$ free.}
 
@@ -1293,7 +1293,7 @@ with an $o(1)$ that depends only on $n$.
 
 \emph{The exponent.} By \cref{lem:chain-coinciding}, $\Lambda-i^{2}\le i\,a+0.92\,M\,a\le0.94\,L\,a$ for large $n$, because $i\le L/100$. So $2^{\Lambda-i^{2}}\le n^{0.94a}$.
 
-\emph{Counting.} The number of pairs of configurations with given numbers $x_{XY'}$ in the $24$ cells other than $S\cap S'$ is at most $(1+o(1))\,N_\omega^{2}\,(2L^{2}/n)^{a}$: forcing one point of a class of $\omega'$ to lie in a given class of $\omega$ costs a factor at most $M^{2}/(n-5L)$, since all classes have at most $M$ points.
+\emph{Counting.} The number of pairs of configurations with given numbers $x_{XY'}$ in the $24$ cells other than $S\cap S'$ is at most $(1+o(1))\,N_\omega^{2}\,(2L^{2}/n)^{a}$: forcing one point of a set of $\omega'$ to lie in a given set of $\omega$ costs a factor at most $M^{2}/(n-5L)$, since all sets have at most $M$ points.
 
 \emph{Summing.} The pairs with $a=0$ have $\Lambda=i^{2}$ and no large overlap (the only overlap is $S\cap S'$, with $i\le\varepsilon L$ points). They contribute at most $(1+o(1))\,N_\omega^{2}\pi_0^{2}=(1+o(1))\,\sigma^{2}$. The pairs with a given pattern and $a\ge1$ contribute at most
 \[
@@ -1498,7 +1498,7 @@ All four sizes lie between $L-\log_2L-2$ and $M:=L+1$, and each of $2^{-r},2^{-g
 \end{itemize}
 Let $W$ be the number of configurations for which $G_\omega$ holds.
 
-\emph{The probability of one configuration.} Sort the arrows by the class in which they end. The arrows that end in $R$ are subject to (f) for those that begin in $Q$ and to (d1) for the others, and to nothing else; similarly for $Q$, $T$ and $V$; and (d5) concerns arrows that end in $O$. So the requirements concern disjoint sets of arrows, and exactly
+\emph{The probability of one configuration.} Sort the arrows by the set in which they end. The arrows that end in $R$ are subject to (f) for those that begin in $Q$ and to (d1) for the others, and to nothing else; similarly for $Q$, $T$ and $V$; and (d5) concerns arrows that end in $O$. So the requirements concern disjoint sets of arrows, and exactly
 \[
 \pi:=\Pr(G_\omega)=2^{-F}\cdot\begin{cases}(1-2^{-r})^{n-g}(1-2^{-g})^{n-r-t}(1-2^{-t})^{n-v}(1-2^{-v})^{n}&\text{(A),}\\ (1-2^{-r})^{n-g}(1-2^{-g})^{n-r-t}(1-2^{-t})^{n}(1-2^{-v})^{n-t}(1-2^{-t})^{n-s}&\text{(B),}\end{cases}
 \]
@@ -1542,7 +1542,7 @@ where the sum is over the pairs of sets into which $y$ has to send an arrow (and
 \Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi^{2}\,2^{\Lambda}\,\Delta,\qquad\Delta\le\begin{cases}e^{C_4/L}&\text{without a large overlap,}\\ e^{C_4L}&\text{always.}\end{cases}
 \end{equation}
 
-\emph{The far pairs: counting.} Fix $\omega$. The number of $\omega'$ with given numbers in the $16$ cells, of sum $a$, is at most $(1+o(1))\,N\,(M^{2}/n)^{a}$: the points of $\omega'$ that lie in classes of $\omega$ can be chosen in at most $\prod M^{x_{XY'}}=M^{a}$ ways, the other $s-a$ points in at most $n^{s-a}/\prod_{Y'}(|Y'|-x_{\cdot Y'})!$ ways, and $|Y'|!/(|Y'|-k)!\le M^{k}$.
+\emph{The far pairs: counting.} Fix $\omega$. The number of $\omega'$ with given numbers in the $16$ cells, of sum $a$, is at most $(1+o(1))\,N\,(M^{2}/n)^{a}$: the points of $\omega'$ that lie in sets of $\omega$ can be chosen in at most $\prod M^{x_{XY'}}=M^{a}$ ways, the other $s-a$ points in at most $n^{s-a}/\prod_{Y'}(|Y'|-x_{\cdot Y'})!$ ways, and $|Y'|!/(|Y'|-k)!\le M^{k}$.
 
 \emph{The far pairs: summing.} Let a far pair have cells of sum $a$.
 \begin{itemize}
@@ -1994,10 +1994,10 @@ In the setting of the proof of \cref{thm:one-choice}, $A_k\,\E[W_S(W_S-1)\mid S\
 \end{lemma}
 
 \begin{proof}
-Fix an eligible $(S,\text{determined part},X)$, and let $F$ be the set of free points, so $|F|\ge n-CL$. Let $c\ne c'\subseteq X$ be $k_c$-sets with $|c\setminus c'|=m'$. For $z\in F$ let $\zeta_z=1$ if $z$ sends no arrow into $c$, $\zeta'_z$ the same for $c'$, and $\chi_z,\chi'_z$ the same for ``receives no arrow from $c$'', ``from $c'$''. With $\varrho=2^{-k_c}$: $\Pr(\zeta_z=1)=\Pr(\zeta'_z=1)=\varrho$ and $\Pr(\zeta_z=\zeta'_z=1)=\varrho2^{-m'}$, independently over $z$, and the same for $\eta$. The $\zeta$'s and the $\eta$'s concern disjoint arrows. Put $\lambda=n\varrho=\beta_cL$.
+Fix an eligible $(S,\text{determined part},X)$, and let $F$ be the set of free points, so $|F|\ge n-CL$. Let $c\ne c'\subseteq X$ be $k_c$-sets with $|c\setminus c'|=m'$. For $z\in F$ let $\zeta_z=1$ if $z$ sends no arrow into $c$, $\zeta'_z$ the same for $c'$, and $\chi_z,\chi'_z$ the same for ``receives no arrow from $c$'', ``from $c'$''. With $\varrho=2^{-k_c}$: $\Pr(\zeta_z=1)=\Pr(\zeta'_z=1)=\varrho$ and $\Pr(\zeta_z=\zeta'_z=1)=\varrho2^{-m'}$, independently over $z$, and the same for $\chi$. The $\zeta$'s and the $\chi$'s concern disjoint arrows. Put $\lambda=n\varrho=\beta_cL$.
 \begin{itemize}
 \item \emph{Arrows into $c$ and $c'$.} If $c$ has no Z-group, $V(c)$ requires $\zeta_z=0$ for all $z\in F$ (the points of $N_c$ are not free), and the same for $c'$. The probability of both is $(1-2\varrho+\varrho2^{-m'})^{|F|}\le(1+o(1))(1-\varrho)^{2|F|}e^{\lambda2^{-m'}}$. If $c$ has a Z-group of $k_Z$ points, $V(c)$ requires exactly $k_Z$ points of $F$ to have $\zeta_z=1$, and the same for $c'$. The computation of Step~3 of the proof of \Sref{77} gives at most $(1+o(1))\Pr(\text{one})^2\exp\bigl(\lambda2^{-m'}(1+k_Z^2/\lambda^2)\bigr)$, and $k_Z/\lambda$ is bounded.
-\item \emph{Arrows out of $c$ and $c'$.} The same for $\eta$, with the D-group of $c$ (if any).
+\item \emph{Arrows out of $c$ and $c'$.} The same for $\chi$, with the D-group of $c$ (if any).
 \end{itemize}
 The other parts of $V(c)$ (coverings of parts, requirements of points of clusters) have conditional probability bounded below by a constant, so $\vartheta\ge c_0\Pr(\text{into})\Pr(\text{out})$. Hence, keeping only the arrows into and out of $c$ and $c'$ from free points,
 \[
@@ -2047,7 +2047,7 @@ Let $p=\frac12$. Suppose $\F$ has a tiny-hosted point $t$ such that $\F'=\F\setm
 Constants depend on $\F$, the scheme and the windows. Let $j=\lceil2\log_2L\rceil$, so $2^{-j}\le L^{-2}$.
 
 \emph{A uniform property.} With probability tending to $1$:
-\begin{enumerate}[label=(T\arabic*),ref=(T\arabic*)]
+\begin{enumerate}[label=(U\arabic*),ref=(U\arabic*)]
 \item\label{cond:187-U1} for every set $P$ of $j$ points, $\frac12n2^{-j}\le|Z(P)|\le2n2^{-j}$;
 \item\label{cond:187-U2} for every such $P$, every set $D$ of at most $L^2$ points, every division of $Z(P)\setminus D$ by the indices of its points into $r$ consecutive parts of nearly equal size, and every point $v$, the point $v$ has at least $L^2$ successors in each part.
 \end{enumerate}
@@ -2171,7 +2171,7 @@ A root is \emph{good} if it is closed and $G_\omega$ holds for some $\omega$ wit
 (b) As in \Sref{184}. For $t\in K$ the equation of \cref{lem:set-equations} holds by (a): every point of $K$ has a loop, and the points of $P_t$, the root sets included, send arrows into $P_t$ by (R2), since $t\notin N_t$. (These requirements are among those of the points of $\mathcal U$ below.) For the large points and $x$ the equations hold by the blocks.
 \end{proof}
 
-\emph{The probability of one configuration.} Let $\gamma=\Pr(G_\omega\mid\text{its root is closed})$, the same for all $\omega$, and let $N_\omega$ be the number of configurations with a given root (the number of ways to choose the other clusters among the $n-k_1-k_2$ remaining points). So $\sigma:=\Pr(R\text{ good}\mid R\text{ closed})=N_\omega\gamma$ and $\E[W]=A\sigma$ with $A=\binom n{k_1}\binom{n-k_1}{k_2}2^{-2k_1k_2}$. The arrows that (R1) requires absent lie in $P_a\times P_b$ with $(a,b)\in F_*$; one of $a,b$ is a derived point, so none of them is in $\mathrm{Ar}(R)$. The requirements of the points of $O$ are as in \Sref{184}, with probability $e_0$ each. The requirements of the points of $\mathcal U$ concern arrows inside $\mathcal U$ that are neither required absent by (R1) nor in $\mathrm{Ar}(R)$ (``a point of $P_a$ sends an arrow into $P_t$'' occurs only if $(a,t)\notin\hat F$). So, as in formula (2) of the proof of \Sref{184},
+\emph{The probability of one configuration.} Let $\gamma=\Pr(G_\omega\mid\text{its root is closed})$, the same for all $\omega$, and let $N_\omega$ be the number of configurations with a given root (the number of ways to choose the other clusters among the $n-k_1-k_2$ remaining points). So $\sigma:=\Pr(R\text{ good}\mid R\text{ closed})=N_\omega\gamma$ and $\E[W]=A\sigma$ with $A=\binom n{k_1}\binom{n-k_1}{k_2}2^{-2k_1k_2}$. The arrows that (R1) requires absent lie in $P_a\times P_b$ with $(a,b)\in F_*$; one of $a,b$ is a derived point, so none of them is in $\mathrm{Ar}(R)$. The requirements of the points of $O$ are as in \Sref{184}, with probability $e_0$ each. The requirements of the points of $\mathcal U$ concern arrows inside $\mathcal U$ that are neither required absent by (R1) nor in $\mathrm{Ar}(R)$ (``a point of $P_a$ sends an arrow into $P_t$'' occurs only if $(a,t)\notin\hat F$). So, as in \eqref{eq:det-config-prob} in the proof of \Sref{184},
 \begin{equation}\label{eq:191-pi}
 \gamma=2^{-\sum_{F_*}k_ak_b}\,e_0^{\,n_O}\,\iota,\qquad1-C_1L^2/n\le\iota\le1 .
 \end{equation}
@@ -2294,7 +2294,7 @@ The general presence theorems of this section and \cref{sec:determined-schemes} 
 
 % Chapter 6, part E: Two seven-point frames by hand. Drafted from statements 178, 180, 179; not reviewed by a person.
 
-\section{Two seven-point frames by hand}\label{sec:hand-proofs-seven}
+\section{Three seven-point frames by hand}\label{sec:hand-proofs-seven}
 
 \emph{Notation.} In this section $\gamma$ and $\tau$ have local meanings, given where they are defined ($\gamma=U/L$, and $\tau$ a size of type~B as in \Sref{79}); they are not the configuration probability and the overlap constant of \cref{sec:determined-schemes}.
 
@@ -2395,7 +2395,7 @@ So $(A,\ P_s=S,\ P_c=C,\ P_b=B,\ P_{l_1}=L_1,\ P_{l_2}=L_2,\ P_w)$ is an $\F_A$-
 \end{proof}
 
 \begin{proof}[Proof of (b)]
-The same construction on top of type~B of \Sref{79}. Let $r,q,t,v$ (sizes) and $\rho,\varsigma,\tau$ be as there for type~B, so $\tau=n2^{-t}\in(\frac L{2\sqrt2},\frac L{\sqrt2}]$ and $v=\lceil L\rceil$. Let $j_1=\lceil3\log_2L\rceil$ and $M=L+j_1+1$.
+The same construction on top of type~B of \Sref{79}. Let $r,g,t,v$ (sizes) and $\rho,\varsigma,\tau$ be as there for type~B, so $\tau=n2^{-t}\in(\frac L{2\sqrt2},\frac L{\sqrt2}]$ and $v=\lceil L\rceil$. Let $j_1=\lceil3\log_2L\rceil$ and $M=L+j_1+1$.
 
 \emph{Configurations.} A configuration is $\omega=(R,Q,T,V)$ with $|V|=v+j_1$; $V_1$ is the first $j_1$ points of $V$ in a fixed order, and $V_2=V\setminus V_1$. Let $G'_\omega$ be the event of \Sref{79} for type~B:
 \begin{description}
@@ -2408,7 +2408,7 @@ The same construction on top of type~B of \Sref{79}. Let $r,q,t,v$ (sizes) and $
 \end{description}
 where (d4$'$) replaces the requirement (d4) there that every point outside $T$ sends an arrow into $V$. As there, $Q=Z(R)$ and $T=Z(Q)\setminus R$, and $V$ is the set of points outside $R\cup Q\cup T$ that receive no arrow from $T$, by (f) and (d5). So $R$ determines the configuration, $V_1$ and $V_2$ included. Let $W'$ be the number of configurations for which $G'_\omega$ holds.
 
-\emph{First moment.} Compared with \Sref{79} the leaf class has $j_1$ more points, which receive no arrow from $T$ (forbidden) and need none, and the requirement into $V_2$ ($|V_2|=v$) replaces the one into $V$. As in (a),
+\emph{First moment.} Compared with \Sref{79} the leaf cluster has $j_1$ more points, which receive no arrow from $T$ (forbidden) and need none, and the requirement into $V_2$ ($|V_2|=v$) replaces the one into $V$. As in (a),
 \[
 \frac{\E[W']}{\E[W]}\ge\Big(\frac{\tau(1-o(1))}{v+j_1+1}\Big)^{j_1}\ge(2\sqrt2+o(1))^{-j_1}\ge L^{-5},
 \]
@@ -2456,11 +2456,11 @@ so $N_s=\{s,c\}$, $N_c=\{b,w\}$, $N_{l_1}=N_{l_2}=\{b\}$ and $N_b=N_w=N_x=\empty
 
 The second moment needs a lemma on coinciding absent arrows, the analogue of \Sref{78}. It does not involve $p$.
 
-\emph{Setting.} A \emph{configuration} here is a tuple $\omega=(S,C,B,P_w,D)$ of disjoint sets of points. Its \emph{forbidden pairs} are the pairs of classes
+\emph{Setting.} A \emph{configuration} here is a tuple $\omega=(S,C,B,P_w,D)$ of disjoint sets of points. Its \emph{forbidden pairs} are the pairs of sets
 \[
 S\to S,\qquad C\to S,\qquad B\to C,\qquad P_w\to C,\qquad B\to D,
 \]
-and its \emph{forbidden arrows} are the arrows $u\to v$ with $u\in X$, $v\in Y$ for a forbidden pair $X\to Y$. Let $\omega'=(S',C',B',P_w',D')$ be a second configuration. For classes $X$ of $\omega$ and $Y'$ of $\omega'$ write $x_{XY'}=|X\cap Y'|$. Let $i=x_{SS'}$, let $a$ be the sum of the $x_{XY'}$ over the $24$ cells other than $S\cap S'$, and let $\Lambda$ be the number of arrows that are forbidden for both configurations.
+and its \emph{forbidden arrows} are the arrows $u\to v$ with $u\in X$, $v\in Y$ for a forbidden pair $X\to Y$. Let $\omega'=(S',C',B',P_w',D')$ be a second configuration. For sets $X$ of $\omega$ and $Y'$ of $\omega'$ write $x_{XY'}=|X\cap Y'|$. Let $i=x_{SS'}$, let $a$ be the sum of the $x_{XY'}$ over the $24$ cells other than $S\cap S'$, and let $\Lambda$ be the number of arrows that are forbidden for both configurations.
 
 \begin{lemma}\stno{180}\label{lem:coinciding-hosted-middle}
 Suppose $|S|,|C|,|B|,|P_w|\le M$ and $|D|\le2M$, and the same for $\omega'$. Then
@@ -2506,7 +2506,7 @@ Every charge is at most $0.92M$, so the remaining sum is at most $0.92\,M\,a$.
 \evidence{One AI referee check (S180), which derived all $25$ pairs of forbidden pairs and every charge again and tested $4{,}000$ pairs of configurations arrow by arrow, $30\%$ of them adversarial, without a violation (largest value of $\Lambda_0/(Ma)$: $0.800$). A script counted $\Lambda$ for $3{,}000$ further random pairs, and a random search over $200{,}000$ cell patterns gave the same largest value $0.80$.}
 
 \begin{remark}\label{rem:coinciding-hosted-middle}
-The value $0.80$ is attained by $\omega'=\omega$ off $S$ with all classes at full size: $C=C'$, $B=B'$, $P_w=P_w'$, $D=D'$ give $\Lambda-i^2-ia=4M^2$ and $a=5M$. The lemma needs only a constant below $1$. The class $D$ (the two leaves together) may have $2M$ points; that is why the row with source $B\cap B'$ has a small weight. Its target $C\cap C'$ is then charged $0.70$ per point of $B\cap B'$, which is affordable because $B\cap B'$ and the cells with $P_w$ in front of $C\cap C'$ share the points of $C$.
+The value $0.80$ is attained by $\omega'=\omega$ off $S$ with all sets at full size: $C=C'$, $B=B'$, $P_w=P_w'$, $D=D'$ give $\Lambda-i^2-ia=4M^2$ and $a=5M$. The lemma needs only a constant below $1$. The set $D$ (the two leaves together) may have $2M$ points; that is why the row with source $B\cap B'$ has a small weight. Its target $C\cap C'$ is then charged $0.70$ per point of $B\cap B'$, which is affordable because $B\cap B'$ and the cells with $P_w$ in front of $C\cap C'$ share the points of $C$.
 \end{remark}
 
 \begin{theorem}\stno{179}\label{thm:hosted-middle}
@@ -2526,7 +2526,7 @@ and write $\gamma=U/L\in(\sqrt2,2\sqrt2]$ and $\lambda=n2^{-b}/L\in(0.8,1.6]$. P
 \[
 z=2L-\log_2L+O(1),\qquad L-\log_2L-2<k,c,b\le L,\qquad \nu:=n2^{-d}\in(\tfrac12,1],\qquad n2^{-p_w}\le\tfrac12.
 \]
-Put $M=L+2$. Then $k,c,b,p_w,d\le M$, and $n2^{-|X|}\le3L$ for every class size: for $k,b,d$ directly, for $c$ because $\mu\le\sqrt2z<2\sqrt2L$, and $n2^{-p_w}\le\frac12$.
+Put $M=L+2$. Then $k,c,b,p_w,d\le M$, and $n2^{-|X|}\le3L$ for every set size: for $k,b,d$ directly, for $c$ because $\mu\le\sqrt2z<2\sqrt2L$, and $n2^{-p_w}\le\frac12$.
 
 \emph{Configurations.} Fix an order of the $n$ points. A configuration is a tuple $\omega=(S,C,B,P_w,D)$ of disjoint sets with $|S|=k$, $|C|=c$, $|B|=b$, $|P_w|=p_w$ and $|D|=2d$. Let $Z=B\cup P_w$ (so $|Z|=z$); let $L_1$ be the first $d$ points of $D$ in the fixed order and $L_2=D\setminus L_1$; and let $\mathcal U$ be the union of the five sets and $O$ the set of the other $n_O=n-k-c-z-2d$ points. Let $G_\omega$ be the event that
 \begin{description}
@@ -2591,7 +2591,7 @@ Let $\varepsilon=\frac1{100}$ and $m=k-i$.
 \]
 with $\Delta\le e^{C_2/L}$ without a large overlap and $\Delta\le e^{C_2L}$ always.
 \item \emph{The exponent.} By \cref{lem:coinciding-hosted-middle}, $\Lambda-i^2\le i\,a+0.92Ma\le0.94La$ for large $n$. So $2^{\Lambda-i^2}\le n^{0.94a}$.
-\item \emph{Counting.} The number of pairs of configurations with given numbers in the $24$ cells other than $S\cap S'$ is at most $(1+o(1))N_\omega^2(4M^2/n)^a$: forcing one point of a class of $\omega'$ into a given class of $\omega$ costs a factor at most $(2M)^2/(n-7M)$, since all classes have at most $2M$ points.
+\item \emph{Counting.} The number of pairs of configurations with given numbers in the $24$ cells other than $S\cap S'$ is at most $(1+o(1))N_\omega^2(4M^2/n)^a$: forcing one point of a set of $\omega'$ into a given set of $\omega$ costs a factor at most $(2M)^2/(n-7M)$, since all sets have at most $2M$ points.
 \item \emph{Summing.} The pairs with $a=0$ contribute at most $(1+o(1))\sigma^2$. Those with a given pattern and $a\ge1$ contribute at most $2\sigma^2(4M^2n^{-0.06})^a\Delta$. A large overlap other than $S\cap S'$ has more than $L/3$ points in $a$, and then $e^{C_2L}(4M^2n^{-0.06})^a\le n^{-L/100}$. With at most $(a+1)^{24}$ patterns for each $a\le7M$, the pairs with $a\ge1$ contribute $o(\sigma^2)$.
 \end{itemize}
 
@@ -2599,7 +2599,7 @@ with $\Delta\le e^{C_2/L}$ without a large overlap and $\Delta\le e^{C_2L}$ alwa
 
 \emph{Range 3: $i>L/2$ and $m>L/4$.} Again $B_i\le n^4$, and by \Sref{47}(b) the term is at most $(9L^3/\sqrt n)^{L/4}n^4/(\sigma\E[W])\le(9L^3/\sqrt n)^{L/4}n^{9}$.
 
-\emph{Range 4: $1\le m\le L/4$.} By \eqref{eq:179-crude}, $B_i\le\binom zb\,\E[W_S\mid S,S'\text{ independent}]$. We claim $\E[W_S\mid S,S'\text{ independent}]\le5\sigma$ (the proof gives $2\sigma$). As in range~4 of \Sref{77}, the conditioning on $S'$ helps only through the absent arrows of $G_\omega$ inside $S'$. Let $x_1=|C\cap S'|$, $x_2=|Z\cap S'|$ and $x_4=|D\cap S'|$; these points lie in $S'\setminus S$, so $x_1+x_2+x_4\le m$. The absent arrows of $G_\omega$ inside $S'$ are those of $(C\cap S')\times(S\cap S')$, $(Z\cap S')\times(C\cap S')$ and $(B\cap S')\times(D\cap S')$: at most $x_1i+x_1x_2+x_2x_4$. Placing a point of $S'\setminus S$ in a class $X$ of $\omega$ costs a factor at most $m|X|/(n-7M)$. This is at most $(1+o(1))mL/n$ for $X=C$ (as $c\le L$), and at most $2mM/n$ for $X\subseteq Z$ or $X=D$. Since $2^i=n/(U2^m)$ and $U>\sqrt2L$,
+\emph{Range 4: $1\le m\le L/4$.} By \eqref{eq:179-crude}, $B_i\le\binom zb\,\E[W_S\mid S,S'\text{ independent}]$. We claim $\E[W_S\mid S,S'\text{ independent}]\le5\sigma$ (the proof gives $2\sigma$). As in range~4 of \Sref{77}, the conditioning on $S'$ helps only through the absent arrows of $G_\omega$ inside $S'$. Let $x_1=|C\cap S'|$, $x_2=|Z\cap S'|$ and $x_4=|D\cap S'|$; these points lie in $S'\setminus S$, so $x_1+x_2+x_4\le m$. The absent arrows of $G_\omega$ inside $S'$ are those of $(C\cap S')\times(S\cap S')$, $(Z\cap S')\times(C\cap S')$ and $(B\cap S')\times(D\cap S')$: at most $x_1i+x_1x_2+x_2x_4$. Placing a point of $S'\setminus S$ in a set $X$ of $\omega$ costs a factor at most $m|X|/(n-7M)$. This is at most $(1+o(1))mL/n$ for $X=C$ (as $c\le L$), and at most $2mM/n$ for $X\subseteq Z$ or $X=D$. Since $2^i=n/(U2^m)$ and $U>\sqrt2L$,
 \[
 (1+o(1))\frac{mL}n2^i\le(1+o(1))\frac{m2^{-m}}{\sqrt2}\le0.36.
 \]
@@ -2661,7 +2661,7 @@ This is \eqref{eq:179-same-seed}, and the theorem follows.
 \evidence{One AI referee check (S179), which rederived the frame and its set equations, the sizes, the product formula, every number of step~1, ranges 1 to 5 and step~3, and recomputed the counts of the remark below with the classifier. A script evaluates the exponents of the proof on the intervals used. Like frames $215$ and $30191$, this frame is present only for frames far larger than any that can be examined, so no simulation is possible.}
 
 \begin{remark}\label{rem:hosted-middle}
-\emph{How fully this is written out.} Steps 1 and 3 and ranges 2 to 5 are complete. Range~1 takes the single-pair bound and the counting from \Sref{77} (and through it from \Sref{48}), with seven requirements per outside point and five classes; what is specific to this frame there is \cref{lem:coinciding-hosted-middle}.
+\emph{How fully this is written out.} Steps 1 and 3 and ranges 2 to 5 are complete. Range~1 takes the single-pair bound and the counting from \Sref{77} (and through it from \Sref{48}), with seven requirements per outside point and five sets; what is specific to this frame there is \cref{lem:coinciding-hosted-middle}.
 
 \emph{The margins.} They are $0.854$ in the exponent of $\E[W]$; $1.115$ for the eligible seeds; $0.06$ in the exponent per overlapping point in range~1 (from the constant $0.92$ of \cref{lem:coinciding-hosted-middle}); $0.22$ in range~4 (from $\E[W]/\binom zb\ge n^{-0.78}$, whose own margin in the exponent is only about $0.009$, enough for an asymptotic statement); and $0.35$ in step~3 ($2\ln2-f$).
 
