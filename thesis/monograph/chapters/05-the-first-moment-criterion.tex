@@ -159,11 +159,11 @@ A set $S\subsetneq V$ is \emph{crudely bounded} if it is not excluded and there 
 \item\label{cond:U2} No pendant returns to itself: $\alpha^{i}(u)\ne u$ whenever $i\ge1$ and $\alpha^{i}(u)$ is defined.
 \item\label{cond:U3} Let $S'=S\setminus U$ and let
 \begin{equation}\label{eq:form-Q}
-Q(\kappa)=\sum_{u\in S'}\kappa_u-\sum_{(c,u)}\kappa_c\kappa_u ,
+Q(\xi)=\sum_{u\in S'}\xi_u-\sum_{(c,u)}\xi_c\xi_u ,
 \end{equation}
 where the second sum is over the ordered pairs $(c,u)\in S'\times S'$ with $c\not\to u$, except the pairs $(u,u)$ with $u\notin R_S$. For every set $H\subseteq S'$ that contains no forced point without a loop, the function
 \begin{equation}\label{eq:f-H}
-f_H(\beta)=Q(\kappa),\qquad\kappa_u=\begin{cases}\beta&(u\in H),\\1&(u\in(R_S\cap S')\setminus H),\\0&(\text{otherwise}),\end{cases}
+f_H(\beta)=Q(\xi),\qquad\xi_u=\begin{cases}\beta&(u\in H),\\1&(u\in(R_S\cap S')\setminus H),\\0&(\text{otherwise}),\end{cases}
 \end{equation}
 satisfies $f_H(2)\le-1$, is non-increasing on $[2,\infty)$, and is not constant if $H\ne\emptyset$.
 \end{enumerate}
@@ -279,18 +279,18 @@ The bad configurations contribute at most $n^{-Mb}$, as before. For the good one
 \]
 which cancels the factor $e^{-nx_{\alpha(w)}}$ of \eqref{eq:criterion-crude-sum}. This factor is used for no other pendant, because $\alpha$ is injective. Remove $w$ from $U$ and repeat. Dropping the remaining factors $e^{-nx_t}\le1$ and using $\binom nk\le n^k$, what remains is
 \begin{equation}\label{eq:criterion-crude-form}
-2\sum_{(k_u)_{u\in S'}}\ \prod_{u\in S'}n^{k_u}\prod_{(c,u)\text{ in }Q}q^{k_ck_u}=2\sum_{(k_u)}q^{-L^{2}Q(\kappa)},\qquad\kappa_u=k_u/L,
+2\sum_{(k_u)_{u\in S'}}\ \prod_{u\in S'}n^{k_u}\prod_{(c,u)\text{ in }Q}q^{k_ck_u}=2\sum_{(k_u)}q^{-L^{2}Q(\xi)},\qquad\xi_u=k_u/L,
 \end{equation}
 over $1\le k_u\le b$, with $k_u\ge K_1$ for $u\in R\cap S'$.
 
-\emph{The form on the box.} Let $\beta=b/L\ge3$ and $\varepsilon=\max(1-K_1/L,\,1/L)$. Since $K_1\le L$ and $K_1\ge L-\log_{1/q}\tau$, we have $0<\varepsilon\le(\log_{1/q}\tau+1)/L\to0$, uniformly in $j$, while $\beta$ depends on $j$ and $n$. The point $\kappa$ lies in the box given by $\kappa_u\in[K_1/L,\beta]$ for $u\in R\cap S'$ and $\kappa_u\in[1/L,\beta]$ for the other $u\in S'$. As a function of one coordinate $\kappa_u$, the others fixed and non-negative, $Q$ is affine, unless $u$ is a forced point without a loop; then it is $\kappa_u(1-d)-\kappa_u^{2}$ with $d\ge0$, which decreases for $\kappa_u\ge\frac12$, and $K_1/L\ge\frac12$ for large $n$. Starting from a point of the box where $Q$ is maximal, move the coordinates one at a time: the forced points without a loop down to $K_1/L$, and each other coordinate to an end of its interval where $Q$ is not smaller. So the maximum of $Q$ on the box is attained at a point $\kappa'$ at which every forced point without a loop has $\kappa'_u=K_1/L$ and every other coordinate is at an end of its interval. Let $H$ be the set of $u$ with $\kappa'_u=\beta$; it contains no forced point without a loop. Let $\kappa^{*}$ be the point of \eqref{eq:f-H}: $\beta$ on $H$, $1$ on $(R\cap S')\setminus H$, $0$ elsewhere, so that $Q(\kappa^*)=f_H(\beta)$. Each coordinate of $\kappa'$ differs from that of $\kappa^{*}$ by at most $\varepsilon$. Moreover $|\partial Q/\partial\kappa_u|\le1+2\sum_c\kappa_c$, and on the segment from $\kappa'$ to $\kappa^{*}$ all coordinates are at most $\max(\beta,1)$, and at most $1$ if $H=\emptyset$. So:
+\emph{The form on the box.} Let $\beta=b/L\ge3$ and $\varepsilon=\max(1-K_1/L,\,1/L)$. Since $K_1\le L$ and $K_1\ge L-\log_{1/q}\tau$, we have $0<\varepsilon\le(\log_{1/q}\tau+1)/L\to0$, uniformly in $j$, while $\beta$ depends on $j$ and $n$. The point $\xi$ lies in the box given by $\xi_u\in[K_1/L,\beta]$ for $u\in R\cap S'$ and $\xi_u\in[1/L,\beta]$ for the other $u\in S'$. As a function of one coordinate $\xi_u$, the others fixed and non-negative, $Q$ is affine, unless $u$ is a forced point without a loop; then it is $\xi_u(1-d)-\xi_u^{2}$ with $d\ge0$, which decreases for $\xi_u\ge\frac12$, and $K_1/L\ge\frac12$ for large $n$. Starting from a point of the box where $Q$ is maximal, move the coordinates one at a time: the forced points without a loop down to $K_1/L$, and each other coordinate to an end of its interval where $Q$ is not smaller. So the maximum of $Q$ on the box is attained at a point $\xi'$ at which every forced point without a loop has $\xi'_u=K_1/L$ and every other coordinate is at an end of its interval. Let $H$ be the set of $u$ with $\xi'_u=\beta$; it contains no forced point without a loop. Let $\xi^{*}$ be the point of \eqref{eq:f-H}: $\beta$ on $H$, $1$ on $(R\cap S')\setminus H$, $0$ elsewhere, so that $Q(\xi^*)=f_H(\beta)$. Each coordinate of $\xi'$ differs from that of $\xi^{*}$ by at most $\varepsilon$. Moreover $|\partial Q/\partial\xi_u|\le1+2\sum_c\xi_c$, and on the segment from $\xi'$ to $\xi^{*}$ all coordinates are at most $\max(\beta,1)$, and at most $1$ if $H=\emptyset$. So:
 \begin{itemize}
-\item if $H=\emptyset$, then $Q(\kappa')\le f_\emptyset+M\varepsilon(1+2M)\le-1+o(1)$; here $f_\emptyset$ does not depend on $\beta$, and $f_\emptyset\le-1$ by \ref{cond:U3};
-\item if $H\ne\emptyset$, then $Q(\kappa')\le f_H(\beta)+M\varepsilon(1+2M\beta)$. Write
+\item if $H=\emptyset$, then $Q(\xi')\le f_\emptyset+M\varepsilon(1+2M)\le-1+o(1)$; here $f_\emptyset$ does not depend on $\beta$, and $f_\emptyset\le-1$ by \ref{cond:U3};
+\item if $H\ne\emptyset$, then $Q(\xi')\le f_H(\beta)+M\varepsilon(1+2M\beta)$. Write
 \[
 f_H(\beta)=f_H(2)+(c_H-4a_H)(\beta-2)-a_H(\beta-2)^{2}
 \]
-with $f_H(2)\le-1$, $c_H-4a_H\le0$, and $a_H\ge1$ or $c_H\le-1$. For $\beta\ge3$ this gives $f_H(\beta)\le-1-(\beta-2)\le-1-\beta/3$. So $Q(\kappa')\le-1-\beta/3+o(1)+o(\beta)$.
+with $f_H(2)\le-1$, $c_H-4a_H\le0$, and $a_H\ge1$ or $c_H\le-1$. For $\beta\ge3$ this gives $f_H(\beta)\le-1-(\beta-2)\le-1-\beta/3$. So $Q(\xi')\le-1-\beta/3+o(1)+o(\beta)$.
 \end{itemize}
 In both cases $Q\le-\frac12$ on the box, for large $n$. So \eqref{eq:criterion-crude-form} is at most $2b^{M}q^{L^{2}/2}$.
 
@@ -334,9 +334,9 @@ Every point of $S\setminus R_0$ is a pendant or paid, and at least one point is 
 
 \emph{The central point may be small.} $S$ ranges over all proper subsets of $V$. If the central point is in $S$, then \ref{cond:E2} excludes $S$ unless some large point has arrows to all small points.
 
-\emph{An example.} Class $1357295$ has five non-central points; the absent arrows among them are $y_1\to y_5$, $y_2\to y_5$, $y_3\to y_2$, $y_3\to y_5$, $y_4\to y_2$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_2$, $y_5\to y_3$, $y_5\to y_4$ and the loop at $y_5$ (\cref{fig:88}). Of the $63$ sets $S$, $48$ are excluded by \ref{cond:E1}, $7$ by \ref{cond:E2} and $6$ by \ref{cond:E3}. The set $S=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large, is sharply bounded without pendants: $\Pi^*_S=\{S,\{y_2,y_3,y_4\}\}$, so $R_S=\{y_2,y_3,y_4\}$, which is one cycle of absent arrows (through $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_2$), and $y_5$ is paid, with the six absent arrows between it and $y_2,y_3,y_4$. The set $S=\{y_1,\dots,y_5\}$ is crudely bounded, with $y_1$ (a host for $y_5$) as a pendant of $y_5$ through the absent arrow $y_1\to y_5$.
+\emph{An example.} Class $1357295$ has five non-central points; the absent arrows among them are $y_1\not\to y_5$, $y_2\not\to y_5$, $y_3\not\to y_2$, $y_3\not\to y_5$, $y_4\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_2$, $y_5\not\to y_3$, $y_5\not\to y_4$ and the loop at $y_5$ (\cref{fig:88}). Of the $63$ sets $S$, $48$ are excluded by \ref{cond:E1}, $7$ by \ref{cond:E2} and $6$ by \ref{cond:E3}. The set $S=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large, is sharply bounded without pendants: $\Pi^*_S=\{S,\{y_2,y_3,y_4\}\}$, so $R_S=\{y_2,y_3,y_4\}$, which is one cycle of absent arrows (through $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_2$), and $y_5$ is paid, with the six absent arrows between it and $y_2,y_3,y_4$. The set $S=\{y_1,\dots,y_5\}$ is crudely bounded, with $y_1$ (a host for $y_5$) as a pendant of $y_5$ through the absent arrow $y_1\not\to y_5$.
 
-\emph{An example where the arrows from small clusters matter.} Class $18216815$ has five non-central points, with the absent arrows $y_1\to y_5$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_2$, $y_5\to y_3$ and $y_5\to y_4$. Take $S=\{y_3,y_5\}$. The large points are the central point, $y_1$, $y_2$ and $y_4$, and their patterns are all four subsets of $S$. But $y_3\not\to y_2$ and $y_5\not\to y_4$ (and $y_5\not\to y_2$), so $G^{*}$ consists of the central point and $y_1$, and $\Pi^{*}_S=\{S,\{y_3\}\}$. Hence $S\setminus\{y_3\}=\{y_5\}\notin\Pi^{*}_S$: $y_3$ is forced. As $y_2\not\to y_3$, the set is excluded by \ref{cond:E3}.
+\emph{An example where the arrows from small clusters matter.} Class $18216815$ has five non-central points, with the absent arrows $y_1\not\to y_5$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_2$, $y_5\not\to y_3$ and $y_5\not\to y_4$. Take $S=\{y_3,y_5\}$. The large points are the central point, $y_1$, $y_2$ and $y_4$, and their patterns are all four subsets of $S$. But $y_3\not\to y_2$ and $y_5\not\to y_4$ (and $y_5\not\to y_2$), so $G^{*}$ consists of the central point and $y_1$, and $\Pi^{*}_S=\{S,\{y_3\}\}$. Hence $S\setminus\{y_3\}=\{y_5\}\notin\Pi^{*}_S$: $y_3$ is forced. As $y_2\not\to y_3$, the set is excluded by \ref{cond:E3}.
 
 \emph{What it settles.} For frames with two, three and four non-central points the criterion of \Sref{88} alone holds for $3$, $72$ and $2{,}755$ classes; all of them were already known to be absent by other theorems, some only for $p=\frac12$. Of the $291{,}290$ absent classes with five non-central points it holds for $286{,}025$. In the order of the classifier it is the first rule that applies for $101$ of them (rule CRITERION); each of these $101$ classes has exactly one point with a host (\cref{def:host}). For none of them is it the only absence rule that applies: the rule LEAVES, which extends it, applies too (\cref{ch:the-classification-of-small-frames}).
 
@@ -367,7 +367,7 @@ h(u)\le2e^{u}\ \text{ for }0<u\le nq^{K-A},\qquad h(u)\le2(k^*+1)\Bigl(\frac{eu}
 \end{equation}
 (Only these $u$ occur below, because the sizes are at least $K-A$.) For $0<\theta\le\frac12$ and an integer $m\ge1$ let
 \[
-h_{\theta,m}(u)=\sum_{k\ge m(K-A)}\frac{(\theta u)^k}{k!},\qquad \kappa_m=\frac{(1+m)^{1+m}}{m^m}\qquad\Bigl(\kappa_1=4,\ \kappa_2=\tfrac{27}4,\ \kappa_3=\tfrac{256}{27}\Bigr),
+h_{\theta,m}(u)=\sum_{k\ge m(K-A)}\frac{(\theta u)^k}{k!},\qquad \zeta_m=\frac{(1+m)^{1+m}}{m^m}\qquad\Bigl(\zeta_1=4,\ \zeta_2=\tfrac{27}4,\ \zeta_3=\tfrac{256}{27}\Bigr),
 \]
 and $h_\theta=h_{\theta,1}$.
 
@@ -383,7 +383,7 @@ Let $0<p<1$, with $r,c_0,c_2,A,k^*,h$ and the indices as above.
 \begin{enumerate}[label=(\alph*)]
 \item There are constants $C$ and $n_0$, depending on $q,r,c_0,c_2$, the weights and the multiplicities but not on the numbers $\theta_i$, such that for $n\ge n_0$
 \[
-\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^C\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^K\ \prod_{i\text{ tied}}\kappa_{m_i}^K\,\theta_i^{m_i(K-A)} .
+\sum_{k_1,\dots,k_r\ge K-A}T(k_1,\dots,k_r)\ \le\ L^C\ \prod_{i\text{ weighted}}\rho_i^{-K}\ \prod_{i\text{ capped}}4^K\ \prod_{i\text{ tied}}\zeta_{m_i}^K\,\theta_i^{m_i(K-A)} .
 \]
 \item Let
 \[
@@ -393,9 +393,9 @@ where $c_5>0$ is a constant depending on $q$. If at least one index is capped or
 \end{enumerate}
 \end{lemma}
 
-So a capped cluster costs at most a factor $4^K\le n^{\log_{1/q}4}$, which is $n^2$ for $p=\frac12$. A tied cluster with multiplicity $1$ costs the same and returns the factor $\theta_i^{K-A}$; with multiplicity $m$ it costs $\kappa_m^K$ and returns $\theta_i^{m(K-A)}$. Part (b) says that the factor $4^K$ is attained only when $nq^k$ is close to $2K$ for some integer $k$. A tied index of multiplicity $m\ge2$ has its maximum at $nq^k=(1+m)K$, not at $2K$, and (b) does not apply to it.
+So a capped cluster costs at most a factor $4^K\le n^{\log_{1/q}4}$, which is $n^2$ for $p=\frac12$. A tied cluster with multiplicity $1$ costs the same and returns the factor $\theta_i^{K-A}$; with multiplicity $m$ it costs $\zeta_m^K$ and returns $\theta_i^{m(K-A)}$. Part (b) says that the factor $4^K$ is attained only when $nq^k$ is close to $2K$ for some integer $k$. A tied index of multiplicity $m\ge2$ has its maximum at $nq^k=(1+m)K$, not at $2K$, and (b) does not apply to it.
 
-The functions come from \cref{thm:criterion-with-leaves}. There $h$ arises from a chain: a cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and a third forced cluster $P_w$ hangs on $P_\ell$. Summing over the sizes of $P_w$ cancels the forcing of $P_\ell$; but $P_w$ needs about $L$ points among the $nq^{|P_\ell|}$ points that $P_\ell$ misses, so $P_\ell$ cannot have many more than $K$ points ($k^*$ is that limit). Summing over the sizes of $P_\ell$ up to $k^*$ gives $h(u)\approx\sum_{k\le k^*}u^k/k!$ with $u=nq^{|P_t|}$: all of $e^u$ if $u\le k^*$, and only its part up to $k^*$ otherwise. The cost $e^{K\Phi_1(x)}$ with $\Phi_1(x)=2+2\ln x-x$ that appears in the proof is the expected number of chains, the first exponent of \Sref{52}; frame $221$ is this chain alone, and it is present. The function $h_\theta$ arises from a forced cluster $P_\ell$ hanging on $P_t$ whose points must in addition have no arrows to or from certain other clusters, which has probability at most $\theta$ for each point. If $P_t$ is small, $P_\ell$ can be large and $h_\theta\approx e^{\theta u}$ uses up only the fraction $\theta$ of the forcing of $P_t$. If $P_t$ is large, the at least $K-A$ points of $P_\ell$ must be found among the about $u$ points that $P_t$ misses, each at the price $\theta$: that is the factor $\theta^{K-A}$. The multiplicity $m$ arises when $m$ forced clusters hang on the same cycle cluster: their union is a set of at least $m(K-A)$ points that $P_t$ misses, counted once, not once for every way of dividing it; the count is largest, $\kappa_m^K$, when $P_t$ misses about $(1+m)K$ points.
+The functions come from \cref{thm:criterion-with-leaves}. There $h$ arises from a chain: a cluster $P_\ell$ hangs on the cycle cluster $P_t$ by one absent arrow, and a third forced cluster $P_w$ hangs on $P_\ell$. Summing over the sizes of $P_w$ cancels the forcing of $P_\ell$; but $P_w$ needs about $L$ points among the $nq^{|P_\ell|}$ points that $P_\ell$ misses, so $P_\ell$ cannot have many more than $K$ points ($k^*$ is that limit). Summing over the sizes of $P_\ell$ up to $k^*$ gives $h(u)\approx\sum_{k\le k^*}u^k/k!$ with $u=nq^{|P_t|}$: all of $e^u$ if $u\le k^*$, and only its part up to $k^*$ otherwise. The cost $e^{K\Phi_1(x)}$ with $\Phi_1(x)=2+2\ln x-x$ that appears in the proof is the expected number of chains, the first exponent of \Sref{52}; frame $221$ is this chain alone, and it is present. The function $h_\theta$ arises from a forced cluster $P_\ell$ hanging on $P_t$ whose points must in addition have no arrows to or from certain other clusters, which has probability at most $\theta$ for each point. If $P_t$ is small, $P_\ell$ can be large and $h_\theta\approx e^{\theta u}$ uses up only the fraction $\theta$ of the forcing of $P_t$. If $P_t$ is large, the at least $K-A$ points of $P_\ell$ must be found among the about $u$ points that $P_t$ misses, each at the price $\theta$: that is the factor $\theta^{K-A}$. The multiplicity $m$ arises when $m$ forced clusters hang on the same cycle cluster: their union is a set of at least $m(K-A)$ points that $P_t$ misses, counted once, not once for every way of dividing it; the count is largest, $\zeta_m^K$, when $P_t$ misses about $(1+m)K$ points.
 
 \begin{proof}
 (a) Let $n$ be large. We follow the proof of \Sref{87}: $u_K=nq^K\in[L,L/q)$, $\mu=u_K/K\in[1,2/q]$, and $k_i=K+a_i$ with integers $a_i\ge-A$. As there,
@@ -468,27 +468,27 @@ G(a)\le4^K\theta^{K_1}\exp\Bigl(c_4(A+1)-\tfrac18K(x-x_1)^+\Bigr).
 \]
 The values $x=\mu q^a$ of case 2 grow by the factor $1/q$ from one $a$ to the next. So at most $\log_{1/q}(5/1.9)+2$ of them lie below $x_1+1$, and the others contribute at most $4^K\theta^{K_1}$ in all. The terms of case 2 add up to at most $4^K\theta^{K_1}L^C$.
 
-\emph{A tied index of multiplicity $m\ge2$.} The same two cases, with $mK_1$ in place of $K_1$ in the lower limit of the sum $h_{\theta,m}$. Write $\Phi_m(x)=1+m+(1+m)\ln x-x-m\ln m$; it has its maximum $\ln\kappa_m$ at $x=1+m$.
+\emph{A tied index of multiplicity $m\ge2$.} The same two cases, with $mK_1$ in place of $K_1$ in the lower limit of the sum $h_{\theta,m}$. Write $\Phi^{(m)}(x)=1+m+(1+m)\ln x-x-m\ln m$ (so $\Phi^{(1)}=\Phi_1$; the superscript keeps it apart from the exponent $\Phi_2$ of frame $215$ in \cref{ch:presence-by-a-second-moment}); it has its maximum $\ln\zeta_m$ at $x=1+m$.
 
 \emph{Case 1: $\theta u\le mK_1$.} Now $h_{\theta,m}(u)\le(e\theta u/(mK_1))^{mK_1}$, so
 \[
 \ln h_{\theta,m}(u)\le mK_1\ln\theta+mK_1\Bigl(1+\ln\frac xm+\ln\frac K{K_1}\Bigr)\le mK_1\ln\theta+mK\Bigl(1+\ln\frac xm\Bigr)+mA\Bigl(2+\Bigl|\ln\frac xm\Bigr|\Bigr),
 \]
-and $K(1+\ln x)-Kx+mK(1+\ln\frac xm)=K\Phi_m(x)$. So
+and $K(1+\ln x)-Kx+mK(1+\ln\frac xm)=K\Phi^{(m)}(x)$. So
 \[
-G(a)\le\theta^{mK_1}\exp\Bigl(K\Phi_m(x)+mA\bigl(2+|\ln\tfrac xm|\bigr)+(\ln\mu+2\omega A)|a|\Bigr).
+G(a)\le\theta^{mK_1}\exp\Bigl(K\Phi^{(m)}(x)+mA\bigl(2+|\ln\tfrac xm|\bigr)+(\ln\mu+2\omega A)|a|\Bigr).
 \]
-For $x\ge x_m$ (a constant depending on $m$) $\Phi_m(x)\le-x/2$, and as $a\to\infty$, $\Phi_m(x)\le1+m+(1+m)(\ln\frac2q-a\omega)$; so, as for multiplicity $1$, the terms of case 1 add up to at most $\theta^{mK_1}\kappa_m^KL^C$.
+For $x\ge x_m$ (a constant depending on $m$) $\Phi^{(m)}(x)\le-x/2$, and as $a\to\infty$, $\Phi^{(m)}(x)\le1+m+(1+m)(\ln\frac2q-a\omega)$; so, as for multiplicity $1$, the terms of case 1 add up to at most $\theta^{mK_1}\zeta_m^KL^C$.
 
 \emph{Case 2: $\theta u>mK_1$,} that is $x>x_0:=ms(1-A/K)$, where $x_0\ge3.8$ because $m\ge2$ and $s\ge2$. Again $e^{-u}h_{\theta,m}(u)\le e^{-(1-\theta)u}$ and $G(a)\le\exp\bigl(Kf(x)+(\ln\mu+2\omega A)|a|\bigr)$ with $f(x)=1+\ln x-(1-\theta)x$, which decreases for $x\ge x_0$ (as $1/(1-\theta)\le2$). So
 \[
 f(x)\le f(x_0)\le1+\ln(ms)-(s-1)m+(s-1)m\frac AK .
 \]
-The target is $\ln\kappa_m+m\ln\theta=(1+m)\ln(1+m)-m\ln m-m\ln s$, and
+The target is $\ln\zeta_m+m\ln\theta=(1+m)\ln(1+m)-m\ln m-m\ln s$, and
 \[
-\ln\kappa_m-m\ln s-\bigl(1+\ln(ms)-(s-1)m\bigr)=(1+m)\,\varphi\Bigl(\frac{ms}{1+m}\Bigr),\qquad\frac{ms}{1+m}\ge\frac43 .
+\ln\zeta_m-m\ln s-\bigl(1+\ln(ms)-(s-1)m\bigr)=(1+m)\,\varphi\Bigl(\frac{ms}{1+m}\Bigr),\qquad\frac{ms}{1+m}\ge\frac43 .
 \]
-Since $\varphi(t)/t$ increases for $t>1$ and is $0.0342$ at $\frac43$, $\varphi(t)\ge0.034\,t$ for $t\ge\frac43$; so this is at least $0.034\,ms$, which exceeds $2(s-1)mA/K$ for large $n$, uniformly in $s$. So $Kf(x)\le K(\ln\kappa_m+m\ln\theta)-0.017\,Kms$ for all $x\ge x_0$, and $\theta^{mK}\le\theta^{mK_1}$. The term $(\ln\mu+2\omega A)|a|$ is absorbed as for multiplicity $1$ (with $x_1=\max(x_0,4)$ and $f(x)\le f(x_1)-\frac14(x-x_1)$), and the terms of case 2 add up to at most $\kappa_m^K\theta^{mK_1}L^C$.
+Since $\varphi(t)/t$ increases for $t>1$ and is $0.0342$ at $\frac43$, $\varphi(t)\ge0.034\,t$ for $t\ge\frac43$; so this is at least $0.034\,ms$, which exceeds $2(s-1)mA/K$ for large $n$, uniformly in $s$. So $Kf(x)\le K(\ln\zeta_m+m\ln\theta)-0.017\,Kms$ for all $x\ge x_0$, and $\theta^{mK}\le\theta^{mK_1}$. The term $(\ln\mu+2\omega A)|a|$ is absorbed as for multiplicity $1$ (with $x_1=\max(x_0,4)$ and $f(x)\le f(x_1)-\frac14(x-x_1)$), and the terms of case 2 add up to at most $\zeta_m^K\theta^{mK_1}L^C$.
 
 In each case the constant $C$ depends only on $q,r,c_0,c_2$, the weights and the multiplicities. This proves (a).
 
@@ -540,7 +540,7 @@ If $t$ has a leaf and no line applies, the choice is not allowed.
 \item no other pair with an end among the $\ell_i$ is given, except in \emph{families}: for a paid point $u$ with $\ell_i\not\to u$ for all $i$, the $m$ pairs $(\ell_i,u)$ may be given to $u$ together; likewise the $m$ pairs $(u,\ell_i)$ if $u\not\to\ell_i$ for all $i$;
 \item at least $j\ge1$ families are given, and $q^{\,j}\le\frac12$.
 \end{itemize}
-Then $\delta_t=\log_{1/q}\kappa_m=\log_{1/q}\dfrac{(1+m)^{1+m}}{m^m}$; all leaves of $t$ are merged together; they do not enter $\Theta_t$; the numbers $d_u$ and $m_u$ are not used for them; and the points $\ell_i$ are not counted among the pins of any paid point. A family given to $u$ adds $m$ to $e_u$.
+Then $\delta_t=\log_{1/q}\zeta_m=\log_{1/q}\dfrac{(1+m)^{1+m}}{m^m}$; all leaves of $t$ are merged together; they do not enter $\Theta_t$; the numbers $d_u$ and $m_u$ are not used for them; and the points $\ell_i$ are not counted among the pins of any paid point. A family given to $u$ adds $m$ to $e_u$.
 
 \emph{The requirement.} With these choices,
 \begin{equation}\label{eq:leaves-S}
@@ -615,7 +615,7 @@ These concern different arrows, and no other condition used below mentions the i
 \[
 \sum_{z\ge mK_1}\frac{(\theta y)^z}{z!}=h_{\theta,m}(y),
 \]
-the function of \cref{lem:capped-clusters}: $t$ is a tied index of multiplicity $m$, and its cycle gets the factor $\kappa_m^K\theta^{mK_1}$ for $t$. As for a tied leaf, $\theta^{mK_1}=\prod_uq^{mj_uK_1k_u}$ are exactly the bounds $q^{K_1k_u}$ for the $mj_u$ pairs of the families given to $u$. So the paid points have their factors as in the list, and $t$ has contributed at most $L^C\kappa_m^K\le L^Cn^{\delta_t}$. Summing over $Z^*$ instead of over the clusters $P_{\ell_i}$ is legitimate: the union bound \eqref{eq:criterion-union} of Step 1 of the proof of \Sref{88} may be taken over any family of events that covers the event that an $\F$-partition with this $j$ and $S$ exists and all forced clusters have at least $K_1$ points; the bad configurations are treated before, with the clusters themselves. The bound uses only conditions that hold for every point of $Z^*$, so it is valid also when the leaves $\ell_i$ have different arrows to other points.
+the function of \cref{lem:capped-clusters}: $t$ is a tied index of multiplicity $m$, and its cycle gets the factor $\zeta_m^K\theta^{mK_1}$ for $t$. As for a tied leaf, $\theta^{mK_1}=\prod_uq^{mj_uK_1k_u}$ are exactly the bounds $q^{K_1k_u}$ for the $mj_u$ pairs of the families given to $u$. So the paid points have their factors as in the list, and $t$ has contributed at most $L^C\zeta_m^K\le L^Cn^{\delta_t}$. Summing over $Z^*$ instead of over the clusters $P_{\ell_i}$ is legitimate: the union bound \eqref{eq:criterion-union} of Step 1 of the proof of \Sref{88} may be taken over any family of events that covers the event that an $\F$-partition with this $j$ and $S$ exists and all forced clusters have at least $K_1$ points; the bad configurations are treated before, with the clusters themselves. The bound uses only conditions that hold for every point of $Z^*$, so it is valid also when the leaves $\ell_i$ have different arrows to other points.
 
 \emph{The paid points.} Let $u$ be paid, $e=e_u\ge2$, $i=i_u$, and $\lambda_k=\log_{1/q}\frac1{1-q^k}$. As $L-K_1\le\log_{1/q}\tau$ and $\lambda_k\le\lambda_1$,
 \[
@@ -653,7 +653,7 @@ because $yq^{K_1}\le\tau^2/n$. So $h(y)\le2e^y$; and for $y\ge k^*$ the terms $y
 \[
 \sum_{(k_t)_{t\in\Gamma_i},\ k_t\ge K_1}\ \prod_{t\in\Gamma_i}\frac{n^{k_t}}{k_t!}\,\phi_t(nx_t)\cdot q^{\sum k_tk_{t'}},
 \]
-with $\phi_t(u)=e^{-\rho_tu}$; or, for a point with a capped leaf, $\phi_t(u)=e^{-u}h(u)$; or, for a point with a tied leaf or with merged leaves, $\phi_t(u)=e^{-u}h_{\theta,m}(u)$ ($m=1$ for a tied leaf). This is at most the sum of \cref{lem:capped-clusters} (which has no upper limit on the sizes; without capped and tied points it is \Sref{87}) with $r=|\Gamma_i|$ and $A=K-K_1$. Here $0\le A\le\log_{1/q}\tau+1\le c_0\log_{1/q}L$ for a constant $c_0$, because $\tau$ is at most a power of $L$ and $\tau\ge L/q$. So the cycle contributes at most a fixed power of $L$ times the product over its points of $\rho_t^{-K}\le n^{\log_{1/q}(1/\rho_t)}$, or $4^K\le n^{\log_{1/q}4}$, or $4^K\theta^{K_1}$, or $\kappa_m^K\theta^{mK_1}$ (the last two treated above); that is, of $n^{\delta_t}$ and of factors that go to the paid points.
+with $\phi_t(u)=e^{-\rho_tu}$; or, for a point with a capped leaf, $\phi_t(u)=e^{-u}h(u)$; or, for a point with a tied leaf or with merged leaves, $\phi_t(u)=e^{-u}h_{\theta,m}(u)$ ($m=1$ for a tied leaf). This is at most the sum of \cref{lem:capped-clusters} (which has no upper limit on the sizes; without capped and tied points it is \Sref{87}) with $r=|\Gamma_i|$ and $A=K-K_1$. Here $0\le A\le\log_{1/q}\tau+1\le c_0\log_{1/q}L$ for a constant $c_0$, because $\tau$ is at most a power of $L$ and $\tau\ge L/q$. So the cycle contributes at most a fixed power of $L$ times the product over its points of $\rho_t^{-K}\le n^{\log_{1/q}(1/\rho_t)}$, or $4^K\le n^{\log_{1/q}4}$, or $4^K\theta^{K_1}$, or $\zeta_m^K\theta^{mK_1}$ (the last two treated above); that is, of $n^{\delta_t}$ and of factors that go to the paid points.
 
 \emph{Together.} The sum over the good configurations is at most
 \[
@@ -673,17 +673,17 @@ There is a simpler way to treat a tied leaf: since $k_u\ge1$ and $k_\ell\ge K_1$
 
 The four examples are six-point frames, with five non-central points, at $p=\frac12$, and in each $S=\{y_2,y_3,y_4,y_5\}$: the central point and $y_1$ are large. We write the absent arrows among the non-central points, and the costs and gains in powers of $n$ up to powers of $\log n$.
 
-\emph{A leaf: class $1416431$.} The absent arrows are $y_1\to y_5$, $y_2\to y_4$, $y_2\to y_5$, $y_3\to y_4$, $y_3\to y_5$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_2$, $y_5\to y_3$, $y_5\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$. The core is the pair $y_3,y_4$, with no arrows between them. The point $y_2$ has the single absent arrow $y_2\to y_4$ to the core: it is a leaf of $y_4$. Give it the pair $(y_2,y_5)$, so $\Theta_{y_4}=\frac12$ and $\delta_{y_4}=1$. The point $y_5$ is paid with the five pairs $(y_5,y_2)$, $(y_3,y_5)$, $(y_5,y_3)$, $(y_4,y_5)$, $(y_5,y_4)$ and has no pins; $\gamma_{y_5}=4$. The bound is $n^{-3}$; a numerical evaluation of the first-moment sum falls like $n^{-3.1}$.
+\emph{A leaf: class $1416431$.} The absent arrows are $y_1\not\to y_5$, $y_2\not\to y_4$, $y_2\not\to y_5$, $y_3\not\to y_4$, $y_3\not\to y_5$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_2$, $y_5\not\to y_3$, $y_5\not\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$. The core is the pair $y_3,y_4$, with no arrows between them. The point $y_2$ has the single absent arrow $y_2\not\to y_4$ to the core: it is a leaf of $y_4$. Give it the pair $(y_2,y_5)$, so $\Theta_{y_4}=\frac12$ and $\delta_{y_4}=1$. The point $y_5$ is paid with the five pairs $(y_5,y_2)$, $(y_3,y_5)$, $(y_5,y_3)$, $(y_4,y_5)$, $(y_5,y_4)$ and has no pins; $\gamma_{y_5}=4$. The bound is $n^{-3}$; a numerical evaluation of the first-moment sum falls like $n^{-3.1}$.
 
-\emph{A chain and pins: class $3600239$.} The absent arrows are $y_1\to y_5$, $y_2\to y_3$, the loop at $y_3$, $y_4\to y_2$, $y_4\to y_5$, $y_5\to y_3$, $y_5\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$. The core is $y_3$, a point without a loop. The point $y_2$ is a leaf of $y_3$ (absent arrow $y_2\to y_3$) and $y_4$ is a pendant of $y_2$ (absent arrow $y_4\to y_2$), so $y_2$ is capped and $\delta_{y_3}=2$. The point $y_5$ is paid with the three pairs $(y_4,y_5)$, $(y_5,y_4)$, $(y_5,y_3)$, and has the two pins $y_2$ and $y_3$ (arrows $y_2\to y_5$, $y_3\to y_5$):
+\emph{A chain and pins: class $3600239$.} The absent arrows are $y_1\not\to y_5$, $y_2\not\to y_3$, the loop at $y_3$, $y_4\not\to y_2$, $y_4\not\to y_5$, $y_5\not\to y_3$, $y_5\not\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$. The core is $y_3$, a point without a loop. The point $y_2$ is a leaf of $y_3$ (absent arrow $y_2\not\to y_3$) and $y_4$ is a pendant of $y_2$ (absent arrow $y_4\not\to y_2$), so $y_2$ is capped and $\delta_{y_3}=2$. The point $y_5$ is paid with the three pairs $(y_4,y_5)$, $(y_5,y_4)$, $(y_5,y_3)$, and has the two pins $y_2$ and $y_3$ (arrows $y_2\to y_5$, $y_3\to y_5$):
 \[
 \gamma_{y_5}=\min_k\Bigl(2k+2\log_2\frac1{1-2^{-k}}\Bigr)=4,\quad\text{at }k=1.
 \]
 The bound is $n^{-2}$. The chain alone is frame $221$, which is present; the hosted point $y_5$, which must receive an arrow from every point of two of the clusters and has no arrows to or from the others, makes the frame absent.
 
-\emph{Merged leaves: class $3382511$.} The absent arrows are $y_1\to y_5$, $y_2\to y_4$, $y_2\to y_5$, $y_3\to y_4$, $y_3\to y_5$, the loop at $y_4$, $y_4\to y_5$, $y_5\to y_3$, $y_5\to y_4$ and the loop at $y_5$. The core is $y_4$, a point without a loop; $y_2$ and $y_3$ are forced and both have no arrow to $y_4$: two leaves of $y_4$. Treated singly they cannot be paid for. Merged, they both have no arrow to the paid point $y_5$, which gives one family (the pairs $(y_2,y_5)$, $(y_3,y_5)$), and $\delta_{y_4}=\log_2\frac{27}4=2.755$. The point $y_5$ has the pairs $(y_4,y_5)$, $(y_5,y_4)$ and the family, so $e=4$; it has no pins, and $\gamma=3$. The bound is $n^{-0.245}$. The pair $(y_5,y_3)$ is not used, because $y_5$ has an arrow to $y_2$, so it cannot be part of a family. This frame is frame $215$ with an anchor, in the sense that $P_2\cup P_3$ is the divided class of an independent cluster. The expected number of partitions of this kind grows like $n^{0.8}$ to $n^{1.0}$, because a single independent set can have very many divisions; but the expected number of pairs (single point, independent set) that admit a division at all falls, and that is what the merged count bounds.
+\emph{Merged leaves: class $3382511$.} The absent arrows are $y_1\not\to y_5$, $y_2\not\to y_4$, $y_2\not\to y_5$, $y_3\not\to y_4$, $y_3\not\to y_5$, the loop at $y_4$, $y_4\not\to y_5$, $y_5\not\to y_3$, $y_5\not\to y_4$ and the loop at $y_5$. The core is $y_4$, a point without a loop; $y_2$ and $y_3$ are forced and both have no arrow to $y_4$: two leaves of $y_4$. Treated singly they cannot be paid for. Merged, they both have no arrow to the paid point $y_5$, which gives one family (the pairs $(y_2,y_5)$, $(y_3,y_5)$), and $\delta_{y_4}=\log_2\frac{27}4=2.755$. The point $y_5$ has the pairs $(y_4,y_5)$, $(y_5,y_4)$ and the family, so $e=4$; it has no pins, and $\gamma=3$. The bound is $n^{-0.245}$. The pair $(y_5,y_3)$ is not used, because $y_5$ has an arrow to $y_2$, so it cannot be part of a family. This frame is frame $215$ with an anchor, in the sense that $P_2\cup P_3$ is the divided class of an independent cluster. The expected number of partitions of this kind grows like $n^{0.8}$ to $n^{1.0}$, because a single independent set can have very many divisions; but the expected number of pairs (single point, independent set) that admit a division at all falls, and that is what the merged count bounds.
 
-\emph{A tied leaf: class $7731055$} (\cref{fig:90}). The absent arrows are $y_1\to y_5$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$; the core is the pair $y_2,y_3$, with no arrows between them; $y_4$ is a leaf of $y_3$ (absent arrow $y_4\to y_3$). The pairs $(y_4,y_5)$ and $(y_5,y_4)$ are given to the paid point $y_5$, which also has the pins $y_2,y_3$ (arrows $y_2\to y_5$, $y_3\to y_5$):
+\emph{A tied leaf: class $7731055$} (\cref{fig:90}). The absent arrows are $y_1\not\to y_5$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_4$ and the loop at $y_5$. The forced points are $y_2,y_3,y_4$; the core is the pair $y_2,y_3$, with no arrows between them; $y_4$ is a leaf of $y_3$ (absent arrow $y_4\not\to y_3$). The pairs $(y_4,y_5)$ and $(y_5,y_4)$ are given to the paid point $y_5$, which also has the pins $y_2,y_3$ (arrows $y_2\to y_5$, $y_3\to y_5$):
 \[
 \gamma_{y_5}=\min_k\Bigl(k+2\log_2\frac1{1-2^{-k}}\Bigr)=2.83,\quad\text{at }k=2.
 \]
@@ -797,7 +797,7 @@ class & absent arrows & core $c$ & capped leaf $\ell$ & paid $u$\\
 \bottomrule
 \end{tabular}
 \end{center}
-Here ``13'' stands for the absent arrow $y_1\to y_3$.
+Here ``13'' stands for the absent arrow $y_1\not\to y_3$.
 \end{corollary}
 
 \begin{proof}
@@ -896,7 +896,7 @@ Here $n^{k_t}q^{k_t^{2}}=u^{k_t}$, so a term with sizes $k_t,a_1,\dots,a_m$ is $
 % The statement file calls the total size of change (1) N; renamed N' here (N is the number of outside points).
 
 \begin{corollary}\label{cor:joint-pairs}
-Let $p=\frac12$. The eleven six-point classes in the table below are absent. With the addendum, so are $8101627$ (absent arrows 13 24 34 35 44 54 55) and $8363771$ (absent arrows 13 24 34 35 54 55), by \Sref{91}. None of these thirteen classes has a kernel or a smaller absent p-morphic image, so all thirteen are axiom frames (\cref{cor:axiom-frames}).
+Let $p=\frac12$. The eleven six-point classes in the table below are absent. With the addendum, so are $8101627$ (absent arrows $y_1\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_3\not\to y_5$, $y_4\not\to y_4$, $y_5\not\to y_4$, $y_5\not\to y_5$) and $8363771$ (absent arrows $y_1\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_3\not\to y_5$, $y_5\not\to y_4$, $y_5\not\to y_5$), by \Sref{91}. None of these thirteen classes has a kernel or a smaller absent p-morphic image, so all thirteen are axiom frames (\cref{cor:axiom-frames}).
 \begin{center}
 \begin{tabular}{ll@{\qquad}ll}
 \toprule
@@ -918,7 +918,7 @@ For $p=\frac12$ the criterion with the changes of \Sref{108} and \Sref{109} hold
 
 In each of the eleven classes exactly one set $S$ needs \Sref{109}. In each, the forced points of that set are a single point $c$ without a loop, which is the core, and the two other small points $t,u$ form a joint pair; both are leaves of $c$, capped by large points, so change (1) gives $\delta_c=3\log_23\approx4.75$. The gain is (G1) in ten classes and (G2) in $8109757$ (there $y_2$ and $y_5$ have no loops and there is no absent arrow between them).
 
-For example, take class $8240891$ and $S=\{y_3,y_4,y_5\}$. The large points are the central point, $y_1$ and $y_2$, all in $G^{*}$, with the patterns $\{y_3,y_4,y_5\}$, $\{y_4,y_5\}$ ($y_1\not\to y_3$) and $\{y_3,y_5\}$ ($y_2\not\to y_4$). So $y_5$ is forced, and it is the core (no loop). The point $y_3$ is a leaf of $y_5$ ($y_3\not\to y_5$), capped by $y_1$; the point $y_4$ is a leaf of $y_5$ ($y_5\not\to y_4$), capped by $y_2$. No pattern misses both $y_3$ and $y_4$, so they form a joint pair, and the absent arrow $y_4\to y_3$ gives (G1).
+For example, take class $8240891$ and $S=\{y_3,y_4,y_5\}$. The large points are the central point, $y_1$ and $y_2$, all in $G^{*}$, with the patterns $\{y_3,y_4,y_5\}$, $\{y_4,y_5\}$ ($y_1\not\to y_3$) and $\{y_3,y_5\}$ ($y_2\not\to y_4$). So $y_5$ is forced, and it is the core (no loop). The point $y_3$ is a leaf of $y_5$ ($y_3\not\to y_5$), capped by $y_1$; the point $y_4$ is a leaf of $y_5$ ($y_5\not\to y_4$), capped by $y_2$. No pattern misses both $y_3$ and $y_4$, so they form a joint pair, and the absent arrow $y_4\not\to y_3$ gives (G1).
 \end{proof}
 
 In words, for class $8240891$: the cluster of $y_1$ has more than $B'$ points, none with an arrow into $P_3$, and each must send an arrow into $P_4$; likewise for $y_2$ and $P_3$. So both clusters have between $m_0$ and $L$ points and sizes adding up to nearly $L$, and then the absence of any arrow from $P_4$ to $P_3$ is improbable beyond any power of $n$. A numerical evaluation of the first-moment sums restricted to the set that needs \Sref{109} falls like $n^{-1.0}$ to $n^{-2.35}$ for ten of the eleven classes, and faster than any power for $3796471$ and $8109757$; it uses a single threshold and does not see the gap.
@@ -986,7 +986,7 @@ so the term is at most $q^{k_tk_u/2}/k_u!$, and $k_tk_u\ge m_0L/3$ as in (G1) of
 Why the cost is one unit per point of $P_u$: without the arrow $\ell\to u$, a leaf with no further absent arrows absorbs all points that miss $P_t$, and $P_t$ can be small ($y=nq^{|P_t|}$ large) at no cost; that is why \Sref{90} needs a cap or a tie. With the arrow, a point that misses both $P_t$ and $P_u$ (probability $q^{|P_u|}$) has nowhere to go, so the factor $e^{-q^{|P_u|}y}$ remains, and a cluster with forcing weight $\rho$ costs $\rho^{-L}$.
 
 \begin{corollary}\label{cor:pinned-leaves}
-Let $p=\frac12$. The six-point class $7728631$ (absent arrows 14 25 33 43 45 54 55) is absent. It has no kernel and no smaller absent p-morphic image, so it is an axiom frame (\cref{cor:axiom-frames}).
+Let $p=\frac12$. The six-point class $7728631$ (absent arrows $y_1\not\to y_4$, $y_2\not\to y_5$, $y_3\not\to y_3$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_4$, $y_5\not\to y_5$) is absent. It has no kernel and no smaller absent p-morphic image, so it is an axiom frame (\cref{cor:axiom-frames}).
 \end{corollary}
 
 \begin{proof}
@@ -1027,11 +1027,11 @@ These arrows lead from $Z^{*}$ into $P_u$. They are different from the arrows of
 \[
 \theta=q^{\sum_uj_uk_u}\prod_{u\in\Pi_t}(1-q^{k_u})\ \le\ q^{\,j}\ \le\ \tfrac12,
 \]
-where $j_u$ is the number of families given to $u$ and $j=\sum_uj_u\ge1$ (the product is at most $1$). As in \Sref{90}, the sum over the sets $Z^{*}$ with $z\ge mK_1$ points is at most $\sum_{z\ge mK_1}(\theta y)^{z}/z!=h_{\theta,m}(y)$ with $y=nx_t$, so $t$ is a tied index of multiplicity $m$ in \Sref{89}, and, the lemma being uniform in $\theta$, its cycle gets the factor $\kappa_m^{K}\theta^{mK_1}$ for $t$. Now
+where $j_u$ is the number of families given to $u$ and $j=\sum_uj_u\ge1$ (the product is at most $1$). As in \Sref{90}, the sum over the sets $Z^{*}$ with $z\ge mK_1$ points is at most $\sum_{z\ge mK_1}(\theta y)^{z}/z!=h_{\theta,m}(y)$ with $y=nx_t$, so $t$ is a tied index of multiplicity $m$ in \Sref{89}, and, the lemma being uniform in $\theta$, its cycle gets the factor $\zeta_m^{K}\theta^{mK_1}$ for $t$. Now
 \[
 \theta^{mK_1}=\prod_uq^{\,mj_uK_1k_u}\ \prod_{u\in\Pi_t}(1-q^{k_u})^{mK_1}.
 \]
-The first product is, as in \Sref{90}, the bound $q^{K_1k_u}$ for each of the $mj_u$ pairs of the families given to $u$. The second is, for each $u\in\Pi_t$, the bound $(1-q^{k_u})^{K_1}$ for each of $m$ pins of $u$. So the paid points have exactly the factors that the proof of \Sref{90} gives them with $i_u$ counting the pinning families, and $t$ has contributed at most $L^{C}\kappa_m^{K}\le L^{C}n^{\delta_t}$.
+The first product is, as in \Sref{90}, the bound $q^{K_1k_u}$ for each of the $mj_u$ pairs of the families given to $u$. The second is, for each $u\in\Pi_t$, the bound $(1-q^{k_u})^{K_1}$ for each of $m$ pins of $u$. So the paid points have exactly the factors that the proof of \Sref{90} gives them with $i_u$ counting the pinning families, and $t$ has contributed at most $L^{C}\zeta_m^{K}\le L^{C}n^{\delta_t}$.
 
 \emph{The paid points.} The bound of \Sref{90} for the sum of $\binom nk q^{eK_1k}(1-q^{k})^{iK_1}$ over the size $k$ of $P_u$, namely $L^{C}n^{-\gamma_u}$, applies with $i=i_u$ including the pinning families. The rest of the proof (the other leaves, the cycles, the conclusion) is unchanged: the exponent of $n$ is $\sum_t\delta_t-\sum_u\gamma_u<0$ by (S).
 \end{proof}
@@ -1040,7 +1040,7 @@ The first product is, as in \Sref{90}, the bound $q^{K_1k_u}$ for each of the $m
 The gain of $m$ pins comes from $|Z^{*}|\ge mK_1$ through \Sref{89}, which is uniform in $\theta$; the bound uses a single factor $(1-q^{k_u})^{|Z^{*}|}$ for the union of the merged leaves, not $m$ separate clusters. The change is compatible with \Sref{108} to \Sref{110}: the pinning family enters only the number $\theta$ of the sum over $Z^{*}$, which those theorems do not touch; they change the thresholds and restrict the sizes of points that are not forced, while merged leaves are forced, and the coupling of \Sref{110} needs exactly one leaf. For the two classes below they are not needed.
 
 \begin{corollary}\label{cor:pinning-families}
-Let $p=\frac12$. The six-point classes $16236157$ (absent arrows 12 23 24 35 45 55) and $4126639$ (absent arrows 15 22 32 42 53 54 55) are absent. Neither has a kernel or a smaller absent p-morphic image, so each is an axiom frame (\cref{cor:axiom-frames}).
+Let $p=\frac12$. The six-point classes $16236157$ (absent arrows $y_1\not\to y_2$, $y_2\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_5$, $y_4\not\to y_5$, $y_5\not\to y_5$) and $4126639$ (absent arrows $y_1\not\to y_5$, $y_2\not\to y_2$, $y_3\not\to y_2$, $y_4\not\to y_2$, $y_5\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$) are absent. Neither has a kernel or a smaller absent p-morphic image, so each is an axiom frame (\cref{cor:axiom-frames}).
 \end{corollary}
 
 \begin{proof}
@@ -1128,9 +1128,9 @@ For the sizes $n$ with a given value of $K$ and a given $k$ this is an interval 
 \evidence{Two AI referee checks (S92); the second also checked \Sref{89}(b) in all four of its cases. A unit test of the classifier checks that the four frames of \Sref{71} satisfy the hypothesis for $p=\frac12$.}
 
 \begin{remark}\label{rem:ties-almost-absent}
-\emph{The frames of \Sref{71}.} The four frames 13111, 14139, 15159 and 30077 with four non-central points (absent arrows 14 23 24 33 34 43 44; 13 23 24 34 43 44; 14 23 24 33 43 44; 12 24 32 34 44) satisfy the hypothesis. For them the exceptional position is the one found in \Sref{71}: there it is $n2^{-k}=2L$, here $n2^{-k}=2K$; the two differ by a relative $\log L/L$, far inside the window of relative width $\sqrt{\log L/L}$, and the two bounds differ by a power of $L$ at most. These frames oscillate (\Sref{74}): at the exceptional sizes a partition exists with probability tending to $1$. So the conclusion of \Sref{92} cannot in general be improved to absence. (The hypotheses of \Sref{71} are more general: $163$ classes with five non-central points satisfy them and not those of \Sref{92}, among them the sixteen oscillating ones.)
+\emph{The frames of \Sref{71}.} The four frames 13111, 14139, 15159 and 30077 with four non-central points (absent arrows, with $ij$ for $y_i\not\to y_j$: 14 23 24 33 34 43 44; 13 23 24 34 43 44; 14 23 24 33 43 44; 12 24 32 34 44) satisfy the hypothesis. For them the exceptional position is the one found in \Sref{71}: there it is $n2^{-k}=2L$, here $n2^{-k}=2K$; the two differ by a relative $\log L/L$, far inside the window of relative width $\sqrt{\log L/L}$, and the two bounds differ by a power of $L$ at most. These frames oscillate (\Sref{74}): at the exceptional sizes a partition exists with probability tending to $1$. So the conclusion of \Sref{92} cannot in general be improved to absence. (The hypotheses of \Sref{71} are more general: $163$ classes with five non-central points satisfy them and not those of \Sref{92}, among them the sixteen oscillating ones.)
 
-\emph{Five non-central points.} The hypothesis holds for $20$ classes with five non-central points that are not settled as absent by the theorems before \Sref{91}, and for $32$ that are absent by a kernel or by a smaller absent image. Fourteen of the twenty are chains with a hosted point, absent at all sizes by \Sref{91}. The other six are 16096495, 16103279, 16113007, 20315515, 20446587 and 20446843 (absent arrows 15 24 25 34 35 43 45 55; 15 23 32 35 43 45 55; 15 23 25 34 43 45 55; 13 23 25 43 45 53 54; 13 23 25 45 53 54; 13 23 24 45 53 54). They first had the status ALMOST\_ABSENT; by \Sref{93} and \Sref{94} (\cref{ch:no-limiting-probability}) they oscillate, with upper limit exactly $1-e^{-0.0899}\approx0.0860$ (\Sref{159} to \Sref{161}). So among the classes with five non-central points none keeps the label almost absent.
+\emph{Five non-central points.} The hypothesis holds for $20$ classes with five non-central points that are not settled as absent by the theorems before \Sref{91}, and for $32$ that are absent by a kernel or by a smaller absent image. Fourteen of the twenty are chains with a hosted point, absent at all sizes by \Sref{91}. The other six are 16096495, 16103279, 16113007, 20315515, 20446587 and 20446843 (absent arrows, with $ij$ for $y_i\not\to y_j$: 15 24 25 34 35 43 45 55; 15 23 32 35 43 45 55; 15 23 25 34 43 45 55; 13 23 25 43 45 53 54; 13 23 25 45 53 54; 13 23 24 45 53 54). They first had the status ALMOST\_ABSENT; by \Sref{93} and \Sref{94} (\cref{ch:no-limiting-probability}) they oscillate, with upper limit exactly $1-e^{-0.0899}\approx0.0860$ (\Sref{159} to \Sref{161}). So among the classes with five non-central points none keeps the label almost absent.
 
 \emph{Three behaviours at the exceptional sizes.} Among frames that satisfy the theorem, the expected number of configurations of the failing set at the best sizes behaves in three ways. For the frames of \Sref{71} it grows like $0.18\sqrt L$, and they oscillate with upper limit $1$. For the chains of \Sref{91} it falls like $L^{-3/2}$, and they are absent. For class 16103279 (two clusters with no arrows between them, a forced cluster hanging on one of them, and a hosted point tied to all three) it rises towards a constant of about $0.09$; the frame oscillates with an upper limit strictly between $0$ and $1$. The theorem does not tell these apart; what does is a count of polynomial factors at the position where the powers of $n$ cancel, one factor $K^{-1/2}$ for each cluster whose size is pinned to a lattice point or to a large deviation, against the polynomial gain of a single-point cluster.
 
@@ -1245,7 +1245,7 @@ This is the claim.
 
 \emph{Comparison with \Sref{71}.} There the powers of $n$ also cancel at one position of the lattice, but the hosted point is chosen among the about $L$ points of a class and is not tied to a third cluster; the expected number grows like $\sqrt L$ at those sizes, and the frames oscillate (\Sref{74}). Here it falls, and the frames are absent.
 
-\emph{What it settles.} Sixteen classes with five non-central points, for which TIE is both the first and the only rule (\cref{ch:the-classification-of-small-frames}). With the other sets bounded by \Sref{88} and \Sref{90} alone it settles fourteen; the two others, 8101627 and 8363771 (absent arrows 13 24 34 35 44 54 55 and 13 24 34 35 54 55), need the addendum to \Sref{109}, whose argument applies here because this proof uses the thresholds only through $A=O(\log L)$, $K_1\ge0.9K$ and $A\ge2$. The hypotheses also hold for fourteen classes that have a kernel, and for no class with at most four non-central points. An example is class 8361975 (absent arrows 14 32 34 35 54 55): $y_1$ is the host of $y=y_4$; $s=y_5$ has no loop, $c=y_3$ with $y_3\not\to y_5$, $b=y_2$ with $y_3\not\to y_2$; $y_3$ and $y_5$ have no arrow to $y_4$, and $y_2$ has one.
+\emph{What it settles.} Sixteen classes with five non-central points, for which TIE is both the first and the only rule (\cref{ch:the-classification-of-small-frames}). With the other sets bounded by \Sref{88} and \Sref{90} alone it settles fourteen; the two others, 8101627 and 8363771 (absent arrows $y_1\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_3\not\to y_5$, $y_4\not\to y_4$, $y_5\not\to y_4$, $y_5\not\to y_5$ in the first, and $y_1\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_3\not\to y_5$, $y_5\not\to y_4$, $y_5\not\to y_5$ in the second), need the addendum to \Sref{109}, whose argument applies here because this proof uses the thresholds only through $A=O(\log L)$, $K_1\ge0.9K$ and $A\ge2$. The hypotheses also hold for fourteen classes that have a kernel, and for no class with at most four non-central points. An example is class 8361975 (absent arrows 14 32 34 35 54 55): $y_1$ is the host of $y=y_4$; $s=y_5$ has no loop, $c=y_3$ with $y_3\not\to y_5$, $b=y_2$ with $y_3\not\to y_2$; $y_3$ and $y_5$ have no arrow to $y_4$, and $y_2$ has one.
 
 \emph{A weak bound.} The bound is of order $1/\sqrt{\log n}$, far weaker than the powers of $n$ of the other absence theorems. For every $n$ that can be examined the probability of a partition is small for a different reason: $n\cdot2^{-3K}4^K$ is small.
 \end{remark}
@@ -1269,7 +1269,7 @@ In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
 
 \begin{corollary}\label{cor:two-leaves-tie}
-The classes with five non-central points 16118783 (absent arrows 31 32 43 45 55) and 16241663 (absent arrows 31 32 34 45 55) are absent for $p=\frac12$.
+The classes with five non-central points 16118783 (absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_5$) and 16241663 (absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$, $y_4\not\to y_5$, $y_5\not\to y_5$) are absent for $p=\frac12$.
 \end{corollary}
 
 \begin{proof}
@@ -1368,14 +1368,14 @@ In particular $\F$ is absent for $p=\frac12$.
 \end{theorem}
 
 \begin{corollary}\label{cor:pair-two-leaves-tie}
-The class 18841591, with five non-central points (absent arrows 14 41 52 53 54), is absent for $p=\frac12$.
+The class 18841591, with five non-central points (absent arrows $y_1\not\to y_4$, $y_4\not\to y_1$, $y_5\not\to y_2$, $y_5\not\to y_3$, $y_5\not\to y_4$), is absent for $p=\frac12$.
 \end{corollary}
 
 \begin{proof}
 Take $r=y_1$, $q=y_4$, $b=y_5$, $l_1=y_2$, $l_2=y_3$: there is no arrow between $y_1$ and $y_4$ (14, 41), $y_5\not\to y_4$ (54), and $y_5\not\to y_2$, $y_5\not\to y_3$ (52, 53). The classifier checks hypotheses (1) to (3): the only set not covered by \Sref{88} and \Sref{90} is $S_0=\{y_1,\dots,y_5\}$; it is not excluded (the only large point is the central one, which has arrows to and from every point), and all five of its points are forced (the only pattern of a large point is $S_0$ itself). In fact every set $S\ne S_0$ is excluded, so for those sets only \Sref{88} is used.
 \end{proof}
 
-In the notation of \cref{lem:set-equations} the clusters are $R=P_1$, $Q=P_4$, $T=P_5$, $V_1=P_2$, $V_2=P_3$, with $Z(R)=Q$, $Z(Q)=R\cup T$, $Z(T)=\emptyset$ and $Z(V_1)=Z(V_2)=T$: the class is frame $40699$ (absent arrows 13 31 42 43; type B of \Sref{79}) with the point $v$ doubled, and $T$ small.
+In the notation of \cref{lem:set-equations} the clusters are $R=P_1$, $Q=P_4$, $T=P_5$, $V_1=P_2$, $V_2=P_3$, with $Z(R)=Q$, $Z(Q)=R\cup T$, $Z(T)=\emptyset$ and $Z(V_1)=Z(V_2)=T$: the class is frame $40699$ (absent arrows $y_1\not\to y_3$, $y_3\not\to y_1$, $y_4\not\to y_2$, $y_4\not\to y_3$; type B of \Sref{79}) with the point $v$ doubled, and $T$ small.
 
 \begin{proof}[Proof of \cref{thm:pair-two-leaves-tie}]
 This is the proof of \Sref{106} with $(P_s,P_c,P_b)$ replaced by $(P_r,P_q,P_b)$; we give what changes. Write $r'=|P_r|$, $q'=|P_q|$, $b'=|P_b|$. As there, the sets $S\ne S_0$ contribute at most $L^Cn^{-\varepsilon}$, the bad configurations at most $n^{-Mb_j}$, and every point outside the five small clusters lies in a large cluster whose point has arrows to all points of $S_0$.
@@ -1417,7 +1417,7 @@ So $T\le C_0K^{-2}$, and the theorem follows as \Sref{106}.
 \begin{remark}\label{rem:pair-two-leaves-tie}
 \emph{Why it is a tie.} The mutual pair $R,Q$ with $|R|\approx K$ and $|Q|\approx K-1$ (so $u_{|R|}\approx K$ and $u_{|Q|}\approx2K$) costs nothing at the exponential scale. The region $Z(Q)\setminus R$, of mean $u_{|Q|}\approx2K$, must be exactly the cluster $T$; the cheapest is $|T|\approx K$, a lower deviation. Then $T$ must leave room for two leaves of about $K$ points each in the set of points that receive no arrow from it, which has mean about $K$: that set must be twice its mean. The exponents add up to exactly $0$ at one position of $n$ per period ($\mu=1$), and what is left are the four factors $K^{-1/2}$ of the prescribed sizes $r',q',b'$ and $|R|\approx2K$. The direction of the absent arrow between $q$ and $b$ does not matter, as in \Sref{106}. The uncapped expected number of partitions grows roughly like $n^4$, for the same reason as there.
 
-\emph{A sibling the method does not reach.} Class $20904703$ (absent arrows 24 31 42 53 54) is frame $40699$ with a point missed by $v$. Its leaf $V$, inside the set of points that receive no arrow from $T$, must in turn leave room for a leaf $X$ of its own, so $V$ is a free subset of that region and not just a size condition on it, and the capped first moment over $(R,Q,T)$ and $V$ grows. That class is present (\Sref{155}).
+\emph{A sibling the method does not reach.} Class $20904703$ (absent arrows $y_2\not\to y_4$, $y_3\not\to y_1$, $y_4\not\to y_2$, $y_5\not\to y_3$, $y_5\not\to y_4$) is frame $40699$ with a point missed by $v$. Its leaf $V$, inside the set of points that receive no arrow from $T$, must in turn leave room for a leaf $X$ of its own, so $V$ is a free subset of that region and not just a size condition on it, and the capped first moment over $(R,Q,T)$ and $V$ grows. That class is present (\Sref{155}).
 
 \emph{An axiom frame.} Class 18841591 has neither a kernel nor a smaller absent p-morphic image, so it is an axiom frame (\cref{cor:axiom-frames}). Among the classes with at most five non-central points the hypotheses of \Sref{145} hold only for it and for classes that are already absent by a kernel, by transfer or by the sparse-frame theorem; they hold for no present or oscillating class.
 \end{remark}
@@ -1498,7 +1498,7 @@ The four classes with five non-central points 8189935, 8255215, 8257011 and 8371
 \end{corollary}
 
 \begin{proof}
-The classifier checks the hypotheses of \Sref{111} for them. For example, class 8189935 has the absent arrows 15 32 42 43 54 55. The only set that the criterion leaves uncovered is $S_0=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large ($y_1$ has the pattern $\{y_2,y_3,y_4\}$, as $y_1\not\to y_5$). Its forced points are $y_2,y_3,y_4$, a cycle of absent arrows of length three (32, 43, 42); $z=y_5$ has no loop, $y_5\not\to y_4$ (so $t_0=y_4$), and $y_2,y_3,y_4$ all have arrows to $y_5$. The other three classes have the same shape: 8255215 (absent arrows 15 24 32 43 54 55; the cycle $y_2,y_3,y_4$ with 32, 43, 24), 8257011 (absent arrows 13 14 25 43 54 55; $S_0=\{y_1,y_3,y_4,y_5\}$, the cycle $y_1,y_3,y_4$ with 13, 43, 14) and 8371927 (absent arrows 14 21 24 35 54 55; $S_0=\{y_1,y_2,y_4,y_5\}$, the cycle $y_1,y_2,y_4$ with 21, 24, 14).
+The classifier checks the hypotheses of \Sref{111} for them. For example, class 8189935 has the absent arrows $y_1\not\to y_5$, $y_3\not\to y_2$, $y_4\not\to y_2$, $y_4\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$. The only set that the criterion leaves uncovered is $S_0=\{y_2,y_3,y_4,y_5\}$, with the central point and $y_1$ large ($y_1$ has the pattern $\{y_2,y_3,y_4\}$, as $y_1\not\to y_5$). Its forced points are $y_2,y_3,y_4$, a cycle of absent arrows of length three in the sense of \cref{def:cycle-of-absent-arrows}, which does not ask for a directed cycle ($y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_2$); $z=y_5$ has no loop, $y_5\not\to y_4$ (so $t_0=y_4$), and $y_2,y_3,y_4$ all have arrows to $y_5$. The other three classes have the same shape: 8255215 (absent arrows $y_1\not\to y_5$, $y_2\not\to y_4$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$; the cycle $y_2,y_3,y_4$ with $y_3\not\to y_2$, $y_4\not\to y_3$, $y_2\not\to y_4$), 8257011 (absent arrows $y_1\not\to y_3$, $y_1\not\to y_4$, $y_2\not\to y_5$, $y_4\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$; $S_0=\{y_1,y_3,y_4,y_5\}$, the cycle $y_1,y_3,y_4$ with $y_1\not\to y_3$, $y_4\not\to y_3$, $y_1\not\to y_4$) and 8371927 (absent arrows $y_1\not\to y_4$, $y_2\not\to y_1$, $y_2\not\to y_4$, $y_3\not\to y_5$, $y_5\not\to y_4$, $y_5\not\to y_5$; $S_0=\{y_1,y_2,y_4,y_5\}$, the cycle $y_1,y_2,y_4$ with $y_2\not\to y_1$, $y_2\not\to y_4$, $y_1\not\to y_4$).
 \end{proof}
 
 \begin{remark}\label{rem:seed-forced-cycles}
@@ -1517,7 +1517,7 @@ The common situation is a seed $S$ next to a point $v$ or a small cluster that p
 
 \subsection{A cluster that neither the seed nor the anchor reaches}
 
-\Sref{71} shows that a frame with a seed $s$ whose class holds a point $y$ cut off from the rest of the class is absent at almost all sizes. At the exceptional sizes the expected number of configurations is of order $\sqrt L$, and for the frames of \Sref{73} a partition then exists. The next theorem adds a cluster that must lie among the points that receive no arrow from the seed (about $2L$ of them at the critical sizes), and among those receive no arrow from the single point of the cluster of $y$ either. That costs a power of $n$ at every size.
+\Sref{71} shows that a frame with a seed point $s$ whose class holds a point $y$ cut off from the rest of the class is absent at almost all sizes. At the exceptional sizes the expected number of configurations is of order $\sqrt L$, and for the frames of \Sref{73} a partition then exists. The next theorem adds a cluster that must lie among the points that receive no arrow from the seed (about $2L$ of them at the critical sizes), and among those receive no arrow from the single point of the cluster of $y$ either. That costs a power of $n$ at every size.
 
 \begin{theorem}\stno{146}\label{thm:cut-off-missed-by-anchor}
 Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,y,b$ such that
@@ -1587,7 +1587,7 @@ The exceptional sizes of \Sref{71} ($\gamma\approx2$) are not the worst for this
 Let $p=\frac12$. The eight six-point classes in the table below are absent, and they are axiom frames, so their formulae are independent axioms (\cref{cor:axiom-frames}).
 \end{corollary}
 
-In each of the eight classes the non-central points are $s,c,y,b$ and a fifth point $a$ that is a host for $y$ (\cref{def:host}). The absent arrows are $a\to y$, $c\to s$, $c\to y$, the loop at $s$, $s\to b$, $y\to s$, $y\to b$, and further ones as listed; the last column gives $(s,c,y,a,b)$ as indices $i$ of $y_i$.
+In each of the eight classes the non-central points are $s,c,y,b$ and a fifth point $a$ that is a host for $y$ (\cref{def:host}). The absent arrows are $a\not\to y$, $c\not\to s$, $c\not\to y$, the loop at $s$, $s\not\to b$, $y\not\to s$, $y\not\to b$, and further ones as listed; the last column gives $(s,c,y,a,b)$ as indices $i$ of $y_i$.
 \begin{center}
 \begin{tabular}{@{}llll@{}}
 \toprule
@@ -1618,10 +1618,10 @@ Some six-point classes have the shape of \Sref{139} except that the hosted point
 \begin{theorem}\stno{148}\label{thm:chain-source-absent}
 Let $p=\frac12$. Let $\F$ be a frame with a central point and distinct non-central points $s,c,y,z$ (and possibly further points, about which nothing is assumed) such that
 \begin{itemize}
-\item[(A1)] $s$ has no loop, $c\not\to s$, and every other point of $\F$ (the central one included) has an arrow to $s$; so $N_s=\{s,c\}$;
-\item[(A2)] $y\not\to c$, and every other point ($c$ itself included) has an arrow to $c$; so $N_c=\{y\}$;
-\item[(A3)] $s\not\to z$, $y\not\to z$, and every other point ($z$ included) has an arrow to $z$; so $N_z=\{s,y\}$;
-\item[(A4)] $s\to y$, $c\to y$ and $z\not\to y$.
+\item[(H1)] $s$ has no loop, $c\not\to s$, and every other point of $\F$ (the central one included) has an arrow to $s$; so $N_s=\{s,c\}$;
+\item[(H2)] $y\not\to c$, and every other point ($c$ itself included) has an arrow to $c$; so $N_c=\{y\}$;
+\item[(H3)] $s\not\to z$, $y\not\to z$, and every other point ($z$ included) has an arrow to $z$; so $N_z=\{s,y\}$;
+\item[(H4)] $s\to y$, $c\to y$ and $z\not\to y$.
 \end{itemize}
 Then $\Pr(\G_n\text{ has an }\F\text{-partition})\le e^{-0.14L}$ for all large $n$. In particular $\F$ is absent at $p=\frac12$, at every size and not only at almost all.
 \end{theorem}
@@ -1633,7 +1633,7 @@ Throughout, ``for large $n$'' is understood, and $C_0,C_1,\dots$ are absolute co
 \[
 \Pi=\{u\notin S\cup C\cup Y:\ \text{no point of }S\cup Y\text{ has an arrow to }u,\text{ and }u\text{ has no arrow into }Y\}.
 \]
-By \cref{lem:set-equations} and (A1) to (A4):
+By \cref{lem:set-equations} and (H1) to (H4):
 \begin{itemize}
 \item[(B1)] $S$ is independent; (B2) no point of $C$ has an arrow into $S$; (B3) every point outside $S\cup C$ has an arrow into $S$ (that is, $Z(S)=S\cup C$);
 \item[(B4)] no point of $Y$ has an arrow into $C$, and every point outside $Y$ has an arrow into $C$ ($Z(C)=Y$);
@@ -1731,37 +1731,37 @@ In the second case the bound falls geometrically in $j$, and in the other two th
 \emph{Why the expected number misleads here.} The plain expected number of partitions of these frames grows with $L$ in the range that can be computed. It counts every subset $Q$ of the pool $\Pi$ as a separate candidate cluster; the expected number of $e$-subsets of a pool of Poisson size with mean $\nu<e$ is $\nu^e/e!$, which can be large although a pool of $e$ points is rare. Taking the whole pool, with (B6) to (B8) and the factor $e^{-\nu}$, counts each partition once per $(S,C,Y)$, which is determined by $S$.
 
 \begin{corollary}\label{cor:chain-source-classes}
-Let $p=\frac12$. The six-point classes $3667631$ (absent arrows $15$, $22$, $24$, $32$, $45$, $53$, $54$, $55$; $s,c,y,z=y_2,y_3,y_5,y_4$, with no loop at $y$) and $8246779$ (absent arrows $13$, $25$, $32$, $34$, $43$, $54$, $55$; $s,c,y,z=y_5,y_2,y_3,y_4$, with a loop at $y$) are absent. They have no kernel and no smaller absent image, so they are axiom frames (\cref{cor:axiom-frames}).
+Let $p=\frac12$. The six-point classes $3667631$ (absent arrows $y_1\not\to y_5$, $y_2\not\to y_2$, $y_2\not\to y_4$, $y_3\not\to y_2$, $y_4\not\to y_5$, $y_5\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$; $s,c,y,z=y_2,y_3,y_5,y_4$, with no loop at $y$) and $8246779$ (absent arrows $y_1\not\to y_3$, $y_2\not\to y_5$, $y_3\not\to y_2$, $y_3\not\to y_4$, $y_4\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$; $s,c,y,z=y_5,y_2,y_3,y_4$, with a loop at $y$) are absent. They have no kernel and no smaller absent image, so they are axiom frames (\cref{cor:axiom-frames}).
 \end{corollary}
 
-In both classes the remaining point $y_1$ is a host for $y$; it plays no role in the proof. Among all classes with at most six points, the rule that tests (A1) to (A4) over all assignments of $s,c,y,z$ accepts no class with three non-central points, two with four (both absent by \cref{thm:sparse}), and $128$ with five: the two of the corollary and $126$ that were absent already by earlier rules. No accepted frame is present, oscillating or almost absent.
+In both classes the remaining point $y_1$ is a host for $y$; it plays no role in the proof. Among all classes with at most six points, the rule that tests (H1) to (H4) over all assignments of $s,c,y,z$ accepts no class with three non-central points, two with four (both absent by \cref{thm:sparse}), and $128$ with five: the two of the corollary and $126$ that were absent already by earlier rules. No accepted frame is present, oscillating or almost absent.
 
 \subsection{A seed and an anchor with no arrows between them}
 
-The six-point class $3530231$ (absent arrows $14$, $25$, $34$, $43$, $45$, $53$, $54$, $55$) has the shape of \Sref{139} except that the anchor point $y$ and the seed point $s$ have no arrows between them. Every construction tried for it had a falling expected number, at best $e^{-0.118L}$. The next theorem turns this into a proof of absence: a union bound over the clusters $V=P_y$ and $S=P_s$ of a partition, in which the existence of the cluster $Q=P_z$ is capped at probability $1$ where that is needed. Only five arrow conditions and two covering conditions are used, so the theorem is stated for every frame that has them.
+The six-point class $3530231$ (absent arrows $y_1\not\to y_4$, $y_2\not\to y_5$, $y_3\not\to y_4$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$) has the shape of \Sref{139} except that the anchor point $y$ and the seed point $s$ have no arrows between them. Every construction tried for it had a falling expected number, at best $e^{-0.118L}$. The next theorem turns this into a proof of absence: a union bound over the clusters $V=P_y$ and $S=P_s$ of a partition, in which the existence of the cluster $Q=P_z$ is capped at probability $1$ where that is needed. Only five arrow conditions and two covering conditions are used, so the theorem is stated for every frame that has them.
 
 \begin{theorem}\stno{151}\label{thm:missed-anchor-and-seed}
 Let $p=\frac12$. Let $\F$ be a frame with a central point $x$ and distinct non-central points $y,s,z$ (and any number of further points) such that
 \begin{itemize}
-\item[(A1)] $s$ has no loop;
-\item[(A2)] there is no arrow between $y$ and $s$, in either direction;
-\item[(A3)] there is no arrow between $y$ and $z$, in either direction, and $s\not\to z$;
-\item[(A4)] every point other than $y$ and $s$ (the central point included) has an arrow to $y$ or an arrow to $s$;
-\item[(A5)] every point other than $y$ and $s$ has an arrow to $z$.
+\item[(J1)] $s$ has no loop;
+\item[(J2)] there is no arrow between $y$ and $s$, in either direction;
+\item[(J3)] there is no arrow between $y$ and $z$, in either direction, and $s\not\to z$;
+\item[(J4)] every point other than $y$ and $s$ (the central point included) has an arrow to $y$ or an arrow to $s$;
+\item[(J5)] every point other than $y$ and $s$ has an arrow to $z$.
 \end{itemize}
 Then $\F$ is absent: for large $n$ the probability that $\G_n$ has an $\F$-partition is at most $e^{-0.117L}$.
 \end{theorem}
 
-The loop at $y$ is arbitrary; (A5) forces the loop at $z$, and (A4) with (A3) forces $z\to s$. In the notation of \cref{lem:set-equations}: $s,y\in N_s$, $s,z\in N_y$, $y,s\in N_z$, $N_y\cap N_s\subseteq\{y,s\}$ and $N_z\subseteq\{y,s\}$. If $y$ has no loop, then $\{y,s\}$ is a kernel and the theorem adds nothing to \Sref{3}; it adds something only when $y$ has a loop.
+The loop at $y$ is arbitrary; (J5) forces the loop at $z$, and (J4) with (J3) forces $z\to s$. In the notation of \cref{lem:set-equations}: $s,y\in N_s$, $s,z\in N_y$, $y,s\in N_z$, $N_y\cap N_s\subseteq\{y,s\}$ and $N_z\subseteq\{y,s\}$. If $y$ has no loop, then $\{y,s\}$ is a kernel and the theorem adds nothing to \Sref{3}; it adds something only when $y$ has a loop.
 
 \begin{proof}
-Take an $\F$-partition and put $V=P_y$, $S=P_s$, $Q=P_z$, with $a=|V|\ge1$ and $b=|S|\ge1$. Since $y,s,z$ are distinct, $Q$ is disjoint from $V\cup S$. By \cref{lem:set-equations} and (A1) to (A5):
+Take an $\F$-partition and put $V=P_y$, $S=P_s$, $Q=P_z$, with $a=|V|\ge1$ and $b=|S|\ge1$. Since $y,s,z$ are distinct, $Q$ is disjoint from $V\cup S$. By \cref{lem:set-equations} and (J1) to (J5):
 \begin{itemize}
 \item[(c1)] $S$ is independent ($s\in N_s$);
 \item[(c2)] there is no arrow between $V$ and $S$ ($y\in N_s$, $s\in N_y$);
 \item[(c3)] there is no arrow between $Q$ and $V$, and none from $S$ into $Q$ ($y\in N_z$, $z\in N_y$, $s\in N_z$);
-\item[(c4)] every point outside $V\cup S$ sends an arrow into $V\cup S$ ($Z(V)\cap Z(S)=\bigcup_{t\in N_y\cap N_s}P_t\subseteq V\cup S$ by (A4));
-\item[(c5)] every point outside $V\cup S$ sends an arrow into $Q$ ($Z(Q)\subseteq V\cup S$ by (A5)).
+\item[(c4)] every point outside $V\cup S$ sends an arrow into $V\cup S$ ($Z(V)\cap Z(S)=\bigcup_{t\in N_y\cap N_s}P_t\subseteq V\cup S$ by (J4));
+\item[(c5)] every point outside $V\cup S$ sends an arrow into $Q$ ($Z(Q)\subseteq V\cup S$ by (J5)).
 \end{itemize}
 
 \emph{The union bound.} For disjoint sets $V,S$ let $\mathrm{pool}(V,S)$ be the set of points $u\notin V\cup S$ with no arrow between $u$ and $V$ and no arrow from $S$ to $u$, and let $A_{V,S}$ be the event (c1)$\wedge$(c2)$\wedge$(c4). A partition gives disjoint $V,S$ with $A_{V,S}$ and a non-empty $Q\subseteq\mathrm{pool}(V,S)$ with (c5). Let $\mathcal B$ be the $\sigma$-field of the arrows with at least one end in $V\cup S$. Then $A_{V,S}$ and $\mathrm{pool}(V,S)$ are $\mathcal B$-measurable, while (c5) for a given $Q\subseteq\mathrm{pool}(V,S)$ concerns only arrows between points outside $V\cup S$, which are independent of $\mathcal B$. So
@@ -1838,14 +1838,14 @@ The sums over $r$ and $s_0$ converge geometrically outside a range of $O(\log L)
 \]
 for large $n$.
 \end{proof}
-\evidence{Two AI referee checks (S151); both checked the measurability of the cap step, the three regions and the values of $h_a$. The exact capped bound \eqref{eq:151-union} for class $3530231$, largest over a period, has logarithm $-3.62$, $-5.58$, $-9.37$, $-16.90$ at $L\approx16$, $32$, $64$, $128$ (slope tending to $-0.1178$), with the largest term always at $a=1$; an independent test of (A1) to (A5) agreed with the classifier rule on all classes with at most six points.}
+\evidence{Two AI referee checks (S151); both checked the measurability of the cap step, the three regions and the values of $h_a$. The exact capped bound \eqref{eq:151-union} for class $3530231$, largest over a period, has logarithm $-3.62$, $-5.58$, $-9.37$, $-16.90$ at $L\approx16$, $32$, $64$, $128$ (slope tending to $-0.1178$), with the largest term always at $a=1$; an independent test of (J1) to (J5) agreed with the classifier rule on all classes with at most six points.}
 
 \emph{Where the bound is tight.} The largest terms have $a=1$ (a single anchor point), $U\approx\frac83L$ (a seed of about $L-\log_2L-1.4$ points whose class has about $\frac83L$ points), and a pool of about $\frac23L$ expected candidates that must reach $L$. This is exactly the best construction for this class, with exponent $2+2\ln\gamma-3\ln2-\frac34\gamma\le\ln\frac89$, the same function as in \cref{thm:cut-off-missed-by-anchor}. The point of the proof is that capping the existence of $Q$ at $1$, given $V$ and $S$, costs nothing there. Without the cap, counting every admissible $Q$, the sum grows (like $e^{0.5L}$ at $L=32$), because a pool with more than $L$ points contains very many admissible $Q$.
 
 \emph{Relation to the criterion.} The criterion (\Sref{88}, \Sref{90}) fails for class $3530231$ because the set of small clusters $\{V,S\}$ is a tie at the quadratic order: the exponent is $-\beta(1-\beta)L^2$ with $\beta=b/L$, zero at both ends. The proof above resolves both ends at the linear order: $\beta\to1$ is Region II ($-0.118L$), and $\beta\to0$ is Region III ($-bL$: a mutual pair $V,Q$ with a tiny seed, each seed point costing a factor $n^{-1}$).
 
 \begin{corollary}\label{cor:missed-anchor-and-seed-class}
-Let $p=\frac12$. The six-point class $3530231$ (absent arrows $14$, $25$, $34$, $43$, $45$, $53$, $54$, $55$) is absent, and it is an axiom frame.
+Let $p=\frac12$. The six-point class $3530231$ (absent arrows $y_1\not\to y_4$, $y_2\not\to y_5$, $y_3\not\to y_4$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_5$) is absent, and it is an axiom frame.
 \end{corollary}
 
 \begin{proof}

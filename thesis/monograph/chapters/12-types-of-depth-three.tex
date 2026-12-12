@@ -560,7 +560,7 @@ Consequently the probability of (b) tends to $0$
 \item along the sizes $n_k=\lceil2.8\,k\,2^k\rceil$, where it is at most $Ce^{-0.05k}$ for a constant $C$;
 \item more generally along every sequence of sizes outside the set
 \[
-W=\bigcup_k\Bigl\{n:\ \Bigl|\frac{n2^{-k}}k-2\Bigr|<8\sqrt{\frac{\ln k}k}\Bigr\},
+W_8=\bigcup_k\Bigl\{n:\ \Bigl|\frac{n2^{-k}}k-2\Bigr|<8\sqrt{\frac{\ln k}k}\Bigr\},
 \]
 which has density $0$.
 \end{itemize}
@@ -568,7 +568,7 @@ which has density $0$.
 \end{enumerate}
 \end{theorem}
 
-So the density logic $\MLd$, and the logic along the sizes $n_k$, contain a formula of depth $3$ with one variable that does not follow from $\MLr$ and the kernel formula $\kappa$ of \cref{prop:depth-two}(b). Whether $\neg\hat T_2$ is in $\MLas$ depends on the sizes in $W$; \cref{thm:T2-realised} shows that it is not.
+So the density logic $\MLd$, and the logic along the sizes $n_k$, contain a formula of depth $3$ with one variable that does not follow from $\MLr$ and the kernel formula $\kappa$ of \cref{prop:depth-two}(b). Whether $\neg\hat T_2$ is in $\MLas$ depends on the sizes in $W_8$; \cref{thm:T2-realised} shows that it is not.
 
 \begin{proof}
 (a) A point of type $d_1$ has the colour $1$ and all its successors have the colour $0$; so no point of $D$ has an arrow to a point of $D$. The point $r$ has a successor of 2-type $A$, which has a successor of type $d_1$; so $D\ne\emptyset$. A point of 2-type $B$ has the colour $1$ and a successor of type $g_1$, which has the colour $1$; so it is not of type $d_1$. Hence $r$, which has a successor of 2-type $B$, is not in $D$. No successor of $r$ lies in $D$: it would have the colour $1$, hence the 2-type $B$, and so would not be of type $d_1$. No point of $D$ has an arrow to $r$, as $r$ has the colour $1$. Finally let $v\notin D\cup\{r\}$ be a successor of $r$ without an arrow into $D$. Its 2-type is not $A$, since it has no successor of type $d_1$; so it is $B$, and $v$ has the colour $1$. Then $v$ receives no arrow from $D$.
@@ -593,18 +593,18 @@ which is \eqref{eq:209-estimate}.
 
 \emph{The sizes $n_k$.} For $n=n_k$: $\theta_k\in[2.8,2.8+2^{-k}]$, so $g(\theta_k)\le g(2.8)<-0.063$; $\theta_{k+1}=\theta_kk/(2(k+1))<1.4$ for $k\ge2$, so $g(\theta_{k+1})\le g(1.4)<-0.056$; $\theta_{k-1}\ge5.6$ and $\theta_{k+2}\le0.71$, where $g<-0.39$. So $g(\theta_s)<-0.056$ for all four values, and the sum is at most $C\sqrt ke^{-0.056(k-1)}$, which is at most $C'e^{-0.05k}$.
 
-\emph{Outside $W$.} Let $n\notin W$ be large, and let $s$ be one of the four values. If $\theta_s\notin[1,4]$, then $g(\theta_s)\le\max(g(1),g(4))<-0.19$. If $\theta_s\in[1,4]$, then $|\theta_s-2|\ge8\sqrt{\ln s/s}$ because $n\notin W$, so $s\,g(\theta_s)\le-2\ln s$ by \eqref{eq:g-quadratic}, and $e_s\le Cs^{-3/2}$. So the sum tends to $0$ as $n\to\infty$ outside $W$.
+\emph{Outside $W_8$.} Let $n\notin W_8$ be large, and let $s$ be one of the four values. If $\theta_s\notin[1,4]$, then $g(\theta_s)\le\max(g(1),g(4))<-0.19$. If $\theta_s\in[1,4]$, then $|\theta_s-2|\ge8\sqrt{\ln s/s}$ because $n\notin W_8$, so $s\,g(\theta_s)\le-2\ln s$ by \eqref{eq:g-quadratic}, and $e_s\le Cs^{-3/2}$. So the sum tends to $0$ as $n\to\infty$ outside $W_8$.
 
-\emph{$W$ has density $0$.} Put $\delta_k=8\sqrt{\ln k/k}$, decreasing for $k\ge3$. The $n$ with $|n2^{-k}/k-2|<\delta_k$ form an interval of length at most $2\delta_kk2^k+1$. Fix $K_0\ge3$ with $\delta_{K_0}\le1$ and let $N$ be large. The intervals with $k<K_0$ have a total length that does not depend on $N$. An interval with $k\ge K_0$ that meets $[1,N]$ begins at $(2-\delta_k)k2^k\ge k2^k$, so $k2^k\le N$. The numbers $k2^k$ at least double from one $k$ to the next, so the sum of these $k2^k$ is at most $2N$, and the total length of these intervals is at most $4\delta_{K_0}N+\log N$. Hence $\limsup_N|W\cap[1,N]|/N\le4\delta_{K_0}$ for every such $K_0$, that is, the density is $0$.
+\emph{$W_8$ has density $0$.} Put $\delta_k=8\sqrt{\ln k/k}$, decreasing for $k\ge3$. The $n$ with $|n2^{-k}/k-2|<\delta_k$ form an interval of length at most $2\delta_kk2^k+1$. Fix $K_0\ge3$ with $\delta_{K_0}\le1$ and let $N$ be large. The intervals with $k<K_0$ have a total length that does not depend on $N$. An interval with $k\ge K_0$ that meets $[1,N]$ begins at $(2-\delta_k)k2^k\ge k2^k$, so $k2^k\le N$. The numbers $k2^k$ at least double from one $k$ to the next, so the sum of these $k2^k$ is at most $2N$, and the total length of these intervals is at most $4\delta_{K_0}N+\log N$. Hence $\limsup_N|W_8\cap[1,N]|/N\le4\delta_{K_0}$ for every such $K_0$, that is, the density is $0$.
 
-(d) A frame validates $\neg\hat T_2$ iff it does not realise $T_2$. So $P_n(\neg\hat T_2)$ is one minus the probability of (b), and it tends to $1$ along the sizes $n_k$ and along every sequence of sizes outside $W$. Hence for every $\varepsilon>0$ the set $\{n:P_n(\neg\hat T_2)<1-\varepsilon\}$ is contained in $W$ up to finitely many sizes, and has density $0$: $\neg\hat T_2\in\MLd$ (\cref{sec:several-logics}). $K_5$ has a central point, so it validates $\MLr$. It has no kernel: the only set without arrows inside it that contains a non-central point is $\{y_2\}$, and $y_1$ has no arrow to $y_2$. So it validates $\kappa$ (\cref{prop:depth-two}(b)). Under the valuation true at $y_1,y_2$ the point $y_1$ has the colour $1$, and its successors are $x$ (colour $0$; it sees $x,y_1,y_2$, which have the 1-types $g_0,g_1,d_1$; 2-type $A$) and $y_1$ (colour $1$; it sees $x$ and $y_1$, of the 1-types $g_0,g_1$; 2-type $B$). So $y_1$ has the type $T_2$, and $K_5$ refutes $\neg\hat T_2$.
+(d) A frame validates $\neg\hat T_2$ iff it does not realise $T_2$. So $P_n(\neg\hat T_2)$ is one minus the probability of (b), and it tends to $1$ along the sizes $n_k$ and along every sequence of sizes outside $W_8$. Hence for every $\varepsilon>0$ the set $\{n:P_n(\neg\hat T_2)<1-\varepsilon\}$ is contained in $W_8$ up to finitely many sizes, and has density $0$: $\neg\hat T_2\in\MLd$ (\cref{sec:several-logics}). $K_5$ has a central point, so it validates $\MLr$. It has no kernel: the only set without arrows inside it that contains a non-central point is $\{y_2\}$, and $y_1$ has no arrow to $y_2$. So it validates $\kappa$ (\cref{prop:depth-two}(b)). Under the valuation true at $y_1,y_2$ the point $y_1$ has the colour $1$, and its successors are $x$ (colour $0$; it sees $x,y_1,y_2$, which have the 1-types $g_0,g_1,d_1$; 2-type $A$) and $y_1$ (colour $1$; it sees $x$ and $y_1$, of the 1-types $g_0,g_1$; 2-type $B$). So $y_1$ has the type $T_2$, and $K_5$ refutes $\neg\hat T_2$.
 \end{proof}
 \evidence{One AI referee check (S209), with corrections that were made (among them that the hypothesis ``every point has a successor'' in (a) is superfluous); it checked (a) by brute force on all frames with $3$, $4$ and $5$ points, the estimate of (c) with exact binomials for $n$ up to $2^{700}$, and the bound at $n_k$. A script checks (a) by brute force on all frames with $3$ and $4$ points and on random frames with $5$ to $7$ points, the bound of (b) for $n$ from $2^{20}$ to $2^{641}$, the estimate of (c) and the bound at $n_k$.}
 
-The constants in (c) ($g(8)<-1.6$, $g(2.8)<-0.063$, and so on) are values of the explicit function $g$. The theorem is asymptotic in a strong sense. The bound of (b) is above $1$ for all $n$ below about $2^{39}$, and the intervals that make up $W$ overlap for consecutive $k$ up to $k=991$, so $W$ contains every $n$ up to about $2^{1000}$; numerically, the share of $W$ in $[1,N]$ is still about $0.7$ at $N=2^{2000}$ and about $0.1$ at $N=2^{100000}$. The constant $8$ in the definition of $W$ is generous. At small sizes $T_2$ is realised in most frames: an exhaustive search over all valuations found it in $161$ of $300$ random frames with $8$ points and in $94$ of $100$ with $18$.
+The constants in (c) ($g(8)<-1.6$, $g(2.8)<-0.063$, and so on) are values of the explicit function $g$. The theorem is asymptotic in a strong sense. The bound of (b) is above $1$ for all $n$ below about $2^{39}$, and the intervals that make up $W_8$ overlap for consecutive $k$ up to $k=991$, so $W_8$ contains every $n$ up to about $2^{1000}$; numerically, the share of $W_8$ in $[1,N]$ is still about $0.7$ at $N=2^{2000}$ and about $0.1$ at $N=2^{100000}$. The constant $8$ in the definition of $W_8$ is generous. At small sizes $T_2$ is realised in most frames: an exhaustive search over all valuations found it in $161$ of $300$ random frames with $8$ points and in $94$ of $100$ with $18$.
 
 \begin{corollary}\label{cor:T2-frames}
-Let $p=\frac12$, and let $\F\in\C$ be a finite frame that realises $T_2$. Then the probability that $\G_n$ has an $\F$-partition tends to $0$ along the sizes $n_k$ and along every sequence of sizes outside $W$. So $\F$ is not present, and it is almost absent (\cref{def:categories}).
+Let $p=\frac12$, and let $\F\in\C$ be a finite frame that realises $T_2$. Then the probability that $\G_n$ has an $\F$-partition tends to $0$ along the sizes $n_k$ and along every sequence of sizes outside $W_8$. So $\F$ is not present, and it is almost absent (\cref{def:categories}).
 \end{corollary}
 
 \begin{proof}
@@ -629,7 +629,7 @@ Put
 \[
 n^*_s=\Bigl\lceil\Bigl(2+\sqrt{\tfrac{2\ln s}s}\Bigr)\,s\,2^s\Bigr\rceil .
 \]
-These sizes lie in $W$, just to the right of $\theta_s=2$.
+These sizes lie in $W_8$, just to the right of $\theta_s=2$.
 
 \begin{theorem}\stno{213}\label{thm:T2-realised}
 Let $p=\frac12$. Along the sizes $n^*_s$ the probability that $\G_n$ realises $T_2$ tends to $1$; it is $1-O(s^{-1/4})$.
@@ -638,7 +638,7 @@ Let $p=\frac12$. Along the sizes $n^*_s$ the probability that $\G_n$ realises $T
 \begin{corollary}\label{cor:T2-no-limit}
 Let $p=\frac12$.
 \begin{enumerate}[label=(\alph*)]
-\item $P_n(\neg\hat T_2)\to0$ along the sizes $n^*_s$, and $P_n(\neg\hat T_2)\to1$ along the sizes $n_k=\lceil2.8k2^k\rceil$ and outside the set $W$ of density $0$. So $\neg\hat T_2$ has no limiting probability: the zero-one law, and convergence, fail for a formula of modal depth $3$ with one variable.
+\item $P_n(\neg\hat T_2)\to0$ along the sizes $n^*_s$, and $P_n(\neg\hat T_2)\to1$ along the sizes $n_k=\lceil2.8k2^k\rceil$ and outside the set $W_8$ of density $0$. So $\neg\hat T_2$ has no limiting probability: the zero-one law, and convergence, fail for a formula of modal depth $3$ with one variable.
 \item $\neg\hat T_2\in\MLd\setminus\MLas$. So none of the formulae $\neg\hat t$, $\neg\hat T_2$, $\neg\hat T_3$, $\neg\hat T_4$ of the four 3-types of $K_5$ is in $\MLas$ (\Sref{207}, \Sref{211}), and exactly one of them is in $\MLd$.
 \end{enumerate}
 \end{corollary}
@@ -745,7 +745,7 @@ Let $p=\frac12$.
 \begin{enumerate}[label=(\alph*)]
 \item The point $w$ of $\F_2$ has the type $T_2$ under the valuation true at $w,j,\mathsf u_1,\mathsf u_0$.
 \item Along the sizes $n^*_s$ the probability that $\G_n$ has an $\F_2$-partition tends to $1$; it is $1-O(s^{-1/4})$.
-\item Along the sizes $n_k=\lceil2.8k2^k\rceil$, and along every sequence of sizes outside the set $W$ of \cref{thm:T2-critical}, which has density $0$, that probability tends to $0$.
+\item Along the sizes $n_k=\lceil2.8k2^k\rceil$, and along every sequence of sizes outside the set $W_8$ of \cref{thm:T2-critical}, which has density $0$, that probability tends to $0$.
 \end{enumerate}
 So $\F_2$ is neither absent nor present: the probability of a partition has the lower limit $0$ and the upper limit $1$, and $\F_2$ is oscillating.
 \begin{enumerate}[label=(\alph*),resume]

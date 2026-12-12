@@ -169,23 +169,23 @@ The classifier rule SEED tests exactly the hypotheses of \Sref{39}, \Sref{41}, \
 \subsection{In-seeds}
 
 \begin{theorem}\stno{39}\label{thm:in-seeds}
-Let $0<p<1$. Suppose that the non-central points of $\F\in\C$ can be divided into \emph{seeds} $s_1,\dots,s_a$ ($a\ge1$), \emph{classes} $c_1,\dots,c_a$ and \emph{bulk points} (any number, possibly none) such that:
+Let $0<p<1$. Suppose that the non-central points of $\F\in\C$ can be divided into \emph{seed points} $s_1,\dots,s_a$ ($a\ge1$), \emph{class points} $c_1,\dots,c_a$ and \emph{bulk points} (any number, possibly none) such that:
 \begin{description}
-\item[(A1)] $c_i$ has no arrow to $s_i$, for every $i$;
-\item[(A2)] every other arrow among the non-central points is present, with two possible exceptions: the loop at a seed, and an arrow from a bulk point to a class;
-\item[(A3)] at most one seed has no loop;
-\item[(A4)] let $I$ be the set of $i$ such that some bulk point has no arrow to $c_i$; for every non-empty $J\subseteq I$ there is a bulk point whose missed classes are exactly the $c_i$ with $i\in J$;
-\item[(A5)] if the seed without a loop is $s_i$ with $i\in I$, then $q>1/e$.
+\item[(H1)] $c_i$ has no arrow to $s_i$, for every $i$;
+\item[(H2)] every other arrow among the non-central points is present, with two possible exceptions: the loop at a seed point, and an arrow from a bulk point to a class point;
+\item[(H3)] at most one seed point has no loop;
+\item[(H4)] let $I$ be the set of $i$ such that some bulk point has no arrow to $c_i$; for every non-empty $J\subseteq I$ there is a bulk point whose missed class points are exactly the $c_i$ with $i\in J$;
+\item[(H5)] if the seed point without a loop is $s_i$ with $i\in I$, then $q>1/e$.
 \end{description}
 Then the probability that a random frame has an $\F$-partition tends to $1$.
 \end{theorem}
 
-\Sref{57} replaces (A5) by $q>1/(e\gamma_+)\approx0.068677$ and shows that for $q<1/(e\gamma_+)$ the probability of a partition has lower limit $0$ and upper limit $1$. In terms of \cref{lem:set-equations}: $N_{s_i}=\{c_i\}$ or $\{c_i,s_i\}$, $N_{c_i}$ consists of bulk points, and $N_b=\emptyset$ for every bulk point $b$. Frame $221$ (absent arrows $y_1\to y_2$, $y_2\to y_3$ and the loop at $y_3$) is the case $a=1$ with seed $y_3$, class $y_2$ and one bulk point $y_1$, which misses $y_2$; there $I=\{1\}$, and (A5) is the condition $q>1/e$ of \Sref{32}. \Cref{fig:39} shows a frame with two seeds.
+\Sref{57} replaces (H5) by $q>1/(e\gamma_+)\approx0.068677$ and shows that for $q<1/(e\gamma_+)$ the probability of a partition has lower limit $0$ and upper limit $1$. In terms of \cref{lem:set-equations}: $N_{s_i}=\{c_i\}$ or $\{c_i,s_i\}$, $N_{c_i}$ consists of bulk points, and $N_b=\emptyset$ for every bulk point $b$. Frame $221$ (absent arrows $y_1\not\to y_2$, $y_2\not\to y_3$ and the loop at $y_3$) is the case $a=1$ with seed point $y_3$, class point $y_2$ and one bulk point $y_1$, which misses $y_2$; there $I=\{1\}$, and (H5) is the condition $q>1/e$ of \Sref{32}. \Cref{fig:39} shows a frame with two seed points.
 
-\statementfigure{39}{Left: frame $49135$, with four non-central points and only the arrows $y_2\to y_1$ and $y_4\to y_3$ absent: two seeds $s_1=y_1$, $s_2=y_3$ with loops and their classes $c_1=y_2$, $c_2=y_4$. Right: the seeds $S_i$ of chosen size force their classes $C_i=Z(S_i)\setminus S_i$, and the classes sort the bulk into the sets $R_J$.}{fig:39}
+\statementfigure{39}{Left: frame $49135$, with four non-central points and only the arrows $y_2\to y_1$ and $y_4\to y_3$ absent: two seed points $s_1=y_1$, $s_2=y_3$ with loops and their class points $c_1=y_2$, $c_2=y_4$. Right: the seeds $S_i$ of chosen size force their classes $C_i=Z(S_i)\setminus S_i$, and the classes sort the bulk into the sets $R_J$.}{fig:39}
 
 \paragraph{Sizes.}
-If there is a seed without a loop and its index is in $I$, put
+If there is a seed point without a loop and its index is in $I$, put
 \[
 \theta_1=\tfrac12\Big(1+\frac1{eq}\Big),\qquad\theta_2=\tfrac12(1+\theta_1),\qquad\rho=1-\theta_2;
 \]
@@ -193,13 +193,13 @@ otherwise put $\rho=1$. Let $\tau=\rho/(4a)$. For each $i$ let $k_i$ be the smal
 \[
 u_i=\begin{cases}\theta_1L&\text{if $s_i$ has no loop and $i\in I$},\\ \tau L&\text{if $s_i$ has a loop and $i\in I$},\\ 2L/q&\text{if $i\notin I$}.\end{cases}
 \]
-So $q\,u_i<U_i\le u_i$, and $\frac12L\le k_i\le L$ for large $n$. The classes with $i\in I$ will have fewer than $L$ points and those with $i\notin I$ more than $L$.
+So $q\,u_i<U_i\le u_i$, and $\frac12L\le k_i\le L$ for large $n$. The classes $C_i$ with $i\in I$ will have fewer than $L$ points and those with $i\notin I$ more than $L$.
 
 \paragraph{The construction for given seeds.}
 Let $S_1,\dots,S_a$ be disjoint sets of points with $|S_i|=k_i$, and let $m$ be the number of non-central points of $\F$.
 
 \begin{lemma}\stno{40}\label{lem:in-seeds-construction}
-Let $0<p<1$, and let $\F$ satisfy (A1) to (A5) of \cref{thm:in-seeds}, with the sizes above. Conditionally on $S_i$ being independent for the seed $s_i$ without a loop (if there is one), the following construction yields an $\F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\F$.
+Let $0<p<1$, and let $\F$ satisfy (H1) to (H5) of \cref{thm:in-seeds}, with the sizes above. Conditionally on $S_i$ being independent for the seed point $s_i$ without a loop (if there is one), the following construction yields an $\F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\F$.
 \end{lemma}
 
 \begin{proof}
@@ -217,7 +217,7 @@ A point lies in two of the $C_i$ with probability at most $(2L/qn)^2$, so outsid
 \begin{equation}\label{eq:in-seeds-sum}
 \sum_{i\in I}|C_i|\le(1-\rho)L+a\cdot2\tau L=\Big(1-\frac\rho2\Big)L,\qquad q^{|C_i|}\le n^{-\beta}\ \text{ for all }i,
 \end{equation}
-with $\beta=\min(q\tau/4,\,q\theta_1/4)>0$ (only the first term when there is no seed without a loop with index in $I$).
+with $\beta=\min(q\tau/4,\,q\theta_1/4)>0$ (only the first term when there is no seed point without a loop with index in $I$).
 
 \emph{Step 2 (seeds and classes point into the classes).} Look at the arrows from $\mathbf S\cup\mathbf C$ into $\mathbf C$. Require that every point of $\mathbf S\cup\mathbf C$ sends an arrow into every $C_i$. By \eqref{eq:in-seeds-sum} this fails with probability at most $|\mathbf S\cup\mathbf C|\cdot a\,n^{-\beta}=O(L\,n^{-\beta})$.
 
@@ -231,14 +231,14 @@ with $\beta=\min(q\tau/4,\,q\theta_1/4)>0$ (only the first term when there is no
 by \eqref{eq:in-seeds-sum}. So $|R_J|$ has mean at least $\frac14n^{\rho/2}$, and outside an event of probability $2^ae^{-n^{\rho/2}/32}$ every $R_J$ has at least $\frac18n^{\rho/2}$ points.
 \end{itemize}
 
-\emph{Step 4 (the clusters).} Put $P_{s_i}=S_i$ and $P_{c_i}=C_i$. For $J\subseteq I$, the points of $\F$ whose set of missed classes is exactly $\{c_i:i\in J\}$ are the bulk points with that property and, for $J=\emptyset$, also $x$. By (A4) there is at least one for every $J$. Distribute the points of $R_J$ among their clusters in turn, in the order of their indices. Every cluster formed here has at least $\ell=\frac{n^{\rho/2}}{8(m+1)}-1$ points.
+\emph{Step 4 (the clusters).} Put $P_{s_i}=S_i$ and $P_{c_i}=C_i$. For $J\subseteq I$, the points of $\F$ whose set of missed class points is exactly $\{c_i:i\in J\}$ are the bulk points with that property and, for $J=\emptyset$, also $x$. By (H4) there is at least one for every $J$. Distribute the points of $R_J$ among their clusters in turn, in the order of their indices. Every cluster formed here has at least $\ell=\frac{n^{\rho/2}}{8(m+1)}-1$ points.
 
 \emph{Step 5 (everybody points into the bulk).} Look at the arrows from all points into $R$. They are new: so far only arrows ending in $\mathbf S$ or $\mathbf C$ were used, and the clusters of step 4 were formed without looking at arrows ending in $R$. Require that every point sends an arrow into every cluster formed in step 4. This fails with probability at most $n(m+1)q^\ell$.
 
-\emph{It is a partition.} Outside the exceptional events, check each ordered pair of points of $\F$, using (A1) and (A2) to know which arrows are present.
+\emph{It is a partition.} Outside the exceptional events, check each ordered pair of points of $\F$, using (H1) and (H2) to know which arrows are present.
 \begin{itemize}
-\item \emph{Into a seed $s_j$.} Required from every point except $c_j$, and from $s_j$ itself if and only if it has a loop. Points of $S_i$, $i\ne j$: step 0. Points of $C_i$, $i\ne j$: they are outside $\mathbf S$ and not in $C_j$, so they send an arrow into $S_j$. Points of $R$: the same. Points of $C_j$ send none, by definition. Points of $S_j$: step 0, or independence.
-\item \emph{Into a class $c_j$.} Required from all seeds and classes: step 2. Required from a bulk point or $x$ if and only if it does not miss $c_j$: a point of $R_J$ sends an arrow into $C_j$ if and only if $j\notin J$.
+\item \emph{Into a seed point $s_j$.} Required from every point except $c_j$, and from $s_j$ itself if and only if it has a loop. Points of $S_i$, $i\ne j$: step 0. Points of $C_i$, $i\ne j$: they are outside $\mathbf S$ and not in $C_j$, so they send an arrow into $S_j$. Points of $R$: the same. Points of $C_j$ send none, by definition. Points of $S_j$: step 0, or independence.
+\item \emph{Into a class point $c_j$.} Required from all seed points and class points: step 2. Required from a bulk point or $x$ if and only if it does not miss $c_j$: a point of $R_J$ sends an arrow into $C_j$ if and only if $j\notin J$.
 \item \emph{Into a bulk point or $x$.} Required from every point: step 5.
 \end{itemize}
 The sum of the exceptional probabilities is $\varepsilon_n$.
@@ -246,19 +246,19 @@ The sum of the exceptional probabilities is $\varepsilon_n$.
 \evidence{One AI referee check (S40), together with S39.}
 
 \begin{proof}[Proof of \cref{thm:in-seeds}]
-If all seeds have loops, fix $S_1,\dots,S_a$ in advance and apply \cref{lem:in-seeds-construction}.
+If all seed points have loops, fix $S_1,\dots,S_a$ in advance and apply \cref{lem:in-seeds-construction}.
 
-Otherwise let $s_1$ be the seed without a loop. Fix the other seeds $S_2,\dots,S_a$ in advance, inside a set $V_0$ of $aL$ points, and let $S_1$ range over the $k_1$-subsets of the other $n_1=n-|V_0|$ points. Let $I^*$ be the number of these subsets that are independent.
+Otherwise let $s_1$ be the seed point without a loop. Fix the other seeds $S_2,\dots,S_a$ in advance, inside a set $V_0$ of $aL$ points, and let $S_1$ range over the $k_1$-subsets of the other $n_1=n-|V_0|$ points. Let $I^*$ be the number of these subsets that are independent.
 \begin{itemize}
-\item $\E I^*\to\infty$ and $\Pr(I^*\le\frac12\E I^*)\to0$. This is \Sref{33} with $n_1$ in place of $n$, in the general form of \cref{rem:independent-sets-general}: it uses only $\frac12L\le k_1\le L$, an upper bound $U_1=O(L)$, and a lower bound $eU_1/k_1\ge\vartheta>1$. If $1\in I$, then $U_1>q\theta_1L$ and $\vartheta=eq\theta_1>1$ by (A5). If $1\notin I$, then $U_1>2L$ and $\vartheta=2e$, for every $q$.
+\item $\E I^*\to\infty$ and $\Pr(I^*\le\frac12\E I^*)\to0$. This is \Sref{33} with $n_1$ in place of $n$, in the general form of \cref{rem:independent-sets-general}: it uses only $\frac12L\le k_1\le L$, an upper bound $U_1=O(L)$, and a lower bound $eU_1/k_1\ge\vartheta>1$. If $1\in I$, then $U_1>q\theta_1L$ and $\vartheta=eq\theta_1>1$ by (H5). If $1\notin I$, then $U_1>2L$ and $\vartheta=2e$, for every $q$.
 \item Let $B^*$ be the number of independent $k_1$-subsets for which the construction of \cref{lem:in-seeds-construction} fails. By that lemma $\E B^*\le\varepsilon_n\E I^*$, so $\Pr(B^*\ge\frac12\E I^*)\le2\varepsilon_n$ by Markov's inequality.
 \end{itemize}
 Outside these two events $I^*>B^*$, so the construction succeeds for some $S_1$.
 \end{proof}
-\evidence{One AI referee check (S39), which found it correct with S40 for every $p$, and for $q>1/e$ when the class of the seed without a loop is missed by a bulk point; the super-polynomially many candidate seeds are handled by an expectation and Markov's inequality, not a union bound. The classifier does not test (A5), which holds at $p=\frac12$.}
+\evidence{One AI referee check (S39), which found it correct with S40 for every $p$, and for $q>1/e$ when the class point of the seed point without a loop is missed by a bulk point; the super-polynomially many candidate seeds are handled by an expectation and Markov's inequality, not a union bound. The classifier does not test (H5), which holds at $p=\frac12$.}
 
 \begin{theorem}\stno{57}\label{thm:in-seeds-every-p}
-Let $0<p<1$. Let $\F$ satisfy (A1) to (A4) of \cref{thm:in-seeds}, and suppose the seed without a loop is $s_1$ with $1\in I$. Let $\psi$ be the exponent of \Sref{55}, $\delta>0$, and $(n_i)$ an increasing sequence of sizes.
+Let $0<p<1$. Let $\F$ satisfy (H1) to (H4) of \cref{thm:in-seeds}, and suppose the seed point without a loop is $s_1$ with $1\in I$. Let $\psi$ be the exponent of \Sref{55}, $\delta>0$, and $(n_i)$ an increasing sequence of sizes.
 \begin{enumerate}[label=(\alph*)]
 \item If $\psi(n_i)\ge\delta$ for all $i$, the probability that a random frame of size $n_i$ has an $\F$-partition tends to $1$.
 \item If $\psi(n_i)\le-\delta$ for all $i$, it tends to $0$.
@@ -266,14 +266,14 @@ Let $0<p<1$. Let $\F$ satisfy (A1) to (A4) of \cref{thm:in-seeds}, and suppose t
 So $\F$ is present for $q>1/(e\gamma_+)=0.068677\ldots$, that is for $p<0.9313$, and for $q<1/(e\gamma_+)$ the probability of an $\F$-partition has lower limit $0$ and upper limit $1$.
 \end{theorem}
 
-The last sentence follows from (a) and (b) by the argument of \Sref{56}, which uses only the function $\psi$. In the other cases of \cref{thm:in-seeds}, where all seeds have loops or the seed without a loop has its index outside $I$, there was no condition on $q$ to begin with. With four non-central points the theorem concerns the frames $30651$ and $30655$; frame $30655$ lacks the arrows $y_2\to y_3$, $y_3\to y_4$ and the loop at $y_4$, and frame $30651$ lacks in addition $y_1\to y_3$. In both the seed is $y_4$, without a loop, its class is $y_3$, and the bulk points are $y_1,y_2$, of which $y_2$ (and in $30651$ also $y_1$) misses $y_3$; so (A1) to (A4) hold with $1\in I$.
+The last sentence follows from (a) and (b) by the argument of \Sref{56}, which uses only the function $\psi$. In the other cases of \cref{thm:in-seeds}, where all seed points have loops or the seed point without a loop has its index outside $I$, there was no condition on $q$ to begin with. With four non-central points the theorem concerns the frames $30651$ and $30655$; frame $30655$ lacks the arrows $y_2\to y_3$, $y_3\to y_4$ and the loop at $y_4$, and frame $30651$ lacks in addition $y_1\to y_3$. In both the seed point is $y_4$, without a loop, its class point is $y_3$, and the bulk points are $y_1,y_2$, of which $y_2$ (and in $30651$ also $y_1$) misses $y_3$; so (H1) to (H4) hold with $1\in I$.
 
 \begin{proof}[Proof of (b)]
-Let $(P_y)$ be an $\F$-partition and $S=P_{s_1}$, $C=P_{c_1}$. By \cref{lem:set-equations} and (A1), (A2), $N_{s_1}=\{c_1,s_1\}$, so $S$ is independent and $Z(S)=C\cup S$. The points of $S\cup C$ send arrows into $C$, since $s_1\to c_1$ and $c_1\to c_1$ are present; so $Z(C)$ is disjoint from $S\cup C$. Because $1\in I$, some bulk point $b$ has no arrow to $c_1$, so $Z(C)\supseteq P_b\ne\emptyset$; and $N_b=\emptyset$, so every point sends an arrow into $P_b$ and hence into $Z(C)$. These are the conditions that define the partitions of frame $221$ in \Sref{31}, without the one on the cluster of the central point. So the probability of a partition is at most the sum bounded in the proof of \Sref{55}(b), which drops that condition, and it tends to $0$.
+Let $(P_y)$ be an $\F$-partition and $S=P_{s_1}$, $C=P_{c_1}$. By \cref{lem:set-equations} and (H1), (H2), $N_{s_1}=\{c_1,s_1\}$, so $S$ is independent and $Z(S)=C\cup S$. The points of $S\cup C$ send arrows into $C$, since $s_1\to c_1$ and $c_1\to c_1$ are present; so $Z(C)$ is disjoint from $S\cup C$. Because $1\in I$, some bulk point $b$ has no arrow to $c_1$, so $Z(C)\supseteq P_b\ne\emptyset$; and $N_b=\emptyset$, so every point sends an arrow into $P_b$ and hence into $Z(C)$. These are the conditions that define the partitions of frame $221$ in \Sref{31}, without the one on the cluster of the central point. So the probability of a partition is at most the sum bounded in the proof of \Sref{55}(b), which drops that condition, and it tends to $0$.
 \end{proof}
 
 \begin{proof}[Proof of (a)]
-We change the proof of \cref{thm:in-seeds} as follows. To avoid a clash with the class $c_1$, the size of its cluster is called $\nu$ here (it is $c$ in the proof of \Sref{55}).
+We change the proof of \cref{thm:in-seeds} as follows. To avoid a clash with the class point $c_1$, the size of its cluster is called $\nu$ here (it is $c$ in the proof of \Sref{55}).
 
 \emph{Sizes.} Take $\gamma\in\Lam_n$ with $g(\gamma)\ge\delta$, with $g$ as in \Sref{55}, and let $k_1$ be the integer with $U_1=nq^{k_1}=\gamma L$. Put
 \[
@@ -314,7 +314,7 @@ Let $0<p<1$. Suppose $\F\in\C$ has a non-central point $t$ such that:
 Then the probability that a random frame has an $\F$-partition tends to $1$.
 \end{theorem}
 
-In terms of \cref{lem:set-equations}: $N_t=\emptyset$, $N_c=\{t\}$ for $c\in\Gamma$, and $N_b=\emptyset$ for the other points. Frame $319$ (absent arrows $y_3\to y_1$ and $y_3\to y_2$) is the case $t=y_3$, $\Gamma=\{y_1,y_2\}$. Such a frame is an out-forest of depth one, so the theorem is contained in \Sref{85}(a).
+In terms of \cref{lem:set-equations}: $N_t=\emptyset$, $N_c=\{t\}$ for $c\in\Gamma$, and $N_b=\emptyset$ for the other points. Frame $319$ (absent arrows $y_3\not\to y_1$ and $y_3\not\to y_2$) is the case $t=y_3$, $\Gamma=\{y_1,y_2\}$. Such a frame is an out-forest of depth one, so the theorem is contained in \Sref{85}(a).
 
 \begin{proof}[Proof sketch]
 This is the proof of \Sref{36} with two changes. Let $g=|\Gamma|$ and let $b_1,\dots,b_r$ be the non-central points other than $t$ and those in $\Gamma$. Choose $j$ with (K1), (K2) and, instead of (K3), $\frac q8(1-q^j)\,j\ln\frac1q\ge2(g+1)$. Stages 1 to 3 are unchanged; they give a set $T$ into which every point sends an arrow, and the set $D$ of points of $\Pi'$ that receive no arrow from $T$, with $\E|D|\ge2(g+1)L$ and so $|D|\ge\frac32(g+1)L$ outside an event of probability $n^{-c}$. In stage 4, split $D$ into $g$ parts $P_c$, $c\in\Gamma$, of at least $\frac32L$ points each; the arrows from points outside $T$ into $D$ are new, so outside an event of probability $g\,n\cdot n^{-3/2}$ every point outside $T$ sends an arrow into every $P_c$. In stage 5, fix before looking at any arrow a division of the points into $r+1$ blocks $W_0,\dots,W_r$ of nearly equal size, and put $A=W_0\setminus(T\cup D)$ and $P_{b_i}=W_i\setminus(T\cup D)$. Outside an event of probability $n(r+1)e^{-pn/(8(r+1))}$ every point has at least $\frac{pn}{2(r+1)}$ successors in every block, hence, as $|T\cup D|=O(L)$, an arrow into $A$ and into every $P_{b_i}$. With $P_t=T$ these are exactly the requirements of \cref{lem:set-equations}.
@@ -338,14 +338,14 @@ Then the probability that a random frame has an $\F$-partition tends to $1$.
 By (C1) and (C2) the only absent arrows among non-central points are the arrows from a child to its parent and the loops at some roots. By \cref{lem:set-equations}, $Z(P_t)$ is the union of the clusters of the children of $t$, together with $P_t$ if $t$ has no loop. Condition (C3) is what frees the construction from luck: the forced set $Z(P_t)$ is divided among the children of $t$; the children that have children of their own get a prescribed number of points, and a leaf child takes whatever is left. \Sref{44} treats one way in which (C3) can fail.
 
 \paragraph{Sizes.}
-Call a root with children a \emph{seed} and a non-root with children an \emph{inner class}. Let $b$ be the number of seeds without a loop, or $1$ if there are none, and $m$ the number of non-central points. Put
+Call a root with children a \emph{seed point} and a non-root with children an \emph{inner class point}; their clusters are the \emph{seeds} and the \emph{inner classes}. Let $b$ be the number of seed points without a loop, or $1$ if there are none, and $m$ the number of non-central points. Put
 \[
-\kappa=\big\lceil(1-\tfrac q4)L\big\rceil,\qquad\text{so that}\qquad q\,n^{-(1-q/4)}<q^\kappa\le n^{-(1-q/4)},
+h=\big\lceil(1-\tfrac q4)L\big\rceil,\qquad\text{so that}\qquad q\,n^{-(1-q/4)}<q^h\le n^{-(1-q/4)},
 \]
-and for a seed $t$ let $k_t$ be the smallest integer with $U_t:=nq^{k_t}\le12bmL/q$; then $12bmL<U_t\le12bmL/q$. Every inner class will get exactly $\kappa$ points.
+and for a seed point $t$ let $k_t$ be the smallest integer with $U_t:=nq^{k_t}\le12bmL/q$; then $12bmL<U_t\le12bmL/q$. Every inner class will get exactly $h$ points.
 
 \begin{lemma}\stno{43}\label{lem:forests-construction}
-Let $0<p<1$ and let $\F$ satisfy (C1) to (C3), with the sizes above. Let the seeds be given as disjoint sets $S_t$ with $|S_t|=k_t$, and let $\mathbf S$ be their union. Conditionally on $S_t$ being independent for every seed $t$ without a loop, the following construction yields an $\F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\F$.
+Let $0<p<1$ and let $\F$ satisfy (C1) to (C3), with the sizes above. Let the seeds be given as disjoint sets $S_t$ with $|S_t|=k_t$, and let $\mathbf S$ be their union. Conditionally on $S_t$ being independent for every seed point $t$ without a loop, the following construction yields an $\F$-partition with probability at least $1-\varepsilon_n$, where $\varepsilon_n\to0$ depends only on $n$, $q$ and $\F$.
 \end{lemma}
 
 \begin{proof}
@@ -353,16 +353,16 @@ Clusters are created one after another; a point is \emph{placed} once it belongs
 
 \emph{Step 0.} Look at the arrows between points of $\mathbf S$, except those inside seeds without a loop. Require that every point of a seed sends an arrow into every other seed, and into its own seed if that seed has a loop. As in \cref{lem:in-seeds-construction} this fails with probability $O(L^2/n)$.
 
-\emph{Step 1 (the seeds).} Look at the arrows from the points outside $\mathbf S$ into $\mathbf S$. For a seed $t$ let $Z_t$ be the set of points outside $\mathbf S$ that send no arrow into $S_t$. As in \cref{lem:in-seeds-construction}, outside an event of probability $n^{-c}$ the sets $Z_t$ are pairwise disjoint and $4mL<\frac13U_t\le|Z_t|\le2U_t$. Divide $Z_t$ in the order of the indices of its points: give $\kappa$ points to each child of $t$ that is an inner class, and distribute the remaining points in turn among the leaf children of $t$; there is at least one by (C3). At least $4mL-m(L+1)\ge2mL$ points remain, so every leaf child gets at least $2L-1\ge\frac32L$ points.
+\emph{Step 1 (the seeds).} Look at the arrows from the points outside $\mathbf S$ into $\mathbf S$. For a seed point $t$ let $Z_t$ be the set of points outside $\mathbf S$ that send no arrow into $S_t$. As in \cref{lem:in-seeds-construction}, outside an event of probability $n^{-c}$ the sets $Z_t$ are pairwise disjoint and $4mL<\frac13U_t\le|Z_t|\le2U_t$. Divide $Z_t$ in the order of the indices of its points: give $h$ points to each child of $t$ that is an inner class point, and distribute the remaining points in turn among the leaf children of $t$; there is at least one by (C3). At least $4mL-m(L+1)\ge2mL$ points remain, so every leaf child gets at least $2L-1\ge\frac32L$ points.
 
-\emph{Step 2 (the inner classes).} Take the inner classes in the order of their distance from the root. When the turn of an inner class $c$ comes, its cluster $C$ exists already and has $\kappa$ points. Look at the arrows from all points into $C$.
+\emph{Step 2 (the inner classes).} Take the inner class points in the order of their distance from the root. When the turn of an inner class point $c$ comes, its cluster $C$ exists already and has $h$ points. Look at the arrows from all points into $C$.
 \begin{itemize}
-\item Require that every placed point sends an arrow into $C$. The points placed so far are those of the seeds, of the sets $Z_t$, and of the sets $Z_{c'}$ of the inner classes treated earlier. By the bound below there are at most $3m\,n^{q/4}$ of them, so this fails with probability at most $3m\,n^{q/4}q^\kappa\le3m\,n^{-(1-q/2)}$.
-\item Let $Z_c$ be the set of unplaced points that send no arrow into $C$. At least $n/2$ points are unplaced and each is in $Z_c$ with probability $q^\kappa$. By Chernoff's bounds, outside an event of probability $2e^{-qn^{q/4}/16}$,
+\item Require that every placed point sends an arrow into $C$. The points placed so far are those of the seeds, of the sets $Z_t$, and of the sets $Z_{c'}$ of the inner class points treated earlier. By the bound below there are at most $3m\,n^{q/4}$ of them, so this fails with probability at most $3m\,n^{q/4}q^h\le3m\,n^{-(1-q/2)}$.
+\item Let $Z_c$ be the set of unplaced points that send no arrow into $C$. At least $n/2$ points are unplaced and each is in $Z_c$ with probability $q^h$. By Chernoff's bounds, outside an event of probability $2e^{-qn^{q/4}/16}$,
 \[
 \tfrac q4\,n^{q/4}\le|Z_c|\le2\,n^{q/4}.
 \]
-\item Divide $Z_c$ as in step 1: $\kappa$ points to each child of $c$ that is an inner class, the rest in turn to the leaf children of $c$. For large $n$ every leaf child gets at least $\frac q{8m}n^{q/4}$ points.
+\item Divide $Z_c$ as in step 1: $h$ points to each child of $c$ that is an inner class point, the rest in turn to the leaf children of $c$. For large $n$ every leaf child gets at least $\frac q{8m}n^{q/4}$ points.
 \end{itemize}
 
 \emph{Step 3 (the rest).} Let $R$ be the set of points still unplaced; $|R|\ge n/2$. Distribute them in turn among $A$ and the clusters of the roots without children. Now look at the arrows from all points into the clusters that are neither seeds nor inner classes: the clusters of the leaf children and the clusters just formed. No arrow ending in these sets has been looked at. Each of them has at least $\frac32L$ points, so a given point sends no arrow into a given one with probability at most $n^{-3/2}$. Outside an event of probability $(m+1)\,n^{-1/2}$, every point sends an arrow into every one of these clusters.
@@ -378,7 +378,7 @@ By (C1) and (C2) these are all the requirements.
 \evidence{One AI referee check (S43), together with S42.}
 
 \begin{proof}[Proof of \cref{thm:forests}]
-Divide the points into $b+1$ fixed blocks $V_0,\dots,V_b$ of at least $n/(b+1)-1$ points. Fix the seeds with a loop in advance, inside $V_0$. For the $i$-th seed $t$ without a loop let $S_t$ range over the $k_t$-subsets of $V_i$, and let $I_i$ be the number of those that are independent.
+Divide the points into $b+1$ fixed blocks $V_0,\dots,V_b$ of at least $n/(b+1)-1$ points. Fix the seeds with a loop in advance, inside $V_0$. For the $i$-th seed point $t$ without a loop let $S_t$ range over the $k_t$-subsets of $V_i$, and let $I_i$ be the number of those that are independent.
 
 With $n_i=|V_i|$, the proof of \Sref{33} (\cref{rem:independent-sets-general}) gives
 \[
@@ -435,7 +435,7 @@ because $q\,e^{1-q}<1$, $k^*\le L$ and $(q\,e^{1-q})^L=e^{-L(\ln(1/q)-(1-q))}=n^
 \Pr(\text{no candidate is successful})\le\Big(1-\frac{n^{-\omega}}{4\sqrt L}\Big)^M\le\exp\Big(-\frac{n^{\omega'-\omega}}{5\sqrt L}\Big)\to0.
 \]
 
-\emph{The chain.} Let $S_r$ be the first successful candidate and $P_t$ the set of $k^*$ points in (s3). So far only arrows ending in $V^*$ have been looked at, and $P_t$ is disjoint from $V^*$ and from the seeds. From here on the points of $V^*\setminus S_r$ are ordinary points, but arrows ending in them are never used again. Steps 0 and 1 of \cref{lem:forests-construction} are carried out for all seeds as before (the arrows from the other seeds into $S_r$ are covered by (s2)); in addition $P_t$ must be disjoint from the sets $Z_{t'}$ of the other seeds $t'$, which fails with probability $O(L^2/n)$. Then, before the other inner classes:
+\emph{The chain.} Let $S_r$ be the first successful candidate and $P_t$ the set of $k^*$ points in (s3). So far only arrows ending in $V^*$ have been looked at, and $P_t$ is disjoint from $V^*$ and from the seeds. From here on the points of $V^*\setminus S_r$ are ordinary points, but arrows ending in them are never used again. Steps 0 and 1 of \cref{lem:forests-construction} are carried out for all seeds as before (the arrows from the other seeds into $S_r$ are covered by (s2)); in addition $P_t$ must be disjoint from the sets $Z_{t'}$ of the other seed points $t'$, which fails with probability $O(L^2/n)$. Then, before the other inner classes:
 \begin{itemize}
 \item Look at the arrows into $P_t$. Require that every placed point sends one; there are $O(L)$ placed points and $q^{k^*}\le L/n$. Let $P_c$ be the set of all unplaced points that send no arrow into $P_t$. Its size is binomial with mean in $\big((1-o(1))\frac9{10}qL,\frac9{10}L\big]$, so outside an event of probability $n^{-c}$, $\frac25qL\le|P_c|\le\frac{19}{20}L$.
 \item Treat $c$ as an inner class with cluster $P_c$, as in step 2. In particular every placed point must send an arrow into $P_c$: there are $O(L)$ placed points and $q^{|P_c|}\le n^{-2q/5}$. The set $Z_c$ of unplaced points that send no arrow into $P_c$ has mean size at least $\frac12n^{1/20}$, so outside an event of probability $e^{-n^{1/20}/16}$ it has at least $\frac14n^{1/20}$ points. It is divided among the children of $c$ as before.
@@ -488,9 +488,9 @@ For a non-central point $u\ne y$ define its \emph{pool}: start with $\mathrm{Zv}
 
 Inside the pool of $t$, within the first range, fix disjoint sets $T_0$ (with $t_0$ points, chosen below) and $\Pi_J$; for each pool $\Pi$ that occurs as the pool of a point of $\Gamma$, fix a set $\Pi_D^\Pi\subseteq\Pi$ within a range of its own. Take each $\Pi_J$ and $\Pi_D^\Pi$ with at least $\varepsilon_0n$ points and none of the first $\lceil\log n\rceil$ points, and choose all of them by the indices of the points. Because the sets lie in different fixed ranges, the choice of one does not depend on the choice of another; and when the pool in question does not involve $\mathrm{Dv}$, the choice does not depend on the arrows that leave $v$.
 
-\emph{Constants.} As in \Sref{36}, with (K3) replaced by $\frac{\varepsilon_0q}4(1-q^j)\,j\ln\frac1q\ge2(g+1)$, and $t_0$ such that $\rho=nq^{t_0}\in(\frac q2j\kappa_jL,\frac12j\kappa_jL]$. \Sref{37} holds for $N\ge\varepsilon_0n/2$ in place of $N\ge n/4$, with other constants: its proof uses only $\binom Nj\ge(cn)^j$ and $w_i\le A\,n^{-i}$.
+\emph{Constants.} As in \Sref{36}, with (K3) replaced by $\frac{\varepsilon_0q}4(1-q^j)\,j\ln\frac1q\ge2(g+1)$, and $t_0$ such that $\rho=nq^{t_0}\in(\frac q2j\lambda_jL,\frac12j\lambda_jL]$. \Sref{37} holds for $N\ge\varepsilon_0n/2$ in place of $N\ge n/4$, with other constants: its proof uses only $\binom Nj\ge(cn)^j$ and $w_i\le A\,n^{-i}$.
 
-\emph{Stages 1 and 2 (the cluster of $t$).} Let $R$ be the set of points other than $v$ that send no arrow into $T_0$. The arrows from points other than $v$ into $T_0$ have not been looked at, so $|R|\le\frac34j\kappa_jL$ outside an event of probability $n^{-c}$. By \Sref{37} there is a $j$-set $J\subseteq\Pi_J\setminus R$ into which every point of $R$ sends an arrow. Put $T=T_0\cup J$. Every point other than $v$ sends an arrow into $T$.
+\emph{Stages 1 and 2 (the cluster of $t$).} Let $R$ be the set of points other than $v$ that send no arrow into $T_0$. The arrows from points other than $v$ into $T_0$ have not been looked at, so $|R|\le\frac34j\lambda_jL$ outside an event of probability $n^{-c}$. By \Sref{37} there is a $j$-set $J\subseteq\Pi_J\setminus R$ into which every point of $R$ sends an arrow. Put $T=T_0\cup J$. Every point other than $v$ sends an arrow into $T$.
 
 For $v$: if $y$ has no arrow to $t$, then $T\subseteq\mathrm{Dv}$ and $v$ sends no arrow into $T$, as required. If $y$ has an arrow to $t$, then $T_0$ was chosen without regard to the arrows leaving $v$, so $v$ sends no arrow into $T_0$ with probability $q^{t_0}=\rho/n$; add this to the exceptional events.
 
@@ -513,7 +513,7 @@ Outside the exceptional events, whose probabilities tend to $0$, this is an $\F$
 \end{proof}
 \evidence{One AI referee check (S58), for every $p$, after one precision in stage 0: the fixed sets are chosen in separate fixed ranges of indices (included above), since the pools overlap and a choice from the remainder of one pool would depend on the arrows leaving $v$. A simulation at $p=\frac12$ that carries out the construction and tests the definition of a partition directly succeeds in all $25$ sampled frames at $n=56$ for frames $40955$, $48503$ and $14203$, and in $10$ of $10$ at $n=110$ for frame $5495$.}
 
-The classifier rule ANCHORED for this theorem tests exactly (G1) and (G2). With four non-central points (the smallest case: $y$, $h$, $t$ and one point of $\Gamma$), $31$ classes satisfy it; five of them were already present by the seed theorems, and $26$ were not settled by the older rules. Among them are frame $5495$, which lacks seven arrows ($y_1\to y_4$, $y_2\to y_4$, $y_3\to y_2$, $y_3\to y_4$, $y_4\to y_2$, $y_4\to y_3$ and the loop at $y_4$), and frames in which two points have no arrows between them in either direction, such as frame $38907$ (absent arrows $y_1\to y_3$, $y_3\to y_4$, $y_4\to y_2$, $y_4\to y_3$). In \Sref{27} such a pair made a frame critical. Here one of the two, $y_3$, is the anchor, a single point, and nothing is critical. No frame classified absent satisfies the hypotheses. At six points the rule is the first to apply for $195$ classes and the only rule of its side for none.
+The classifier rule ANCHORED for this theorem tests exactly (G1) and (G2). With four non-central points (the smallest case: $y$, $h$, $t$ and one point of $\Gamma$), $31$ classes satisfy it; five of them were already present by the seed theorems, and $26$ were not settled by the older rules. Among them are frame $5495$, which lacks seven arrows ($y_1\to y_4$, $y_2\to y_4$, $y_3\to y_2$, $y_3\to y_4$, $y_4\to y_2$, $y_4\to y_3$ and the loop at $y_4$), and frames in which two points have no arrows between them in either direction, such as frame $38907$ (absent arrows $y_1\not\to y_3$, $y_3\not\to y_4$, $y_4\not\to y_2$, $y_4\not\to y_3$). In \Sref{27} such a pair made a frame critical. Here one of the two, $y_3$, is the anchor, a single point, and nothing is critical. No frame classified absent satisfies the hypotheses. At six points the rule is the first to apply for $195$ classes and the only rule of its side for none.
 
 % Chapter 7, part C: Covering sets and out-forests. Drafted from statements 84, 60, 61, 85, 86 and 190; not reviewed by a person.
 
@@ -561,7 +561,7 @@ Let $0<p<1$ be fixed and $K>e^{17/q}$. Let $D$, $M$ and $X$ be as in \cref{lem:t
 This is \cref{lem:thin-covering} with $c_1=16$, and the proof is the same.
 \evidence{One AI referee check (S60), for every $p$ and large $n$.}
 
-Frame $40703$ has four non-central points, each with a loop; the absent arrows among them are $y_3\to y_1$, $y_4\to y_2$ and $y_4\to y_3$. So $N_{y_1}=\{y_3\}$, $N_{y_2}=N_{y_3}=\{y_4\}$ and $N_{y_4}=\emptyset$. Writing $T,R,P_2,P_1$ for the clusters of $y_4,y_3,y_2,y_1$, a partition needs
+Frame $40703$ has four non-central points, each with a loop; the absent arrows among them are $y_3\not\to y_1$, $y_4\not\to y_2$ and $y_4\not\to y_3$. So $N_{y_1}=\{y_3\}$, $N_{y_2}=N_{y_3}=\{y_4\}$ and $N_{y_4}=\emptyset$. Writing $T,R,P_2,P_1$ for the clusters of $y_4,y_3,y_2,y_1$, a partition needs
 \[
 Z(T)=\emptyset,\qquad Z(R)=Z(P_2)=T,\qquad Z(P_1)=R.
 \]
@@ -591,7 +591,7 @@ A frame $\F\in\C$ is an \emph{out-forest} if
 \end{enumerate}
 \end{definition}
 
-So the absent arrows of an out-forest are the arrows from a parent to its children, and they form a forest directed away from the roots. By \cref{lem:set-equations}, in a partition the cluster of a root receives an arrow from every point, and the cluster of a child receives an arrow from every point outside the cluster of its parent and from no point inside it. Frame $319$ (one root $y_3$ with the two children $y_1,y_2$) and frame $40703$ above are out-forests. A \emph{path frame} with $k\ge2$ non-central points is the out-forest whose absent arrows among the non-central points are exactly $y_1\to y_2$, $y_2\to y_3$, \dots, $y_{k-1}\to y_k$.
+So the absent arrows of an out-forest are the arrows from a parent to its children, and they form a forest directed away from the roots. By \cref{lem:set-equations}, in a partition the cluster of a root receives an arrow from every point, and the cluster of a child receives an arrow from every point outside the cluster of its parent and from no point inside it. Frame $319$ (one root $y_3$ with the two children $y_1,y_2$) and frame $40703$ above are out-forests. A \emph{path frame} with $k\ge2$ non-central points is the out-forest whose absent arrows among the non-central points are exactly $y_1\not\to y_2$, $y_2\not\to y_3$, \dots, $y_{k-1}\not\to y_k$.
 
 For a non-central point $y$ of $\F$, a \emph{host} for $y$ is as in \cref{def:host}, and $\F\setminus y$ is the frame obtained by deleting $y$.
 
@@ -618,7 +618,7 @@ Part (a) for the path frames is the presence result on which \Sref{171} rests (\
 \[
 \varepsilon=\frac{\min(p,q)^2}{4(m+1)}.
 \]
-In case (b) the following notions refer to $\F\setminus y$. Call a non-central point other than $y$ a \emph{leaf} if it has a parent and no children, \emph{inner} if it has a parent and children, a \emph{source} if it has children and no parent, and \emph{free} if it has neither. For every inner point or source $u$ define constants $c_u$ and $K_u$, starting from the points all of whose children are leaves and going towards the roots:
+In case (b) the following notions refer to $\F\setminus y$. Call a non-central point other than $y$ a \emph{leaf} if it has a parent and no children, \emph{inner} if it has a parent and children, a \emph{source} if it has children and no parent, and \emph{free} if it has neither. (So a free point has all arrows to and from the other non-central points; this is the sense of \emph{free} in this proof and in \Sref{192}. \Cref{def:in-star} and the proof of \Sref{190} define free points of their frames in their own terms, with the same effect.) For every inner point or source $u$ define constants $c_u$ and $K_u$, starting from the points all of whose children are leaves and going towards the roots:
 \[
 c_u=\frac4\varepsilon\max\Big(1,\ \max_{t\text{ an inner child of }u}K_t\Big),\qquad K_u=e^{(c_u+2)/q}.
 \]
@@ -688,7 +688,7 @@ There are finitely many exceptional events, and the probability of each tends to
 \subsection{Seeds with loops next to an anchor}
 
 \begin{definition}\label{def:in-star}
-A frame $\F\in\C$ is an \emph{in-star frame} if every non-central point has a loop, every non-central point misses at most one other non-central point, and a point that is missed by some point misses nobody. A non-central point that is missed is a \emph{seed point}, a point that misses a seed point $w$ is a \emph{class point} of $w$, and the other non-central points are \emph{free}.
+A frame $\F\in\C$ is an \emph{in-star frame} if every non-central point has a loop, every non-central point misses at most one other non-central point, and a point that is missed by some point misses nobody. A non-central point that is missed is a \emph{seed point}, a point that misses a seed point $w$ is a \emph{class point} of $w$, and the other non-central points are \emph{free} (in the sense of this definition: they have all arrows to and from the other non-central points, like the free points in the proof of \cref{thm:out-forests}).
 \end{definition}
 
 By \cref{lem:set-equations}, in a partition the cluster $S_w$ of a seed point $w$ satisfies $Z(S_w)=\bigcup_uP_u$ over the class points $u$ of $w$, and every other cluster receives an arrow from every point. Without an anchor such a frame is present by \Sref{42}: the seed points are the roots and the class points are leaves (in the orientation of \cref{sec:seeds}). The construction there takes $S_w$ as a typical set and distributes the points that send no arrow into it among the class points. Next to an anchor that does not work: each class point may take only points on its own side of the anchor, and a typical set $S_w$ is missed by points on all sides.
@@ -736,7 +736,7 @@ It remains to note that the requirements include all the arrows that must be pre
 \begin{remark}\label{rem:anchored-in-stars}
 \emph{Without an anchor} the same construction works (take every pool to be the set of all points), but that case is contained in \Sref{42}. \emph{One class point per seed point:} then $\F\setminus y$ is also an out-forest in which every tree has one edge, and the statement is part of \cref{thm:out-forests} (and of \Sref{58} when there is a single seed point). What is new is several class points for one seed point.
 
-\emph{Seed points without loops are excluded}, and not for convenience. An independent set cannot be chosen thin by \cref{lem:thin-covering} (a given subset of $\rho$ points is independent with probability $q^{\rho^2}$), so its class is typical and lies on all sides of the anchor. A count shows that for frame $30655$ (absent arrows $y_2\to y_3$, $y_3\to y_4$ and the loop at $y_4$; an in-seed frame of \Sref{39} whose seed $y_4$ has no loop) with an anchor on top, the expected number of configurations with a single-point anchor has exponent at most $0$.
+\emph{Seed points without loops are excluded}, and not for convenience. An independent set cannot be chosen thin by \cref{lem:thin-covering} (a given subset of $\rho$ points is independent with probability $q^{\rho^2}$), so its class is typical and lies on all sides of the anchor. A count shows that for frame $30655$ (absent arrows $y_2\not\to y_3$, $y_3\not\to y_4$ and the loop at $y_4$; an in-seed frame of \Sref{39} whose seed point $y_4$ has no loop) with an anchor on top, the expected number of configurations with a single-point anchor has exponent at most $0$.
 
 \emph{In the classifier} the rule \texttt{anchoredInStar} (ANCHORED) is the first rule for $61$ classes with five non-central points and the only presence rule for none. No frame with at most five non-central points that is classified absent or oscillating satisfies the hypotheses.
 \end{remark}
@@ -766,12 +766,12 @@ Then, for every fixed $0<p<1$, the probability that a random frame has an $\F$-p
 
 In (b) nothing is assumed about the loop at $y$ or about the arrows between $y$ and the points other than $h_y$; the hosts, guests and parents are those of $\F\setminus y$, in which $h_y$ is an ordinary point with all arrows.
 
-\statementfigure{190}{Left: an out-forest with a host, with four non-central points $p,u,g,h$ (that is, $y_1,\dots,y_4$), all with loops; the absent arrows are $p\to u$, $p\to g$ and $h\to g$, so $p$ is the parent of $u$ and $g$, and $h$ is a host with guest $g$. Right: the cluster of the guest $g$ is built like that of an inner point in \cref{thm:out-forests}, except that the points of the block reserved for $h$ are not asked to send an arrow into it; those that send none form the cluster of $h$.}{fig:190}
+\statementfigure{190}{Left: an out-forest with a host, with four non-central points $p,u,g,h$ (that is, $y_1,\dots,y_4$), all with loops; the absent arrows are $p\not\to u$, $p\not\to g$ and $h\not\to g$, so $p$ is the parent of $u$ and $g$, and $h$ is a host with guest $g$. Right: the cluster of the guest $g$ is built like that of an inner point in \cref{thm:out-forests}, except that the points of the block reserved for $h$ are not asked to send an arrow into it; those that send none form the cluster of $h$.}{fig:190}
 
 \emph{The idea} (\cref{fig:190}). A guest is allowed more than a child in \cref{thm:out-forests}: the points that send no arrow into its cluster, other than those of its parent's cluster, become the cluster of its host. A host has all other arrows, so its cluster only has to receive an arrow from every point, which a set of $2L$ points with unexamined incoming arrows does. So the cluster of a guest is built like that of an inner point of \cref{thm:out-forests}, but the points of one block, reserved for the host, are not asked to send an arrow into it; those that send none are the host's cluster.
 
 \begin{proof}
-\emph{Constants.} Let $m$ be the number of non-central points of $\F$ and $\varepsilon=\min(p,q)^2/(4(m+1))$. In case (b) all notions below refer to $\F\setminus y$. Call an ordinary point \emph{thin} if it has a child or a host, a \emph{full leaf} if it has a parent, no child and no host, and \emph{free} if it has no parent, no child and no host. (In case (b), $h_y$ is free.) For every thin point $u$ define constants, starting from the thin points without thin children and going towards the roots:
+\emph{Constants.} Let $m$ be the number of non-central points of $\F$ and $\varepsilon=\min(p,q)^2/(4(m+1))$. In case (b) all notions below refer to $\F\setminus y$. Call an ordinary point \emph{thin} if it has a child or a host, a \emph{full leaf} if it has a parent, no child and no host, and \emph{free} (in this proof) if it has no parent, no child and no host; as in \cref{thm:out-forests}, a free point has all arrows to and from the other non-central points. (In case (b), $h_y$ is free.) For every thin point $u$ define constants, starting from the thin points without thin children and going towards the roots:
 \[
 c_u=\frac4\varepsilon\max\Big(1,\ \max_{t\text{ a thin child of }u}K_t\Big),\qquad K_u=e^{(c_u+2)/q}.
 \]
@@ -914,9 +914,9 @@ Either part may play either role: one part needs (X), the other (Y). Parts that 
 \]
 uniformly in $|R|\le s_n$. At $p=\frac12$ this applies to the following frames.
 \begin{itemize}
-\item Frame $215$ (absent arrows $y_2\to y_1$, $y_2\to y_3$ and the loop at $y_3$; \Sref{45}). In the notation of \cref{sec:frame-215}, the configurations are the triples $(S,C,P)$ with the requirements \ref{g1}--\ref{g5} and ``$S$ independent''. \ref{g1} and the independence concern arrows inside $S\cup C\cup P$. Each of \ref{g2}, \ref{g3} and \ref{g5} splits into requirements for the points of $S\cup C\cup P$ (arrows inside) and for the points outside, which must send arrows into $S$, $C$ and $P$; and \ref{g4} asks $C$ to send arrows to the points outside. All the requirements across the configuration ask for arrows to be present. \ref{cond:X2} is the last paragraph of the proof of \Sref{45}.
-\item Frames $30191$ (absent $y_2\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$; \Sref{77}, with the auxiliary set $Q$ and with ``$S$ independent'' added to $G_\omega$) and $30639$ (absent $y_2\to y_1$, $y_2\to y_3$, $y_3\to y_4$ and the loop at $y_4$; \Sref{62}). All requirements that involve arrows with one end in the configuration ask for arrows to be present, and the paragraph of each proof in which a good configuration gives a partition is \ref{cond:X2}.
-\item Frames $46973$ (absent $y_1\to y_2$, $y_2\to y_4$, $y_3\to y_4$, $y_4\to y_3$) and $40699$ (absent $y_1\to y_3$, $y_3\to y_1$, $y_4\to y_2$, $y_4\to y_3$), by \Sref{79}. There the forbidden arrows (f) lie inside the configuration; (d1) to (d4), for the points outside it, ask for arrows into the four sets, and (d5) for arrows from $T$ to the points outside, all present. The probability of a configuration depends only on the sizes; $\E[W^2]\le(1+o(1))(\E W)^2+O(\E W)$ with $\E W\to\infty$; and \ref{cond:X2} is the paragraph of that proof in which a good configuration gives a partition.
+\item Frame $215$ (absent arrows $y_2\not\to y_1$, $y_2\not\to y_3$ and the loop at $y_3$; \Sref{45}). In the notation of \cref{sec:frame-215}, the configurations are the triples $(S,C,P)$ with the requirements \ref{g1}--\ref{g5} and ``$S$ independent''. \ref{g1} and the independence concern arrows inside $S\cup C\cup P$. Each of \ref{g2}, \ref{g3} and \ref{g5} splits into requirements for the points of $S\cup C\cup P$ (arrows inside) and for the points outside, which must send arrows into $S$, $C$ and $P$; and \ref{g4} asks $C$ to send arrows to the points outside. All the requirements across the configuration ask for arrows to be present. \ref{cond:X2} is the last paragraph of the proof of \Sref{45}.
+\item Frames $30191$ (absent $y_2\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$ and the loop at $y_4$; \Sref{77}, with the auxiliary set $Q$ and with ``$S$ independent'' added to $G_\omega$) and $30639$ (absent $y_2\not\to y_1$, $y_2\not\to y_3$, $y_3\not\to y_4$ and the loop at $y_4$; \Sref{62}). All requirements that involve arrows with one end in the configuration ask for arrows to be present, and the paragraph of each proof in which a good configuration gives a partition is \ref{cond:X2}.
+\item Frames $46973$ (absent $y_1\not\to y_2$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_4\not\to y_3$) and $40699$ (absent $y_1\not\to y_3$, $y_3\not\to y_1$, $y_4\not\to y_2$, $y_4\not\to y_3$), by \Sref{79}. There the forbidden arrows (f) lie inside the configuration; (d1) to (d4), for the points outside it, ask for arrows into the four sets, and (d5) for arrows from $T$ to the points outside, all present. The probability of a configuration depends only on the sizes; $\E[W^2]\le(1+o(1))(\E W)^2+O(\E W)$ with $\E W\to\infty$; and \ref{cond:X2} is the paragraph of that proof in which a good configuration gives a partition.
 \end{itemize}
 
 \emph{(b) Seeds that extend.} \Cref{lem:three-joins-parts} below checks (X) and (Y) directly for frames $5$, $11$ and $221$, whose presence proofs are of the kind ``a typical seed extends to a partition''.
@@ -929,7 +929,7 @@ The frame $C_1$ with one non-central point, which has a loop, satisfies both (X)
 
 \subsection{Three joins}
 
-Two frames with two non-central points serve as parts. \emph{Frame $5$} has the arrows $y_1\to y_1$ and $y_2\to y_1$; the arrow $y_1\to y_2$ and the loop at $y_2$ are absent. So $N_{y_1}=\emptyset$ and $N_{y_2}=\{y_1,y_2\}$, and by \cref{lem:set-equations} its non-central clusters are an independent set $S=P_{y_2}$ and $C=Z(S)\setminus S=P_{y_1}$, such that every point sends an arrow into $C$. \emph{Frame $11$} has the arrows $y_1\to y_1$, $y_1\to y_2$ and $y_2\to y_2$; the arrow $y_2\to y_1$ is absent. So $N_{y_1}=\{y_2\}$ and $N_{y_2}=\emptyset$, and its non-central clusters are a set $S=P_{y_1}$ whose points all send an arrow into $S$, and $C=Z(S)=P_{y_2}$, such that every point sends an arrow into $C$. Frame $221$, with the absent arrows $y_1\to y_2$, $y_2\to y_3$ and the loop at $y_3$, is described in \Sref{31}: $N_{y_3}=\{y_2,y_3\}$, $N_{y_2}=\{y_1\}$, $N_{y_1}=\emptyset$.
+Two frames with two non-central points serve as parts. \emph{Frame $5$} has the arrows $y_1\to y_1$ and $y_2\to y_1$; the arrow $y_1\to y_2$ and the loop at $y_2$ are absent. So $N_{y_1}=\emptyset$ and $N_{y_2}=\{y_1,y_2\}$, and by \cref{lem:set-equations} its non-central clusters are an independent set $S=P_{y_2}$ and $C=Z(S)\setminus S=P_{y_1}$, such that every point sends an arrow into $C$. \emph{Frame $11$} has the arrows $y_1\to y_1$, $y_1\to y_2$ and $y_2\to y_2$; the arrow $y_2\to y_1$ is absent. So $N_{y_1}=\{y_2\}$ and $N_{y_2}=\emptyset$, and its non-central clusters are a set $S=P_{y_1}$ whose points all send an arrow into $S$, and $C=Z(S)=P_{y_2}$, such that every point sends an arrow into $C$. Frame $221$, with the absent arrows $y_1\not\to y_2$, $y_2\not\to y_3$ and the loop at $y_3$, is described in \Sref{31}: $N_{y_3}=\{y_2,y_3\}$, $N_{y_2}=\{y_1\}$, $N_{y_1}=\emptyset$.
 
 \paragraph{Sizes for frames 5 and 11.} Let $k$ be the smallest integer with $U_k=nq^k\le2L/q$. Then $2L<U_k\le2L/q$, and $\frac12L\le k\le L$ for large $n$.
 
@@ -960,7 +960,7 @@ uniformly in $|R|\le s_n$.
 \emph{(Y) for frame $221$.} Let $q>1/e$, and take $k$, $\theta_1$, $\theta_2$ and $a$ as in \Sref{32} and \Sref{34}. For a fixed $k$-set $S\subseteq V\setminus R$, conditionally on $S$ being independent, run the five steps of the proof of \Sref{34}, with two more exceptional events: that a point of $R$ lies in $C=Z(S)\setminus S$, of probability at most $s_nq^k\le s_n\theta_1L/n$; and that a point of $R$ lies in $Q=Z(C)$, of probability at most $s_nq^{|C|}\le s_nn^{-a}$, by \eqref{eq:221-C}. Outside the exceptional events, $S$, $C$ and $Q$ lie in $V\setminus R$, have total size at most $k+\theta_2L+2n^{1-a}\le pn/8$, and satisfy $Z(S)=S\cup C$, $Z(C)=Q$ and $Z(Q)=\emptyset$. These are the conditions of $H_R$ for frame $221$. The failure probability is at most $\varepsilon_n+s_n\theta_1L/n+s_nn^{-a}$, uniformly in $R$, where $\varepsilon_n$ is now the bound of \Sref{34}. Count the independent $k$-sets in $V\setminus R$ with \Sref{33} on $n-|R|$ points, uniformly in $R$, as for frame $5$.
 \end{proof}
 
-The second half of \Sref{101} applies the join lemma. Recall that frame $215$ has the absent arrows $y_2\to y_1$, $y_2\to y_3$ and the loop at $y_3$.
+The second half of \Sref{101} applies the join lemma. Recall that frame $215$ has the absent arrows $y_2\not\to y_1$, $y_2\not\to y_3$ and the loop at $y_3$.
 
 \begin{theorem}\label{thm:three-joins}
 Let $p=\frac12$. The six-point classes $16121789$, $16121823$ and $16244669$ (five non-central points each) are present. For $16244669$ the proof works for every $p<1-1/e$.
@@ -1046,18 +1046,18 @@ Part (a) is the argument of part (a) of ``When the hypotheses hold'', checked fo
 
 (c) \emph{The seven-point classes.} When \Sref{192} was proved, $52$ open seven-point classes (six non-central points) were joins of two present frames, and $15$ of them satisfy \Sref{192}(c): $4$ with five and $11$ with six missing arrows. Their codes are $17171455995$, $17171463871$, $17171463933$, $17171472123$, $33688637439$, $33688641275$, $33688641471$, $33814470395$, $33818656509$, $33818660863$, $33818664699$, $33818664895$, $33821261819$, $33821785595$ and $50994339579$.
 \begin{itemize}
-\item $4$ are an out-forest with two children or a path joined with frame $215$ or frame $221$. The out-forests are frame $319$ (absent $y_3\to y_1$, $y_3\to y_2$) and frame $375$ (absent $y_2\to y_1$, $y_3\to y_2$).
-\item $9$ are joins of two frames with three non-central points each that satisfy \Sref{185} or \Sref{191}: frames $123$ (absent $y_1\to y_3$, $y_3\to y_2$, loop at $y_3$), $215$, $219$ (absent $y_1\to y_3$, $y_2\to y_3$, loop at $y_3$), $221$ and $347$ (absent $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$), in the pairs $123$ with $123$, $215$, $221$, $347$; $347$ with $215$, $219$, $221$, $347$; and $221$ with $221$.
-\item $2$ have a part with four non-central points and a pair root (\Sref{191}), frame $38907$ (absent $y_1\to y_3$, $y_3\to y_4$, $y_4\to y_2$, $y_4\to y_3$) or frame $46971$ (absent $y_1\to y_3$, $y_2\to y_4$, $y_3\to y_4$, $y_4\to y_3$), joined with frame $5$.
+\item $4$ are an out-forest with two children or a path joined with frame $215$ or frame $221$. The out-forests are frame $319$ (absent $y_3\not\to y_1$, $y_3\not\to y_2$) and frame $375$ (absent $y_2\not\to y_1$, $y_3\not\to y_2$).
+\item $9$ are joins of two frames with three non-central points each that satisfy \Sref{185} or \Sref{191}: frames $123$ (absent $y_1\not\to y_3$, $y_3\not\to y_2$, loop at $y_3$), $215$, $219$ (absent $y_1\not\to y_3$, $y_2\not\to y_3$, loop at $y_3$), $221$ and $347$ (absent $y_1\not\to y_3$, $y_2\not\to y_3$, $y_3\not\to y_2$), in the pairs $123$ with $123$, $215$, $221$, $347$; $347$ with $215$, $219$, $221$, $347$; and $221$ with $221$.
+\item $2$ have a part with four non-central points and a pair root (\Sref{191}), frame $38907$ (absent $y_1\not\to y_3$, $y_3\not\to y_4$, $y_4\not\to y_2$, $y_4\not\to y_3$) or frame $46971$ (absent $y_1\not\to y_3$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_4\not\to y_3$), joined with frame $5$.
 \end{itemize}
-The first of them, $33688637439$, has the absent arrows $y_3\to y_1$, $y_3\to y_2$, $y_5\to y_4$, $y_5\to y_6$ and the loop at $y_6$: it is frame $319$ on $y_1,y_2,y_3$ joined with frame $215$ on $y_4,y_5,y_6$.
+The first of them, $33688637439$, has the absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_5\not\to y_4$, $y_5\not\to y_6$ and the loop at $y_6$: it is frame $319$ on $y_1,y_2,y_3$ joined with frame $215$ on $y_4,y_5,y_6$.
 
 (d) \emph{The classifier rule.} The rule for \Sref{192} has status JOIN and is placed after the rule of \Sref{191}, so that it changes only frames that would otherwise be open. It asks for exactly two components of the absent graph with at least two points each, which is narrower than \Sref{192}(c); nothing is lost at seven points, where all $52$ open joins have this form. It also accepts the fixed lists of the older join rule, which by (a) are contained in \Sref{192}(a) and (b), and it does not test that every point is small, which holds for connected parts. It settles no class with at most six points. No class with three, four or five non-central points that the classifier settles as absent or oscillating satisfies \Sref{192}(c): it holds for $0$, $2$ and $12$ classes of these sizes, all present already. At seven points the check was run on all $3{,}818$ classes that were unsettled before this rule; the $15$ it finds were all open, so none of the oscillating or almost absent seven-point classes satisfies \Sref{192}(c).
 \end{remark}
 
 \subsection{What the join lemma does not cover}
 
-The other $37$ open seven-point joins of two present frames, at the time of \Sref{192}, have a part whose only known presence proofs use a single-point anchor ($34$ classes), or the chains of \Sref{59} ($3$ classes: frame $15831$ joined with frame $5$ and with frame $11$, and frame $30139$ joined with frame $5$; frame $15831$ has the absent arrows $y_1\to y_4$, $y_3\to y_2$, $y_4\to y_3$ and the loops at $y_2$ and $y_4$, frame $30139$ the absent arrows $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$). For the anchor, (Y) fails as explained in part (c) of ``When the hypotheses hold''.
+The other $37$ open seven-point joins of two present frames, at the time of \Sref{192}, have a part whose only known presence proofs use a single-point anchor ($34$ classes), or the chains of \Sref{59} ($3$ classes: frame $15831$ joined with frame $5$ and with frame $11$, and frame $30139$ joined with frame $5$; frame $15831$ has the absent arrows $y_1\not\to y_4$, $y_3\not\to y_2$, $y_4\not\to y_3$ and the loops at $y_2$ and $y_4$, frame $30139$ the absent arrows $y_1\not\to y_3$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_3\not\to y_4$ and the loop at $y_4$). For the anchor, (Y) fails as explained in part (c) of ``When the hypotheses hold''.
 
 Frame $15831$ has a second moment (\Sref{125}), but not of the form of part (a) of ``When the hypotheses hold''. Its configurations are triples $(S,C,T)$ with $|T|=\lceil2\log_2L\rceil$, and the cluster of the fourth point is the set of all outside points that send no arrow into $T$, about $n/L^2$ points. So the partition is not made of small sets together with the central cluster, as \ref{cond:X2} asks, and the clusters of the other part would have to avoid a set that is defined by absent arrows across the configuration. The events $G_\omega$ there do have the form \ref{cond:X1}, and $\E[W^2]\le(1+o(1))(\E W)^2$ is proved there. What would be needed is a version of \cref{lem:join} in which the configuration contains a thin set $T$ whose non-senders form a cluster. The other part must then have partitions that avoid a given small set and consist of $o(2^{|T|})$ points, each of which sends an arrow into $T$; this is an increasing condition on the arrows across the configuration, so Harris's inequality still applies, and frames $5$ and $11$ have such partitions, with $O(L)$ points against $2^{|T|}\ge L^2$. The large cluster would also need a uniform property as in \Sref{187}. This is not written out; it would settle the two joins with frame $15831$.
 
@@ -1121,7 +1121,7 @@ $46973$, $40699$ & \Sref{79} & $p=\frac12$ & $O(L)$\\
 \end{center}
 \end{corollary}
 
-The frames and their absent arrows are given where they are proved present; the frame $40703$ has the absent arrows $y_3\to y_1$, $y_4\to y_2$ and $y_4\to y_3$.
+The frames and their absent arrows are given where they are proved present; the frame $40703$ has the absent arrows $y_3\not\to y_1$, $y_4\not\to y_2$ and $y_4\not\to y_3$.
 
 \begin{proof}
 Each of the proofs listed shows that with probability tending to $1$ there is an $\F$-partition of a particular kind, in which the non-central clusters have the sizes in the last column and the central cluster consists of all other points. Those sizes are $o(n)$. (Where a proof states only lower bounds for a cluster that is a set of the form $Z(X)$, as in \Sref{59}, the upper bounds of the table follow from Chernoff's bound in one line.) So for large $n$ the condition of \cref{lem:adding-complete-points} holds, and the lemma gives an $\F^{+r}$-partition on the event $D_r$.
@@ -1146,7 +1146,7 @@ Each of the proofs listed shows that with probability tending to $1$ there is an
 Let $p=\frac12$. Let $\F$ have the non-central points $y,h,s,c$ and $b_1,\dots,b_r$, $r\ge0$, such that
 \begin{itemize}
 \item $h$ is a host for $y$ (\cref{def:host});
-\item among the points other than $y$, the only absent arrows are $c\to s$ and the loop at $s$.
+\item among the points other than $y$, the only absent arrows are $c\not\to s$ and the loop at $s$.
 \end{itemize}
 The loop at $y$ and the arrows between $y$ and the points $s$, $c$, $b_i$ are restricted only as follows.
 \begin{enumerate}[label=(\alph*)]
@@ -1288,7 +1288,7 @@ The last tool concerns the joins of \Sref{100}. Recall its notation: $V$ is the 
 
 For a sequence $\beta_n\le pn/8$ let $H^{\beta}_U$ be the event $H_U$ with ``of total size at most $pn/8$'' replaced by ``of total size at most $\beta_n$'', and let (Y$_\beta$) be the condition $\max_{|U|\le s_n}\Pr(\neg H^{\beta}_U)\to0$.
 
-Two frames with two non-central points occur as parts: frame $5$, with the absent arrows $y_1\to y_2$ and the loop at $y_2$, and frame $11$, with the single absent arrow $y_2\to y_1$.
+Two frames with two non-central points occur as parts: frame $5$, with the absent arrows $y_1\not\to y_2$ and the loop at $y_2$, and frame $11$, with the single absent arrow $y_2\not\to y_1$.
 
 \begin{lemma}\stno{164}\label{lem:join-small-clusters}
 \begin{enumerate}[label=(\alph*)]

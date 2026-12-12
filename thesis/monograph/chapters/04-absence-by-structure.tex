@@ -36,7 +36,7 @@ the products running over ordered pairs $(c,t)$ of points of $\F$, equal or not.
 
 Recall from \cref{sec:frames} that a \emph{kernel} of a frame is a non-empty set $C$ with no arrows inside it, loops included, such that every point outside $C$ sees $C$. By \eqref{eq:kernel-K2} a frame with a central point maps onto $K_2$ if and only if it has a kernel. The kernel theorem below is due to Le Bars \cite{LB02}, as Goranko \cite{Gor20} reports; the proof here was found independently and gives an explicit rate for every $p$. The loops make the difference: in random digraphs without loops, kernels almost surely exist (Fernandez de la Vega \cite{FdlV90}). There an independent set of $k$ points needs $k(k-1)$ absent arrows; here it needs $k^2$, and the extra factor $q^k$ is of order $(\log n)/n$ at the relevant $k$.
 
-We write $\pi(k;u)=u^ke^{-u}/k!$ for the Poisson probabilities, $u_k=nq^k$, and $\varphi(r)=r-1-\ln r$. The function $\varphi$ is non-negative, decreasing on $(0,1]$, increasing on $[1,\infty)$, and zero only at $r=1$. For $k\ge1$ and $r>0$, Stirling's bound $k!\ge\sqrt{2\pi k}\,(k/e)^k$ gives
+We write $\pi(k;u)=u^ke^{-u}/k!$ for the Poisson probabilities, $U_k=nq^k$, and $\varphi(r)=r-1-\ln r$. The function $\varphi$ is non-negative, decreasing on $(0,1]$, increasing on $[1,\infty)$, and zero only at $r=1$. For $k\ge1$ and $r>0$, Stirling's bound $k!\ge\sqrt{2\pi k}\,(k/e)^k$ gives
 \begin{equation}\label{eq:poisson-stirling}
 \pi(k;rk)=\frac{k^ke^{-k}}{k!}\,e^{-k\varphi(r)}\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le1 .
 \end{equation}
@@ -44,12 +44,12 @@ We write $\pi(k;u)=u^ke^{-u}/k!$ for the Poisson probabilities, $u_k=nq^k$, and 
 \begin{lemma}\stno{2}\label{lem:poisson-sum}
 Let $\delta=\min(\varphi(q),\varphi(1/q))>0$. Then
 \[
-\sum_{k>L/2}\pi(k;u_k)\le\frac{2}{\sqrt{\pi L}}+\frac{e^{-\delta L/2}}{1-e^{-\delta}} .
+\sum_{k>L/2}\pi(k;U_k)\le\frac{2}{\sqrt{\pi L}}+\frac{e^{-\delta L/2}}{1-e^{-\delta}} .
 \]
 \end{lemma}
 
 \begin{proof}
-Put $r_k=u_k/k=nq^k/k$. Since $r_{k+1}/r_k=qk/(k+1)<q$, the sequence shrinks by more than a factor $q$ at each step, so at most two values of $k$ have $r_k$ in the interval $(q,1/q)$. For every other $k$, $\varphi(r_k)\ge\delta$. For the at most two exceptional $k>L/2$, \eqref{eq:poisson-stirling} gives $\pi(k;u_k)\le1/\sqrt{2\pi k}\le1/\sqrt{\pi L}$. For all other $k>L/2$ it gives $\pi(k;u_k)\le e^{-\delta k}$, and $\sum_{k>L/2}e^{-\delta k}\le e^{-\delta L/2}/(1-e^{-\delta})$.
+Put $r_k=U_k/k=nq^k/k$. Since $r_{k+1}/r_k=qk/(k+1)<q$, the sequence shrinks by more than a factor $q$ at each step, so at most two values of $k$ have $r_k$ in the interval $(q,1/q)$. For every other $k$, $\varphi(r_k)\ge\delta$. For the at most two exceptional $k>L/2$, \eqref{eq:poisson-stirling} gives $\pi(k;U_k)\le1/\sqrt{2\pi k}\le1/\sqrt{\pi L}$. For all other $k>L/2$ it gives $\pi(k;U_k)\le e^{-\delta k}$, and $\sum_{k>L/2}e^{-\delta k}\le e^{-\delta L/2}/(1-e^{-\delta})$.
 \end{proof}
 \evidence{Two AI referee checks (S2). The bound was also checked numerically for $q=0.1,0.5,0.9$ and $n$ up to $10^{15}$.}
 
@@ -82,9 +82,9 @@ and split the sum into three ranges of $k$. Assume that $n$ is large enough that
 
 \emph{The middle range, $L/2<k\le2L$.} Here $q^k<n^{-1/2}$, so
 \[
-(n-k)q^k\ge nq^k-2Ln^{-1/2}\ge u_k-\tfrac12 .
+(n-k)q^k\ge nq^k-2Ln^{-1/2}\ge U_k-\tfrac12 .
 \]
-Since $n^kq^{k^2}=u_k^{\,k}$, \eqref{eq:kernel-basic} gives $T_k\le\frac{u_k^{\,k}}{k!}e^{-u_k+\frac12}=\sqrt e\,\pi(k;u_k)$, and \cref{lem:poisson-sum} gives
+Since $n^kq^{k^2}=U_k^{\,k}$, \eqref{eq:kernel-basic} gives $T_k\le\frac{U_k^{\,k}}{k!}e^{-U_k+\frac12}=\sqrt e\,\pi(k;U_k)$, and \cref{lem:poisson-sum} gives
 \begin{equation}\label{eq:kernel-middle}
 \sum_{L/2<k\le2L}T_k\le\sqrt e\Bigl(\frac2{\sqrt{\pi L}}+\frac{e^{-\delta L/2}}{1-e^{-\delta}}\Bigr).
 \end{equation}
@@ -144,8 +144,8 @@ In \eqref{eq:Phi} keep the factors $q^{k_1^2}q^{k_2^2}$ (no arrows inside the cl
 
 A frame of $\C$ with two non-central points is given by its pattern, the code of \cref{sec:frames} for $m=2$: bit $0$ is the loop at $y_1$, bit $1$ the arrow $y_1\to y_2$, bit $2$ the arrow $y_2\to y_1$, and bit $3$ the loop at $y_2$. The thesis names some of these frames $K_3$, $K_4$, and so on; the subscript is a name, neither a number of points nor the pattern. The frames $K_3$, $K_4$, $K_5$, $K_6$ and $K_9$ have the patterns $0$, $2$, $1$, $6$ and $9$. Of the sixteen patterns, eight have a kernel (\cref{sec:kernels}). Five more, patterns $5,10,11,13,15$, are present (\Sref{8}). The remaining three are patterns $1$ and $8$, which are mirror images, and pattern $9$:
 \begin{itemize}
-\item $K_5$ (pattern $1$): the only arrow among $y_1,y_2$ is the loop at $y_1$. The absent arrows are $y_1\to y_2$, $y_2\to y_1$ and the loop at $y_2$.
-\item $K_9$ (pattern $9$): both loops are present, and there are no arrows between $y_1$ and $y_2$. The absent arrows are $y_1\to y_2$ and $y_2\to y_1$.
+\item $K_5$ (pattern $1$): the only arrow among $y_1,y_2$ is the loop at $y_1$. The absent arrows are $y_1\not\to y_2$, $y_2\not\to y_1$ and the loop at $y_2$.
+\item $K_9$ (pattern $9$): both loops are present, and there are no arrows between $y_1$ and $y_2$. The absent arrows are $y_1\not\to y_2$ and $y_2\not\to y_1$.
 \end{itemize}
 Neither has a kernel: in $K_9$ every point has a loop, and in $K_5$ the only loopless point $y_2$ is not seen by $y_1$. So \cref{thm:kernel-absent} does not apply, and their absence needs a direct first moment. Neither maps onto $K_2$. The smaller images of $K_5$ and $K_9$ are the one-point reflexive frame and, for $K_9$ only, the complete two-point frame (the quotient with the block $\{y_1,y_2\}$); both are present (\cref{sec:cycle-frames}). So $K_5$ and $K_9$ are the two axiom frames with two non-central points (\cref{cor:axiom-frames}).
 
@@ -217,7 +217,7 @@ For $K_9$ both non-central clusters must be large, and the bound is a sum over p
 \begin{enumerate}[label=(\alph*)]
 \item (Diagonal.) With $\delta=\min(\varphi(q),\varphi(1/q))$,
 \[
-\sum_{k>L/2}\pi(k;u_k)^2\le\frac2{\pi L}+\frac{e^{-\delta L}}{1-e^{-2\delta}} .
+\sum_{k>L/2}\pi(k;U_k)^2\le\frac2{\pi L}+\frac{e^{-\delta L}}{1-e^{-2\delta}} .
 \]
 \item (Off the diagonal.) Let $\delta'=\min(\varphi(q^{1/4}),\varphi(q^{-1/4}))>0$ and suppose $L\ge4/\ln(1/q)$. Then for all $k_1\ne k_2$ with $k_1,k_2>L/2$,
 \[
@@ -227,7 +227,7 @@ For $K_9$ both non-central clusters must be large, and the bound is a sum over p
 \end{lemma}
 
 \begin{proof}
-(a) As in the proof of \cref{lem:poisson-sum}, at most two values of $k$ have $r_k=u_k/k$ in $(q,1/q)$, and for those $\pi(k;u_k)^2\le1/(2\pi k)\le1/(\pi L)$ by \eqref{eq:poisson-stirling}. For all others $\pi(k;u_k)^2\le e^{-2\delta k}$, and $\sum_{k>L/2}e^{-2\delta k}\le e^{-\delta L}/(1-e^{-2\delta})$.
+(a) As in the proof of \cref{lem:poisson-sum}, at most two values of $k$ have $r_k=U_k/k$ in $(q,1/q)$, and for those $\pi(k;U_k)^2\le1/(2\pi k)\le1/(\pi L)$ by \eqref{eq:poisson-stirling}. For all others $\pi(k;U_k)^2\le e^{-2\delta k}$, and $\sum_{k>L/2}e^{-2\delta k}\le e^{-\delta L}/(1-e^{-2\delta})$.
 
 (b) By symmetry let $k_1<k_2$, and put $d=k_2-k_1\ge1$. Write $u_{k_1}=r'k_2$ and $u_{k_2}=r''k_1$. Then
 \[
@@ -299,7 +299,7 @@ For $m\ge1$ let $C_m$ be the frame of $\C$ with non-central points $y_1,\dots,y_
 \[
 y_1\to y_2\to\dots\to y_m\to y_1 .
 \]
-For $m\ge2$ no $y_i$ has a loop; $C_1$ is the complete frame with two points; $C_2$ is $K_6$; and $C_3$ is frame $98$ (the absent arrows among $y_1,y_2,y_3$ are the three loops and $y_2\to y_1$, $y_3\to y_2$, $y_1\to y_3$). The cycle frames were the first infinite family of axiom frames found. Their absence is now a special case of the sparse-frame theorem, \Sref{17}, and the frames $Z_k$ of \Sref{168} give an axiom frame of every size with a shorter proof; the cycle frames remain of interest for their images and as an answer to Proposition~4.7 of \cite{Gor20}.
+For $m\ge2$ no $y_i$ has a loop; $C_1$ is the complete frame with two points; $C_2$ is $K_6$; and $C_3$ is frame $98$ (the absent arrows among $y_1,y_2,y_3$ are the three loops and $y_2\not\to y_1$, $y_3\not\to y_2$, $y_1\not\to y_3$). The cycle frames were the first infinite family of axiom frames found. Their absence is now a special case of the sparse-frame theorem, \Sref{17}, and the frames $Z_k$ of \Sref{168} give an axiom frame of every size with a shorter proof; the cycle frames remain of interest for their images and as an answer to Proposition~4.7 of \cite{Gor20}.
 
 The first four-point frame proved absent without a kernel was frame $20$.
 
@@ -479,7 +479,7 @@ and the two lemmas bound these terms. The last claim follows by \eqref{eq:chi-pa
 \Cref{fig:17} shows the two steps for frame $20$. The proof rests only on the definition of an $\F$-partition and the independence of the arrows; it uses no earlier statement and no estimate of the number of partitions.
 
 \begin{remark}\label{rem:sparse}
-\emph{Both hypotheses are needed for the proof.} (S1): with exactly $m$ absent arrows the proof and the rate fail. The frames $K_6$ and $K_9$ (two non-central points, two absent arrows, no host) are absent, but their expected numbers of partitions decay only like $1/\log n$ (\Sref{6}, \Sref{7}), and the sets of \cref{lem:not-all-large}, of about $L$ points with the required missing arrows, then exist with probability of order $1/\log n$. The kernel frame $K_2$ ($m=1$, one absent arrow) and frames $311$ and $371$ (\cref{thm:critical-cycles}) also have exactly $m$ absent arrows and no host. These are the \emph{critical} frames; they need a Poisson estimate as in \Sref{7}. (S2): a host really allows a small cluster. The present frames with codes $10$ and $11$ (two non-central points; $y_2\not\to y_1$, and in code $10$ also no loop at $y_1$) have $y_2$ as a host for $y_1$, and the construction of \Sref{8} makes $P_1$ a single point, with the host's cluster the set of points that send no arrow to it. With three non-central points, frame $91$ (absent: $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$ and the loop at $y_3$; $y_1$ is a host for $y_3$) is present, and frames $93$ and $107$ have a host and are absent only by \cref{thm:merged-hosts}.
+\emph{Both hypotheses are needed for the proof.} (S1): with exactly $m$ absent arrows the proof and the rate fail. The frames $K_6$ and $K_9$ (two non-central points, two absent arrows, no host) are absent, but their expected numbers of partitions decay only like $1/\log n$ (\Sref{6}, \Sref{7}), and the sets of \cref{lem:not-all-large}, of about $L$ points with the required missing arrows, then exist with probability of order $1/\log n$. The kernel frame $K_2$ ($m=1$, one absent arrow) and frames $311$ and $371$ (\cref{thm:critical-cycles}) also have exactly $m$ absent arrows and no host. These are the \emph{critical} frames; they need a Poisson estimate as in \Sref{7}. (S2): a host really allows a small cluster. The present frames with codes $10$ and $11$ (two non-central points; $y_2\not\to y_1$, and in code $10$ also no loop at $y_1$) have $y_2$ as a host for $y_1$, and the construction of \Sref{8} makes $P_1$ a single point, with the host's cluster the set of points that send no arrow to it. With three non-central points, frame $91$ (absent: $y_1\not\to y_3$, $y_2\not\to y_3$, $y_3\not\to y_2$ and the loop at $y_3$; $y_1$ is a host for $y_3$) is present, and frames $93$ and $107$ have a host and are absent only by \cref{thm:merged-hosts}.
 
 \emph{Probability, not expectation.} Frames $27$, $31$ and $283$ satisfy (S1) and (S2), so they are absent, yet their expected numbers of partitions grow. Frame $27$ has among $y_1,y_2,y_3$ only the arrows $y_1\to y_1$, $y_1\to y_2$, $y_2\to y_1$ and $y_2\to y_2$. At $p=\frac12$, $\log_{10}$ of its expected number is $1.2$, $1.6$ and $1.9$ at $n=40,80,160$, about $n/2$. The reason: take a single point $v$ without a loop as $P_3$, put the points with an arrow to $v$ into $A$, and split the points with no arrow to or from $v$ between $P_1$ and $P_2$ in any way. Counting these with their probabilities gives about $nq\,(p+2q^2)^n$, which is $n/2$ at $p=\frac12$; the factor $2$ is the free choice between $P_1$ and $P_2$. But such a partition exists only if no point has ``no arrow to $v$, but an arrow from $v$'', which has probability $(1-pq)^n$. Those are exactly the points of \cref{lem:no-small-clusters}, and frame $27$ has no host for them.
 
@@ -549,7 +549,7 @@ Some earlier results are special cases of \cref{thm:sparse}: $K_5$ (\Sref{5}), w
 
 The sparse-frame theorem leaves two kinds of four-point frames: frames with a host, where a cluster may be small, and frames with exactly $m$ absent arrows, where the clusters can all be of size about $L$. This section deals with one family of each. In both, a first moment over a configuration of sets of points has to be computed to the end, and the answer is a negative power of $\log n$, not of $n$.
 
-We use the Poisson notation of \Sref{2}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$ and $\varphi(r)=r-1-\ln r$. We use \eqref{eq:poisson-stirling} in the form: for $k\ge1$ and $r>0$,
+We use the Poisson notation of \Sref{2}: $\pi(k;u)=u^ke^{-u}/k!$, $U_k=nq^k$ and $\varphi(r)=r-1-\ln r$. We use \eqref{eq:poisson-stirling} in the form: for $k\ge1$ and $r>0$,
 \begin{equation}\label{eq:poisson-bound}
 \pi(k;rk)\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le e^{-k\varphi(r)}\le1 .
 \end{equation}
@@ -661,11 +661,11 @@ Assume $n$ is so large that $8L\le\sqrt n$ and $L/2\ge k_*$. Split the pairs $(k
 
 \emph{Range C: $w\le2L$ and $k\le L/2$.} Here $n-k-w\ge n/2$ and $q^k\ge n^{-1/2}$, so $(1-q^k)^{n-k-w}\le e^{-\sqrt n/2}$. By \eqref{eq:nested-basic} the other factors are at most $n^{L/4}\cdot n^{L/4}$. There are at most $L^2$ such pairs, so the sum is at most $L^2n^{L/2}e^{-\sqrt n/2}$.
 
-\emph{Range D: $L/2<k\le2L$ and $1\le w\le2L$.} This is the range that matters. Here $q^k<n^{-1/2}$ and $k+w\le4L$, so $(n-k-w)q^k\ge u_k-4Ln^{-1/2}\ge u_k-\frac12$. By \eqref{eq:nested-basic}, and since $n^kq^{k^2}=u_k^{\,k}$ and $n^wq^{wk}=u_k^{\,w}$,
+\emph{Range D: $L/2<k\le2L$ and $1\le w\le2L$.} This is the range that matters. Here $q^k<n^{-1/2}$ and $k+w\le4L$, so $(n-k-w)q^k\ge U_k-4Ln^{-1/2}\ge U_k-\frac12$. By \eqref{eq:nested-basic}, and since $n^kq^{k^2}=U_k^{\,k}$ and $n^wq^{wk}=U_k^{\,w}$,
 \[
-X(k,w)\le\frac{u_k^{\,k}}{k!}e^{-u_k+\frac12}\cdot\frac{u_k^{\,w}q^{w^2}}{w!}(1-q^w)^k\le\sqrt e\;\pi(k;u_k)\;a_w(k,u_k).
+X(k,w)\le\frac{U_k^{\,k}}{k!}e^{-U_k+\frac12}\cdot\frac{U_k^{\,w}q^{w^2}}{w!}(1-q^w)^k\le\sqrt e\;\pi(k;U_k)\;a_w(k,U_k).
 \]
-Summing over $w$ gives $\sum_wX(k,w)\le\sqrt e\,D(k,u_k)$. Now sum over $k$ with \cref{lem:inner-sum}. Put $\rho_k=u_k/k$. Since $\rho_{k+1}/\rho_k<q$, at most two values of $k$ have $\rho_k\in(q,1/q)$. For them, (b) and $k>L/2$ give $D\le(2C_1+1)/\sqrt{\pi L}$. For all other $k$, (a) and (c) give $D\le(C_1+1)e^{-\delta k/2}$. Hence the sum over range D is at most
+Summing over $w$ gives $\sum_wX(k,w)\le\sqrt e\,D(k,U_k)$. Now sum over $k$ with \cref{lem:inner-sum}. Put $\rho_k=U_k/k$. Since $\rho_{k+1}/\rho_k<q$, at most two values of $k$ have $\rho_k\in(q,1/q)$. For them, (b) and $k>L/2$ give $D\le(2C_1+1)/\sqrt{\pi L}$. For all other $k$, (a) and (c) give $D\le(C_1+1)e^{-\delta k/2}$. Hence the sum over range D is at most
 \[
 \sqrt e\left(\frac{2(2C_1+1)}{\sqrt{\pi L}}+\frac{(C_1+1)\,e^{-\delta L/4}}{1-e^{-\delta/2}}\right).
 \]
@@ -677,7 +677,7 @@ The bounds for ranges A, B and C tend to $0$ faster than any power of $1/n$, and
 \begin{remark}\label{rem:nested-kernels}
 The expected count of nested kernels is an upper bound for the expected number of partitions of frame $107$ (\cref{thm:merged-hosts}), and agrees with it numerically: given $U=P_2$ and $W=P_3$, the rest of a partition is forced, since $P_1$ is the set of points outside $W$ with no arrow into $W$ and $A$ is the rest. At $p=\frac12$, $\log_{10}\E N_n$ is $-1.02$, $-1.41$, $-1.64$, $-1.60$, $-1.87$, $-2.29$ at $n=10^2,10^4,\dots,10^{12}$. The values oscillate like the kernel count, so no bound better than $1/\sqrt{\log n}$ along all $n$ can be expected. The closed form is asymptotic: at $p=\frac12$ the constant $2\sqrt e(2C_1+1)/\sqrt\pi$ is about $27$, but the range-D bound before \cref{lem:inner-sum} is applied is below $1$ from $n=100$ on.
 
-Two Poisson estimates are needed because the configuration is a kernel problem twice. The outer factor $\pi(k;u_k)$ is the kernel term: $U$ has about $L$ points. Given $U$, every point of $W$ must send no arrow into $U$, which has probability $q^k$, so there are about $u_k\approx k$ candidates for $W$. Among them $W$ has to be an independent set into which every point of $U$ sends an arrow. That is a kernel problem again, among about $\log n$ points instead of $n$, and its count is the inner sum.
+Two Poisson estimates are needed because the configuration is a kernel problem twice. The outer factor $\pi(k;U_k)$ is the kernel term: $U$ has about $L$ points. Given $U$, every point of $W$ must send no arrow into $U$, which has probability $q^k$, so there are about $U_k\approx k$ candidates for $W$. Among them $W$ has to be an independent set into which every point of $U$ sends an arrow. That is a kernel problem again, among about $\log n$ points instead of $n$, and its count is the inner sum.
 \end{remark}
 
 \begin{proposition}\stno{22}\label{prop:pairs-of-sets}
@@ -721,9 +721,9 @@ Given an $\F$-partition of $\G$, \cref{lem:merging} shows that $(P_S,P_T)$ is a 
 
 \statementfigure{25}{Left: frame $93$, with the host $y_1$ for $y_2$. Right: the host is merged with $x$ into $P_R$; then $P_S=P_3$ and $P_T=P_2$ form a pair of type~1 of \cref{prop:pairs-of-sets}, and no domination from outside is required on $P_T$.}{fig:25}
 
-Frame $93$ has, among $y_1,y_2,y_3$, the absent arrows $y_1\to y_2$, $y_2\to y_3$, $y_3\to y_2$ and the loop at $y_3$; so $y_1$ is a host for $y_2$. Take $S=\{y_3\}$ and $T=\{y_2\}$, so $R=\{x,y_1\}$. Then $y_3$ has no loop, neither $y_2\to y_3$ nor $y_3\to y_2$ is present, and $x\to y_3$, $y_1\to y_3$. This is case (1), and the probability of a partition is $O((\log n)^3/n)$; numerically the expected number behaves like $(\log n)^2/n$.
+Frame $93$ has, among $y_1,y_2,y_3$, the absent arrows $y_1\not\to y_2$, $y_2\not\to y_3$, $y_3\not\to y_2$ and the loop at $y_3$; so $y_1$ is a host for $y_2$. Take $S=\{y_3\}$ and $T=\{y_2\}$, so $R=\{x,y_1\}$. Then $y_3$ has no loop, neither $y_2\to y_3$ nor $y_3\to y_2$ is present, and $x\to y_3$, $y_1\to y_3$. This is case (1), and the probability of a partition is $O((\log n)^3/n)$; numerically the expected number behaves like $(\log n)^2/n$.
 
-Frame $107$ has the absent arrows $y_1\to y_3$, $y_3\to y_2$ and the loops at $y_2$ and $y_3$; so $y_1$ is a host for $y_3$. Take $S=\{y_2\}$ and $T=\{y_3\}$, so $R=\{x,y_1\}$. Then $y_2$ and $y_3$ have no loops, $y_3\not\to y_2$, $y_2\to y_3$, and $x\to y_2$, $y_1\to y_2$. This is case (3), and the probability of a partition is $O(1/\sqrt{\log n})$.
+Frame $107$ has the absent arrows $y_1\not\to y_3$, $y_3\not\to y_2$ and the loops at $y_2$ and $y_3$; so $y_1$ is a host for $y_3$. Take $S=\{y_2\}$ and $T=\{y_3\}$, so $R=\{x,y_1\}$. Then $y_2$ and $y_3$ have no loops, $y_3\not\to y_2$, $y_2\to y_3$, and $x\to y_2$, $y_1\to y_2$. This is case (3), and the probability of a partition is $O(1/\sqrt{\log n})$.
 
 In both frames the host $y_1$ ends up in $R$ with the central point: that is the merging (\cref{fig:25}). The cluster that the host has no arrow into becomes $T$, the set on which no domination from outside is required.
 
@@ -774,9 +774,9 @@ For fixed sets with sizes $k_1,\dots,k_\ell$ and $s=\sum_ik_i$, (T1) and (T2) co
 \begin{description}
 \item[Fact 1 (diagonal).]
 \[
-\sum_{k>L/2}\pi(k;u_k)^\ell\le\frac2{(\pi L)^{\ell/2}}+\frac{e^{-\ell\delta L/2}}{1-e^{-\ell\delta}} .
+\sum_{k>L/2}\pi(k;U_k)^\ell\le\frac2{(\pi L)^{\ell/2}}+\frac{e^{-\ell\delta L/2}}{1-e^{-\ell\delta}} .
 \]
-Put $r_k=u_k/k$. Since $r_{k+1}/r_k<q$, at most two $k$ have $r_k\in(q,1/q)$, and for them $\pi(k;u_k)^\ell\le(2\pi k)^{-\ell/2}\le(\pi L)^{-\ell/2}$ by \eqref{eq:poisson-bound}. For all others $\pi(k;u_k)^\ell\le e^{-\ell\delta k}$.
+Put $r_k=U_k/k$. Since $r_{k+1}/r_k<q$, at most two $k$ have $r_k\in(q,1/q)$, and for them $\pi(k;U_k)^\ell\le(2\pi k)^{-\ell/2}\le(\pi L)^{-\ell/2}$ by \eqref{eq:poisson-bound}. For all others $\pi(k;U_k)^\ell\le e^{-\ell\delta k}$.
 
 \item[Fact 2 (off the diagonal).] Let $L\ge L_0$, where $L_0$ depends only on $q$, and let $k_1,\dots,k_\ell\in(L/2,2L]$, not all equal. Then
 \[
@@ -818,7 +818,7 @@ Now $n^{k_i}q^{k_ik_{i+1}}=(nq^{k_{i+1}})^{k_i}=u_{k_{i+1}}^{\,k_i}$, and in the
 \begin{equation}\label{eq:cycle-poisson}
 X(k)\le e^{\ell/2}\prod_{i=1}^\ell\pi\bigl(k_i;u_{k_{i+1}}\bigr).
 \end{equation}
-Each Poisson probability pairs the size of one cluster with the parameter of the next one around the cycle. Since $k_0>L/2$, Facts 1 and 2 apply. The vectors with all $k_i$ equal contribute at most $e^{\ell/2}\sum_{k>L/2}\pi(k;u_k)^\ell$, and there are at most $(2L)^\ell$ other vectors. Hence the sum over range II is at most
+Each Poisson probability pairs the size of one cluster with the parameter of the next one around the cycle. Since $k_0>L/2$, Facts 1 and 2 apply. The vectors with all $k_i$ equal contribute at most $e^{\ell/2}\sum_{k>L/2}\pi(k;U_k)^\ell$, and there are at most $(2L)^\ell$ other vectors. Hence the sum over range II is at most
 \[
 e^{\ell/2}\left(\frac2{(\pi L)^{\ell/2}}+\frac{e^{-\ell\delta L/2}}{1-e^{-\ell\delta}}+(2L)^\ell e^{-\delta'L/2}\right).
 \]
@@ -846,7 +846,7 @@ They are axiom frames, so $\chi_{311}$ and $\chi_{371}$ are in $\MLas\setminus\M
 \end{corollary}
 
 \begin{proof}
-Take $z_i=y_i$ and $\ell=m=3$ in \cref{thm:critical-cycles}. In frame $311$ the absent arrows among the non-central points are $y_2\to y_1$, $y_3\to y_1$ and $y_3\to y_2$; in frame $371$ they are $y_1\to y_3$, $y_2\to y_1$ and $y_3\to y_2$.
+Take $z_i=y_i$ and $\ell=m=3$ in \cref{thm:critical-cycles}. In frame $311$ the absent arrows among the non-central points are $y_2\not\to y_1$, $y_3\not\to y_1$ and $y_3\not\to y_2$; in frame $371$ they are $y_1\to y_3$, $y_2\to y_1$ and $y_3\to y_2$.
 \begin{itemize}
 \item (C2) holds because the only other point is the central one.
 \item (C3): in both frames every pair $y_i,y_j$ is joined in exactly one direction.
@@ -879,7 +879,7 @@ Let $y_1,\dots,y_k$ be the non-central points, $k\ge1$. Call $y$ a \emph{receive
 
 \emph{Case A: there is a receiver $y$.} It is not a sink, so $y$ has no loop. Then $\{y\}$ is a kernel: it is independent, and every other point sees it. So $\F$ is absent by \Sref{3}; this also covers $k=1$. In terms of images: sending $y$ to the non-central point of $K_2$ and every other point to the central point is an onto p-morphism \eqref{eq:kernel-K2}, and $\F$ is absent by \cref{lem:transfer}.
 
-\emph{Case B: there is no receiver.} Then $k\ge2$, and every $y_i$ has an absent arrow $z\to y_i$ from some non-central point $z\ne y_i$. These are $k$ different absent arrows, since their heads differ.
+\emph{Case B: there is no receiver.} Then $k\ge2$, and every $y_i$ has an absent arrow $z\not\to y_i$ from some non-central point $z\ne y_i$. These are $k$ different absent arrows, since their heads differ.
 \begin{itemize}
 \item \emph{$\F$ has no host.} A host (\cref{def:host}) receives arrows from all non-central points, so it would be a receiver.
 \item \emph{If at least $k+1$ arrows among the non-central points are absent} (loops included), the sparse-frame theorem (\Sref{17}) applies: (S1) holds, and (S2) is the previous point.
@@ -1042,7 +1042,7 @@ frame & absent arrows & $s$ & $c$ & $t$ \\
 \bottomrule
 \end{tabular}
 \end{center}
-Here ``14'' stands for the absent arrow $y_1\to y_4$. The reason for absence is this. The class $Z(S)\setminus S$ is a random set of about $U$ points. For it to split into a part $C$ of at least $0.9L$ points and a part $T$ that sends nothing into $C$, each point of $T$ has to avoid $0.9L$ given points, which has probability $n^{-0.9}$, and there are only about $L$ candidates for it.
+Here ``14'' stands for the absent arrow $y_1\not\to y_4$. The reason for absence is this. The class $Z(S)\setminus S$ is a random set of about $U$ points. For it to split into a part $C$ of at least $0.9L$ points and a part $T$ that sends nothing into $C$, each point of $T$ has to avoid $0.9L$ given points, which has probability $n^{-0.9}$, and there are only about $L$ candidates for it.
 
 \begin{theorem}\stno{67}\label{thm:cut-off-cluster}
 Let $p=\frac12$. Let $\F$ have distinct non-central points $s,t,w$ such that
@@ -1168,10 +1168,10 @@ Let $\F$ have distinct non-central points $r,q',t$ such that
 Then for every fixed $p\in(0,1)$ the probability of an $\F$-partition is $O(L^{-1-\eta})$ for a constant $\eta=\eta(q)>0$.
 \end{theorem}
 
-With four non-central points the theorem applies to frame $15799$ (the arrows $y_1\to y_4$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$ and the loop at $y_4$ are absent), with $r=y_2$, $q'=y_3$, $t=y_4$: there are no arrows between $y_2$ and $y_3$; $N_{y_2}=\{y_3\}$ and $N_{y_3}=\{y_2,y_4\}$; $y_4$ has no loop and no arrow to $y_3$; and $y_2\to y_4$, $y_3\to y_4$ are present. It applies also to frames $6121$ (absent arrows 12 13 21 34 42 43 44) and $15783$ (absent arrows 14 21 23 32 43 44), which are absent already by \Sref{17}.
+With four non-central points the theorem applies to frame $15799$ (the arrows $y_1\to y_4$, $y_2\to y_3$, $y_3\to y_2$, $y_4\to y_3$ and the loop at $y_4$ are absent), with $r=y_2$, $q'=y_3$, $t=y_4$: there are no arrows between $y_2$ and $y_3$; $N_{y_2}=\{y_3\}$ and $N_{y_3}=\{y_2,y_4\}$; $y_4$ has no loop and no arrow to $y_3$; and $y_2\to y_4$, $y_3\to y_4$ are present. It applies also to frames $6121$ (absent arrows $y_1\not\to y_2$, $y_1\not\to y_3$, $y_2\not\to y_1$, $y_3\not\to y_4$, $y_4\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_4$) and $15783$ (absent arrows $y_1\not\to y_4$, $y_2\not\to y_1$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_4$), which are absent already by \Sref{17}.
 
 \begin{proof}
-We use the notation of \cref{sec:kernels} and the two facts of \cref{lem:K9-poisson}: $\pi(k;u)=u^ke^{-u}/k!$, $u_k=nq^k$, $\varphi(r)=r-1-\ln r$, and
+We use the notation of \cref{sec:kernels} and the two facts of \cref{lem:K9-poisson}: $\pi(k;u)=u^ke^{-u}/k!$, $U_k=nq^k$, $\varphi(r)=r-1-\ln r$, and
 \begin{equation}\label{eq:poisson-bound-75}
 \pi(k;rk)\le\frac{e^{-k\varphi(r)}}{\sqrt{2\pi k}}\le\frac1{\sqrt{2\pi k}}\qquad(k\ge1,\ r>0).
 \end{equation}
@@ -1224,7 +1224,7 @@ Hence, for all $k_1,k_2$ of case D,
 \]
 for large $n$; note that $0.95^{J_1}=L^{-2\eta}$.
 
-\emph{The diagonal $k_1=k_2=k$.} As in \cref{lem:K9-poisson}(a), at most two values of $k>L/2$ have $u_k/k$ in $(q,1/q)$. For those, \eqref{eq:poisson-bound-75} gives $\pi(k;u_k)\le1/\sqrt{\pi L}$ and $\pi(k+j;u_k)\le1/\sqrt{\pi L}$. For all other $k$, $\pi(k;u_k)\le e^{-\delta L/2}$ with $\delta=\min(\varphi(q),\varphi(1/q))$, and $\pi(k+j;u_k)\le1$. So by \eqref{eq:case-D-75} the diagonal contributes at most
+\emph{The diagonal $k_1=k_2=k$.} As in \cref{lem:K9-poisson}(a), at most two values of $k>L/2$ have $U_k/k$ in $(q,1/q)$. For those, \eqref{eq:poisson-bound-75} gives $\pi(k;U_k)\le1/\sqrt{\pi L}$ and $\pi(k+j;U_k)\le1/\sqrt{\pi L}$. For all other $k$, $\pi(k;U_k)\le e^{-\delta L/2}$ with $\delta=\min(\varphi(q),\varphi(1/q))$, and $\pi(k+j;U_k)\le1$. So by \eqref{eq:case-D-75} the diagonal contributes at most
 \[
 e\Bigl(\frac2{\pi L}+8L\,e^{-\delta L/2}\Bigr)\varepsilon_n.
 \]
@@ -1244,7 +1244,7 @@ In both cases $r'$ and $r''$ cannot both lie in $(q^{1/5},q^{-1/5})$. With $\del
 \evidence{One AI referee check (S75): correct for every $p$ and every $n$; the proof gives $O(L^{-1-2\eta})$, slightly more than stated. For $p=\frac12$ the exact expected number of triples for frame $15799$ was computed numerically.}
 
 \begin{remark}\label{rem:independent-exception}
-For $p=\frac12$ the exact expected number of triples for frame $15799$ is about $0.1/L^2$ at its largest. The bound of the proof is $O(L^{-1.04})$: the estimate $W_j\le0.95^j$ is crude, since for typical sizes $\rho\approx\frac12$, and then $\sum_jW_j$ is about $(\log L)/L$. The exception set must be independent. If $t$ had a loop, the factor $q^{j^2}$ would be missing, $T$ could have about $L$ points, and the weight would be exponentially large. That is the situation of frames $40699$ (absent arrows 13 31 42 43) and $46973$ (absent arrows 12 24 34 43), which are present (\Sref{79}).
+For $p=\frac12$ the exact expected number of triples for frame $15799$ is about $0.1/L^2$ at its largest. The bound of the proof is $O(L^{-1.04})$: the estimate $W_j\le0.95^j$ is crude, since for typical sizes $\rho\approx\frac12$, and then $\sum_jW_j$ is about $(\log L)/L$. The exception set must be independent. If $t$ had a loop, the factor $q^{j^2}$ would be missing, $T$ could have about $L$ points, and the weight would be exponentially large. That is the situation of frames $40699$ (absent arrows $y_1\not\to y_3$, $y_3\not\to y_1$, $y_4\not\to y_2$, $y_4\not\to y_3$) and $46973$ (absent arrows $y_1\not\to y_2$, $y_2\not\to y_4$, $y_3\not\to y_4$, $y_4\not\to y_3$), which are present (\Sref{79}).
 \end{remark}
 
 The last two theorems are for $p=\frac12$. In both, the expected count has exponent $0$ at the best sizes, and absence comes from a negative power of $L$, as for $K_5$ and $K_9$.
@@ -1259,7 +1259,7 @@ Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,y$ such that
 Then the probability of an $\F$-partition is at most $(3+o(1))/L$.
 \end{theorem}
 
-Without the third condition the statement is false: frames $221$, $30653$ (absent arrows 12 23 34 44) and $15831$ (absent arrows 14 22 32 43 44) satisfy the first two and are present.
+Without the third condition the statement is false: frames $221$, $30653$ (absent arrows $y_1\not\to y_2$, $y_2\not\to y_3$, $y_3\not\to y_4$, $y_4\not\to y_4$) and $15831$ (absent arrows $y_1\not\to y_4$, $y_2\not\to y_2$, $y_3\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_4$) satisfy the first two and are present.
 
 \begin{proof}
 In a partition, with $S,C,Y$ the clusters of $s,c,y$: $S$ is independent, $C=Z(S)\setminus S$, and $Y=Z(C)$. Further, either no point of $S$ sends an arrow into $Y$ or every point of $S$ does, and the same for $C$; and at least one of the two is ``none''. Let $N$ be the number of triples $(S,C,Y)$ with these properties.
@@ -1320,7 +1320,7 @@ Let $p=\frac12$. Let $\F$ have distinct non-central points $s,c,a,b$ such that
 Then the probability of an $\F$-partition is at most $300/L$ for large $n$.
 \end{theorem}
 
-The points must be distinct, in particular $a\ne b$: with $a=b$ the hypotheses would hold for present frames such as $215$ and $30191$ (absent arrows 21 32 34 44). With four non-central points the theorem applies only to frame $29951$, in which the arrows $y_3\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$ are absent; take $s=y_4$, $c=y_3$, $a=y_1$, $b=y_2$. Then $N_{y_4}=\{y_3,y_4\}$, $N_{y_3}=\emptyset$ and $N_{y_1}=N_{y_2}=\{y_3\}$.
+The points must be distinct, in particular $a\ne b$: with $a=b$ the hypotheses would hold for present frames such as $215$ and $30191$ (absent arrows $y_2\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$, $y_4\not\to y_4$). With four non-central points the theorem applies only to frame $29951$, in which the arrows $y_3\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$ are absent; take $s=y_4$, $c=y_3$, $a=y_1$, $b=y_2$. Then $N_{y_4}=\{y_3,y_4\}$, $N_{y_3}=\emptyset$ and $N_{y_1}=N_{y_2}=\{y_3\}$.
 
 The idea is as follows. With $S,C$ the clusters of $s,c$: $S$ is independent, $C=Z(S)\setminus S$, and $C$ receives an arrow from every point. Let $B$ be the set of points outside $S\cup C$ that receive no arrow from $C$. The clusters $P_a$ and $P_b$ are disjoint subsets of $B$, and each receives an arrow from every point outside $C$. A set receives an arrow from almost all $n$ points only if it has about $L$ points, so $B$ needs about $2L$ points. But $|B|$ has mean $\mu=n2^{-|C|}$, and $C$ receives an arrow from every point only with probability $e^{-\mu}$. So $B$ must be about twice as large as is affordable. With the best sizes the exponent of the expected number is $0$, and the powers of $L$ decide. It matters that the proof counts the sets $S$ and not the partitions: a set $B$ of $2L$ points can be divided in about $4^L=n^2$ ways, and the expected number of partitions grows like a power of $n$. The proof uses, for each size of $B$, the smaller of $1$ and the expected number of ways to divide it.
 

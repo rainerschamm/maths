@@ -157,7 +157,7 @@ and $L-\log_2L-2<k<c\le L\le j\le L+1$. (Since $U/\mu$ is a power of $2$ in $(2,
 \end{enumerate}
 A $k$-set $S$ is \emph{good} if it is independent and $G_{S,C,P}$ holds for some $C$ and $P$. By \ref{g1} and \ref{g2}, $C=Z(S)\setminus S$; by \ref{g1} and \ref{g4}, $P$ is the set of points outside $S\cup C$ that receive no arrow from $C$. So $C$ and $P$ are determined by $S$, a good set is suitable (\cref{def:suitable}), and the events $G_{S,C,P}$ for different $(C,P)$ exclude each other. Let $W$ be the number of good sets.
 
-\emph{One configuration.} The requirements \ref{g1}--\ref{g5} concern disjoint sets of arrows, none of them inside $S$. A point of $O$ has four requirements (an arrow into $S$, into $C$ and into $P$, and one from $C$), which hold together with probability $e_0=(1-q^{k})(1-q^{c})^{2}(1-q^{j})$. So, conditionally on $S$ being independent,
+\emph{One configuration.} The requirements \ref{g1}--\ref{g5} concern disjoint sets of arrows, none of them inside $S$. A point of $O$ has four requirements (an arrow into $S$, into $C$ and into $P$, and one from $C$), which hold together with probability $e_0=(1-q^{k})(1-q^{c})^{2}(1-q^{j})$ (in this chapter $e_0$ always denotes such a probability for a point outside a configuration, not the $1$-type $e_0$ of \cref{ch:types-of-depth-three}). So, conditionally on $S$ being independent,
 \[
 \pi_0:=\Pr(G_{S,C,P})=q^{c(k+j)}\,e_0^{\,n_O}\,\iota,\qquad\iota=(1-q^{k})^{j}(1-q^{c})^{k+c+j}(1-q^{j})^{k+j},
 \]
@@ -238,17 +238,17 @@ Condition on $S$ and $S'$ being independent. This fixes the arrows inside $S$ an
 \end{itemize}
 These concern disjoint sets of arrows: those of the first kind lie inside $\mathcal U\cup\mathcal U'$, and those of the second kind join $v$ with $\mathcal U\cup\mathcal U'$.
 
-\emph{The absent arrows.} Let $f=c(k+j)$, $F=C\times(S\cup P)$ and $F'=C'\times(S'\cup P')$. The two sets of absent arrows have $2f-|F\cap F'|$ elements together, and some of them lie inside $S$ or inside $S'$ and are absent already. Let $\kappa$ be the number of arrows that are counted twice or are absent already; the absent arrows then have probability $q^{2f-\kappa}$. Name the overlaps
+\emph{The absent arrows.} Let $f=c(k+j)$, $F=C\times(S\cup P)$ and $F'=C'\times(S'\cup P')$. The two sets of absent arrows have $2f-|F\cap F'|$ elements together, and some of them lie inside $S$ or inside $S'$ and are absent already. Let $\Lambda$ be the number of arrows that are counted twice or are absent already (in this chapter $\Lambda$, also with an index as in $\Lambda_0$, always denotes such a count of coinciding arrows, never the logic $\Lam$ of \cref{ch:the-almost-sure-logics}; the lattice $\Lam_n$ of \cref{sec:tools} keeps its name); the absent arrows then have probability $q^{2f-\Lambda}$. Name the overlaps
 \[
 x_1=|C\cap S'|,\ x_2=|P\cap S'|,\ x_3=|C'\cap S|,\ x_4=|P'\cap S|,\ x_5=|C\cap C'|,\ x_6=|C\cap P'|,\ x_7=|P\cap C'|,\ x_8=|P\cap P'| .
 \]
 Then $F\cap F'=(C\cap C')\times\bigl((S\cup P)\cap(S'\cup P')\bigr)$ has $x_5(i+x_2+x_4+x_8)$ elements; the arrows of $F$ inside $S'$ are $(C\cap S')\times\bigl((S\cup P)\cap S'\bigr)$, $x_1(i+x_2)$ of them; and the arrows of $F'$ inside $S$ number $x_3(i+x_4)$. Since $C'$ is disjoint from $S'$ and $C$ from $S$, no arrow is counted three times, and
 \[
-\kappa=i\,(x_1+x_3+x_5)+x_2(x_1+x_5)+x_4(x_3+x_5)+x_8x_5 .
+\Lambda=i\,(x_1+x_3+x_5)+x_2(x_1+x_5)+x_4(x_3+x_5)+x_8x_5 .
 \]
-Put $A=x_1+x_3+x_5$ and $B=x_2+x_4+x_8$. Since $x_1+x_5\le c$ and $x_3+x_5\le c$, and each is at most $A$,
+Put $a_C=x_1+x_3+x_5$ and $a_P=x_2+x_4+x_8$. Since $x_1+x_5\le c$ and $x_3+x_5\le c$, and each is at most $a_C$,
 \begin{equation}\label{eq:215-kappa}
-\kappa\le i\,A+\min(A,c)\,B.
+\Lambda\le i\,a_C+\min(a_C,c)\,a_P.
 \end{equation}
 
 \emph{The outside points.} For $v$ outside $\mathcal U\cup\mathcal U'$ we have $\Pr(E_v)=\Pr(E'_v)=e_0\ge\frac12$. By inclusion and exclusion, $\Pr(E\wedge E')=1-\Pr(\neg E)-\Pr(\neg E')+\Pr(\neg E\wedge\neg E')$, so
@@ -265,24 +265,24 @@ Say that the pair $(\omega,\omega')$ has a \emph{large overlap} if $|X\cap X'|>|
 \]
 Here $V_{\mathrm{out}}$ is the set of outside points, and $|V_{\mathrm{out}}|\ge n_O-(k+c+j)$. Since $e_0\ge1-12L/n$, $e_0^{2|V_{\mathrm{out}}|}\le(1+o(1))\,e_0^{2n_O}$. Together with $\iota\ge1-o(1)$,
 \begin{equation}\label{eq:215-pair}
-\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\;\pi_0^{2}\;q^{-\kappa}\;\Delta,
+\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\;\pi_0^{2}\;q^{-\Lambda}\;\Delta,
 \end{equation}
 where the $o(1)$ depends only on $n$.
 
 \emph{Step 2: counting pairs.} Let $a=x_1+\dots+x_8$. The number of pairs $\bigl((C,P),(C',P')\bigr)$ with given $x_1,\dots,x_8$ is at most $(1+o(1))\,N_\omega^{2}\,(4L^{2}/n)^{a}$. Indeed, forcing one point of $C$ to lie in a given set of at most $2L$ points changes the number of choices of $C$ by a factor of at most $2L\cdot c/(n-3L)\le(4L^{2}/n)(1+o(1/L))$, and the same holds for each of the other seven kinds of overlap.
 
-\emph{Step 3: the pairs with $a=0$.} Then $\kappa=0$, and the only overlap is $S\cap S'$, with $i\le L/3$ points, which is not large. By \eqref{eq:215-pair} each such pair has probability at most $(1+o(1))\pi_0^{2}$, and there are at most $N_\omega^{2}$ of them. Their total contribution is at most $(1+o(1))\,\sigma^{2}$.
+\emph{Step 3: the pairs with $a=0$.} Then $\Lambda=0$, and the only overlap is $S\cap S'$, with $i\le L/3$ points, which is not large. By \eqref{eq:215-pair} each such pair has probability at most $(1+o(1))\pi_0^{2}$, and there are at most $N_\omega^{2}$ of them. Their total contribution is at most $(1+o(1))\,\sigma^{2}$.
 
-\emph{Step 4: the pairs with $a\ge1$.} Let $T(x)$ be the total contribution of the pairs with overlaps $x=(x_1,\dots,x_8)$, divided by $\sigma^{2}$. By \eqref{eq:215-pair} and Step~2, $T(x)\le2\,(4L^{2}/n)^{a}\,q^{-\kappa}\Delta$.
+\emph{Step 4: the pairs with $a\ge1$.} Let $T(x)$ be the total contribution of the pairs with overlaps $x=(x_1,\dots,x_8)$, divided by $\sigma^{2}$. By \eqref{eq:215-pair} and Step~2, $T(x)\le2\,(4L^{2}/n)^{a}\,q^{-\Lambda}\Delta$.
 \begin{itemize}
-\item \emph{$A\le L/2$, no large overlap.} By \eqref{eq:215-kappa}, $q^{-\kappa}\le q^{-iA}q^{-AB}\le n^{A/3}n^{B/2}$, because $q^{-L}=n$, $i\le L/3$ and $A\le L/2$. So
+\item \emph{$a_C\le L/2$, no large overlap.} By \eqref{eq:215-kappa}, $q^{-\Lambda}\le q^{-ia_C}q^{-a_Ca_P}\le n^{a_C/3}n^{a_P/2}$, because $q^{-L}=n$, $i\le L/3$ and $a_C\le L/2$. So
 \[
 T(x)\le3\,(4L^{2}/n)^{a}\,n^{a/2}=3\,\bigl(4L^{2}n^{-1/2}\bigr)^{a}.
 \]
-\item \emph{$A\le L/2$, with a large overlap.} A large overlap other than $S\cap S'$ involves at least $L/2-2\log_2L$ of the points counted by $a$, so $a\ge L/3$. Then $T(x)\le3(4L^{2}n^{-1/2})^{a}e^{121L}\le n^{-L/8}$ for large $n$.
-\item \emph{$A>L/2$.} By \eqref{eq:215-kappa}, $q^{-\kappa}\le n^{A/3}q^{-cB}=n^{A/3}(n/\mu)^{B}$. So, using $a\le6L$ and $a\ge A+B$,
+\item \emph{$a_C\le L/2$, with a large overlap.} A large overlap other than $S\cap S'$ involves at least $L/2-2\log_2L$ of the points counted by $a$, so $a\ge L/3$. Then $T(x)\le3(4L^{2}n^{-1/2})^{a}e^{121L}\le n^{-L/8}$ for large $n$.
+\item \emph{$a_C>L/2$.} By \eqref{eq:215-kappa}, $q^{-\Lambda}\le n^{a_C/3}q^{-ca_P}=n^{a_C/3}(n/\mu)^{a_P}$. So, using $a\le6L$ and $a\ge a_C+a_P$,
 \[
-T(x)\le2\,(4L^{2})^{a}\,n^{-a}\,n^{A/3}\,n^{B}\,e^{121L}\le2\,(4L^{2})^{6L}\,n^{-2A/3}\,e^{121L}\le n^{-L/4}
+T(x)\le2\,(4L^{2})^{a}\,n^{-a}\,n^{a_C/3}\,n^{a_P}\,e^{121L}\le2\,(4L^{2})^{6L}\,n^{-2a_C/3}\,e^{121L}\le n^{-L/4}
 \]
 for large $n$.
 \end{itemize}
@@ -292,9 +292,9 @@ There are at most $(a+1)^{8}$ vectors $x$ with a given sum $a$, and at most $(2L
 \]
 Steps 3 and 4 together prove the lemma.
 \end{proof}
-\evidence{One AI referee check (S48), which confirmed the formula for $\kappa$ (no arrow counted three times, since $C'$ is disjoint from $S'$), the ten same-direction and six mixed pairs of failures and the constants $120/L$ and $e^{121L}$; the formula for $\kappa$ was also tested by brute force on $200{,}000$ configurations.}
+\evidence{One AI referee check (S48), which confirmed the formula for $\Lambda$ (no arrow counted three times, since $C'$ is disjoint from $S'$), the ten same-direction and six mixed pairs of failures and the constants $120/L$ and $e^{121L}$; the formula for $\Lambda$ was also tested by brute force on $200{,}000$ configurations.}
 
-The constants are far from sharp; $e^{121L}$, for instance, only needs to be polynomial in $n$. The point of the lemma is the trade in Step~4: a coincidence of two configurations saves at most $n^{1/2}$ through shared absent arrows (as long as $A\le L/2$ and $i\le L/3$), and costs $n^{-1}$ in the number of pairs.
+The constants are far from sharp; $e^{121L}$, for instance, only needs to be polynomial in $n$. The point of the lemma is the trade in Step~4: a coincidence of two configurations saves at most $n^{1/2}$ through shared absent arrows (as long as $a_C\le L/2$ and $i\le L/3$), and costs $n^{-1}$ in the number of pairs.
 
 \begin{lemma}\stno{49}\label{lem:215-many-common}
 Let $p=\frac12$, and let $S,S'$ be $k$-sets with $|S\cap S'|=k-m$, where $1\le m\le L/4$. Then, for large $n$,
@@ -349,11 +349,11 @@ If $W\ge1$ there is a good set $S$, which is suitable. With probability tending 
 \begin{definition}\label{def:type-E}
 A frame of $\C$ is of \emph{type E} if its non-central points are $c$, $s$, $t$ and $r\ge0$ further points $b_1,\dots,b_r$, and the only absent arrows among the non-central points are
 \[
-c\to s,\qquad c\to t,\qquad s\to s .
+c\not\to s,\qquad c\not\to t,\qquad s\not\to s .
 \]
 \end{definition}
 
-So $c$ and $t$ have loops, $s$ has none, and the points $b_i$ have all arrows. Frame $215$ is the case $r=0$, with $c=y_2$, $s=y_3$, $t=y_1$. The frame with four non-central points and code $30207$ is the case $r=1$: its absent arrows among $y_1,\dots,y_4$ are $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$, so $c=y_3$, $s=y_4$, $t=y_2$ and $b_1=y_1$. In the notation of \cref{lem:set-equations}, $N_s=\{c,s\}$, $N_t=\{c\}$, and $N_y=\emptyset$ for every other point $y$. A partition is therefore a cover by non-empty disjoint sets with
+So $c$ and $t$ have loops, $s$ has none, and the points $b_i$ have all arrows. Frame $215$ is the case $r=0$, with $c=y_2$, $s=y_3$, $t=y_1$. The frame with four non-central points and code $30207$ is the case $r=1$: its absent arrows among $y_1,\dots,y_4$ are $y_3\not\to y_2$, $y_3\not\to y_4$ and the loop at $y_4$, so $c=y_3$, $s=y_4$, $t=y_2$ and $b_1=y_1$. In the notation of \cref{lem:set-equations}, $N_s=\{c,s\}$, $N_t=\{c\}$, and $N_y=\emptyset$ for every other point $y$. A partition is therefore a cover by non-empty disjoint sets with
 \[
 P_s\text{ independent},\qquad Z(P_s)=P_c\cup P_s,\qquad Z(P_t)=P_c,\qquad Z(P_y)=\emptyset\text{ for all other }y.
 \]
@@ -394,7 +394,7 @@ Let $\F$ be a frame of type E, let $0<q<1$ and $\delta>0$, and let $(n_i)$ be an
 \end{enumerate}
 \end{theorem}
 
-\statementfigure{52}{Left, a frame of type E with two complete points $b_1,b_2$, drawn by its absent arrows $c\to s$, $c\to t$ and the loop at $s$. Right, the exponent: seed and class are worth at most $e^{2\ln2\cdot L}$ (at $\gamma=2$) and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$ (at $\beta=\frac12$), but $\gamma$ and $\beta$ must lie on the lattice $\Lam_n$, which is coarse when $q$ is small.}{fig:52}
+\statementfigure{52}{Left, a frame of type E with two complete points $b_1,b_2$, drawn by its absent arrows $c\not\to s$, $c\not\to t$ and the loop at $s$. Right, the exponent: seed and class are worth at most $e^{2\ln2\cdot L}$ (at $\gamma=2$) and the link from $C$ to $P$ costs at least $e^{-\ln2\cdot L}$ (at $\beta=\frac12$), but $\gamma$ and $\beta$ must lie on the lattice $\Lam_n$, which is coarse when $q$ is small.}{fig:52}
 
 \Cref{fig:52} illustrates the exponent. The smallest and largest values of $\Psi$ over all positions are as follows.
 \begin{center}
@@ -544,7 +544,7 @@ This section treats two more frames with three non-central points. Frame $221$ w
 
 \subsection{Frame 221}
 
-Frame $221$ has the arrows $y_1\to y_1$, $y_1\to y_3$, $y_2\to y_1$, $y_2\to y_2$, $y_3\to y_1$, $y_3\to y_2$ among its non-central points. The absent ones are $y_1\to y_2$, $y_2\to y_3$ and the loop at $y_3$. The point $y_1$ is a host for $y_2$.
+Frame $221$ has the arrows $y_1\to y_1$, $y_1\to y_3$, $y_2\to y_1$, $y_2\to y_2$, $y_3\to y_1$, $y_3\to y_2$ among its non-central points. The absent ones are $y_1\not\to y_2$, $y_2\not\to y_3$ and the loop at $y_3$. The point $y_1$ is a host for $y_2$.
 
 \begin{lemma}\stno{31}\label{lem:221-partitions}
 $(A,P_1,P_2,P_3)$, with $A$ the cluster of the central point and $P_i$ that of $y_i$, is a $221$-partition of $\G$ if and only if
@@ -718,9 +718,9 @@ and $(eU/k)^k\ge(e\gamma)^k\ge L^{-C}(e\gamma)^L$ because $e\gamma>1$. If $c=\lf
 \]
 and \Sref{47} applies, since $kU^2\le\gamma_+^2L^3\le29L^3$.
 \begin{itemize}
-\item $i\le L/3$. The event is the disjoint union over pairs $(C,C')$ of: no arrow from $C$ to $S$, none from $C'$ to $S'$, and every other point sends an arrow into $S$, respectively into $S'$. For one $C$ this has probability $\pi_0=q^{ck}(1-q^k)^{n-k-c}$. For a pair, keep the absent arrows and the requirements of the points outside $S\cup S'\cup C\cup C'$. With $x_1=|C\cap S'|$, $x_3=|C'\cap S|$, $x_5=|C\cap C'|$ and $A=x_1+x_3+x_5$, exactly $iA$ of the absent arrows are counted twice or lie inside $S$ or $S'$ (as in \Sref{48}). An outside point sends arrows into both $S$ and $S'$ with probability at most $(1-q^k)^2(1+4q^{2k-i})$, and $nq^{2k-i}=U^2q^{-i}/n\le29L^2n^{-2/3}$. So the pair has probability at most $(1+o(1))\,\pi_0^2\,q^{-iA}\le(1+o(1))\,\pi_0^2\,n^{A/3}$. The number of pairs with given $x_1,x_3,x_5$ is at most $\binom{n-k}c^2(2L^2/n)^A$. Summing,
+\item $i\le L/3$. The event is the disjoint union over pairs $(C,C')$ of: no arrow from $C$ to $S$, none from $C'$ to $S'$, and every other point sends an arrow into $S$, respectively into $S'$. For one $C$ this has probability $\pi_0=q^{ck}(1-q^k)^{n-k-c}$. For a pair, keep the absent arrows and the requirements of the points outside $S\cup S'\cup C\cup C'$. With $x_1=|C\cap S'|$, $x_3=|C'\cap S|$, $x_5=|C\cap C'|$ and $a_C=x_1+x_3+x_5$, exactly $ia_C$ of the absent arrows are counted twice or lie inside $S$ or $S'$ (as in \Sref{48}). An outside point sends arrows into both $S$ and $S'$ with probability at most $(1-q^k)^2(1+4q^{2k-i})$, and $nq^{2k-i}=U^2q^{-i}/n\le29L^2n^{-2/3}$. So the pair has probability at most $(1+o(1))\,\pi_0^2\,q^{-ia_C}\le(1+o(1))\,\pi_0^2\,n^{a_C/3}$. The number of pairs with given $x_1,x_3,x_5$ is at most $\binom{n-k}c^2(2L^2/n)^a_C$. Summing,
 \[
-B''_i\le(1+o(1))\,\sigma''^2\sum_{A\ge0}(A+1)^2\big(2L^2n^{-2/3}\big)^A=(1+o(1))\,\sigma''^2.
+B''_i\le(1+o(1))\,\sigma''^2\sum_{a_C\ge0}(a_C+1)^2\big(2L^2n^{-2/3}\big)^a_C=(1+o(1))\,\sigma''^2.
 \]
 \item $L/3<i\le L/2$. Use $B''_i\le1$, \Sref{47}(a) and $\sigma''\ge n^{-C}$.
 \item $i>L/2$ and $m=k-i\ge1$. Then $m<L/2$. Compared with conditioning on $S$ alone, the $m$ points of $S'\setminus S$ now send no arrow into $S\cap S'$, which makes them more likely to lie in $Z(S)$; nothing else changes. So $B''_i$ is at most the largest probability that a binomial variable with $n-k-m$ trials and success probability $q^k$ takes a value $c-x$ with $0\le x\le m$. Since $c\le U$, going from $c$ to $c-x$ multiplies the binomial probability by at most $1+o(1)$, and so $B''_i\le2\sigma''$. With \Sref{47}(b) and $q^{-m}\le\sqrt n$, the term is at most $2\,(29L^3n^{-1/2})^m/\E W''$.
@@ -779,15 +779,15 @@ For every fixed $0<p<1$, the probability that a random frame of size $n$ has a $
 This is contained in \Sref{85}.
 
 \begin{proof}[Proof sketch]
-Let $\kappa_j=\ln(1/q)/\ln\big(1/(1-q^j)\big)$, so that $(1-q^j)^{\kappa_jL}=1/n$, and fix an integer $j$, depending only on $q$, with
+Let $\lambda_j=\ln(1/q)/\ln\big(1/(1-q^j)\big)$, so that $(1-q^j)^{\lambda_jL}=1/n$, and fix an integer $j$, depending only on $q$, with
 \[
 \text{(K1)}\ j\Big(1-\frac q{(1-q^j)^2}\Big)\ge\frac32,\qquad\text{(K2)}\ \frac{jq^{j-1}}{(1-q^j)^2}\le\frac12,\qquad\text{(K3)}\ \frac q8(1-q^j)\,j\ln\frac1q\ge4.
 \]
-All three hold for large $j$; for $p=\frac12$, $j=93$ works. Fix disjoint sets $T_0$ of $t_0$ points and $\Pi_J$, $\Pi_D$ of $\lfloor n/3\rfloor$ points each, with $\rho:=nq^{t_0}\in\big(\frac q2j\kappa_jL,\frac12j\kappa_jL\big]$. Each stage looks only at arrows that the earlier stages did not use.
+All three hold for large $j$; for $p=\frac12$, $j=93$ works. Fix disjoint sets $T_0$ of $t_0$ points and $\Pi_J$, $\Pi_D$ of $\lfloor n/3\rfloor$ points each, with $\rho:=nq^{t_0}\in\big(\frac q2j\lambda_jL,\frac12j\lambda_jL\big]$. Each stage looks only at arrows that the earlier stages did not use.
 \begin{enumerate}[label=\arabic*.]
-\item Let $R=Z(T_0)$ (arrows ending in $T_0$). By Chernoff's bound $|R|\le\frac32\rho\le\frac34j\kappa_jL$ outside probability $n^{-c}$.
+\item Let $R=Z(T_0)$ (arrows ending in $T_0$). By Chernoff's bound $|R|\le\frac32\rho\le\frac34j\lambda_jL$ outside probability $n^{-c}$.
 \item By \Sref{37}, applied to the arrows from $R$ into $\Pi=\Pi_J\setminus R$, there is, outside probability $Bn^{-1/2}$, a $j$-set $J\subseteq\Pi$ into which every point of $R$ sends an arrow. Put $T=T_0\cup J$. Then every point sends an arrow into $T$.
-\item Let $D$ be the set of points of $\Pi'=\Pi_D\setminus R$ that receive no arrow from $T$. Then $\E|D|\ge\frac14\rho q^j\ge4L$, using $\kappa_jq^j\ge(1-q^j)\ln\frac1q$ and (K3), and $\E|D|\le\rho$; so $3L\le|D|\le2\rho$ outside probability $n^{-c}$.
+\item Let $D$ be the set of points of $\Pi'=\Pi_D\setminus R$ that receive no arrow from $T$. Then $\E|D|\ge\frac14\rho q^j\ge4L$, using $\lambda_jq^j\ge(1-q^j)\ln\frac1q$ and (K3), and $\E|D|\le\rho$; so $3L\le|D|\le2\rho$ outside probability $n^{-c}$.
 \item Split $D$ into halves $P_1$, $P_2$, each of at least $\frac54L$ points. The arrows from points outside $T$ into $D$ are new, so outside probability $2n^{-1/4}$ every point outside $T$ sends an arrow into $P_1$ and into $P_2$.
 \item Let $A$ be the rest. Since $T\cup D$ has $O(L)$ points, and outside probability $ne^{-pn/8}$ every point has at least $pn/2$ successors, every point sends an arrow into $A$.
 \end{enumerate}
@@ -796,7 +796,7 @@ Then (a) to (d) of \Sref{35} hold: (a) by stage 2, (b) by the definition of $D$,
 \evidence{One AI referee check (S36), for every $p$, including the value $j=93$ at $p=\frac12$. The constant is far from what is needed in practice: simulations find partitions in every sampled frame from $n=48$ on (\Sref{35}).}
 
 \begin{lemma}[superseded by \Sref{84}]\stno{37}\label{lem:covering-few-points}
-Let $j$ and $\kappa_j$ be as in the proof of \Sref{36}. Let $R$ be a set of $r\le\frac34j\kappa_jL$ points and $\Pi$ a set of $N\ge n/4$ points disjoint from $R$, and suppose the arrows from $R$ to $\Pi$ are present independently with probability $p$. Let $X$ be the number of $j$-subsets $J\subseteq\Pi$ such that every point of $R$ sends an arrow into $J$. Then $\Pr(X=0)\le Bn^{-1/2}$ for a constant $B$ depending only on $q$ and $j$.
+Let $j$ and $\lambda_j$ be as in the proof of \Sref{36}. Let $R$ be a set of $r\le\frac34j\lambda_jL$ points and $\Pi$ a set of $N\ge n/4$ points disjoint from $R$, and suppose the arrows from $R$ to $\Pi$ are present independently with probability $p$. Let $X$ be the number of $j$-subsets $J\subseteq\Pi$ such that every point of $R$ sends an arrow into $J$. Then $\Pr(X=0)\le Bn^{-1/2}$ for a constant $B$ depending only on $q$ and $j$.
 \end{lemma}
 
 This is superseded by \Sref{84}, the covering lemma of the general constructions of \cref{ch:presence-by-construction}, whose second moment follows the same lines. The lemma holds equally for $N\ge cn$ with any constant $c>0$.
@@ -828,11 +828,11 @@ In the classifier the five chains of \Sref{59} are the rule CHAIN (in its first 
 
 Each of the five frames below has four non-central points, and in each the cluster $S$ of a point without a loop is a seed whose class starts a chain of clusters, each determined by the one before. We give the absent arrows among the non-central points (decoded from the codes, with the convention of \cref{sec:frames}):
 \begin{itemize}
-\item frame $16253$: $y_1\to y_2$, $y_2\to y_4$, $y_4\to y_3$, and the loop at $y_4$;
-\item frame $30203$: $y_1\to y_3$, $y_3\to y_2$, $y_3\to y_4$, and the loop at $y_4$;
-\item frame $30653$: $y_1\to y_2$, $y_2\to y_3$, $y_3\to y_4$, and the loop at $y_4$;
-\item frame $30139$: $y_1\to y_3$, $y_2\to y_3$, $y_3\to y_2$, $y_3\to y_4$, and the loop at $y_4$;
-\item frame $15831$: $y_1\to y_4$, $y_3\to y_2$, $y_4\to y_3$, and the loops at $y_2$ and $y_4$.
+\item frame $16253$: $y_1\not\to y_2$, $y_2\not\to y_4$, $y_4\not\to y_3$, and the loop at $y_4$;
+\item frame $30203$: $y_1\not\to y_3$, $y_3\not\to y_2$, $y_3\not\to y_4$, and the loop at $y_4$;
+\item frame $30653$: $y_1\not\to y_2$, $y_2\not\to y_3$, $y_3\not\to y_4$, and the loop at $y_4$;
+\item frame $30139$: $y_1\not\to y_3$, $y_2\not\to y_3$, $y_3\not\to y_2$, $y_3\not\to y_4$, and the loop at $y_4$;
+\item frame $15831$: $y_1\not\to y_4$, $y_3\not\to y_2$, $y_4\not\to y_3$, and the loops at $y_2$ and $y_4$.
 \end{itemize}
 
 \begin{theorem}\stno{59}\label{thm:five-chains}
@@ -948,8 +948,8 @@ So $2^{\Lambda}\le n^{\varepsilon a}L^{24a}$, and the pairs with overlaps summin
 
 Both frames have four non-central points and are of the kind of frame $215$: one independent set determines the whole configuration, and the expected number of configurations grows like a small power of $n$. Their absent arrows among the non-central points are:
 \begin{itemize}
-\item frame $30639$: $y_2\to y_1$, $y_2\to y_3$, $y_3\to y_4$, and the loop at $y_4$;
-\item frame $16239$: $y_2\to y_1$, $y_2\to y_4$, $y_4\to y_3$, and the loop at $y_4$.
+\item frame $30639$: $y_2\not\to y_1$, $y_2\not\to y_3$, $y_3\not\to y_4$, and the loop at $y_4$;
+\item frame $16239$: $y_2\not\to y_1$, $y_2\not\to y_4$, $y_4\not\to y_3$, and the loop at $y_4$.
 \end{itemize}
 In both, all clusters are determined by $S=P_4$:
 \begin{itemize}
@@ -1061,13 +1061,13 @@ Recall that a non-central point $h$ is a \emph{host} for $y$ (\cref{def:host}) i
 Let $p=\frac12$. Let $\F$ have exactly four non-central points $y,h,s,c$ such that
 \begin{itemize}
 \item[(I1)] $h$ is a host for $y$;
-\item[(I2)] among $h,s,c$ the only absent arrows are $c\to s$ and the loop at $s$;
+\item[(I2)] among $h,s,c$ the only absent arrows are $c\not\to s$ and the loop at $s$;
 \item[(I3)] $y$ has arrows to $s$ and to $c$.
 \end{itemize}
 Then $\F$ is present. The loop at $y$ and the arrows $s\to y$ and $c\to y$ may be present or absent.
 \end{theorem}
 
-The five frames of this kind with four non-central points are $15163$, $15227$, $16187$, $30167$ and $30205$. For instance, frame $30205$ has the absent arrows $y_1\to y_2$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$, with $y=y_2$, $h=y_1$, $s=y_4$ and $c=y_3$; here $y$ has a loop and $s\to y$ is present, while $c\to y$ is absent.
+The five frames of this kind with four non-central points are $15163$, $15227$, $16187$, $30167$ and $30205$. For instance, frame $30205$ has the absent arrows $y_1\not\to y_2$, $y_3\not\to y_2$, $y_3\not\to y_4$ and the loop at $y_4$, with $y=y_2$, $h=y_1$, $s=y_4$ and $c=y_3$; here $y$ has a loop and $s\to y$ is present, while $c\to y$ is absent.
 
 By (I1) to (I3), the sets of \cref{lem:set-equations} are $N_s=\{s,c\}$ and $N_c=N_h=\emptyset$, and $N_y$ consists of $h$, of $s$ and of $c$ if they have no arrow to $y$, and of $y$ if it has no loop.
 
@@ -1091,7 +1091,7 @@ Let $W$ be the number of configurations for which $H_\omega$ holds. By (h2) and 
 \]
 for large $n$, since $\Phi_1$ is concave with $\Phi_1(\sqrt2)=1.2789$ and $\Phi_1(2\sqrt2)=1.2510$. The exponent is $\ln2$ for the choice of the anchor, plus $\Phi_1$ for the seed and its class as for frame $215$, minus $2\ln2$ because the roughly $2L$ points of $S\cup C$ must each be on a prescribed side of $v$.
 
-\emph{The second moment.} Split the pairs $(\omega,\omega')$ by $m=k-|S\cap S'|$. For $m>L/2$ one keeps the prescribed arrows of both configurations and the requirements of the points outside both, and bounds the number $\Lambda$ of arrows prescribed by both by $\Lambda\le i^{2}+iA+z(i+A+1)$, where $A$ is the total overlap of the other sets and $z\le2$ counts the coincidences of $v$ or $v'$ with the seed of the other configuration or with each other; these pairs contribute at most $(1+o(1))\E[W]^{2}$. For $1\le m\le L/2$, at most $n$ configurations belong to a given $S'$, and a crude bound gives a contribution of $\frac{14n}{\E[W]}\bigl(8L^{4}/\sqrt n\bigr)^{m}\E[W]^2$ for each $m$, which is $o(\E[W]^{2})$ because $\E[W]\ge n^{0.8}$. For $S=S'$ the pairs contribute $(1+o(1))\E[W]$. So $\E[W^{2}]\le(1+o(1))\E[W]^{2}+(1+o(1))\E[W]$, and Chebyshev's inequality gives $\Pr(W=0)\to0$.
+\emph{The second moment.} Split the pairs $(\omega,\omega')$ by $m=k-|S\cap S'|$. For $m>L/2$ one keeps the prescribed arrows of both configurations and the requirements of the points outside both, and bounds the number $\Lambda$ of arrows prescribed by both by $\Lambda\le i^{2}+ia+z(i+a+1)$, where $a$ is the total overlap of the other sets and $z\le2$ counts the coincidences of $v$ or $v'$ with the seed of the other configuration or with each other; these pairs contribute at most $(1+o(1))\E[W]^{2}$. For $1\le m\le L/2$, at most $n$ configurations belong to a given $S'$, and a crude bound gives a contribution of $\frac{14n}{\E[W]}\bigl(8L^{4}/\sqrt n\bigr)^{m}\E[W]^2$ for each $m$, which is $o(\E[W]^{2})$ because $\E[W]\ge n^{0.8}$. For $S=S'$ the pairs contribute $(1+o(1))\E[W]$. So $\E[W^{2}]\le(1+o(1))\E[W]^{2}+(1+o(1))\E[W]$, and Chebyshev's inequality gives $\Pr(W=0)\to0$.
 \end{proof}
 \evidence{One AI referee check (S64): correct for $p=\frac12$ and written out in full in the statement file and in \cref{sec:A1-64-full}; the bound for $\Lambda$ was confirmed by brute force on $200{,}000$ pairs. Simulations with all independent sets and all anchors found a partition in $22$ to $24$ of $24$ frames with $n=256$ for each of the five frames.}
 
@@ -1131,7 +1131,7 @@ Let $M>0$. Suppose that $|S|,|C|,|P|,|D|\le M$ and $|S|+|P|+|Q|\le2.41\,M$, and 
 \]
 \end{lemma}
 
-The lemma plays the role that the bound for $\Lambda$ plays in \Sref{48} and \Sref{63}. Only the factor $0.92<1$ matters: each point of a cell other than $S\cap S'$ costs a factor of about $1/n$ in the number of pairs of configurations, and gains at most $2^{\kappa}$ for a charge $\kappa$; a gain of $2^{M}\approx n$ per point would cancel the cost.
+The lemma plays the role that the bound for $\Lambda$ plays in \Sref{48} and \Sref{63}. Only the factor $0.92<1$ matters: each point of a cell other than $S\cap S'$ costs a factor of about $1/n$ in the number of pairs of configurations, and gains at most $2^{\rho}$ for a charge $\rho$; a gain of $2^{M}\approx n$ per point would cancel the cost.
 
 \begin{proof}
 An arrow $u\to w$ is forbidden for both configurations if and only if $u\in X\cap X'$ and $w\in Y\cap Y'$ for a forbidden pair $X\to Y$ of $\omega$ and a forbidden pair $X'\to Y'$ of $\omega'$. So $\Lambda$ is the sum of the products $x_{XX'}\,x_{YY'}$ over all pairs of forbidden pairs. The sets that occur as $X$ are $C,P,S$, and those that occur as $Y$ are $S,P,Q,D$.
@@ -1160,11 +1160,11 @@ For instance, in row~3 we have $X=C$ and $X'=S'$, so $Y\in\{S,P,Q\}$ and $Y'=S'$
 \[
 \Lambda_0=\sum_{\text{rows}}x_{\text{source}}\cdot\bigl(\text{sum of the }x\text{ of its targets}\bigr).
 \]
-Split each row with its weight: write its product as $w$ times itself plus $(1-w)$ times itself, bound the first part by $w\,x_{\text{source}}$ times the last column, and leave the second part as $(1-w)\,x_{\text{source}}\,x_{\text{target}}$ for each target. Then $\Lambda_0\le\sum_{\text{cells}}\kappa_{\text{cell}}\,x_{\text{cell}}$, where $\kappa$ of a cell is $w$ times the last column for the row in which it is the source, plus $(1-w)\,x_{\text{source}}$ for every row in which it is a target. In units of $M$:
+Split each row with its weight: write its product as $w$ times itself plus $(1-w)$ times itself, bound the first part by $w\,x_{\text{source}}$ times the last column, and leave the second part as $(1-w)\,x_{\text{source}}\,x_{\text{target}}$ for each target. Then $\Lambda_0\le\sum_{\text{cells}}\rho_{\text{cell}}\,x_{\text{cell}}$, where $\rho$ of a cell is $w$ times the last column for the row in which it is the source, plus $(1-w)\,x_{\text{source}}$ for every row in which it is a target. In units of $M$:
 \begin{center}
 \begin{tabular}{lllc}
 \toprule
-cell & as source & as target & $\kappa/M$ at most\\
+cell & as source & as target & $\rho/M$ at most\\
 \midrule
 $C\cap C'$ & $0.38\cdot2.41$ & & $0.916$\\
 $C\cap P'$, $P\cap C'$ & $0.30$ & & $0.30$\\
@@ -1183,9 +1183,9 @@ $D\cap D'$ & & $0.72\,x_{PP'}/M$ & $0.72$\\
 \bottomrule
 \end{tabular}
 \end{center}
-The bounds in the last column use that the cells in one set add up to at most the size of that set: $x_{CC'}+x_{CS'}\le|C|$, $x_{CC'}+x_{SC'}\le|C'|$, $x_{CP'}+x_{SP'}\le|P'|$ and $x_{PC'}+x_{PS'}\le|P|$, all at most $M$. Every cell has $\kappa\le0.92\,M$, and the cells that do not appear have $\kappa=0$. Hence $\Lambda_0\le0.92\,M\,a$.
+The bounds in the last column use that the cells in one set add up to at most the size of that set: $x_{CC'}+x_{CS'}\le|C|$, $x_{CC'}+x_{SC'}\le|C'|$, $x_{CP'}+x_{SP'}\le|P'|$ and $x_{PC'}+x_{PS'}\le|P|$, all at most $M$. Every cell has $\rho\le0.92\,M$, and the cells that do not appear have $\rho=0$. Hence $\Lambda_0\le0.92\,M\,a$.
 \end{proof}
-\evidence{One AI referee check (S78), which derived the list of products and every $\kappa$ again. Arrow-by-arrow counts of $\Lambda$ for random pairs of configurations (40{,}000 pairs, and 30{,}421 in the referee pass) found no violation; a numerical search over overlap patterns gave a largest value of $\Lambda_0/(Ma)$ of about $0.74$ with $|Q|=0.4M$, and $0.77$ with $|Q|$ free.}
+\evidence{One AI referee check (S78), which derived the list of products and every $\rho$ again. Arrow-by-arrow counts of $\Lambda$ for random pairs of configurations (40{,}000 pairs, and 30{,}421 in the referee pass) found no violation; a numerical search over overlap patterns gave a largest value of $\Lambda_0/(Ma)$ of about $0.74$ with $|Q|=0.4M$, and $0.77$ with $|Q|$ free.}
 
 The size of $Q$ enters only through $|S|+|P|+|Q|\le2.41M$, in the first row. A larger set $P\cup Q$ forces a smaller weight there, and then the three cells that are both sources and targets are charged more.
 
@@ -1200,9 +1200,11 @@ Without $u$ this is frame $215$ (\Sref{45}). By \cref{lem:set-equations} a $3019
 S\text{ independent},\quad Z(S)=S\cup C,\quad Z(C)=\emptyset,\quad Z(P)=C,\quad Z(D)=P,\quad Z(A)=\emptyset .
 \]
 
-\begin{theorem}\stno{77}\label{thm:frame-30191}
+\begin{theorem}[superseded by \Sref{186}]\stno{77}\label{thm:frame-30191}
 Let $p=\frac12$. The probability that $\G_n$ has a $30191$-partition tends to $1$. So frame $30191$ is present at $p=\frac12$.
 \end{theorem}
+
+This is contained in \Sref{186} (\cref{rem:186}). We keep the proof: it is the first second moment with a choice, and \cref{app:six-point-theorems} refers to its computations.
 
 \emph{What is different from frame $215$.} Let $B$ be the set of points outside $S\cup C$ that receive no arrow from $C$. For frame $215$ the cluster of the third point can be taken to be all of $B$. Here $P$ must leave about $L$ points that receive no arrow from it (the cluster $D$), so it can have only about $L-\log_2L$ points; but it has to be a subset of $B$ that still receives an arrow from every point. So $P$ is a choice inside $B$, and a seed $S$ can have many partitions or none. This has two consequences. First, the number of sets $P$ for a given $S$ varies enormously with $|B|$, so the size of $B$ is prescribed, $|B|=b$; then a seed has at most $\binom b\ell$ configurations (with $\ell=|P|$), a polynomial in $n$. Second, two configurations can have the same seed; these pairs are a new range in the second moment. Otherwise the proof follows \Sref{45}, with \cref{lem:chain-coinciding} in place of the bound for $\Lambda$ in \Sref{48}.
 
@@ -1352,11 +1354,11 @@ Now let $P,P'\subseteq B$ be two different $\ell$-sets with $|P\setminus P'|=m'\
 \Pr(\text{r1 for both})\le\exp\bigl(-n_Y2^{-\ell}(2-2^{-m'})\bigr)\le(1+o(1))\,\Pr(\text{r1})^{2}\,e^{\lambda2^{-m'}}.
 \]
 
-\emph{(r2) for both.} For a point of $Y$ let $\xi=1$ if it receives no arrow from $P$, and $\xi'=1$ if it receives none from $P'$. Then $\Pr(\xi=1)=\Pr(\xi'=1)=\varrho:=2^{-\ell}$ and $\Pr(\xi=\xi'=1)=\varrho\,2^{-m'}$, independently for the points of $Y$. If $z$ points have $\xi=\xi'=1$, then $X_P=X_{P'}=d$ means that $d-z$ further points have $\xi=1$ only and $d-z$ have $\xi'=1$ only. With $\Lambda_Y=n_Y\varrho$,
+\emph{(r2) for both.} For a point of $Y$ let $\xi=1$ if it receives no arrow from $P$, and $\xi'=1$ if it receives none from $P'$. Then $\Pr(\xi=1)=\Pr(\xi'=1)=\varrho:=2^{-\ell}$ and $\Pr(\xi=\xi'=1)=\varrho\,2^{-m'}$, independently for the points of $Y$. If $z$ points have $\xi=\xi'=1$, then $X_P=X_{P'}=d$ means that $d-z$ further points have $\xi=1$ only and $d-z$ have $\xi'=1$ only. With $\lambda_Y=n_Y\varrho$,
 \[
-\Pr(X_P=X_{P'}=d)\le\sum_{z\ge0}\frac{(\Lambda_Y2^{-m'})^{z}}{z!}\Bigl(\frac{\Lambda_Y^{\,d-z}}{(d-z)!}\Bigr)^{2}(1-2\varrho+\varrho2^{-m'})^{n_Y-2d}\le(1+o(1))\Bigl(\frac{\Lambda_Y^{\,d}e^{-\Lambda_Y}}{d!}\Bigr)^{2}\exp\Bigl(\Lambda_Y2^{-m'}\Bigl(1+\frac{d^{2}}{\Lambda_Y^{2}}\Bigr)\Bigr),
+\Pr(X_P=X_{P'}=d)\le\sum_{z\ge0}\frac{(\lambda_Y2^{-m'})^{z}}{z!}\Bigl(\frac{\lambda_Y^{\,d-z}}{(d-z)!}\Bigr)^{2}(1-2\varrho+\varrho2^{-m'})^{n_Y-2d}\le(1+o(1))\Bigl(\frac{\lambda_Y^{\,d}e^{-\lambda_Y}}{d!}\Bigr)^{2}\exp\Bigl(\lambda_Y2^{-m'}\Bigl(1+\frac{d^{2}}{\lambda_Y^{2}}\Bigr)\Bigr),
 \]
-using $\Lambda_Y^{d-z}/(d-z)!\le(\Lambda_Y^{d}/d!)\,(d/\Lambda_Y)^{z}$. Since $\Pr(X_P=d)\ge(1-o(1))\Lambda_Y^{d}e^{-\Lambda_Y}/d!$ and $d/\Lambda_Y\le3$,
+using $\lambda_Y^{d-z}/(d-z)!\le(\lambda_Y^{d}/d!)\,(d/\lambda_Y)^{z}$. Since $\Pr(X_P=d)\ge(1-o(1))\lambda_Y^{d}e^{-\lambda_Y}/d!$ and $d/\lambda_Y\le3$,
 \[
 \Pr(\text{r2 for both})\le(1+o(1))\,\Pr(\text{r2})^{2}\,e^{10\lambda2^{-m'}} .
 \]
@@ -1459,8 +1461,8 @@ Frame $46973$ has four non-central points, and the arrows $y_1\to y_2$, $y_2\to 
 \toprule
 frame & $\mathsf r$ & $\mathsf q$ & $\mathsf t$ & $\mathsf w$ & fourth absent arrow & $N_{\mathsf t}$ & $N_{\mathsf w}$\\
 \midrule
-$46973$ (type A) & $y_3$ & $y_4$ & $y_2$ & $y_1$ & $\mathsf w\to\mathsf t$ & $\{\mathsf w\}$ & $\emptyset$\\
-$40699$ (type B) & $y_1$ & $y_3$ & $y_4$ & $y_2$ & $\mathsf t\to\mathsf w$ & $\emptyset$ & $\{\mathsf t\}$\\
+$46973$ (type A) & $y_3$ & $y_4$ & $y_2$ & $y_1$ & $\mathsf w\not\to\mathsf t$ & $\{\mathsf w\}$ & $\emptyset$\\
+$40699$ (type B) & $y_1$ & $y_3$ & $y_4$ & $y_2$ & $\mathsf t\not\to\mathsf w$ & $\emptyset$ & $\{\mathsf t\}$\\
 \bottomrule
 \end{tabular}
 \end{center}
@@ -1469,9 +1471,11 @@ By \cref{lem:set-equations}, with $R,Q,T,V$ the clusters of $\mathsf r,\mathsf q
 Z(R)=Q,\qquad Z(Q)=R\cup T,\qquad\begin{cases}Z(T)=V,\ \ Z(V)=\emptyset&\text{(type A),}\\ Z(T)=\emptyset,\ \ Z(V)=T&\text{(type B),}\end{cases}\qquad Z(A)=\emptyset.
 \]
 
-\begin{theorem}\stno{79}\label{thm:mutual-pair-frames}
+\begin{theorem}[superseded by \Sref{191}]\stno{79}\label{thm:mutual-pair-frames}
 Let $p=\frac12$. For each of the frames $46973$ and $40699$, the probability that $\G_n$ has a partition for it (a $46973$-partition, respectively a $40699$-partition) tends to $1$. So both frames are present at $p=\frac12$.
 \end{theorem}
+
+This is contained in \Sref{191} (\cref{rem:191}). We keep the proof, the first one with a mutual pair as the determining set.
 
 \emph{The idea.} There is no independent set here to organise the count, as in the earlier second-moment proofs. What takes its place is that the set $R$ determines everything: $Q$ is the set of points that send no arrow into $R$; then $T$ is what remains of $Z(Q)$; then $V$ is determined by $T$. So the count is of the sets $R$. The sets $R$ and $Q$ have no arrows between them in either direction, which has probability about $n^{-2L}$ for sets of $L$ points; there are about $n^{2L}/(L!)^{2}$ pairs of sets, and the factor $\binom{|R|+|T|}{|R|}\approx4^{L}=n^{2}$, the number of ways in which $Z(Q)$ can be divided into $R$ and $T$, makes the expected number large. Two sets $R$, $R'$ interfere in three ways, which are treated separately:
 \begin{itemize}
@@ -1628,7 +1632,7 @@ because $n4^{-g}=\varsigma^{2}/n\le8L^{2}/n$ and $8^{m'}<n^{3/4}$. Summing over 
 
 \section{Determined schemes}\label{sec:determined-schemes}
 
-The proofs for frame $215$ (\cref{sec:frame-215}) and for the chains from a seed (\cref{sec:chains-from-seed}) share one pattern. One independent set, the cluster of a seed, determines every other small cluster: each is the set of points that miss a cluster found earlier, or that this cluster misses, minus the clusters already found. The expected number of such configurations is then a product of Poisson probabilities, and the second moment is controlled by the number of absent arrows that two overlapping configurations must share. This section turns the pattern into a criterion. The criterion is a finite condition on the frame and some real parameters; for a given frame it is checked by computer, and the theorem proves presence from it.
+The proofs for frame $215$ (\cref{sec:frame-215}) and for the chains from a seed (\cref{sec:chains-from-seed}) share one pattern. One independent set, the cluster of a seed point, determines every other small cluster: each is the set of points that miss a cluster found earlier, or that this cluster misses, minus the clusters already found. The expected number of such configurations is then a product of Poisson probabilities, and the second moment is controlled by the number of absent arrows that two overlapping configurations must share. This section turns the pattern into a criterion. The criterion is a finite condition on the frame and some real parameters; for a given frame it is checked by computer, and the theorem proves presence from it.
 
 Throughout this section $p=\frac12$, so $q=\frac12$ and $L=\log_2n$. The frame $\F$ has a central point $x$ and the set $V$ of non-central points. As in \cref{sec:set-equations}, $N_t$ is the set of points of $\F$ with no arrow to $t$, and for a set $X$ of points of $\G$, $Z(X)$ is the set of points that send no arrow into $X$. We also write
 \[
@@ -1639,7 +1643,7 @@ We write $\pi(r;u)=u^re^{-u}/r!$ for the Poisson probabilities, as in \cref{sec:
 \subsection{Plain determined schemes}
 
 \begin{definition}\label{def:plain-scheme}
-A \emph{plain determined scheme} of $\F$ is a tuple $(K,s,\rho)$, where $K\subseteq V$ is the set of \emph{small} points, $s\in K$ is the \emph{seed}, and $\rho$ is a map from $K\setminus\{s\}$ to $\{\mathrm Z,\mathrm D\}\times K$, which gives the \emph{source} of each other small point. The points of $G=V\setminus K$ are \emph{large}. The following conditions must hold.
+A \emph{plain determined scheme} of $\F$ is a tuple $(K,s,\rho)$, where $K\subseteq V$ is the set of \emph{small} points, $s\in K$ is the \emph{seed point}, and $\rho$ is a map from $K\setminus\{s\}$ to $\{\mathrm Z,\mathrm D\}\times K$, which gives the \emph{source} of each other small point. The points of $G=V\setminus K$ are \emph{large}. The following conditions must hold.
 \begin{enumerate}[label=(S\arabic*)]
 \item\label{cond:det-S1} Every arrow between two points of $G\cup\{x\}$ is present, loops included, and so is every arrow between a point of $G$ and a point of $K$, in both directions.
 \item\label{cond:det-S2} $s$ has no loop; every other point of $K$ has a loop.
@@ -1656,7 +1660,7 @@ N_t&\subseteq\{s:\ t=s\}\cup\{Y:\ \rho(t)=(\mathrm D,Y)\}\cup\{\text{the Z-child
 \{c\in K:\ Y\not\to c\}&\subseteq\{s:\ Y=s\}\cup\{Y':\ \rho(Y)=(\mathrm Z,Y')\}\cup\{\text{the D-child of }Y\},
 \end{aligned}
 \end{equation}
-and the D-child and the Z-child do belong to these sets. In words: a small point is missed only by its own Z-child and, if it is a D-child, by its source; and it misses only its own D-child and, if it is a Z-child, its source. The seed misses itself.
+and the D-child and the Z-child do belong to these sets. In words: a small point is missed only by its own Z-child and, if it is a D-child, by its source; and it misses only its own D-child and, if it is a Z-child, its source. The seed point misses itself.
 
 \begin{definition}\label{def:scheme-exponent}
 For numbers $\beta=(\beta_t)_{t\text{ critical}}$ with $\beta_t>0$, the \emph{exponent} of the scheme is
@@ -1677,7 +1681,7 @@ It depends only on the position of $n$ (\cref{sec:tools}), the fractional part o
 \end{definition}
 
 \begin{definition}\label{def:overlap-constant}
-Put $\kappa_t=1$ for a critical point $t$ and $\kappa_t=\max\bigl(1,2^{a_{Y_t}+1}\bigr)$ for a leaf $t$. Let $\hat F$ be the set of pairs $(a,b)\in K\times K$ with $a\not\to b$; it contains $(s,s)$, and $F_*=\hat F\setminus\{(s,s)\}$ is the set of own pairs. For a matrix $\eta=(\eta_{XX'})_{X,X'\in K}$ of non-negative numbers with $\eta_{ss}=0$, row sums $\sum_{X'}\eta_{XX'}\le\kappa_X$ and column sums $\sum_X\eta_{XX'}\le\kappa_{X'}$, let
+Put $\hat k_t=1$ for a critical point $t$ and $\hat k_t=\max\bigl(1,2^{a_{Y_t}+1}\bigr)$ for a leaf $t$ (so that $k_t\le\hat k_tL+1$, see the sizes below). Let $\hat F$ be the set of pairs $(a,b)\in K\times K$ with $a\not\to b$; it contains $(s,s)$, and $F_*=\hat F\setminus\{(s,s)\}$ is the set of own pairs. For a matrix $\eta=(\eta_{XX'})_{X,X'\in K}$ of non-negative numbers with $\eta_{ss}=0$, row sums $\sum_{X'}\eta_{XX'}\le\hat k_X$ and column sums $\sum_X\eta_{XX'}\le\hat k_{X'}$, let
 \[
 \Lambda_0(\eta)=\sum\eta_{aa'}\,\eta_{bb'},
 \]
@@ -1690,25 +1694,25 @@ Here $\eta_{XX'}$ will be the number of common points of the cluster of $X$ in o
 Let $p=\frac12$. Suppose that $\F$ has a plain determined scheme, with window starts such that $\Phi_{\min}>0$ and with an overlap constant $\tau<1$. Then the probability that a random frame has an $\F$-partition tends to $1$, so $\F$ is present.
 \end{theorem}
 
-\statementfigure{184}{Left: the frame with six non-central points of code $17045512175$, one of the classes the theorem settles. Right: its scheme, the seed $y_6$ with a D-child $y_5$ and a Z-child $y_3$, and the points derived from these; every cluster is determined by the cluster of the seed.}{fig:184}
+\statementfigure{184}{Left: the frame with six non-central points of code $17045512175$, one of the classes the theorem settles. Right: its scheme, the seed point $y_6$ with a D-child $y_5$ and a Z-child $y_3$, and the points derived from these; every cluster is determined by the cluster of the seed.}{fig:184}
 
-The frame of \cref{fig:184} has code $17045512175$ and six non-central points; its absent arrows among them are $y_1\to y_5$, $y_3\to y_2$, $y_3\to y_6$, $y_5\to y_4$, $y_6\to y_5$ and the loop at $y_6$. Its scheme has the seed $s=y_6$; $y_5$ is the D-child of $y_6$ and $y_3$ its Z-child; $y_4$ is the D-child and $y_1$ the Z-child of $y_5$; and $y_2$ is the D-child of $y_3$. The critical points are $y_6,y_5,y_3$, the leaves $y_4,y_1,y_2$. Its worst exponent is about $0.3069$, the smallest among the classes the theorem settles.
+The frame of \cref{fig:184} has code $17045512175$ and six non-central points; its absent arrows among them are $y_1\not\to y_5$, $y_3\not\to y_2$, $y_3\not\to y_6$, $y_5\not\to y_4$, $y_6\not\to y_5$ and the loop at $y_6$. Its scheme has the seed point $s=y_6$; $y_5$ is the D-child of $y_6$ and $y_3$ its Z-child; $y_4$ is the D-child and $y_1$ the Z-child of $y_5$; and $y_2$ is the D-child of $y_3$. The critical points are $y_6,y_5,y_3$, the leaves $y_4,y_1,y_2$. Its worst exponent is about $0.3069$, the smallest among the classes the theorem settles.
 
 \begin{remark}[What is checked by computer]\label{rem:det-checked}
 For a given frame the hypotheses of \cref{thm:plain-schemes} are finite conditions, and they are checked by computer as follows.
 \begin{itemize}
 \item \emph{The scheme.} All plain determined schemes of $\F$ are enumerated; \ref{cond:det-S1} to \ref{cond:det-S4} are combinatorial conditions on the arrows.
 \item \emph{The windows and $\Phi_{\min}$.} Window starts are searched on the grid $\frac18\mathbb Z\cap[-4,3)$. For given starts, $\Phi$ is minimised exactly over the positions. Between consecutive breakpoints (the positions where some $\beta_t(n)$ jumps from one end of its window to the other) every term of $\Phi$ is a concave function of $\ln\beta_t$, and all the $\ln\beta_t$ move together with the position, so the minimum on each piece is at one of its ends. The program evaluates $\Phi$ at distance $10^{-9}$ inside each end, which is harmless given the margins found (at least $0.3$ for the classes of this theorem; the same offset is used for \cref{thm:leaf-groups} and \Sref{186}, where the smallest margins are $0.2345$ and $0.0091$, still far above it).
-\item \emph{The overlap constant.} The leaf sizes $\kappa_t$ are rounded up to multiples of $\frac1{64}$, which only weakens the certificate. A bound $\tau$ is certified by a weighting: each product $\eta_A\eta_B$ in $\Lambda_0$ is split into parts, each bounded by $\eta_A$ times a row or column sum that contains $B$, or by $\eta_B$ times a row or column sum that contains $A$, and each row or column sum is at most the $\kappa$ of its point. An exact linear program over the rationals chooses the weights so that the total charge on each cell is at most $\tau$; since every row or column sum is at most its $\kappa$, this gives $\Lambda_0\le\tau\Sigma$. The resulting certificate is checked again independently of the solver.
+\item \emph{The overlap constant.} The leaf sizes $\hat k_t$ are rounded up to multiples of $\frac1{64}$, which only weakens the certificate. A bound $\tau$ is certified by a weighting: each product $\eta_A\eta_B$ in $\Lambda_0$ is split into parts, each bounded by $\eta_A$ times a row or column sum that contains $B$, or by $\eta_B$ times a row or column sum that contains $A$, and each row or column sum is at most the $\hat k$ of its point. An exact linear program over the rationals chooses the weights so that the total charge on each cell is at most $\tau$; since every row or column sum is at most its $\hat k$, this gives $\Lambda_0\le\tau\Sigma$. The resulting certificate is checked again independently of the solver.
 \end{itemize}
-The certified $\tau$ is an upper bound for the best overlap constant, not always the true value: for frames $215$, $30639$ and $16239$ it is exactly $\frac23$, the true maximum, but for the class $33687600637$ (six non-central points; absent arrows $y_1\to y_2$, $y_2\to y_4$, $y_4\to y_3$, $y_5\to y_4$, $y_5\to y_6$ and the loop at $y_6$) the certificate is $\frac{10}{11}$ while a numerical maximisation gives about $0.80$. What the theorem proves, given these three facts about $\F$, is presence; the proof below uses nothing else about the frame.
+The certified $\tau$ is an upper bound for the best overlap constant, not always the true value: for frames $215$, $30639$ and $16239$ it is exactly $\frac23$, the true maximum, but for the class $33687600637$ (six non-central points; absent arrows $y_1\not\to y_2$, $y_2\not\to y_4$, $y_4\not\to y_3$, $y_5\not\to y_4$, $y_5\not\to y_6$ and the loop at $y_6$) the certificate is $\frac{10}{11}$ while a numerical maximisation gives about $0.80$. What the theorem proves, given these three facts about $\F$, is presence; the proof below uses nothing else about the frame.
 \end{remark}
 
 \subsection{The proof of \texorpdfstring{\cref{thm:plain-schemes}}{the theorem}}
 
 Constants $C,C_0,C_1,\dots$ depend only on $\F$, the scheme and the window starts, and ``for large $n$'' is understood throughout.
 
-\paragraph{Sizes.} For a critical point $t$, $k_t=L-\log_2L-\log_2\beta_t(n)$, so $L-\log_2L-C\le k_t\le L$ for large $n$, as $\beta_t(n)>2^{a_t}$. A leaf has $L-1\le k_t\le\kappa_tL+1$. Every $t\in K$ has $n2^{-k_t}\le C_0L$, and a leaf has $n2^{-k_t}\le2$: for $k_t=\lceil L\rceil$ this is clear, and for $k_t=\lfloor\beta_YL\rfloor$ with $\beta_Y\ge1$ we have $n2^{-k_t}\le2n^{1-\beta_Y}\le2$. Write $k=k_s$ and $U=n2^{-k}=\beta_s(n)L$.
+\paragraph{Sizes.} For a critical point $t$, $k_t=L-\log_2L-\log_2\beta_t(n)$, so $L-\log_2L-C\le k_t\le L$ for large $n$, as $\beta_t(n)>2^{a_t}$. A leaf has $L-1\le k_t\le\hat k_tL+1$. Every $t\in K$ has $n2^{-k_t}\le C_0L$, and a leaf has $n2^{-k_t}\le2$: for $k_t=\lceil L\rceil$ this is clear, and for $k_t=\lfloor\beta_YL\rfloor$ with $\beta_Y\ge1$ we have $n2^{-k_t}\le2n^{1-\beta_Y}\le2$. Write $k=k_s$ and $U=n2^{-k}=\beta_s(n)L$.
 
 \begin{definition}\label{def:det-configuration}
 A \emph{configuration} is a family $\omega=(P_t)_{t\in K}$ of disjoint sets of points of $\G$ with $|P_t|=k_t$. We write $\mathcal U=\bigcup_tP_t$, and $O$ for the set of the other $n_O$ points. $G_\omega$ is the event that the following hold.
@@ -1739,11 +1743,11 @@ In the same way \ref{cond:det-R1} and \ref{cond:det-R3} give $D(P_Y)=\bigcup_{c\
 
 With probability tending to $1$ every point has at least $|B_t|/4$ successors in every block, by Chernoff's inequality and a union bound. So, by \cref{lem:det-unique}(b), it suffices to show that $\Pr(W=0)\to0$.
 
-\paragraph{The probability of one configuration.} Given that $S$ is independent, all configurations with $P_s=S$ have the same probability $\gamma$ of $G_\omega$. Let
+\paragraph{The probability of one configuration.} Given that $S$ is independent, all configurations with $P_s=S$ have the same probability $\pi_0$ of $G_\omega$. Let
 \[
 N_\omega=\binom{n-k}{(k_t)_{t\ne s},\,n_O}
 \]
-be their number. By \cref{lem:det-unique}(a), $\sigma:=\Pr(S\text{ good}\mid S\text{ independent})=N_\omega\gamma$, and $\E W=A_k\sigma$ with $A_k=\binom nk2^{-k^2}$.
+be their number. By \cref{lem:det-unique}(a), $\sigma:=\Pr(S\text{ good}\mid S\text{ independent})=N_\omega\pi_0$, and $\E W=\mathcal I_k\sigma$ with $\mathcal I_k=\binom nk2^{-k^2}$.
 
 The arrows that \ref{cond:det-R1} requires to be absent are those of $P_a\times P_b$ for $(a,b)\in F_*$: there are $\sum_{(a,b)\in F_*}k_ak_b$ of them, none inside $S$. A point $v\in O$ has the requirements of \ref{cond:det-R2} for every $t\in K$ and of \ref{cond:det-R3} for every $Y$ with a D-child. They concern the arrows between $v$ and $\mathcal U$, and hold with probability
 \[
@@ -1751,7 +1755,7 @@ e_0=\prod_{t\in K}\bigl(1-2^{-k_t}\bigr)\prod_{Y\text{ with a D-child}}\bigl(1-2
 \]
 independently for different $v$. The requirements of the points of $\mathcal U$ concern arrows with both ends in $\mathcal U$ that are neither required absent by \ref{cond:det-R1} nor inside $S$: a requirement ``$u\in P_a$ sends an arrow into $P_t$'' occurs only if $a\notin N_t$, that is $(a,t)\notin\hat F$, and ``$u\in P_c$ receives an arrow from $P_Y$'' only if $(Y,c)\notin\hat F$. Each fails with probability at most $C_0L/n$, and there are $O(L)$ of them. Hence
 \begin{equation}\label{eq:det-config-prob}
-\gamma=2^{-\sum_{F_*}k_ak_b}\,e_0^{\,n_O}\,\iota,\qquad1-C_1L^2/n\le\iota\le1 .
+\pi_0=2^{-\sum_{F_*}k_ak_b}\,e_0^{\,n_O}\,\iota,\qquad1-C_1L^2/n\le\iota\le1 .
 \end{equation}
 
 \begin{lemma}\label{lem:det-first-moment}
@@ -1759,7 +1763,7 @@ For large $n$, $\E W\ge L^{-C}e^{L\Phi_{\min}}$. In particular $\E W\to\infty$, 
 \end{lemma}
 
 \begin{proof}
-By \ref{cond:det-S4}, $F_*$ consists of the own pairs, one for each derived point $t$, and its factor $2^{-k_tk_{Y_t}}$ combines with the factor $n^{k_t}/k_t!$ of $N_\omega$ to $(\beta_{Y_t}L)^{k_t}/k_t!$, where $\beta_{Y_t}=\beta_{Y_t}(n)$. With $A_k\ge(1-o(1))U^k/k!$, $N_\omega\ge(1-o(1))\prod_{t\ne s}n^{k_t}/k_t!$ and $e_0^{n_O}\ge(1-o(1))\exp\bigl(-n\sum_t2^{-k_t}-n\sum_Y2^{-k_Y}\bigr)$, we get
+By \ref{cond:det-S4}, $F_*$ consists of the own pairs, one for each derived point $t$, and its factor $2^{-k_tk_{Y_t}}$ combines with the factor $n^{k_t}/k_t!$ of $N_\omega$ to $(\beta_{Y_t}L)^{k_t}/k_t!$, where $\beta_{Y_t}=\beta_{Y_t}(n)$. With $\mathcal I_k\ge(1-o(1))U^k/k!$, $N_\omega\ge(1-o(1))\prod_{t\ne s}n^{k_t}/k_t!$ and $e_0^{n_O}\ge(1-o(1))\exp\bigl(-n\sum_t2^{-k_t}-n\sum_Y2^{-k_Y}\bigr)$, we get
 \[
 \E W\ge c\,\frac{U^k}{k!}\prod_{t\ne s}\frac{(\beta_{Y_t}L)^{k_t}}{k_t!}\,\exp\Bigl(-L\sum_{t\in K}\beta_t-L\sum_{Y\text{ with a D-child}}\beta_Y\Bigr),
 \]
@@ -1769,7 +1773,7 @@ where $\beta_t=n2^{-k_t}/L\le2/L$ for a leaf. Each critical $Y$ contributes $e^{
 \item For a derived critical $t$, in the same way, $\pi(k_t;\beta_YL)\ge L^{-C}e^{L(1+\ln\beta_Y-\beta_Y)}$.
 \item For a leaf with $\beta_Y<1$ and $k_t=\lceil L\rceil$: $\pi(k_t;\beta_YL)\ge L^{-C}e^{L(1+\ln\beta_Y-\beta_Y)}$, since $\beta_Y\ge2^{a_Y}$ is bounded below. For a leaf with $\beta_Y\ge1$: $\pi(\lfloor u\rfloor;u)\ge1/(e\sqrt u)$.
 \end{itemize}
-Multiplying, $\E W\ge L^{-C}e^{L\Phi(\beta(n))}\ge L^{-C}e^{L\Phi_{\min}}$. Finally $A_k\le U^k/k!\le e^U\le n^C$, so $\sigma=\E W/A_k\ge n^{-C}$.
+Multiplying, $\E W\ge L^{-C}e^{L\Phi(\beta(n))}\ge L^{-C}e^{L\Phi_{\min}}$. Finally $\mathcal I_k\le U^k/k!\le e^U\le n^C$, so $\sigma=\E W/\mathcal I_k\ge n^{-C}$.
 \end{proof}
 
 For frame $215$ this regrouping reproduces the exponent of \Sref{46}.
@@ -1789,14 +1793,14 @@ where
 \[
 \Lambda=|\mathcal A(\omega)\cap\mathcal A(\omega')|+|\mathcal A(\omega)\cap S'^2|+|\mathcal A(\omega')\cap S^2|=\sum\eta_{aa'}\eta_{bb'},
 \]
-summed over the pairs $\bigl((a,b),(a',b')\bigr)\in\hat F\times\hat F$ other than $\bigl((s,s),(s,s)\bigr)$, with $\eta_{XX'}=|P_X\cap P'_{X'}|$. (Here $\mathcal A(\omega)\cap S^2=\emptyset$, since only $P_s$ lies in $S$.) Let $\Sigma=\sum_{(X,X')\ne(s,s)}\eta_{XX'}$. The products with exactly one factor $\eta_{ss}=i$ add up to at most $2i\Sigma$: for the first cell $(s,s)$ each second cell occurs at most once, and vice versa. The other products form $\Lambda_0$ evaluated at the matrix $\eta$ with $\eta_{ss}$ replaced by $0$, whose row and column sums are at most $k_X\le\kappa_X(L+C)$. Since $\Lambda_0$ is homogeneous of degree $2$, the overlap constant gives
+summed over the pairs $\bigl((a,b),(a',b')\bigr)\in\hat F\times\hat F$ other than $\bigl((s,s),(s,s)\bigr)$, with $\eta_{XX'}=|P_X\cap P'_{X'}|$. (Here $\mathcal A(\omega)\cap S^2=\emptyset$, since only $P_s$ lies in $S$.) Let $\Sigma=\sum_{(X,X')\ne(s,s)}\eta_{XX'}$. The products with exactly one factor $\eta_{ss}=i$ add up to at most $2i\Sigma$: for the first cell $(s,s)$ each second cell occurs at most once, and vice versa. The other products form $\Lambda_0$ evaluated at the matrix $\eta$ with $\eta_{ss}$ replaced by $0$, whose row and column sums are at most $k_X\le\hat k_X(L+C)$. Since $\Lambda_0$ is homogeneous of degree $2$, the overlap constant gives
 \[
 \Lambda\le2i\Sigma+\tau(L+C)\Sigma\le(\tau+2\varepsilon+o(1))L\Sigma .
 \]
 
 \emph{Outside points} are handled exactly as in \Sref{48}. Each has at most $2|K|$ requirements for each configuration, each failing with probability at most $C_0L/n$; joint failures in the same direction for sets $X,X'$ have probability $2^{-|X\cup X'|}$, and mixed ones at most $(C_0L/n)^2$. So the outside points contribute $e_0^{2|V_{\mathrm{out}}|}\Delta$, where $V_{\mathrm{out}}$ is the set of points outside $\mathcal U\cup\mathcal U'$, with $\Delta\le e^{C/L}$ unless $|P_X\cap P'_{X'}|>|P'_{X'}|-2\log_2L$ for some $(X,X')\ne(s,s)$ (a \emph{large overlap}), and $\Delta\le e^{CL}$ always. With \eqref{eq:det-config-prob},
 \[
-\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\gamma^2\,2^{\Lambda}\,\Delta .
+\Pr(G_\omega\wedge G_{\omega'})\le(1+o(1))\,\pi_0^2\,2^{\Lambda}\,\Delta .
 \]
 
 \emph{Counting.} Forcing a point of $P_X$ into $S'$, or a point of $P'_{X'}$ into a given set of at most $|\mathcal U|\le C_2L$ points, changes the number of choices by a factor of at most $C_2L\cdot\max_Xk_X/(n-C_2L)\le C_3L^2/n$. So at most $(1+o(1))N_\omega^2(C_3L^2/n)^{\Sigma}$ pairs of configurations have given overlaps.
@@ -1818,7 +1822,7 @@ For independent $k$-sets $S,S'$ with $|S\setminus S'|=m$, $1\le m\le\varepsilon 
 \begin{proof}
 As in \Sref{49}. For a configuration $\omega$ with $P_s=S$, the additional conditioning helps \ref{cond:det-R1} only through the arrows of $\mathcal A(\omega)$ that lie inside $S'$. A point of $P_a\cap S'$ with $a\ne s$ lies in $S'\setminus S$; let $y_a=|P_a\cap S'|$, so $\sum_ay_a\le m$. The arrows of $\mathcal A(\omega)$ inside $S'$ between two clusters other than $P_s$ number at most $m^2$, and those with one end in $P_s$ at most $k\sum_ay_a$. Dropping the requirements of the points of $S'$ costs a factor $1+o(1)$. So
 \[
-\Pr(G_\omega\mid S,S'\text{ independent})\le(1+o(1))\,\gamma\,2^{k\sum_ay_a+m^2},
+\Pr(G_\omega\mid S,S'\text{ independent})\le(1+o(1))\,\pi_0\,2^{k\sum_ay_a+m^2},
 \]
 and $2^k=n/U$. The number of $\omega$ with given $(y_a)$ is at most $(1+o(1))N_\omega\prod_a(mk_a/n)^{y_a}$. Hence the probability is at most
 \[
@@ -1845,15 +1849,15 @@ Each range has at most $L+1$ terms, and all but the first tend to $0$. So $\E W^
 \subsection{What the theorem covers}
 
 \begin{remark}[Frames $215$, $30639$ and $16239$]\label{rem:det-contains}
-Frame $215$ (absent arrows $y_2\to y_1$, $y_2\to y_3$ and the loop at $y_3$) has the scheme with seed $y_3$, Z-child $y_2$ of $y_3$ and D-child $y_1$ of $y_2$. Frame $30639$ (absent arrows $y_2\to y_1$, $y_2\to y_3$, $y_3\to y_4$ and the loop at $y_4$) has the seed $y_4$, with $y_3$ the Z-child of $y_4$, $y_2$ the Z-child of $y_3$ and $y_1$ the D-child of $y_2$. Frame $16239$ (absent arrows $y_2\to y_1$, $y_2\to y_4$, $y_4\to y_3$ and the loop at $y_4$) has the seed $y_4$, with $y_2$ its Z-child, $y_3$ its D-child, and $y_1$ the D-child of $y_2$. With windows as in \Sref{46}, up to the choice of the starts, the worst exponents are $0.504$, $0.451$ and $0.504$, and the overlap constant is $\frac23$ in each case, the constant of \Sref{63}. So \cref{thm:plain-schemes} contains \Sref{45} (\cref{sec:frame-215}) and \Sref{62} (\cref{sec:chains-from-seed}).
+Frame $215$ (absent arrows $y_2\not\to y_1$, $y_2\not\to y_3$ and the loop at $y_3$) has the scheme with seed point $y_3$, Z-child $y_2$ of $y_3$ and D-child $y_1$ of $y_2$. Frame $30639$ (absent arrows $y_2\not\to y_1$, $y_2\not\to y_3$, $y_3\not\to y_4$ and the loop at $y_4$) has the seed point $y_4$, with $y_3$ the Z-child of $y_4$, $y_2$ the Z-child of $y_3$ and $y_1$ the D-child of $y_2$. Frame $16239$ (absent arrows $y_2\not\to y_1$, $y_2\not\to y_4$, $y_4\not\to y_3$ and the loop at $y_4$) has the seed point $y_4$, with $y_2$ its Z-child, $y_3$ its D-child, and $y_1$ the D-child of $y_2$. With windows as in \Sref{46}, up to the choice of the starts, the worst exponents are $0.504$, $0.451$ and $0.504$, and the overlap constant is $\frac23$ in each case, the constant of \Sref{63}. So \cref{thm:plain-schemes} contains \Sref{45} (\cref{sec:frame-215}) and \Sref{62} (\cref{sec:chains-from-seed}).
 \end{remark}
 
 \begin{remark}[Classes settled, and consistency]\label{rem:det-classes}
-In the classifier of \cref{ch:the-classification-of-small-frames}, \cref{thm:plain-schemes} and the theorems that extend it (\cref{thm:leaf-groups} below and \Sref{186}, \Sref{187}) form one rule, with status MOMENT, placed after all the older rules, so that it changes only frames that would otherwise be open. \Cref{thm:plain-schemes} alone settles $51$ classes with six non-central points that were open when it was found (of $4{,}923$ open classes then; later rules have reduced the open classes to $3{,}412$). They are typically frame $215$ or $30639$ with further derived points, or with a further branch on the seed. Their smallest worst exponent is $0.3069$ and their largest certified overlap constant $\frac{10}{11}$. At five or fewer non-central points the rule changes nothing: in the rule chain it is the first and only rule for no class. The theorem does apply to $4$, $12$ and $33$ classes with three, four and five non-central points, all present by earlier rules, and to no class that the classifier settles as absent or oscillating, as it must not.
+In the classifier of \cref{ch:the-classification-of-small-frames}, \cref{thm:plain-schemes} and the theorems that extend it (\cref{thm:leaf-groups} below and \Sref{186}, \Sref{187}) form one rule, with status MOMENT, placed after all the older rules, so that it changes only frames that would otherwise be open. \Cref{thm:plain-schemes} alone settles $51$ classes with six non-central points that were open when it was found (of $4{,}923$ open classes then; later rules have reduced the open classes to $3{,}412$). They are typically frame $215$ or $30639$ with further derived points, or with a further branch on the seed point. Their smallest worst exponent is $0.3069$ and their largest certified overlap constant $\frac{10}{11}$. At five or fewer non-central points the rule changes nothing: in the rule chain it is the first and only rule for no class. The theorem does apply to $4$, $12$ and $33$ classes with three, four and five non-central points, all present by earlier rules, and to no class that the classifier settles as absent or oscillating, as it must not.
 \end{remark}
 
 \begin{remark}[What it does not cover]\label{rem:det-not-covered}
-The scheme cannot have two points with the same source and kind, except leaves (\cref{thm:leaf-groups}); a point chosen as a subset of its source set, as in \Sref{77} (\Sref{186} allows one such choice with only leaves below it); two seeds (but see \Sref{191} for a pair root); or a seed with a loop. In the search that led to the theorem, these extensions give positive first-moment exponents for about $140$ further open classes with six non-central points, but their second moment needs a further range of overlaps, pairs of configurations with the same seed, as in \Sref{77}.
+The scheme cannot have two points with the same source and kind, except leaves (\cref{thm:leaf-groups}); a point chosen as a subset of its source set, as in \Sref{77} (\Sref{186} allows one such choice with only leaves below it); two seed points (but see \Sref{191} for a pair root); or a seed point with a loop. In the search that led to the theorem, these extensions give positive first-moment exponents for about $140$ further open classes with six non-central points, but their second moment needs a further range of overlaps, pairs of configurations with the same seed, as in \Sref{77}.
 \end{remark}
 
 \subsection{Leaf groups}
@@ -1873,7 +1877,7 @@ For a determined scheme with leaf groups, the exponent $\Phi$, the sizes and the
 \end{equation}
 So $\ell_1=\ell$.
 \item \emph{Sizes.} A group $X$ gets $k_X=\lceil rL\rceil$ points if $\beta_Y(n)<r$, and $k_X=\lfloor\beta_Y(n)L\rfloor$ otherwise.
-\item \emph{Overlap bound.} Each group is one cluster $X$ in the matrix $\eta$, with $\kappa_X=\max(r,2^{a_Y+1})$, and $\hat F$ is taken with each group as one point (all its leaves have the same absent pairs).
+\item \emph{Overlap bound.} Each group is one cluster $X$ in the matrix $\eta$, with $\hat k_X=\max(r,2^{a_Y+1})$, and $\hat F$ is taken with each group as one point (all its leaves have the same absent pairs).
 \end{itemize}
 \end{definition}
 
@@ -1888,7 +1892,7 @@ As for \cref{thm:plain-schemes}, with each leaf group $\{l_1,\dots,l_r\}$ with s
 \item \emph{\Cref{lem:det-unique}.} (a) $X$ is determined by $P_Y$ exactly as a single leaf is, as $Z(P_Y)$ or $D(P_Y)$ without the clusters of smaller depth, and its parts by the indices. (b) Take $P_{l_j}=X_j$. Then $Z(X_j)=\bigcup_{c\in N_{l_j}}P_c$: the points of $P_Y$ send no arrow into $X$ if $*=\mathrm D$, by \ref{cond:det-R1}, and every other point sends one into $X_j$, by \ref{cond:det-R2} for the part. The twins $l_j$ have all arrows among themselves, so no further absent arrow is required, and \cref{lem:set-equations} applies as before.
 \item \emph{The probability of one configuration.} A point of $O$ has one requirement for each part, failing with probability at most $2^{-\lfloor k_X/r\rfloor}\le4/n$, since $\lfloor k_X/r\rfloor\ge L-2$. So it still has at most $2|K|$ requirements, each failing with probability at most $C_0L/n$, and \eqref{eq:det-config-prob} holds.
 \item \emph{\Cref{lem:det-first-moment}.} The group contributes the Poisson probability $\pi(k_X;\beta_YL)$, paired with the factor $e^{-\beta_YL}$ of $Y$ for this child, and, for its parts, $e^{-n\sum_j2^{-|X_j|}}\ge e^{-4r}$. For $\beta_Y<r$ and $k_X=\lceil rL\rceil$, $\pi(k_X;\beta_YL)\ge L^{-C}e^{L(r(1+\ln(\beta_Y/r))-\beta_Y)}$; for $\beta_Y\ge r$, $\pi(\lfloor u\rfloor;u)\ge1/(e\sqrt u)$. So $\E W\ge L^{-C}e^{L\Phi_{\min}}$ with the exponent with leaf groups.
-\item \emph{\Cref{lem:det-few-common,lem:det-many-common} and the second moment} are unchanged, except for wording: the clusters of the configuration are the critical clusters and the groups, of sizes at most $\kappa_X(L+C)$; the arrows required absent are those of the own pairs; and the bound $\Lambda\le2i\Sigma+\tau(L+C)\Sigma$ uses the overlap constant with each group as one cluster. In the bound for the outside points, a large overlap is taken between requirement sets (the parts $X_j$ and the critical clusters), since the joint failures concern those. As every part has at least $L-2$ points, a large overlap still forces $\Sigma\ge L/2$, and the argument goes through.\qedhere
+\item \emph{\Cref{lem:det-few-common,lem:det-many-common} and the second moment} are unchanged, except for wording: the clusters of the configuration are the critical clusters and the groups, of sizes at most $\hat k_X(L+C)$; the arrows required absent are those of the own pairs; and the bound $\Lambda\le2i\Sigma+\tau(L+C)\Sigma$ uses the overlap constant with each group as one cluster. In the bound for the outside points, a large overlap is taken between requirement sets (the parts $X_j$ and the critical clusters), since the joint failures concern those. As every part has at least $L-2$ points, a large overlap still forces $\Sigma\ge L/2$, and the argument goes through.\qedhere
 \end{itemize}
 \end{proof}
 \evidence{One AI referee check (S185), which checked the twin claim, \eqref{eq:scheme-N} for groups, each step and the checker. Independently it found exactly one scheme for each of the $21$ new classes below, all with groups of two or three twins; worst exponents and numerical overlap maxima for three of them agreed with the checker; $\ln\E W/L$ matched $\Phi(\beta(n))$; and the counts were reproduced. The hypotheses are checked by \texttt{thesis/scripts/thm184\_check.py --groups}.}
@@ -1898,11 +1902,11 @@ In a division of a set among critical clusters, each way of dividing has to sati
 \end{remark}
 
 \begin{remark}[Frame $29951$]\label{rem:leaf-groups-29951}
-Frame $29951$ (absent arrows $y_3\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$) has a scheme with seed $y_4$, Z-child $y_3$, and a D-group of two leaves $y_1,y_2$ with source $y_3$; the points $y_1,y_2$ are twins. Its exponent is exactly $0$ at the best position ($2\ln2-2\ln2$) and negative elsewhere, with $\Phi_{\min}\approx-0.24$, so no window starts give a positive exponent and the theorem does not apply. It must not: frame $29951$ is absent by \Sref{76}, which settles this borderline case.
+Frame $29951$ (absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$ and the loop at $y_4$) has a scheme with seed point $y_4$, Z-child $y_3$, and a D-group of two leaves $y_1,y_2$ with source $y_3$; the points $y_1,y_2$ are twins. Its exponent is exactly $0$ at the best position ($2\ln2-2\ln2$) and negative elsewhere, with $\Phi_{\min}\approx-0.24$, so no window starts give a positive exponent and the theorem does not apply. It must not: frame $29951$ is absent by \Sref{76}, which settles this borderline case.
 \end{remark}
 
 \begin{remark}[Classes settled]\label{rem:leaf-groups-classes}
-\Cref{thm:leaf-groups} settles $72$ classes with six non-central points that were open when it was found: the $51$ of \cref{thm:plain-schemes} and $21$ more, each with a leaf group of two or three. Over all $72$ the smallest worst exponent is $0.2345$ and the largest certified overlap constant $\frac{10}{11}$ (among the $21$ new ones, $\frac{155}{171}$). An example is the class $4294965183$ (absent arrows $y_2\to y_1$, $y_2\to y_6$, $y_6\to y_3$, $y_6\to y_4$, $y_6\to y_5$ and the loop at $y_6$): seed $y_6$, Z-child $y_2$ of $y_6$, a D-group of three twin leaves $y_3,y_4,y_5$ on $y_6$, and the D-child $y_1$ of $y_2$; its worst exponent is about $0.2345$. The theorem applies to $5$, $17$ and $53$ classes with three, four and five non-central points, $75$ in all against $49$ for \cref{thm:plain-schemes}, all present by earlier rules, and to no class settled as absent or oscillating. Together with \Sref{186} and \Sref{187}, the rule of \cref{rem:det-classes} settles $132$ classes with six non-central points: $100$ by \cref{thm:plain-schemes,thm:leaf-groups} and \Sref{186}, and $32$ more by \Sref{187}.
+\Cref{thm:leaf-groups} settles $72$ classes with six non-central points that were open when it was found: the $51$ of \cref{thm:plain-schemes} and $21$ more, each with a leaf group of two or three. Over all $72$ the smallest worst exponent is $0.2345$ and the largest certified overlap constant $\frac{10}{11}$ (among the $21$ new ones, $\frac{155}{171}$). An example is the class $4294965183$ (absent arrows $y_2\not\to y_1$, $y_2\not\to y_6$, $y_6\not\to y_3$, $y_6\not\to y_4$, $y_6\not\to y_5$ and the loop at $y_6$): seed point $y_6$, Z-child $y_2$ of $y_6$, a D-group of three twin leaves $y_3,y_4,y_5$ on $y_6$, and the D-child $y_1$ of $y_2$; its worst exponent is about $0.2345$. The theorem applies to $5$, $17$ and $53$ classes with three, four and five non-central points, $75$ in all against $49$ for \cref{thm:plain-schemes}, all present by earlier rules, and to no class settled as absent or oscillating. Together with \Sref{186} and \Sref{187}, the rule of \cref{rem:det-classes} settles $132$ classes with six non-central points: $100$ by \cref{thm:plain-schemes,thm:leaf-groups} and \Sref{186}, and $32$ more by \Sref{187}.
 \end{remark}
 
 % Chapter 6, part D2: Extensions of the determined schemes. Drafted from statements 186, 187, 191; not reviewed by a person.
@@ -1911,7 +1915,7 @@ Frame $29951$ (absent arrows $y_3\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the lo
 
 The determined schemes of \cref{sec:determined-schemes} have one feature in common: a single independent set, the seed, fixes every small cluster, so a seed has at most one configuration. This section relaxes that in three ways. In \cref{thm:one-choice} one cluster is \emph{chosen} inside a set that the seed determines, so a seed has polynomially many configurations and the second moment needs a range for two configurations with the same seed; this contains frame $30191$ (\Sref{77}). In \cref{thm:tiny-hosted} one more point is added whose cluster has only about $2\log_2L$ points, because the hosts of that point take up everything it misses. In \cref{thm:pair-root} the seed is replaced by two sets with loops and no arrows between them; this contains the frames $40699$ and $46973$ (\Sref{79}).
 
-Throughout, $p=\frac12$, $q=\frac12$ and $L=\log_2n$. We use the notions of \Sref{184} and \Sref{185} under their names there: the small points $K$ and the large points $G=V\setminus K$, the seed $s$, the source map $\rho$ with conditions (S1) to (S4), critical points, leaves and leaf groups, own pairs, the window starts $a_t$, sizes $k_t$ and values $\beta_t(n)$, the position of $n$, the exponent $\Phi$ with the leaf-group terms $\ell_r$, the overlap constant $\tau$ with the matrix bound $\Lambda_0$ and the weights $\kappa_X$, configurations $\omega$ with the event $G_\omega$ given by (R1) to (R3), the probability $\gamma$ of one configuration \eqref{eq:det-config-prob}, the factor $e_0$ for the points outside, and $A_k=\binom nk2^{-k^2}$ (the number $a_k$ of \cref{sec:tools}). As there, $Z(X)$ is the set of points that send no arrow into $X$, and $D(X)$ the set of points that receive no arrow from $X$. All three theorems are computer-assisted in the same way as \Sref{184}: their hypotheses are finite conditions on $\F$, and a script searches the schemes, evaluates the exponents at their exact minimum over the positions and certifies the overlap constant by an exact linear program.
+Throughout, $p=\frac12$, $q=\frac12$ and $L=\log_2n$. We use the notions of \Sref{184} and \Sref{185} under their names there: the small points $K$ and the large points $G=V\setminus K$, the seed point $s$, the source map $\rho$ with conditions (S1) to (S4), critical points, leaves and leaf groups, own pairs, the window starts $a_t$, sizes $k_t$ and values $\beta_t(n)$, the position of $n$, the exponent $\Phi$ with the leaf-group terms $\ell_r$, the overlap constant $\tau$ with the matrix bound $\Lambda_0$ and the weights $\hat k_X$, configurations $\omega$ with the event $G_\omega$ given by (R1) to (R3), the probability $\pi_0$ of one configuration \eqref{eq:det-config-prob}, the factor $e_0$ for the points outside, and $\mathcal I_k=\binom nk2^{-k^2}$ (the number $a_k$ of \cref{sec:tools}). As there, $Z(X)$ is the set of points that send no arrow into $X$, and $D(X)$ the set of points that receive no arrow from $X$. All three theorems are computer-assisted in the same way as \Sref{184}: their hypotheses are finite conditions on $\F$, and a script searches the schemes, evaluates the exponents at their exact minimum over the positions and certifies the overlap constant by an exact linear program.
 
 The three theorems are part of the classifier. \Cref{thm:one-choice,thm:tiny-hosted} belong, with \Sref{184} and \Sref{185}, to the rule \texttt{DeterminedSchemes.present} (status MOMENT, placed after all the older rules); \cref{thm:pair-root} is the rule \texttt{DeterminedSchemes.theorem191} (status MOMENT). Both rules come after all the older rules, so among the classes with five non-central points they are the first rule for no class, and by \texttt{thesis/dependencies.md} they are also the only rule for no class (``first rule / only rule'' $0/0$ for each). Their contribution is at seven points (\cref{ch:the-classification-of-small-frames}).
 
@@ -1929,7 +1933,7 @@ A \emph{scheme with one choice} is a determined scheme with leaf groups (\Sref{1
 \Phi_{\mathrm{sub}}(\beta)=-\beta_c\,[c\text{ has no Z-group}]+\sum_{\text{leaf groups of }c}\ell_r(\beta_c),\qquad H(\xi)=\xi\ln\xi-(\xi-1)\ln(\xi-1).
 \]
 
-\emph{Overlap bound.} As in \Sref{185}, with the remainder as one more cluster: a leaf group of size $\kappa=\xi-1$ if $r\ge1$, or, if $r=0$, a cluster $Q$ of size $\kappa=\xi-1$ whose only absent pair is $Y\not\to Q$.
+\emph{Overlap bound.} As in \Sref{185}, with the remainder as one more cluster: a leaf group of size $\hat k=\xi-1$ if $r\ge1$, or, if $r=0$, a cluster $Q$ of size $\hat k=\xi-1$ whose only absent pair is $Y\not\to Q$.
 \end{definition}
 
 \begin{theorem}\stno{186}\label{thm:one-choice}
@@ -1967,7 +1971,7 @@ The pieces of \eqref{eq:186-first} are these.
 \item $\binom b{k_c}\ge L^{-C}e^{LH(\xi)}$, because $k_c\in[L-C\log L,L]$: for $\xi\ge2$ use $\binom b{k_c}\ge\binom b{\lfloor L-C\log L\rfloor}$, and for $\xi<2$ use $\binom b{k_c}\ge\binom b{\lceil L\rceil}$, as in \Sref{77}.
 \item $\vartheta\ge L^{-C}e^{L\Phi_{\mathrm{sub}}}$, by the Poisson bounds of \cref{lem:det-first-moment} (the covering of $c$ or the size of its Z-group, and the size of its D-group), with constant factors for the coverings of parts.
 \end{itemize}
-By \ref{cond:186-C1} to \ref{cond:186-C3}, there is $\delta>0$ with $\mathcal E\ge e^{\delta L}$, $\binom b{k_c}\vartheta\ge e^{\delta L}$ and $\E[W]/\binom b{k_c}=\mathcal E\vartheta\ge n^{-1+\delta}$; and $\E[W]\to\infty$ by the sum of \ref{cond:186-C1} and \ref{cond:186-C2}. Also $\sigma:=\E[W_S\mid S\text{ independent}]=\E[W]/A_k\ge n^{-C}$, and $\binom b{k_c}\le2^{b}\le n^{\xi+1}$.
+By \ref{cond:186-C1} to \ref{cond:186-C3}, there is $\delta>0$ with $\mathcal E\ge e^{\delta L}$, $\binom b{k_c}\vartheta\ge e^{\delta L}$ and $\E[W]/\binom b{k_c}=\mathcal E\vartheta\ge n^{-1+\delta}$; and $\E[W]\to\infty$ by the sum of \ref{cond:186-C1} and \ref{cond:186-C2}. Also $\sigma:=\E[W_S\mid S\text{ independent}]=\E[W]/\mathcal I_k\ge n^{-C}$, and $\binom b{k_c}\le2^{b}\le n^{\xi+1}$.
 
 \emph{Step 3: the second moment.} As in \Sref{77},
 \[
@@ -1990,7 +1994,7 @@ So $\E[W^2]/\E[W]^2\to1$, and the theorem follows by Chebyshev's inequality and 
 The new range, two configurations with the same seed, is bounded as in Step~3 of the proof of \Sref{77}.
 
 \begin{lemma}\label{lem:186-same-seed}
-In the setting of the proof of \cref{thm:one-choice}, $A_k\,\E[W_S(W_S-1)\mid S\text{ independent}]\le C\,\E[W]^2/\mathcal E$.
+In the setting of the proof of \cref{thm:one-choice}, $\mathcal I_k\,\E[W_S(W_S-1)\mid S\text{ independent}]\le C\,\E[W]^2/\mathcal E$.
 \end{lemma}
 
 \begin{proof}
@@ -2005,18 +2009,18 @@ The other parts of $V(c)$ (coverings of parts, requirements of points of cluster
 \]
 Let $m_0=\lceil3\log_2L\rceil$. For a given $c$, the sets $c'$ with $m'>m_0$ contribute at most $2C\binom b{k_c}\vartheta^2$ in all. Those with $m'\le m_0$ number at most $\sum_{m'\le m_0}\binom{k_c}{m'}\binom{b-k_c}{m'}\le e^{C\log^2L}$ and contribute at most $\vartheta e^{C\log^2L}\le\binom b{k_c}\vartheta^2$, since $\binom b{k_c}\vartheta\ge e^{\delta L}$. Summing over $c$, $\E[W_S(W_S-1);E_0]\le C\Pr(E_0)\binom b{k_c}^2\vartheta^2$. Summing over the eligible pairs and using \eqref{eq:186-first},
 \[
-A_k\,\E[W_S(W_S-1)\mid S\text{ independent}]\le C\mathcal E\binom b{k_c}^2\vartheta^2\le C'\,\E[W]^2/\mathcal E.\qedhere
+\mathcal I_k\,\E[W_S(W_S-1)\mid S\text{ independent}]\le C\mathcal E\binom b{k_c}^2\vartheta^2\le C'\,\E[W]^2/\mathcal E.\qedhere
 \]
 \end{proof}
 
 \evidence{One AI referee check (S186). It checked the split of the exponent (for frame $30191$ it reproduces the exponents of \Sref{77}), Step~1, Step~2, the four ranges of Step~3 and \cref{lem:186-same-seed}, and read the checker; dense sampling of the margins of three classes agreed with the checker to $10^{-5}$, numerical maxima of $\Lambda_0$ stayed below the certificates, and for one class $\ln\mathcal E/L$, $\ln(\binom b{k_c}\vartheta)/L$ and $\ln\E[W]/L$ computed directly from the configuration probabilities at $L\approx10^7$ agreed with the exponents to $10^{-5}$. The hypotheses are checked by \texttt{thesis/scripts/thm186\_check.py}.}
 
 \begin{remark}\label{rem:186}
-\emph{Frame $30191$.} Frame $30191$ has four non-central points, and among them only the arrows $y_2\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$ are absent. Its scheme has the seed $y_4$, with $y_3$ as its Z-child, and the choice node $(D,y_3)$ with the chosen point $y_2$, which has the D-leaf $y_1$, and $r=0$. With $\xi=1.5$ the checker finds the margins $0.209$, $0.180$ and $0.155$ in \ref{cond:186-C1} to \ref{cond:186-C3} and the overlap constant $\frac9{11}$. (The proof of \Sref{77} used $\xi=1.4$, margins $0.179$, $0.076$, $0.111$, and the bound $0.92$ of \Sref{78}.) So \cref{thm:one-choice} contains \Sref{77}.
+\emph{Frame $30191$.} Frame $30191$ has four non-central points, and among them only the arrows $y_2\to y_1$, $y_3\to y_2$, $y_3\to y_4$ and the loop at $y_4$ are absent. Its scheme has the seed point $y_4$, with $y_3$ as its Z-child, and the choice node $(D,y_3)$ with the chosen point $y_2$, which has the D-leaf $y_1$, and $r=0$. With $\xi=1.5$ the checker finds the margins $0.209$, $0.180$ and $0.155$ in \ref{cond:186-C1} to \ref{cond:186-C3} and the overlap constant $\frac9{11}$. (The proof of \Sref{77} used $\xi=1.4$, margins $0.179$, $0.076$, $0.111$, and the bound $0.92$ of \Sref{78}.) So \cref{thm:one-choice} contains \Sref{77}.
 
 \emph{Why only leaves under the chosen point.} If $c$ had deeper derived clusters, two different choices $c,c'$ would have derived clusters whose overlaps feed further overlaps one level down, and the simple bound of \cref{lem:186-same-seed} would not apply. Such schemes are not covered. In the exploration behind the theorem about two dozen further open classes with six non-central points had a scheme of this kind satisfying \ref{cond:186-C1} to \ref{cond:186-C3} and the overlap bound.
 
-\emph{The classes it settles.} $28$ open classes with six non-central points that do not satisfy \Sref{185} satisfy \cref{thm:one-choice}, so \Sref{184} to \cref{thm:one-choice} together settle $100$ such classes. The smallest margin in \ref{cond:186-C1} to \ref{cond:186-C3} is $0.0091$; this is enough, since the statement is asymptotic, but such classes have partitions only for astronomically large $n$. The largest overlap constant is $\frac{337}{369}$. By code the $28$ classes are 8522823615, 8522823677, 8589795263, 8589795311, 8589802491, 16978540541, 17044600829, 17045512189, 17045520063, 17170423791, 17171406831, 17171414011, 17171439551, 17171439607, 17171447291, 33687076847, 33687592943, 33687592951, 33687600063, 33688575935, 33688608759, 33688616443, 33817100271, 33817623543, 33818607095, 33818632127, 33818632183 and 33818639867. Among them is class $33817100271$ (absent arrows $y_1\to y_5$, $y_4\to y_2$, $y_4\to y_3$, $y_4\to y_5$, $y_5\to y_6$ and the loop at $y_6$), which \Sref{179} proves present by hand, with sizes of its own; the two proofs are independent.
+\emph{The classes it settles.} $28$ open classes with six non-central points that do not satisfy \Sref{185} satisfy \cref{thm:one-choice}, so \Sref{184} to \cref{thm:one-choice} together settle $100$ such classes. The smallest margin in \ref{cond:186-C1} to \ref{cond:186-C3} is $0.0091$; this is enough, since the statement is asymptotic, but such classes have partitions only for astronomically large $n$. The largest overlap constant is $\frac{337}{369}$. By code the $28$ classes are 8522823615, 8522823677, 8589795263, 8589795311, 8589802491, 16978540541, 17044600829, 17045512189, 17045520063, 17170423791, 17171406831, 17171414011, 17171439551, 17171439607, 17171447291, 33687076847, 33687592943, 33687592951, 33687600063, 33688575935, 33688608759, 33688616443, 33817100271, 33817623543, 33818607095, 33818632127, 33818632183 and 33818639867. Among them is class $33817100271$ (absent arrows $y_1\not\to y_5$, $y_4\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_6$ and the loop at $y_6$), which \Sref{179} proves present by hand, with sizes of its own; the two proofs are independent.
 
 \emph{Consistency.} No class with at most five non-central points that the classifier settles as absent or oscillating satisfies the hypotheses. The theorem applies to $0$, $6$ and $36$ classes with three, four and five non-central points, all already known to be present.
 \end{remark}
@@ -2098,7 +2102,7 @@ So $\E[W^2]/\E[W]^2\to1$. With the uniform property and the partition above, the
 \evidence{One AI referee check (S187), in two rounds. The first round found an error in the partition (the hosts' clusters must be exactly the points that send no arrow into $P_t$, which needs the uniform property) and two gaps (a covering of constant probability, now avoided by $j=\lceil2\log_2L\rceil$, and a reserved set too small for an independent $j$-set), all corrected; the second round found the revised proof correct and reproduced the $32$ classes and the consistency counts. The hypotheses are checked by \texttt{thesis/scripts/thm187\_check.py}; the classifier's port gives the same $32$ classes.}
 
 \begin{remark}\label{rem:187}
-\emph{An example.} The class with code $16976437215$ has six non-central points, and among them only the arrows $y_1\to y_6$, $y_3\to y_2$, $y_5\to y_3$, $y_5\to y_4$, $y_6\to y_5$ and the loops at $y_4$ and $y_6$ are absent. The point $y_6$ is tiny-hosted, with host $y_1$ and source $y_5$. Without $y_6$ the frame satisfies \cref{thm:one-choice}: the seed is $y_4$, with $y_5$ as its Z-child; $y_3$ is chosen inside $D(P_{y_5})$, with the rest of $D(P_{y_5})$ in the large clusters; and $y_2$ is a D-leaf of $y_3$. This is the scheme of frame $30191$ with one large point added, and the margins and the overlap constant ($0.209$, $0.180$, $0.155$ and $\frac9{11}$) are those of \cref{rem:186}. So the class is present.
+\emph{An example.} The class with code $16976437215$ has six non-central points, and among them only the arrows $y_1\to y_6$, $y_3\to y_2$, $y_5\to y_3$, $y_5\to y_4$, $y_6\to y_5$ and the loops at $y_4$ and $y_6$ are absent. The point $y_6$ is tiny-hosted, with host $y_1$ and source $y_5$. Without $y_6$ the frame satisfies \cref{thm:one-choice}: the seed point is $y_4$, with $y_5$ as its Z-child; $y_3$ is chosen inside $D(P_{y_5})$, with the rest of $D(P_{y_5})$ in the large clusters; and $y_2$ is a D-leaf of $y_3$. This is the scheme of frame $30191$ with one large point added, and the margins and the overlap constant ($0.209$, $0.180$, $0.155$ and $\frac9{11}$) are those of \cref{rem:186}. So the class is present.
 
 \emph{Only one tiny point.} With two tiny-hosted points $t,t'$, about $n4^{-j}$ points would send an arrow into neither tiny cluster. Such a point fits no large cluster, since each host misses only its own point. A larger cluster for one of them would have to be independent if the point has no loop, at a cost of order $2^{-\Theta(L^2)}$. So the theorem is restricted to one tiny point.
 
@@ -2138,7 +2142,7 @@ with $Y_t$ the source point of $t$ and $\ell_r$ as in \Sref{185} ($r$ the number
 
 \emph{Windows and sizes} are as in \Sref{184} and \Sref{185}: window starts $a_t$ for the critical points, $k_t$ the smallest integer with $n2^{-k_t}\le2^{a_t+1}L$, $\beta_t(n)=n2^{-k_t}/L$; a leaf group gets $\lceil rL\rceil$ points if $\beta_Y(n)<r$ and $\lfloor\beta_Y(n)L\rfloor$ otherwise. Let $\Phi_{\min}=\inf_n\Phi(\beta(n))$.
 
-\emph{Overlap bound.} Let $\kappa_X=1$ for critical $X$ and $\kappa_X=\max(r,2^{a_Y+1})$ for a group. Let $\hat F$ be the set of pairs $(a,b)$ of clusters with $a\not\to b$; it contains $(s_1,s_2)$ and $(s_2,s_1)$. A \emph{root cell} is a pair $(X,X')$ with $X,X'\in\{s_1,s_2\}$. For a matrix $\eta=(\eta_{XX'})$ of non-negative numbers that is $0$ on the four root cells, with row sums at most $\kappa_X$ and column sums at most $\kappa_{X'}$, let
+\emph{Overlap bound.} Let $\hat k_X=1$ for critical $X$ and $\hat k_X=\max(r,2^{a_Y+1})$ for a group. Let $\hat F$ be the set of pairs $(a,b)$ of clusters with $a\not\to b$; it contains $(s_1,s_2)$ and $(s_2,s_1)$. A \emph{root cell} is a pair $(X,X')$ with $X,X'\in\{s_1,s_2\}$. For a matrix $\eta=(\eta_{XX'})$ of non-negative numbers that is $0$ on the four root cells, with row sums at most $\hat k_X$ and column sums at most $\hat k_{X'}$, let
 \[
 \Lambda_0(\eta)=\sum \eta_{aa'}\,\eta_{bb'},
 \]
@@ -2171,13 +2175,13 @@ A root is \emph{good} if it is closed and $G_\omega$ holds for some $\omega$ wit
 (b) As in \Sref{184}. For $t\in K$ the equation of \cref{lem:set-equations} holds by (a): every point of $K$ has a loop, and the points of $P_t$, the root sets included, send arrows into $P_t$ by (R2), since $t\notin N_t$. (These requirements are among those of the points of $\mathcal U$ below.) For the large points and $x$ the equations hold by the blocks.
 \end{proof}
 
-\emph{The probability of one configuration.} Let $\gamma=\Pr(G_\omega\mid\text{its root is closed})$, the same for all $\omega$, and let $N_\omega$ be the number of configurations with a given root (the number of ways to choose the other clusters among the $n-k_1-k_2$ remaining points). So $\sigma:=\Pr(R\text{ good}\mid R\text{ closed})=N_\omega\gamma$ and $\E[W]=A\sigma$ with $A=\binom n{k_1}\binom{n-k_1}{k_2}2^{-2k_1k_2}$. The arrows that (R1) requires absent lie in $P_a\times P_b$ with $(a,b)\in F_*$; one of $a,b$ is a derived point, so none of them is in $\mathrm{Ar}(R)$. The requirements of the points of $O$ are as in \Sref{184}, with probability $e_0$ each. The requirements of the points of $\mathcal U$ concern arrows inside $\mathcal U$ that are neither required absent by (R1) nor in $\mathrm{Ar}(R)$ (``a point of $P_a$ sends an arrow into $P_t$'' occurs only if $(a,t)\notin\hat F$). So, as in \eqref{eq:det-config-prob} in the proof of \Sref{184},
+\emph{The probability of one configuration.} Let $\pi_0=\Pr(G_\omega\mid\text{its root is closed})$, the same for all $\omega$, and let $N_\omega$ be the number of configurations with a given root (the number of ways to choose the other clusters among the $n-k_1-k_2$ remaining points). So $\sigma:=\Pr(R\text{ good}\mid R\text{ closed})=N_\omega\pi_0$ and $\E[W]=\mathcal I\sigma$ with $\mathcal I=\binom n{k_1}\binom{n-k_1}{k_2}2^{-2k_1k_2}$. The arrows that (R1) requires absent lie in $P_a\times P_b$ with $(a,b)\in F_*$; one of $a,b$ is a derived point, so none of them is in $\mathrm{Ar}(R)$. The requirements of the points of $O$ are as in \Sref{184}, with probability $e_0$ each. The requirements of the points of $\mathcal U$ concern arrows inside $\mathcal U$ that are neither required absent by (R1) nor in $\mathrm{Ar}(R)$ (``a point of $P_a$ sends an arrow into $P_t$'' occurs only if $(a,t)\notin\hat F$). So, as in \eqref{eq:det-config-prob} in the proof of \Sref{184},
 \begin{equation}\label{eq:191-pi}
-\gamma=2^{-\sum_{F_*}k_ak_b}\,e_0^{\,n_O}\,\iota,\qquad1-C_1L^2/n\le\iota\le1 .
+\pi_0=2^{-\sum_{F_*}k_ak_b}\,e_0^{\,n_O}\,\iota,\qquad1-C_1L^2/n\le\iota\le1 .
 \end{equation}
 
 \begin{lemma}\label{lem:191-first}
-$\E[W]\ge L^{-C}e^{L\Phi_{\min}}$; in particular $\E[W]\to\infty$. Moreover $A\le n^C$ and $\sigma\ge n^{-C}$.
+$\E[W]\ge L^{-C}e^{L\Phi_{\min}}$; in particular $\E[W]\to\infty$. Moreover $\mathcal I\le n^C$ and $\sigma\ge n^{-C}$.
 \end{lemma}
 
 \begin{proof}
@@ -2185,7 +2189,7 @@ Since $n2^{-k_2}=\beta_2L$ and $n2^{-k_1}=\beta_1L$,
 \[
 A\ge(1-o(1))\frac{n^{k_1}n^{k_2}}{k_1!\,k_2!}2^{-2k_1k_2}=(1-o(1))\frac{(\beta_2L)^{k_1}}{k_1!}\cdot\frac{(\beta_1L)^{k_2}}{k_2!}.
 \]
-As in \cref{lem:det-first-moment} in the proof of \Sref{184}, $(\beta_2L)^{k_1}/k_1!\ge L^{-C}e^{L(1+\ln\beta_2)}$ and $(\beta_1L)^{k_2}/k_2!\ge L^{-C}e^{L(1+\ln\beta_1)}$, using $L-C\log L\le k_i\le L$. The factors of $N_\omega\gamma$ are those of \Sref{184} for the derived points: each derived critical $t$ carries $\pi(k_t;\beta_{Y_t}L)$, each group its Poisson probability, and a factor $e^{-\beta_tL}$ remains for each critical $t$ without a Z-child, the roots included. (For a root $s_i$ without a Z-child, (R2) asks every point outside $P_{\bar s_i}$ to send an arrow into $P_{s_i}$.) Multiplying gives $\E[W]\ge L^{-C}e^{L\Phi(\beta(n))}$. Finally
+As in \cref{lem:det-first-moment} in the proof of \Sref{184}, $(\beta_2L)^{k_1}/k_1!\ge L^{-C}e^{L(1+\ln\beta_2)}$ and $(\beta_1L)^{k_2}/k_2!\ge L^{-C}e^{L(1+\ln\beta_1)}$, using $L-C\log L\le k_i\le L$. The factors of $N_\omega\pi_0$ are those of \Sref{184} for the derived points: each derived critical $t$ carries $\pi(k_t;\beta_{Y_t}L)$, each group its Poisson probability, and a factor $e^{-\beta_tL}$ remains for each critical $t$ without a Z-child, the roots included. (For a root $s_i$ without a Z-child, (R2) asks every point outside $P_{\bar s_i}$ to send an arrow into $P_{s_i}$.) Multiplying gives $\E[W]\ge L^{-C}e^{L\Phi(\beta(n))}$. Finally
 \[
 A\le\frac{(\beta_2L)^{k_1}}{k_1!}\cdot\frac{(\beta_1L)^{k_2}}{k_2!}\le e^{(\beta_1+\beta_2)L}\le n^C,
 \]
@@ -2233,7 +2237,7 @@ We follow \cref{lem:det-few-common} in the proof of \Sref{184}. Sum $\Pr(G_\omeg
 \]
 summed over the pairs $\bigl((a,b),(a',b')\bigr)\in\hat F\times\hat F$ in which not both $(a,b)$ and $(a',b')$ are pairs of roots; here $\eta_{XX'}=|P_X\cap P'_{X'}|$, and $\mathcal A(\omega)\cap\mathrm{Ar}(R)=\emptyset$. Let $\Sigma$ be the sum of the $\eta_{XX'}$ over the cells that are not root cells. Split the products by their factors.
 \begin{itemize}
-\item \emph{No factor is a root cell.} These products form $\Lambda_0$ of the matrix $\eta$ with its root cells set to $0$. Its row and column sums are at most $\kappa_X(L+C)$, so by the overlap constant they add up to at most $\tau(L+C)\Sigma$.
+\item \emph{No factor is a root cell.} These products form $\Lambda_0$ of the matrix $\eta$ with its root cells set to $0$. Its row and column sums are at most $\hat k_X(L+C)$, so by the overlap constant they add up to at most $\tau(L+C)\Sigma$.
 \item \emph{A factor is a root cell.} Let the first factor be the root cell $(s_i,s_j)$, so $a=s_i$ and $a'=s_j$. If the second cell $(b,b')$ were a root cell too, then $b=\bar s_i$ and $b'=\bar s_j$ (the only roots that $s_i$ and $s_j$ miss), and both pairs would be pairs of roots, which is excluded. So the second cell is not a root cell; different second cells give different products; and $\eta_{s_is_j}=i_{ij}\le\varepsilon L$. With the same for the second factor and the four root cells, these products add up to at most $8\varepsilon L\,\Sigma$.
 \end{itemize}
 So $\Lambda\le(\tau+8\varepsilon+o(1))L\,\Sigma$. The outside points are handled as in \Sref{48} and \cref{lem:det-few-common} in the proof of \Sref{184}: they contribute $e_0^{2|V_{\mathrm{out}}|}\Delta$ with $\Delta\le e^{C/L}$ unless there is a large overlap between requirement sets, and $\Delta\le e^{CL}$ always. A large overlap between two root sets is impossible here ($i_{ab}\le\varepsilon L$), and any other forces $\Sigma\ge L/2$. The number of pairs $(\omega,\omega')$ with given overlaps outside the root cells is at most $(1+o(1))N_\omega^2(C_3L^2/n)^{\Sigma}$, the roots being fixed. With \eqref{eq:191-pi}, the pairs with given overlaps contribute at most
@@ -2250,7 +2254,7 @@ Let $R,R'$ be closed roots whose matrix is near the identity or near the swap, w
 \begin{proof}
 We follow \cref{lem:det-many-common} in the proof of \Sref{184}. In both cases at most $m$ points of $S'_1\cup S'_2$ lie outside $S_1\cup S_2$. For a configuration $\omega$ with root $R$, the conditioning on $R'$ being closed helps (R1) only through arrows of $\mathcal A(\omega)$ that lie in $\mathrm{Ar}(R')$. A point of a derived cluster $P_a$ that lies in $S'_1\cup S'_2$ is one of those $m$ points; let $y_a=|P_a\cap(S'_1\cup S'_2)|$, so $\sum_ay_a\le m$. The arrows of $\mathcal A(\omega)\cap\mathrm{Ar}(R')$ between two derived clusters number at most $m^2$. Those with an end in a root set of $\omega$ belong to the own pair of a derived point $a$ whose source is a root, and number at most $k_{\max}y_a$ for each $a$. Dropping the requirements of the points of $S'_1\cup S'_2$ costs a factor $1+o(1)$. So
 \[
-\Pr(G_\omega\mid R,R'\text{ closed})\le(1+o(1))\,\gamma\,2^{k_{\max}\sum_ay_a+m^2},
+\Pr(G_\omega\mid R,R'\text{ closed})\le(1+o(1))\,\pi_0\,2^{k_{\max}\sum_ay_a+m^2},
 \]
 and $2^{k_{\max}}\le n/(\beta_{\min}L)$, where $\beta_{\min}>0$ is a lower bound for $\beta_1,\beta_2$ from the windows. The number of $\omega$ with given $(y_a)$ is at most $(1+o(1))N_\omega\prod_a(mk_a/n)^{y_a}$. Hence the probability is at most
 \[
@@ -2264,12 +2268,12 @@ Split the sum \eqref{eq:191-ratio}.
 \begin{itemize}
 \item \emph{$I$ small.} By \cref{lem:191-few,lem:191-matrices}(a), with $e(I)\le2\varepsilon L|I|$, these terms add up to at most $(1+o(1))\sum_I(2L^2n^{2\varepsilon-1})^{|I|}=1+o(1)$: there are at most $(j+1)^4$ matrices with $|I|=j$, and the term $I=0$ is at most $1+o(1)$.
 \item \emph{$I$ not small, not near the identity, not near the swap.} With $B_I\le1$, $\sigma\ge n^{-C}$ and \cref{lem:191-matrices}(a),(b), each term is at most $(2L^2)^{2L}n^{-\varepsilon^2L}n^{2C}$, and there are at most $(L+1)^4$ of them. They tend to $0$.
-\item \emph{$I$ near the identity or near the swap, $m\ge1$.} Write the terms with matrix $I$ as $\frac1{A\sigma^2}\sum_{R'}\Pr(R'\text{ closed}\mid R\text{ closed})\,B_I$. By \cref{lem:191-near} (with $B_I\le\Pr(R\text{ good}\mid R,R'\text{ closed})$) and \cref{lem:191-matrices}(c) they are at most
+\item \emph{$I$ near the identity or near the swap, $m\ge1$.} Write the terms with matrix $I$ as $\frac1{\mathcal I\sigma^2}\sum_{R'}\Pr(R'\text{ closed}\mid R\text{ closed})\,B_I$. By \cref{lem:191-near} (with $B_I\le\Pr(R\text{ good}\mid R,R'\text{ closed})$) and \cref{lem:191-matrices}(c) they are at most
 \[
 \frac{e^{C\log^2L}}{A\sigma}\bigl(CL^32^m/n\bigr)^m\,C(C_4m)^m2^{m^2}\le\frac{e^{C\log^2L}}{\E[W]}\bigl(C'L^4n^{8\varepsilon-1}\bigr)^m,
 \]
 because $m\le4\varepsilon L$ gives $2^m\cdot2^m\le n^{8\varepsilon}$, and $m\le L$. Summed over $m\ge1$ and the at most $(m+1)^4$ matrices for each $m$, they tend to $0$, because $8\varepsilon<1$, so $e^{C\log^2L}L^4n^{8\varepsilon-1}\to0$, and $\E[W]\ge1$.
-\item \emph{$m=0$.} Then $R'=R$, or $k_1=k_2$ and $R'=(S_2,S_1)$. In both cases $R'$ is closed exactly when $R$ is, so the term is at most $\frac1{A\sigma^2}\cdot\sigma=1/\E[W]$.
+\item \emph{$m=0$.} Then $R'=R$, or $k_1=k_2$ and $R'=(S_2,S_1)$. In both cases $R'$ is closed exactly when $R$ is, so the term is at most $\frac1{\mathcal I\sigma^2}\cdot\sigma=1/\E[W]$.
 \end{itemize}
 So $\E[W^2]/\E[W]^2\to1$, and $\Pr(W=0)\to0$ by Chebyshev's inequality. With probability tending to $1$ every point has at least a quarter of each block among its successors, so \cref{lem:191-unique}(b) gives the theorem.
 \end{proof}
@@ -2296,11 +2300,11 @@ The general presence theorems of this section and \cref{sec:determined-schemes} 
 
 \section{Three seven-point frames by hand}\label{sec:hand-proofs-seven}
 
-\emph{Notation.} In this section $\gamma$ and $\tau$ have local meanings, given where they are defined ($\gamma=U/L$, and $\tau$ a size of type~B as in \Sref{79}); they are not the configuration probability and the overlap constant of \cref{sec:determined-schemes}.
+\emph{Notation.} In this section $\gamma$ and $\tau$ have local meanings, given where they are defined ($\gamma=U/L$, and $\tau$ a size of type~B as in \Sref{79}); $\tau$ is not the overlap constant of \cref{sec:determined-schemes}.
 
 The results of this section answer the question left open in \Sref{177} (\cref{ch:the-axiom-frames}): whether the axiom frames $16241663$ and $18841591$, both with five non-central points, have one-point extensions that are axiom frames. Each of their five extensions that the classifier left open is the axiom frame with one more point $w$ that is a host (\cref{def:host}) for one of its points, and we show that all five are present at $p=\frac12$.
 
-Recall the two frames. Frame $16241663$ has the absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$, $y_4\not\to y_5$ and $y_5\not\to y_5$. In the names used below, $s=y_5$, $c=y_4$, $b=y_3$, $l_1=y_1$, $l_2=y_2$: a seed $s$, its class $c$, the point $b$ that misses $c$, and two leaves $l_1,l_2$ missed by $b$. It is absent at $p=\frac12$ through a tie (\Sref{106}). Frame $18841591$ has the absent arrows $y_1\not\to y_4$, $y_4\not\to y_1$, $y_5\not\to y_2$, $y_5\not\to y_3$ and $y_5\not\to y_4$; with $r=y_1$, $q=y_4$, $b=y_5$, $l_1=y_2$, $l_2=y_3$ it is a mutual pair $r,q$, a point $b$ that misses $q$, and two leaves missed by $b$. It too is absent at $p=\frac12$ through a tie (\Sref{145}). Throughout this section $q=\frac12$ and $L=\log_2n$, as in the earlier sections of this chapter (the letter $q$ also names a point of $\F_C$; the context keeps them apart).
+Recall the two frames. Frame $16241663$ has the absent arrows $y_3\not\to y_1$, $y_3\not\to y_2$, $y_3\not\to y_4$, $y_4\not\to y_5$ and $y_5\not\to y_5$. In the names used below, $s=y_5$, $c=y_4$, $b=y_3$, $l_1=y_1$, $l_2=y_2$: a seed point $s$, its class point $c$, the point $b$ that misses $c$, and two leaves $l_1,l_2$ missed by $b$. It is absent at $p=\frac12$ through a tie (\Sref{106}). Frame $18841591$ has the absent arrows $y_1\not\to y_4$, $y_4\not\to y_1$, $y_5\not\to y_2$, $y_5\not\to y_3$ and $y_5\not\to y_4$; with $r=y_1$, $q=y_4$, $b=y_5$, $l_1=y_2$, $l_2=y_3$ it is a mutual pair $r,q$, a point $b$ that misses $q$, and two leaves missed by $b$. It too is absent at $p=\frac12$ through a tie (\Sref{145}). Throughout this section $q=\frac12$ and $L=\log_2n$, as in the earlier sections of this chapter (the letter $q$ also names a point of $\F_C$; the context keeps them apart).
 
 \subsection{A host for a leaf}
 
@@ -2493,7 +2497,7 @@ $\Lambda$ is the sum of the products $x_{XX'}\,x_{YY'}$ over all pairs of a forb
 \end{center}
 Every source cell involves $B$, $P_w$, $B'$ or $P_w'$, and no target cell does. So no cell is both a source and a target.
 
-As in \Sref{78}, write each product as $w$ times itself plus $(1-w)$ times itself. Bound the first part by $w\cdot x_{\mathrm{source}}$ times the last column, and charge the second part, $(1-w)\,x_{\mathrm{source}}\,x_{\mathrm{target}}$, to the target cell. Then the remaining sum is at most $\sum\kappa_{\mathrm{cell}}\,x_{\mathrm{cell}}$, where the charges $\kappa$ are, in units of $M$:
+As in \Sref{78}, write each product as $w$ times itself plus $(1-w)$ times itself. Bound the first part by $w\cdot x_{\mathrm{source}}$ times the last column, and charge the second part, $(1-w)\,x_{\mathrm{source}}\,x_{\mathrm{target}}$, to the target cell. Then the remaining sum is at most $\sum\rho_{\mathrm{cell}}\,x_{\mathrm{cell}}$, where the charges $\rho$ are, in units of $M$:
 \begin{itemize}
 \item \emph{source cells:} $B\cap B'$: $0.30\cdot3=0.90$; the cells of rows 2 to 4: $0.92$; the cells of rows 5 to 8: $0.6$;
 \item \emph{$C\cap C'$:} $0.70\,x_{BB'}+0.08\,(x_{BP_w'}+x_{P_wB'}+x_{P_wP_w'})$. Since $x_{BB'}+x_{BP_w'}\le|B|$ and $x_{P_wB'}+x_{P_wP_w'}\le|P_w|$, this is at most $0.70\,x_{BB'}+0.08(M-x_{BB'})+0.08M=0.62\,x_{BB'}+0.16M\le0.78M$;
@@ -2630,23 +2634,23 @@ Conversely, given $E_0$, (r1) and (r2), the remaining requirements of $G_\omega$
 \begin{equation}\label{eq:179-theta}
 \E[W]\ge\tfrac1{20}\,\mathcal E\binom zb\vartheta.
 \end{equation}
-Now let $B,B'\subseteq Z$ be two different $b$-sets with $|B\setminus B'|=m'\ge1$, and put $\Lambda_Y=n_Y2^{-b}\in(0.8L(1-o(1)),1.6L]$.
+Now let $B,B'\subseteq Z$ be two different $b$-sets with $|B\setminus B'|=m'\ge1$, and put $\lambda_Y=n_Y2^{-b}\in(0.8L(1-o(1)),1.6L]$.
 \begin{itemize}
-\item \emph{(r1) for both.} $\Pr(\text{r1 for both})\le(1+o(1))\Pr(\text{r1})^2e^{\Lambda_Y2^{-m'}}$, as in \Sref{77}.
+\item \emph{(r1) for both.} $\Pr(\text{r1 for both})\le(1+o(1))\Pr(\text{r1})^2e^{\lambda_Y2^{-m'}}$, as in \Sref{77}.
 \item \emph{(r2) for both.} As in \Sref{77}, with $2d$ in place of $d$,
 \[
-\Pr(X_B=X_{B'}=2d)\le(1+o(1))\Big(\frac{\Lambda_Y^{2d}e^{-\Lambda_Y}}{(2d)!}\Big)^2\exp\Big(\Lambda_Y2^{-m'}\big(1+\tfrac{(2d)^2}{\Lambda_Y^2}\big)\Big),
+\Pr(X_B=X_{B'}=2d)\le(1+o(1))\Big(\frac{\lambda_Y^{2d}e^{-\lambda_Y}}{(2d)!}\Big)^2\exp\Big(\lambda_Y2^{-m'}\big(1+\tfrac{(2d)^2}{\lambda_Y^2}\big)\Big),
 \]
-and $2d/\Lambda_Y\le2.6$ for large $n$. So $\Pr(\text{r2 for both})\le(1+o(1))\Pr(\text{r2})^2e^{8\Lambda_Y2^{-m'}}$; also, trivially, it is at most $\Pr(\text{r2})$.
+and $2d/\lambda_Y\le2.6$ for large $n$. So $\Pr(\text{r2 for both})\le(1+o(1))\Pr(\text{r2})^2e^{8\lambda_Y2^{-m'}}$; also, trivially, it is at most $\Pr(\text{r2})$.
 \end{itemize}
 Hence
 \begin{equation}\label{eq:179-pair}
-\Pr(\text{r1 and r2 for both})\le(1+o(1))\,\vartheta^2\min\Big(e^{9\Lambda_Y2^{-m'}},\ \frac{e^{\Lambda_Y2^{-m'}}}{\Pr(\text{r2})}\Big).
+\Pr(\text{r1 and r2 for both})\le(1+o(1))\,\vartheta^2\min\Big(e^{9\lambda_Y2^{-m'}},\ \frac{e^{\lambda_Y2^{-m'}}}{\Pr(\text{r2})}\Big).
 \end{equation}
 \emph{Summing over $B'$.} Let $m_0=\lceil3\log_2L\rceil$.
 \begin{itemize}
-\item \emph{$m'>m_0$.} Then $9\Lambda_Y2^{-m'}\le15L^{-2}$, and \eqref{eq:179-pair} is at most $2\vartheta^2$. There are at most $\binom zb$ such sets $B'$.
-\item \emph{$m'\le m_0$.} There are at most $\binom b{m'}\binom{z-b}{m'}\le M^{2m'}$ sets $B'$ with a given $m'$, so at most $e^{C_4\log^2L}$ in all. By \eqref{eq:179-pair} each contributes at most $2\vartheta^2e^{\Lambda_Y/2}/\Pr(\text{r2})$. Also $\Pr(\text{r2})\ge L^{-C_5}\exp\big(L(2+2\ln\frac\lambda2-\lambda)\big)$. So this part is at most
+\item \emph{$m'>m_0$.} Then $9\lambda_Y2^{-m'}\le15L^{-2}$, and \eqref{eq:179-pair} is at most $2\vartheta^2$. There are at most $\binom zb$ such sets $B'$.
+\item \emph{$m'\le m_0$.} There are at most $\binom b{m'}\binom{z-b}{m'}\le M^{2m'}$ sets $B'$ with a given $m'$, so at most $e^{C_4\log^2L}$ in all. By \eqref{eq:179-pair} each contributes at most $2\vartheta^2e^{\lambda_Y/2}/\Pr(\text{r2})$. Also $\Pr(\text{r2})\ge L^{-C_5}\exp\big(L(2+2\ln\frac\lambda2-\lambda)\big)$. So this part is at most
 \[
 \vartheta^2\exp\big(L\,f(\lambda)+C_6\log^2L\big),\qquad f(\lambda)=\tfrac32\lambda-2-2\ln\tfrac\lambda2.
 \]

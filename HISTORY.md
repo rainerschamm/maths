@@ -703,3 +703,30 @@ Not reviewed by a person.
   - no "superseded" tags on 77 and 79 (contained in 186 and 191).
 
 Not reviewed by a person.
+
+218. The two missing figures and a pass on reused letters (12 December 2026).
+- **Figures.** `thesis/monograph/scripts/book_figures.py` (standard library only) draws two figures that `scripts/figures.py` converts to PDF:
+  - **The map of results,** in chapter 1: the chain ML^r ⊊ L ⊊ ML^as ⊆ Λ, with ML^as ⊊ ML^d and ML^d ⊄ Λ, and the statement at each step: 205, 216, 217, 237, the open finite frame property, 213, 214, and 171 and 225 below.
+  - **A bar chart** of the 65,761 normal forms at depth three, in chapter 14, with each part the number that one theorem adds.
+
+  Both were rendered and inspected. The outline no longer marks them as not drawn.
+- **Letters.** Two AI sessions resolved the reuses left in step 217; their 416 literal edits were applied, each checked to match exactly once.
+  - **κ:** κ no longer appears in chapters 4–7, as the arrow counts, coordinates, charges and scheme bounds were renamed by meaning.
+  - **Λ:** coinciding-arrow counts keep Λ, with a warning at first use. A Poisson mean Λ_Y becomes λ_Y. In chapter 8, Λ becomes Ξ to match the next section.
+  - **Φ_m** of chapter 5 becomes Φ^{(m)}.
+  - **A** in chapter 6 becomes a_C, a_P, a or \mathcal I, depending on the use.
+  - **e_0** in chapter 6 keeps its name, with a warning that it is a probability there.
+  - **seed and class:** where these words refer to points of F, they are now "seed point" and "class point".
+  - **Hypothesis labels** reused from chapter 3: (A1)–(A5) of statement 39 become (H1)–(H5). In chapter 5, statement 148 now uses (H1)–(H4) and 151 uses (J1)–(J5).
+  - **Absent arrows** in chapters 4–7 are written y_i ↛ y_j, not "13 24", except in the code tables.
+  - **Superseded:** 77 and 79 are marked superseded by 186 and 191.
+  - **Two smaller renames:** u_k becomes U_k in chapter 4, and the configuration probability γ becomes π_0 in chapter 6.
+  - **P_n:** in one section of chapter 8, P_n of a frame becomes π_n.
+  - **The two density-0 sets** become W_8 (statement 209) and W_5 (statement 228).
+  - **The 1-type formulae** of statement 237 are now γ, as in 217.
+  - **Two clearer names:** "$e_0$-like" in place of "e0-like", and τ_∘ for the instance of 227, which is unrelated to τ_2.
+  - **A1** gets a notation paragraph on κ, Λ and ν, and ν is defined where it was missing.
+  - **The letter L:** chapter 2 now says when L is the number log_{1/q} n and when it is the logic L.
+- **A suspected error that was not one.** The claim that the absent arrows y_3↛y_2, y_4↛y_3, y_4↛y_2 form a cycle (class 8189935) is right in the book's undirected sense; the text now points to the definition.
+
+Not reviewed by a person.

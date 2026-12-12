@@ -1,7 +1,8 @@
 """Convert the statement images used by the monograph to PDF (standard library and headless Chrome).
 
 Every \\statementfigure{NNN}{...}{...} in chapters/*.tex and appendices/*.tex needs figures/NNN.pdf, made from
-thesis/statements/images/NNN.svg. A PDF is (re)made when it is missing or older than its SVG.
+thesis/statements/images/NNN.svg; every \\overviewfigure{name} needs figures/name.pdf, made from
+figures/src/name.svg (scripts/book_figures.py) or else thesis/name.svg. A PDF is (re)made when it is missing or older than its SVG.
 
 Usage: python3 thesis/monograph/scripts/figures.py [--all]   (--all: every statement image, not only the used ones)
 """
@@ -34,7 +35,8 @@ def svg_size(svg):
 
 def convert(n):
     if isinstance(n, str):   # an overview figure thesis/<name>.svg
-        svg = os.path.abspath(os.path.join(MONO, '..', f'{n}.svg'))
+        own = os.path.join(MONO, 'figures', 'src', f'{n}.svg')   # drawn by scripts/book_figures.py
+        svg = os.path.abspath(own if os.path.exists(own) else os.path.join(MONO, '..', f'{n}.svg'))
         pdf = os.path.join(OUT, f'{n}.pdf')
     else:
         svg = os.path.abspath(os.path.join(IMAGES, f'{n:03d}.svg'))

@@ -82,10 +82,10 @@ Let $\tau=(c,T)$ be a $3$-type. A \emph{scheme} for $\tau$ is $\Sigma=(h,r_S,r_G
 \begin{itemize}
 \item \emph{Flags.} For $\sigma=(c_\sigma,X)\in W$: $w_\sigma$ has the colour $c_\sigma$, has arrows into $S$ iff $d_1\in X$, into $G$ iff $g_1\in X$, and \emph{must miss $e_0$} iff $e_0\notin X$. The point $r$ has the colour $c$, arrows into $S$ iff $r_S=1$ and into $G$ iff $r_G=1$. $P_1$ is the set of the special points of colour $1$, and $a$ the number of witnesses that must miss $e_0$.
 \item \emph{$1$-types of the special points.} $t(w_\sigma)=(c_\sigma,\{0,1\})$ if $d_1\in X$ or $g_1\in X$, else $(c_\sigma,\{0\})$; $t(r)=(c,\{0,1\})$ if $r_S=1$, $r_G=1$ or some witness has the colour $1$, else $(c,\{0\})$.
-\item \emph{Profiles.} A profile is $\pi=(b,A)$ with $b\in\{0,1\}$ and $A\subseteq P$: whether a point has an arrow into $G$, and the set of the special points it has arrows to. Put $\mathrm{seen}(\pi)=\{t(z):z\in A\}$, together with $g_1$ if $b=1$; the \emph{small $2$-type} $s(\pi)=(0,\{g_0,e_0\}\cup\mathrm{seen}(\pi))$; and the two \emph{bulk $2$-types} $(0,\{g_0,d_1\}\cup\mathrm{seen}(\pi))$ and $(0,\{g_0,d_1,e_0\}\cup\mathrm{seen}(\pi))$. The profile is \emph{e0-like} if $b=0$ and $A\cap P_1=\emptyset$. Its weight is $\omega(\pi)=\Pr(b)\,2^{-|P|}$ with $\Pr(b=1)=1-2^{-h}$, so that $\sum_\pi\omega(\pi)=1$. Put $\beta(\pi)=1-\frac12[s(\pi)\notin T]$.
+\item \emph{Profiles.} A profile is $\pi=(b,A)$ with $b\in\{0,1\}$ and $A\subseteq P$: whether a point has an arrow into $G$, and the set of the special points it has arrows to. Put $\mathrm{seen}(\pi)=\{t(z):z\in A\}$, together with $g_1$ if $b=1$; the \emph{small $2$-type} $s(\pi)=(0,\{g_0,e_0\}\cup\mathrm{seen}(\pi))$; and the two \emph{bulk $2$-types} $(0,\{g_0,d_1\}\cup\mathrm{seen}(\pi))$ and $(0,\{g_0,d_1,e_0\}\cup\mathrm{seen}(\pi))$. The profile is \emph{$e_0$-like} if $b=0$ and $A\cap P_1=\emptyset$. Its weight is $\omega(\pi)=\Pr(b)\,2^{-|P|}$ with $\Pr(b=1)=1-2^{-h}$, so that $\sum_\pi\omega(\pi)=1$. Put $\beta(\pi)=1-\frac12[s(\pi)\notin T]$.
 \item \emph{The numbers of the scheme.}
 \[
-\lambda=\sum_\pi\omega(\pi)\bigl(1-\beta(\pi)\,2^{-a[\pi\text{ e0-like}]}\bigr),\qquad m_e=\sum_{\pi\text{ e0-like}}\omega(\pi)\,\beta(\pi)\,2^{-a},
+\lambda=\sum_\pi\omega(\pi)\bigl(1-\beta(\pi)\,2^{-a[\pi\text{ $e_0$-like}]}\bigr),\qquad m_e=\sum_{\pi\text{ $e_0$-like}}\omega(\pi)\,\beta(\pi)\,2^{-a},
 \]
 $N_2=[c=1\text{ and }r_S=0]+\#\{\sigma=(c_\sigma,X)\in W:c_\sigma=1,\ d_1\notin X\}$, and for $\theta>0$ the set $T(\Sigma,\theta)$ of $2$-types is the union of: the small $2$-types $s(\pi)$ that lie in $T$, over all profiles of positive weight; the bulk $2$-types with $e_0$, over all profiles of positive weight, and those without $e_0$ if $\theta m_e<1$; $(1,\{g_0,e_0\})$ if $r_S=1$; $(1,\{g_0,g_1,d_1,e_0\})$ if $r_G=1$; and $W$.
 \end{itemize}
@@ -108,7 +108,7 @@ Let $p=\frac12$. Let $\tau=(c,T)$ be a $3$-type, $\Sigma$ a scheme for $\tau$ an
 The same holds for the types obtained by exchanging the colours.
 \end{theorem}
 
-\emph{The instance of \Sref{222}.} For $t_0$ take $h=0$, $r_S=0$, $W=\emptyset$. Then $P=\{r\}$ and every profile is e0-like with $s(\pi)=(0,\{g_0,e_0\})\notin T$, so $\lambda=m_e=\frac12$ and $N_2=0$. The bulk $2$-type without $e_0$, $(0,\{g_0,d_1\})$, is not in $T$, so (H1) needs $\theta m_e>1$, that is $\theta>2$; and (H3) is $1+\ln\theta-\theta/2>0$, that is $\theta<5.36$. The interval $(2,5.36)$ has ratio more than $2$, so (b) gives \Sref{222}(a) again.
+\emph{The instance of \Sref{222}.} For $t_0$ take $h=0$, $r_S=0$, $W=\emptyset$. Then $P=\{r\}$ and every profile is $e_0$-like with $s(\pi)=(0,\{g_0,e_0\})\notin T$, so $\lambda=m_e=\frac12$ and $N_2=0$. The bulk $2$-type without $e_0$, $(0,\{g_0,d_1\})$, is not in $T$, so (H1) needs $\theta m_e>1$, that is $\theta>2$; and (H3) is $1+\ln\theta-\theta/2>0$, that is $\theta<5.36$. The interval $(2,5.36)$ has ratio more than $2$, so (b) gives \Sref{222}(a) again.
 
 \statementfigure{223}{Left, a scheme $\Sigma=(h,r_S,r_G,W)$: an independent set $S$ of $k$ points of type $d_1$, a few points $G$ of colour $1$, the point $r$ and the witnesses $w_\sigma$, and the bulk sorted by profiles. Right, the exponent $1+\ln\theta-\theta\lambda$ for $\lambda=\frac14,\frac38,\frac12$, and the hypotheses (H1) to (H3).}{fig:223}
 
@@ -120,9 +120,9 @@ The same holds for the types obtained by exchanging the colours.
 \item[(Z2)] no point of $S$ has an arrow to a point of $G\cup P_1$;
 \item[(Z3)] a special point without arrows into $S$ (a witness $w_\sigma$ with $d_1\notin\sigma$, and $r$ if $r_S=0$) has no arrow to a point of $S$;
 \item[(Z4)] among $G\cup P$: every point of $G$ has an arrow to every point of $G\cup P$, loops included; a special point has an arrow to every point of $G$ if it has arrows into $G$, and to none otherwise; $r$ has an arrow to every witness; there is no other arrow between points of $P$ (no loops at special points, no arrow from a witness to $r$ or to another witness);
-\item[(Z5)] no point $v\notin Z$ without an arrow into $S$ is \emph{forbidden}, where $v$ is forbidden if, with $\pi(v)$ its profile, either $r\to v$ and $s(\pi(v))\notin T$, or $\pi(v)$ is e0-like and some witness that must miss $e_0$ has an arrow to $v$.
+\item[(Z5)] no point $v\notin Z$ without an arrow into $S$ is \emph{forbidden}, where $v$ is forbidden if, with $\pi(v)$ its profile, either $r\to v$ and $s(\pi(v))\notin T$, or $\pi(v)$ is $e_0$-like and some witness that must miss $e_0$ has an arrow to $v$.
 \end{itemize}
-For a special point $z$ let $\ell_z\in\{0,1,2\}$ be the number of blocks of $k$ arrows that (Z2) and (Z3) prescribe between $z$ and $S$ (one for $S\to z$ if $z$ has the colour $1$, one for $z\to S$ if $z$ has no arrows into $S$), and let $\ell_g=1$ for $g\in G$. So $\ell_z=2$ for exactly $N_2$ special points. (Z1) to (Z4) prescribe $\alpha(k)=k^2+k\sum_{x\in G\cup P}\ell_x+\alpha_0$ arrows, with $\alpha_0$ the constant number prescribed by (Z4). The event in (Z5) for a point $v\notin Z$ concerns the arrows from $v$ into $S\cup G\cup P$ and from $P$ to $v$. It has the same probability $\nu=2^{-k}\lambda$ for every $v$: the factor $2^{-k}$ is for no arrow into $S$, and then $\lambda$ is exactly the probability of being forbidden (given the profile, $r\to v$ is excluded when $s(\pi)\notin T$, with probability $\frac12$, and when $\pi$ is e0-like all $a$ arrows from the witnesses that must miss $e_0$ must be absent). Different points $v$ concern different arrows, none of them prescribed. Hence
+For a special point $z$ let $\ell_z\in\{0,1,2\}$ be the number of blocks of $k$ arrows that (Z2) and (Z3) prescribe between $z$ and $S$ (one for $S\to z$ if $z$ has the colour $1$, one for $z\to S$ if $z$ has no arrows into $S$), and let $\ell_g=1$ for $g\in G$. So $\ell_z=2$ for exactly $N_2$ special points. (Z1) to (Z4) prescribe $\alpha(k)=k^2+k\sum_{x\in G\cup P}\ell_x+\alpha_0$ arrows, with $\alpha_0$ the constant number prescribed by (Z4). The event in (Z5) for a point $v\notin Z$ concerns the arrows from $v$ into $S\cup G\cup P$ and from $P$ to $v$. It has the same probability $\nu=2^{-k}\lambda$ for every $v$: the factor $2^{-k}$ is for no arrow into $S$, and then $\lambda$ is exactly the probability of being forbidden (given the profile, $r\to v$ is excluded when $s(\pi)\notin T$, with probability $\frac12$, and when $\pi$ is $e_0$-like all $a$ arrows from the witnesses that must miss $e_0$ must be absent). Different points $v$ concern different arrows, none of them prescribed. Hence
 \[
 \Pr(D_Z)=2^{-\alpha(k)}(1-\nu)^{n-k-\bar h}.
 \]
@@ -172,7 +172,7 @@ C(k+\bar h)^{j+\bar h}\Bigl(\frac{2u^2k^2}n\Bigr)^j\frac{e^{u\lambda}}M\,(k+\bar
 and the sum over $j\ge0$ is $k^{O(1)}n^{\ell_Q-|Q|}/(Me^{-u\lambda})$. Every role has $\ell_\rho\le2$, and the roles with $\ell_\rho=2$ are among the $N_2$ special points with two blocks, so $\ell_Q-|Q|\le N_2$. With $\log n=k+O(\log k)$ and $\log(Me^{-u\lambda})=k(1+\ln\theta-\theta\lambda)/\ln2+O(\log k)$, the logarithm of the contribution is at most $-k\bigl(\frac{1+\ln\theta-\theta\lambda}{\ln2}-N_2\bigr)+O(\log k)\to-\infty$ by (H3). There are finitely many $Q$. So $\E[Y^2]/(\E Y)^2\le1+o(1)$.
 \end{proof}
 
-Fix $Z$ and condition on $D_Z$. The prescribed arrows are fixed; for each point $v\notin Z$ its \emph{pattern} (its arrows into $S\cup G\cup P$ and the arrows from $P$ to $v$) is uniform on the patterns that are not forbidden, independently for different $v$; every other arrow is a fair coin, independent of the patterns. Call a point $v\notin Z$ \emph{bulk} if it has an arrow into $S$ (then nothing about its pattern is excluded); let $B$ be the set of the bulk points and $E$ the set of the points $v\notin Z$ without an arrow into $S$ whose profile is e0-like. Fix $\varepsilon>0$ with $\varepsilon<|\theta m_e-1|$ and $\varepsilon<\theta m_e/2$.
+Fix $Z$ and condition on $D_Z$. The prescribed arrows are fixed; for each point $v\notin Z$ its \emph{pattern} (its arrows into $S\cup G\cup P$ and the arrows from $P$ to $v$) is uniform on the patterns that are not forbidden, independently for different $v$; every other arrow is a fair coin, independent of the patterns. Call a point $v\notin Z$ \emph{bulk} if it has an arrow into $S$ (then nothing about its pattern is excluded); let $B$ be the set of the bulk points and $E$ the set of the points $v\notin Z$ without an arrow into $S$ whose profile is $e_0$-like. Fix $\varepsilon>0$ with $\varepsilon<|\theta m_e-1|$ and $\varepsilon<\theta m_e/2$.
 
 \begin{lemma}[the structure given $D_Z$]\label{lem:223-structure}
 Given $D_Z$, with probability $1-o(1)$, uniformly in $Z$:
@@ -229,7 +229,7 @@ The search behind \Sref{223}(c) tries, for each normal form, $h\in\{0,1,2,3,4,6,
 
 Three further remarks.
 \begin{itemize}
-\item \emph{Large $G$.} For all but $179$ of the types the best scheme found has $h=30$. A larger $G$ makes the points without an arrow into $G$ rare ($2^{-h}$), and with them the e0-like profiles and most of the forbidden mass: $\lambda$ tends to its value over the profiles with $b=1$, and $m_e$ to $0$, though it stays positive for fixed $h$. Then $\theta m_e<1$, so the bulk $2$-types without $e_0$ must lie in $T$. The asymptotics set in very late: $E$ has about $\theta m_ek$ points, which needs $k\gg2^h$. This is enough for (a) and (b), which are statements about $n\to\infty$.
+\item \emph{Large $G$.} For all but $179$ of the types the best scheme found has $h=30$. A larger $G$ makes the points without an arrow into $G$ rare ($2^{-h}$), and with them the $e_0$-like profiles and most of the forbidden mass: $\lambda$ tends to its value over the profiles with $b=1$, and $m_e$ to $0$, though it stays positive for fixed $h$. Then $\theta m_e<1$, so the bulk $2$-types without $e_0$ must lie in $T$. The asymptotics set in very late: $E$ has about $\theta m_ek$ points, which needs $k\gg2^h$. This is enough for (a) and (b), which are statements about $n\to\infty$.
 \item \emph{Why the forbidden points are charged once.} Given $S$, all witnesses that must miss $e_0$ miss the same set $E$, so charging them one by one $2^{-|E|}$ for a set $E$ of typical size is not a second-moment condition: configurations with the same $S$ and different witnesses are positively correlated through $|E|$. The theorem counts instead the configurations in which these witnesses and $r$ avoid their forbidden points, with $E$ of whatever size results ($\theta m_ek$). The cost $e^{-u\lambda}$ is paid once by the count of $S$, and the second moment is clean. The price is (H2): $E$ is smaller, so the bulk $2$-types without $e_0$ appear already when $\theta m_e<1$.
 \item \emph{What is not covered.} A set $G$ of about $c\log n$ points (for a constant $c$), a second independent block, or special points that see only part of $S$ would each need a second moment over two blocks of logarithmic size; \Sref{226} treats the first of these. Other $p$ have not been worked out.
 \end{itemize}
@@ -240,9 +240,9 @@ A frame read off from the configuration of \Sref{223} in the manner of \Sref{222
 
 We keep the notation of \Sref{223}. Let $P_0=P\setminus P_1$, $m_0=|P_0|$ and $Q_0=2^{m_0}$. Let $\Pi$ be the set of the profiles of positive weight, and for $\pi\in\Pi$
 \[
-\omega'(\pi)=\omega(\pi)\,\beta(\pi)\,2^{-a[\pi\text{ e0-like}]},
+\omega'(\pi)=\omega(\pi)\,\beta(\pi)\,2^{-a[\pi\text{ $e_0$-like}]},
 \]
-the probability that a point without an arrow into $S$ has the profile $\pi$ and is not forbidden; so $\lambda=1-\sum_\Pi\omega'$ and $m_e=\sum_{\pi\text{ e0-like}}\omega'(\pi)$. For $\mathcal M\subseteq\Pi$ put $\omega'(\mathcal M)=\sum_{\pi\in\mathcal M}\omega'(\pi)$. Call $\theta$ \emph{generic} for $\Sigma$ if $\theta\,\omega'(\mathcal M)+j/Q_0\ne1$ for all $\mathcal M\subseteq\Pi$ and $0\le j<Q_0$. All but finitely many $\theta$ are generic.
+the probability that a point without an arrow into $S$ has the profile $\pi$ and is not forbidden; so $\lambda=1-\sum_\Pi\omega'$ and $m_e=\sum_{\pi\text{ $e_0$-like}}\omega'(\pi)$. For $\mathcal M\subseteq\Pi$ put $\omega'(\mathcal M)=\sum_{\pi\in\mathcal M}\omega'(\pi)$. Call $\theta$ \emph{generic} for $\Sigma$ if $\theta\,\omega'(\mathcal M)+j/Q_0\ne1$ for all $\mathcal M\subseteq\Pi$ and $0\le j<Q_0$. All but finitely many $\theta$ are generic.
 
 \begin{definition}\label{def:F-Sigma-theta}
 The frame $\F_{\Sigma,\theta}$ has the following points:
@@ -265,7 +265,7 @@ from & to\\
 \midrule
 $j_I$ & the special points in $I$; every $e_\pi$ and every $v$\\
 $g$ & every point\\
-a special point $z$ & every $j_I$ if $z$ has arrows into $S$; $g$ if $z$ has arrows into $G$; every witness if $z=r$; every $v$; every $e_\pi$, except when $z=r$ and $s(\pi)\notin T$, or $z$ is a witness that must miss $e_0$ and $\pi$ is e0-like\\
+a special point $z$ & every $j_I$ if $z$ has arrows into $S$; $g$ if $z$ has arrows into $G$; every witness if $z=r$; every $v$; every $e_\pi$, except when $z=r$ and $s(\pi)\notin T$, or $z$ is a witness that must miss $e_0$ and $\pi$ is $e_0$-like\\
 $e_\pi$, $\pi=(b,A)$ & $g$ if $b=1$; the special points in $A$; every $e_{\pi'}$ and every $v$\\
 $v_{K,b,A,\mathcal M}$ & $j_I$ for $I\in K$; $g$ if $b=1$; the special points in $A$; $e_\pi$ for $\pi\notin\mathcal M$; every $v$\\
 \bottomrule
@@ -291,7 +291,7 @@ Whether $\F_{\Sigma,\theta}$ is present is open.
 \begin{itemize}
 \item[(P1)] every $S_I$ has between $(1-\varepsilon)k/Q_0$ and $(1+\varepsilon)k/Q_0$ points;
 \item[(P2)] $(1-\varepsilon)\theta\omega'(\pi)k\le|N_\pi|\le(1+\varepsilon)\theta\omega'(\pi)k$ for every $\pi\in\Pi$, and at most $2u$ points outside $Z$ have no arrow into $S$;
-\item[(P3)] every point of $S\cup G$ and every point outside $Z$ without an arrow into $S$ has an arrow into every $N_\pi$; $r$ has an arrow into $N_\pi$ if $s(\pi)\in T$; a witness that must miss $e_0$ has an arrow into $N_\pi$ if $\pi$ is not e0-like; every other witness has an arrow into every $N_\pi$;
+\item[(P3)] every point of $S\cup G$ and every point outside $Z$ without an arrow into $S$ has an arrow into every $N_\pi$; $r$ has an arrow into $N_\pi$ if $s(\pi)\in T$; a witness that must miss $e_0$ has an arrow into $N_\pi$ if $\pi$ is not $e_0$-like; every other witness has an arrow into every $N_\pi$;
 \item[(P4)] every point of $G$, and every special point with arrows into $S$, has an arrow into every $S_I$;
 \item[(P5)] for $(K,b,A,\mathcal M)$ with $\delta(K,\mathcal M)<1$ the set $V_{K,b,A,\mathcal M}$ has at least $n^{\xi}$ points, and for $\delta(K,\mathcal M)>1$ it is empty;
 \item[(P6)] every point has an arrow into every non-empty set $V_{K,b,A,\mathcal M}$.
@@ -306,7 +306,7 @@ They cover the points. A point outside $Z$ without an arrow into $S$ is not forb
 \begin{itemize}
 \item \emph{From $S_I$:} into $S_{I'}$ and $G$ none ((Z1), (Z2)); to $z\in P_1$ none (Z2); to $z\in P_0$ by the definition of $S_I$; into $N_\pi$ (P3); into $V$ (P6).
 \item \emph{From $G$:} into $G$ and to $P$ all (Z4); into $S_I$ (P4); into $N_\pi$ (P3); into $V$ (P6).
-\item \emph{From a special point $z$:} into $S_I$ none (Z3) or all (P4); into $G$ and to $P$ as in (Z4); into $N_\pi$: if $z=r$ and $s(\pi)\notin T$, or $z$ is a witness that must miss $e_0$ and $\pi$ is e0-like, an arrow from $z$ to a point of $N_\pi$ would make that point forbidden, so there is none (Z5); otherwise (P3); into $V$ (P6).
+\item \emph{From a special point $z$:} into $S_I$ none (Z3) or all (P4); into $G$ and to $P$ as in (Z4); into $N_\pi$: if $z=r$ and $s(\pi)\notin T$, or $z$ is a witness that must miss $e_0$ and $\pi$ is $e_0$-like, an arrow from $z$ to a point of $N_\pi$ would make that point forbidden, so there is none (Z5); otherwise (P3); into $V$ (P6).
 \item \emph{From $N_\pi$:} into $S_I$ none (definition); into $G$ and to $P$ by the profile; into $N_{\pi'}$ (P3); into $V$ (P6).
 \item \emph{From $V_{K,b,A,\mathcal M}$:} into $S_I$, $G$, $P$ and $N_\pi$ by the definition; into $V$ (P6).\qedhere
 \end{itemize}
@@ -323,7 +323,7 @@ We use the law given $D_Z$ described before \cref{lem:223-structure}. Let $\omeg
 
 (P2) A point $v\notin Z$ lies in $N_\pi$ with probability $2^{-k}\omega'(\pi)/(1-\nu)$, independently, so $|N_\pi|$ is binomial with mean $(1+o(1))\theta\omega'(\pi)k$; Chernoff's bound, as in (S2).
 
-(P3) The arrow from a point $x\in S\cup G$, or $x\notin Z$, to a point $y\notin Z$ is in no pattern, so given the classes these arrows are fair coins; given (P2), the failure probability is at most $(k+h+2u)|\Pi|2^{-(1-\varepsilon)\theta\omega'_{\min}k}\to0$. For a special point $z$ the arrow $z\to y$ is in the pattern of $y$. Given that $y$ has no arrow into $S$, has the profile $\pi$ and is not forbidden, the arrow $r\to y$ is a fair coin when $s(\pi)\in T$ (only $r\to y$ with $s(\pi)\notin T$ is excluded, and the exclusion by the witnesses does not involve $r\to y$); the arrow from a witness that must miss $e_0$ is a fair coin when $\pi$ is not e0-like; the arrow from any other witness is always a fair coin. So each of these conditions fails with probability $2^{-|N_\pi|}$.
+(P3) The arrow from a point $x\in S\cup G$, or $x\notin Z$, to a point $y\notin Z$ is in no pattern, so given the classes these arrows are fair coins; given (P2), the failure probability is at most $(k+h+2u)|\Pi|2^{-(1-\varepsilon)\theta\omega'_{\min}k}\to0$. For a special point $z$ the arrow $z\to y$ is in the pattern of $y$. Given that $y$ has no arrow into $S$, has the profile $\pi$ and is not forbidden, the arrow $r\to y$ is a fair coin when $s(\pi)\in T$ (only $r\to y$ with $s(\pi)\notin T$ is excluded, and the exclusion by the witnesses does not involve $r\to y$); the arrow from a witness that must miss $e_0$ is a fair coin when $\pi$ is not $e_0$-like; the arrow from any other witness is always a fair coin. So each of these conditions fails with probability $2^{-|N_\pi|}$.
 
 (P4) These arrows are not prescribed ((Z3) concerns only the special points without arrows into $S$) and are fair coins; given (P1) the failure probability is at most $(h+|P|)Q_02^{-(1-\varepsilon)k/Q_0}$.
 
@@ -345,7 +345,7 @@ Let $Y^{**}$ count the configurations $Z$ for which $D_Z$, (S1) to (S6) and $H_Z
 
 (b) Take $k$ so large that $\Pr(Y^{**}>0)>0$, a frame $\G$ with $Y^{**}>0$, a configuration $Z$ counted by $Y^{**}$, and the onto p-morphism $f:\G\onto\F_{\Sigma,\theta}$ of \cref{lem:224-partition}. The valuation of the proof of \Sref{223}, true exactly on $S\cup G\cup P_1$, is $f^{-1}(\mathcal V)$. An onto p-morphism preserves types under a valuation and its preimage, so $f(r)=r$ has in $\F_{\Sigma,\theta}$ the type that $r$ has in $\G$, which is $\tau$ by the proof of \Sref{223}. As $\F_{\Sigma,\theta}$ is not absent and refutes $\neg\hat\tau$ at $r$, $\neg\hat\tau\notin\Lam$.
 
-The type at $r$ can also be read off the table directly. Under $\mathcal V$: $j_I$ sees only points of colour $0$, among them points $e_\pi$ of type $e_0$ (for e0-like $\pi$, which exist as $m_e>0$) and points $v$ of type $g_0$, so its $2$-type is $(1,\{g_0,e_0\})$; $g$ has the $2$-type $(1,\{g_0,g_1,d_1,e_0\})$; $e_\pi$ has $s(\pi)$; $v_{K,b,A,\mathcal M}$ has the bulk $2$-type of the profile $(b,A)$, with $e_0$ unless $\mathcal M$ contains every e0-like class, which some allowed $\mathcal M$ does iff $\theta m_e<1$; and $w_\sigma$ has $\sigma$. These are the successors of $r$ in the proof of \Sref{223}, with the same $2$-types, so $r$ has the type $\tau$ by (H1).
+The type at $r$ can also be read off the table directly. Under $\mathcal V$: $j_I$ sees only points of colour $0$, among them points $e_\pi$ of type $e_0$ (for $e_0$-like $\pi$, which exist as $m_e>0$) and points $v$ of type $g_0$, so its $2$-type is $(1,\{g_0,e_0\})$; $g$ has the $2$-type $(1,\{g_0,g_1,d_1,e_0\})$; $e_\pi$ has $s(\pi)$; $v_{K,b,A,\mathcal M}$ has the bulk $2$-type of the profile $(b,A)$, with $e_0$ unless $\mathcal M$ contains every $e_0$-like class, which some allowed $\mathcal M$ does iff $\theta m_e<1$; and $w_\sigma$ has $\sigma$. These are the successors of $r$ in the proof of \Sref{223}, with the same $2$-types, so $r$ has the type $\tau$ by (H1).
 
 (c) The conditions (H1) to (H3) are open in $\theta$ ((H1) depends on $\theta$ only through the side of $1/m_e$, which (H2) fixes), and only finitely many $\theta$ are not generic. So every $\theta$ for which \Sref{223} applies has generic values arbitrarily close to it. For the colour exchange, exchange $\mathcal V$ with its complement.
 \end{proof}
@@ -354,7 +354,7 @@ The type at $r$ can also be read off the table directly. Under $\mathcal V$: $j_
 \begin{remark}\label{rem:224}
 \emph{Why classes below $\log n$ are no obstacle.} In \Sref{222}(b) every bulk cluster had to see the small clusters $V_{0a00}$, which forced $u/4>\log n$. Here the bulk is sorted by the classes $N_\pi$ it sees, so no bulk point needs a random arrow into a small class; the only points that need one are the $O(k)$ points of $S$, $G$, $P$ and of the classes $N_\pi$, and for them classes of $\Theta(k)$ points are enough. The price is a bulk cluster for every set $\mathcal M$ with $\delta(K,\mathcal M)<1$, of about $n^{1-\delta(K,\mathcal M)}$ points.
 
-\emph{The size of the frames.} $\F_{\Sigma,\theta}$ is finite but can be very large: with $h=30$ the e0-like profiles have $\omega'$ about $2^{-30-|P|}$, every set of them may be missed, and the number of points is doubly exponential in $m_0$. Among the $5{,}942$ frames counted, the smallest have $6$ points, $457$ have at most $100$, $2{,}398$ at most $1{,}000$, and the largest about $1.6\cdot10^{23}$. As in \Sref{223} the asymptotics set in very late: the classes $N_\pi$ have about $\theta\omega'_{\min}k$ points, so the bounds of \cref{lem:224-likely} are small only for $k\gg1/(\theta\omega'_{\min})$.
+\emph{The size of the frames.} $\F_{\Sigma,\theta}$ is finite but can be very large: with $h=30$ the $e_0$-like profiles have $\omega'$ about $2^{-30-|P|}$, every set of them may be missed, and the number of points is doubly exponential in $m_0$. Among the $5{,}942$ frames counted, the smallest have $6$ points, $457$ have at most $100$, $2{,}398$ at most $1{,}000$, and the largest about $1.6\cdot10^{23}$. As in \Sref{223} the asymptotics set in very late: the classes $N_\pi$ have about $\theta\omega'_{\min}k$ points, so the bounds of \cref{lem:224-likely} are small only for $k\gg1/(\theta\omega'_{\min})$.
 
 \emph{What it says for the finite frame property.} \Sref{224} removes the $12{,}083$ types of \Sref{223}(c) that no frame known before realises from the types that could be counterexamples to the finite frame property. Every type that random frames are now known to realise by a configuration of \Sref{223} is also realised by a frame that is not absent: no counterexample can come from this criterion. The current counts are in the table of this chapter. Other $p$ have not been worked out.
 \end{remark}
@@ -365,7 +365,7 @@ The type at $r$ can also be read off the table directly. Under $\mathcal V$: $j_
 
 The criterion of \Sref{223} has a large independent block $S$ of type $d_1$, of about $\log n$ points, and a bounded set $G$ of type $g_1$. Its hypothesis (H3) is the price of every special point that is cut off from $S$: each such block of arrows costs a factor $n^{-1}$, which the count of $S$, only exponential in $k$, must cover. This section gives two variants. In the first (\Sref{226}) the roles of the two blocks are exchanged: a large set $G$ of colour $1$ that almost every point sees, and a bounded independent set $D$. The number of choices of $G$ is superpolynomial, so every cost that is a power of $n$ is paid and there is no hypothesis like (H3). In the second (\Sref{227}) there is no set $G$ at all: the colour $1$ is put also on the points that $S$ does not hit, and the points of type $e_0$ are special points chosen in advance.
 
-Throughout the section $p=\frac12$ and logarithms are to base $2$. The $1$-types $g_0,g_1,d_1,e_0$ are those of \cref{def:one-types}; a $2$-type is written $(c,X)$ with $X$ a set of $1$-types, and a $3$-type $\tau=(c,T)$ with $T$ a set of $2$-types. The notions of a scheme, its special points and witnesses, profiles and their weights, e0-like profiles, forbidden points, configurations $Z$ and the events $D_Z$, the bulk, and genericity are as in \Sref{223} and \Sref{224}; we say what changes. As in \Sref{223} we write $\nu$ for the probability that a given outside point is forbidden (it is $2^{-k}\lambda$ in \Sref{223}). The letter $\pi$ denotes a profile, as in \Sref{223}, not the Poisson weights of \cref{ch:no-limiting-probability}.
+Throughout the section $p=\frac12$ and logarithms are to base $2$. The $1$-types $g_0,g_1,d_1,e_0$ are those of \cref{def:one-types}; a $2$-type is written $(c,X)$ with $X$ a set of $1$-types, and a $3$-type $\tau=(c,T)$ with $T$ a set of $2$-types. The notions of a scheme, its special points and witnesses, profiles and their weights, $e_0$-like profiles, forbidden points, configurations $Z$ and the events $D_Z$, the bulk, and genericity are as in \Sref{223} and \Sref{224}; we say what changes. As in \Sref{223} we write $\nu$ for the probability that a given outside point is forbidden (it is $2^{-k}\lambda$ in \Sref{223}). The letter $\pi$ denotes a profile, as in \Sref{223}, not the Poisson weights of \cref{ch:no-limiting-probability}.
 
 The types covered by both criteria were found by computer searches over all $65{,}761$ normal forms; the counts below are computations.
 
@@ -383,9 +383,9 @@ The \emph{special points} are $P=\{r\}\cup\{w_\sigma:\sigma\in W\}$, and $P_1$ i
 
 \emph{Flags.} For $\sigma=(c_\sigma,X)\in W$ the witness $w_\sigma$ has the colour $c_\sigma$; it has arrows into $G$ iff $g_1\in X$, arrows to the points of $D$ iff $d_1\in X$, and it \emph{must miss $e_0$} iff $e_0\notin X$. The point $r$ has arrows into $G$ iff $r_G=1$ and to the points of $D$ iff $r_D=1$. The $1$-type $t(x)$ of a special point $x$ is $(c_x,\{0,1\})$ if $x$ has arrows into $G$ or to $D$, or if $x=r$ and some witness has the colour $1$; otherwise it is $(c_x,\{0\})$.
 
-\emph{Profiles.} A profile is $\pi=(b,A)$ with $b\in\{0,1\}$ (whether a point has an arrow into $D$) and $A\subseteq P$ (the special points it sees). Put $\operatorname{seen}(\pi)=\{t(x):x\in A\}$, together with $d_1$ if $b=1$. The \emph{small $2$-type} of $\pi$ is $s(\pi)=(0,\{g_0,e_0\}\cup\operatorname{seen}(\pi))$, and its \emph{bulk $2$-types} are $(0,\{g_0,g_1\}\cup\operatorname{seen}(\pi))$ and $(0,\{g_0,g_1,e_0\}\cup\operatorname{seen}(\pi))$. The profile is \emph{e0-like} if $b=0$ and $A\cap P_1=\emptyset$. Its weight is $\omega(\pi)=\Pr(b)\,2^{-|P|}$ with $\Pr(b=1)=1-2^{-s}$. As in \Sref{223}, let $a$ be the number of witnesses that must miss $e_0$, $\beta(\pi)=1-\frac12[s(\pi)\notin T]$, $\omega'(\pi)=\omega(\pi)\beta(\pi)2^{-a[\pi\text{ e0-like}]}$,
+\emph{Profiles.} A profile is $\pi=(b,A)$ with $b\in\{0,1\}$ (whether a point has an arrow into $D$) and $A\subseteq P$ (the special points it sees). Put $\operatorname{seen}(\pi)=\{t(x):x\in A\}$, together with $d_1$ if $b=1$. The \emph{small $2$-type} of $\pi$ is $s(\pi)=(0,\{g_0,e_0\}\cup\operatorname{seen}(\pi))$, and its \emph{bulk $2$-types} are $(0,\{g_0,g_1\}\cup\operatorname{seen}(\pi))$ and $(0,\{g_0,g_1,e_0\}\cup\operatorname{seen}(\pi))$. The profile is \emph{$e_0$-like} if $b=0$ and $A\cap P_1=\emptyset$. Its weight is $\omega(\pi)=\Pr(b)\,2^{-|P|}$ with $\Pr(b=1)=1-2^{-s}$. As in \Sref{223}, let $a$ be the number of witnesses that must miss $e_0$, $\beta(\pi)=1-\frac12[s(\pi)\notin T]$, $\omega'(\pi)=\omega(\pi)\beta(\pi)2^{-a[\pi\text{ $e_0$-like}]}$,
 \[
-\lambda=1-\sum_\pi\omega'(\pi),\qquad m_e=\sum_{\pi\text{ e0-like}}\omega'(\pi).
+\lambda=1-\sum_\pi\omega'(\pi),\qquad m_e=\sum_{\pi\text{ $e_0$-like}}\omega'(\pi).
 \]
 For $\theta>0$ the set $T'(\Sigma,\theta)$ is the union of
 \begin{itemize}
@@ -410,7 +410,7 @@ Let $p=\frac12$. Let $\tau=(c,T)$ and let $\Sigma$ be a scheme for it such that
 \end{enumerate}
 \end{theorem}
 
-Hypothesis (H2) always holds: the profile $(0,\emptyset)$ is e0-like and has $\omega'>0$ (the same is true in \Sref{223}). $T'(\Sigma,\theta)$ depends on $\theta$ only through the side of $1/m_e$ on which $\theta$ lies, and either side contains an interval of ratio more than $2$; this is why (a) holds at all sizes. \Cref{fig:226} shows the configuration and the count.
+Hypothesis (H2) always holds: the profile $(0,\emptyset)$ is $e_0$-like and has $\omega'>0$ (the same is true in \Sref{223}). $T'(\Sigma,\theta)$ depends on $\theta$ only through the side of $1/m_e$ on which $\theta$ lies, and either side contains an interval of ratio more than $2$; this is why (a) holds at all sizes. \Cref{fig:226} shows the configuration and the count.
 
 \statementfigure{226}{Left, the configuration of \cref{thm:near-dominating}: a set $G$ of about $\log n-\log\log n$ points of colour $1$ that almost every point sees, a bounded independent set $D$ of type $d_1$, the point $r$ and the witnesses. Right, the first moment: the count $\binom nh$ of $G$ is superpolynomial and pays every factor that is a power of $n$.}{fig:226}
 
@@ -420,7 +420,7 @@ Hypothesis (H2) always holds: the profile $(0,\emptyset)$ is e0-like and has $\o
 \item[(Y1)] no point of $D$ has an arrow to a point of $D\cup G\cup P$;
 \item[(Y2)] every point of $G$ has an arrow to every point of $D$ and to no point of $P$;
 \item[(Y3)] a special point without arrows into $G$ (by its flag) has no arrow into $G$; a special point with arrows to $D$ has an arrow to every point of $D$, and the others have none; $r$ has an arrow to every witness, and there is no other arrow among the points of $P$;
-\item[(Y4)] no point $v\notin Z$ without an arrow into $G$ is \emph{forbidden}, that is, has $r\to v$ and $s(\pi(v))\notin T$, or has an e0-like profile $\pi(v)$ and an arrow from a witness that must miss $e_0$.
+\item[(Y4)] no point $v\notin Z$ without an arrow into $G$ is \emph{forbidden}, that is, has $r\to v$ and $s(\pi(v))\notin T$, or has an $e_0$-like profile $\pi(v)$ and an arrow from a witness that must miss $e_0$.
 \end{itemize}
 The prescribed arrows are blocks of $h$ arrows ($D\not\to G$, $s$ blocks; $G\to D$, $s$ blocks; $G\not\to x$ for each special point $x$; $x\not\to G$ for each special point $x$ without arrows into $G$) and a bounded number $\alpha_0$ of others. So their number is $\alpha(h)=h\ell_Z+\alpha_0$ with $\ell_Z\le2s+2|P|$. For $v\notin Z$ the event in (Y4) concerns the arrows from $v$ into $G\cup D\cup P$ and from $P$ to $v$, none prescribed, and has probability $\nu=2^{-h}\lambda$, exactly as in \Sref{223} with $S$ replaced by $G$ and the old $G$ by $D$. Hence
 \[
@@ -448,7 +448,7 @@ The configurations $Z'$ with given $i$ and $Q$ are a fraction at most $C\binom{h
 \emph{Large overlaps}, $l=h-i<2\log h$. The count is at most $h^{O(l)}n^l/\binom nh$, and the ratio is at most $2^{h\ell_Q+\alpha_0}e^{u\lambda}=n^{O(1)}$, since $\ell_Q$ is bounded and $u=O(\log n)$. So these terms sum to at most $n^{O(\log\log n)}/\binom nh=2^{-(1-o(1))\log^2n}\to0$.
 \end{proof}
 
-\emph{The structure given $D_Z$.} As in \Sref{223}: given $D_Z$ the prescribed arrows are fixed; the pattern of each point $v\notin Z$ (its arrows into $G\cup D\cup P$ and the arrows from $P$ to $v$) is uniform on the patterns that are not forbidden, independently; every other arrow is a fair coin. Call $v\notin Z$ \emph{bulk} if it has an arrow into $G$, and let $E$ be the set of the points $v\notin Z$ without an arrow into $G$ whose profile is e0-like. Fix $\varepsilon$ as in \Sref{223}.
+\emph{The structure given $D_Z$.} As in \Sref{223}: given $D_Z$ the prescribed arrows are fixed; the pattern of each point $v\notin Z$ (its arrows into $G\cup D\cup P$ and the arrows from $P$ to $v$) is uniform on the patterns that are not forbidden, independently; every other arrow is a fair coin. Call $v\notin Z$ \emph{bulk} if it has an arrow into $G$, and let $E$ be the set of the points $v\notin Z$ without an arrow into $G$ whose profile is $e_0$-like. Fix $\varepsilon$ as in \Sref{223}.
 
 \begin{lemma}\label{lem:226-structure}
 Given $D_Z$, with probability $1-o(1)$ uniformly in $Z$:
@@ -488,7 +488,7 @@ $r$ has no loop and no other successors (Y3). So the set of the $2$-types of its
 from & to\\ \hline
 $g$ & $g$, $\delta$, every $e_\pi$, every $v$\\
 $\delta$ & every $e_\pi$, every $v$\\
-a special point $x$ & $g$ iff $x$ has arrows into $G$; $\delta$ iff $x$ has arrows to $D$; if $x=r$, every witness; every $v$; $e_\pi$ unless $x=r$ and $s(\pi)\notin T$, or $x$ is a witness that must miss $e_0$ and $\pi$ is e0-like\\
+a special point $x$ & $g$ iff $x$ has arrows into $G$; $\delta$ iff $x$ has arrows to $D$; if $x=r$, every witness; every $v$; $e_\pi$ unless $x=r$ and $s(\pi)\notin T$, or $x$ is a witness that must miss $e_0$ and $\pi$ is $e_0$-like\\
 $e_\pi$, $\pi=(b,A)$ & $\delta$ iff $b=1$; the special points in $A$; every $e_{\pi'}$ and every $v$\\
 $v_{b,A,M}$ & $g$; $\delta$ iff $b=1$; the special points in $A$; $e_\pi$ for $\pi\notin M$; every $v$
 \end{tabular}
@@ -555,7 +555,7 @@ Let $p=\frac12$. Let $\Sigma$ be an admissible scheme for $\tau=(c,T)$ and $\the
 The same holds for the type obtained by exchanging the colours.
 \end{theorem}
 
-\emph{An instance.} Let $\tau_1=\bigl(0,\{(0,\{g_0,g_1,d_1,e_0\}),(0,\{g_0,g_1,d_1\})\}\bigr)$, the smallest type left open by \Sref{220}, \Sref{221}, \Sref{223}, \Sref{224} and \Sref{226}. Take $r_S=0$, $x_r=1$, $z=0$ and no witnesses (so $\delta=\mathrm{rand}$). Then $r$ is designated, $e=1$, $N_2=0$, and $\lambda=\frac12$, since both small $2$-types $(0,\{g_0,g_1\})$ and $(0,\{g_0,g_1,e_0\})$ lie outside $T$. The two bulk $2$-types are exactly $T$, so (K1) holds. (K2) reads $1+\ln\theta-\theta/2>0$, which with $\theta>2$ means $2<\theta<5.36$ (more precisely $5.357$, numerically). This interval has ratio more than $2$, so by (b) random frames realise $\tau_1$ at all sizes, and by (c) it is realised by a frame that is not absent. This is the configuration of \Sref{222} with the valuation true on $S$ and on the points that $S$ does not hit and $r$ does not see.
+\emph{An instance.} Let $\tau_\circ=\bigl(0,\{(0,\{g_0,g_1,d_1,e_0\}),(0,\{g_0,g_1,d_1\})\}\bigr)$, the smallest type left open by \Sref{220}, \Sref{221}, \Sref{223}, \Sref{224} and \Sref{226}. Take $r_S=0$, $x_r=1$, $z=0$ and no witnesses (so $\delta=\mathrm{rand}$). Then $r$ is designated, $e=1$, $N_2=0$, and $\lambda=\frac12$, since both small $2$-types $(0,\{g_0,g_1\})$ and $(0,\{g_0,g_1,e_0\})$ lie outside $T$. The two bulk $2$-types are exactly $T$, so (K1) holds. (K2) reads $1+\ln\theta-\theta/2>0$, which with $\theta>2$ means $2<\theta<5.36$ (more precisely $5.357$, numerically). This interval has ratio more than $2$, so by (b) random frames realise $\tau_\circ$ at all sizes, and by (c) it is realised by a frame that is not absent. This is the configuration of \Sref{222} with the valuation true on $S$ and on the points that $S$ does not hit and $r$ does not see.
 
 \begin{proof}
 \emph{The configuration.} A configuration is $Z=(S,P)$ with $|S|=k$ and distinct points for the roles in $P$. Let
@@ -631,10 +631,10 @@ The classes $W_A$ have $\Theta(k)$ points, like the classes $N_A$, and the bulk 
 
 The exchange of colours is as in \Sref{226}(c).
 \end{proof}
-\evidence{Two AI referee checks (S227). The first checked the definitions, the configuration, \cref{lem:227-second-moment,lem:227-structure}, the types of every kind of successor of $r$, the window and part (c); its own implementation agreed with the script on all $6{,}203$ scheme variants for $504$ schemes, and in planted simulations ($k=12,13$, $n$ up to about $8.5\cdot10^5$) the type of $r$, computed from the raw arrows, was exactly as predicted in $40$ random admissible schemes, and for $\tau_1$ whenever $|W|>\log n$. The second agreed with the script on $6{,}573$ admissible and $2{,}427$ inadmissible variants, reproduced every count and the windows (by bisection), and in planted simulations with $k=15$ and $n$ up to $4.5\cdot10^6$ found the predicted type in $30$ of $30$ schemes (at $k=13$ the misses all had $|W|<\log n$, a finite-size effect). A script (\texttt{thm227\_check.py}) applies the criterion to all normal forms and builds $\F''_{\Sigma,\theta}$ for random schemes with at most three special points besides $r$: in all $102$ frames small enough to build, the $3$-type at $r$ is $\tau$ and there is a central point.}
+\evidence{Two AI referee checks (S227). The first checked the definitions, the configuration, \cref{lem:227-second-moment,lem:227-structure}, the types of every kind of successor of $r$, the window and part (c); its own implementation agreed with the script on all $6{,}203$ scheme variants for $504$ schemes, and in planted simulations ($k=12,13$, $n$ up to about $8.5\cdot10^5$) the type of $r$, computed from the raw arrows, was exactly as predicted in $40$ random admissible schemes, and for $\tau_\circ$ whenever $|W|>\log n$. The second agreed with the script on $6{,}573$ admissible and $2{,}427$ inadmissible variants, reproduced every count and the windows (by bisection), and in planted simulations with $k=15$ and $n$ up to $4.5\cdot10^6$ found the predicted type in $30$ of $30$ schemes (at $k=13$ the misses all had $|W|<\log n$, a finite-size effect). A script (\texttt{thm227\_check.py}) applies the criterion to all normal forms and builds $\F''_{\Sigma,\theta}$ for random schemes with at most three special points besides $r$: in all $102$ frames small enough to build, the $3$-type at $r$ is $\tau$ and there is a central point.}
 
 \begin{remark}[what the criterion covers; a computation]\label{rem:227-covers}
-A computer search over all normal forms, with at most ten witnesses, finds admissible schemes for $12{,}849$ of the $65{,}761$ normal forms, $9{,}964$ of them with a window of ratio more than $2$, so that (b) applies. As a consistency check, none of them is shown never realised by \Sref{220}, \Sref{221} or \Sref{215}, none is critical for \Sref{220} or a kernel type, and $\tau^*$ and $T_2$ are not among them. Of the $12{,}849$, $1{,}156$ are covered neither by the frames known not to be absent nor by \Sref{223} and \Sref{226}; $\tau_1$ is one of them. A heuristic version of the criterion, with a looser model of the witnesses, had counted $4{,}157$ new types; the exact criterion gives $1{,}156$. For other $p$ the argument has not been worked out.
+A computer search over all normal forms, with at most ten witnesses, finds admissible schemes for $12{,}849$ of the $65{,}761$ normal forms, $9{,}964$ of them with a window of ratio more than $2$, so that (b) applies. As a consistency check, none of them is shown never realised by \Sref{220}, \Sref{221} or \Sref{215}, none is critical for \Sref{220} or a kernel type, and $\tau^*$ and $T_2$ are not among them. Of the $12{,}849$, $1{,}156$ are covered neither by the frames known not to be absent nor by \Sref{223} and \Sref{226}; $\tau_\circ$ is one of them. A heuristic version of the criterion, with a looser model of the witnesses, had counted $4{,}157$ new types; the exact criterion gives $1{,}156$. For other $p$ the argument has not been worked out.
 \end{remark}
 
 \begin{remark}[why it works]\label{rem:227-why}
@@ -687,7 +687,7 @@ e^{\tau_2''}_{k,m}&=\binom nk\,k(n-k)\,2^{-k^2-k-1}\,2^{-m}\Bigl(\frac{1+2^{-m}}
 \end{align*}
 \item \emph{(Sizes.)} Let $S^\tau(n)=\sum_{k,m}e^\tau_{k,m}(n)$, $\theta_k=n2^{-k}/k$ and $n_k=\lceil2\sqrt2\,k2^k\rceil$. Then $\sup_nS^\tau(n)<\infty$; $S^\tau(n_k)\le C\sqrt k\,e^{-0.107k}$ for a constant $C$; and $S^\tau(n)\to0$ as $n\to\infty$ outside the set
 \[
-W=\bigcup_k\Bigl\{n:\Bigl|\frac{n2^{-k}}k-2\Bigr|<5\sqrt{\frac{\ln k}k}\Bigr\},
+W_5=\bigcup_k\Bigl\{n:\Bigl|\frac{n2^{-k}}k-2\Bigr|<5\sqrt{\frac{\ln k}k}\Bigr\},
 \]
 which has density $0$.
 \item \emph{(The logics.)} $\neg\hat\tau\in\MLd$ and $\neg\hat\tau\in\MLas_{\{n_k:k\ge1\}}$. On the other hand $\neg\hat\tau\notin\MLr\oplus\kappa$, that is, $\neg\hat\tau\notin L$.
@@ -695,14 +695,14 @@ which has density $0$.
 \end{theorem}
 
 \begin{corollary}\label{cor:tau2-frames}
-Let $p=\frac12$, and let $\F\in\C$ be a finite frame on which some point has one of the types $\tau_2,\tau_2',\tau_2''$ under some valuation. Then the probability that $\G_n$ has an $\F$-partition is at most $p_n(\tau)$. So it tends to $0$ along $n_k$ and along every sequence of sizes outside $W$, and $\F$ is not present.
+Let $p=\frac12$, and let $\F\in\C$ be a finite frame on which some point has one of the types $\tau_2,\tau_2',\tau_2''$ under some valuation. Then the probability that $\G_n$ has an $\F$-partition is at most $p_n(\tau)$. So it tends to $0$ along $n_k$ and along every sequence of sizes outside $W_5$, and $\F$ is not present.
 \end{corollary}
 
 \begin{proof}
 A partition is an onto p-morphism, and onto p-morphisms preserve types. Apply \cref{thm:tau2-bounded}(b), (c).
 \end{proof}
 
-Accordingly none of the three types is among the types realised by the small frames known not to be absent, as must be. What \cref{thm:tau2-bounded} does not decide is whether $p_n(\tau)\to0$ inside $W$. There $S^\tau$ is of order $1$ (see the remarks below), so the answer needs a second moment at the precision of a Poisson limit. If $\limsup_np_n(\tau)>0$, then $\neg\hat\tau$ has no limiting probability and lies in $\MLd\setminus\MLas$; if $p_n(\tau)\to0$, then $\neg\hat\tau\in\MLas\setminus L$. The first alternative holds: \cref{thm:tau2-realised} below for $\tau_2$, and \Sref{231} for the two siblings.
+Accordingly none of the three types is among the types realised by the small frames known not to be absent, as must be. What \cref{thm:tau2-bounded} does not decide is whether $p_n(\tau)\to0$ inside $W_5$. There $S^\tau$ is of order $1$ (see the remarks below), so the answer needs a second moment at the precision of a Poisson limit. If $\limsup_np_n(\tau)>0$, then $\neg\hat\tau$ has no limiting probability and lies in $\MLd\setminus\MLas$; if $p_n(\tau)\to0$, then $\neg\hat\tau\in\MLas\setminus L$. The first alternative holds: \cref{thm:tau2-realised} below for $\tau_2$, and \Sref{231} for the two siblings.
 
 \begin{proof}[Proof of (a)]
 \emph{$\Pr(\neg H)$.} For fixed $r,c$ the $n-2$ points $v\ne r,c$ give independent pairs of arrows $r\to v$, $v\to c$, each pair present with probability $\frac14$. So no such $v$ exists with probability at most $(3/4)^{n-2}$; take the union over the $n^2$ pairs.
@@ -780,13 +780,13 @@ Also $\theta^{\,m-k}=(\theta k/a)^{\log\theta}$, and $a$ runs through the geomet
 \begin{itemize}
 \item \emph{Bounded.} For $\theta\le2$, \eqref{eq:228-sum} is at most $C$. For $2\le\theta<3.5$ write $x=\theta-2$. Then $\log\theta-1\le x/(2\ln2)$, and $g(\theta)\le-x^2/24.5$, as $g''(\theta)=-\theta^{-2}\le-1/12.25$ there. So the exponent in \eqref{eq:228-sum} is at most $x\ln k/(2\ln2)-2kx^2/24.5\le\frac{24.5(\ln k)^2}{32(\ln2)^2k}\to0$.
 \item \emph{At $n_k$.} Here $\theta_k\in[2\sqrt2,2\sqrt2+2^{-k}]$, $\theta_{k+1}<\sqrt2$, $\theta_{k+2}<0.71$, $\theta_{k-1}>5.6$ and $\theta_{k+3}<\frac12$. Since $g$ increases on $(0,2]$ and decreases after, the largest of the exponents $2g(\theta_s)$ is at most $2g(\sqrt2)=-0.1074$. With $k^{\log\theta-1}\le\sqrt k$ this gives the bound.
-\item \emph{Outside $W$.} If $\frac12\le\theta<1.5$, then $g(\theta)\le g(1.5)<-0.037$. If $1.5\le\theta<3.5$ and $|\theta-2|\ge5\sqrt{\ln k/k}$, then $2k\,g(\theta)\le-50\ln k/24.5<-2.04\ln k$, and \eqref{eq:228-sum} is at most $Ck^{0.81-2.04}\to0$. These $k$ tend to infinity with $n$.
-\item \emph{$W$ has density $0$,} by the argument in the proof of \cref{thm:T2-critical}(c), with $\delta_k=5\sqrt{\ln k/k}$.\qedhere
+\item \emph{Outside $W_5$.} If $\frac12\le\theta<1.5$, then $g(\theta)\le g(1.5)<-0.037$. If $1.5\le\theta<3.5$ and $|\theta-2|\ge5\sqrt{\ln k/k}$, then $2k\,g(\theta)\le-50\ln k/24.5<-2.04\ln k$, and \eqref{eq:228-sum} is at most $Ck^{0.81-2.04}\to0$. These $k$ tend to infinity with $n$.
+\item \emph{$W_5$ has density $0$,} by the argument in the proof of \cref{thm:T2-critical}(c), with $\delta_k=5\sqrt{\ln k/k}$.\qedhere
 \end{itemize}
 \end{proof}
 
 \begin{proof}[Proof of (d)]
-A frame validates $\neg\hat\tau$ iff no point has the type $\tau$ under any valuation. So $P_n(\neg\hat\tau)=1-p_n(\tau)$, which tends to $1$ along $n_k$ and outside $W$ by (b) and (c); as in the proof of \cref{thm:T2-critical}(d) this gives $\neg\hat\tau\in\MLd$ and $\neg\hat\tau\in\MLas_{\{n_k\}}$. By \cref{thm:L-depth-three}(c) and (b), every normal form other than the two kernel types and the two complete types is realised at a non-central point of simple frames of every sufficiently large size, so $\neg\hat\tau\notin L$ by \cref{thm:L-depth-three}(b),(c), and $L=\MLr\oplus\kappa$ at depth $3$ with one variable by (d). The three types here are neither kernel types nor complete types.
+A frame validates $\neg\hat\tau$ iff no point has the type $\tau$ under any valuation. So $P_n(\neg\hat\tau)=1-p_n(\tau)$, which tends to $1$ along $n_k$ and outside $W_5$ by (b) and (c); as in the proof of \cref{thm:T2-critical}(d) this gives $\neg\hat\tau\in\MLd$ and $\neg\hat\tau\in\MLas_{\{n_k\}}$. By \cref{thm:L-depth-three}(c) and (b), every normal form other than the two kernel types and the two complete types is realised at a non-central point of simple frames of every sufficiently large size, so $\neg\hat\tau\notin L$ by \cref{thm:L-depth-three}(b),(c), and $L=\MLr\oplus\kappa$ at depth $3$ with one variable by (d). The three types here are neither kernel types nor complete types.
 \end{proof}
 \evidence{One AI referee check (S228), with minor corrections that were made (the conditioning in (b) for $\tau_2'$, the constants of Step~4 for $\tau_2'$, Step~1 for small $u$, the case $\theta<\frac12$). The referee derived the three formulae of (b) by hand and checked them as exact rationals against brute force over all frames with $4$ and $5$ points for fixed $(D,r,y)$ and $k=1,2,3$, checked Steps 1 to 4 line by line, and tested \eqref{eq:228-E} with its own code for $n$ up to $2^{10^7}$. A script checks (a) by brute force for every valuation on all frames with $3$ and $4$ points and on $23{,}000$ random frames with $5$ and $6$ points, evaluates the exact sums of (b) for $n$ from $2^{20}$ to $2^{650}$, tests \eqref{eq:228-E} term by term on that grid, and evaluates the bound at $n_k$ ($2^{-9.1}$, $2^{-36.3}$, $2^{-131.3}$ for $k=50,200,800$ for $\tau_2$).}
 
@@ -1307,12 +1307,12 @@ e^{\upsilon_3}_{k,m}\le c_{k,m}\,\frac a2\,e''_{k,m}.
 \item \emph{(Consequences.)}
 \begin{enumerate}[label=(\arabic*)]
 \item $p_n(\upsilon_1)=O(\log n/n)$. So $\neg\hat\upsilon_1\in\MLas$, and every finite frame with a central point on which some point has the type $\upsilon_1$ is absent. The type $\upsilon_1$ is neither a kernel type nor a complete type, so it occurs on simple frames of every size from six non-central points on (\cref{thm:L-depth-three}), and $\neg\hat\upsilon_1\notin L=\MLr\oplus\kappa$. So $\neg\hat\upsilon_1$ is an axiom of $\MLas$ at depth $3$ with one variable that is not in the logic of Conjecture~4.5.
-\item $\sum_{k,m}e^{\upsilon_3}_{k,m}$ is bounded, and tends to $0$ outside the set $W$ of \Sref{228}.
+\item $\sum_{k,m}e^{\upsilon_3}_{k,m}$ is bounded, and tends to $0$ outside the set $W_5$ of \Sref{228}.
 \item $\sum_{k,m}e^{\upsilon_2}_{k,m}$ tends to $0$ outside the set
 \[
 W_8=\bigcup_k\Bigl\{n:\ \Bigl|\frac{n2^{-k}}k-2\Bigr|<8\sqrt{\frac{\ln k}k}\Bigr\},
 \]
-which is the set $W$ of \cref{thm:T2-critical} and has density $0$.
+which is the set of \cref{thm:T2-critical} and has density $0$.
 \end{enumerate}
 So $\neg\hat\upsilon_2,\neg\hat\upsilon_3\in\MLd$; $\neg\hat\upsilon_3\in\MLas_{\{n_k:k\ge1\}}$ for $n_k=\lceil2\sqrt2\,k2^k\rceil$; and $\neg\hat\upsilon_2\in\MLas_{\{n'_k:k\ge1\}}$ for the sizes $n'_k=\lceil2.8\,k2^k\rceil$ of \cref{thm:T2-critical}. No frame that realises $\upsilon_2$ or $\upsilon_3$ is present.
 \end{enumerate}
@@ -1358,7 +1358,7 @@ valid in the range of Step~4 ($\log n-3\log\log n<m$, $j<2k$). Only the $k$ with
 \[
 \sum_mn\binom Nj(2^{-k}/8)^j(1-2^{-k})^{N-j}\le n\,e^{-7N2^{-k}/8}.
 \]
-So the terms with $k<\frac12\log n$ or $\theta\ge3.5$ still tend to $0$ (at $\theta\approx3.5$ only as $n\cdot k^4e^{-0.81k}=n^{-0.17+o(1)}$). Hence the sum is bounded, and it tends to $0$ outside $W$, exactly as for $\tau_2''$.
+So the terms with $k<\frac12\log n$ or $\theta\ge3.5$ still tend to $0$ (at $\theta\approx3.5$ only as $n\cdot k^4e^{-0.81k}=n^{-0.17+o(1)}$). Hence the sum is bounded, and it tends to $0$ outside $W_5$, exactly as for $\tau_2''$.
 
 \emph{$\upsilon_2$.} The extra factor is $\frac u2(1+2^{-m})^{\max(0,k-m)}$. For $m\ge\log n-3\log\log n$ the second factor is $1+o(1)$; for smaller $m$ it is handled as for $\upsilon_1$ below (by $\beta_m$ for $m<\log k$; otherwise it is at most $e$). In the range of (E), $u\le3.5k$, and the bound \eqref{eq:228-sum} of \Sref{228}, $\sum_me''_{k,m}\le Ce^{2kg(\theta)}k^{\log\theta-1}$, becomes
 \[
@@ -1752,14 +1752,14 @@ So $\psi_3$ has all five $2$-types that occur in $\upsilon_2$ and $\upsilon_3$. 
 \[
 u=n2^{-k},\qquad\theta=u/k,\qquad a=n2^{-m},\qquad\beta_m=1-2^{-m-1},\qquad g(\theta)=1+\ln\frac\theta2-\frac\theta2,
 \]
-where $k$ will be the size of $D$ and $m$ that of $E$. Let $W=\bigcup_k\{n:|n2^{-k}/k-2|<5\sqrt{\ln k/k}\}$ be the set of sizes of density $0$ of \Sref{228}, and $n^*_k=\lceil2k2^k\rceil$ as in \Sref{229}.
+where $k$ will be the size of $D$ and $m$ that of $E$. Let $W_5=\bigcup_k\{n:|n2^{-k}/k-2|<5\sqrt{\ln k/k}\}$ be the set of sizes of density $0$ of \Sref{228}, and $n^*_k=\lceil2k2^k\rceil$ as in \Sref{229}.
 
 \subsection{Realisation along a sequence of sizes}
 
 \begin{theorem}\stno{235}\label{thm:last-three-realised}
 Let $p=\frac12$.
 \begin{enumerate}[label=(\alph*)]
-\item \emph{(Upper bound for $\psi_3$.)} $p_n(\psi_3)\to0$ as $n\to\infty$ outside $W$. In the window the union bound used for this is $O(\log n)$.
+\item \emph{(Upper bound for $\psi_3$.)} $p_n(\psi_3)\to0$ as $n\to\infty$ outside $W_5$. In the window the union bound used for this is $O(\log n)$.
 \item \emph{(Realisation.)} $p_{n^*_k}(\upsilon_2)\to1$ and $p_{n^*_k}(\psi_3)\to1$.
 \item \emph{(Realisation with positive probability.)} $\liminf_kp_{n^*_k}(\upsilon_3)\ge0.0143$.
 \end{enumerate}
@@ -1906,7 +1906,7 @@ With $\theta^{\,m-k}=(\theta k/a)^{\log\theta}$, the sum over the geometric sequ
 \]
 For $a\le4\ln n$ this is a geometric sum. For $a>4\ln n$, $ne^{-a/4}\le e^{-(a-4\ln n)/4}$; with $a=2^s\cdot4\ln n$ ($s\ge1$) these terms are at most $(4\ln n)^{2-\log\theta}2^{s(2-\log\theta)}n^{-(2^s-1)}$, so their sum is $O((4\ln n)^{2-\log\theta})$. For $\frac12\le\theta<3.5$, as $\ln n\le k$ for the $k$ in question, $\sum_m\le Ce^{2kg(\theta)}(\theta k)^{\log\theta}(4\ln n)^{2-\log\theta}/k\le C\,k\,e^{2kg(\theta)}$. For $\theta<\frac12$ the extra factor $(4\ln n)^{3+\log k}=e^{O(\log^2k)}$ is beaten by $e^{-1.27k}$.
 
-So, as in \Sref{228}, outside $W$: the $k$ with $\frac12\le\theta<1.5$ give $Cke^{-0.074k}\to0$; the $k$ with $1.5\le\theta<3.5$ and $|\theta-2|\ge5\sqrt{\ln k/k}$ give $Ck\,e^{-2.04\ln k}=Ck^{-1.04}\to0$; and all other terms tend to $0$. At $\theta=2$ the bound is $O(k)=O(\log n)$.
+So, as in \Sref{228}, outside $W_5$: the $k$ with $\frac12\le\theta<1.5$ give $Cke^{-0.074k}\to0$; the $k$ with $1.5\le\theta<3.5$ and $|\theta-2|\ge5\sqrt{\ln k/k}$ give $Ck\,e^{-2.04\ln k}=Ck^{-1.04}\to0$; and all other terms tend to $0$. At $\theta=2$ the bound is $O(k)=O(\log n)$.
 \end{proof}
 
 \begin{proof}[Proof of \cref{cor:last-three-logics}]
@@ -2056,6 +2056,8 @@ not classified & $19{,}759$ & $17{,}911$ open and $1{,}846$ critical for \Sref{2
 \bottomrule
 \end{tabular}
 \end{table}
+
+\overviewfigure{depth-three-table}{The numbers of \cref{tab:depth-three} on one scale. Each part of a bar is the number of normal forms that one theorem (repository number in brackets) or the list of small frames adds to those before it; a part too narrow for its number has it in the legend.}{fig:depth-three-table}
 
 What follows for the logics:
 \begin{itemize}

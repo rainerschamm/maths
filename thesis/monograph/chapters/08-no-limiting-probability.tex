@@ -454,16 +454,16 @@ The pairs with $\omega'=\omega$ give $\E W$. A pair with $(v',R')=(v,R)$ and $\o
 
 \emph{Pairs with $R'=R$ and $v'\ne v$.} If both events hold, then $Q'=Q$ and $T'=T$. The requirement (a) for $v'$ concerns the $s+1$ arrows from $\mathcal U\cup\{v'\}$ to $v'$, none of which is mentioned in $H_\omega$, as $v'\notin\mathcal U\cup\{v\}$. So these pairs contribute at most $\sum_\omega\varpi_t\cdot n2^{-s-1}\le\E W\cdot3L\,2^{-2g}=o(1)\,\E W$.
 
-\emph{Pairs with $R'\ne R$.} Use the nine cells $x_{XY'}=|X\cap Y'|$, $X\in\{R,Q,T\}$, $Y'\in\{R',Q',T'\}$, with sum $a$, and call the pair \emph{near} if $x_{RR'}>\frac34M$, \emph{swapped} if $x_{QR'}>\frac34M$, and \emph{far} otherwise, as in the proof of \cref{thm:mutual-pair-frames}. \Cref{lem:mutual-pair-coinciding} applies to the tuples $(R,Q,T,\emptyset)$ and $(R',Q',T',\emptyset)$: all sets have at most $M$ points, and the forbidden arrows are those of (f). For far pairs it gives $\Lambda\le\frac34Ma$ or $\Lambda\le Ma-\frac18M^{2}$, where $\Lambda$ is the number of arrows forbidden by (f) for both configurations.
+\emph{Pairs with $R'\ne R$.} Use the nine cells $x_{XY'}=|X\cap Y'|$, $X\in\{R,Q,T\}$, $Y'\in\{R',Q',T'\}$, with sum $a$, and call the pair \emph{near} if $x_{RR'}>\frac34M$, \emph{swapped} if $x_{QR'}>\frac34M$, and \emph{far} otherwise, as in the proof of \cref{thm:mutual-pair-frames}. \Cref{lem:mutual-pair-coinciding} applies to the tuples $(R,Q,T,\emptyset)$ and $(R',Q',T',\emptyset)$: all sets have at most $M$ points, and the forbidden arrows are those of (f). For far pairs it gives $\Xi\le\frac34Ma$ or $\Xi\le Ma-\frac18M^{2}$, where $\Xi$ is the number of arrows forbidden by (f) for both configurations (called $\Lambda$ in \Sref{80}).
 
 \emph{The arrows to $v$ and $v'$.} Call the arrows of (a) the \emph{anchor arrows} of $\omega$. Let $\ell$ be the number of anchor arrows of $\omega$ whose state is also prescribed by (f) or (a) of $\omega'$, plus the number of anchor arrows of $\omega'$ whose state is prescribed by (f) of $\omega$. An anchor arrow $u\to v$ of $\omega$ is an anchor arrow of $\omega'$ only if $v'=v$ and $u\in(\mathcal U\cap\mathcal U')\cup\{v\}$; it is forbidden by (f) of $\omega'$ only if $v\in\mathcal U'$ and $u\in\mathcal U\cap\mathcal U'$; and these two cases exclude each other. The same holds with the roles exchanged. So
 \begin{equation}\label{eq:93-anchor}
 \ell\le2a+1,\qquad\text{and }\ell=0\text{ if }a=0\text{ and }v'\ne v.
 \end{equation}
 
-\emph{One far pair.} As in the proof of \cref{thm:mutual-pair-frames} (the paragraph on one far pair), keep of $H_\omega\wedge H_{\omega'}$ the arrows prescribed by (f) and (a) of both configurations, which are $(F+s+1)+(F'+s'+1)-\Lambda-\ell$ arrows if the prescriptions do not contradict each other, and, for every point outside $\mathcal U\cup\mathcal U'\cup\{v,v'\}$, its requirements (d1) to (d3) for $\omega$ and for $\omega'$. With three requirements instead of four for an outside point, the argument there gives the analogue of \eqref{eq:79-pair}:
+\emph{One far pair.} As in the proof of \cref{thm:mutual-pair-frames} (the paragraph on one far pair), keep of $H_\omega\wedge H_{\omega'}$ the arrows prescribed by (f) and (a) of both configurations, which are $(F+s+1)+(F'+s'+1)-\Xi-\ell$ arrows if the prescriptions do not contradict each other, and, for every point outside $\mathcal U\cup\mathcal U'\cup\{v,v'\}$, its requirements (d1) to (d3) for $\omega$ and for $\omega'$. With three requirements instead of four for an outside point, the argument there gives the analogue of \eqref{eq:79-pair}:
 \begin{equation}\label{eq:93-pair}
-\Pr(H_\omega\wedge H_{\omega'})\le(1+o(1))\,\varpi_t\,\varpi_{t'}\,2^{\Lambda+\ell}\,\Delta,\qquad\Delta\le\begin{cases}e^{C_4/L}&\text{without a large overlap,}\\ e^{C_4L}&\text{always,}\end{cases}
+\Pr(H_\omega\wedge H_{\omega'})\le(1+o(1))\,\varpi_t\,\varpi_{t'}\,2^{\Xi+\ell}\,\Delta,\qquad\Delta\le\begin{cases}e^{C_4/L}&\text{without a large overlap,}\\ e^{C_4L}&\text{always,}\end{cases}
 \end{equation}
 where a \emph{large overlap} means $|X\cap X'|>|X'|-2\log_2L$ for some $X\in\{R,Q,T\}$, $X'\in\{R',Q',T'\}$. (The dropped requirements of the at most $6M+2$ points of $\mathcal U\cup\mathcal U'\cup\{v,v'\}$ have probability $1-O(L/n)$ each, which is the factor $1+o(1)$.)
 
@@ -471,14 +471,14 @@ where a \emph{large overlap} means $|X\cap X'|>|X'|-2\log_2L$ for some $X\in\{R,
 
 \emph{Summing over the far pairs.}
 \begin{itemize}
-\item $a=0$, $v'\ne v$: then $\Lambda=\ell=0$ and there is no large overlap. These pairs contribute at most $(1+o(1))\sum_{t,t'}N_t\varpi_tN_{t'}\varpi_{t'}=(1+o(1))(\E W)^{2}$.
+\item $a=0$, $v'\ne v$: then $\Xi=\ell=0$ and there is no large overlap. These pairs contribute at most $(1+o(1))\sum_{t,t'}N_t\varpi_tN_{t'}\varpi_{t'}=(1+o(1))(\E W)^{2}$.
 \item $a=0$, $v'=v$: then $\ell\le1$, and these pairs contribute at most $\frac4n(1+o(1))(\E W)^{2}$.
-\item $a\ge1$ and $\Lambda\le\frac34Ma$: by \eqref{eq:93-anchor} and \eqref{eq:93-pair} the pairs with a given pattern of cells contribute at most
+\item $a\ge1$ and $\Xi\le\frac34Ma$: by \eqref{eq:93-anchor} and \eqref{eq:93-pair} the pairs with a given pattern of cells contribute at most
 \[
 2(\E W)^{2}\Bigl(\frac{M^{2}}n\Bigr)^{a}2^{\frac34Ma+2a+1}\Delta\le4(\E W)^{2}\bigl(32M^{2}2^{\sqrt L}n^{-1/4}\bigr)^{a}\Delta ,
 \]
 because $2^{\frac34M}\le8n^{3/4}2^{\frac34\sqrt L}$. A large overlap has more than $L/3$ points, all counted in $a$, and then $e^{C_4L}(32M^{2}2^{\sqrt L}n^{-1/4})^{a}\le n^{-L/20}$.
-\item $a\ge1$ and $\Lambda\le Ma-\frac18M^{2}$: since $2^{M}/n\le2^{4+\sqrt L}$ and $a\le3M$, the pairs with this pattern contribute at most $4(\E W)^{2}(4M^{2}2^{4+\sqrt L})^{3M}2^{-M^{2}/8}e^{C_4L}\le(\E W)^{2}n^{-L/9}$.
+\item $a\ge1$ and $\Xi\le Ma-\frac18M^{2}$: since $2^{M}/n\le2^{4+\sqrt L}$ and $a\le3M$, the pairs with this pattern contribute at most $4(\E W)^{2}(4M^{2}2^{4+\sqrt L})^{3M}2^{-M^{2}/8}e^{C_4L}\le(\E W)^{2}n^{-L/9}$.
 \end{itemize}
 There are at most $(a+1)^{9}$ patterns with a given $a$. So the far pairs contribute at most $(1+o(1))(\E W)^{2}$.
 
@@ -698,7 +698,7 @@ best $a$ & $1.03$ & $0.61$ & $0.49$ & $0.41$ & $0.36$ & $0.33$ & $0.31$ & $0.31$
 
 \section{A Poisson limit}\label{sec:poisson-limit}
 
-\emph{Notation.} In this section the points $\mathsf r,\mathsf q,\mathsf t$ of \cref{sec:limsup-below-one} are written $r,q',t$ (and $|T|$ is written $t$ only where no confusion with the point can arise), the size of the cluster $Q$ is written $k$ (it is $g$ in \cref{sec:limsup-below-one}), the probability of one configuration $\rho_t$ (there $\varpi_t$), and the number of arrows forbidden for both of two configurations $\Xi$ (there $\Lambda$).
+\emph{Notation.} In this section the points $\mathsf r,\mathsf q,\mathsf t$ of \cref{sec:limsup-below-one} are written $r,q',t$ (and $|T|$ is written $t$ only where no confusion with the point can arise), the size of the cluster $Q$ is written $k$ (it is $g$ in \cref{sec:limsup-below-one}), the probability of one configuration $\rho_t$ (there $\varpi_t$), and the number of arrows forbidden for both of two configurations is $\Xi$, as there.
 
 For the six frames of \Sref{94} the probability of a partition has lower limit $0$, and \Sref{159} bounds its upper limit by $\lambda^*=0.0899$. In this section we find the upper limit exactly: it is $1-e^{-\lambda^*}=0.0860$. At the sizes with a given parameter $a$ the number of partitions is asymptotically Poisson with mean $\lambda(a)$.
 
@@ -1192,14 +1192,14 @@ So $\Pr(\text{an $\F$-partition exists})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})$, and t
 
 For an oscillating frame two things have to be carried over to $\F^{+r}$, the frame $\F$ with $r$ further complete points (\cref{def:complete-point}): that the probability is small at most sizes, and that it is not small at the good sizes. The first is free, because an $\F^{+r}$-partition gives an $\F$-partition. The second needs the partition found at the good sizes to be divisible. In \Sref{93} and \Sref{147} that partition has an anchor and a host, so the tool is \cref{lem:complete-beside-anchor} and not \cref{lem:adding-complete-points}. The frames of \Sref{73} are not treated here: \cref{thm:anchor-families}~(b) already allows further points.
 
-Write $P_n(\Hh)$ for the probability that a random frame with $n$ points has an $\Hh$-partition. Part (b) below uses the notation of \Sref{93} and \Sref{161}, except that the integer called $g$ in \Sref{93} is called $k$ here, as in \Sref{161}; so the sets $\mathcal N_g$ of \Sref{93} are written $\mathcal N_k$, and the sizes of part 1 of \Sref{161} are $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$. The real number $a$ is the parameter of \Sref{161}, and $\lambda(a)=\phi(a)^{2}\Phi(a)$, with $\phi$ and $\Phi$ the standard normal density and distribution function, is the Poisson mean there; $\lambda^{*}=\max_a\lambda(a)=0.0899$.
+Write $\pi_n(\Hh)=\Pr(\G_n\onto\Hh)$ for the probability that a random frame with $n$ points has an $\Hh$-partition, so that $\pi_n(\F)$ is the $\pi_n$ of \cref{def:categories}. Part (b) below uses the notation of \Sref{93} and \Sref{161}, except that the integer called $g$ in \Sref{93} is called $k$ here, as in \Sref{161}; so the sets $\mathcal N_g$ of \Sref{93} are written $\mathcal N_k$, and the sizes of part 1 of \Sref{161} are $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$. The real number $a$ is the parameter of \Sref{161}, and $\lambda(a)=\phi(a)^{2}\Phi(a)$, with $\phi$ and $\Phi$ the standard normal density and distribution function, is the Poisson mean there; $\lambda^{*}=\max_a\lambda(a)=0.0899$.
 
 \begin{corollary}\stno{166}\label{cor:oscillating-complete-points}
 Let $p=\frac12$ and $r\ge1$.
 \begin{enumerate}[label=(\alph*)]
-\item Let $\F$ be one of the eight frames of \Sref{147}. Then $\liminf_nP_n(\F^{+r})=0$ and $\limsup_nP_n(\F^{+r})=1$. More precisely, $P_n(\F^{+r})\to0$ along a set of sizes of density $1$, and along every sequence of sizes as in \eqref{eq:147-sizes} with a constant $K\ge3$ the lower limit of $P_n(\F^{+r})$ is at least $(1-4/K^{2})^{2}$.
-\item Let $\F$ satisfy the hypotheses (P1) to (P3) of \Sref{93}. Then the conclusion of \Sref{93} holds for $\F^{+r}$ with the same constant $c_*$, for all large $k$ (depending on $r$): $P_n(\F^{+r})\ge c_*$ for $n\in\mathcal N_k$. So does part 4 of \Sref{161}: at the sizes $n_k$ the lower limit of $P_n(\F^{+r})$ is at least $1-e^{-\lambda(a)}$, for every real $a$.
-\item Let $\F$ be one of the six frames of \Sref{94} (the frames of \Sref{159}). Then $P_n(\F^{+r})-P_n(\F)\to0$. Hence the statements of \Sref{161} about the probability of a partition hold for $\F^{+r}$: it tends to $1-e^{-\lambda(a)}$ along the sequences of part 1 of \Sref{161}; it is at most $1-e^{-\lambda(a_n)}+o(1)$ uniformly in $n$; its lower limit is $0$ and its upper limit is $1-e^{-\lambda^{*}}=0.0860$; and its limit points fill the interval $[0,1-e^{-\lambda^{*}}]$. So $\F^{+r}$ is oscillating.
+\item Let $\F$ be one of the eight frames of \Sref{147}. Then $\liminf_n\pi_n(\F^{+r})=0$ and $\limsup_n\pi_n(\F^{+r})=1$. More precisely, $\pi_n(\F^{+r})\to0$ along a set of sizes of density $1$, and along every sequence of sizes as in \eqref{eq:147-sizes} with a constant $K\ge3$ the lower limit of $\pi_n(\F^{+r})$ is at least $(1-4/K^{2})^{2}$.
+\item Let $\F$ satisfy the hypotheses (P1) to (P3) of \Sref{93}. Then the conclusion of \Sref{93} holds for $\F^{+r}$ with the same constant $c_*$, for all large $k$ (depending on $r$): $\pi_n(\F^{+r})\ge c_*$ for $n\in\mathcal N_k$. So does part 4 of \Sref{161}: at the sizes $n_k$ the lower limit of $\pi_n(\F^{+r})$ is at least $1-e^{-\lambda(a)}$, for every real $a$.
+\item Let $\F$ be one of the six frames of \Sref{94} (the frames of \Sref{159}). Then $\pi_n(\F^{+r})-\pi_n(\F)\to0$. Hence the statements of \Sref{161} about the probability of a partition hold for $\F^{+r}$: it tends to $1-e^{-\lambda(a)}$ along the sequences of part 1 of \Sref{161}; it is at most $1-e^{-\lambda(a_n)}+o(1)$ uniformly in $n$; its lower limit is $0$ and its upper limit is $1-e^{-\lambda^{*}}=0.0860$; and its limit points fill the interval $[0,1-e^{-\lambda^{*}}]$. So $\F^{+r}$ is oscillating.
 \end{enumerate}
 \end{corollary}
 
@@ -1208,26 +1208,26 @@ The statement of \Sref{161} about the \emph{number} of partitions does not carry
 \begin{proof}
 \emph{The upper side.} Sending the new points to the central point is an onto p-morphism from $\F^{+r}$ to $\F$. So every frame with an $\F^{+r}$-partition has an $\F$-partition (\cref{lem:transfer}), and
 \begin{equation}\label{eq:166-upper}
-P_n(\F^{+r})\le P_n(\F)\qquad\text{for every }n.
+\pi_n(\F^{+r})\le \pi_n(\F)\qquad\text{for every }n.
 \end{equation}
 
 \emph{The lower side.} Fix blocks $W_0,\dots,W_r$ as in \cref{lem:complete-beside-anchor}, and let $E_{r,1}$ be the event of that lemma for sets $V$ of at most one point; at $p=\frac12$ its threshold is $\nu n=n/(8(r+1))$. In all three parts the central cluster will be $\mathrm{Pre}(v)\setminus X$ with $|X|<7L$, which is at most $\nu n$ for large $n$; and $\mathrm{Pre}(v)=\mathrm{Pre}^{*}(\{v\})$. So \eqref{eq:central-cut-out} holds with $V=\{v\}$, and on $E_{r,1}$ the frame then has an $\F^{+r}$-partition. Also $\Pr(\neg E_{r,1})\to0$.
 
-(a) By \eqref{eq:166-upper} and the first step of the proof of \Sref{147} (which is \Sref{71} with \Sref{72}), $P_n(\F^{+r})\to0$ along a set of sizes of density $1$. Along a sequence as in \eqref{eq:147-sizes}: on $E_*^{10}\wedge H_\omega\wedge G_\omega$ the partition of \Sref{147} has the central cluster
+(a) By \eqref{eq:166-upper} and the first step of the proof of \Sref{147} (which is \Sref{71} with \Sref{72}), $\pi_n(\F^{+r})\to0$ along a set of sizes of density $1$. Along a sequence as in \eqref{eq:147-sizes}: on $E_*^{10}\wedge H_\omega\wedge G_\omega$ the partition of \Sref{147} has the central cluster
 \[
 P_x=\mathrm{Pre}(v)\setminus(T\cup B_\omega),\qquad|T\cup B_\omega|<7L .
 \]
 So \eqref{eq:central-cut-out} holds with $V=\{v\}$ and $X=T\cup B_\omega$, and on $E_{r,1}$ the frame has an $\F^{+r}$-partition. Hence
 \[
-P_n(\F^{+r})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})-\Pr(\neg E_{r,1}),
+\pi_n(\F^{+r})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})-\Pr(\neg E_{r,1}),
 \]
 and the lower limit is at least $(1-4/K^{2})^{2}$, as in \Sref{147}. Such sequences exist for every $K$, so the upper limit is $1$.
 
 (b) In \Sref{93}, on $E_*\wedge H_\omega$ the partition has the central cluster $P_x=\mathrm{Pre}(v)\setminus\mathcal U$ with $|\mathcal U|\le3M<5L$, in the notation there. So on $E_{r,1}$ the frame has an $\F^{+r}$-partition, and
 \[
-P_n(\F^{+r})\ge\Pr(W>0)-\Pr(\neg E_*)-\Pr(\neg E_{r,1}) .
+\pi_n(\F^{+r})\ge\Pr(W>0)-\Pr(\neg E_*)-\Pr(\neg E_{r,1}) .
 \]
-The proof of \Sref{93} gives $\Pr(W>0)\ge(1-o(1))\,c_1/(1+c_1)$ for $n\in\mathcal N_k$ and takes $c_*=c_1/(2+2c_1)$, half of that. So the same $c_*$ serves here for all large $k$, depending on $r$. For part 4 of \Sref{161} the same inequality is used with $W_{k,A}$ in place of $W$, where $W_{k,A}$ is the number of configurations of the window of width $A$ of \Sref{160} whose event holds (these configurations also have $|\mathcal U|<5L$; see the proof of \Sref{161}). So $P_n(\F^{+r})\ge\Pr(W_{k,A}>0)-o(1)=1-e^{-\E[W_{k,A}]}-o(1)$, by the Poisson approximation (Claim 2) in the proof of \Sref{161}; and $\liminf\E[W_{k,A}]\ge\lambda_A(a)$, where $\lambda_A(a)\to\lambda(a)$ as $A\to\infty$. Let $A\to\infty$.
+The proof of \Sref{93} gives $\Pr(W>0)\ge(1-o(1))\,c_1/(1+c_1)$ for $n\in\mathcal N_k$ and takes $c_*=c_1/(2+2c_1)$, half of that. So the same $c_*$ serves here for all large $k$, depending on $r$. For part 4 of \Sref{161} the same inequality is used with $W_{k,A}$ in place of $W$, where $W_{k,A}$ is the number of configurations of the window of width $A$ of \Sref{160} whose event holds (these configurations also have $|\mathcal U|<5L$; see the proof of \Sref{161}). So $\pi_n(\F^{+r})\ge\Pr(W_{k,A}>0)-o(1)=1-e^{-\E[W_{k,A}]}-o(1)$, by the Poisson approximation (Claim 2) in the proof of \Sref{161}; and $\liminf\E[W_{k,A}]\ge\lambda_A(a)$, where $\lambda_A(a)\to\lambda(a)$ as $A\to\infty$. Let $A\to\infty$.
 
 (c) Let $X_n$ be the number of $\F$-partitions. Let $W_{\mathrm{box}}$ and the event $\mathcal K$ be as in the proof of \Sref{161}: $W_{\mathrm{box}}$ counts the configurations of all sizes in a fixed box, and $\mathcal K$ is the event that some $\F$-partition is not given by such a configuration. That proof shows (its Claim 4 and the bound after it), along every sequence of sizes with integers $k_n$ such that $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a\in\mathbb R$, and for $A\ge|a|+2$,
 \[
@@ -1235,14 +1235,14 @@ The proof of \Sref{93} gives $\Pr(W>0)\ge(1-o(1))\,c_1/(1+c_1)$ for $n\in\mathca
 \]
 with upper limit at most $\frac1{2\pi(A-a)^{2}}$ (Claim 3 (ii) there). So
 \[
-P_n(\F)=\Pr(X_n>0)\le\Pr(W_{k,A}>0)+\frac1{2\pi(A-a)^{2}}+o(1)\le P_n(\F^{+r})+\frac1{2\pi(A-a)^{2}}+o(1),
+\pi_n(\F)=\Pr(X_n>0)\le\Pr(W_{k,A}>0)+\frac1{2\pi(A-a)^{2}}+o(1)\le \pi_n(\F^{+r})+\frac1{2\pi(A-a)^{2}}+o(1),
 \]
-the last step by the inequality of (b) for $W_{k,A}$. With \eqref{eq:166-upper}, and letting $A\to\infty$, $P_n(\F^{+r})-P_n(\F)\to0$ along every such sequence. Along a sequence with $|a_n|\to\infty$ both probabilities tend to $0$, by part 2 of \Sref{161} and \eqref{eq:166-upper}. Every sequence of sizes has a subsequence of one of these two kinds, so $P_n(\F^{+r})-P_n(\F)\to0$. The statements about the probability then follow from parts 1 to 3 of \Sref{161}.
+the last step by the inequality of (b) for $W_{k,A}$. With \eqref{eq:166-upper}, and letting $A\to\infty$, $\pi_n(\F^{+r})-\pi_n(\F)\to0$ along every such sequence. Along a sequence with $|a_n|\to\infty$ both probabilities tend to $0$, by part 2 of \Sref{161} and \eqref{eq:166-upper}. Every sequence of sizes has a subsequence of one of these two kinds, so $\pi_n(\F^{+r})-\pi_n(\F)\to0$. The statements about the probability then follow from parts 1 to 3 of \Sref{161}.
 \end{proof}
 \evidence{One AI referee check (S166): correct, including (c), which uses Claims 3 (ii) and 4 of the proof of \Sref{161}, proved there for exactly these six frames; the inequality used is deterministic on events of probability tending to $1$. The threshold $\nu n=n/(8(r+1))$ is the corrected value of \cref{lem:complete-beside-anchor}; only $\nu n>7L$ for large $n$ is used.}
 
 \begin{remark}\label{rem:oscillating-complete-points}
-\emph{What (c) needs.} Part (c) uses more of \Sref{161} than its statement: Claims 3 (ii) and 4 of its proof. If only the statement is granted, (b) still gives the lower limit $1-e^{-\lambda(a)}$ at the sizes $n_k$, and \eqref{eq:166-upper} gives the upper bounds, which is the same conclusion for the probability at those sizes. The uniform statement $P_n(\F^{+r})-P_n(\F)\to0$ is the part that needs the claims.
+\emph{What (c) needs.} Part (c) uses more of \Sref{161} than its statement: Claims 3 (ii) and 4 of its proof. If only the statement is granted, (b) still gives the lower limit $1-e^{-\lambda(a)}$ at the sizes $n_k$, and \eqref{eq:166-upper} gives the upper bounds, which is the same conclusion for the probability at those sizes. The uniform statement $\pi_n(\F^{+r})-\pi_n(\F)\to0$ is the part that needs the claims.
 
 \emph{In the classifier.} The rules \texttt{cutOffReachedByAnchor} (\Sref{147}) and \texttt{anchoredMutualPair} with \texttt{criterionWithTies} (\Sref{94}) test frames with exactly five non-central points. In the clause for frames with complete points (\cref{cor:presence-complete-points}) they are applied to the frame without its complete points. For \Sref{94} the smallness at most sizes is inherited through \eqref{eq:166-upper} and need not be proved again for the larger frame. Of the $54$ seven-point classes that the classifier calls oscillating, $14$ are settled by this corollary through a complete point: $6$ from \Sref{94} and $8$ from \Sref{147}. The other $40$ are oscillating by the rules for the frame itself. The eight classes from \Sref{147} with one complete point also satisfy the hypotheses of \Sref{71} themselves, which is consistent with (a).
 \end{remark}

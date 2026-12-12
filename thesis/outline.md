@@ -50,7 +50,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
     - 196 and 199 (counting the axiom frames).
   - What is open: the finite frame property, the types with $g_1$, seven points, and decidability of absence.
   - What came from the 2002 thesis (the sixteen 3-point frames, $K_4$) and what is new.
-- **Figure** (planned, not drawn yet). The map of results (a new drawing: the chain $ML^r \subseteq L \subsetneq ML^{as} \subseteq \Lambda$ with the theorem at each step).
+- **Figure.** The map of results (`figures/src/results-map.svg`, drawn by `scripts/book_figures.py`) (a new drawing: the chain $ML^r \subseteq L \subsetneq ML^{as} \subseteq \Lambda$ with the theorem at each step).
 
 ### Chapter 2. Frames, partitions and random frames
 
@@ -251,7 +251,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
   3. The table of 65,761 normal forms: 11,076 never realised, 34,926 not absent, 19,759 unclassified (17,911 open, 1,846 critical, 2 without a D). How it is reproduced (`depth3_table.py`).
   4. The types with $g_1$: patterns A, B, C, with C done by 236. A plan for A and B.
 - **Homes:** 222 (h), 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 238.
-- **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table (planned, not drawn yet).
+- **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table (`figures/src/depth-three-table.svg`, by `scripts/book_figures.py`).
 
 ## Section V. Outlook
 
