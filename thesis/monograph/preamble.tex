@@ -28,6 +28,13 @@
 
 % The five divisions of Part 1 are called Sections (the whole is Part 1 of two).
 \renewcommand{\partname}{Section}
+\renewcommand{\thepart}{\Roman{part}}
+% Equations, figures and tables are numbered within chapters (13.4, Figure 13.1).
+\numberwithin{equation}{chapter}
+\numberwithin{figure}{chapter}
+\numberwithin{table}{chapter}
+% Let TeX stretch spaces a little more before it lets a line stick out (long inline formulae).
+\setlength{\emergencystretch}{1.5em}
 % So that references to ordinary sections are not confused with the five Sections: \cref prints them with a paragraph sign.
 \crefname{section}{\S}{\S\S}
 \Crefname{section}{\S}{\S\S}

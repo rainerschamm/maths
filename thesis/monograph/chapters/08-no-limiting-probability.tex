@@ -46,7 +46,7 @@ with $G$ as before \cref{thm:type-E}. Evaluated in floating point on a grid of s
 \end{proof}
 \evidence{One AI referee check (S54), which supplied the closed form for the half $\limsup=1$ and the continuity in the position. The half $\liminf=0$ rests on the evaluation of $K$ on a grid of step $10^{-6}$ in $q$, in floating point.}
 
-The proof gives more than the stated interval: oscillation for every $q$ in $(q_0,q^{*})=(0.0490381,\,0.2514976)$, with the same proviso for the half $\liminf=0$. Together with \Sref{53} (present for $q>0.2515$) this leaves only $q$ between $0.2514976$ and $0.2515$ without a statement. For $q<q_0$ the frames of type E are very probably absent (\cref{rem:type-E}), but that is a computation, not a proof.
+{\sloppy The proof gives more than the stated interval: oscillation for every $q$ in $(q_0,q^{*})=\allowbreak(0.0490381,\,0.2514976)$, with the same proviso for the half $\liminf=0$. Together with \Sref{53} (present for $q>0.2515$) this leaves only $q$ between $0.2514976$ and $0.2515$ without a statement. For $q<q_0$ the frames of type E are very probably absent (\cref{rem:type-E}), but that is a computation, not a proof.\par}
 
 Frame $221$ behaves in the same way for smaller $q$: by \Sref{56} it is present for $q>1/(e\gamma_+)\approx0.068677$ and has lower limit $0$ and upper limit $1$ for $q<1/(e\gamma_+)$, again because the lattice becomes too coarse to meet the interval $[\frac1e,\gamma_+]$ at every position.
 
@@ -173,9 +173,10 @@ For $b\in\mathcal B$, $\mu_b=n2^{-b}\le1$ and $b<1.1L$ for large $n$. For a poin
 \item[(h4)] every point sends an arrow into $C$.
 \end{itemize}
 Let $W$ be the number of configurations for which $H_\omega$ holds. (h1) and (h2) prescribe the state of every arrow of $F_\omega=T^{+}\times S^{+}$, which has $f_b=(k+b+1)(k+1)$ elements when $|C|=b$. (h3) concerns arrows from outside $T^{+}$ into $S$, and (h4) arrows into $C$; the three sets of arrows are disjoint. So for $|C|=b$
-\[
-\varpi_b:=\Pr(H_\omega)=2^{-f_b}\,(1-2^{-k})^{n-k-b-1}\,(1-2^{-b})^{n},\qquad\E W=\sum_{b\in\mathcal B}N_b\varpi_b,\qquad N_b=n\binom{n-1}k\binom{n-1-k}b .
-\]
+\begin{gather*}
+\varpi_b:=\Pr(H_\omega)=2^{-f_b}\,(1-2^{-k})^{n-k-b-1}\,(1-2^{-b})^{n},\\
+\E W=\sum_{b\in\mathcal B}N_b\varpi_b,\qquad N_b=n\binom{n-1}k\binom{n-1-k}b .
+\end{gather*}
 
 \emph{$S$ determines the rest up to the choice of $v$.} If $H_\omega$ holds, then $Z(S)\setminus S=C\cup\{v\}$ by (h1) and (h3). So for a given set $S$ the configurations with $H_\omega$ correspond to points $v$ of $Z(S)\setminus S$, and there are at most $2L$ of them for large $n$, since $|C|<1.1L$. Write $H^{-}_\omega$ for the event defined like $H_\omega$ without (h4). Since $(1-2^{-b})^{-n}\le e^{2\mu_b}\le8$,
 \begin{equation}\label{eq:73-minus}
@@ -391,9 +392,10 @@ In particular $\F$ is not absent.
 Throughout $n\in\mathcal N_g$, $g$ is large, and $C_0,C_1,\dots$ and $c_0,c_1,\dots$ are positive absolute constants. We write $u_k=n2^{-k}$.
 
 \emph{Sizes.} Put
-\[
-\varsigma=n2^{-g},\qquad r=g+1,\qquad\rho=n2^{-r}=\tfrac12\varsigma,\qquad t_0=g+\lceil\log_2g\rceil+3,\qquad I=\{t_0,t_0+1,\dots,t_0+\lfloor\sqrt g\rfloor\},
-\]
+\begin{gather*}
+\varsigma=n2^{-g},\qquad r=g+1,\qquad\rho=n2^{-r}=\tfrac12\varsigma,\\
+t_0=g+\lceil\log_2g\rceil+3,\qquad I=\{t_0,t_0+1,\dots,t_0+\lfloor\sqrt g\rfloor\},
+\end{gather*}
 and $M=t_0+\lfloor\sqrt g\rfloor$. The numbers $r$, $g$ and $t\in I$ will be the sizes of the clusters $R$, $Q$, $T$ of the points $\mathsf r$, $\mathsf q$, $\mathsf t$. Then:
 \begin{itemize}
 \item $2g\le\varsigma\le2.1\,g$, and $L=g+\log_2\varsigma$, so $g+1+\log_2g\le L\le g+1.1+\log_2g$;
@@ -539,7 +541,7 @@ By \Sref{92} the probability tends to $0$ along every sequence of sizes outside 
 
 \emph{How this differs from \Sref{74}.} There the upper limit is $1$: at the exceptional sizes the expected number of configurations grows like $\sqrt L$, and a partition exists almost surely. Here the expected number at the best sizes stays bounded, and the probability of a partition never comes close to $1$. By \Sref{159} below the upper limit is at most $0.0899$; by \Sref{161} (which supersedes the lower bound of \Sref{160}) it is exactly $1-e^{-\lambda^*}\approx0.0860$. In terms of the formula: $\chi_\F$ is valid in almost all frames of most sizes, and at the sizes of $\mathcal N_g$ it fails in a positive proportion of the frames, about one in twelve.
 
-\emph{In the classifier.} These six classes have the status OSCILLATING (rule \texttt{anchoredMutualPair} together with \texttt{criterionWithTies}), and this rule is the first rule for exactly these six classes with five non-central points (\cref{ch:the-classification-of-small-frames}). The other oscillating classes with five non-central points, sixteen by \Sref{83}(b) (which extends \Sref{71} and \Sref{73}) and eight by \Sref{147}, have upper limit $1$.
+{\sloppy \emph{In the classifier.} These six classes have the status OSCILLATING (rule \texttt{anchoredMutualPair} together with \texttt{criterionWithTies}), and this rule is the first rule for exactly these six classes with five non-central points (\cref{ch:the-classification-of-small-frames}). The other oscillating classes with five non-central points, sixteen by \Sref{83}(b) (which extends \Sref{71} and \Sref{73}) and eight by \Sref{147}, have upper limit $1$.\par}
 
 \subsection{The upper limit is at most 0.0899}
 
@@ -608,7 +610,10 @@ Exactly as in step~1 of the proof of \Sref{93} ($n^{g}2^{-rg}=u_r^{g}$, $n^{r+t}
 \]
 With $\mu=u_g/2=u_{g+1}$ the summand is $u_{g+1}\,\pi(g;u_r)\,\pi(r;u_{g+1})\,\pi(t;u_{g+1})\,e^{-u_t}$. Summing over all $t\ge1$ (the terms are non-negative),
 \begin{equation}\label{eq:159-first-moment}
-\Pr(\mathcal D)\le(1+o(1))\sum_{g,r\in[K_*,B]}T(g,r),\qquad T(g,r)=u_{g+1}\,\pi(g;u_r)\,\pi(r;u_{g+1})\,\Psi_g,\qquad\Psi_g=\sum_{t\ge1}\pi(t;u_{g+1})\,e^{-u_t}\le1.
+\begin{split}
+&\Pr(\mathcal D)\le(1+o(1))\sum_{g,r\in[K_*,B]}T(g,r),\qquad T(g,r)=u_{g+1}\,\pi(g;u_r)\,\pi(r;u_{g+1})\,\Psi_g,\\
+&\Psi_g=\sum_{t\ge1}\pi(t;u_{g+1})\,e^{-u_t}\le1.
+\end{split}
 \end{equation}
 In words: $t$ is the second half of a Poisson number of points of which $r$ fall into $R$, and $\Psi_g$ is the probability that $T$ is large enough to be hit by every point.
 
@@ -628,15 +633,18 @@ If $r\le g$, with $d=g-r\ge0$: $g/r=1+d/r\le1+d<\frac{18}{11}2^{d}$, a contradic
 
 \emph{At most one $g$.} Such a $g$ has $|g/u_{g+1}-1|<\frac1{10}$. If $g<g'$ both had it, then $u_{g'+1}\le u_{g+1}/2$ and $g'/u_{g'+1}>2g/u_{g+1}>1.8$, a contradiction. Call this $g$, if it exists, $g^{*}$. By \eqref{eq:159-first-moment},
 \begin{equation}\label{eq:159-one-term}
-\Pr(\mathcal D)\le(1+o(1))\,T(g^{*},g^{*}+1)+o(1),\qquad T(g,g+1)=\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\,\Psi_g\quad(\mu=u_{g+1}),
+\begin{split}
+&\Pr(\mathcal D)\le(1+o(1))\,T(g^{*},g^{*}+1)+o(1),\\
+&T(g,g+1)=\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\,\Psi_g\quad(\mu=u_{g+1}),
+\end{split}
 \end{equation}
 and $\Pr(\mathcal D)=o(1)$ if there is no $g^{*}$.
 
-\emph{4. The elementary bound: part (1).} The function $\mu\mapsto\mu\,\pi(g;\mu)\,\pi(g+1;\mu)=\mu^{2g+2}e^{-2\mu}/(g!\,(g+1)!)$ is largest at $\mu=g+1$, where $\pi(g;g+1)=\pi(g+1;g+1)$. By Stirling's bound $m!\ge\sqrt{2\pi m}\,(m/e)^{m}$, $\pi(m;m)\le1/\sqrt{2\pi m}$. So for all $g\ge1$ and $\mu>0$
+{\sloppy \emph{4. The elementary bound: part (1).} The function $\mu\mapsto\mu\,\pi(g;\mu)\,\pi(g+1;\mu)=\allowbreak\mu^{2g+2}e^{-2\mu}/(g!\,(g+1)!)$ is largest at $\mu=g+1$, where $\pi(g;g+1)=\pi(g+1;g+1)$. By Stirling's bound $m!\ge\sqrt{2\pi m}\,(m/e)^{m}$, $\pi(m;m)\le1/\sqrt{2\pi m}$. So for all $g\ge1$ and $\mu>0$
 \begin{equation}\label{eq:159-elementary}
 \mu\,\pi(g;\mu)\,\pi(g+1;\mu)\le(g+1)\,\pi(g+1;g+1)^{2}\le\frac1{2\pi}.
 \end{equation}
-With $\Psi_g\le1$, \eqref{eq:159-reduction} and \eqref{eq:159-one-term} give part (1).
+With $\Psi_g\le1$, \eqref{eq:159-reduction} and \eqref{eq:159-one-term} give part (1).\par}
 
 \emph{5. The sharp bound: parts (2) and (3).} Let $g=g^{*}$ and $\mu=u_{g+1}$, so $\mu>g/1.1$. For $t\le g$ we have $u_t=\mu2^{g+1-t}\ge2\mu$ and $e^{-u_t}\le e^{-1.6g}$. So, with $Y$ a Poisson variable with mean $\mu$,
 \[
@@ -775,7 +783,10 @@ Let $p=\frac12$, let $\F$ satisfy (P1) to (P3) of \Sref{93}, fix $A\ge1$, and le
 \[
 P_y=\{v\},\quad P_r=R,\quad P_{q'}=Q,\quad P_t=T,\quad P_h=\mathrm{Zv}(v)\setminus\mathcal U,\quad P_x=\mathrm{Pre}(v)\setminus\mathcal U,
 \]
-and different configurations give different partitions. In particular $\Pr(\text{an }\F\text{-partition exists})\ge\Pr(W>0)-\Pr(\neg E_*)$.
+and different configurations give different partitions. In particular
+\[
+\Pr(\text{an }\F\text{-partition exists})\ge\Pr(W>0)-\Pr(\neg E_*).
+\]
 \item[(b)] Let $Y$ be a Poisson variable with mean $\mu$. Uniformly over the $n$ that satisfy \eqref{eq:pl-window},
 \[
 (1-o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\Pr(Y\in I_A)\ \le\ \E W\ \le\ (1+o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\Pr(Y\in I_A),
@@ -811,7 +822,11 @@ With $n2^{-k-1}=\mu$, $n2^{-k}=2\mu$ and $n2^{-t}=\nu_t$ this gives
 \]
 and $e^{-\nu_t}\ge e^{-2.1/\log_2k}\to1$ by (S4). Summing over $t\in I_A$ gives the lower bound.
 
-\emph{Upper bound.} $(n)_{s+1}\le n^{s+1}$, and $(1-x)^m\le e^{-mx}$ gives $\rho_t\le2^{-\beta_t-s-1}e^{-3\mu-\nu_t}e^{k2^{-k-1}+(k+1+t)2^{-k}}$, where $k2^{-k-1}+(k+1+t)2^{-k}\le3M\cdot3L/n\to0$. So $|\Omega_t|\rho_t\le(1+o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\pi(t;\mu)$, and summing over $t\in I_A$ gives the upper bound. Moreover $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)=\mu^{2k+2}e^{-2\mu}/(k!\,(k+1)!)$ is largest at $\mu=k+1$, where $\pi(k;k+1)=\pi(k+1;k+1)$; and Stirling's lower bound $m!\ge\sqrt{2\pi m}\,(m/e)^m$ gives $\pi(m;m)\le1/\sqrt{2\pi m}$. So
+\emph{Upper bound.} $(n)_{s+1}\le n^{s+1}$, and $(1-x)^m\le e^{-mx}$ gives
+\[
+\rho_t\le2^{-\beta_t-s-1}e^{-3\mu-\nu_t}e^{k2^{-k-1}+(k+1+t)2^{-k}},
+\]
+where $k2^{-k-1}+(k+1+t)2^{-k}\le3M\cdot3L/n\to0$. So $|\Omega_t|\rho_t\le(1+o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\pi(t;\mu)$, and summing over $t\in I_A$ gives the upper bound. Moreover $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)=\mu^{2k+2}e^{-2\mu}/(k!\,(k+1)!)$ is largest at $\mu=k+1$, where $\pi(k;k+1)=\pi(k+1;k+1)$; and Stirling's lower bound $m!\ge\sqrt{2\pi m}\,(m/e)^m$ gives $\pi(m;m)\le1/\sqrt{2\pi m}$. So
 \begin{equation}\label{eq:pl-elementary}
 \mu\,\pi(k;\mu)\,\pi(k+1;\mu)\le(k+1)\,\pi(k+1;k+1)^2\le\frac1{2\pi}
 \end{equation}
@@ -875,9 +890,10 @@ There are $\binom{\sigma+8}8\le(\sigma+1)^9$ patterns of cells with sum $\sigma$
 \]
 because $2^{\frac34M}\le n^{3/4}2^{\frac32A\sqrt L}$ by (S2). Note $\theta=n^{-1/4+o(1)}$, so $\theta\le n^{-1/5}$ and $\theta\le2^{-20}$ for large $k$. \emph{Without a large overlap}, $\Delta=e^{54/L}$, and summed over the patterns and $\sigma\ge1$ these pairs contribute at most $3(\E W)^2\sum_{\sigma\ge1}(\sigma+1)^9\theta^\sigma\le3\cdot2^{10}\,\theta\,(\E W)^2$. \emph{With a large overlap}, some $x_{XX'}>|X'|-2\log_2L\ge L-3\log_2L-1.1>L/2$ by (S1) and (S2), so $\sigma>L/2$; with $\Delta=e^{54L}\le2^{78L}$ each pattern contributes at most $3(\E W)^2n^{-L/10}2^{78L}\le(\E W)^2n^{-L/20}$.
 \item $\sigma\ge1$, second alternative $\Xi\le M\sigma-\frac18M^2$. With $\ell\le2\sigma+1$ and $\Delta\le e^{54L}$, each pattern contributes at most
-\[
-3(\E W)^2\Bigl(\frac{4M^22^M}n\Bigr)^\sigma2^{-M^2/8}e^{54L}\le3(\E W)^2\bigl(4M^22^{2A\sqrt L}\bigr)^{3M}2^{-M^2/8}2^{78L}=(\E W)^2\,2^{-M^2/8+O(L^{3/2})}\le(\E W)^2n^{-L/9},
-\]
+\begin{multline*}
+3(\E W)^2\Bigl(\frac{4M^22^M}n\Bigr)^\sigma2^{-M^2/8}e^{54L}\le3(\E W)^2\bigl(4M^22^{2A\sqrt L}\bigr)^{3M}2^{-M^2/8}2^{78L}\\
+=(\E W)^2\,2^{-M^2/8+O(L^{3/2})}\le(\E W)^2n^{-L/9},
+\end{multline*}
 using $2^M/n\le2^{2A\sqrt L}$ (S6), $1\le\sigma\le3M$, $M\le1.1L$ and $M\ge L-1.1$.
 \end{itemize}
 There are at most $(3M+1)^{10}$ patterns in all. So the far pairs with $\sigma\ge1$ contribute at most $(\E W)^2\bigl(3\cdot2^{10}\theta+2(3M+1)^{10}n^{-L/20}\bigr)=o(1)(\E W)^2$.
@@ -995,9 +1011,10 @@ Notation as in \Sref{160} and its proof. For a configuration $\omega$ write $\rh
 
 \emph{Step 2: Chen--Stein for one window.} We use the Chen--Stein theorem in the form of Arratia, Goldstein and Gordon \cite[Theorem~1]{AGG89}.
 Let $W=\sum_{\alpha\in I}X_\alpha$ be a finite sum of indicators with $\E X_\alpha>0$, and for each $\alpha$ let $B_\alpha\ni\alpha$ be a set of indices. Put
-\[
-b_1=\sum_\alpha\sum_{\beta\in B_\alpha}\E X_\alpha\,\E X_\beta,\qquad b_2=\sum_\alpha\sum_{\beta\in B_\alpha\setminus\{\alpha\}}\E[X_\alpha X_\beta],\qquad b_3=\sum_\alpha\E\bigl|\E[X_\alpha-\E X_\alpha\mid\sigma(X_\beta:\beta\notin B_\alpha)]\bigr| .
-\]
+\begin{gather*}
+b_1=\sum_\alpha\sum_{\beta\in B_\alpha}\E X_\alpha\,\E X_\beta,\qquad b_2=\sum_\alpha\sum_{\beta\in B_\alpha\setminus\{\alpha\}}\E[X_\alpha X_\beta],\\
+b_3=\sum_\alpha\E\bigl|\E[X_\alpha-\E X_\alpha\mid\sigma(X_\beta:\beta\notin B_\alpha)]\bigr| .
+\end{gather*}
 Then $|\Pr(W\in J)-\Pr(Z\in J)|\le2(b_1+b_2+b_3)$ for every set $J$ of integers, where $Z$ is Poisson with mean $\E W$. (The theorem gives a sharper bound for the total variation norm, which is twice the supremum over $J$; the bound stated is weaker.)
 
 Fix $A\ge1$, and let $W_{k,A}$ be as in \Sref{160}. The index set is the set of configurations of the window, $X_\omega=\mathbf 1_{H_\omega}$, and $B_\omega=\{\omega':S_{\omega'}\cap S_\omega\ne\emptyset\}$.
@@ -1120,9 +1137,10 @@ class & absent among $b\to y$, $s\to y$, loop at $y$ & $(s,c,y,a,b)$ as $y_i$\\
 For example, frame $8369661$ has exactly the absent arrows $y_1\to y_2$, $y_2\to y_5$, $y_3\to y_2$, $y_3\to y_5$, $y_5\to y_4$ and the loop at $y_5$, that is $a\to y$, $y\to s$, $c\to y$, $c\to s$, $s\to b$ and $s\to s$; the other seven frames have in addition the absent arrows of the second column. Before this theorem these classes were classified as almost absent (by \Sref{71} alone).
 
 Let $x$ be the central point. By the hypotheses the sets of \cref{lem:set-equations} are
-\[
-N_s=\{s,c,y\},\quad N_c=N_a=N_x=\emptyset,\quad N_b=\{s\},\quad N_y=\{a,c\}\cup\{b\text{ if }b\not\to y\}\cup\{s\text{ if }s\not\to y\}\cup\{y\text{ if $y$ has no loop}\}.
-\]
+\begin{gather*}
+N_s=\{s,c,y\},\quad N_c=N_a=N_x=\emptyset,\quad N_b=\{s\},\\
+N_y=\{a,c\}\cup\{b\text{ if }b\not\to y\}\cup\{s\text{ if }s\not\to y\}\cup\{y\text{ if $y$ has no loop}\}.
+\end{gather*}
 The points $y,a,s,c$ form a frame of \Sref{73}, with $a$ in the part of the host $h$: $a$ is a host for $y$ (\cref{def:host}); among $a,s,c$ only $c\to s$ and the loop at $s$ are absent; $y$ has an arrow to $c$ and none to $s$, and $c$ has none to $y$.
 
 \begin{proof}
@@ -1244,7 +1262,7 @@ the last step by the inequality of (b) for $W_{k,A}$. With \eqref{eq:166-upper},
 \begin{remark}\label{rem:oscillating-complete-points}
 \emph{What (c) needs.} Part (c) uses more of \Sref{161} than its statement: Claims 3 (ii) and 4 of its proof. If only the statement is granted, (b) still gives the lower limit $1-e^{-\lambda(a)}$ at the sizes $n_k$, and \eqref{eq:166-upper} gives the upper bounds, which is the same conclusion for the probability at those sizes. The uniform statement $\pi_n(\F^{+r})-\pi_n(\F)\to0$ is the part that needs the claims.
 
-\emph{In the classifier.} The rules \texttt{cutOffReachedByAnchor} (\Sref{147}) and \texttt{anchoredMutualPair} with \texttt{criterionWithTies} (\Sref{94}) test frames with exactly five non-central points. In the clause for frames with complete points (\cref{cor:presence-complete-points}) they are applied to the frame without its complete points. For \Sref{94} the smallness at most sizes is inherited through \eqref{eq:166-upper} and need not be proved again for the larger frame. Of the $54$ seven-point classes that the classifier calls oscillating, $14$ are settled by this corollary through a complete point: $6$ from \Sref{94} and $8$ from \Sref{147}. The other $40$ are oscillating by the rules for the frame itself. The eight classes from \Sref{147} with one complete point also satisfy the hypotheses of \Sref{71} themselves, which is consistent with (a).
+{\sloppy \emph{In the classifier.} The rules \texttt{cutOffReachedByAnchor} (\Sref{147}) and \texttt{anchoredMutualPair} with \texttt{criterionWithTies} (\Sref{94}) test frames with exactly five non-central points. In the clause for frames with complete points (\cref{cor:presence-complete-points}) they are applied to the frame without its complete points. For \Sref{94} the smallness at most sizes is inherited through \eqref{eq:166-upper} and need not be proved again for the larger frame. Of the $54$ seven-point classes that the classifier calls oscillating, $14$ are settled by this corollary through a complete point: $6$ from \Sref{94} and $8$ from \Sref{147}. The other $40$ are oscillating by the rules for the frame itself. The eight classes from \Sref{147} with one complete point also satisfy the hypotheses of \Sref{71} themselves, which is consistent with (a).\par}
 \end{remark}
 
 \subsection{What oscillating frames mean for the logic}

@@ -11,7 +11,7 @@ An \emph{axiom frame} is a minimal absent frame: absent, with no smaller absent 
 \[
 \log_2N_k=k^2-k\log_2k+O(k),\qquad\log_2N_k\ge k^2-k\log_2k-0.143k-o(k).
 \]
-\Cref{sec:non-simple} shows that axiom frames that are not simple are numerous too, on the same scale $2^{k^2-k\log_2k-O(k)}$, though the proved share is $2^k$ smaller than that of the simple frames, and leaves open which kind dominates.
+{\sloppy \Cref{sec:non-simple} shows that axiom frames that are not simple are numerous too, on the same scale $2^{k^2-k\log_2k-O(k)}$, though the proved share is $2^k$ smaller than that of the simple frames, and leaves open which kind dominates.\par}
 
 All results of this chapter hold for every $p$, except where stated, since they rest on absence theorems for every $p$ (the kernel theorem, the sink theorem, the critical cycles) and on combinatorics. Most are asymptotic in $k$, and several take effect only for very large $k$; the results say so. The shares are among labelled frames unless said otherwise.
 
@@ -134,6 +134,7 @@ So the frames that a test by $\mathcal R$ wrongly lists as axiom frames are exac
 
 \begin{table}[htbp]\centering
 \caption{The test of \cref{prop:relative-minimality} on the frames without a sink. Each line from the fourth on counts the frames of the third line none of whose proper quotients satisfies the hypothesis of one of the theorems listed so far. Counts of classes, $p=\frac12$.}\label{tab:relative-no-sink}
+\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 quotients tested for & $k=2$ & $k=3$ & $k=4$ & $k=5$ \\
@@ -154,6 +155,7 @@ axiom frames without a sink & 2 & 12 & 284 & 26{,}761 \\
 
 \begin{table}[htbp]\centering
 \caption{The test of \cref{prop:relative-minimality} on the frames with (S1) and (S2) of \cref{thm:sparse}, as in \cref{tab:relative-no-sink}. Counts of classes, $p=\frac12$.}\label{tab:relative-sparse}
+\small
 \begin{tabular}{@{}lrrrr@{}}
 \toprule
 quotients tested for & $k=2$ & $k=3$ & $k=4$ & $k=5$ \\
@@ -708,9 +710,10 @@ The congruence is proper: there are at least two blocks, since $t\ge1$; and ther
 Its quotient has no sink. The block $\{s\}$ is missed by every group in a cell $C_a$ with $a(s)=0$; such a cell has $a\ne\mathbf 1$ and is non-empty, as $|C_a|\ge|C_a\cap \Xi_s|\ge\omega/5$ by (G2)(i), so it contains a group. The group $G_{a,s}$ is missed by the block $\{s\}$, since $G_{a,s}\subseteq \Xi_s$.
 
 \emph{Conclusion.} Summing over the $t$-subsets $T$ of $D$,
-\[
-\Pr(\text{no such congruence})\le\Pr(X=0)+\sum_{T}\Pr\big(\mathrm{G1}(T)\big)\Big(\Pr(\neg\mathrm{G2}\mid\mathrm{G1})+\Pr(\neg\mathrm{G3}\mid\mathrm{G1}\cap\mathrm{G2})\Big)\le\Pr(X=0)+2h\,(\zeta_k+h^{-3})\to0,
-\]
+\begin{multline*}
+\Pr(\text{no such congruence})\le\Pr(X=0)+\sum_{T}\Pr\big(\mathrm{G1}(T)\big)\Big(\Pr(\neg\mathrm{G2}\mid\mathrm{G1})+\Pr(\neg\mathrm{G3}\mid\mathrm{G1}\cap\mathrm{G2})\Big)\\
+\le\Pr(X=0)+2h\,(\zeta_k+h^{-3})\to0,
+\end{multline*}
 since the sum is $\E[X]\le2h$ times the bracket. None of the bounds depends on the loops.
 \end{proof}
 
@@ -850,9 +853,10 @@ Let $S_i$ be the event that some $t$-set $T\subseteq D_i$ satisfies (G1$_i$) and
 \begin{itemize}
 \item (i) $|C_a\cap \Xi_s\cap Q|$ is binomial with $|Q|\ge0.99k'$ trials and success probability $2^{t-1}/|\mathcal P|\ge2^{-t-1}$, so its mean is $\nu\ge0.49\,\omega$. By Chernoff's bound it is below $\nu/2$ (and $\omega/5<\nu/2$) with probability at most $e^{-\nu/8}\le e^{-0.03\varepsilon h^2}$. There are at most $2^tt\le k'$ pairs $(a,s)$.
 \item (ii) $|U_a\cap V_i|$ is binomial with at most $k'$ trials and success probability $(2^{t-j}-1)/|\mathcal P|\le2^{1-t-j}$, so
-\[
-\Pr(|U_a\cap V_i|\ge j-r+1)\le\binom{k'}{j-r+1}2^{(1-t-j)(j-r+1)}\le(2\omega2^{-j})^{j-r+1}\le\big(h^22^{-\varepsilon h/202}\big)^{\varepsilon h/404}\le2^{-\varepsilon^2h^2/163216}
-\]
+\begin{multline*}
+\Pr(|U_a\cap V_i|\ge j-r+1)\le\binom{k'}{j-r+1}2^{(1-t-j)(j-r+1)}\le(2\omega2^{-j})^{j-r+1}\\
+\le\big(h^22^{-\varepsilon h/202}\big)^{\varepsilon h/404}\le2^{-\varepsilon^2h^2/163216}
+\end{multline*}
 for large $k$, since by (P1) $j-r+1\ge j/2\ge\varepsilon h/404$ and $h^22^{-\varepsilon h/202}\le2^{-\varepsilon h/404}$. There are fewer than $k'$ cells.
 \end{itemize}
 So $\Pr(\neg\mathrm{G2}_i(T)\mid\mathrm{G1}_i(T))\le\zeta:=k'(e^{-0.03\varepsilon h^2}+2^{-\varepsilon^2h^2/163216})$, and
@@ -919,11 +923,11 @@ There are at most $2^{t|I|}\le2^{h|I|}$ choices of the patterns and $2^{m'}$ of 
 \]
 There are at most $k$ choices of $u_i$ and $k$ of $G_i$ for each $i$, and $2^{m'}$ of $I_B$; the bound for a set $I_B$ is largest for the smallest size $|I_B|\ge m'/2$. With $g/2-1-2\log k\ge3h-3$, by (P1), the claim follows.
 
-\emph{Claim 5 (type A): $\Pr^-(\text{all good},\ \mathcal O,\ \text{more than }m'/2\text{ witnesses of type A})\le2^{m'+1-(m'/6)\cdot2.5h}$.} Let $I_A$ be the set of indices whose chosen witness is of type A, and $\iota:I_A\to J'$ the map above, with $\iota(i)\ne i$. The graph on $I_A$ with the edges $\{i,\iota(i)\}$, $\iota(i)\in I_A$, has at most one cycle in each component, so it has a proper colouring with three colours. Let $I'$ be a largest colour class. Then $|I'|\ge m'/6$, and $\iota(i)\notin I'$ for $i\in I'$. Fix $I'$, and for $i\in I'$ fix $\iota(i)\in J'\setminus I'$, $u_i\in T_{\iota(i)}$ and the name $(a_i,s_i)$ of a group. Condition on $Y$ and on $\xi_i$, $i\in I'$. This fixes whether the $T_i$, $i\in I'$, are good, the sets $G_i^\circ$ of the named groups, and whether $\mathrm{ov}(I',(a_i))<|I'|g/2$; the $\xi_l$, $l\notin I'$, are still independent and uniform. That $u_i$ has no arrow to $v$ means $u_i\in M_v$ for $T_{\iota(i)}$. So the event is: for every $v\in Q$ and every $l\in J'\setminus I'$, the set $B_{v,l}=\{u_i:i\in I',\ \iota(i)=l,\ v\in G_i^\circ\}$ lies in $M_v$ for $T_l$. By \eqref{eq:196-uniform} and independence its probability is at most
+{\sloppy \emph{Claim 5 (type A): $\Pr^-(\text{all good},\ \mathcal O,\allowbreak\ \text{more than }m'/2\text{ witnesses of type A})\le2^{m'+1-(m'/6)\cdot2.5h}$.} Let $I_A$ be the set of indices whose chosen witness is of type A, and $\iota:I_A\to J'$ the map above, with $\iota(i)\ne i$. The graph on $I_A$ with the edges $\{i,\iota(i)\}$, $\iota(i)\in I_A$, has at most one cycle in each component, so it has a proper colouring with three colours. Let $I'$ be a largest colour class. Then $|I'|\ge m'/6$, and $\iota(i)\notin I'$ for $i\in I'$. Fix $I'$, and for $i\in I'$ fix $\iota(i)\in J'\setminus I'$, $u_i\in T_{\iota(i)}$ and the name $(a_i,s_i)$ of a group. Condition on $Y$ and on $\xi_i$, $i\in I'$. This fixes whether the $T_i$, $i\in I'$, are good, the sets $G_i^\circ$ of the named groups, and whether $\mathrm{ov}(I',(a_i))<|I'|g/2$; the $\xi_l$, $l\notin I'$, are still independent and uniform. That $u_i$ has no arrow to $v$ means $u_i\in M_v$ for $T_{\iota(i)}$. So the event is: for every $v\in Q$ and every $l\in J'\setminus I'$, the set $B_{v,l}=\{u_i:i\in I',\ \iota(i)=l,\ v\in G_i^\circ\}$ lies in $M_v$ for $T_l$. By \eqref{eq:196-uniform} and independence its probability is at most
 \[
 \prod_{(v,l):B_{v,l}\ne\emptyset}\frac{2^{-|B_{v,l}|}}{1-2^{-t}}\ \le\ 2\cdot2^{-\sum_{v,l}|B_{v,l}|},
 \]
-because there are at most $|I'|g\le m'g$ non-empty sets $B_{v,l}$, and $(1-2^{-t})^{-m'g}\le e^{2^{1-t}m'g}\le2$ for large $k$ (by (P1), $2^{-t}m'g\le11h^3m'/k'\to0$). Moreover $\sum_l|B_{v,l}|\ge1$ whenever $v$ lies in some $G_i^\circ$, so $\sum_{v,l}|B_{v,l}|\ge|\bigcup_{i\in I'}G_i^\circ|\ge|I'|g-\mathrm{ov}(I',(a_i))\ge|I'|g/2$. There are at most $b\cdot t\cdot2^tt\le2^{2.5h}$ choices of $(\iota(i),u_i,a_i,s_i)$ for each $i$ (as $2^t\le2k'/(\varepsilon h^2)$), and $2^{m'}$ of $I'$ (again the bound is largest for the smallest size), and $g/2-2.5h\ge2.5h$. This proves Claim~5.
+because there are at most $|I'|g\le m'g$ non-empty sets $B_{v,l}$, and $(1-2^{-t})^{-m'g}\le e^{2^{1-t}m'g}\le2$ for large $k$ (by (P1), $2^{-t}m'g\le11h^3m'/k'\to0$). Moreover $\sum_l|B_{v,l}|\ge1$ whenever $v$ lies in some $G_i^\circ$, so $\sum_{v,l}|B_{v,l}|\ge|\bigcup_{i\in I'}G_i^\circ|\ge|I'|g-\mathrm{ov}(I',(a_i))\ge|I'|g/2$. There are at most $b\cdot t\cdot2^tt\le2^{2.5h}$ choices of $(\iota(i),u_i,a_i,s_i)$ for each $i$ (as $2^t\le2k'/(\varepsilon h^2)$), and $2^{m'}$ of $I'$ (again the bound is largest for the smallest size), and $g/2-2.5h\ge2.5h$. This proves Claim~5.\par}
 
 \emph{The sum.} By \eqref{eq:196-varpi} and Claims 3 to 5, $\varpi\le(1-\beta)^{m'(k-m't)}\cdot2^{-m'h/3}$ for large $k$. Now $(1-\beta)^{k-m't}\le(1-\beta)^{k'-t}(1-\beta)^{-m't}$, and $(1-\beta)^{-m'^2t}\le e^{2\beta m'^2t}\le e^{m'}$ for large $k$ (as $2\beta m't\le2h^3m'/k'\le1$). Summing over the $t$-sets, $\sum_{T_i\subseteq D_i}(1-\beta)^{k'-t}=\mu(d)\le2h$. So, with $\binom b{m'}\le2^b\le2^{7m'}$ (valid as $b\le6m'+5\le7m'$),
 \begin{equation}\label{eq:196-W}
@@ -952,6 +956,7 @@ A frame with a proper congruence whose quotient has no sink is not an axiom fram
 \begin{remark}[an observation, not a theorem]\label{rem:axiom-share-sample}
 \emph{The share at the sizes that can be sampled.} Uniformly random labelled frames with $k$ non-central points (every arrow among them, loops included, present with probability $\frac12$) were classified at $p=\frac12$ by the classifier of \cref{ch:the-classification-of-small-frames}. A frame counts as an axiom frame if it is absent and no smaller image is absent, by the classifier. The shares, with one standard error:
 \begin{center}
+\small\setlength{\tabcolsep}{4pt}
 \begin{tabular}{@{}lrrrrrrrr@{}}
 \toprule
 $k$ & 5 & 6 & 7 & 8 & 9 & 10 & 11 & 12\\
@@ -1308,7 +1313,7 @@ For the second take $m=\lceil\frac12\log k\rceil$; then $2^m\le2\sqrt k<k-m$ for
 \[
 \Bigl(\frac{2+4^{-m}}3\Bigr)^{k-m-1}\le\Bigl(\frac23\Bigr)^{k-m-1}\Bigl(1+\frac1{2k}\Bigr)^k\le\Bigl(\frac23\Bigr)^k\Bigl(\frac32\Bigr)^{m+1}e^{1/2},
 \]
-and $2^{k(k-1)}(\frac23)^k=2^{k^2-k\log3}$. The other factors are $k^{m+1}2^{m(m+1)/2}(\frac32)^{m+1}e^{1/2}=2^{\frac58\log^2k+O(\log k)}\le2^{\log^2k}$ for large $k$.
+{\sloppy and $2^{k(k-1)}(\frac23)^k=2^{k^2-k\log3}$. The other factors are $k^{m+1}2^{m(m+1)/2}(\frac32)^{m+1}e^{1/2}=\allowbreak2^{\frac58\log^2k+O(\log k)}\le2^{\log^2k}$ for large $k$.\par}
 \end{proof}
 
 \subsubsection*{The family of (c)}
@@ -1593,10 +1598,10 @@ The frames are obtained as follows (\cref{fig:200}). Fix a point $t\in W_0$. Tak
 In such a frame $t$ has the pattern $a_t$, so $t$ lies in $C_2$ and in no other $C_j$. Let $\F\in\mathcal B_t$ be simple. Its point without arrows to non-central points is $z=u_1$, by (F0), and $t$ satisfies hypothesis (N) of \Sref{197}(a). As $k\ge3$, the frame $\G(\F)$ obtained by adding the arrow $u_1\to t$ is rigid and not simple. Different $\F$ give different $\G(\F)$, since $\F$ is $\G(\F)$ without the arrow $u_1\to t$, and $u_1$ and $t$ are fixed. So it suffices to show that $\mathcal B_t$ contains at least $2^{k^2-(\log3+1)k-k/(4\log k)}$ simple frames. We follow the proof of \Sref{199}(c) and say what changes.
 
 \emph{Configurations.} A configuration $c$ is now a choice of a pattern for every point of $W_0\setminus\{t\}$; the point $t$ has the pattern $a_t$. Let $\Omega^t_c$ be the set of the frames with the configuration $c$ that satisfy (F0), (E2) and (T). The fixed arrows are: the $k$ arrows of $u_1$; the $s-1$ arrows from the other special points to $u_1$; the $(n_0-1)h$ arrows given by $c$; the $k-1$ arrows of $t$ to the non-central points other than itself (these include its arrows to the coordinates); and the arrows from $u_j$ to $C_j$, $j\ge2$. They are different arrows, since they leave different points or are of one kind. The loop at $t$ and all arrows into $t$ other than those from $u_1$ and $u_2$ are free; the arrow $u_2\to t$ is absent, as $t\in C_2$. In a uniform random frame of $\Omega^t_c$ the free arrows are independent fair coins, and
-\[
-|\Omega^t_c|=2^{\,k^2-k-(s-1)-(n_0-1)h-(k-1)-\sum_j|C_j|},\qquad
+\begin{gather*}
+|\Omega^t_c|=2^{\,k^2-k-(s-1)-(n_0-1)h-(k-1)-\sum_j|C_j|},\\
 \sum_c|\Omega^t_c|=2^{\,k^2-2k-s+2-(n_0-1)h}\cdot\tfrac12\,(2^h\omega)^{n_0-1}=2^{\,k^2-2k-s+1}\omega^{\,n_0-1},
-\]
+\end{gather*}
 where the factor $\frac12$ is the weight $2^{-\nu(a_t)}$ of $t$, as $\nu(a_t)=1$.
 
 \emph{Good configurations.} These are defined as in \Sref{199}, with the measure on the patterns of the $n_0-1$ points of $W_0\setminus\{t\}$, and with the sizes in the definition counted among the points of $W_0\setminus\{t\}$ (so $|C_j\setminus\{t\}|\ge8\log k$ and $|C_2\setminus\{t\}|\ge(n_0-1)/16$). The means are at least $(n_0-1)4^{-h}\ge16\log k$ for large $k$. A configuration is not good with probability at most $1/k$ under that measure.

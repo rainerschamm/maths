@@ -209,7 +209,10 @@ I=s^2+2s+1+sm+2m+m^2
 \]
 arrows inside $D\cup P\cup\{r\}$. The arrows from $D\cup P\cup\{r\}$ to $V$ determine, for each $v\in V$, whether $r\to v$ and whether $v$ receives no arrow from $D\cup P$ (probability $\rho$), independently. Let $j$ be the number of the successors of $r$ in $V$ and $w=|W|$. So $j$ is binomial with $n'$ trials and probability $\frac12$, and given $j$, $w$ is binomial with $n'-j$ trials and probability $\rho$. Given all these arrows, (a3) and (a4) say that each of the $j$ successors $v\in V$ of $r$ has an arrow into $D$ and one into $\{r\}\cup P\cup W$ (note $v\notin W$). These conditions concern the arrows from $v$, which are fair coins; the condition (a3) for the points of $P$ is dropped. Hence
 \begin{equation}\label{eq:215-moment}
-\Pr(F(D,r,P))\le2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr],\qquad\Pr(\tau^*\text{ realised})\le\sum_{s,m\ge1}\binom ns(n-s)\binom{n-s-1}m\,2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr].
+\begin{split}
+&\Pr(F(D,r,P))\le2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr],\\
+&\Pr(\tau^*\text{ realised})\le\sum_{s,m\ge1}\binom ns(n-s)\binom{n-s-1}m\,2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr].
+\end{split}
 \end{equation}
 
 \emph{Two bounds for $\E[(aa'_w)^j]$.} First, $(aa'_w)^j\le a^j$ and $\E[a^j]=\beta^{n'}$. Second, let $\varepsilon=0.01$ and $j_0=(\frac12-\varepsilon)n'$. Then $\Pr(j<j_0)\le e^{-2\varepsilon^2n'}$. For $j\ge j_0$, $(a'_w)^j\le\exp(-j_02^{-1-m-w})$, which increases with $w$; and, given $j\ge j_0$, $w$ is dominated by a binomial variable $w^*$ with $\lceil(\frac12+\varepsilon)n'\rceil$ trials and probability $\rho$, independent of $j$. So
@@ -240,9 +243,10 @@ Further, $\sum_{m\ge1}u^m2^{-m^2}\le Q(u):=(\log u+3)2^{(\log u)^2/4}$ for $u\ge
 \item \emph{$m>M_0$.} Then $u<8s<2^{m/2}$, so $\sum_{m>M_0}u^m2^{-m^2}\le\sum_{m>M_0}2^{-m^2/2}\le2(8s)^{-2\log(8s)}$, and $e^*_s\le8c_0\sqrt s$: the contribution is $o(1)$.
 \item \emph{$m\le M_0$ and $\theta\ge3.9$.} Here $g(\theta)\le g(3.9)<-0.28$, and $\sum_{m\le M_0}u^m\le(8s)^{M_0+1}=2^{O(\log^2s)}$: the contribution is $o(1)$.
 \item \emph{$m\le M_0$ and $\theta<3.9$.} Use \eqref{eq:215-two-bounds} with $\xi=s-m-3\log s$. Then $j_02^{-1-m-\xi}\ge\frac n5s^32^{-s}=\frac u5s^3\ge s^3/10$. The mean of $w^*$ is at most $\mu_0:=0.51\,u2^{-m}\le0.255\,\theta s<0.995s$, while $\xi=s(1-O(\log s/s))>\mu_0$. By Chernoff's bound,
-\[
-\Pr(w^*\ge\xi)\le\exp\bigl(-\xi\ln(\xi/\mu_0)+\xi-\mu_0\bigr)=\exp\bigl(-s\,\psi(\theta)+o(s)\bigr),\qquad\psi(\theta)=-\ln(0.255\,\theta)-1+0.255\,\theta\ge0 .
-\]
+\begin{gather*}
+\Pr(w^*\ge\xi)\le\exp\bigl(-\xi\ln(\xi/\mu_0)+\xi-\mu_0\bigr)=\exp\bigl(-s\,\psi(\theta)+o(s)\bigr),\\
+\psi(\theta)=-\ln(0.255\,\theta)-1+0.255\,\theta\ge0 .
+\end{gather*}
 So the term for $(s,m)$ is at most
 \[
 c_0\theta\sqrt s\,(8s)^m\Bigl(e^{s(g(\theta)-\psi(\theta))+o(s)}+e^{s\,g(\theta)-s^3/10}\Bigr),

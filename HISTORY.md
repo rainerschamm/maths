@@ -730,3 +730,16 @@ Not reviewed by a person.
 - **A suspected error that was not one.** The claim that the absent arrows y_3↛y_2, y_4↛y_3, y_4↛y_2 form a cycle (class 8189935) is right in the book's undirected sense; the text now points to the definition.
 
 Not reviewed by a person.
+
+219. The monograph compiled for the first time (12 December 2026).
+- **The build.** BasicTeX was installed, and enumitem, cleveref and latexmk were added to it. The first pass of the 20,000 lines had no LaTeX error and no undefined or duplicate reference.
+- **Overflow.** 175 lines stuck into the margin, about 100 of them by more than 20pt. Three AI sessions fixed them, each owning separate files: wide displays were split (labelled equations stay single numbered equations), long inline formulae were moved to displays, and tables were narrowed. They changed layout only, no wording or mathematics. A global `\emergencystretch` handles the rest. Nothing is now 5pt or more too wide.
+- **Fixes after looking at rendered pages:**
+  - references to appendices printed as "Chapter D" (cleveref did not see amsbook's `\appendix`);
+  - the Sections are now numbered I–V;
+  - equations, figures and tables are numbered within chapters; before, chapter 13 had equation (146) and a "Figure 1" of its own;
+  - the two drawn figures no longer repeat their captions as titles;
+  - the concordance's "checks" and "home" columns ran together.
+- **Result:** 699 pages.
+
+Not reviewed by a person.

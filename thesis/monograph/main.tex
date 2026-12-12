@@ -39,6 +39,8 @@
 \include{chapters/15-open-questions}
 
 \appendix
+% amsbook's \appendix is not detected by cleveref: type the appendix chapters as appendices.
+\crefalias{chapter}{appendix}
 \include{appendices/a1-six-point-theorems}
 \include{appendices/a2-computations-and-software}
 \include{appendices/a3-the-2002-thesis}

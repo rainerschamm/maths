@@ -198,7 +198,7 @@ and the last fraction is a Poisson probability, at most $1$.
 \[
 \sum_{L/2<s\le2L}T_s\le\frac{e^{C+1}\,2L\,(2L+2)^2}n .
 \]
-\item For $s>2L$ we have $u<1/n$, so the middle expression in \eqref{eq:K5-large} gives $T_s\le e^{C+1}u^{s+2}/n\le e^{C+1}n^{-(s+3)}$, and $\sum_{s>2L}T_s\le2e^{C+1}n^{-4}$.
+\item For $s>2L$ we have $u<1/n$, so the middle expression in \eqref{eq:K5-large} gives $T_s\le e^{C+1}u^{s+2}/n\le\allowbreak e^{C+1}n^{-(s+3)}$, and $\sum_{s>2L}T_s\le2e^{C+1}n^{-4}$.
 \end{itemize}
 
 Adding the three ranges, for all sufficiently large $n$
@@ -520,7 +520,7 @@ The classifier tests (S1) and (S2) on all frames up to relabelling. With two, th
 \begin{center}
 \begin{tabular}{@{}lrrr@{}}
 \toprule
-non-central points & classes & (S1) and (S2) hold & of these, not absent by kernel or transfer\\
+\begin{tabular}[b]{@{}l@{}}non-central\\ points\end{tabular} & classes & (S1) and (S2) hold & \begin{tabular}[b]{@{}r@{}}of these, not absent\\ by kernel or transfer\end{tabular}\\
 \midrule
 $2$ & $10$ & $3$: $K_3$, $K_5$, $K_4$ (codes $0$, $1$, $2$) & $1$: $K_5$\\
 $3$ & $104$ & $71$ & $18$\\
@@ -1017,7 +1017,7 @@ because ``every point of $Y$ sends an arrow into $T$'' has probability $(1-2^{-t
 \[
 \E N\le\sum_ka_k\,\E\Bigl[\sum_{t=1}^{X-k_0}\binom Xt\,2^{-t(X-t)}\,(1-2^{-t})^{X-t+k}\Bigr].
 \]
-\begin{itemize}
+\begin{itemize}\setlength{\emergencystretch}{2em}
 \item \emph{$t=1$.} The term is $X\,2^{-(X-1)}\,2^{-(X-1)-k}=4X\,4^{-X}\,U_k/n$, and $4^{-X}\le2^{-k_0}2^{-X}$ because $X>k_0$. By \eqref{eq:pgf-X} and \cref{lem:weighted-sums} with $\theta=\frac12$, this part of $\E N$ is at most $n^{-1}\cdot n^{-0.9}\cdot n^{1+o(1)}=n^{-0.9+o(1)}$.
 \item \emph{$t=2$.} The term is at most $16X^2\bigl(\frac3{16}\bigr)^X\bigl(\frac34\bigr)^k$. Here $\bigl(\frac34\bigr)^k\le n^{-0.415}(1+U_k)^{0.415}$, and $\bigl(\frac3{16}\bigr)^X\le\bigl(\frac38\bigr)^{k_0}2^{-X}\le n^{-1.27}2^{-X}$. By \cref{lem:weighted-sums} this part is at most $n^{-0.415-1.27+1+o(1)}=n^{-0.69+o(1)}$.
 \item \emph{$t\ge3$.} Then $\min(t,X-t)\ge3$. For $u=\min(t,X-t)$ we have $\binom Xt\le X^u$ and $t(X-t)=u(X-u)$, and, since the exponent is convex in $u$ and each $u$ arises from at most two values of $t$, $\sum_{t}X^u2^{-u(X-u)}\le CX^32^{-3X}$ for $X\ge k_0$. Since $2^{-3X}\le2^{-2k_0}2^{-X}$, by \cref{lem:weighted-sums} this part is at most $n^{-1.8+1+o(1)}$.
@@ -1359,7 +1359,7 @@ V_b\le3^{2L}e^{-31L}\le e^{-28L}.
 \emph{Step 2: $U_k\ge100L$ is negligible.} For $U_k>L^3$ this is as in step 2 of the proof of \Sref{52}(b), with $I_c\le\mu_c^2$ in place of the bound used there. For $100L\le U_k\le L^3$ we have $k\ge L/2$ and $a_k\le(eU_k/k)^k\le e^{L\ln(2eU_k/L)}$. The $c<U_k/2$ together have probability at most $e^{-U_k/9}$ (Chernoff). For $c\ge U_k/2$, $I_c\le\mu_c^2\le n^22^{-U_k}$. Now $U/9-L\ln(2eU/L)$ increases with $U$ for $U\ge9L$ and is at least $4.8L$ at $U=100L$; and $U\ln2-L\ln(2eU/L)-2L\ln2\ge60L$ there. So each such $k$ contributes at most $2e^{-4.8L}$, and there are at most $L+1$ of them.
 
 \emph{Step 3: the main range, $1\le U_k<100L$.} Then $L-\log_2(100L)\le k\le L$ and $a_k\le e^{7L}$.
-\begin{itemize}
+\begin{itemize}\setlength{\emergencystretch}{6em}
 \item \emph{$c<L-2\log_2L$.} Then $e^{-\mu_c}\le e^{-L^2}$: negligible.
 \item \emph{$c>\sqrt n$.} Then $I_c\le\mu_c^2\le n^24^{-\sqrt n}$: negligible.
 \item \emph{$L-2\log_2L\le c\le\sqrt n$.} Here $\Pr(X=c)\le(1+o(1))\,U_k^ce^{-U_k}/c!$, so by \eqref{eq:identities-76}, with $U=U_k$ and $\mu=\mu_c$,

@@ -55,19 +55,17 @@ class Svg:
         self.parts.append(f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{stroke}" '
                           f'stroke-width="{sw}"{d}/>')
 
-    def save(self, name):
+    def save(self, name, top=0):
+        """top: the height cut off at the top (the book's captions replace a title)."""
         os.makedirs(OUT, exist_ok=True)
         with open(os.path.join(OUT, name), 'w') as f:
             f.write(f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.w}" height="{self.h}" '
-                    f'viewBox="0 0 {self.w} {self.h}" font-family="{FONT}">\n<rect width="{self.w}" height="{self.h}" '
+                    f'viewBox="0 {top} {self.w} {self.h}" font-family="{FONT}">\n<rect y="{top}" width="{self.w}" height="{self.h}" '
                     f'fill="#fff"/>\n' + '\n'.join(self.parts) + '\n</svg>\n')
 
 
 def results_map():
-    s = Svg(760, 350)
-    s.text(20, 30, 'The almost sure logics and where they differ', 18, weight='bold')
-    s.text(20, 50, 'Inclusions hold for every p; the theorem that separates two logics is named under the step.', 12,
-           fill=INK2)
+    s = Svg(760, 290)
     y, h, w = 150, 54, 120
     xs = [20, 225, 430, 635]
     names = ['ML^{r}', 'L', 'ML^{as}', 'Λ']
@@ -102,7 +100,7 @@ def results_map():
     s.text(20, yb + 24, 'Depth 3, one variable:', 12, weight='bold')
     s.text(170, yb + 24, 'L = ML^{r} ⊕ κ for every p [S225]; 11,076 types are never realised at p = ½,', 12)
     s.text(170, yb + 41, 'each an axiom of ML^{as}; all but the two kernel types lie outside L.', 12)
-    s.save('results-map.svg')
+    s.save('results-map.svg', top=60)
 
 
 def depth_three_table():
@@ -115,9 +113,7 @@ def depth_three_table():
         ('not classified (all contain g_{1})', 19759,
          [('open for S220', 17911), ('critical for S220', 1846), ('2 others', 2)], ['#d9d9d9', '#a8a8a8', '#6f6f6f']),
     ]
-    s = Svg(760, 365)
-    s.text(20, 30, 'The 65,761 normal forms of the 3-types with one variable, at p = ½', 18, weight='bold')
-    s.text(20, 50, 'Bars on one scale; each part is the number that one theorem or list adds.', 12, fill=INK2)
+    s = Svg(760, 300)
     x0, bw = 20, 700
     scale = bw / max(r[1] for r in rows)
     y = 80
@@ -148,7 +144,7 @@ def depth_three_table():
             s.text(lx + 14, yb + 45, txt, 11, fill=INK2)
             lx += 14 + 6.3 * len(txt) + 16
         y += 100
-    s.save('depth-three-table.svg')
+    s.save('depth-three-table.svg', top=65)
 
 
 def wpx_ok(c, scale):

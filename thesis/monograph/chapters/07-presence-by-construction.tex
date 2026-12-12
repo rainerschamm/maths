@@ -770,7 +770,7 @@ In (b) nothing is assumed about the loop at $y$ or about the arrows between $y$ 
 
 \emph{The idea} (\cref{fig:190}). A guest is allowed more than a child in \cref{thm:out-forests}: the points that send no arrow into its cluster, other than those of its parent's cluster, become the cluster of its host. A host has all other arrows, so its cluster only has to receive an arrow from every point, which a set of $2L$ points with unexamined incoming arrows does. So the cluster of a guest is built like that of an inner point of \cref{thm:out-forests}, but the points of one block, reserved for the host, are not asked to send an arrow into it; those that send none are the host's cluster.
 
-\begin{proof}
+\begin{proof}\setlength{\emergencystretch}{3em}
 \emph{Constants.} Let $m$ be the number of non-central points of $\F$ and $\varepsilon=\min(p,q)^2/(4(m+1))$. In case (b) all notions below refer to $\F\setminus y$. Call an ordinary point \emph{thin} if it has a child or a host, a \emph{full leaf} if it has a parent, no child and no host, and \emph{free} (in this proof) if it has no parent, no child and no host; as in \cref{thm:out-forests}, a free point has all arrows to and from the other non-central points. (In case (b), $h_y$ is free.) For every thin point $u$ define constants, starting from the thin points without thin children and going towards the roots:
 \[
 c_u=\frac4\varepsilon\max\Big(1,\ \max_{t\text{ a thin child of }u}K_t\Big),\qquad K_u=e^{(c_u+2)/q}.
@@ -969,7 +969,7 @@ Let $p=\frac12$. The six-point classes $16121789$, $16121823$ and $16244669$ (fi
 \begin{proof}
 The absent graph of each class has the two components $\{y_1,y_2\}$ and $\{y_3,y_4,y_5\}$:
 \begin{center}
-\begin{tabular}{llll}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.33\textwidth}>{\raggedright\arraybackslash}p{0.14\textwidth}>{\raggedright\arraybackslash}p{0.2\textwidth}@{}}
 Class & Absent arrows & Parts & Roles in \cref{lem:join}\\\hline
 $16121789$ & $y_1\to y_2$, loop at $y_2$; $y_4\to y_3$, $y_4\to y_5$, loop at $y_5$ & frames $5$ and $215$ & (X) frame $215$, (Y) frame $5$\\
 $16121823$ & $y_2\to y_1$; $y_4\to y_3$, $y_4\to y_5$, loop at $y_5$ & frames $11$ and $215$ & (X) frame $215$, (Y) frame $11$\\
@@ -1044,7 +1044,9 @@ Part (a) is the argument of part (a) of ``When the hypotheses hold'', checked fo
 
 (b) \emph{Free points and one-point parts.} The hypothesis of (b) that there are no free points is not needed: a free point can be given the first $\lceil2L\rceil$ points of its block as its cluster, into which every point sends an arrow with probability at least $1-1/n$, as in \cref{rem:join-complete-point}.
 
+\begin{sloppypar}
 (c) \emph{The seven-point classes.} When \Sref{192} was proved, $52$ open seven-point classes (six non-central points) were joins of two present frames, and $15$ of them satisfy \Sref{192}(c): $4$ with five and $11$ with six missing arrows. Their codes are $17171455995$, $17171463871$, $17171463933$, $17171472123$, $33688637439$, $33688641275$, $33688641471$, $33814470395$, $33818656509$, $33818660863$, $33818664699$, $33818664895$, $33821261819$, $33821785595$ and $50994339579$.
+\end{sloppypar}
 \begin{itemize}
 \item $4$ are an out-forest with two children or a path joined with frame $215$ or frame $221$. The out-forests are frame $319$ (absent $y_3\not\to y_1$, $y_3\not\to y_2$) and frame $375$ (absent $y_2\not\to y_1$, $y_3\not\to y_2$).
 \item $9$ are joins of two frames with three non-central points each that satisfy \Sref{185} or \Sref{191}: frames $123$ (absent $y_1\not\to y_3$, $y_3\not\to y_2$, loop at $y_3$), $215$, $219$ (absent $y_1\not\to y_3$, $y_2\not\to y_3$, loop at $y_3$), $221$ and $347$ (absent $y_1\not\to y_3$, $y_2\not\to y_3$, $y_3\not\to y_2$), in the pairs $123$ with $123$, $215$, $221$, $347$; $347$ with $215$, $219$, $221$, $347$; and $221$ with $221$.
@@ -1326,7 +1328,7 @@ Let $p=\frac12$ and $r\ge1$. If $\F$ is a frame that is proved present by one of
 \end{corollary}
 
 {\small
-\begin{longtable}{@{}>{\raggedright\arraybackslash\footnotesize}p{3.6cm}p{0.9cm}>{\raggedright\arraybackslash}p{10.0cm}@{}}
+\begin{longtable}{@{}>{\raggedright\arraybackslash\footnotesize}p{4.45cm}p{0.9cm}>{\raggedright\arraybackslash}p{9.15cm}@{}}
 \toprule
 Statement (rule) & class & non-central clusters and their sizes\\
 \midrule

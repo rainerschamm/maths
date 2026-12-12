@@ -57,7 +57,7 @@ Let $0<p<1$.
 \item $(c,\mathrm{col}(T))\in\Pi$.
 \end{enumerate}
 If so, $\tau$ is realised by a frame of $\C$ with at most $|T|+|\Pi|+1$ points. (In a realisation, $\sigma_x$ is the $2$-type of the central point and $\Pi$ the set of the $1$-types of the frame.)
-\item \emph{(The number; a computer enumeration.)} Exactly $131{,}520$ $3$-types satisfy the criterion of (b). The set is closed under exchanging the colours, and it has $65{,}760$ orbits under the exchange and $65{,}761$ normal forms: both complete types $(c,\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\})$, $c\in\{0,1\}$, which are exchanges of each other, are normal forms, and every other orbit has exactly one. Apart from the two types with a single colour, $(0,\{(0,\{e_0\})\})$ and its exchange, every such type is, possibly after exchanging the colours, a type whose $1$-types are among $g_0,g_1,d_1,e_0$ and whose $2$-types are among the sixteen
+\item \emph{(The number; a computer enumeration.)} Exactly $131{,}520$ $3$-types satisfy the criterion of (b). The set is closed under exchanging the colours, and it has $65{,}760$ orbits under the exchange and $65{,}761$ normal forms: both complete types $(c,\{(0,\{g_0,g_1\}),\allowbreak(1,\{g_0,g_1\})\})$, $c\in\{0,1\}$, which are exchanges of each other, are normal forms, and every other orbit has exactly one. Apart from the two types with a single colour, $(0,\{(0,\{e_0\})\})$ and its exchange, every such type is, possibly after exchanging the colours, a type whose $1$-types are among $g_0,g_1,d_1,e_0$ and whose $2$-types are among the sixteen
 \[
 (c,S),\qquad c\in\{0,1\},\quad g_0\in S\subseteq\{g_0,g_1,d_1,e_0\}.
 \]
@@ -103,9 +103,10 @@ The formulae of depth $3$ that speak only about the whole frame are settled by t
 and the five obtained from the last five by exchanging the colours: $\{g_1,d_0\}$, $\{g_0,g_1,d_0\}$, $\{g_0,g_1,e_1\}$, $\{g_1,d_0,e_1\}$, $\{g_0,g_1,d_0,e_1\}$. A valuation on a $2$-step complete frame has the profile $\{g_0,d_1\}$ iff the set of its points of colour $1$ is a kernel.
 \item Eleven of them occur on anchor frames, which are present for every $p$: all but $\{g_0,d_1\}$ and $\{g_1,d_0\}$. These two occur on no frame of $\Cna$, by (a), since a frame with a kernel is absent (\Sref{3}).
 \item For every $p$ and every $\varphi\in\mathcal U_1$:
-\[
-\varphi\in\MLas\iff\varphi\in L\iff\varphi\in\Lam\iff\varphi\in\MLr\oplus\kappa\iff\varphi\text{ holds for each of the eleven profiles of (b)}
-\]
+\begin{multline*}
+\varphi\in\MLas\iff\varphi\in L\iff\varphi\in\Lam\iff\varphi\in\MLr\oplus\kappa\\
+\iff\varphi\text{ holds for each of the eleven profiles of (b)}
+\end{multline*}
 (the last notion is defined in the proof). The same holds for $\MLd$ and for every $\MLas_A$. So on the global formulae with one variable, Conjecture~4.5 and the finite frame property hold, membership in $\MLas$ is decided by a table of eleven lines, and $\kappa$ is the only axiom needed beyond $\MLr$ ($\kappa'$ is a substitution instance of it).
 \item \emph{(A test case.)} Let $t=(1,\{(0,\{g_0,g_1,d_1\})\})$: the point has colour $1$, and every successor has colour $0$ and sees points of the types $g_0$, $g_1$, $d_1$ and of no other type. Then $t$ is realised on $K_5$, which has no kernel and is absent (\Sref{5}); and $t$ is realised on no anchor frame, under any valuation and at any point. Moreover, at $p=\frac12$, $t$ is realised on none of the $772$ classes of frames with one to five non-central points that are not absent (a computation).
 \end{enumerate}
@@ -353,7 +354,7 @@ w,\quad j,\quad u_1,\ u_0,\quad x_{10},\ x_{01},\quad y_{11},\ y_{10},\ y_{01},\
 \]
 All arrows among the non-central points, loops included, are present except these $19$:
 \begin{itemize}
-\item $w$ has arrows only to $x_{10}$ and $x_{01}$ (and $x$): the arrows from $w$ to $w,j,u_1,u_0,y_{11},y_{10},y_{01},y_{00}$ are absent;
+\item {\sloppy $w$ has arrows only to $x_{10}$ and $x_{01}$ (and $x$): the arrows from $w$ to $w,j,u_1,u_0,\allowbreak y_{11},y_{10},y_{01},y_{00}$ are absent;\par}
 \item $j\not\to w,j,u_1,u_0$;
 \item $u_0\not\to w$, $x_{01}\not\to w$, $y_{01}\not\to w$, $y_{00}\not\to w$;
 \item $x_{10}\not\to j$, $y_{10}\not\to j$, $y_{00}\not\to j$.
@@ -373,7 +374,7 @@ Let $p=\frac12$.
 
 \begin{table}[htbp]\centering
 \caption{The five seven-point classes of \Sref{208}(b): the missing arrows among the non-central points $y_1,\dots,y_6$, the code, and the blocks of $\F_t$ that form $x$ and $y_1,\dots,y_6$.}\label{tab:Ft-images}
-\small
+\footnotesize
 \begin{tabular}{@{}lll@{}}
 \toprule
 missing arrows & code & blocks: $x$; $y_1,\dots,y_6$\\
@@ -612,9 +613,10 @@ A partition is an onto p-morphism, and onto p-morphisms preserve types: the valu
 \end{proof}
 
 \emph{In the classifier.} Among the $9{,}095$ seven-point classes with at most $14$ missing arrows that the classifier does not call absent, exactly one realises $T_2$: the class $3341613039$, with the absent arrows
-\[
-y_1\to y_5,\ y_2\to y_6,\ y_3\to y_5,\ y_3\to y_6,\ y_4\to y_3,\ y_4\to y_5,\ y_4\to y_6,\ y_5\to y_4,\ y_5\to y_5,\ y_5\to y_6,\ y_6\to y_3,\ y_6\to y_4,\ y_6\to y_5,\ y_6\to y_6
-\]
+\begin{gather*}
+y_1\to y_5,\ y_2\to y_6,\ y_3\to y_5,\ y_3\to y_6,\ y_4\to y_3,\ y_4\to y_5,\ y_4\to y_6,\\
+y_5\to y_4,\ y_5\to y_5,\ y_5\to y_6,\ y_6\to y_3,\ y_6\to y_4,\ y_6\to y_5,\ y_6\to y_6
+\end{gather*}
 among its six non-central points. It was open; by \cref{cor:T2-frames} it has the status almost absent (rule \texttt{CriticalTypes.realisesT2}, placed after the other rules, so that it changes only frames that would otherwise be open). It is the only class with this label for this reason; no class with at most five non-central points is affected. No class that the classifier calls present realises $T_2$, as must be (\cref{cor:T2-frames}); nor does any class it calls oscillating. Whether this class is absent or oscillating is open; it is not an image of the frame $\F_2$ of \cref{thm:F2} (see the remarks after that theorem). These counts come from a scan of the classes with the classifier.
 
 \begin{remark}\label{rem:T2-why-critical}
@@ -880,9 +882,10 @@ By \cref{lem:central-triple} it suffices to show
 \end{enumerate}
 
 \emph{The first moment.} $A_S$ concerns the $k^2$ arrows inside $S$, $R$ the $2k$ arrows between $r$ and $S$, $X$ one arrow, and $B$, for each of the $n-k-1$ points $v\notin S\cup\{r\}$, the arrow $x_0\to v$ and the $k$ arrows from $v$ into $S$; the condition for $v$ is violated with probability $2^{-k-1}$. These arrows are all different. So
-\[
-\Pr(D_\sigma)=2^{-k^2-2k-1}\beta^{n-k-1},\qquad \E[Z]=M\,(n-k)(n-k-1)\,2^{-2k-1}\beta^{n-k-1}\ \ge\ (1-o(1))\,\tfrac12u^2\,Me^{-u/2}\ \to\ \infty,
-\]
+\begin{gather*}
+\Pr(D_\sigma)=2^{-k^2-2k-1}\beta^{n-k-1},\\
+\E[Z]=M\,(n-k)(n-k-1)\,2^{-2k-1}\beta^{n-k-1}\ \ge\ (1-o(1))\,\tfrac12u^2\,Me^{-u/2}\ \to\ \infty,
+\end{gather*}
 since $Me^{-u/2}\ge(1-o(1))e^{kf(\theta)}/(e\sqrt k)\ge(1-o(1))e^{0.017k}/(e\sqrt k)$ by the first moment of \Sref{207}, with $f(\theta)=1+\ln\theta-\theta/2$.
 
 \emph{The second moment: a general bound.} Let $\sigma,\sigma'$ be triples, $i=|S\cap S'|$ and $W=S\cup S'\cup\{x_0,x_0',r,r'\}$, so $|W|\le2k+4$. Put

@@ -239,9 +239,10 @@ Condition on $S$ and $S'$ being independent. This fixes the arrows inside $S$ an
 These concern disjoint sets of arrows: those of the first kind lie inside $\mathcal U\cup\mathcal U'$, and those of the second kind join $v$ with $\mathcal U\cup\mathcal U'$.
 
 \emph{The absent arrows.} Let $f=c(k+j)$, $F=C\times(S\cup P)$ and $F'=C'\times(S'\cup P')$. The two sets of absent arrows have $2f-|F\cap F'|$ elements together, and some of them lie inside $S$ or inside $S'$ and are absent already. Let $\Lambda$ be the number of arrows that are counted twice or are absent already (in this chapter $\Lambda$, also with an index as in $\Lambda_0$, always denotes such a count of coinciding arrows, never the logic $\Lam$ of \cref{ch:the-almost-sure-logics}; the lattice $\Lam_n$ of \cref{sec:tools} keeps its name); the absent arrows then have probability $q^{2f-\Lambda}$. Name the overlaps
-\[
-x_1=|C\cap S'|,\ x_2=|P\cap S'|,\ x_3=|C'\cap S|,\ x_4=|P'\cap S|,\ x_5=|C\cap C'|,\ x_6=|C\cap P'|,\ x_7=|P\cap C'|,\ x_8=|P\cap P'| .
-\]
+\begin{gather*}
+x_1=|C\cap S'|,\ x_2=|P\cap S'|,\ x_3=|C'\cap S|,\ x_4=|P'\cap S|,\\
+x_5=|C\cap C'|,\ x_6=|C\cap P'|,\ x_7=|P\cap C'|,\ x_8=|P\cap P'| .
+\end{gather*}
 Then $F\cap F'=(C\cap C')\times\bigl((S\cup P)\cap(S'\cup P')\bigr)$ has $x_5(i+x_2+x_4+x_8)$ elements; the arrows of $F$ inside $S'$ are $(C\cap S')\times\bigl((S\cup P)\cap S'\bigr)$, $x_1(i+x_2)$ of them; and the arrows of $F'$ inside $S$ number $x_3(i+x_4)$. Since $C'$ is disjoint from $S'$ and $C$ from $S$, no arrow is counted three times, and
 \[
 \Lambda=i\,(x_1+x_3+x_5)+x_2(x_1+x_5)+x_4(x_3+x_5)+x_8x_5 .
@@ -274,7 +275,7 @@ where the $o(1)$ depends only on $n$.
 \emph{Step 3: the pairs with $a=0$.} Then $\Lambda=0$, and the only overlap is $S\cap S'$, with $i\le L/3$ points, which is not large. By \eqref{eq:215-pair} each such pair has probability at most $(1+o(1))\pi_0^{2}$, and there are at most $N_\omega^{2}$ of them. Their total contribution is at most $(1+o(1))\,\sigma^{2}$.
 
 \emph{Step 4: the pairs with $a\ge1$.} Let $T(x)$ be the total contribution of the pairs with overlaps $x=(x_1,\dots,x_8)$, divided by $\sigma^{2}$. By \eqref{eq:215-pair} and Step~2, $T(x)\le2\,(4L^{2}/n)^{a}\,q^{-\Lambda}\Delta$.
-\begin{itemize}
+\begin{itemize}\setlength{\emergencystretch}{3em}
 \item \emph{$a_C\le L/2$, no large overlap.} By \eqref{eq:215-kappa}, $q^{-\Lambda}\le q^{-ia_C}q^{-a_Ca_P}\le n^{a_C/3}n^{a_P/2}$, because $q^{-L}=n$, $i\le L/3$ and $a_C\le L/2$. So
 \[
 T(x)\le3\,(4L^{2}/n)^{a}\,n^{a/2}=3\,\bigl(4L^{2}n^{-1/2}\bigr)^{a}.
@@ -848,7 +849,7 @@ The five frames are treated in three groups (\cref{fig:59} shows the chain of fr
 In all three, $s=y_4$ has no loop and there is exactly one other non-central point $c$ with no arrow to $s$. So $S=P_s$ is independent and $C=P_c=Z(S)\setminus S$. The other clusters are chosen as follows.
 
 \begin{center}
-\begin{tabular}{@{}llll@{}}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.5\textwidth}l@{}}
 \toprule
 Frame & $c$ & the other clusters & prescribed $\mu=n2^{-|C|}$\\
 \midrule
@@ -1037,7 +1038,7 @@ If two sets nearly coincide then $a\ge L/3$ (the pair $S,S'$ does not, since $i\
 
 The reason this works: an arrow counted in $\Lambda$ ends in a point that both configurations place in a cluster that is \emph{missed}, and starts in a point that both place in a cluster that \emph{misses}. In these frames, as in frame $215$, every point of the first kind, apart from those of $S\cap S'$, gets such arrows only from points of clusters that are themselves never missed. So the points that pay and the points that gain are different, and a third of the cost is always left.
 
-\begin{proof}[Proof of \cref{thm:frames-30639-16239}]
+\begin{proof}[Proof of \cref{thm:frames-30639-16239}]\setlength{\emergencystretch}{3em}
 As in \Sref{45}, split the second-moment sum $\E[W^{2}]/\E[W]^{2}=\sum_ih_i\,2^{i^{2}}B_i/\sigma^{2}$ by $i=|S\cap S'|$, where $B_i$ is the probability that two independent $k$-sets with $i$ common points are both good, and $h_i$ is as in \Sref{47}. Let $\varepsilon=\frac1{100}$.
 \begin{itemize}
 \item $i\le\varepsilon L$. By \cref{lem:determined-few-common}, $B_i\le(1+o(1))\sigma^{2}$, and with \Sref{47}(a) these terms add up to $1+o(1)$.
@@ -1247,7 +1248,10 @@ The arrows that $G_\omega$ and ``$S$ independent'' require to be absent are thos
 \]
 This is the probability, given that $S$ is independent, of the absent arrows of $G_\omega$ and of the requirements of the points of $O$; all of these concern different arrows. The remaining requirements are those of the points of $\mathcal U$. Each asks for at least one arrow from a given point into one of the sets $S,C,P,D$, or from one of them to the point, among arrows that are not required to be absent; each fails with probability at most $3L/n$, and there are at most $30L$ of them. So, with $N_\omega$ the number of configurations with a given first set,
 \begin{equation}\label{eq:77-one}
-\Bigl(1-\frac{90L^{2}}n\Bigr)\pi_0\le\Pr(G_\omega\mid S\text{ independent})\le\pi_0,\qquad\sigma:=\E[W_S\mid S\text{ independent}]=(1+o(1))\,N_\omega\pi_0 .
+\begin{gathered}
+\Bigl(1-\frac{90L^{2}}n\Bigr)\pi_0\le\Pr(G_\omega\mid S\text{ independent})\le\pi_0,\\
+\sigma:=\E[W_S\mid S\text{ independent}]=(1+o(1))\,N_\omega\pi_0 .
+\end{gathered}
 \end{equation}
 With $a_k=\binom nk2^{-k^{2}}$ we have $\E W=a_k\,\sigma$.
 
@@ -1309,7 +1313,9 @@ This proves the claim.
 
 \emph{Range 2: $\varepsilon L<i\le L/2$.} By \eqref{eq:77-choices}, $\mathcal B_i\le\binom b\ell^{2}\le4^{b}\le n^{2.9}$. With \Sref{47}(a) and $\sigma\ge n^{-5}$, each term is at most $(2L^{2}/\sqrt n)^{L/100}n^{13}$.
 
+\begin{sloppypar}
 \emph{Range 3: $i>L/2$ and $m>L/4$.} Again $\mathcal B_i\le n^{2.9}$. By \Sref{47}(b), $a_k\,h_i2^{i^{2}}\le(9L^{3}2^{m}/n)^{m}\le(9L^{3}/\sqrt n)^{L/4}$, since $m<L/2$. So the term is at most $(9L^{3}/\sqrt n)^{L/4}\,n^{2.9}/(\sigma\,\E W)\le(9L^{3}/\sqrt n)^{L/4}n^{8}$.
+\end{sloppypar}
 
 \emph{Range 4: $1\le m\le L/4$.} By \eqref{eq:77-choices}, $\mathcal B_i\le\binom b\ell\,\E[W_S\mid S,S'\text{ independent}]$. We claim that $\E[W_S\mid S,S'\text{ independent}]\le5\,\sigma$. The argument is that of \Sref{49}. Compared with conditioning on $S$ alone, the arrows inside $S'$ are now absent as well. For a configuration $\omega$ this can only help through the absent arrows of $G_\omega$ that lie inside $S'$; the other requirements of the points of $S'$ we drop, at the cost of a factor $1+o(1)$. Let
 \[
@@ -1355,9 +1361,10 @@ Now let $P,P'\subseteq B$ be two different $\ell$-sets with $|P\setminus P'|=m'\
 \]
 
 \emph{(r2) for both.} For a point of $Y$ let $\xi=1$ if it receives no arrow from $P$, and $\xi'=1$ if it receives none from $P'$. Then $\Pr(\xi=1)=\Pr(\xi'=1)=\varrho:=2^{-\ell}$ and $\Pr(\xi=\xi'=1)=\varrho\,2^{-m'}$, independently for the points of $Y$. If $z$ points have $\xi=\xi'=1$, then $X_P=X_{P'}=d$ means that $d-z$ further points have $\xi=1$ only and $d-z$ have $\xi'=1$ only. With $\lambda_Y=n_Y\varrho$,
-\[
-\Pr(X_P=X_{P'}=d)\le\sum_{z\ge0}\frac{(\lambda_Y2^{-m'})^{z}}{z!}\Bigl(\frac{\lambda_Y^{\,d-z}}{(d-z)!}\Bigr)^{2}(1-2\varrho+\varrho2^{-m'})^{n_Y-2d}\le(1+o(1))\Bigl(\frac{\lambda_Y^{\,d}e^{-\lambda_Y}}{d!}\Bigr)^{2}\exp\Bigl(\lambda_Y2^{-m'}\Bigl(1+\frac{d^{2}}{\lambda_Y^{2}}\Bigr)\Bigr),
-\]
+\begin{multline*}
+\Pr(X_P=X_{P'}=d)\le\sum_{z\ge0}\frac{(\lambda_Y2^{-m'})^{z}}{z!}\Bigl(\frac{\lambda_Y^{\,d-z}}{(d-z)!}\Bigr)^{2}(1-2\varrho+\varrho2^{-m'})^{n_Y-2d}\\
+\le(1+o(1))\Bigl(\frac{\lambda_Y^{\,d}e^{-\lambda_Y}}{d!}\Bigr)^{2}\exp\Bigl(\lambda_Y2^{-m'}\Bigl(1+\frac{d^{2}}{\lambda_Y^{2}}\Bigr)\Bigr),
+\end{multline*}
 using $\lambda_Y^{d-z}/(d-z)!\le(\lambda_Y^{d}/d!)\,(d/\lambda_Y)^{z}$. Since $\Pr(X_P=d)\ge(1-o(1))\lambda_Y^{d}e^{-\lambda_Y}/d!$ and $d/\lambda_Y\le3$,
 \[
 \Pr(\text{r2 for both})\le(1+o(1))\,\Pr(\text{r2})^{2}\,e^{10\lambda2^{-m'}} .
@@ -1411,9 +1418,10 @@ Let $M>0$ and suppose that all eight sets have at most $M$ points. If $x_{RR'}\l
 
 \begin{proof}
 As in \cref{lem:chain-coinciding}, $\Lambda$ is the sum of the products $x_{XX'}\,x_{YY'}$ over all pairs of a forbidden pair $X\to Y$ of $\omega$ and a forbidden pair $X'\to Y'$ of $\omega'$. Abbreviate
-\[
-\alpha=x_{RR'},\ \ \xi=x_{QQ'},\ \ a_1=x_{RQ'},\ \ b_1=x_{QR'},\ \ c=x_{RT'},\ \ d=x_{QT'},\ \ e=x_{TR'},\ \ f=x_{TQ'},\ \ \eta=x_{TT'},\ \ \zeta=x_{VV'} .
-\]
+\begin{gather*}
+\alpha=x_{RR'},\ \ \xi=x_{QQ'},\ \ a_1=x_{RQ'},\ \ b_1=x_{QR'},\ \ c=x_{RT'},\\
+d=x_{QT'},\ \ e=x_{TR'},\ \ f=x_{TQ'},\ \ \eta=x_{TT'},\ \ \zeta=x_{VV'} .
+\end{gather*}
 The nine pairs of forbidden pairs that involve only $R\to Q$, $Q\to R$ and $T\to Q$ give, for both types,
 \[
 \Lambda_{\mathrm{core}}=2\alpha\xi+2a_1b_1+\xi\,(c+e+\eta)+d\,a_1+f\,b_1 .
@@ -1426,14 +1434,17 @@ In order: $(R\to Q,R'\to Q')$ and $(Q\to R,Q'\to R')$ give $\alpha\xi$ each; $(R
 \end{aligned}
 \]
 for type A and type B. So $\Lambda=\Lambda_{\mathrm{core}}+\Lambda_{\mathrm A}$, respectively $\Lambda_{\mathrm{core}}+\Lambda_{\mathrm B}$. Subtracting from $M$ times the sum of the cells, cell by cell,
-\[
-Ma-\Lambda=\alpha\,(M-\xi)+\xi\,(M-\alpha)+a_1(M-b_1)+b_1(M-a_1)+(c+e+\eta)(M-\xi)+d\,(M-a_1)+f\,(M-b_1)+\Sigma_V,
-\]
+\begin{multline*}
+Ma-\Lambda=\alpha\,(M-\xi)+\xi\,(M-\alpha)+a_1(M-b_1)+b_1(M-a_1)\\
++(c+e+\eta)(M-\xi)+d\,(M-a_1)+f\,(M-b_1)+\Sigma_V,
+\end{multline*}
 where
 \[
 \begin{aligned}
-\Sigma_V^{\mathrm A}={}&x_{RV'}(M-d)+x_{QV'}(M-c)+x_{TV'}(M-d)+x_{VR'}(M-f)+x_{VQ'}(M-e)+x_{VT'}(M-f)+\zeta\,(M-\eta),\\
-\Sigma_V^{\mathrm B}={}&x_{RV'}(M-d)+x_{QV'}(M-c-\eta)+x_{VR'}(M-f)+x_{VQ'}(M-e-\eta)+\zeta\,(M-\eta)+M\,(x_{TV'}+x_{VT'}).
+\Sigma_V^{\mathrm A}={}&x_{RV'}(M-d)+x_{QV'}(M-c)+x_{TV'}(M-d)+x_{VR'}(M-f)\\
+&+x_{VQ'}(M-e)+x_{VT'}(M-f)+\zeta\,(M-\eta),\\
+\Sigma_V^{\mathrm B}={}&x_{RV'}(M-d)+x_{QV'}(M-c-\eta)+x_{VR'}(M-f)+x_{VQ'}(M-e-\eta)\\
+&+\zeta\,(M-\eta)+M\,(x_{TV'}+x_{VT'}).
 \end{aligned}
 \]
 Every bracket is non-negative: a cell has at most $M$ points, and $c+\eta\le|T'|\le M$, $e+\eta\le|T|\le M$.
@@ -2020,7 +2031,9 @@ Let $m_0=\lceil3\log_2L\rceil$. For a given $c$, the sets $c'$ with $m'>m_0$ con
 
 \emph{Why only leaves under the chosen point.} If $c$ had deeper derived clusters, two different choices $c,c'$ would have derived clusters whose overlaps feed further overlaps one level down, and the simple bound of \cref{lem:186-same-seed} would not apply. Such schemes are not covered. In the exploration behind the theorem about two dozen further open classes with six non-central points had a scheme of this kind satisfying \ref{cond:186-C1} to \ref{cond:186-C3} and the overlap bound.
 
+\begin{sloppypar}
 \emph{The classes it settles.} $28$ open classes with six non-central points that do not satisfy \Sref{185} satisfy \cref{thm:one-choice}, so \Sref{184} to \cref{thm:one-choice} together settle $100$ such classes. The smallest margin in \ref{cond:186-C1} to \ref{cond:186-C3} is $0.0091$; this is enough, since the statement is asymptotic, but such classes have partitions only for astronomically large $n$. The largest overlap constant is $\frac{337}{369}$. By code the $28$ classes are 8522823615, 8522823677, 8589795263, 8589795311, 8589802491, 16978540541, 17044600829, 17045512189, 17045520063, 17170423791, 17171406831, 17171414011, 17171439551, 17171439607, 17171447291, 33687076847, 33687592943, 33687592951, 33687600063, 33688575935, 33688608759, 33688616443, 33817100271, 33817623543, 33818607095, 33818632127, 33818632183 and 33818639867. Among them is class $33817100271$ (absent arrows $y_1\not\to y_5$, $y_4\not\to y_2$, $y_4\not\to y_3$, $y_4\not\to y_5$, $y_5\not\to y_6$ and the loop at $y_6$), which \Sref{179} proves present by hand, with sizes of its own; the two proofs are independent.
+\end{sloppypar}
 
 \emph{Consistency.} No class with at most five non-central points that the classifier settles as absent or oscillating satisfies the hypotheses. The theorem applies to $0$, $6$ and $36$ classes with three, four and five non-central points, all already known to be present.
 \end{remark}
@@ -2135,9 +2148,10 @@ N_t\subseteq\{\bar s_i:t=s_i\}\cup\{Y:\rho(t)=(D,Y)\}\cup\{\text{Z-children of }
 and the children do belong to these sets.
 
 \emph{Exponent.} For $\beta=(\beta_t)_{t\text{ critical}}$ let
-\[
-\Phi(\beta)=\bigl(1+\ln\beta_{s_1}\bigr)+\bigl(1+\ln\beta_{s_2}\bigr)+\sum_{t\text{ derived critical}}\bigl(1+\ln\beta_{Y_t}-\beta_{Y_t}\bigr)+\sum_{\text{leaf groups}}\ell_r(\beta_Y)-\sum_{t\text{ critical without Z-child}}\beta_t,
-\]
+\begin{multline*}
+\Phi(\beta)=\bigl(1+\ln\beta_{s_1}\bigr)+\bigl(1+\ln\beta_{s_2}\bigr)+\sum_{t\text{ derived critical}}\bigl(1+\ln\beta_{Y_t}-\beta_{Y_t}\bigr)\\
++\sum_{\text{leaf groups}}\ell_r(\beta_Y)-\sum_{t\text{ critical without Z-child}}\beta_t,
+\end{multline*}
 with $Y_t$ the source point of $t$ and $\ell_r$ as in \Sref{185} ($r$ the number of leaves of the group, $Y$ its source point). The roots count among the critical points in the last sum.
 
 \emph{Windows and sizes} are as in \Sref{184} and \Sref{185}: window starts $a_t$ for the critical points, $k_t$ the smallest integer with $n2^{-k_t}\le2^{a_t+1}L$, $\beta_t(n)=n2^{-k_t}/L$; a leaf group gets $\lceil rL\rceil$ points if $\beta_Y(n)<r$ and $\lfloor\beta_Y(n)L\rfloor$ otherwise. Let $\Phi_{\min}=\inf_n\Phi(\beta(n))$.
@@ -2189,10 +2203,10 @@ Since $n2^{-k_2}=\beta_2L$ and $n2^{-k_1}=\beta_1L$,
 \[
 A\ge(1-o(1))\frac{n^{k_1}n^{k_2}}{k_1!\,k_2!}2^{-2k_1k_2}=(1-o(1))\frac{(\beta_2L)^{k_1}}{k_1!}\cdot\frac{(\beta_1L)^{k_2}}{k_2!}.
 \]
-As in \cref{lem:det-first-moment} in the proof of \Sref{184}, $(\beta_2L)^{k_1}/k_1!\ge L^{-C}e^{L(1+\ln\beta_2)}$ and $(\beta_1L)^{k_2}/k_2!\ge L^{-C}e^{L(1+\ln\beta_1)}$, using $L-C\log L\le k_i\le L$. The factors of $N_\omega\pi_0$ are those of \Sref{184} for the derived points: each derived critical $t$ carries $\pi(k_t;\beta_{Y_t}L)$, each group its Poisson probability, and a factor $e^{-\beta_tL}$ remains for each critical $t$ without a Z-child, the roots included. (For a root $s_i$ without a Z-child, (R2) asks every point outside $P_{\bar s_i}$ to send an arrow into $P_{s_i}$.) Multiplying gives $\E[W]\ge L^{-C}e^{L\Phi(\beta(n))}$. Finally
+\begingroup\setlength{\emergencystretch}{3em}As in \cref{lem:det-first-moment} in the proof of \Sref{184}, $(\beta_2L)^{k_1}/k_1!\ge L^{-C}e^{L(1+\ln\beta_2)}$ and $(\beta_1L)^{k_2}/k_2!\ge L^{-C}e^{L(1+\ln\beta_1)}$, using $L-C\log L\le k_i\le L$. The factors of $N_\omega\pi_0$ are those of \Sref{184} for the derived points: each derived critical $t$ carries $\pi(k_t;\beta_{Y_t}L)$, each group its Poisson probability, and a factor $e^{-\beta_tL}$ remains for each critical $t$ without a Z-child, the roots included. (For a root $s_i$ without a Z-child, (R2) asks every point outside $P_{\bar s_i}$ to send an arrow into $P_{s_i}$.) Multiplying gives $\E[W]\ge L^{-C}e^{L\Phi(\beta(n))}$. Finally
 \[
 A\le\frac{(\beta_2L)^{k_1}}{k_1!}\cdot\frac{(\beta_1L)^{k_2}}{k_2!}\le e^{(\beta_1+\beta_2)L}\le n^C,
-\]
+\]\endgroup
 and $\sigma=\E[W]/A$.
 \end{proof}
 
@@ -2554,9 +2568,10 @@ W_S\le\binom zb\quad\text{always.}
 e_0:=(1-2^{-k})(1-2^{-c})(1-2^{-b})^2(1-2^{-p_w})(1-2^{-d})^2\ \ge\ 1-\frac{21L}n.
 \]
 The arrows that $G_\omega$ and ``$S$ independent'' require to be absent are those of $S\times S$, $C\times S$, $Z\times C$ and $B\times D$. Put $\pi_0=2^{-ck-zc-2bd}e_0^{\,n_O}$. The remaining requirements are those of the points of $\mathcal U$; there are at most $50M$ of them, and each fails with probability at most $3L/n$. As in the proof of \Sref{77},
-\[
-\sigma:=\E[W_S\mid S\text{ independent}]=(1+o(1))\,N_\omega\pi_0,\qquad N_\omega=\binom{n-k}c\binom{n-k-c}z\binom zb\binom{n-k-c-z}{2d},
-\]
+\begin{gather*}
+\sigma:=\E[W_S\mid S\text{ independent}]=(1+o(1))\,N_\omega\pi_0,\\
+N_\omega=\binom{n-k}c\binom{n-k-c}z\binom zb\binom{n-k-c-z}{2d},
+\end{gather*}
 and $\E[W]=a_k\sigma$ with $a_k=\binom nk2^{-k^2}$.
 
 \emph{Step 1: the expected number.} We claim that for large $n$

@@ -259,7 +259,7 @@ The frame $\F_{\Sigma,\theta}$ has the following points:
 Its arrows are listed below; all others are absent.
 
 \smallskip
-\begin{tabular}{@{}p{0.2\textwidth}p{0.75\textwidth}@{}}
+\begin{tabular}{@{}p{0.18\textwidth}p{0.75\textwidth}@{}}
 \toprule
 from & to\\
 \midrule
@@ -681,9 +681,12 @@ Let $p=\frac12$, and let $\tau$ be one of $\tau_2,\tau_2',\tau_2''$.
 \end{itemize}
 \item \emph{(First moment.)} $p_n(\tau)\le n^2(3/4)^{n-2}+\sum_{k\ge1}\sum_me^\tau_{k,m}(n)$, where, with $\beta_m=1-2^{-m-1}$,
 \begin{align*}
-e^{\tau_2}_{k,m}&=\binom nk(n-k)(n-k-1)\,2^{-k^2-2k-4}\binom{n-k-2}{m-2}2^{-k(m-2)}(1-2^{-k})^{n-k-m}\Bigl(\frac{1+2^{-m}}4\Bigr)^{m-2}\beta_m^{\,n-k-m}\quad(m\ge2),\\
-e^{\tau_2'}_{k,m}&=\binom nk\,k(n-k)\,2^{-k^2-2}\Bigl(\frac{1+2^{-m}}2\Bigr)^{k-1}4^{-m}\binom{n-k-1}m2^{-km}(1-2^{-k})^{n-k-1-m}\beta_m^{\,n-k-1-m}\quad(m\ge0),\\
-e^{\tau_2''}_{k,m}&=\binom nk\,k(n-k)\,2^{-k^2-k-1}\,2^{-m}\Bigl(\frac{1+2^{-m}}2\Bigr)^{m-1}\binom{n-k-1}{m-1}2^{-k(m-1)}(1-2^{-k})^{n-k-m}\beta_m^{\,n-k-m}\quad(m\ge1).
+e^{\tau_2}_{k,m}&=\binom nk(n-k)(n-k-1)\,2^{-k^2-2k-4}\binom{n-k-2}{m-2}2^{-k(m-2)}\\
+&\qquad\cdot(1-2^{-k})^{n-k-m}\Bigl(\frac{1+2^{-m}}4\Bigr)^{m-2}\beta_m^{\,n-k-m}\quad(m\ge2),\\
+e^{\tau_2'}_{k,m}&=\binom nk\,k(n-k)\,2^{-k^2-2}\Bigl(\frac{1+2^{-m}}2\Bigr)^{k-1}4^{-m}\binom{n-k-1}m2^{-km}\\
+&\qquad\cdot(1-2^{-k})^{n-k-1-m}\beta_m^{\,n-k-1-m}\quad(m\ge0),\\
+e^{\tau_2''}_{k,m}&=\binom nk\,k(n-k)\,2^{-k^2-k-1}\,2^{-m}\Bigl(\frac{1+2^{-m}}2\Bigr)^{m-1}\binom{n-k-1}{m-1}2^{-k(m-1)}\\
+&\qquad\cdot(1-2^{-k})^{n-k-m}\beta_m^{\,n-k-m}\quad(m\ge1).
 \end{align*}
 \item \emph{(Sizes.)} Let $S^\tau(n)=\sum_{k,m}e^\tau_{k,m}(n)$, $\theta_k=n2^{-k}/k$ and $n_k=\lceil2\sqrt2\,k2^k\rceil$. Then $\sup_nS^\tau(n)<\infty$; $S^\tau(n_k)\le C\sqrt k\,e^{-0.107k}$ for a constant $C$; and $S^\tau(n)\to0$ as $n\to\infty$ outside the set
 \[
@@ -856,7 +859,7 @@ $\E Z=S_1(a_0)+o(1)$ and $\E Y_0=S_0(a_0)+o(1)$.
 \end{lemma}
 
 \begin{proof}
-By the computation of \cref{thm:tau2-bounded}(b), $\E Z=\sum_{m_0\le m\le3k}e_{k,m}$ and $\E Y_0=\sum_{m_0\le m\le3k}e_{k,m}\beta_m^{-(n-k-m)}$, with $e_{k,m}=e^{\tau_2}_{k,m}$: dropping \ref{c:229-5} removes exactly the factor $\beta_m^{\,n-k-m}$. Write $j=m-2$, $d=j-k$ and $a=n2^{-m}$. For $m\le3k$: $\binom nk2^{-k^2}=(1+O(k^2/n))u^k/k!$; $(n-k)(n-k-1)2^{-2k}=(1+o(1))u^2$; $\binom{n-k-2}j2^{-kj}=(1+o(1))u^j/j!$; $(1-2^{-k})^{n-k-m}=(1+o(1))e^{-u}$; $(1+2^{-m})^j=1+o(1)$; and $\beta_m^{\,n-k-m}=(1+o(1))e^{-a/2}$. So
+{\sloppy By the computation of \cref{thm:tau2-bounded}(b), $\E Z=\sum_{m_0\le m\le3k}e_{k,m}$ and $\E Y_0=\sum_{m_0\le m\le3k}e_{k,m}\beta_m^{-(n-k-m)}$, with $e_{k,m}=e^{\tau_2}_{k,m}$: dropping \ref{c:229-5} removes exactly the factor $\beta_m^{\,n-k-m}$. Write $j=m-2$, $d=j-k$ and $a=n2^{-m}$. For $m\le3k$: $\binom nk2^{-k^2}=(1+O(k^2/n))u^k/k!$; $(n-k)(n-k-1)2^{-2k}=(1+o(1))u^2$; $\binom{n-k-2}j2^{-kj}=(1+o(1))u^j/j!$; $(1-2^{-k})^{n-k-m}=(1+o(1))e^{-u}$; $(1+2^{-m})^j=1+o(1)$; and $\beta_m^{\,n-k-m}=(1+o(1))e^{-a/2}$. So
 \[
 e_{k,m}\beta_m^{-(n-k-m)}=(1+o(1))\,2^{-4}\frac{u^{k+2}(u/4)^je^{-u}}{k!\,j!}.
 \]
@@ -868,7 +871,7 @@ uniformly for $|d|\le k^{0.6}$. Moreover $2^{-d}=2^{k+2-m}=4a/u=(1+o(1))\,2a/k$.
 \[
 e_{k,m}\beta_m^{-(n-k-m)}=(1+o(1))\frac a{4\pi}\qquad\text{and}\qquad e_{k,m}=(1+o(1))\frac{ae^{-a/2}}{4\pi}.
 \]
-For $a<k^{-1}$, that is $j>k+\log(k^2/2)$, consecutive terms have the ratio $(1+o(1))\,u/(4(j+1))\le0.51$, so these terms sum to $O(1/k)$.
+For $a<k^{-1}$, that is $j>k+\log(k^2/2)$, consecutive terms have the ratio $(1+o(1))\,u/(4(j+1))\le0.51$, so these terms sum to $O(1/k)$.\par}
 \end{proof}
 
 The same computation with all $m$ gives part (b) of the theorem: only the $m$ with $a\ge k^{-3}$ matter, and below $m_0$ the factor $e^{-a/2}$ makes the terms decay doubly exponentially. The mean of $\frac1{4\pi}\sum_ja_je^{-a_j/2}$ over $\log a_0\in[0,1)$ is $\frac1{4\pi}\int_{\mathbb R}2^te^{-2^{t-1}}\,dt=\frac1{4\pi}\cdot\frac2{\ln2}$; its oscillation was computed numerically.
@@ -1294,16 +1297,17 @@ Let $p=\frac12$.
 \item for $\upsilon_3$, every successor of $r$ in $E$ has no arrow into $E$.
 \end{itemize}
 \item \emph{(First moment.)} $p_n(\upsilon_i)\le n^2(3/4)^{n-2}+\sum_{k\ge1,m\ge1}e^{\upsilon_i}_{k,m}$, where
-\[
-e^{\upsilon_i}_{k,m}=\binom nk\,k\,(n-k)(n-k-1)\,2^{-k^2-k-2}\,4^{-m}\binom{n-k-2}{m-1}2^{-k(m-1)}(1-2^{-k})^{n-k-1-m}\beta_m^{\,n-k-1-m}\,\zeta_i,
-\]
+\begin{multline*}
+e^{\upsilon_i}_{k,m}=\binom nk\,k\,(n-k)(n-k-1)\,2^{-k^2-k-2}\,4^{-m}\binom{n-k-2}{m-1}2^{-k(m-1)}\\
+\cdot(1-2^{-k})^{n-k-1-m}\beta_m^{\,n-k-1-m}\,\zeta_i,
+\end{multline*}
 with $\zeta_1=h^{k-1}h^{m-1}$, $\zeta_2=h^{k-1}$ and $\zeta_3=h^{m-1}$.
 \item \emph{(Comparison.)} With $c_{k,m}=(1-2^{-k})^{-1}\beta_m^{-1}\le4$:
-\[
+\begin{gather*}
 e^{\upsilon_1}_{k,m}\le c_{k,m}\,a2^{-k}(1+2^{-m})^{k-1}e''_{k,m},\qquad
-e^{\upsilon_2}_{k,m}\le c_{k,m}\,\frac u2(1+2^{-m})^{\max(0,k-m)}e''_{k,m},\qquad
+e^{\upsilon_2}_{k,m}\le c_{k,m}\,\frac u2(1+2^{-m})^{\max(0,k-m)}e''_{k,m},\\
 e^{\upsilon_3}_{k,m}\le c_{k,m}\,\frac a2\,e''_{k,m}.
-\]
+\end{gather*}
 \item \emph{(Consequences.)}
 \begin{enumerate}[label=(\arabic*)]
 \item $p_n(\upsilon_1)=O(\log n/n)$. So $\neg\hat\upsilon_1\in\MLas$, and every finite frame with a central point on which some point has the type $\upsilon_1$ is absent. The type $\upsilon_1$ is neither a kernel type nor a complete type, so it occurs on simple frames of every size from six non-central points on (\cref{thm:L-depth-three}), and $\neg\hat\upsilon_1\notin L=\MLr\oplus\kappa$. So $\neg\hat\upsilon_1$ is an axiom of $\MLas$ at depth $3$ with one variable that is not in the logic of Conjecture~4.5.
@@ -1466,7 +1470,8 @@ The $1$-types are as in the proof of \Sref{229}. Every point has a successor in 
 \begin{lemma}[the first moment]\label{lem:psi12-first}
 $\E[Y_0]=\sum_{m_1\le m\le3k}e_{k,m}$, where
 \begin{align*}
-e^{\psi_1}_{k,m}&=\binom nk(n-k)(n-k-1)\,2^{-k^2-k}(1-2^{-k})\binom{n-k-2}{m-1}2^{-k(m-1)}(1-2^{-k})^{n-k-1-m}\cdot2^{-1-m}\Bigl(\frac{1+2^{-m}}2\Bigr)^{m-1},\\
+e^{\psi_1}_{k,m}&=\binom nk(n-k)(n-k-1)\,2^{-k^2-k}(1-2^{-k})\binom{n-k-2}{m-1}2^{-k(m-1)}\\
+&\qquad\cdot(1-2^{-k})^{n-k-1-m}\cdot2^{-1-m}\Bigl(\frac{1+2^{-m}}2\Bigr)^{m-1},\\
 e^{\psi_2}_{k,m}&=\binom nk\,k\,(n-k)\,2^{-k^2}\cdot\tfrac12\binom{n-k-1}m2^{-km}(1-2^{-k})^{n-k-1-m}\cdot4^{-m}\cdot\tfrac12.
 \end{align*}
 Moreover:
@@ -1741,9 +1746,10 @@ After \Sref{228} to \Sref{234} three of the nine unclassified normal forms that 
 The three types share one core: a set $D$ of points of colour $1$, a point $y_C\in D$ and a point $y_B\in E$ that both miss $E$. They differ only in how many points can play the point $r$ that has the type: about $u/2$ for $\upsilon_2$, about $a/2$ for $\upsilon_3$ and about $n/4$ for $\psi_3$. The second moment of \Sref{229} is taken over the cores, and $r$ is restored afterwards.
 
 Throughout the section $p=\frac12$ and logarithms are to base $2$. We use the 1-types of \cref{def:one-types}, put $A=(0,\{g_0,d_1,e_0\})$ as in \Sref{228}, recall from \Sref{232} the types
-\[
-\upsilon_2=(0,\{A,(0,\{g_0,e_0\}),(0,\{g_0\}),(1,\{g_0\})\}),\qquad\upsilon_3=(0,\{A,(0,\{g_0\}),(1,\{g_0,e_0\}),(1,\{g_0\})\}),
-\]
+\begin{gather*}
+\upsilon_2=(0,\{A,(0,\{g_0,e_0\}),(0,\{g_0\}),(1,\{g_0\})\}),\\
+\upsilon_3=(0,\{A,(0,\{g_0\}),(1,\{g_0,e_0\}),(1,\{g_0\})\}),
+\end{gather*}
 and put
 \[
 \psi_3=(0,\{A,(0,\{g_0,e_0\}),(0,\{g_0\}),(1,\{g_0,e_0\}),(1,\{g_0\})\}).
@@ -1833,9 +1839,11 @@ The weakened conditions ``$y_C,y_B$ miss $H_1$'' and ``$y_C',y_B'$ miss $H_2$'' 
 \subsubsection*{Restoring the point \texorpdfstring{$r$}{r}}
 
 Fix a core $\xi$ with (C1)--(C3) and $|E|=m\in W'$, and condition on these and on the \emph{set} $E$ only. Then the patterns into $D$ of the points of $T$ are independent and uniform on the nonzero patterns, and all arrows with heads outside $D$ are fair coins, except the $2m$ arrows from $y_C$ and $y_B$ into $E$, which are absent. Put
-\[
-T_0=\{v\in T:v\text{ has no arrow into }E\},\quad E_0=\{v\in E:v\text{ has no arrow into }E\}\ni y_B,\quad D_0=\{d\in D:d\text{ has no arrow into }E\}\ni y_C.
-\]
+\begin{gather*}
+T_0=\{v\in T:v\text{ has no arrow into }E\},\\
+E_0=\{v\in E:v\text{ has no arrow into }E\}\ni y_B,\\
+D_0=\{d\in D:d\text{ has no arrow into }E\}\ni y_C.
+\end{gather*}
 $|T_0|$ is binomial with at most $n$ trials and probability $2^{-m}$, so its mean is at most $a$. $|E_0\setminus\{y_B\}|$ and $|D_0\setminus\{y_C\}|$ are binomial with means at most $m2^{-m}$ and $k2^{-m}$, so they are $0$ with probability $1-o(1)$; assume this from now on.
 
 Call $r\in T$ a \emph{candidate} for $\tau$ if $r\to y_C$, $r\to y_B$, $r$ has no arrow into $T_0$, and:
@@ -1896,7 +1904,7 @@ By \cref{lem:last-structure}, on $H$ some core $(D,y_C,y_B)$ with (C1)--(C3) has
 \[
 p_n(\psi_3)\le n^2(3/4)^{n-2}+C\sum_{k,m}e^\xi_{k,m}\min\Bigl(1,\ \frac n4\beta_m^{\,n-k-m-1}\Bigr).
 \]
-Now follow the proof of \Sref{228}(c) for $\tau_2''$, whose bound is $e^\xi_{k,m}$ times $(1+2^{-m})^{m-1}\beta_m^{\,n-k-m-1}$ (\cref{lem:core-first}). In each step replace that factor by $\min(1,\frac n4\beta_m^{\,n-k-m-1})\le\min(1,ne^{-a/4})$. Steps 1 and 3 do not use $\beta_m$. In Step 2 ($a\ge(\log n)^3$) the factor is at most $ne^{-(\log n)^3/4}$. In Step 4 the estimate \eqref{eq:228-E} becomes
+{\sloppy Now follow the proof of \Sref{228}(c) for $\tau_2''$, whose bound is $e^\xi_{k,m}$ times $(1+2^{-m})^{m-1}\beta_m^{\,n-k-m-1}$ (\cref{lem:core-first}). In each step replace that factor by $\min(1,\frac n4\beta_m^{\,n-k-m-1})\le\min(1,ne^{-a/4})$. Steps 1 and 3 do not use $\beta_m$. In Step 2 ($a\ge(\log n)^3$) the factor is at most $ne^{-(\log n)^3/4}$. In Step 4 the estimate \eqref{eq:228-E} becomes
 \[
 e^\xi_{k,m}\min(1,ne^{-a/4})\le\frac C{\min(\theta,1)}e^{2kg(\theta)}\theta^{\,j-k}\frac{a^2\min(1,ne^{-a/4})}{\sqrt{kj}},\qquad j=m-1.
 \]
@@ -1904,7 +1912,7 @@ With $\theta^{\,m-k}=(\theta k/a)^{\log\theta}$, the sum over the geometric sequ
 \[
 \sum_ma^{2-\log\theta}\min(1,ne^{-a/4})\le C(4\ln n)^{2-\log\theta}.
 \]
-For $a\le4\ln n$ this is a geometric sum. For $a>4\ln n$, $ne^{-a/4}\le e^{-(a-4\ln n)/4}$; with $a=2^s\cdot4\ln n$ ($s\ge1$) these terms are at most $(4\ln n)^{2-\log\theta}2^{s(2-\log\theta)}n^{-(2^s-1)}$, so their sum is $O((4\ln n)^{2-\log\theta})$. For $\frac12\le\theta<3.5$, as $\ln n\le k$ for the $k$ in question, $\sum_m\le Ce^{2kg(\theta)}(\theta k)^{\log\theta}(4\ln n)^{2-\log\theta}/k\le C\,k\,e^{2kg(\theta)}$. For $\theta<\frac12$ the extra factor $(4\ln n)^{3+\log k}=e^{O(\log^2k)}$ is beaten by $e^{-1.27k}$.
+For $a\le4\ln n$ this is a geometric sum. For $a>4\ln n$, $ne^{-a/4}\le e^{-(a-4\ln n)/4}$; with $a=2^s\cdot4\ln n$ ($s\ge1$) these terms are at most $(4\ln n)^{2-\log\theta}2^{s(2-\log\theta)}n^{-(2^s-1)}$, so their sum is $O((4\ln n)^{2-\log\theta})$. For $\frac12\le\theta<3.5$, as $\ln n\le k$ for the $k$ in question, $\sum_m\le Ce^{2kg(\theta)}(\theta k)^{\log\theta}(4\ln n)^{2-\log\theta}/k\le C\,k\,e^{2kg(\theta)}$. For $\theta<\frac12$ the extra factor $(4\ln n)^{3+\log k}=e^{O(\log^2k)}$ is beaten by $e^{-1.27k}$.\par}
 
 So, as in \Sref{228}, outside $W_5$: the $k$ with $\frac12\le\theta<1.5$ give $Cke^{-0.074k}\to0$; the $k$ with $1.5\le\theta<3.5$ and $|\theta-2|\ge5\sqrt{\ln k/k}$ give $Ck\,e^{-2.04\ln k}=Ck^{-1.04}\to0$; and all other terms tend to $0$. At $\theta=2$ the bound is $O(k)=O(\log n)$.
 \end{proof}
@@ -2013,9 +2021,10 @@ The choice of $r$ depends only on arrows out of the points of $T$ into $D\cup E$
 \item \emph{(S6).} The arrows into the $T$-classes from $r$, $y_C$, $y_B$, $D\cup E^-$ and $T^-$, and into the $E$-classes from $D\setminus\{y_C\}$ and $E^-$, are fair coins under the conditioning; so are the arrows from $r$ into the $D$-classes (for $\upsilon_3,\psi_3$, beyond the pattern condition, which asks only for one more point) and into the $E$-classes (for $\upsilon_2$ and $\psi_3$, given $Q=\emptyset$). A class with more than $2\log n$ points is missed by a given point with probability below $n^{-2}$; a class with at least $k/5$ points with probability at most $2^{-k/5}$, and at most $|D\cup E\cup K|+1=O(k)$ points must see such a class.
 \end{itemize}
 So the expected number of cores with a suitable $r$ is
-\[
-\E[Z]=N_\tau(a_0)+o(1),\qquad N_\tau(a)=\frac1{4\pi}\sum_{j\ge0}a2^{-j}h_\tau(a2^{-j}),\qquad h_{\upsilon_2}(a)=h_{\psi_3}(a)=e^{-2a},\quad h_{\upsilon_3}(a)=\tfrac a2e^{-2a},
-\]
+\begin{gather*}
+\E[Z]=N_\tau(a_0)+o(1),\qquad N_\tau(a)=\frac1{4\pi}\sum_{j\ge0}a2^{-j}h_\tau(a2^{-j}),\\
+h_{\upsilon_2}(a)=h_{\psi_3}(a)=e^{-2a},\quad h_{\upsilon_3}(a)=\tfrac a2e^{-2a},
+\end{gather*}
 using \cref{lem:core-first} for the terms with $a\ge1/k$ and its bound for the rest. By \cref{lem:H-tau-partition} and the Cauchy--Schwarz inequality,
 \[
 \liminf_k\Pr(\text{some }\Hh^\tau_{\sigma,f}\text{-partition})\ \ge\ \liminf_k\frac{\E[Z]^2}{\E[Y_{W'}^2]}\ \ge\ \min_{a\in(a^\circ,2a^\circ]}\frac{N_\tau(a)^2}{S_0(a)+S_0(a)^2},

@@ -417,10 +417,10 @@ G(a)\le2e^{K+c_2}\exp\bigl((\ln(2/q)+2\omega A)a\bigr).
 Also $1+\ln x=1+\ln\mu-a\omega\le1+\ln(2/q)-a\omega$. Let $a_5=\lceil(1+\ln(2/q))/\omega\rceil$. For $a\ge2a_5$ this is at most $-a\omega/2$, and $G(a)\le2\exp\bigl(-Ka\omega/2+(\ln(2/q)+2\omega A)a\bigr)\le e^{-a}$.
 
 \emph{Case B: $u>k^*$.} Then $x>k^*/K>1$, so $a<\log_{1/q}\mu\le1+\ln2/\omega$; put $a_6=\lceil1+\ln2/\omega\rceil$. By \eqref{eq:capped-h}, and since $1+\ln(Kx/k^*)>0$ (because $u=Kx>k^*$), $k^*$ may be replaced by the larger $K+c_2$ in front of this factor; and $Kx/k^*<x$ because $k^*>K$. So
-\[
-\ln h(u)\le\ln(2k^*+2)+(K+c_2)(1+\ln x),\qquad
+\begin{gather*}
+\ln h(u)\le\ln(2k^*+2)+(K+c_2)(1+\ln x),\\
 G(a)\le(2k^*+2)\exp\Bigl(K\Phi_1(x)+c_2(1+\ln x)+(\ln\mu+2\omega A)|a|\Bigr).
-\]
+\end{gather*}
 Since $\Phi_1\le2\ln2$, $e^{K\Phi_1(x)}\le4^K$. For $x\ge16$, $\Phi_1(x)\le-x/2$ (it is $-8.4$ at $16$, and its derivative is below $-\frac12$ beyond $4$). Let $a_7=\lceil\ln16/\omega\rceil$. For $a\le-a_7$ we have $x\ge q^{-|a|}\ge16$, so $\Phi_1(x)\le-\frac12e^{|a|\omega}\le-\frac12|a|\omega$, and $\ln x\le\ln(2/q)+|a|\omega$; hence
 \[
 G(a)\le(2k^*+2)\exp\Bigl(-\tfrac12K|a|\omega+\bigl(c_2\omega+\ln(2/q)+2\omega A\bigr)|a|+c_2(1+\ln(2/q))\Bigr)\le e^{-|a|}.
@@ -1077,9 +1077,10 @@ We use the definitions of \cref{sec:criterion,sec:leaves}: the set $V$ of all po
 We also use the condition (N4) of the proof of \Sref{90}: if $t,u\in S$ and $t\to u$ in $\F$, then every point of $P_t$ has an arrow into $P_u$.
 
 In \Cref{st:91,st:106,st:145,st:111} we have $p=q=\frac12$ and $L=\log_2n$, and we write
-\[
-K=\lfloor L-\log_2L\rfloor,\quad A=K-K_1,\quad u_t=n2^{-t},\quad u_K\in[L,2L),\quad\mu=u_K/K,\quad\varphi(w)=w-1-\ln w\ge0,\quad g(z,t)=\frac{z^t}{t!}.
-\]
+\begin{gather*}
+K=\lfloor L-\log_2L\rfloor,\quad A=K-K_1,\quad u_t=n2^{-t},\quad u_K\in[L,2L),\\
+\mu=u_K/K,\quad\varphi(w)=w-1-\ln w\ge0,\quad g(z,t)=\frac{z^t}{t!}.
+\end{gather*}
 For large $n$: $\mu\in[1,2.1]$; $0\le A\le c_0\log_2L$ for a constant $c_0$ (proof of \Sref{88}); $K_1\ge0.9K$; and $A\ge2$, because $n2^{-(K-2)}=4u_K<8L\le\tau$. We use Stirling's bound $t!\ge\sqrt{2\pi t}\,(t/e)^t$ and, for integers $i\ge-A$ and $z>0$,
 \begin{equation}\label{eq:tie-shift}
 \frac{z^{K+i}}{(K+i)!}\le\frac{z^K}{K!}\Bigl(\frac zK\Bigr)^i,
@@ -1225,9 +1226,10 @@ because $2(1+\ln(x/2))-x=-\eta(x)$.
 \item for $a\le-3$: $x_a/2\ge4$, and $\varphi(t)\ge t/4$ for $t\ge4$, so $\eta(x_a)\ge2^{|a|}/4\ge|a|/2$.
 \end{itemize}
 Let $n$ be so large that $K\ge40(A+2)$. As $A\ge2$, $a>A$ implies $a\ge3$, and the cases $a>A$, $3\le|a|\le A$ and $|a|\le2$ cover everything. For $a>A$ the term $e^{-K\eta(x_a)}(x_a/2)^{a+j}d_j$ is at most $e^{-Ka/2}d_j\le\frac3{\sqrt K}e^{-(|a|+|j|)}$ by \eqref{eq:91-dj}. For $3\le|a|\le A$ and any $j$,
-\[
-e^{-K\eta(x_a)}\Bigl(\frac{x_a}2\Bigr)^{a+j}d_j\le\frac3{\sqrt K}\exp\Bigl(-\frac{K|a|}2+(|a|+1)(|a|+|j|)\ln2-\frac{K|j|}5\,[j\notin\{0,\dots,3\}]\Bigr)\le\frac3{\sqrt K}e^{-(|a|+|j|)},
-\]
+\begin{multline*}
+e^{-K\eta(x_a)}\Bigl(\frac{x_a}2\Bigr)^{a+j}d_j\le\frac3{\sqrt K}\exp\Bigl(-\frac{K|a|}2+(|a|+1)(|a|+|j|)\ln2-\frac{K|j|}5\,[j\notin\{0,\dots,3\}]\Bigr)\\
+\le\frac3{\sqrt K}e^{-(|a|+|j|)},
+\end{multline*}
 because $(|a|+1)|a|\ln2\le(A+1)|a|\le K|a|/40$, and $(|a|+1)|j|\ln2\le(A+1)|j|\le K|j|/40$ when $j\notin\{0,\dots,3\}$, and at most $3(|a|+1)\le K|a|/40$ when $j\in\{0,\dots,3\}$. For $|a|\le2$: the factor $(x_a/2)^{a+j}$ is at most $2^{3(2+|j|)}$, $e^{-K\eta}\le1$, and $d_j$ is bounded by \eqref{eq:91-dj}; so the term is at most $\frac3{\sqrt K}2^{15}$ for $j\in\{0,\dots,3\}$ and at most $\frac3{\sqrt K}2^6e^{-|j|}$ otherwise.
 
 Hence the sum over all $a,j\ge-A$ of $e^{-K\eta(x_a)}(x_a/2)^{a+j}d_j$ is at most $C_1/\sqrt K$ for an absolute constant $C_1$, and
@@ -1281,7 +1283,7 @@ In both, the cluster of $y_3$ must host two leaf clusters.
 \begin{proof}[Proof of \cref{thm:two-leaves-tie}]
 By the union bound and hypothesis (3), the sets $S\ne S_0$ contribute at most $L^Cn^{-\varepsilon}$, by the proofs of \Sref{88} and \Sref{90}. So let $S=S_0$ and fix $j$, with threshold $b_j=B_j$; the bad configurations contribute at most $n^{-Mb_j}$. In a good configuration all five clusters have at least $K_1$ points (all five points are forced) and at most $b_j=L^{O(1)}$; write $k=|P_s|$, $c=|P_c|$, $b'=|P_b|$. Since all five points are forced and $S_0$ is not excluded, the pattern of every large point contains $S_0$: every point outside the five small clusters lies in a large cluster whose point has arrows to all points of $S_0$. For $S_0$ we bound the probability that some good configuration occurs directly, by a union over the triples $(P_s,P_c,P_b)$ with the leaf clusters inside one event, not through the sum over full configurations. (The union bound of \Sref{88} may be taken over any family of events that covers the event in question.)
 
-\emph{Reduction to a sum over three clusters.} If a partition has these small clusters $P_s,P_c,P_b,P_{l_1},P_{l_2}$, let $R$ be the set of points outside $P_s\cup P_c\cup P_b$ that receive no arrow from $P_b$. Then:
+\emph{Reduction to a sum over three clusters.} If a partition has these small clusters $P_s,\allowbreak P_c,\allowbreak P_b,\allowbreak P_{l_1},\allowbreak P_{l_2}$, let $R$ be the set of points outside $P_s\cup P_c\cup P_b$ that receive no arrow from $P_b$. Then:
 \begin{description}
 \item[(n1)] there is no arrow inside $P_s$, none between $P_c$ and $P_s$ in the absent direction, and none between $P_c$ and $P_b$ in the absent direction;
 \item[(n2$'$)] every point outside $P_s\cup P_c\cup P_b\cup R$ sends an arrow into each of $P_s$, $P_c$, $P_b$ (such a point is not in a small cluster, since the leaves lie in $R$, so it is in a large cluster);
@@ -1303,7 +1305,10 @@ Given the claim, the $M+1$ values of $j$ and the other contributions give the th
 
 \emph{The leaves: $m(b')$.} (a) \emph{Small regions.} Let $r\le2K-2$. In a term of $N_2(r)$ write $x_1=K-i_1$, $x_2=K-i_2$; then $i_1+i_2\ge2$. For $i\ge0$, $e^{-u_{K-i}}=e^{-u_K2^i}\le e^{-K2^i}$, and for $i<0$ the factor is at most $1$; if one of $i_1,i_2$ is negative, the other exceeds its absolute value by at least $2$. In all cases $e^{-u_{x_1}-u_{x_2}}\le e^{-K2^{(i_1+i_2)/2+1}}\le e^{-4K}e^{-K(i_1+i_2-2)}$ (by $2^i+2^{i'}\ge2\cdot2^{(i+i')/2}$ when both are non-negative). By the factorial moments of the binomial distribution, $\E\bigl[\binom R{x_1}\binom{R-x_1}{x_2}\bigr]\le g(u_{b'},x_1)\,g(u_{b'},x_2)$, so
 \begin{equation}\label{eq:106-a}
-\E\bigl[N_2(R)\mathbf 1(R\le2K-2)\bigr]\le\sum_{i_1+i_2\ge2}g(u_{b'},x_1)\,g(u_{b'},x_2)\,e^{-4K-K(i_1+i_2-2)}(1+o(1))\le e^{-4K}\,g(2u_{b'},2K-2)\,L^{O(1)}.
+\begin{split}
+\E\bigl[N_2(R)\mathbf 1(R\le2K-2)\bigr]&\le\sum_{i_1+i_2\ge2}g(u_{b'},x_1)\,g(u_{b'},x_2)\,e^{-4K-K(i_1+i_2-2)}(1+o(1))\\
+&\le e^{-4K}\,g(2u_{b'},2K-2)\,L^{O(1)}.
+\end{split}
 \end{equation}
 This uses $g(z,x_1)g(z,x_2)\le g(2z,x_1+x_2)$ (as $\binom{x_1+x_2}{x_1}\le2^{x_1+x_2}$), $g(2z,2K-s)\le g(2z,2K-2)(K/z)^{s-2}$ (as $N!/(N-t)!\le N^t$), the factor $e^{-K(s-2)}$ absorbing $(K/z)^{s-2}$ for $z\ge Ke^{-K}$, and at most $L^{O(1)}$ pairs $(x_1,x_2)$ for each $s=i_1+i_2$; for $z<Ke^{-K}$ the whole term is at most $(2z)^{2K_1}$, which is negligible. This bound is used only when $u_{b'}\le1.9K$; for $u_{b'}>1.9K$ we use $m(b')\le1$.
 
@@ -1316,9 +1321,10 @@ If $u_{b'}>1.9K$ we use $\Pr(R\ge2K-1)\le1$.
 So $m(b')$ is at most the sum of \eqref{eq:106-a} and \eqref{eq:106-b} when $u_{b'}\le1.9K$, and at most $1$ otherwise; accordingly $T\le T_{\mathrm a}+T_{\mathrm b}+T_{\mathrm c}$.
 
 \emph{The main term $T_{\mathrm b}$.} Write $k=K+a$, $c=K+\ell$, $b'=K+i$ with $a,\ell,i\ge-A$, and $x=u_k/K=\mu2^{-a}$, $w=u_c/K=\mu2^{-\ell}$, $y=u_{b'}/K=\mu2^{-i}$. By \eqref{eq:tie-shift} and Stirling's bound,
-\[
-g(u_k,k)\le\frac{(ex)^K}{\sqrt{2\pi K}}x^a,\quad g(u_k,c)\le\frac{(ex)^K}{\sqrt{2\pi K}}x^\ell,\quad g(u_c,b')\le\frac{(ew)^K}{\sqrt{2\pi K}}w^i,\quad g(u_{b'},2K-1)\le\frac{(ey/2)^{2K}}{\sqrt{4\pi K}}\cdot\frac{2K}{u_{b'}}\cdot e^2.
-\]
+\begin{gather*}
+g(u_k,k)\le\frac{(ex)^K}{\sqrt{2\pi K}}x^a,\quad g(u_k,c)\le\frac{(ex)^K}{\sqrt{2\pi K}}x^\ell,\quad g(u_c,b')\le\frac{(ew)^K}{\sqrt{2\pi K}}w^i,\\
+g(u_{b'},2K-1)\le\frac{(ey/2)^{2K}}{\sqrt{4\pi K}}\cdot\frac{2K}{u_{b'}}\cdot e^2.
+\end{gather*}
 Multiplying by $e^{-u_k-u_c-2u_{b'}}$ (the factor $e^{-u_{b'}}$ of $T$ and the one in \eqref{eq:106-b}) and collecting the exponent,
 \[
 K\Bigl[(2+2\ln x-x)+(1+\ln w-w)+\bigl(2+2\ln\tfrac y2-2y\bigr)\Bigr]=-K\Bigl(2\varphi\bigl(\tfrac x2\bigr)+\varphi(w)+2\varphi(y)\Bigr),
@@ -1408,7 +1414,9 @@ because $H+(2+2\ln\frac y2-y)=-\varphi(x)-2\varphi(\frac w2)-2\varphi(y)$. The e
 
 \emph{$T_{\mathrm c}$} ($u_{b'}>1.9K$). A term is at most the prefactor times $e^{KH}$, and $H\le2\ln2-y<2\ln2-1.9<-0.51$, with the decay in $i$ from $-Ky$. So $T_{\mathrm c}\le e^{-0.5K}$.
 
+\begin{sloppypar}
 \emph{$T_{\mathrm a}$} (small regions). By \eqref{eq:106-a}, a term is at most the prefactor times $L^{O(1)}$ times $e^{K(H-4+2(1+\ln y))}$, and $H-2+2\ln y\le2\ln2-y+2\ln y-2\le4\ln2-4<-1.2$ (maximum at $y=2$). So $T_{\mathrm a}\le e^{-K}$.
+\end{sloppypar}
 
 So $T\le C_0K^{-2}$, and the theorem follows as \Sref{106}.
 \end{proof}
@@ -1511,7 +1519,9 @@ The classifier checks the hypotheses of \Sref{111} for them. For example, class 
 
 \section{Seed and anchor cut-offs}\label{sec:seed-anchor-cutoffs}
 
+\begin{sloppypar}
 The three theorems of this section have general hypotheses, but the classifier rules that apply them (rule CUTOFF: \texttt{cutOffMissedByAnchor}, \texttt{chainSourceAbsent}, \texttt{missedAnchorAndSeed}) are the first rule, and also the only rule, for $8$, $2$ and $1$ six-point classes respectively. Each was found for a few six-point classes (frames with five non-central points) that no earlier rule settled, among them the criterion of \cref{sec:criterion}, and each turns a first-moment computation whose exponent is negative only at the linear order in $L$ into a proof.
+\end{sloppypar}
 
 The common situation is a seed $S$ next to a point $v$ or a small cluster that plays the part of an anchor, and a further cluster that must lie among the points that both of them miss. The first theorem extends \Sref{71} (absent at almost all sizes), whose exceptional sizes are discussed in \cref{ch:no-limiting-probability} together with \Sref{73}; the other two treat frames close to those of \Sref{139}. Throughout, $p=\frac12$, $L=\log_2n$, and we use the notation of \cref{sec:tools}: $a_k=\binom nk2^{-k^2}$, $U_k=n2^{-k}$.
 
@@ -1648,9 +1658,10 @@ For four disjoint non-empty sets $\tau=(S,C,Y,\Pi)$ of sizes $k,h,j,e$ let $B_\t
 \]
 
 \emph{The probability of $B_\tau$.} Sort the arrows by their ends: (B1) $S\times S$; (B2) $C\times S$; (B3) arrows into $S$ from outside $S\cup C$; (B4) $Y\times C$ and arrows into $C$ from outside $Y$; (B5) arrows from $S\cup C$ into $Y$; (B6) arrows into $\Pi$ from outside $S\cup Y$; (B7) $(S\cup Y)\times\Pi$ and $\Pi\times Y$; (B8) for each $u$ outside the four sets, the arrows from $S\cup Y$ to $u$ and from $u$ into $Y$. These sets of arrows are pairwise disjoint: the arrows into $Y$ in (B5), (B7), (B8) start in $S\cup C$, in $\Pi$, and outside $S\cup C\cup Y\cup\Pi$ respectively, and the arrows from $S\cup Y$ in (B7), (B8) end in $\Pi$ and outside the four sets. So
-\[
-\Pr(B_\tau)=2^{-k^2-hk-jh-(k+2j)e}(1-2^{-k})^{n-k-h}(1-2^{-h})^{n-j}(1-2^{-j})^{k+h}(1-2^{-k-2j})^{n-k-h-j-e}(1-2^{-e})^{n-k-j}.
-\]
+\begin{multline*}
+\Pr(B_\tau)=2^{-k^2-hk-jh-(k+2j)e}(1-2^{-k})^{n-k-h}(1-2^{-h})^{n-j}(1-2^{-j})^{k+h}\\
+(1-2^{-k-2j})^{n-k-h-j-e}(1-2^{-e})^{n-k-j}.
+\end{multline*}
 (Whether $Y$ has arrows inside it is not used; that would only give a further factor at most $1$.) The number of $\tau$ with given sizes is at most $n^{k+h+j+e}/(k!\,h!\,j!\,e!)$. With
 \[
 U=n2^{-k},\qquad\mu=n2^{-h},\qquad\nu=n2^{-k-2j}=U4^{-j},\qquad\beta=1-2^{-j},

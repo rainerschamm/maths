@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="365" viewBox="0 0 760 365" font-family="Helvetica, Arial, sans-serif">
-<rect width="760" height="365" fill="#fff"/>
-<text x="20.0" y="30.0" font-size="18" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">The 65,761 normal forms of the 3-types with one variable, at p = ½</text>
-<text x="20.0" y="50.0" font-size="12" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">Bars on one scale; each part is the number that one theorem or list adds.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 65 760 300" font-family="Helvetica, Arial, sans-serif">
+<rect y="65" width="760" height="300" fill="#fff"/>
 <text x="20.0" y="94.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">never realised</text>
 <text x="242.0" y="94.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">11,076</text>
 <rect x="20.0" y="102.0" width="75.0" height="26.0" rx="4" fill="#f6b9a8" stroke="none" stroke-width="1"/>
