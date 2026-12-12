@@ -90,6 +90,9 @@ def main():
             k = file_key(f)
             if home_of.get(n) != k:
                 errors.append(f'S{n} written in {os.path.basename(f)}, but its home is {home_of.get(n)}')
+    for r in refs:
+        if r.startswith('st:') and home_of.get(int(r[3:])) == 'X':
+            errors.append(f'{r} is referenced but its statement is not in Part 1 (home X in the outline)')
     for e in errors:
         print('  ERROR', e)
     print('progress (statements written / homed):')

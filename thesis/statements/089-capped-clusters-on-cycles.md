@@ -152,7 +152,7 @@ $$
 \ln\kappa_m-m\ln s-\big(1+\ln(ms)-(s-1)m\big)=(1+m)\,\chi\Big(\frac{ms}{1+m}\Big),
 $$
 
-where $\frac{ms}{1+m}\ge\frac43$. Since $\chi(t)/t$ increases for $t>1$ and is $0.0456$ at $\frac43$, $\chi(t)\ge0.034\,t$ for $t\ge\frac43$; so this is at least $0.034\,ms$, which exceeds $2(s-1)mA/K$ for large $n$, uniformly in $s$. So $Kf(x)\le K(\ln\kappa_m+m\ln\theta)-0.017\,Kms$ for all $x\ge x_0$, and $\theta^{mK}\le\theta^{mK_1}$. The term $(\ln\mu+2\omega A)|a|$ is absorbed as for multiplicity $1$ (with $x_1=\max(x_0,4)$ and $f(x)\le f(x_1)-\frac14(x-x_1)$), and the terms of case 2 add up to at most $\kappa_m^{K}\theta^{mK_1}L^{C}$. **Q.E.D.**
+where $\frac{ms}{1+m}\ge\frac43$. Since $\chi(t)/t$ increases for $t>1$ and is $0.0342$ at $\frac43$ (where $\chi$ itself is $0.0457$), $\chi(t)\ge0.034\,t$ for $t\ge\frac43$; so this is at least $0.034\,ms$, which exceeds $2(s-1)mA/K$ for large $n$, uniformly in $s$. So $Kf(x)\le K(\ln\kappa_m+m\ln\theta)-0.017\,Kms$ for all $x\ge x_0$, and $\theta^{mK}\le\theta^{mK_1}$. The term $(\ln\mu+2\omega A)|a|$ is absorbed as for multiplicity $1$ (with $x_1=\max(x_0,4)$ and $f(x)\le f(x_1)-\frac14(x-x_1)$), and the terms of case 2 add up to at most $\kappa_m^{K}\theta^{mK_1}L^{C}$. **Q.E.D.**
 
 **Addendum: the bound in terms of the position of $n$.** For a capped or tied index the factor $4^{K}$ is attained only when $nq^{k}$ is close to $2K$ for some integer $k$. Let
 

@@ -516,3 +516,21 @@ Each chapter goes to an independent AI referee. Not reviewed by a person.
 - **Check script.** `scripts/check.py` now reads the labels defined through `\statementfigure`.
 
 Not reviewed by a person.
+
+206. Chapter 5 of the monograph, the first-moment criterion (12 December 2026). It covers the 16 statements 87–92, 106, 108–111, 144–146, 148 and 151, with figures for 88, 90 and 91, and a closing section on what the criterion cannot see.
+- **Drafting.** Five AI sessions drafted it in parallel under a common brief, which now carries the lessons of the chapter 4 referees. The parts were then assembled and their notation unified: $\varphi(r)=r-1-\ln r$ and $u_K=nq^K$ throughout, instead of $\chi$ and $\Lambda$, which clash with $\chi_F$ and the logic $\Lambda$.
+- **Referees.** Two independent AI sessions refereed the chapter, one per half. They found no error in any statement. They did find:
+  - a gap in a proof step of Theorem 151 (Region II for unbounded $a$), closed with an argument they supplied; an earlier AI note had claimed $n'\ge n/2$ suffices, which is wrong;
+  - a wrong constant in Lemma 89: $\varphi(t)/t$ is $0.0342$ at $\frac43$, not $0.0456$;
+  - a reference to Theorem 105, which is not in Part 1;
+  - an inaccurate claim in the closing section about the frames of Theorem 71;
+  - about twenty findings on wording and consistency.
+  All were fixed.
+- **Statement files corrected.**
+  - 88: its 101 CRITERION classes are not "settled by no other theorem"; LEAVES applies too (101/0).
+  - 89: the constant above.
+  - 148: $\Phi_1(2.4)-2\ln2=-0.0354$ and $g(0.6)=-0.1108$.
+  - 151: the justification of Region II is added as a dated note.
+- **Check script.** `scripts/check.py` now reports references to statements that are not in Part 1.
+
+Not reviewed by a person.
