@@ -622,3 +622,34 @@ Not reviewed by a person.
 - **A wrong date.** The steps from 207 on, and the notes added to statement files in those rounds, were dated 13 December 2026. They were written on 12 December and are corrected.
 
 Not reviewed by a person.
+
+214. Chapter 13 of the monograph, Conjecture 4.5 fails (12 December 2026). It covers statements 215–217, 220, 221 (historical), 236 and 237, with figures for 217, 220, 236 and 237.
+- **Drafting.** Three AI sessions drafted it. A usage limit stopped them midway; they were resumed and finished their own drafts.
+- **Referees.** Two independent AI sessions refereed it, one of them re-checking the two refutations without being anchored on earlier verdicts. Theorems 217 and 237 were found correct. The checks included:
+  - a brute force over all $2^{25}$ frames with five points for the structure lemma of 217;
+  - the first-moment sum, recomputed up to $n=2^{1000}$;
+  - all congruences of the frames $R_k$ for $k\le5$ and of the witness frame $S$ of 237, including two extensions to nine points;
+  - a hand derivation of the 8,192 types of 236/237.
+
+  The other referee checked about 65 claims and found no mathematical error in any statement. Corrections, all made:
+  - The opening said that sec:never-realised shows 11,076 types never realised; it shows 11,072, and the four others are $\tau^*$, $\upsilon_1$ and the two kernel types.
+  - The $p$-dependent logics are written $L_p$, $ML^{as}_p$ throughout, as in chapter 1.
+  - A heuristic remark is marked "not proved".
+  - The thresholds in a remark after 237 came from the check script's sharper bound. Both sets of thresholds are now given.
+  - Point 1 of $S$ also has the type $\tau^\ddagger$; the chapter says so.
+  - Smaller wording points.
+
+Not reviewed by a person.
+
+215. Chapter 14 of the monograph, the finite frame property at depth three (12 December 2026). It covers statements 222 (historical), 223, 224, 226–235 and 238, with figures for 223, 226, 229, 230, 232, 234 and 238. A section with the table of the 65,761 normal forms and a section on the types with $g_1$ were written from logic.md section 7 and depth-three-types.md.
+- **Drafting.** Six AI sessions drafted it. A usage limit stopped them midway, and they were resumed.
+- **Referees.** Two independent AI sessions refereed it, checking about 195 claims and running the check scripts of 229–232 and 235. They found no error that changes a result. Their findings:
+  - **A wrong constant.** The constant of Theorem 231 for $\tau_2''$ was given as $0.0214$, but the minimum is $0.021354\ldots$, so the proved bound is $0.0213$. This is corrected in the chapter, statement 231, its image and CLAUDE.md.
+  - **Two slips in statement 232.** The bound $k^{\log\theta}e^{2kg}\le C$ should have $k^{\log\theta-1}$, and the count of unclassified types was 25,016, not 25,013. Both are corrected in the chapter and the file.
+  - **A wrong divisor** in the proof of the core first moment (the factor $(1+2^{-m})^{m-1}$).
+  - **A step** that cited Hoeffding's inequality where a multiplicative Chernoff bound is needed (234, (S2)).
+  - **Statement 227** said "successors" where "predecessors" is meant.
+  - **Notation.** The notation of the two realisation sections is unified, and references to lemma and equation numbers of the statement files are replaced by labels.
+  - **The opening** overcounted what the three general criteria cover.
+
+Not reviewed by a person.

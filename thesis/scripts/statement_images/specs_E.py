@@ -572,7 +572,7 @@ SPECS = {
             ('math', 25, 85, 'lim inf p(n*_k) ≥ 0.0725 for τ₂′ and τ₂″', 13),
             ('text', 15, 125, '(b) |K_(c,α)| ≈ u/4 ≈ k/2 < log n: every other bulk point is', 12),
             ('text', 25, 145, 'sorted by which K-classes it misses (a second level)', 12),
-            ('math', 25, 200, 'H_σ: 82 to 290 points;  c = 0.0402, 0.0214', 13),
+            ('math', 25, 200, 'H_σ: 82 to 290 points;  c = 0.0402, 0.0213', 13),
         ],
         right_caption='Theorem 229’s second moment, with one of r, y in D; the frames H_σ add the K-classes, and '
                       'borderline keys get a sign pattern as in Theorem 230.',

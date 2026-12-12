@@ -1,20 +1,607 @@
 % Chapter 13 of Part 1. Plan: thesis/outline.md, chapter 13.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** The refutation, with the shortest proof first, and then for every $p$.
-% - **Contents.**
-%   1. The elementary witness: $\tau^\dagger$ is never realised and fails on the simple frames $R_k$ (**217**; the basis of `note/conjecture-4-5-fails.tex`).
-%   2. The first refutation, cited in passing: $\tau^*$ (215, 216). Theorem 215 is still the only proof for $\tau^*$ itself.
-%   3. Upper-bound criteria:
-%      - 220: the $\log n$ scale; 3,840 normal forms never realised; the never/critical/open split;
-%      - 221 (h), superseded by 236;
-%      - **236**: 5,248 more never realised.
-%   4. For every $p$ (**237**): blocks of about $\log_{1/q} n$ points, rate $\exp(-(7/16)(\ln n)^2/\ln(1/q))$, and a witness on a simple frame with seven points. With 225, $L \ne ML^{as}$ for every $p \in (0,1)$.
-%   5. What this means: formulae that forbid a 3-type are a second kind of axiom, not derivable from the $\chi_F$.
-% - **Homes:** 215, 216, 217, 220, 221 (h), 236, 237.
-% - **Figures.** 217, 220, 236, 237.
-% - **Evidence.** The chapter repeats that the refutation is checked by AI sessions only.
+% STATUS: refereed by two AI sessions (12 December 2026; no mathematical errors; the count in the opening corrected; notation unified), not reviewed by a person.
+% Sources: statements 215-217, 220, 221, 236, 237; thesis/note/conjecture-4-5-fails.tex. Parts drafted by AI sessions
+% from the statement files, assembled and edited.
 
 \chapter{Conjecture 4.5 fails}\label{ch:conjecture-4-5-fails}
 
-% To be written.
+Goranko's Conjecture~4.5 says that $\MLas=L$: the characteristic formulae of the absent frames axiomatise $\MLas$ over $\MLr$. By \Sref{225}, at modal depth $3$ with one variable $L$ is only $\MLr\oplus\kappa$, and every 3-type that frames with a central point realise, other than the two kernel types, occurs on simple frames of every large size. So the conjecture fails as soon as one such type is almost surely not realised by random frames: the formula that forbids it is then in $\MLas$ but not in $L$.
+
+This chapter gives such types. \Cref{sec:elementary-witness} gives the simplest one, $\tau^\dagger$, with a first moment that is a single sum and frames $\mathcal R_k$ whose only images are themselves and the one-point frame; this is the proof a reader should check first. \Cref{sec:first-witness} gives the first one found, $\tau^*$, with the original argument. \Cref{sec:never-realised} gives general first-moment criteria that show $11{,}072$ normal forms never realised at $p=\frac12$; with $\tau^*$, $\upsilon_1$ (\Sref{232}) and the two kernel types, $11{,}076$ of the $65{,}761$ are known never realised (\cref{thm:L-depth-three}(e)). \Cref{sec:every-p} carries $8{,}192$ of them to every $p\in(0,1)$, with a witness on a simple frame with six non-central points: for every $p$, $L_p\subsetneq\MLas_p$.
+
+So the characteristic formulae do not suffice. Formulae that forbid a 3-type are a second kind of axiom of $\MLas$, already with one variable at depth $3$.
+
+\emph{Evidence.} Every result of this chapter has been checked by AI sessions only, not by a person. The refutation can rest on \Sref{217} alone at $p=\frac12$, and on \Sref{237} for every $p$; each is a first moment with an elementary combinatorial part. The counts of types in \cref{sec:never-realised} are computations over all normal forms.
+
+% Chapter 13, part A: An elementary witness; the first witness. Drafted from statements 217, 215, 216 (and the note thesis/note/conjecture-4-5-fails.tex); not reviewed by a person.
+% Local renamings against the statement files (q = 1-p and p are fixed in the book):
+%   the point q of R_k (217) is called b here; the point p of F^* (215, 216) is called b here;
+%   in 215(b) the count k of successors of r is called j (k_0 -> j_0), b_w -> a'_w, q(u) -> Q(u), the threshold x -> \xi;
+%   in 215(a4) the point q of type g_1 is called u'.
+%   The formulae \varphi^\dagger, \varphi^* are written as in the statement files; they are formulae, not the function \varphi(r).
+
+\section{An elementary witness}\label{sec:elementary-witness}
+
+This section gives the shortest refutation of Conjecture~4.5 of \cite{Gor20} at $p=\frac12$, and the result a reader should check first. It needs one $3$-type with one variable, a union bound with elementary terms, and a family of frames with a central point that have no p-morphic images except themselves and the frame with one point and a loop. By \cref{thm:L-depth-three} the second half is no accident: at depth $3$ with one variable, $L=\MLr\oplus\kappa$, and almost every $3$-type occurs on simple frames of every size. What is needed is a type that random frames almost surely do not realise. The refutation rests on checks by AI sessions only; no person has refereed it.
+
+Throughout, types are for a valuation of one variable, which we call $p$ as in \cref{ch:types-of-depth-three}; colour $1$ means that $p$ is true. We use the $1$-types $g_0,g_1,d_1,e_0$ of \cref{def:one-types} and write $2$-types and $3$-types as in \cref{def:types-one-variable}. Put
+\[
+A^e=(0,\{g_0,g_1,d_1,e_0\}),\qquad B=(1,\{g_0,g_1\}),\qquad C'=(0,\{g_0\}),\qquad\tau^\dagger=(1,\{A^e,B,C'\}),
+\]
+and let $\varphi^\dagger=\neg\hat\tau^\dagger$ (\cref{sec:types}): a formula of modal depth $3$ in one variable that holds at a point iff the point does not have the type $\tau^\dagger$. So a point has the type $\tau^\dagger$ if it has colour $1$, and its successors are of three kinds, each occurring: points of colour $0$ that see points of all four $1$-types $g_0,g_1,d_1,e_0$ and of no other; points of colour $1$ that see points of the types $g_0$ and $g_1$ and of no other; and points of colour $0$ with at least one successor, all of type $g_0$. Written out in the variable $p$,
+\begin{gather*}
+\gamma_{g_0}=\neg p\wedge\Diamond p\wedge\Diamond\neg p,\quad\gamma_{g_1}=p\wedge\Diamond p\wedge\Diamond\neg p,\quad\gamma_{d_1}=p\wedge\Diamond\neg p\wedge\Box\neg p,\quad\gamma_{e_0}=\neg p\wedge\Diamond\neg p\wedge\Box\neg p,\\
+\alpha=\neg p\wedge\Diamond\gamma_{g_0}\wedge\Diamond\gamma_{g_1}\wedge\Diamond\gamma_{d_1}\wedge\Diamond\gamma_{e_0}\wedge\Box(\gamma_{g_0}\vee\gamma_{g_1}\vee\gamma_{d_1}\vee\gamma_{e_0}),\\
+\beta=p\wedge\Diamond\gamma_{g_0}\wedge\Diamond\gamma_{g_1}\wedge\Box(\gamma_{g_0}\vee\gamma_{g_1}),\qquad\zeta=\neg p\wedge\Diamond\gamma_{g_0}\wedge\Box\gamma_{g_0},\\
+\hat\tau^\dagger=p\wedge\Diamond\alpha\wedge\Diamond\beta\wedge\Diamond\zeta\wedge\Box(\alpha\vee\beta\vee\zeta).
+\end{gather*}
+(The note \texttt{conjecture-4-5-fails.tex} uses for $\alpha$ the formula without the last conjunct $\Box(\dots)$; the structure lemma below does not need it, and the frames $\mathcal R_k$ satisfy both.)
+
+\begin{definition}\label{def:R-k}
+For $k\ge0$ let $\mathcal R_k$ be the frame with the central point $x$ and the non-central points $b,z,d,r,w_1,\dots,w_k$, whose only arrows among the non-central points are
+\[
+b\to b,\qquad d\to z,\qquad r\to b,\qquad r\to z,\qquad w_1\to r,\qquad w_i\to w_{i-1}\ (2\le i\le k).
+\]
+All other arrows among the non-central points are absent. $\mathcal R_k$ has $k+4$ non-central points. We write $w_0=r$.
+\end{definition}
+
+\begin{theorem}\stno{217}\label{thm:tau-dagger}
+Parts (a), (c) and (d) hold for every $p\in(0,1)$ (they do not involve probability); parts (b) and (e) are for $p=\frac12$, except where (e) says otherwise.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Structure.)} Let a point $r$ have the type $\tau^\dagger$ in a model on a frame, and let $D$ be the set of the points of type $d_1$. Then $D\ne\emptyset$, $r\notin D$, and
+\begin{enumerate}[label=(a\arabic*)]
+\item there is no arrow inside $D$, none between $r$ and $D$ in either direction, and $r\not\to r$;
+\item $r$ has a successor of $2$-type $B$, and every such successor $b$ has $b\ne r$, $b\notin D$, and no arrow between $b$ and $D$ in either direction;
+\item for every such $b$, every successor $v\notin D$ of $r$ satisfies one of: $v$ has an arrow into $D$; or there is no arrow between $v$ and $D$ in either direction; or $v$ has no arrow to $r$, none to $b$ and none into $D$.
+\end{enumerate}
+\item \emph{(Random frames.)} Let $p=\frac12$. The probability that $\G_n$ has a valuation and a point of type $\tau^\dagger$ is at most
+\begin{equation}\label{eq:217-sum}
+\sum_{s\ge1}E_s,\qquad E_s=\binom ns(n-s)(n-s-1)\,2^{-s^2-4s-2}\Bigl(1-\tfrac38\,2^{-s}(1-2^{-s})\Bigr)^{n-s-2},
+\end{equation}
+and this sum is at most $n^{-\log(3/2)+o(1)}=n^{-0.58\ldots+o(1)}$; in particular it tends to $0$.
+\item \emph{(The frames.)} In $\mathcal R_k$ the point $r$ has the type $\tau^\dagger$ under the valuation true at all non-central points except $z$. $\mathcal R_k$ has no kernel.
+\item \emph{(Images.)} The only congruences of $\mathcal R_k$ are the one with a single block and the one whose blocks are the single points. So the p-morphic images of $\mathcal R_k$ are, up to isomorphism, $\mathcal R_k$ and the frame with one point and a loop.
+\item \emph{(Consequences.)} For every $p$ and every finite set $\mathfrak F$ of finite frames none of which is the frame with one point and a loop, $\varphi^\dagger\notin\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$; hence $\varphi^\dagger\notin L$, and $\varphi^\dagger\notin\MLr\oplus\kappa$. At $p=\frac12$, $\varphi^\dagger\in\MLas$. So at $p=\frac12$
+\[
+\varphi^\dagger\in\MLas\setminus L,
+\]
+Conjecture~4.5 of \cite{Gor20} fails, and every finite frame with a central point that realises $\tau^\dagger$ is absent.
+\end{enumerate}
+\end{theorem}
+
+\statementfigure{217}{Left: the frame $\mathcal R_0$, with the type $\tau^\dagger$ at $r$ (the point called $b$ in the text is labelled $q$ in the picture). Right: a point of type $\tau^\dagger$ forces two different points $r$ and $b$ with no arrows to or from the independent set $D$ of the points of type $d_1$, and the union bound over $D$, $r$, $b$ tends to $0$.}{fig:217}
+
+\Cref{fig:217} shows $\mathcal R_0$ and the configuration behind (b). For every $p$ the type $\tau^\dagger$ is never realised as well (\Sref{237}(a)); the proof there is harder, and the union bound \eqref{eq:217-sum} itself extends only to $p>0.4450$.
+
+\begin{proof}
+(a) A point of type $d_1$ has colour $1$ and only successors of colour $0$. So there is no arrow inside $D$, and none from $D$ to a point of colour $1$. The point $r$ has colour $1$. It has a successor $b$ of $2$-type $B$, which has colour $1$; so $r$ has a successor of colour $1$, $r$ is not of type $d_1$, $r\notin D$, and $D$ has no arrow to $r$ or to $b$. All successors of $b$ have the types $g_0$ or $g_1$, so $b$ has no arrow into $D$; and $b$ sees a point of colour $1$, so $b\notin D$. A successor of $r$ in $D$ would have colour $1$ and only successors of colour $0$; its $2$-type would have colour $1$ and not contain $g_1$, so it would be none of $A^e,B,C'$. Hence $r$ has no arrow into $D$. The point $r$ has a successor $y$ of $2$-type $C'$: $y$ has colour $0$, at least one successor, and all its successors have the type $g_0$, hence colour $0$; so $y$ has the $1$-type $e_0$. If $r\to r$, the $2$-type of $r$ would be one of $A^e,B,C'$ and have colour $1$, so it would be $B$; but $r$ sees $y$, of type $e_0$, which is neither $g_0$ nor $g_1$. So $r\not\to r$, and $b\ne r$. Finally $r$ has a successor of $2$-type $A^e$, which sees a point of type $d_1$; so $D\ne\emptyset$. This proves (a1) and (a2).
+
+(a3): let $v\notin D$ be a successor of $r$. If its $2$-type is $A^e$, it has an arrow into $D$. If it is $B$: $v$ has colour $1$, so $D$ has no arrow to $v$, and $v$ sees only points of the types $g_0,g_1$, so it has no arrow into $D$. If it is $C'$: all successors of $v$ have colour $0$, while $r$, $b$ and the points of $D$ have colour $1$.
+
+(b) \emph{The first moment.} For a set $D$ of $s\ge1$ points and two different points $r,b\notin D$ let $F(D,r,b)$ be the event that there is no arrow inside $D$ ($s^2$ arrows); none between $r$ and $D$ and none between $b$ and $D$, in either direction ($4s$ arrows); $r\to b$; $r\not\to r$; and no point $v\notin D\cup\{r,b\}$ is \emph{bad}, where $v$ is bad if
+\[
+r\to v,\qquad v\text{ has no arrow into }D,\qquad v\text{ receives an arrow from }D,\qquad v\to r\text{ or }v\to b.
+\]
+A bad successor of $r$ violates all three alternatives of (a3). So by (a), if $\tau^\dagger$ is realised, $F(D,r,b)$ holds for $D$ the set of the points of type $d_1$ and $b$ any successor of $r$ of $2$-type $B$. The first conditions prescribe $s^2+4s+2$ distinct arrows. Whether $v$ is bad depends on the arrow $r\to v$, the $s$ arrows from $v$ into $D$, the $s$ arrows from $D$ to $v$, and the arrows $v\to r$, $v\to b$; it has probability $\frac12\cdot2^{-s}(1-2^{-s})\cdot\frac34$. These arrows are different for different $v$ and are not among the prescribed ones. So
+\[
+\Pr(F(D,r,b))=2^{-s^2-4s-2}\Bigl(1-\tfrac38\,2^{-s}(1-2^{-s})\Bigr)^{n-s-2},
+\]
+and the union bound over the $\binom ns(n-s)(n-s-1)$ triples gives \eqref{eq:217-sum}.
+
+\emph{The estimate.} Logarithms are to base $2$. Put $u=n2^{-s}$ and $\theta=u/s$, so that $n=\theta s2^s$, and let $n$ be large.
+
+\emph{$s<\frac12\log n$.} Then $2^{-s}(1-2^{-s})\ge\frac12n^{-1/2}$, so $E_s\le n^{s+2}\exp\bigl(-\frac3{16}(n-s-2)n^{-1/2}\bigr)\le n^{\log n}e^{-\sqrt n/6}$. There are fewer than $\log n$ such terms.
+
+\emph{$s\ge\frac12\log n$.} We have $\binom ns2^{-s^2}\le u^s/s!\le(e\theta)^s/\sqrt{2\pi s}$ and $(n-s)(n-s-1)2^{-4s-2}\le\frac14u^22^{-2s}=\frac14\theta^2s^22^{-2s}$. The last factor of $E_s$ is at most $\exp\bigl(-\frac38(n-s-2)2^{-s}(1-2^{-s})\bigr)\le e\cdot e^{-3u/8}$, because $u2^{-s}=n4^{-s}\le1$ and $(s+2)2^{-s}\le\frac32$. So
+\[
+E_s\le\frac e{4\sqrt{2\pi}}\,\theta^2s^{3/2}\,e^{s\,h(\theta)},\qquad h(\theta)=1+\ln\theta-2\ln2-\tfrac38\theta .
+\]
+The function $h$ is concave, with its maximum $h(\frac83)=\ln\frac23<-0.405$.
+
+For $\theta\le16$ this gives $E_s\le70\,s^{3/2}(2/3)^s$. Here $2^s\ge n/(16s)$, so $s\ge s_0:=\log n-\log\log n-4$ (clearly if $s>\log n$, and otherwise because $\log s\le\log\log n$). These terms sum to $O(s_0^{3/2}(2/3)^{s_0})=n^{-\log(3/2)+o(1)}$.
+
+For $\theta>16$: $h'(\theta)=\frac1\theta-\frac38\le-\frac5{16}$ on $[16,\infty)$ and $h(16)<-3.6$, so $h(\theta)\le h(16)-\frac5{16}(\theta-16)\le-\theta/5$. Then $E_s\le\theta^2s^{3/2}e^{-u/5}\le e^{-u/10}$, since $u\ge16s\ge8\log n$ is large. When $s$ decreases by one, $u$ at least doubles; so these terms sum to at most $2e^{-0.8\log n}\le2n^{-1.15}$.
+
+Hence the sum \eqref{eq:217-sum} is at most $n^{-\log(3/2)+o(1)}$.
+
+(c) Under the valuation, $x$ and $z$ have colour $0$ and all other points colour $1$. The point $z$ sees only $x$: type $e_0$. The point $x$ sees both colours: type $g_0$. The point $d$ sees $x$ and $z$: type $d_1$. The point $b$ sees $x$ and $b$; $r$ sees $x$, $b$ and $z$; $w_1$ sees $x$ and $r$; $w_i$ sees $x$ and $w_{i-1}$: all have the type $g_1$. So $x$, which sees every point, has the $2$-type $(0,\{g_0,g_1,d_1,e_0\})=A^e$; $b$, which sees $x$ and $b$, has the $2$-type $(1,\{g_0,g_1\})=B$; and $z$, which sees only $x$, has the $2$-type $(0,\{g_0\})=C'$. The successors of $r$ are $x$, $b$ and $z$, so $r$ has the type $(1,\{A^e,B,C'\})=\tau^\dagger$.
+
+\emph{No kernel.} A kernel is a non-empty set without arrows inside it, loops included, into which every point outside it has an arrow. A kernel of $\mathcal R_k$ cannot contain $x$ or $b$, which have loops; but the successors of $b$ are $x$ and $b$, so $b$ has no arrow into it.
+
+(d) Let a congruence with at least two blocks be given, let $[v]$ be the block of $v$, and $A_0=[x]$. Since $x$ sees every block, every point of $A_0$ sees every block (\cref{prop:congruences}).
+
+\emph{$A_0=\{x\}$.} The successors of $z$ are in $A_0$, so $z\notin A_0$, or else there would be only one block. If $b\in A_0$, its successors $x,b$ are in $A_0$ and $b$ does not see $[z]\ne A_0$. If $d\in A_0$: $d$ sees only $A_0$ and $[z]$, so $[z]$ is the only other block and contains $b$; but $b$ sees its own block and $z$ does not. If $r\in A_0$: the other blocks are among $[b]$ and $[z]$; $z$ sees no block but $A_0$, and $b$ sees $[b]\ne A_0$, so $[b]\ne[z]$; $d\notin A_0$ lies in one of them; but $d$ sees $[z]$, which neither $z$ nor $b$ does. If $w_i\in A_0$ with $i\ge1$: $w_i$ sees only $A_0$ and $[w_{i-1}]$, so there is exactly one other block, containing $b$ and $z$, which is impossible as before.
+
+\emph{$[z]=\{z\}$.} A point of $[z]$ sees no block other than $A_0$. But $b$ sees $[b]$, $d$ sees $[z]$, $r$ sees $[b]$ and $w_i$ sees $[w_{i-1}]$, none of which is $A_0$.
+
+\emph{$[b]=\{b\}$.} A point of $[b]$ sees $[b]$ and no other block except $A_0$. But $d$ and $r$ see $\{z\}$; and if $w_i\in[b]$, then $[w_{i-1}]=[b]$, and descending, $r\in[b]$.
+
+\emph{$[d]=\{d\}$.} A point of $[d]$ sees exactly $\{z\}$ besides $A_0$. But $r$ sees $\{b\}$ as well, and $w_i$ sees only $[w_{i-1}]\ne\{z\}$.
+
+\emph{$[r]=\{r\}$.} A point of $[r]$ sees exactly the two blocks $\{b\}$ and $\{z\}$ besides $A_0$; $w_i$ sees one.
+
+\emph{$[w_i]=\{w_i\}$ for $i\ge1$}, by induction on $i$. If $w_j\in[w_i]$ with $j>i$, both see exactly one block besides $A_0$: $w_i$ sees $\{w_{i-1}\}$ and $w_j$ sees $[w_{j-1}]$. So $w_{j-1}=w_{i-1}$, a contradiction.
+
+So every block is a single point. The images are the quotients by the congruences (\cref{prop:congruences}).
+
+(e) Let $\mathfrak F$ be as stated and suppose $\varphi^\dagger\in M:=\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$. Choose $k$ such that $\mathcal R_k$ has more points than every frame of $\mathfrak F$. $\mathcal R_k$ has a central point, so it is $2$-step complete and validates $\MLr$ (\cref{cor:chi-not-in-MLr}). By (d) no frame of $\mathfrak F$ is a p-morphic image of $\mathcal R_k$, so $\mathcal R_k\models\chi_\F$ for every $\F\in\mathfrak F$ (\cref{lem:chi}). The formulae valid on a frame form a normal logic, so $\mathcal R_k\models M$ and $\mathcal R_k\models\varphi^\dagger$. This contradicts (c).
+
+If $\varphi^\dagger\in L$, a derivation uses finitely many axioms, so $\varphi^\dagger\in\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$ for a finite set $\mathfrak F$ of absent frames. The frame with one point and a loop is present for every $p$ (the paragraph after \cref{cor:axiom-frames}), so it is not in $\mathfrak F$, and the first part applies. $\mathcal R_0$ validates $\MLr$, and it has no kernel by (c), so it validates $\kappa$ (\cref{prop:depth-two}(b)); it refutes $\varphi^\dagger$, so $\varphi^\dagger\notin\MLr\oplus\kappa$.
+
+At $p=\frac12$: a frame validates $\varphi^\dagger$ iff no point has the type $\tau^\dagger$ under any valuation, so $\varphi^\dagger\in\MLas$ by (b). If a frame $\F\in\C$ realises $\tau^\dagger$ and $\G_n\onto\F$, the valuation pulled back gives a point of type $\tau^\dagger$ in $\G_n$, since onto p-morphisms preserve types; so $\Pr(\G_n\onto\F)\to0$ by (b), and $\F$ is absent.
+\end{proof}
+\evidence{Two AI referee checks (S217). The referee of the statement checked every step by hand and with its own programs: (a) on all frames with four and five points ($3{,}240$ points $r$ on the frames with five points, none with four) and on $8.6$ million random frames with six to eight points; the count and independence of the arrows in (b), the estimate term by term, and the sum at many sizes, with exact rational arithmetic at three; $\tau^\dagger$ on $\mathcal R_k$ for $k\le8$; and all partitions of $\mathcal R_k$ for $k\le5$. The self-contained note on this theorem was refereed by further AI sessions, which repeated these checks with their own programs and found no error. A script (\texttt{thm217\_check.py}) checks (c) and (d) for $k\le4$, (a) on all frames with four points and on random frames with five to seven, and the bound of (b) for $n=2^4,\dots,2^{100}$.}
+
+So Conjecture~4.5 fails at $p=\frac12$, the distribution that \cite{Gor20} fixes; the proof has been checked by AI sessions only, not by a person. For every $p\in(0,1)$ it fails as well (\Sref{237}).
+
+\begin{remark}[the size of the bound]\label{rem:217-numerics}
+The bound \eqref{eq:217-sum} says nothing for small $n$: it is at least $1$ for $7\le n\le4037$ and below $1$ from $n=4038$ on (exact rational arithmetic). It is about $2^{-0.6}$ at $n=2^{14}$, $2^{-3.8}$ at $2^{20}$, $2^{-23.6}$ at $2^{60}$ and $2^{-100.9}$ at $2^{200}$. It is not monotone in $n$, since it oscillates with the integer $s$, and its exponent oscillates between $\log\frac32\approx0.585$ and about $0.67$ in the limit, approached slowly; so the sum is at most of the order $n^{-0.585}$, not of that order at every size. Simulation cannot show the decay: in an exhaustive search over all valuations, $\tau^\dagger$ was realised on about $0.7\%$, $1.5\%$, $2.1\%$, $2.1\%$, $2.3\%$, $1.6\%$ and $1.0\%$ of the random frames with $8,10,\dots,20$ points, almost always with $|D|=1$. ``Elementary'' refers to the terms of the bound, not to the speed of the decay.
+\end{remark}
+
+\begin{remark}[why two points are cut off from $D$]\label{rem:217-why}
+The type $T_2=(1,\{A,B\})$ of $K_5$, with $A=(0,\{g_0,g_1,d_1\})$, forces a set $D$ without arrows inside it and one point $r$ with no arrows to or from $D$ (\Sref{209}(a)); the expected number of such pairs is of order $\sqrt s\,e^{s\,g(\theta)}$ with $g(2)=0$, so $T_2$ is critical (\cref{sec:critical-type}). There the successor of $r$ of $2$-type $B$ can be $r$ itself, with a loop. In $\tau^\dagger$ the point $r$ sees a point of type $e_0$, which a point of $2$-type $B$ does not, so a second point $b$ is needed, also cut off from $D$. Each of $r$ and $b$ costs a factor of about $2^{-s}$ net, and that alone gives $(e\theta)^s\cdot2^{-2s}\cdot e^{-3\theta s/8}=e^{s\,h(\theta)}$ with $h\le\ln\frac23$. The successors of $r$ of $2$-type $C'$ weaken the requirement that every successor of $r$ sees $D$, which is why the constant is $\frac38$ and not $\frac12$; the estimate uses nothing else. This count, two net factors $2^{-s}$, is the idea that \Sref{220} turns into a criterion for many types.
+\end{remark}
+
+\begin{remark}[what the formula says about $L$]\label{rem:217-L}
+By (e), $\varphi^\dagger$ violates the bounded-image property of \cref{prop:between}(e): the frames $\mathcal R_k$ refute it, have unbounded size, and have no absent image other than themselves. By the Jankov lemma \cref{prop:between}(a), $\chi_{\mathcal R_k}\in\MLr\oplus\varphi^\dagger$ for every $k$; each $\mathcal R_k$ is absent at $p=\frac12$ by (e) and has no smaller absent image, so it is an axiom frame (\cref{cor:axiom-frames}). So the single formula $\varphi^\dagger$ yields infinitely many independent axioms $\chi_\F$ of $L$, and it is not derivable from all of them together. This does not contradict Goranko's Proposition~4.6 \cite{Gor20} (\cref{prop:frames-of-MLas}): over finite frames $\varphi^\dagger$ is a consequence of the $\chi_\F$ of the absent frames, since every frame of $\C$ that refutes it is absent; but no finite number of them derives it.
+\end{remark}
+
+\begin{remark}[the conjecture as stated]\label{rem:217-conjecture}
+\cite{Gor20} fixes the uniform distribution, $p=\frac12$, and states Conjecture~4.5 in two versions, which it calls equivalent: in the language with a universal modality $[U]$, ``$Ax(\MLr_U)\cup\Xi^{as}_U$ axiomatizes $\MLas_U$'', and in the basic language with $\Box\Box$ in place of $[U]$, ``$Ax(\MLr)\cup\Xi^{as}$ axiomatizes $\MLas$''. Here $\Xi^{as}$ is the set of the $\chi_\F$, $\F\in\C$, that lie in $\MLas$, that is, of the absent $\F$ (\cref{prop:frames-of-MLas}). So the second version is $L=\MLas$, which \cref{thm:tau-dagger}(e) refutes. The first version fails by the same proof: $\varphi^\dagger$ is a formula of the basic language in $\MLas\subseteq\MLas_U$; $\mathcal R_k$ validates the axioms of $\MLr_U$ (those for $[U]$ hold on every frame, the scheme MODEXT by the central point, and any axiom linking $[U]$ with $\Box\Box$ because $\mathcal R_k$ is $2$-step complete); and with $[U]$ a frame refutes $\chi_\F$ iff it maps onto $\F$. Goranko's Conjecture~4.8 is not affected; it is proved in \cref{ch:not-finitely-axiomatisable} without Conjecture~4.5.
+\end{remark}
+
+\section{The first witness}\label{sec:first-witness}
+
+Conjecture~4.5 was first refuted with another type, $\tau^*$, whose first moment is much more delicate. The refutation now rests on \cref{thm:tau-dagger} at $p=\frac12$ and on \Sref{237} for every $p$. \Sref{215} remains the only proof that $\tau^*$ itself is never realised, and so the only proof that the formula forbidding it is an axiom of $\MLas$; it is given in full. Unless stated otherwise, $p=\frac12$ in this section, and logarithms are to base $2$.
+
+Put
+\[
+A=(0,\{g_0,g_1,d_1\}),\qquad B'=(1,\{g_0,d_1\}),\qquad\tau^*=(1,\{A,B'\}),
+\]
+and $\varphi^*=\neg\hat\tau^*$. So a point has the type $\tau^*$ if it has colour $1$ and its successors are of two kinds, both occurring: points of colour $0$ that see points of the types $g_0,g_1,d_1$ and of no other type; and points of colour $1$ that see points of the types $g_0$ and $d_1$ and of no other type.
+
+Let $\F^*$ be the frame with the central point $x$ and the four non-central points $r,b,d,l$, whose only arrows among the non-central points are
+\[
+r\to b,\qquad b\to d,\qquad l\to l;
+\]
+all other arrows among the non-central points are absent. It is absent by the sparse-frame theorem (\cref{thm:sparse}): it has $13$ absent arrows among four non-central points, and no non-central point receives an arrow from all four, so none is a host.
+
+\begin{theorem}\stno{215}\label{thm:tau-star}
+Let $p=\frac12$ in (b); (a) and (c) hold for every $p$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Structure.)} Let a point $r$ have the type $\tau^*$ in a model on a frame, let $D$ be the set of the points of type $d_1$ and $P$ the set of the successors of $r$ of colour $1$. Then $D,P\ne\emptyset$, the sets $D$, $P$, $\{r\}$ are disjoint, and
+\begin{enumerate}[label=(a\arabic*)]
+\item there is no arrow inside $D$, none between $r$ and $D$ in either direction, and $r\not\to r$;
+\item there is no arrow from $D$ to $P$, none inside $P$, and none from $P$ to $r$;
+\item every successor of $r$ has an arrow into $D$;
+\item every successor of $r$ outside $P$ has an arrow into $\{r\}\cup P\cup W$, where $W$ is the set of the points outside $D\cup P\cup\{r\}$ that receive no arrow from $D$, from $P$ or from $r$.
+\end{enumerate}
+\item \emph{(Random frames.)} The probability that $\G_n$ has a valuation and a point of type $\tau^*$ tends to $0$.
+\item \emph{(The frame.)} $\F^*$ has no kernel, and its point $r$ has the type $\tau^*$ under the valuation true at $r,b,d,l$.
+\end{enumerate}
+\end{theorem}
+
+\begin{corollary}\label{cor:tau-star}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\arabic*)]
+\item $\varphi^*\in\MLas$; it is also in $\MLd$ and in every $\MLas_A$.
+\item $\varphi^*\notin\MLr\oplus\kappa$, since $\F^*$ validates $\MLr\oplus\kappa$ and refutes $\varphi^*$. So among the formulae of depth $3$ with one variable, $\MLas$ is strictly larger than $\MLr\oplus\kappa$.
+\item Every finite frame with a central point on which some point has the type $\tau^*$ under some valuation is absent. So $\varphi^*\in\Lam$.
+\end{enumerate}
+\end{corollary}
+
+\begin{remark}\label{rem:215-status}
+\Cref{thm:tau-star}(b) was the part on which the first refutation of Conjecture~4.5 (\cref{thm:tau-star-not-in-L}) rested. For that purpose it is superseded by \cref{thm:tau-dagger}, whose bound has elementary terms, and by \Sref{237}, which works for every $p$. It is still the only proof that $\tau^*$ is never realised. Its bound tends to $0$ only like $n^{-0.16}$, and only at very large $n$ (\cref{rem:215-numerics}).
+\end{remark}
+
+\begin{proof}[Proof of \cref{thm:tau-star}]
+(a) A point of type $d_1$ has colour $1$ and only successors of colour $0$: so there is no arrow inside $D$, and none from $D$ to a point of colour $1$. The point $r$ has a successor of $2$-type $B'$, of colour $1$, and one of $2$-type $A$, of colour $0$. So $P\ne\emptyset$, $r$ has the $1$-type $g_1$, $r\notin D$, and $D$ has no arrow to $r$ or into $P$. A point $b\in P$ has the $2$-type $B'$. It sees a point of type $d_1$, so $D\ne\emptyset$; it has colour $1$ and sees colour $0$ and colour $1$, so it has the type $g_1$ and $b\notin D$; and it sees no point of type $g_1$, so it has no arrow to $r$ and none into $P$. If $r\to r$, then $r\in P$ would have an arrow to $r$; so $r\not\to r$ and $r\notin P$. A successor of $r$ in $D$ would have colour $1$ and only successors of colour $0$, which is not the $2$-type $B'$; so $r$ has no arrow into $D$. This proves (a1) and (a2). (a3): both $A$ and $B'$ contain $d_1$.
+
+(a4): a successor $v\notin P$ of $r$ has colour $0$ and the $2$-type $A$, so it has an arrow to a point $u'$ of type $g_1$. The point $u'$ has colour $1$, so it receives no arrow from $D$, and $u'\notin D$. If $u'\ne r$ and $u'\notin P$, then $r\not\to u'$ (the successors of $r$ of colour $1$ are the points of $P$), and no point of $P$ has an arrow to $u'$; so $u'\in W$.
+
+(b) \emph{The first moment.} If some point has the type $\tau^*$ under some valuation, then by (a) the event $F(D,r,P)$ that (a1) to (a4) hold occurs for some disjoint $D$, $\{r\}$, $P$ with $|D|=s\ge1$ and $|P|=m\ge1$. Fix such a triple. Let $V$ be the set of the $n'=n-s-m-1$ other points, and put
+\[
+a=1-2^{-s},\qquad a'_w=1-2^{-1-m-w},\qquad\rho=2^{-s-m},\qquad\beta=1-2^{-s-1}.
+\]
+The conditions (a1), (a2) and ``every point of $P$ is a successor of $r$'' prescribe
+\[
+I=s^2+2s+1+sm+2m+m^2
+\]
+arrows inside $D\cup P\cup\{r\}$. The arrows from $D\cup P\cup\{r\}$ to $V$ determine, for each $v\in V$, whether $r\to v$ and whether $v$ receives no arrow from $D\cup P$ (probability $\rho$), independently. Let $j$ be the number of the successors of $r$ in $V$ and $w=|W|$. So $j$ is binomial with $n'$ trials and probability $\frac12$, and given $j$, $w$ is binomial with $n'-j$ trials and probability $\rho$. Given all these arrows, (a3) and (a4) say that each of the $j$ successors $v\in V$ of $r$ has an arrow into $D$ and one into $\{r\}\cup P\cup W$ (note $v\notin W$). These conditions concern the arrows from $v$, which are fair coins; the condition (a3) for the points of $P$ is dropped. Hence
+\begin{equation}\label{eq:215-moment}
+\Pr(F(D,r,P))\le2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr],\qquad\Pr(\tau^*\text{ realised})\le\sum_{s,m\ge1}\binom ns(n-s)\binom{n-s-1}m\,2^{-I}\,\E\bigl[(a\,a'_w)^j\bigr].
+\end{equation}
+
+\emph{Two bounds for $\E[(aa'_w)^j]$.} First, $(aa'_w)^j\le a^j$ and $\E[a^j]=\beta^{n'}$. Second, let $\varepsilon=0.01$ and $j_0=(\frac12-\varepsilon)n'$. Then $\Pr(j<j_0)\le e^{-2\varepsilon^2n'}$. For $j\ge j_0$, $(a'_w)^j\le\exp(-j_02^{-1-m-w})$, which increases with $w$; and, given $j\ge j_0$, $w$ is dominated by a binomial variable $w^*$ with $\lceil(\frac12+\varepsilon)n'\rceil$ trials and probability $\rho$, independent of $j$. So
+\begin{equation}\label{eq:215-two-bounds}
+\E\bigl[(aa'_w)^j\bigr]\le e^{-2\varepsilon^2n'}+\beta^{n'}\Phi,\qquad\Phi=\E\bigl[\exp(-j_02^{-1-m-w^*})\bigr]\le\Pr(w^*\ge\xi)+\exp(-j_02^{-1-m-\xi})
+\end{equation}
+for every $\xi$.
+
+\emph{The sum.} The estimates that follow are for large $n$; some of them only for $s$ in the thousands (the Chernoff step needs $s$ of about $15{,}000$ or more). Put $u=n2^{-s}$, $\theta=u/s$, and
+\[
+e^*_s=\binom ns(n-s)\,2^{-s^2-2s-1}\beta^{n-s-1}.
+\]
+Then $\binom ns(n-s)\binom{n-s-1}m2^{-I}\beta^{n'}\le e^*_s\cdot u^m2^{-m^2-m}/m!$, since $n^m2^{-sm}=u^m$ and $\beta^{-m}\le2^m$. Also $e^*_s\le\frac12e_s(n)$ with the $e_s(n)$ of \eqref{eq:209-es}, as $\beta\le1-2^{-s-1}(1-2^{-s})$. So by \Sref{209}(c), \eqref{eq:209-estimate}, for $s\ge\frac12\log n$,
+\[
+e^*_s\le c_0\,\theta\sqrt s\,e^{s\,g(\theta)},\qquad g(\theta)=1+\ln\frac\theta2-\frac\theta2\le0,\qquad c_0=\frac e{2\sqrt{2\pi}} .
+\]
+Further, $\sum_{m\ge1}u^m2^{-m^2}\le Q(u):=(\log u+3)2^{(\log u)^2/4}$ for $u\ge2$ (the terms are $2^{m\log u-m^2}$), and the sum is at most $2$ for $u<2$. The right side of \eqref{eq:215-moment} is at most $\Sigma_0+\sum_s\Sigma_s$, where $\Sigma_0$ collects the terms with $e^{-2\varepsilon^2n'}$ and
+\[
+\Sigma_s=e^*_s\sum_{m\ge1}\frac{u^m2^{-m^2-m}}{m!}\min(1,\Phi).
+\]
+\begin{itemize}
+\item \emph{$\Sigma_0$.} For each $(s,m)$ the number of triples times $2^{-I}$ is at most $n^{s+m+1}2^{-s^2-m^2}\le2^{(\log n)^2}$; and for $s+m\le n/2$, $n'\ge n/2-1$. If $s+m>n/2$, then $I\ge s^2+sm+m^2\ge3n^2/16$, and there are at most $n3^n$ triples in all, so these terms sum to at most $2^{-n^2/8}$ for large $n$. So $\Sigma_0\le n^22^{(\log n)^2}e^{-\varepsilon^2n/2}+2^{-n^2/8}\to0$.
+\item \emph{$s<\frac12\log n$.} $e^*_s\le n^{s+1}\exp(-(n-s-1)2^{-s-1})\le n^{\log n}e^{-\sqrt n/3}$, and $Q(u)\le Q(n)$; these $\Sigma_s$ sum to $o(1)$.
+\item \emph{$s\ge\frac12\log n$ and $\theta\ge8$.} Here $g(\theta)\le-\theta/5$, so $e^*_s\le c_0\theta\sqrt se^{-u/5}$, and $Q(u)\le e^{u/10}$ for large $u$ (as $u\ge8s\ge4\log n$). So $\Sigma_s\le e^{-u/20}$ for large $n$. As $s$ decreases by $1$, $u$ at least doubles; so these $\Sigma_s$ sum to $o(1)$.
+\item \emph{$\theta\le\frac12$.} Here $g(\theta)\le g(\frac12)<-0.63$ and $u\le s$, so $\Sigma_s\le c_0\sqrt s\,e^{-0.63s}Q(s)$; these $s$ are at least $\log n-\log\log n-1$, and the sum is $o(1)$.
+\item \emph{$\frac12<\theta<8$.} There are at most four such values of $s$, since $\theta$ changes by a factor of more than $2$ from one $s$ to the next, and all are at least $\log n-\log\log n-4$. Put $M_0=\lceil2\log(8s)\rceil$.
+\begin{itemize}
+\item \emph{$m>M_0$.} Then $u<8s<2^{m/2}$, so $\sum_{m>M_0}u^m2^{-m^2}\le\sum_{m>M_0}2^{-m^2/2}\le2(8s)^{-2\log(8s)}$, and $e^*_s\le8c_0\sqrt s$: the contribution is $o(1)$.
+\item \emph{$m\le M_0$ and $\theta\ge3.9$.} Here $g(\theta)\le g(3.9)<-0.28$, and $\sum_{m\le M_0}u^m\le(8s)^{M_0+1}=2^{O(\log^2s)}$: the contribution is $o(1)$.
+\item \emph{$m\le M_0$ and $\theta<3.9$.} Use \eqref{eq:215-two-bounds} with $\xi=s-m-3\log s$. Then $j_02^{-1-m-\xi}\ge\frac n5s^32^{-s}=\frac u5s^3\ge s^3/10$. The mean of $w^*$ is at most $\mu_0:=0.51\,u2^{-m}\le0.255\,\theta s<0.995s$, while $\xi=s(1-O(\log s/s))>\mu_0$. By Chernoff's bound,
+\[
+\Pr(w^*\ge\xi)\le\exp\bigl(-\xi\ln(\xi/\mu_0)+\xi-\mu_0\bigr)=\exp\bigl(-s\,\psi(\theta)+o(s)\bigr),\qquad\psi(\theta)=-\ln(0.255\,\theta)-1+0.255\,\theta\ge0 .
+\]
+So the term for $(s,m)$ is at most
+\[
+c_0\theta\sqrt s\,(8s)^m\Bigl(e^{s(g(\theta)-\psi(\theta))+o(s)}+e^{s\,g(\theta)-s^3/10}\Bigr),
+\]
+where
+\[
+g(\theta)-\psi(\theta)=2+2\ln\theta+\ln0.1275-0.755\,\theta\le-0.11,
+\]
+with the maximum at $\theta=2/0.755$. With $(8s)^{M_0}=2^{O(\log^2s)}$, the sum over $m\le M_0$ is $o(1)$.
+\end{itemize}
+\end{itemize}
+So the right side of \eqref{eq:215-moment} tends to $0$.
+
+(c) A kernel of $\F^*$ cannot contain $x$ or $l$, which have loops; so $l$, whose only successors are $x$ and $l$, has no arrow into it. Under the valuation, $x$ has colour $0$ and sees all points: type $g_0$. The point $r$ sees $x$ and $b$, $b$ sees $x$ and $d$, and $l$ sees $x$ and $l$: all have the type $g_1$. The point $d$ sees only $x$: type $d_1$. So $x$ has the $2$-type $(0,\{g_0,g_1,d_1\})=A$, and $b$ has the $2$-type $(1,\{g_0,d_1\})=B'$. The successors of $r$ are $x$ and $b$, so $r$ has the type $\tau^*$.
+\end{proof}
+
+\begin{proof}[Proof of \cref{cor:tau-star}]
+(1) A frame validates $\varphi^*$ iff no point has the type $\tau^*$ under any valuation; apply \cref{thm:tau-star}(b). A sequence of probabilities that tends to $1$ does so along every set of sizes. (2) $\F^*$ has a central point, so it validates $\MLr$; it has no kernel, so it validates $\kappa$ (\cref{prop:depth-two}(b)); and $\varphi^*$ fails at $r$. (3) If $\G_n$ has an $\F$-partition and $\F$ realises $\tau^*$, then $\G_n$ realises $\tau^*$ under the valuation pulled back, as onto p-morphisms preserve types; by \cref{thm:tau-star}(b) the probability of a partition tends to $0$. So every frame of $\C$ that refutes $\varphi^*$ is absent, and $\varphi^*\in\Lam$.
+\end{proof}
+\evidence{Two AI referee checks (S215). The first checked every step of (a), confirmed it by brute force on all frames with four points ($72$ cases) and on all $2^{25}$ frames with five points ($280{,}140$ cases), tested $\E[(aa'_w)^j]$ by Monte Carlo, checked each case of the sum (the maximum of $g-\psi$ is $-0.1112$ at $\theta=2.649$) and evaluated \eqref{eq:215-moment} with the exact sum over $w$. The second derived the forced structure and the first moment itself before reading the proof, obtained the same structure and optimisation, examined six possible loopholes and found each closed, and evaluated \eqref{eq:215-moment} exactly with its own program: below $1$ at every size tested from $2^{10}$ to $2^{300}$. A script (\texttt{thm215\_check.py}) checks (c), (a) by brute force on all frames with four points and on random frames with five to seven, and evaluates \eqref{eq:215-moment} approximately.}
+
+\begin{remark}[sizes]\label{rem:215-numerics}
+The bound \eqref{eq:215-moment} is about $2^{-2.8}$ at $n=2^{16}$, $2^{-5.0}$ at $2^{20}$, $2^{-10.7}$ at $2^{60}$, $2^{-31.3}$ at $2^{200}$ and $2^{-65.0}$ at $2^{400}$, with the largest term always at $m=1$. This is a rate of about $n^{-0.16}$, in agreement with the exponent $-0.11s$, since $e^{-0.11\log n}=n^{-0.11/\ln2}$. It oscillates with $\theta$: it is still $0.07$ at $n=10^5$ and stays below $0.1$ only from about $n=4\cdot10^6$ on. At the sizes that can be searched, $\tau^*$ occurs in about a tenth of the random frames, and the share does not yet fall: $9.0\%$, $10.7\%$, $11.1\%$, $11.9\%$, $12.2\%$ at $10$, $12$, $14$, $16$, $20$ points (exhaustive search over all valuations). So part (b) is not something a simulation can support.
+\end{remark}
+
+\begin{remark}[why $\tau^*$ is impossible and $T_2$ only critical]\label{rem:215-why}
+$T_2=(1,\{A,B\})$ and $\tau^*=(1,\{A,B'\})$ force the same core: a set $D$ without arrows inside it and a point $r$ without arrows to or from it, all of whose successors see $D$; the expected number of such pairs is of order $\sqrt s\,e^{s\,g(\theta)}$, large only for $\theta$ near $2$ (\cref{sec:critical-type}). For $T_2$ the successor of colour $1$ can be $r$ itself, with a loop. For $\tau^*$ it is a point $b$ that sees no point of type $g_1$, while the about $n/2$ successors of $r$ of colour $0$ must each see one. The points of type $g_1$ are $r$, the points of $P$ and points that neither $D$ nor $r$ nor $P$ sees: about $u/4$ points, and $u/4$ would have to be at least about $\log n\approx s$, that is $\theta\ge4$, where $g(4)<-0.3$. Between the two requirements the best exponent is $-0.11$, at $\theta\approx2.65$, through a large deviation of $|W|$. In $\tau^\dagger$ of \cref{sec:elementary-witness} the forced second point $b$ is cut off from $D$ altogether, and no large deviation is needed.
+\end{remark}
+
+\begin{remark}[how many frames]\label{rem:215-frames}
+At $p=\frac12$, among the classes with at most five non-central points, $13{,}472$ realise $\tau^*$, all absent by the classifier, as \cref{cor:tau-star}(3) requires. Of these, $11{,}623$ have a kernel and $1{,}849$ do not ($6$ with four non-central points, the smallest; none with fewer); of the latter, $917$ are axiom frames ($4$ with four and $913$ with five non-central points). By \cref{prop:between}(a), $\chi_\F$ is derivable from $\varphi^*$ over $\MLr$ for each of them. (These counts are from a scan with the classifier.) By \cref{thm:tau-star-not-in-L} there are infinitely many such axiom frames.
+\end{remark}
+
+The first refutation of Conjecture~4.5 used $\varphi^*$, with simple frames in place of the frames $\mathcal R_k$. Its logical part is the special case for $\tau^*$ of \cref{thm:L-depth-three}(b), and its conclusion is now carried by \cref{thm:tau-dagger} and, for every $p$, by \Sref{237}. We give it with its short proof. Simple frames, one-point extensions $\F^{O,\ell}$, twins and the families $T_k$ are as in \cref{def:simple,def:one-point-extension} and \cref{thm:one-point-extensions}(d).
+
+\begin{theorem}[superseded by \Sref{225} and \Sref{237}]\stno{216}\label{thm:tau-star-not-in-L}
+Parts (a) to (c) hold for every $p\in(0,1)$; part (d) is for $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\G$ be obtained from $\F^*$ by any number of one-point extensions $\F^{O,\ell}$. Then the point $r$ of $\G$ has the type $\tau^*$ under the valuation true at all non-central points; so $\G\not\models\varphi^*$.
+\item $\F^*\in T_4$, so $\F^*$ is simple. For every $N\ge4$ there is a simple frame $\G_N$ with $N$ non-central points obtained from $\F^*$ by one-point extensions. Its p-morphic images are, up to isomorphism, $\G_N$ and the frame with one point and a loop.
+\item For every finite set $\mathfrak F$ of finite frames none of which is the frame with one point and a loop, $\varphi^*\notin\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$. Hence $\varphi^*\notin L$.
+\item At $p=\frac12$, $\varphi^*\in\MLas\setminus L$. So $L\subsetneq\MLas$, and Conjecture~4.5 of \cite{Gor20} fails. By \cref{prop:between}(e), $\MLas$ is not axiomatised over $\MLr$ by any set of formulae of the form $\chi_\F$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(a) No old non-central point has an arrow to a new point, at any step. So in $\G$ the successors of $r$ are $x$ and $b$, those of $b$ are $x$ and $d$, and $d$ has the only successor $x$. Give $x$ colour $0$ and every non-central point colour $1$. Then $d$ has the type $d_1$, and every non-central point has the type $g_1$ or $d_1$, as it has colour $1$ and sees $x$. The point $x$ sees itself, $b$ (of type $g_1$, since it sees $d$) and $d$, and every point it sees has one of the types $g_0,g_1,d_1$; so its $2$-type is $A$. The $2$-type of $b$ is $(1,\{g_0,d_1\})=B'$. So $r$, of colour $1$ with the successors $x$ and $b$, has the type $\tau^*$.
+
+(b) Start with $K_2$, whose non-central point $d$ has no loop. Add $l$ with $(O,\ell)=(\{d\},1)$, then $b$ with $(\{l\},0)$, then $r$ with $(\{d,l\},0)$; the result is $\F^*$. Each $O$ is non-empty, and none of the three pairs is a twin, by \cref{def:one-point-extension}: for $(\{d\},1)$ over $K_2$, $d$ has no loop while $\ell=1$; for $(\{l\},0)$, $d$ has no loop while $d\notin O$, and $O\setminus\{l\}=\emptyset\ne\{d\}=N(l)\setminus\{l\}$; for $(\{d,l\},0)$, $\{l\}\ne\{l,b\}=N(d)\setminus\{d\}$, $\{d\}\ne\{d,b\}=N(l)\setminus\{l\}$ and $\{d,l\}\ne\{l\}=N(b)\setminus\{b\}$. So $\F^*\in T_4$, and it is simple (\cref{thm:one-point-extensions}(b),(d)). A frame with $j\ge3$ non-central points has at least $2^{j+1}-3j-2>0$ pairs $(O,\ell)$ with $O\ne\emptyset$ that are not twins (the count in the proof of \cref{thm:one-point-extensions}(d), which uses nothing about the frame), and the extension of a simple frame by such a pair is simple. Starting from $\F^*$ this gives $\G_N$ for every $N\ge4$. A simple frame has only the congruence with one block and the one with all points as blocks, so its images are as stated (\cref{prop:congruences}).
+
+(c) Suppose $\varphi^*\in M:=\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$, and let $N\ge4$ exceed the number of points of every frame of $\mathfrak F$. $\G_N$ has a central point, so it is $2$-step complete and validates $\MLr$ (\cref{cor:chi-not-in-MLr}). By (b) no frame of $\mathfrak F$ is a p-morphic image of $\G_N$, so $\G_N$ validates every $\chi_\F$, $\F\in\mathfrak F$ (\cref{lem:chi}). Hence $\G_N\models M$ and $\G_N\models\varphi^*$, against (a). If $\varphi^*\in L$, a derivation uses the formulae of finitely many absent frames, and the frame with one point and a loop is present for every $p$; so the first part applies.
+
+(d) $\varphi^*\in\MLas$ by \cref{cor:tau-star}(1), and $\varphi^*\notin L$ by (c). The last sentence is \cref{prop:between}(e).
+\end{proof}
+\evidence{Two AI referee checks (S216); they took \cref{thm:tau-star}(b) as given. They checked (a) to (c) by hand and with their own programs: $\F^*\in T_4$ and only the two trivial congruences of $\F^*$; its $32$ one-point extensions ($2$ with $O=\emptyset$, $6$ twins, $24$ simple), all with $\tau^*$ at $r$; $\tau^*$ at $r$ in thousands of frames from random chains of extensions; only trivial congruences on the frames from chains of extensions that are not twins; \cref{lem:chi} on small frames. The first compared the statement with the wording of Conjecture~4.5 in \cite{Gor20}. A script (\texttt{thm216\_check.py}) repeats the checks on $\F^*$, its extensions and $12$ random chains up to nine non-central points.}
+
+\begin{remark}[the general form]\label{rem:216-general}
+The argument in one line: a formula of $L$ can speak only about finitely many absent frames, but $\varphi^*$ fails on simple frames of every size, and a simple frame has no smaller image except the trivial one. \Cref{thm:L-depth-three}(b) is this argument for every $3$-type with one variable realised on a simple frame with at least five non-central points, and by \cref{thm:L-depth-three}(c) that is every normal form except the two kernel types and the two complete types. So every such type that random frames almost surely do not realise gives a formula of $\MLas\setminus L$ (\cref{thm:L-depth-three}(e)); $\tau^*$ and $\tau^\dagger$ are two of them. \Sref{237} gives such types for every $p\in(0,1)$. By the Jankov lemma (\cref{prop:between}(a)), $\varphi^*$ proves $\chi_{\G_N}$ for every $N$, and the $\G_N$ are axiom frames (\cref{thm:one-point-extensions}(a)); so, like $\varphi^\dagger$, one formula of depth $3$ with one variable yields infinitely many independent axioms $\chi_\F$ and is not a consequence of all of them together.
+\end{remark}
+
+% Chapter 13, part B: Many types that random frames avoid. Drafted from statements 220, 221, 236; not reviewed by a person.
+% Local symbols renamed to avoid clashes with fixed notation of the book:
+%   S220: lambda -> \omega, gamma -> \delta, kappa (sum of cut numbers) -> \nu, k (number of special points) -> j,
+%         h(theta) -> f(theta), q_sigma (witness points) -> z_\sigma, w(Y) -> \mathrm{wt}(Y), c>0 -> \epsilon>0.
+%   S221, S236: L = log_2 n is written \log n (base 2); k_0 -> b_0, k -> b.
+
+\section{Many types that random frames avoid}\label{sec:never-realised}
+
+The witnesses $\tau^\dagger$ and $\tau^*$ of \Sref{217} and \Sref{215} were found one at a time. This section gives two first-moment criteria that settle thousands of $3$-types with one variable at once. The first (\Sref{220}) works at the scale $\log n$: the points of type $d_1$ form an independent set, and a few special points are cut off from it. The second (\Sref{221}, in its final form \Sref{236}) works at the scale $(\log n)^2$: three sets of points of different $1$-types must each have almost $\log n$ points, and the colours force many absent arrows between them. Both are for $p=\frac12$; \Sref{237} in \cref{sec:every-p} extends the second to every $p\in(0,1)$. Which normal forms satisfy the hypotheses is decided by a computer enumeration over all $65{,}761$ normal forms of \cref{prop:three-types}(c); the counts below are the output of that computation.
+
+Throughout the section $p=\frac12$, $\G_n$ has $n$ points and each of the $n^2$ possible arrows independently with probability $\frac12$, and logarithms are to base $2$. Types are as in \cref{def:one-types,def:types-one-variable}: $1$-types $(c,K)$, $2$-types $(c,S)$, $3$-types $(c,T)$, with $g_0,g_1,d_1,e_0$ as in \cref{def:one-types}. For a $2$-type $\sigma=(c_\sigma,S_\sigma)$ let $t(\sigma)=(c_\sigma,\mathrm{col}(S_\sigma))$ be its $1$-type.
+
+\subsection{A criterion at the scale \texorpdfstring{$\log n$}{log n}}\label{sec:criterion-log-n}
+
+Let $\tau=(c,T)$ be a $3$-type in normal form (\cref{def:normal-form}). A point $r$ that has the type $\tau$ has the $1$-type $\rho_1=(c,\mathrm{col}(T))$ and the $2$-type $\rho=(c,\{t(\sigma):\sigma\in T\})$. Call $\tau$ \emph{$D$-forced} if $\rho_1=d_1$ or $d_1\in S_\sigma$ for some $\sigma\in T$.
+
+\begin{definition}\label{def:witness-set}
+Let $\tau=(c,T)$ be a $3$-type in normal form.
+\begin{enumerate}[label=(\arabic*)]
+\item A \emph{witness set} is a set $Q\subseteq T$ of $2$-types with $\sigma\ne\rho$ and $t(\sigma)\ne d_1$ for every $\sigma\in Q$.
+\item For $\sigma\in Q$ put $\mathrm{cut}(\sigma)=[c_\sigma=1]+[d_1\notin S_\sigma]$. If $\rho_1\ne d_1$, put $\mathrm{cut}(r)=[c=1]+[\text{no }\sigma\in T\text{ has }t(\sigma)=d_1]$.
+\item The \emph{special points} are $r$ (if $\rho_1\ne d_1$) and one point for each $\sigma\in Q$. Let $j$ be their number, $\nu$ the sum of their cut numbers, and $\Delta=j-\nu$. For a $1$-type $u$ let $m_u$ be the number of special points with the $1$-type $u$ (that of $r$ is $\rho_1$, that of the point for $\sigma$ is $t(\sigma)$).
+\item Let $T'=\{\sigma\in T:t(\sigma)\ne d_1\}$. For $h,b\in\{0,1\}$ and a set $Y$ of $1$-types of special points, the triple $(h,b,Y)$ is \emph{bad} if no $\sigma\in T'$ satisfies
+\[
+h=1\Rightarrow c_\sigma=0,\qquad b=1\iff d_1\in S_\sigma,\qquad Y\subseteq S_\sigma .
+\]
+\item Put
+\[
+\mathrm{wt}(Y)=\prod_{u\in Y}\bigl(1-2^{-m_u}\bigr)\prod_{u\notin Y,\ m_u>0}2^{-m_u},\qquad
+\beta_{hb}=\sum_Y\mathrm{wt}(Y)\,[(h,b,Y)\text{ is bad}],
+\]
+and $\omega=\frac12(\beta_{10}+\beta_{01})$ if $\rho_1\ne d_1$, $\omega=\frac12\beta_{10}$ if $\rho_1=d_1$.
+\end{enumerate}
+\end{definition}
+
+The meaning is as follows. $D$ will be the set of all points of type $d_1$. A successor $v$ of $r$ is \emph{hit} by $D$ if some point of $D$ has an arrow to $v$ ($h=1$); it \emph{sees} $D$ if it has an arrow into $D$ ($b=1$); and $Y$ is the set of the $1$-types of the special points to which $v$ has an arrow. A bad triple is inconsistent with every $2$-type that a successor of $r$ outside $D$ may have. The weight $\mathrm{wt}$ is the law of $Y$ for a point $v$ whose arrows to the special points are independent with probability $\frac12$; the sum defining $\beta_{hb}$ is over the sets $Y$ of $1$-types $u$ with $m_u>0$.
+
+\begin{theorem}\stno{220}\label{thm:first-moment-types}
+Let $p=\frac12$, let $\tau$ be a $D$-forced $3$-type in normal form, and let $Q$ be a witness set.
+\begin{enumerate}[label=(\alph*)]
+\item If $\beta_{11}>0$, then $p_n(\tau)\le e^{-\epsilon n}$ for some $\epsilon>0$ and all large $n$.
+\item If $\omega>2^\Delta$, then $p_n(\tau)\le n^{-(\log\omega-\Delta)+o(1)}$; in particular $p_n(\tau)\to0$.
+\item \emph{(The classification; a computation.)} Of the $65{,}761$ normal forms of \cref{prop:three-types}(c), $3{,}840$ satisfy (b) for some witness set, with rate exponents $\log\omega-\Delta$ between $0.17$ and $1$; none satisfies (a); for $2{,}454$ the best witness set gives $\omega=2^\Delta$ exactly (the bound of (b) then does not tend to $0$; it grows like a power of $\log n$, as for the type $T_2$ of \Sref{209}); $59{,}408$ have $\omega<2^\Delta$ for every witness set ($37{,}098$ of them with $\omega=0$); and $59$ are not $D$-forced.
+\item The $3{,}840$ normal forms of (b) stand for $7{,}680$ types, each with its exchange of colours. These types lie in $\mathcal A_{3,1}$, and the formulae $\neg\hat\tau$ are in $\MLas$ and in $\Lam$ and not in $\MLr$. None of them is realised by one of the frames known not to be absent ($758$ normal forms are known to be realised by such frames; a computation).
+\end{enumerate}
+\end{theorem}
+
+The normal form only fixes which colour plays the part of $d_1$; the proof does not use it otherwise. \Cref{fig:220} shows the configuration and the division of the normal forms in (c).
+
+\statementfigure{220}{Left: the $65{,}761$ normal forms divided by the criterion: $3{,}840$ never realised, $2{,}454$ critical ($\omega=2^\Delta$), $59{,}408$ open ($\omega<2^\Delta$) and $59$ not $D$-forced. Right: the set $D$ of the points of type $d_1$, the special points, and a successor $v$ of $r$ with its triple $(h,b,Y)$; bad triples are excluded, and their weight $\omega$ against the special points' balance $\Delta$ gives the rate.}{fig:220}
+
+\begin{proof}
+\emph{Structure.} Let $r$ have the type $\tau$ under some valuation, and let $D$ be the set of all points of type $d_1$.
+\begin{enumerate}[label=(\arabic*)]
+\item A point of type $d_1$ has the colour $1$ and only successors of colour $0$. So there is no arrow inside $D$ (loops included), and no arrow from $D$ to a point of colour $1$.
+\item $D\ne\emptyset$: if $\rho_1=d_1$, then $r\in D$; if $d_1\in S_\sigma$ for some $\sigma\in T$, a successor of $r$ with the $2$-type $\sigma$ sees a point of type $d_1$.
+\item $r\in D$ iff $\rho_1=d_1$. Let $r\notin D$. If $c=1$, no point of $D$ has an arrow to $r$, by (1); and $r$ has an arrow into $D$ iff some successor of $r$ has the $1$-type $d_1$, iff some $\sigma\in T$ has $t(\sigma)=d_1$.
+\item For $\sigma\in Q$ let $z_\sigma$ be a successor of $r$ with the $2$-type $\sigma$. These points are different from each other (they have different $2$-types), from $r$ (whose $2$-type is $\rho\ne\sigma$) and from the points of $D$ (their $1$-type $t(\sigma)$ is not $d_1$). If $c_\sigma=1$, no point of $D$ has an arrow to $z_\sigma$, by (1); if $d_1\notin S_\sigma$, then $z_\sigma$ has no arrow into $D$.
+\item Let $v$ be a successor of $r$ outside $D$ and different from the special points, with the $2$-type $\sigma_v\in T$. Then $v\ne r$ (if $r\notin D$, then $r$ is special; if $r\in D$, then $v\notin D$). Since $v\notin D$, $t(\sigma_v)\ne d_1$, so $\sigma_v\in T'$. If $v$ is hit by $D$, it has the colour $0$ by (1), so $c_{\sigma_v}=0$. The point $v$ sees $D$ iff it sees a point of type $d_1$, iff $d_1\in S_{\sigma_v}$. If $v$ has an arrow to a special point of $1$-type $u$, then $u\in S_{\sigma_v}$. So the triple of $v$ is not bad. If $r\in D$, every successor of $r$ is hit by $D$.
+\end{enumerate}
+
+\emph{The first moment.} Fix $s\ge1$, a set $D$ of $s$ points, and the special points outside $D$ (if $\rho_1=d_1$, also the point $r\in D$). By (1), (3) and (4) the following $s^2+\nu s$ arrows are prescribed to be absent: the $s^2$ arrows inside $D$, and for each special point and each of its cut-off directions the $s$ arrows between it and $D$ in that direction. They are different arrows. For a point $v$ outside $D$ and outside the set of special points let $B_v$ be the event that $r\to v$ and the triple of $v$ is bad. By (5) no $B_v$ occurs. The event $B_v$ depends on the arrow $r\to v$, the $s$ arrows from $v$ into $D$, the $s$ arrows from $D$ to $v$, and the arrows from $v$ to the special points. These sets of arrows are disjoint for different $v$, and they contain none of the prescribed arrows. Being hit, seeing $D$ and the arrows to the special points are independent, and the set $Y$ of the $1$-types reached has the law $\mathrm{wt}$. So if $r\notin D$,
+\[
+\Pr(B_v)=\tfrac12\Bigl[\beta_{11}(1-2^{-s})^2+(\beta_{10}+\beta_{01})2^{-s}(1-2^{-s})+\beta_{00}4^{-s}\Bigr]\ \ge\ \omega\,2^{-s}(1-2^{-s}).
+\]
+If $r\in D$, then $r\to v$ makes $v$ hit, and ``sees'' concerns the arrows from $v$ into $D$, the arrow to $r$ included; so $\Pr(B_v)=\frac12[\beta_{11}(1-2^{-s})+\beta_{10}2^{-s}]\ge\omega2^{-s}$. There are at most $\binom ns n^j$ choices if $r\notin D$, and at most $\binom ns s\,n^j$ if $r\in D$. Hence
+\[
+p_n(\tau)\le\sum_{s\ge1}E_s,\qquad E_s=\binom ns\,s\,n^j\,2^{-s^2-\nu s}\Bigl(1-\omega2^{-s}(1-2^{-s})\Bigr)^{n-s-j}.
+\]
+
+(a) If $\beta_{11}>0$, then $\Pr(B_v)\ge\beta_{11}/8$ in both cases, so $E_s\le\binom ns s n^j2^{-s^2}(1-\beta_{11}/8)^{n-s-j}$. For $s\le n/2$ this is at most $n^{j+1}2^{(\log n)^2/4}(1-\beta_{11}/8)^{n/2-j}$, since $s\log n-s^2\le(\log n)^2/4$. For $s>n/2$, $\binom ns2^{-s^2}\le2^{n-n^2/4}$. Summing over $s\le n$, the total is at most $e^{-\epsilon n}$ for some $\epsilon>0$ and large $n$.
+
+(b) Put $u=n2^{-s}$, $\theta=u/s$,
+\[
+f(\theta)=1+\ln\theta+\Delta\ln2-\omega\theta,\qquad\delta=\log\omega-\Delta>0 .
+\]
+The function $f$ is concave with maximum $f(1/\omega)=\ln(1/\omega)+\Delta\ln2=-\delta\ln2$.
+
+\emph{The terms with $s<\frac12\log n$.} Then $2^{-s}(1-2^{-s})\ge\frac12n^{-1/2}$, and $E_s\le n^{s+j+1}\exp\bigl(-\frac\omega2(n-s-j)n^{-1/2}\bigr)\le n^{\log n}e^{-\omega\sqrt n/3}$ for large $n$. There are fewer than $\log n$ such $s$.
+
+\emph{The terms with $s\ge\frac12\log n$.} Here $\binom ns2^{-s^2}\le u^s/s!\le(e\theta)^s/\sqrt{2\pi s}$, and $n^j2^{-\nu s}=(\theta s)^j2^{\Delta s}$. Since $u2^{-s}=n4^{-s}\le1$ and $(s+j)2^{-s}$ is bounded, $(1-\omega2^{-s}(1-2^{-s}))^{n-s-j}\le C_0e^{-\omega u}$. So
+\[
+E_s\le C_0\,\theta^js^{j+1/2}e^{s f(\theta)},
+\]
+with $C_0$ depending only on $j$. Choose $\theta_1\ge1/\omega$ with $f(\theta)\le-\omega\theta/2$ for $\theta\ge\theta_1$; this is possible since $f(\theta)+\omega\theta/2\to-\infty$. For $\theta\le\theta_1$: $E_s\le C_0\theta_1^js^{j+1/2}2^{-\delta s}$, and $\theta\le\theta_1$ forces $2^s\ge n/(\theta_1s)$, so $s\ge\log n-\log\log n-\log\theta_1$; these terms sum to $n^{-\delta+o(1)}$. For $\theta>\theta_1$: $E_s\le C_0\theta^js^{j+1/2}e^{-\omega u/2}\le e^{-\omega u/4}$ for large $n$, since here $u\ge\theta_1s\ge\frac12\theta_1\log n$. As $s$ decreases by one, $u$ doubles, so these terms sum to $O(n^{-\omega\theta_1/9})$, which is $o(n^{-\delta})$ if $\theta_1$ is taken large enough. This proves (b).
+
+(c) By computation. For each normal form the program tries the witness sets that consist of every admissible $2$-type with $\mathrm{cut}\ge1$ together with any subset of the admissible $2$-types with $\mathrm{cut}=0$, and reports the best value of $\log\omega-\Delta$. This loses nothing: adding a witness with $\mathrm{cut}\ge1$ raises $j$ by one and $\nu$ by at least one, so it never increases $\Delta$; and it never decreases a $\beta_{hb}$, since badness is preserved when $Y$ grows and the added special point only makes each $1$-type more likely to lie in $Y$.
+
+(d) The types are realised by frames of $\C$ (\cref{prop:three-types}(b)) and have $p_n(\tau)\to0$ by (b), so by \cref{prop:types}(b) no frame of $\Cna$ realises them; they lie in $\mathcal A_{3,1}$. Exchanging the colours does not change $p_n$. The statements on the logics are \cref{prop:types}(a),(d), and $\Lam\supseteq\MLas$. The last sentence is a computation against the list of the types realised by the frames known not to be absent, and it must hold by \cref{prop:types}(b).
+\end{proof}
+\evidence{One AI referee check (S220), which checked the structure and the first moment by hand, compared both formulae for $\Pr(B_v)$ with an exact enumeration of all arrow configurations ($150$ random types, $s=1,2,3$, exact rationals), reimplemented the classification independently with exact arithmetic (the same counts), confirmed the optimality of the search over witness sets by proof and by an exhaustive search for $3{,}295$ types, recomputed the known cases by hand, and tested the structure on $460{,}000$ random frames with $4$ to $10$ points. A script (\texttt{thm220\_check.py}) computes the known cases and the classification of (c), and checks (d) against the list of the types realised by frames known not to be absent.}
+
+\begin{remark}[the known cases]\label{rem:first-moment-known}
+The type $T_2$ of \Sref{209} gives $\Delta=-1$ and $\omega=\frac12$: it is critical, as \Sref{209} and \Sref{213} found. The type $\tau^\dagger$ of \Sref{217} gives, with the two witnesses of the $2$-types $B$ and $C'$ used there, $\Delta=-2$ and $\omega=\frac7{16}$, so $p_n(\tau^\dagger)\le n^{-0.807+o(1)}$, a better rate than the $n^{-0.585}$ of \Sref{217}, which used only the witness of type $B$ (with it alone, $\omega=\frac38$). The type $\tau^*$ of \Sref{215} gives $\Delta=-1$ and $\omega=\frac12$, critical at this level; \Sref{215} needed a second argument, that the points of type $g_1$ must be many, to show $p_n(\tau^*)\to0$. The type $t$ of \Sref{206} gives $\omega<2^\Delta$, as it must, since random frames realise it (\Sref{207}).
+\end{remark}
+
+\begin{remark}[what the criterion does not see]\label{rem:first-moment-limits}
+The criterion uses only the set $D$ of the points of type $d_1$ and the arrows between the special points and $D$. It ignores the points of types $e_0$ and $g_1$, and requirements such as that certain successors of $r$ see a point of type $g_1$, which gave \Sref{215} its extra factor. So the $2{,}454$ critical types and the $22{,}310$ with $0<\omega<2^\Delta$ include types that a sharper argument shows never realised (\Sref{236} below is one such argument). The $37{,}098$ with $\omega=0$ are presumably mostly realised, which needs constructions (\cref{ch:the-finite-frame-property-at-depth-three}). By \cref{prop:types}(c), the finite frame property at depth $3$ with one variable needs $p_n\to0$ for every type realised only by absent frames; the $3{,}840$ types of (b) satisfy this, and the others still have to be shown realised by a frame that is not absent or never realised.
+\end{remark}
+
+\subsection{Three large blocks}\label{sec:three-blocks}
+
+The second criterion uses all three sets of points of the $1$-types $g_1$, $d_1$, $e_0$. For a $1$-type $u\in\{g_1,d_1,e_0\}$ put
+\[
+S^-_u=\{g_0,g_1,d_1,e_0\}\setminus\{u\}.
+\]
+A successor of $r$ of $2$-type $(c',S^-_u)$ sees points of every $1$-type except $u$. The idea is: if one of the three sets were small, the lemma below would find a successor of $r$ that misses it and sees the other two, and its $2$-type $(c',S^-_u)$ would have to be in $T$; if $T$ excludes these $2$-types, all three sets have almost $\log n$ points, and the colours then force $4b^2$ absent arrows among three blocks of $b$ points, which costs $2^{-4b^2}$ against $n^{3b}$ choices. The first version of the criterion excluded the $2$-types of both colours for $u=d_1$ and $u=e_0$, because the colour of the successor found was not controlled.
+
+\begin{theorem}[superseded by \Sref{236}]\stno{221}\label{thm:three-blocks-first}
+Let $p=\frac12$, and let $\tau=(c,T)$ be a $3$-type such that
+\begin{enumerate}[label=(\roman*)]
+\item each of $g_1$, $d_1$, $e_0$ occurs in $\tau$: as an element of some $S_\sigma$ with $\sigma\in T$, as $t(\sigma)$ for some $\sigma\in T$, or as the $1$-type $(c,\mathrm{col}(T))$ of the point itself;
+\item $(0,S^-_{g_1})\notin T$, and for each $u\in\{d_1,e_0\}$ neither $(0,S^-_u)$ nor $(1,S^-_u)$ is in $T$;
+\item $g_0\in S_\sigma$ for every $\sigma\in T$.
+\end{enumerate}
+Then $p_n(\tau)\le2^{-(7/16+o(1))(\log n)^2}$. Of the $65{,}761$ normal forms, $2{,}048$ satisfy (i) to (iii) (a computation); $1{,}984$ of them are not settled by \Sref{220} ($1{,}874$ open and $110$ critical there).
+\end{theorem}
+
+\Sref{236} keeps (i) and (iii) and relaxes (ii) to the $2$-types of colour $0$: it drops the exclusion of $(1,S^-_{d_1})$ and $(1,S^-_{e_0})$. Its proof is the one sketched here with one more point in the lemma, and it covers all $2{,}048$ normal forms of \Sref{221}; \Sref{237} extends it to every $p$.
+
+\begin{proof}[Sketch]
+The proof is that of \Sref{236} below, with the lemma without the point $z$. In the step that shows all three sets large, the successor $v$ found for a small set $B$ of $1$-type $u$ has the $2$-type $(c_v,S^-_u)$. For $u=g_1$ its colour is forced: $v$ sees a point of type $d_1$ and one of type $g_0$, so its $1$-type is $(c_v,\{0,1\})$, and it is not of type $g_1$, as $v\notin G_1$; so $c_v=0$. For $u=d_1$ and $u=e_0$ the colour of $v$ is not controlled, which is why (ii) excludes both colours there. With $b_0=\lfloor\frac78\log n\rfloor$, the lemma holds with probability $1-o(1)$ by a union bound over at most $2^{(\log n)^2+5\log n}$ choices, each failing with probability at most $\exp(-n^{1/8}/17)$, and the first moment is the same.
+\end{proof}
+\evidence{Two AI referee checks (S221): the first of the original form, in which (ii) also excluded $(1,S^-_{g_1})$, and the second of the relaxation to the form stated here; both recomputed the counts with their own enumeration. A script (\texttt{thm221\_check.py}) checks the hypotheses over all normal forms and that no type realised by a frame known not to be absent is covered.}
+
+\begin{theorem}\stno{236}\label{thm:three-blocks}
+Let $p=\frac12$, and let $\tau=(c,T)$ be a $3$-type such that
+\begin{enumerate}[label=(\roman*)]
+\item each of $g_1$, $d_1$, $e_0$ occurs in $\tau$: as an element of some $S_\sigma$ with $\sigma\in T$, as $t(\sigma)$ for some $\sigma\in T$, or as the $1$-type $(c,\mathrm{col}(T))$ of the point itself;
+\item[(ii$'$)] none of $(0,S^-_{g_1})$, $(0,S^-_{d_1})$, $(0,S^-_{e_0})$ is in $T$;
+\item[(iii)] $g_0\in S_\sigma$ for every $\sigma\in T$.
+\end{enumerate}
+Then $p_n(\tau)\le2^{-(7/16+o(1))(\log n)^2}$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(The count; a computation.)} Of the $65{,}761$ normal forms, $8{,}192$ satisfy (i), (ii$'$), (iii). They include the $2{,}048$ of \Sref{221}, and $960$ that \Sref{220} already shows never realised, $64$ of them among the $2{,}048$ of \Sref{221}. So $8{,}192-2{,}048-896=5{,}248$ are new: $4{,}752$ open and $496$ critical for \Sref{220}. None of the $8{,}192$ is realised by the configurations of \Sref{223}, \Sref{226} or \Sref{227}, or by a frame known not to be absent.
+\item For each of the $5{,}248$ new types, $\neg\hat\tau\in\MLas\setminus L$, and every finite frame of $\C$ that realises $\tau$ is absent.
+\end{enumerate}
+\end{theorem}
+
+\Cref{fig:236} shows the three blocks and the step that fixes the colour of the successor.
+
+\statementfigure{236}{Left: the three blocks $G_1$, $D$, $E$ of the points of types $g_1$, $d_1$, $e_0$, which all occur and must all be large. Right: the successor $v$ of $r$ that misses a small block and receives an arrow from a point $z$ of type $d_1$, so that it has colour $0$ and its $2$-type is one that (ii$'$) excludes.}{fig:236}
+
+\begin{proof}
+Let $r$ have the type $\tau$ under some valuation of $\G_n$, and let $G_1$, $D$, $E$ be the sets of the points of types $g_1$, $d_1$, $e_0$.
+
+\emph{Facts.}
+\begin{enumerate}[label=(F\arabic*)]
+\item The three sets are not empty, by (i): a $1$-type in some $S_\sigma$ is the $1$-type of a successor of a successor of $r$, $t(\sigma)$ that of a successor, and $(c,\mathrm{col}(T))$ that of $r$.
+\item Points of types $d_1$ and $e_0$ have only successors of colour $0$, so there is no arrow from $D\cup E$ to a point of colour $1$, in particular none into $G_1\cup D$.
+\item With probability at least $1-n^2(3/4)^n-n2^{-n}$, every two points have a common successor and every point has a successor. Then, as $D\ne\emptyset$ and a point of $D$ has no successor of colour $1$, no point lacks a successor of colour $0$ (\cref{prop:three-types}(a)); so every point has one of the $1$-types $g_0,g_1,d_1,e_0$.
+\item By (iii) the $2$-type of every successor of $r$ contains $g_0$, so there are points of type $g_0$.
+\end{enumerate}
+
+\begin{lemma}\label{lem:three-blocks}
+Put $b_0=\lfloor\frac78\log n\rfloor$. With probability $1-o(1)$ the following holds. For every point $r$, every set $X$ of at most $b_0$ points, every set $Y$ of at most $3$ points disjoint from $X$, and every point $z$ (in $X$, in $Y$ or elsewhere), there is a successor $v\notin X\cup Y\cup\{r,z\}$ of $r$ such that $v$ has no arrow into $X$, $v$ has an arrow to every point of $Y$, and $z\to v$.
+\end{lemma}
+
+\begin{proof}
+For fixed $r,X,Y,z$ the events for different $v$ concern different arrows: $r\to v$, the arrows from $v$ into $X\cup Y$, and $z\to v$. If $z=r$, the arrows $r\to v$ and $z\to v$ coincide and the probability is only larger; if $z\in X\cup Y$, the arrow $z\to v$ is different from the arrow $v\to z$ constrained by $X$ or $Y$. So each event has probability at least $\frac12\cdot2^{-b_0}\cdot\frac18\cdot\frac12\ge\frac1{32}n^{-7/8}$, and none occurs with probability at most $(1-\frac1{32}n^{-7/8})^{n-b_0-5}\le\exp(-n^{1/8}/33)$ for large $n$. There are at most $n\cdot n^{b_0+1}\cdot n^3\cdot n\le2^{(\log n)^2+6\log n}$ choices of $r,X,Y,z$, and $2^{(\log n)^2+6\log n}\exp(-n^{1/8}/33)\to0$.
+\end{proof}
+
+\emph{All three sets are large.} Assume the event of \cref{lem:three-blocks} and of (F3). Suppose $|B|\le b_0$ for one of the sets $B\in\{G_1,D,E\}$, of $1$-type $u$. Let $Y$ consist of one point of each of the other two sets and one point of type $g_0$; they exist by (F1) and (F4). Apply the lemma with $X=B$ and a point $z$ of type $d_1$: if $B=D$, any $z\in D$ (so $z\in X$); otherwise the point of type $d_1$ in $Y$. The successor $v$ has colour $0$, since $z\to v$ and a point of type $d_1$ has only successors of colour $0$. Its $2$-type contains the $1$-types of the other two sets and $g_0$. It does not contain $u$, since $B$ is the set of all points of type $u$ and $v$ has no arrow into $B$. By (F3) it contains no other $1$-type. So $\sigma_v=(0,S^-_u)$, and $\sigma_v\in T$ as $v$ is a successor of $r$; this contradicts (ii$'$). (For $B=G_1$ the colour of $v$ is forced even without $z$, as in \Sref{221}; the point $z$ makes the argument uniform.) Hence $|G_1|,|D|,|E|\ge b_0+1=:b$.
+
+\emph{The first moment.} Choose subsets $G'\subseteq G_1$, $D'\subseteq D$, $E'\subseteq E$ of $b$ points each; they are disjoint, as their points have different $1$-types. By (F2) the following arrows are absent: those inside $D'$ (loops included), from $D'$ to $G'$, from $E'$ to $G'$, and from $E'$ to $D'$. These are $4b^2$ different arrows. The expected number of triples of disjoint $b$-sets with these $4b^2$ arrows absent is at most $n^{3b}2^{-4b^2}=2^{b(3\log n-4b)}$. The function $b\mapsto b(3\log n-4b)$ decreases for $b\ge\frac38\log n$, and $b\ge\frac78\log n$, so
+\[
+b(3\log n-4b)\le\tfrac78\log n\cdot\bigl(3-\tfrac72\bigr)\log n=-\tfrac7{16}(\log n)^2 .
+\]
+Together with the lemma and (F3),
+\[
+p_n(\tau)\le2^{-\frac7{16}(\log n)^2}+2^{(\log n)^2+6\log n}e^{-n^{1/8}/33}+n^2(3/4)^n+n2^{-n}=2^{-(7/16+o(1))(\log n)^2}.
+\]
+
+(a) is a computation.
+
+(b) A frame validates $\neg\hat\tau$ iff no point has the type $\tau$ under any valuation, so $\neg\hat\tau\in\MLas$ by \cref{prop:types}(a) and the bound above. If a frame $\F$ of $\C$ realises $\tau$, then every frame with an $\F$-partition realises $\tau$, by pulling the valuation back along the p-morphism; so $\G_n$ has an $\F$-partition with probability at most $p_n(\tau)\to0$, and $\F$ is absent. None of the $5{,}248$ types is a kernel type or a complete type: kernel types contain no $g_1$ and complete types no $d_1$, so both fail (i). So $\neg\hat\tau\notin L$ by \cref{thm:L-depth-three}(d).
+\end{proof}
+\evidence{One AI referee check (S236), which checked the lemma (the disjointness of the events for different $v$, and $z$ in $X$, in $Y$ or equal to $r$), each case of the step that all three sets are large, and the first moment, and recomputed all counts with its own enumeration, also over all $131{,}520$ types without normalising. A script (\texttt{thm236\_check.py}) checks the hypotheses over all normal forms, the consistency with the types realised by \Sref{223}, \Sref{226}, \Sref{227} and the known frames, and the exponent $b(3\log n-4b)/(\log n)^2$ ($-0.50$, $-0.45$, $-0.44$ at $\log n=64,256,1024$); the union bound of the lemma is effective only for large $n$ (its logarithm is positive at $\log n=64$).}
+
+\begin{remark}[the scale, and two blocks]\label{rem:three-blocks-scale}
+\Sref{220} works at the scale $\log n$: an independent set of about $\log n$ points has a counting discount that just balances its number of choices, and the decay comes from factors $2^{-s}$ and $e^{-\omega\theta s}$. \Sref{236} works at the scale $(\log n)^2$: three blocks of nearly $\log n$ points with $4b^2$ absent arrows have an expected number $2^{b(3\log n-4b)}$, whose exponent is negative once $b>\frac34\log n$. Two large blocks are not enough: for $D,E$ or $G_1,D$ the exponent $2b\log n-2b^2$ is not negative at $b\approx\log n$, and for $G_1,E$ it is $2b\log n-b^2>0$. With $b_0=\lfloor(1-\varepsilon)\log n\rfloor$ the same proof gives $2^{-(1-\varepsilon)(1-4\varepsilon)(\log n)^2}$; the constant $\frac7{16}$ is only convenient. A model computation (not a proof) suggests that combining several small blocks in the lemma settles no further type: in the other types with $d_1$ that \Sref{220} leaves open or critical, a configuration with $D$ of $o(\log n)$ points and $E$ of polynomial size has exponent $0$ at the scale $(\log n)^2$, which is the regime of \Sref{220}.
+\end{remark}
+
+\begin{remark}[which types]\label{rem:three-blocks-which}
+For a normal form satisfying (i), the $2$-type $(0,\Pi)$ of the central point of a realisation lies in $T$ and $\Pi$ contains every $1$-type that occurs (\cref{prop:three-types}(b)), so $\Pi=\{g_0,g_1,d_1,e_0\}$; conversely, this $2$-type in $T$ gives (i), and (iii) holds for every normal form in which both colours occur. So the types of \Sref{236} are those whose successors include the $2$-type $(0,\{g_0,g_1,d_1,e_0\})$ but none of its three colour-$0$ subtypes $(0,S^-_u)$ that miss one of $g_1$, $d_1$, $e_0$. These are the types called pattern (C) in \cref{ch:the-finite-frame-property-at-depth-three}, where the remaining types with $g_1$ are discussed.
+\end{remark}
+
+\subsection{What these types give}\label{sec:never-realised-consequence}
+
+By \cref{thm:L-depth-three}(d), for a $3$-type $\tau$ with one variable realised by a frame of $\C$, $\neg\hat\tau\in L$ only if $\tau$ is a kernel type or the exchange of one. The criteria of this section show $3{,}840+1{,}984+5{,}248=11{,}072$ normal forms never realised at $p=\frac12$, none of them a kernel type (the computation of \cref{thm:L-depth-three}(c) confirms this for the types of \Sref{220} and \Sref{221}, and the types of \Sref{236} contain $g_1$). So each of them, and its exchange, gives a formula $\neg\hat\tau$ of depth $3$ in one variable that lies in $\MLas\setminus L$: these are axioms of $\MLas$ of a second kind, not derivable from $\MLr$ and the formulae $\chi_\F$. Like the refutation of Conjecture~4.5 in the earlier sections, this rests on proofs checked by AI sessions only. For the $8{,}192$ types of \Sref{236} the same holds for every $p\in(0,1)$ by \Sref{237}.
+
+% Chapter 13, part C: For every p. Drafted from statement 237; not reviewed by a person.
+
+\section{For every \texorpdfstring{$p$}{p}}\label{sec:every-p}
+
+Goranko states Conjecture~4.5 for $p=\frac12$, and the refutations so far are for $p=\frac12$. This section shows that the failure does not depend on the uniform distribution. The proof of \Sref{236} carries over to every fixed $p\in(0,1)$, with blocks of about $\log_{1/q}n$ points in place of $\log_2n$, and with \cref{thm:L-depth-three}, whose parts (a) to (d) hold for every $p$, this gives formulae of depth~$3$ with one variable that lie in the almost sure logic at $p$ and outside the analogue of $L$ at $p$. Like the refutation at $p=\frac12$, this is checked by AI sessions only.
+
+In this section the edge probability $p\in(0,1)$ is fixed, and the logics are written with $p$ in brackets: $\MLas_p$ is the set of formulae whose probability of validity on $\G_n$ tends to $1$, $\mathfrak A_p$ the set of the frames of $\C$ that are absent at $p$, and
+\[
+L_p=\MLr\oplus\{\chi_\F:\F\in\mathfrak A_p\},
+\]
+the logic that the analogue of Conjecture~4.5 at $p$ says is $\MLas_p$. (Here the subscript is the edge probability, not a set of sizes as in $\MLas_A$.) As always $q=1-p$, and we put
+\[
+\ell=\log_{1/q}n=\frac{\ln n}{\ln(1/q)}.
+\]
+The $1$-types $g_0,g_1,d_1,e_0$ are those of \cref{def:one-types}; for a $1$-type $u\in\{g_1,d_1,e_0\}$ let $S^-_u=\{g_0,g_1,d_1,e_0\}\setminus\{u\}$ as in \Sref{221}, and let
+\[
+A^e=(0,\{g_0,g_1,d_1,e_0\}).
+\]
+For a $2$-type $\sigma$, $t(\sigma)$ is its $1$-type. The hypotheses of \Sref{236} on a $3$-type $\tau=(c,T)$ are:
+\begin{enumerate}[label=(\roman*)]
+\item each of $g_1$, $d_1$, $e_0$ occurs in $\tau$: as an element of some $S_\sigma$ ($\sigma=(c_\sigma,S_\sigma)\in T$), as $t(\sigma)$ for some $\sigma\in T$, or as the $1$-type $(c,\mathrm{col}(T))$ of the point itself;
+\item[(ii$'$)] none of $(0,S^-_{g_1})$, $(0,S^-_{d_1})$, $(0,S^-_{e_0})$ is in $T$;
+\item[(iii)] $g_0\in S_\sigma$ for every $\sigma\in T$.
+\end{enumerate}
+The hypotheses of \Sref{221} imply these.
+
+\begin{theorem}\stno{237}\label{thm:every-p}
+Let $p\in(0,1)$ be fixed.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Three large blocks.)} Let $\tau$ be a $3$-type with one variable that satisfies (i), (ii$'$) and (iii); in particular any type that satisfies the hypotheses of \Sref{221}. Then
+\[
+p_n(\tau)\le\exp\Bigl(-\bigl(\tfrac7{16}+o(1)\bigr)\frac{(\ln n)^2}{\ln(1/q)}\Bigr).
+\]
+\item \emph{(The logic.)} For each of the $8{,}192$ normal forms $\tau$ that satisfy (i), (ii$'$), (iii) (a count by computer enumeration, as in \Sref{236}), $\neg\hat\tau\in\MLas_p\setminus L_p$, and every frame of $\C$ that realises $\tau$ is absent at $p$. So $L_p\subsetneq\MLas_p$ for every $p\in(0,1)$: the analogue of Conjecture~4.5 fails for every $p$, already at depth $3$ with one variable.
+\item \emph{(A witness.)} Let $\tau^\ddagger=(1,\{A^e\})$: a point of colour $1$ all of whose successors have colour $0$ and see points of all four $1$-types $g_0,g_1,d_1,e_0$ and of no other. It satisfies (i), (ii$'$), (iii). Write $p$ for the one variable, as in \cref{def:one-types} (not the edge probability), and let
+\begin{gather*}
+\delta_{g_0}=\neg p\wedge\Diamond p\wedge\Diamond\neg p,\qquad\delta_{g_1}=p\wedge\Diamond p\wedge\Diamond\neg p,\\
+\delta_{d_1}=p\wedge\Diamond\top\wedge\Box\neg p,\qquad\delta_{e_0}=\neg p\wedge\Diamond\top\wedge\Box\neg p,\\
+\alpha=\neg p\wedge\Diamond\delta_{g_0}\wedge\Diamond\delta_{g_1}\wedge\Diamond\delta_{d_1}\wedge\Diamond\delta_{e_0}\wedge\Box(\delta_{g_0}\vee\delta_{g_1}\vee\delta_{d_1}\vee\delta_{e_0}),\\
+\varphi^\ddagger=\neg\bigl(p\wedge\Diamond\top\wedge\Box\alpha\bigr).
+\end{gather*}
+The formula $\varphi^\ddagger$ has depth $3$, and $\varphi^\ddagger\in\MLas_p\setminus L_p$ for every edge probability $p\in(0,1)$. It is refuted at the point $6$ of the following simple frame $\mathcal S$ with the central point $0$ and six non-central points $1,\dots,6$, under the valuation that makes the variable true at the points of colour $1$:
+\begin{center}
+\begin{tabular}{l|ccccccc}
+point & $0$ & $1$ & $2$ & $3$ & $4$ & $5$ & $6$\\\hline
+colour & $0$ & $1$ & $1$ & $0$ & $0$ & $0$ & $1$\\
+successors & all & $0$ & $0,2$ & $0,1$ & $0,3$ & $0,1,2,4$ & $0,5$
+\end{tabular}
+\end{center}
+and it is refuted on simple frames with $N$ non-central points for every $N\ge6$.
+\end{enumerate}
+\end{theorem}
+
+So among the non-central points of $\mathcal S$ the present arrows are $2\to2$, $3\to1$, $4\to3$, $5\to1$, $5\to2$, $5\to4$ and $6\to5$; the other $29$ are absent. In the coding of \cref{ch:frames-partitions-random-frames} (bit $6(i-1)+(j-1)$ for $y_i\to y_j$, with $y_i$ the point $i$) it is frame $17365471360$. Of the $3$-types with one variable that satisfy (i), (ii$'$), (iii), $\tau^\ddagger$ and $(0,\{A^e\})$ are the only two with a single $2$-type (by the same enumeration).
+
+\statementfigure{237}{Left: the configuration forced by the colours, three blocks $G'$, $D'$, $E'$ of $k$ points of the types $g_1$, $d_1$, $e_0$ with $4k^2$ absent arrows among them. Right: the exponent of the expected number of such triples as a function of $k/\log_{1/q}n$; it is negative from $\frac34$ on, and each block has at least $\frac78\log_{1/q}n$ points.}{fig:237}
+
+\Cref{fig:237} shows the configuration of part (a) and the exponent of its first moment.
+
+\begin{proof}
+(a) We follow the proof of \Sref{236}. Let $r$ have the type $\tau$ under some valuation of $\G_n$, and let $G_1$, $D$, $E$ be the sets of the points of type $g_1$, $d_1$, $e_0$.
+
+\emph{Facts.} (1) By (i) the three sets are not empty: a $1$-type in some $S_\sigma$ is the $1$-type of a successor of a successor of $r$, $t(\sigma)$ that of a successor, and $(c,\mathrm{col}(T))$ that of $r$. (2) Points of type $d_1$ and $e_0$ have only successors of colour $0$, so there is no arrow from $D\cup E$ to a point of colour $1$, in particular none into $G_1\cup D$. (3) Two given points have no common successor with probability $(1-p^2)^n$, and a given point has no successor with probability $q^n$. So with probability at least $1-n^2(1-p^2)^n-nq^n$ every two points have a common successor and every point has a successor. Then, as $D\ne\emptyset$ and a point of $D$ has no successor of colour $1$, no point lacks a successor of colour $0$ (\cref{prop:three-types}(a)), and every point has one of the $1$-types $g_0,g_1,d_1,e_0$. (4) By (iii) there are points of type $g_0$. Facts (1), (2) and (4) do not depend on $p$.
+
+\emph{Lemma.} Put $k_0=\lfloor\frac78\ell\rfloor$, so that $q^{k_0}\ge q^{7\ell/8}=n^{-7/8}$. With probability $1-o(1)$ the following holds: for every point $r$, every set $X$ of at most $k_0$ points, every set $Y$ of at most $3$ points disjoint from $X$, and every point $z$ (in $X$, in $Y$ or elsewhere), there is a successor $v\notin X\cup Y\cup\{r,z\}$ of $r$ that has no arrow into $X$, has an arrow to every point of $Y$, and satisfies $z\to v$.
+
+\emph{Proof of the lemma.} Fix $r,X,Y,z$. For a point $v\notin X\cup Y\cup\{r,z\}$ the event concerns the arrows $r\to v$, the arrows from $v$ into $X\cup Y$, and $z\to v$; these are different for different $v$. If $z=r$, the arrows $r\to v$ and $z\to v$ coincide and the probability is only larger; if $z\in X\cup Y$, the arrow $z\to v$ is not among the arrows from $v$. So the events for different $v$ are independent, and each has probability at least
+\[
+p\cdot q^{k_0}\cdot p^3\cdot p\ge p^5n^{-7/8}.
+\]
+There are at least $n-k_0-5$ such points $v$, so none of the events occurs with probability at most $\exp\bigl(-p^5n^{-7/8}(n-k_0-5)\bigr)\le\exp(-p^5n^{1/8}/2)$ for large $n$. There are at most $n\cdot n^{k_0+1}\cdot n^3\cdot n=n^{k_0+6}$ choices of $r,X,Y,z$, and
+\[
+n^{k_0+6}\le\exp\Bigl(\frac78\,\frac{(\ln n)^2}{\ln(1/q)}+6\ln n\Bigr).
+\]
+For fixed $p$, this times $\exp(-p^5n^{1/8}/2)$ tends to $0$. This proves the lemma.
+
+\emph{All three sets are large.} Suppose $|B|\le k_0$ for one of the sets $B\in\{G_1,D,E\}$, of $1$-type $u$. Let $Y$ consist of one point of each of the other two sets and one point of type $g_0$ (they exist by (1) and (4)). Apply the lemma with $X=B$ and a point $z$ of type $d_1$: if $B=D$, any $z\in D$ (so $z\in X$); otherwise the point of type $d_1$ in $Y$. The successor $v$ of $r$ that the lemma gives has colour $0$, since $z\to v$ and by (2) a point of type $d_1$ has only successors of colour $0$. Its $2$-type $\sigma_v\in T$ contains the $1$-types of the other two sets and $g_0$; it does not contain $u$, since $B$ is the set of all points of type $u$ and $v$ has no arrow into $B$; and by (3) it contains no other $1$-type. So $\sigma_v=(0,S^-_u)\in T$, against (ii$'$). Hence
+\[
+|G_1|,\ |D|,\ |E|\ \ge\ k:=k_0+1>\tfrac78\ell .
+\]
+
+\emph{The first moment.} Choose subsets $G'\subseteq G_1$, $D'\subseteq D$, $E'\subseteq E$ of $k$ points each; they are disjoint. By (2) the following arrows are absent: inside $D'$ (loops included), from $D'$ to $G'$, from $E'$ to $G'$ and from $E'$ to $D'$; these are $4k^2$ different arrows. The expected number of triples of disjoint $k$-sets with these $4k^2$ arrows absent is at most
+\[
+n^{3k}q^{4k^2}=\exp\bigl(\ln(1/q)\,k(3\ell-4k)\bigr)\le\exp\bigl(-\tfrac7{16}\ell^2\ln(1/q)\bigr)=\exp\Bigl(-\frac7{16}\,\frac{(\ln n)^2}{\ln(1/q)}\Bigr),
+\]
+since $k(3\ell-4k)$ is decreasing in $k$ for $k\ge\frac38\ell$ and equals $-\frac7{16}\ell^2$ at $k=\frac78\ell$. Altogether, with the lemma and (3),
+\[
+p_n(\tau)\le e^{-\frac7{16}(\ln n)^2/\ln(1/q)}+n^{k_0+6}e^{-p^5n^{1/8}/2}+n^2(1-p^2)^n+nq^n,
+\]
+and the first term dominates.
+
+(b) By (a), $p_n(\tau)\to0$, so $\neg\hat\tau\in\MLas_p$ by \cref{prop:types}(a): a frame validates $\neg\hat\tau$ iff no point has the type $\tau$ under any valuation. None of the $8{,}192$ types is a kernel type or a complete type (\cref{def:special-types}): kernel types have no $g_1$ and complete types no $d_1$, so both fail (i). By \cref{thm:L-depth-three}(c), each is realised at a non-central point of a simple frame with some number $j_\tau\ge6$ of non-central points; by \cref{thm:L-depth-three}(b), of simple frames with $N$ non-central points for every $N\ge j_\tau$; and by \cref{thm:L-depth-three}(d), which holds for every $p$, $\neg\hat\tau\notin L_p$. Directly: a derivation of $\neg\hat\tau$ in $L_p$ uses finitely many $\chi_\F$ with $\F\in\mathfrak A_p$. A simple frame with more points than each of these frames has only itself and the frame with one point and a loop as p-morphic images, and the latter is present for every $p$. So by \cref{lem:chi} it validates those $\chi_\F$, and it validates $\MLr$ since it has a central point; but it refutes $\neg\hat\tau$. Finally, let $\F\in\C$ realise $\tau$. If $\G_n\onto\F$, the valuation pulled back along the p-morphism gives a point of type $\tau$, so $p_n(\tau)\ge\Pr(\G_n\onto\F)$, and $\F$ is absent at $p$.
+
+(c) $\tau^\ddagger$ satisfies (i) to (iii) of \Sref{221}, and so (i), (ii$'$), (iii): $A^e$ contains $g_1,d_1,e_0$; $T=\{A^e\}$ contains no $2$-type $(c,S^-_u)$; and $g_0\in\{g_0,g_1,d_1,e_0\}$. It is a normal form (\cref{def:normal-form}). The formula $\delta_u$ holds at a point iff the point has a successor and its $1$-type is $u$: the four formulae state the colour and which colours the successors have. So $\alpha$ holds at a point iff its $2$-type is $A^e$, and $p\wedge\Diamond\top\wedge\Box\alpha$ holds iff its $3$-type is $\tau^\ddagger$; thus $\varphi^\ddagger$ is equivalent to $\neg\hat\tau^\ddagger$, and it lies in $\MLas_p\setminus L_p$ by (b).
+
+On $\mathcal S$, under the valuation given: point $1$ sees only $0$, of colour $0$, so it has type $d_1$; point $2$ sees $0$ and itself: $g_1$; point $3$ sees $0$ and $1$: $g_0$; point $4$ sees $0$ and $3$: $e_0$; point $5$ sees $0,1,2,4$: $g_0$; and $0$ sees both colours: $g_0$. So point $5$ and the central point $0$ have colour $0$ and see points of exactly the $1$-types $g_0,g_1,d_1,e_0$: both have the $2$-type $A^e$. Point $6$ has colour $1$ and the successors $0$ and $5$, so it has the $3$-type $\tau^\ddagger$. (So has point $1$, whose only successor is $0$.) $\mathcal S$ has no sink, and no proper congruence: this was checked by brute force over all $877$ divisions of its seven points into blocks. So it is simple. It lies in the family $T_6$ of \cref{thm:one-point-extensions}(d), and \cref{thm:L-depth-three}(b) extends it to simple frames with $N$ non-central points for every $N\ge6$, with $\tau^\ddagger$ at the point $6$.
+\end{proof}
+\evidence{One AI referee check (S237): every step of (a) for general $p$ (including the cases $z=r$ and $z\in X\cup Y$ of the lemma and the value of $k_0$), that \cref{thm:L-depth-three}(b) to (d) hold for every $p$, the formula $\varphi^\ddagger$ against the type on $\mathcal S$ under all $128$ valuations and on $200{,}000$ random frames, the simplicity of $\mathcal S$ over all $877$ divisions and its membership in $T_6$, the rate and root in \cref{rem:every-p}, and the counts $8{,}192$ and $2{,}048$ with its own enumeration. A program (\texttt{thm237\_check.py}) checks that the hypotheses of \Sref{221} imply those of \Sref{236}, the count $8{,}192$, that $\tau^\ddagger$ is a normal form satisfying both and is neither a kernel nor a complete type, the type at $6$ and the simplicity of $\mathcal S$ by brute force, the type on its extensions to $7$ and $8$ non-central points (simplicity at $7$), and the two terms of the bound in (a) for $p=0.01$ to $0.99$.}
+
+The refutation of the analogue of Conjecture~4.5 at every $p$, like the one at $p=\frac12$, has been checked by AI sessions only.
+
+\begin{remark}\label{rem:every-p}
+\emph{Why the proof works for every $p$ and the proof of \Sref{217} does not.} \Sref{217} works at the scale $\log n$: a set $D$ of $s$ points and two points cut off from it. For general $p$ the same calculation gives the rate $q^2/(p^2(2-p))$ per point of $D$ in place of $\frac23$ (the bad event of its proof has probability $p\cdot q^s(1-q^s)\cdot(1-q^2)$), and this is below $1$ only for $p^3-p^2-2p+1<0$, that is for $p>0.4450$ (the root of the cubic in $(0,1)$ is $0.445042$). Heuristically (this is not proved), with $m$ points cut off from $D$ the expected number at the scale $\log n$ is $n^{-m+\ln(1/c)/\ln(1/q)+o(1)}$ with $c$ of the order of $p$ or $p^2$; for small $p$ the gain $\ln(1/c)/\ln(1/q)\approx a\ln(1/p)/p$ ($a=1$ or $2$ according as $c$ is of the order of $p$ or of $p^2$), which comes from the many independent sets, beats any fixed $m$.
+In (a) the decay is at the scale $(\log n)^2$, and both the forced blocks and the first moment scale with $\ell=\log_{1/q}n$, so the exponent $-\frac7{16}\ell^2\ln(1/q)$ has the same shape for all $p$. The type $\tau^\dagger$ of \Sref{217} is itself among the $8{,}192$ (it satisfies the hypotheses of \Sref{221}), so by (a) it is never realised at every $p$; only the elementary bound of \Sref{217}(b) is limited to $p>0.4450$.
+
+\emph{What changes with $p$.} The types of (a) and the frames of (c) do not depend on $p$; only the rate does. The exponent $-\frac7{16}(\ln n)^2/\ln(1/q)$ is about $-\frac7{16}(\ln n)^2/p$ for small $p$ and shrinks in absolute value as $p\to1$; for small $p$ the failure term $e^{-p^5n^{1/8}/2}$ of the lemma makes the bound take effect only for larger $n$. The bound is effective only for astronomically large $n$: numerically, the sum of its first two terms falls below $1$ from $\ln n\approx318$, $199$, $140$, $111$, $90$, $72$ for $p=0.01$, $0.1$, $0.3$, $0.5$, $0.7$, $0.9$ (and from $312$, $193$, $131$, $98$, $72$, $42$ with the sharper per-point probability $p^5q^{k_0}$ that the check script uses). With $k_0=\lfloor(1-\varepsilon)\ell\rfloor$ the exponent improves to $-(1-\varepsilon)(1-4\varepsilon)(\ln n)^2/\ln(1/q)$, as for \Sref{221}. For $p=\frac12$, (a) is \Sref{236}.
+
+\emph{What it settles.} The failure of Conjecture~4.5 is not an artefact of the uniform distribution. For every $p$, the formula $\varphi^\ddagger$ is in $\MLas_p$, is refuted on simple frames of every size from seven points on (six non-central points), and is not derivable from $\MLr$ and the formulae $\chi_\F$ of any finite set of frames other than the frame with one point and a loop. It does not say whether $\MLas_p$ depends on $p$ at depth $3$ with one variable: the types realised at $p=\frac12$ by \Sref{223}, \Sref{226} and \Sref{227} have proofs at $p=\frac12$ only.
+
+\emph{Other types at other $p$.} \Sref{215}, \Sref{220} and \Sref{232} work at the scale $\log n$ and are proved at $p=\frac12$; by the first paragraph their methods need not extend to small $p$ (the type of \Sref{217} is covered by (a)). So for every $p\ne\frac12$ the $8{,}192$ types of (a) are the only never-realised $3$-types with one variable known, besides the kernel types.
+\end{remark}

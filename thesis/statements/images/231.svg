@@ -32,7 +32,7 @@
 <text x="335.0" y="183.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(b) |K_(c,α)| ≈ u/4 ≈ k/2 &lt; log n: every other bulk point is</text>
 <text x="345.0" y="203.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">sorted by which K-classes it misses (a second level)</text>
 <rect x="337.0" y="242.0" width="332.7" height="23.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
-<text x="345.0" y="258.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">H_σ: 82 to 290 points;  c = 0.0402, 0.0214</text>
+<text x="345.0" y="258.0" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">H_σ: 82 to 290 points;  c = 0.0402, 0.0213</text>
 <text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Theorem 229’s second moment, with one of r, y in D; the frames H_σ add</text>
 <text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">the K-classes, and borderline keys get a sign pattern as in Theorem</text>
 <text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">230.</text>
