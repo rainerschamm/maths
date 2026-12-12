@@ -559,3 +559,15 @@ Not reviewed by a person.
   All were fixed.
 
 Not reviewed by a person.
+
+209. Chapter 8 of the monograph, no limiting probability (13 December 2026). It covers the 12 statements 54, 71–74, 93, 94, 147, 159–161 and 166, with figures for 74, 94 and 161, and the bibliography entry for Arratia, Goldstein and Gordon (1989), cited by Theorem 161.
+- **Drafting.** Four AI sessions drafted it in parallel.
+  - Corollary 54 says in its statement that its lower-limit half rests on a floating-point grid.
+  - Theorem 73's pair bound, which the statement file took from the proof of Theorem 64, is written out, because chapter 6 only sketches that proof.
+  - Corollary 160 is kept with the parts that Theorems 161 and 166 use.
+- **Referee.** One independent AI session refereed the chapter and checked about 130 claims. It found no mathematical error. It confirmed the written-out pair bound, that 160 is uniform over the window as 161 needs, and the constants $\lambda^*=0.0898845$ and $1-e^{-\lambda^*}=0.0860$. Its findings, all fixed:
+  - Notation left over from the merge: the size of $Q$ was $g$ in one section and $k$ in the others, and $\lambda$ also stood for $U/2$.
+  - A remark said Corollary 160 gives the constant $c_*=0.0825$; it gives only that the upper limit is at least 0.0825. This is corrected in statement 93 too.
+  - About ten wording points.
+
+Not reviewed by a person.

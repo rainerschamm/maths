@@ -1,16 +1,1252 @@
 % Chapter 8 of Part 1. Plan: thesis/outline.md, chapter 8.
-% STATUS: skeleton, not yet written.
-%
-% - **Purpose.** Frames whose formula has no asymptotic probability, at $p = \tfrac12$ and as a function of $p$. This is the reason there are several almost sure logics (chapter 3).
-% - **Contents.**
-%   1. Through the lattice $\Lambda_n$: type E oscillates for $0.0491 < q < 0.2514$ (54); frame 221 below $q = 0.0687$ (56, homed in chapter 6).
-%   2. Absent at almost all sizes (71, 72) and present at the exceptional sizes (73), giving four five-point frames without a limit (**74**).
-%   3. A different kind: 93, and **94** (six six-point frames). For these the upper limit is exactly $1 - e^{-0.0899} = 0.0860$, by a Poisson limit: 159, 160 (h), **161**.
-%   4. Upper limit 1 by a cut-off (147); complete points (166).
-%   5. The gap between the sizes of 72 and 73. The same mechanism comes back at depth 3 (chapter 12).
-% - **Homes:** 54, 71, 72, 73, 74, 93, 94, 147, 159, 160 (h), 161, 166.
-% - **Figures.** 074, 094, 161.
+% STATUS: refereed by an AI session (13 December 2026; no mathematical errors; notation of the merged parts aligned; a wrong remark on the constant 0.0825 corrected; about ten smaller findings fixed), not reviewed by a person.
+% Sources: statements 54, 71-74, 93, 94, 147, 159-161, 166. Parts drafted by AI sessions from the statement files,
+% assembled and edited.
 
 \chapter{No limiting probability}\label{ch:no-limiting-probability}
 
-% To be written.
+For many frames the probability $\pi_n=\Pr(\G_n\onto\F)$ has no limit. Then $\chi_\F$ is neither almost surely valid nor almost surely refuted, and the different almost sure logics of \cref{sec:several-logics} come apart. This chapter collects the frames for which this is proved.
+
+The mechanism is always the same. Absence is proved by a first moment over configurations whose sizes are forced to be near $L=\log_{1/q}n$. The expected number of configurations depends on how close $n$ is to a point where the forced sizes fit exactly, that is, on the \emph{position} of $n$ (\cref{sec:tools}). At most positions it tends to $0$, and the frame has no partition. Near the favourable positions it is bounded away from $0$, or grows, and a second moment then shows that partitions exist there with probability bounded away from $0$, or tending to $1$.
+
+\Cref{sec:lattice-oscillation} treats frames whose behaviour depends on $p$ through the ratio of the lattice $\Lam_n$: frames of type E, and frame $221$. \Cref{sec:exceptional-sizes} gives four frames with four non-central points that oscillate at $p=\frac12$ between probability $0$ along a set of sizes of density $1$ and probability $1$ along an infinite set of the other sizes. \Cref{sec:limsup-below-one,sec:poisson-limit} give six frames with five non-central points of a different kind: their probability of a partition tends to $0$ along most sizes, and its upper limit is exactly $1-e^{-0.0899}\approx0.0860$, by a Poisson limit. \Cref{sec:cutoff-oscillation} gives eight more frames with upper limit $1$, and carries all of these to frames with further complete points.
+
+All results of this chapter except \Sref{54} are for $p=\frac12$. In the classifier they form the status OSCILLATING. At five non-central points it holds for $30$ classes: the six of \Sref{94}, the eight of \Sref{147}, and sixteen given by \Sref{83}(b) in \cref{ch:presence-by-construction}; at six non-central points for $54$ classes, with $255$ more that are known to be absent at almost all sizes only (\cref{ch:the-classification-of-small-frames}).
+
+% Chapter 8, part A: Oscillation through the lattice; absent at almost all sizes, present at the others. Drafted from statements 54, 71, 72, 73, 74; not reviewed by a person.
+
+\section{Oscillation through the lattice}\label{sec:lattice-oscillation}
+
+The first way in which a frame can fail to have a limiting probability comes from the lattice $\Lam_n=\{nq^{i}/L:i\in\mathbb Z\}$ of \cref{sec:tools}. Whether a frame has a partition can depend on which values $U_k/L$ are available, that is, on the position of $n$. When $q$ is small, consecutive points of $\Lam_n$ are far apart, and the best available sizes can be good at some positions and bad at others. Every interval of positions contains the position of $n$ for infinitely many $n$, so the probability of a partition then has different limits along different sequences of sizes.
+
+For the frames of type E (\cref{def:type-E}) the two parts of \cref{thm:type-E} give exactly this, with the exponents $\Psi(n)$ and $\Psi^{-}(n)$ defined before that theorem. Recall that $\Psi^{-}\le\Psi$, that both depend on $n$ only through its position, and that $\Phi_1(\gamma)=2+2\ln\gamma-\gamma$ and $\Phi_2(\beta)=1+\ln\beta-2\beta$.
+
+\begin{corollary}\stno{54}\label{cor:type-E-oscillating}
+Let $0.0491<q<0.2514$, that is, $0.7486<p<0.9509$. Then for every frame $\F$ of type E
+\[
+\liminf_{n\to\infty}\Pr(\G_n\onto\F)=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\onto\F)=1 .
+\]
+So $\chi_\F$ has no asymptotic probability: it is valid in almost all frames of some sizes and in almost none of others. The half $\limsup=1$ is proved in closed form, for $q_0<q<1$ with $q_0=0.0490381$. The half $\liminf=0$ rests on a floating-point computation of an explicit function of $q$ (see the proof).
+\end{corollary}
+
+\begin{proof}
+It suffices to find, for each such $q$, an interval of positions on which $\Psi^{-}\ge\delta$ and another on which $\Psi\le-\delta$, for some $\delta>0$. Each interval contains the position of $n$ for infinitely many $n$; along those sizes \cref{thm:type-E}(a), respectively (b), gives probability tending to $1$, respectively to $0$.
+
+\emph{Positions with $\Psi^{-}>0$ (closed form).} Take a position whose lattice contains $\gamma=3/(1+2q)$. Then it also contains $\beta=q\gamma=3q/(1+2q)$, and $\beta<1$ because $q<1$. So
+\[
+\Psi^{-}\ \ge\ \Phi_1(\gamma)+\Phi_2(q\gamma)=3\ln3-3\ln(1+2q)+\ln q=:v(q).
+\]
+We have $v'(q)=(1-4q)/(q(1+2q))$, so $v$ increases on $(0,\frac14)$ and decreases on $(\frac14,1)$ to $v(1)=0$. Hence $v(q)>0$ exactly for $q_0<q<1$, where $q_0=0.0490381$ is the root of $(1+2q)^{3}=27q$ in $(0,\frac14)$; for instance $v(0.0491)=0.00092$. As the position moves, the two lattice points $\gamma$ and $q\gamma$ move continuously and $q\gamma$ stays below $1$ nearby. So $\Psi^{-}\ge v(q)/2$ on an interval of positions.
+
+\emph{Positions with $\Psi<0$ (computed).} Let $\ell=\ln(1/q)$ and $\gamma_t=2\ell q/(1-q)$, the point with $\Phi_1(\gamma_t)=\Phi_1(\gamma_t/q)$. At the position whose lattice contains $\gamma_t$, the largest value of $\Phi_1$ on the lattice is $\Phi_1(\gamma_t)$, and
+\[
+\Psi=K(q):=\Phi_1(\gamma_t)+\max_{j\in\mathbb Z}G(\gamma_tq^{j}),
+\]
+with $G$ as before \cref{thm:type-E}. Evaluated in floating point on a grid of step $10^{-6}$ in $q$, the function $K$ is increasing and negative on $[0.04,q^{*})$, where $q^{*}=0.2514976$ is its root; for instance $K(0.2514)=-0.00059$. That $K$ is increasing and negative between the grid points is not proved. The function $\Psi$ is continuous in the position: it is a maximum over the lattice of continuous functions that tend to $-\infty$ at $0$ and at $\infty$ ($G$ is continuous at $1$, where both of its pieces equal $-1$). So $\Psi\le K(q)/2<0$ on an interval of positions.
+\end{proof}
+\evidence{One AI referee check (S54), which supplied the closed form for the half $\limsup=1$ and the continuity in the position. The half $\liminf=0$ rests on the evaluation of $K$ on a grid of step $10^{-6}$ in $q$, in floating point.}
+
+The proof gives more than the stated interval: oscillation for every $q$ in $(q_0,q^{*})=(0.0490381,\,0.2514976)$, with the same proviso for the half $\liminf=0$. Together with \Sref{53} (present for $q>0.2515$) this leaves only $q$ between $0.2514976$ and $0.2515$ without a statement. For $q<q_0$ the frames of type E are very probably absent (\cref{rem:type-E}), but that is a computation, not a proof.
+
+Frame $221$ behaves in the same way for smaller $q$: by \Sref{56} it is present for $q>1/(e\gamma_+)\approx0.068677$ and has lower limit $0$ and upper limit $1$ for $q<1/(e\gamma_+)$, again because the lattice becomes too coarse to meet the interval $[\frac1e,\gamma_+]$ at every position.
+
+In both cases the reason is arithmetic: for small $q$ the lattice is coarse. At $p=\frac12$ the lattice has ratio $2$, and the frames of type E and frame $221$ are present there. The next section shows that oscillation occurs at $p=\frac12$ as well, for a different reason.
+
+\section{Absent at almost all sizes, present at the others}\label{sec:exceptional-sizes}
+
+This section treats four frames with four non-central points, at $p=\frac12$. Their expected number of configurations has an exponent that is at most $0$ and reaches $0$ only when the lattice contains the point $2$. So the frames are absent along almost all sizes (\Sref{71} and \Sref{72}), but at the sizes where the lattice comes close enough to $2$ the polynomial factors take over, and a second moment shows that a partition then exists with probability tending to $1$ (\Sref{73}). Hence these frames have no limiting probability at $p=\frac12$ (\Sref{74}).
+
+Throughout, $p=q=\frac12$, $L=\log_2n$, and $\Lam_n=\{n2^{-i}/L:i\in\mathbb Z\}$.
+
+\subsection{The first moment}
+
+\begin{theorem}\stno{71}\label{thm:almost-absent}
+Let $p=\frac12$. Let $\F$ have non-central points $s$, $c$, $y$ such that
+\begin{itemize}
+\item $s$ has no loop and $N_s=\{s,c,y\}$;
+\item $N_c=\emptyset$;
+\item $c$ has no arrow to $y$.
+\end{itemize}
+Then
+\[
+\Pr(\G_n\onto\F)\le\exp\bigl(L\,\psi_O(n)+O(\log^{2}L)\bigr)+o(1),\qquad\psi_O(n)=\max_{\gamma\in\Lam_n}\Bigl(1+\ln\gamma-\frac\gamma2\Bigr)-\ln2\ \le\ 0,
+\]
+where the $O(\cdot)$ and the $o(1)$ are uniform in $n$. Moreover $\psi_O(n)=0$ only if $2\in\Lam_n$, and $\psi_O(n)\approx-\frac18(\gamma-2)^{2}$ for the point $\gamma$ of $\Lam_n$ nearest to $2$.
+\end{theorem}
+
+The function $1+\ln\gamma-\frac\gamma2$ is concave with its largest value $\ln2$ at $\gamma=2$, and its second derivative there is $-\frac14$; this gives the last two claims.
+
+\begin{proof}
+\emph{An event of small probability.} Outside an event of probability at most $e^{-L^{2}/4}$, no set of fewer than $L-2\log_2L$ points receives an arrow from every point. Indeed, for $j<L-2\log_2L$ we have $2^{-j}>L^{2}/n$, so the expected number of such sets with $j$ points is at most $n^{j}e^{-(n-j)2^{-j}}\le e^{(\ln2)L^{2}-(1-o(1))L^{2}}$, and $1-\ln2>\frac14$.
+
+\emph{What a partition contains.} Take an $\F$-partition and write $S$, $C$, $Y$ for the clusters of $s$, $c$, $y$. By \cref{lem:set-equations}, $S$ is independent and $Z(S)\setminus S=C\cup Y$; $C$ receives an arrow from every point, so outside the event above $|C|\ge L-2\log_2L$; no point of $C$ sends an arrow into $Y$; and, depending on whether $s\to y$ is an arrow of $\F$, either every point of $S$ sends an arrow into $Y$ or none does.
+
+So it suffices to bound the expected number of pairs $(S,Y)$ with $S$ independent, $Y\subseteq Z'=Z(S)\setminus S$ non-empty, $|Z'\setminus Y|\ge L-2\log_2L$, no arrow from $Z'\setminus Y$ into $Y$, and the arrows from $S$ into $Y$ as just described. Condition on $S$ and $Z'$, with $|S|=k$ and $|Z'|=z$. The conditions on a set $Y$ of $y$ points concern arrows that do not end in $S$, so they are independent of the conditioning, and they hold with probability at most
+\[
+2^{-y(z-y)}\,(1-2^{-y})^{k},
+\]
+since ``no point of $S$ sends an arrow into $Y$'' has probability $2^{-yk}\le(1-2^{-y})^{k}$. Let $X=|Z(S)\setminus S|$, which given that $S$ is independent is binomial with mean about $U_k=n2^{-k}$, and recall \eqref{eq:pgf-X} and \cref{lem:weighted-sums}.
+\begin{itemize}
+\item \emph{$y=1$.} The term is $z\,2^{-(z-1)}2^{-k}$, and $2^{-k}=U_k/n$. By \eqref{eq:pgf-X}, $\E[X2^{-X}]\le C(1+U_k)e^{-U_k/2}$. So this part is at most $\frac Cn\sum_ka_k(1+U_k)^{2}e^{-U_k/2}$. For $1\le U_k\le L^{3}$ put $\gamma=U_k/L\in\Lam_n$; as in the proof of \cref{lem:weighted-sums}, $a_k\le\exp\bigl(L(1+\ln\gamma)+O(\log^{2}L)\bigr)$, so the term is $\exp\bigl(L(1+\ln\gamma-\frac\gamma2-\ln2)+O(\log^{2}L)\bigr)\le\exp\bigl(L\psi_O(n)+O(\log^{2}L)\bigr)$. There are $O(\log L)$ such $k$, and the other $k$ are negligible as in the proof of \cref{lem:weighted-sums}.
+\item \emph{$y=2$.} The term is at most $16z^{2}4^{-z}(\frac34)^{k}$. Since $z\ge L-2\log_2L$, $4^{-z}\le2^{-z}L^{2}/n$; and $(\frac34)^{k}=2^{-0.415k}=(U_k/n)^{0.415}$. By \cref{lem:weighted-sums} with $\theta=\frac12$ this part is at most $n^{-1-0.415+1+o(1)}=n^{-0.415+o(1)}$.
+\item \emph{$y\ge3$.} Here $u=\min(y,z-y)\ge3$ and $z\ge L-2\log_2L+3$. As in the part $t\ge3$ of the proof of \Sref{66}, the terms add up to at most $Cz^{3}8^{-z}\le Cz^{3}2^{-z}L^{4}/n^{2}$, and by \cref{lem:weighted-sums} this part is $n^{-1+o(1)}$.
+\end{itemize}
+Adding the three parts and the event of the first paragraph gives the bound.
+\end{proof}
+\evidence{One AI referee check (S71), which confirmed that the bound is uniform in $n$ (as \Sref{72} needs) and noted that the error term is in fact $O(\log L)$. The classifier tests exactly these hypotheses; every class with at most five non-central points that satisfies them is absent or oscillating, none present.}
+
+There are four frames with four non-central points that satisfy the hypotheses. Writing ``14'' for the absent arrow $y_1\to y_4$, they are:
+\begin{center}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+frame & absent arrows & $s$ & $c$ & $y$\\
+\midrule
+13111 & 14 23 24 33 34 43 44 & $y_3$ & $y_2$ & $y_4$\\
+14139 & 13 23 24 34 43 44 & $y_4$ & $y_2$ & $y_3$\\
+15159 & 14 23 24 33 43 44 & $y_3$ & $y_2$ & $y_4$\\
+30077 & 12 24 32 34 44 & $y_4$ & $y_3$ & $y_2$\\
+\bottomrule
+\end{tabular}
+\end{center}
+In each, $y_1$ is a host for $y$ (\cref{def:host}).
+
+\begin{remark}\label{rem:almost-absent-excluded}
+\emph{The excluded sizes.} The exact expected number of configurations for frame $14139$, computed over one period of sizes:
+\begin{center}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+$L\approx$ & $20$ & $40$ & $80$ & $160$ & $320$ & $640$\\
+\midrule
+largest over a period & $0.41$ & $0.72$ & $1.2$ & $2.0$ & $3.1$ & $4.7$\\
+smallest over a period & $0.11$ & $0.028$ & $1.2\cdot10^{-3}$ & $2\cdot10^{-6}$ & $3\cdot10^{-12}$ & $4\cdot10^{-24}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest value grows like $c\sqrt L$, with $c$ rising slowly towards $1/(2\sqrt{2\pi})\approx0.199$ (it is $0.18$ to $0.19$ in the range of the table). So at the sizes where the lattice has a point very close to $2$, the first moment does not rule out a partition.
+
+\emph{Why the exponent can reach $0$.} The cluster $Y$ is a single point chosen among the roughly $L$ points of the class, cut off from $C$ and tied to $S$. That costs a factor $n^{-2}$ and gains the factor $L$ from the choice. In \Sref{70} the corresponding point was forced, not chosen; this is the difference between a bound of order $1/\log n$ there and an expected number of order $\sqrt{\log n}$ here.
+\end{remark}
+
+\begin{corollary}\stno{72}\label{cor:almost-absent-density}
+Let $p=\frac12$ and let $\F$ be as in \cref{thm:almost-absent}. There is a constant $K$ such that $\Pr(\G_n\onto\F)\to0$ along every sequence of sizes for which $\Lam_n$ has no point in the interval $2(1\pm KL^{-1/2}\log L)$. The sizes excluded by this condition have natural density $0$. In particular $\F$ is almost absent in the sense of \cref{def:categories}.
+\end{corollary}
+
+\begin{proof}
+Let $g(\gamma)=1+\ln\gamma-\frac\gamma2-\ln2$, so that $\psi_O(n)=\max_{\gamma\in\Lam_n}g(\gamma)$. The function $g$ is concave with $g(2)=0$, and $g''(\gamma)=-\gamma^{-2}\le-\frac19$ on $[1,3]$. So $g(\gamma)\le-\frac1{18}(\gamma-2)^{2}$ for $1\le\gamma\le3$, and $g(\gamma)\le-\frac1{18}$ elsewhere. Put $\varepsilon_n=KL^{-1/2}\log L$. If no point of $\Lam_n$ lies in $2(1\pm\varepsilon_n)$, then $\psi_O(n)\le-\frac29\varepsilon_n^{2}$ for large $n$, and $L\,\psi_O(n)\le-\frac29K^{2}\log^{2}L$. Choose $K$ so that this is below minus the term $O(\log^{2}L)$ of \cref{thm:almost-absent} by at least $\log^{2}L$; this is possible because that term is uniform in $n$. Then the bound of \cref{thm:almost-absent} is at most $e^{-\log^{2}L}+o(1)\to0$.
+
+\emph{Density.} $\Lam_n$ has a point in $2(1\pm\varepsilon_n)$ only if $f(n)=\log_2(n/L)$ is within $2\varepsilon_n$ of an integer. The function $f$ is increasing, and $f(n+1)-f(n)=(1+o(1))/(n\ln2)$. So among the sizes $n$ with $j\le f(n)<j+1$, which form an interval $[n_j,n_{j+1})$ with $n_{j+1}=(2+o(1))\,n_j$, at most $O(\varepsilon_{n_j}n_j)$ are excluded. Since $\varepsilon_n\to0$, the proportion of excluded sizes among the sizes up to $N$ tends to $0$.
+\end{proof}
+\evidence{One AI referee check (S72), which noted that the excluded proportion of the sizes up to $N$ is $O(\log L/\sqrt L)$, $L=\log_2N$.}
+
+\subsection{The second moment at the exceptional sizes}
+
+The four frames of the table can be described in a second way, which fits a second moment. The hypotheses below differ from those of \Sref{64} only in (O3): there $y$ has an arrow to $s$ and the arrow $c\to y$ is free. The proof follows the plan of \Sref{64}. The difference is in the numbers. In \Sref{64} the expected number of configurations is at least $n^{0.8}$, and crude bounds suffice. Here it is only of order $\sqrt L$, so every range of the second moment has to be bounded with nothing to spare, and one of the four frames ($13111$) needs a further argument. \textbf{The margin is small}: the main range must contribute only factors $1+o(1)$, and the convergence to $1$ is slow, of order $1/\sqrt{\log n}$.
+
+\begin{theorem}\stno{73}\label{thm:present-at-exceptional-sizes}
+Let $p=\frac12$. Let $\F$ have the non-central points $y,h,s,c$ such that
+\begin{itemize}
+\item[(O1)] $h$ is a host for $y$;
+\item[(O2)] among $h,s,c$ the only absent arrows are $c\to s$ and the loop at $s$;
+\item[(O3)] $y$ has an arrow to $c$ and none to $s$, and $c$ has no arrow to $y$.
+\end{itemize}
+The loop at $y$ and the arrow $s\to y$ may be present or absent. Let $K>0$, and let $(n_i)$ be an increasing sequence of sizes such that for every $n=n_i$ there is an integer $k$ with
+\[
+\bigl|\,n2^{-k}-2L\,\bigr|\le K\sqrt L,\qquad L=\log_2n .
+\]
+Then $\Pr(\G_{n_i}\onto\F)\to1$.
+\end{theorem}
+
+The condition on $n$ says that $\Lam_n$ has a point $\gamma$ with $|\gamma-2|\le KL^{-1/2}$. The four frames are $14139$ (loop at $y$, no arrow $s\to y$), $30077$ (loop, arrow), $13111$ (no loop, no arrow) and $15159$ (no loop, arrow), with $h=y_1$ and $s$, $c$, $y$ as in the table after \cref{thm:almost-absent}; they are the frames of that theorem. By (O1) to (O3) the sets of \cref{lem:set-equations} are $N_s=\{s,c,y\}$, $N_c=N_h=N_x=\emptyset$, and $N_y$ consists of $h$ and $c$, of $s$ if $s$ has no arrow to $y$, and of $y$ if $y$ has no loop.
+
+\begin{proof}
+\emph{Sizes.} Fix $n=n_i$ and the integer $k$ of the hypothesis. Put $U=n2^{-k}$ and $\tau=U/2$, so $|\tau-L|\le\frac K2\sqrt L$. For large $n$, $1.9L\le U\le2.1L$ and $L-\log_2L-2<k<L$. The size $b$ of the class will range over the \emph{window}
+\[
+\mathcal B=\{b\in\mathbb Z:\ L\le b\le L+\sqrt L\}.
+\]
+For $b\in\mathcal B$, $\mu_b=n2^{-b}\le1$ and $b<1.1L$ for large $n$. For a point $v$ let $\mathrm{Pre}(v)$ be the set of points other than $v$ that send an arrow to $v$, and $\mathrm{Zv}(v)$ the set of points other than $v$ that send none.
+
+\emph{Configurations.} A \emph{configuration} is a triple $\omega=(v,S,C)$ of a point $v$ and disjoint sets $S$, $C$ that do not contain $v$, with $|S|=k$ and $|C|\in\mathcal B$. Write $T=S\cup C$, $S^{+}=S\cup\{v\}$ and $T^{+}=T\cup\{v\}$. Let $H_\omega$ be the event that
+\begin{itemize}
+\item[(h1)] $S$ is independent, and no point of $C\cup\{v\}$ sends an arrow into $S$;
+\item[(h2)] no point of $C$ sends an arrow to $v$; for every point $u$ of $S$ the arrow $u\to v$ is present if $s\to y$ is an arrow of $\F$ and absent otherwise; and $v$ has a loop if and only if $y$ has one;
+\item[(h3)] every point outside $T^{+}$ sends an arrow into $S$;
+\item[(h4)] every point sends an arrow into $C$.
+\end{itemize}
+Let $W$ be the number of configurations for which $H_\omega$ holds. (h1) and (h2) prescribe the state of every arrow of $F_\omega=T^{+}\times S^{+}$, which has $f_b=(k+b+1)(k+1)$ elements when $|C|=b$. (h3) concerns arrows from outside $T^{+}$ into $S$, and (h4) arrows into $C$; the three sets of arrows are disjoint. So for $|C|=b$
+\[
+\varpi_b:=\Pr(H_\omega)=2^{-f_b}\,(1-2^{-k})^{n-k-b-1}\,(1-2^{-b})^{n},\qquad\E W=\sum_{b\in\mathcal B}N_b\varpi_b,\qquad N_b=n\binom{n-1}k\binom{n-1-k}b .
+\]
+
+\emph{$S$ determines the rest up to the choice of $v$.} If $H_\omega$ holds, then $Z(S)\setminus S=C\cup\{v\}$ by (h1) and (h3). So for a given set $S$ the configurations with $H_\omega$ correspond to points $v$ of $Z(S)\setminus S$, and there are at most $2L$ of them for large $n$, since $|C|<1.1L$. Write $H^{-}_\omega$ for the event defined like $H_\omega$ without (h4). Since $(1-2^{-b})^{-n}\le e^{2\mu_b}\le8$,
+\begin{equation}\label{eq:73-minus}
+\Pr(H^{-}_\omega)\le8\,\varpi_b .
+\end{equation}
+
+\emph{A configuration gives a partition.} Let $E_*$ be the event that for all points $v,w$, equal or not, $w$ has at least $5L$ successors in $\mathrm{Pre}(v)$ and at least $5L$ in $\mathrm{Zv}(v)$. As in \Sref{64}, the number of successors of $w$ in $\mathrm{Pre}(v)$ is at least a binomial variable with $n-2$ trials and success probability $\frac14$, and the same holds for $\mathrm{Zv}(v)$; so $\Pr(\neg E_*)\le2n^{2}e^{-n/40}$ for large $n$. Suppose that $E_*$ and $H_\omega$ hold, and put
+\[
+P_y=\{v\},\qquad P_s=S,\qquad P_c=C,\qquad P_h=\mathrm{Zv}(v)\setminus T,\qquad P_x=\mathrm{Pre}(v)\setminus T .
+\]
+These sets are disjoint and cover all points. Since $|T|<5L$, every point sends an arrow into $P_h$ and into $P_x$. By (h1) and (h3), $Z(S)=S\cup C\cup\{v\}$; by (h4), $Z(C)=\emptyset$. The points that send no arrow to $v$ are those of $P_h$, those of $C$, those of $S$ if $s$ has no arrow to $y$, and $v$ if it has no loop (h2); that is, $Z(\{v\})=\bigcup_{t\in N_y}P_t$. By \cref{lem:set-equations} this is an $\F$-partition. So it suffices to show that $\Pr(W=0)\to0$.
+
+\emph{The expected number tends to infinity.} For $0\le x\le\frac12$, $1-x\ge e^{-x-x^{2}}$; so $(1-2^{-k})^{n}(1-2^{-b})^{n}\ge\frac13e^{-U}$ for large $n$, as $\mu_b\le1$. Also $N_b\ge\frac12\,n\,n^{k+b}/(k!\,b!)$. With $f_b=k^{2}+kb+2k+b+1$, $n^{k}2^{-k^{2}}=U^{k}$ and $n^{b}2^{-kb}=U^{b}$,
+\[
+N_b\varpi_b\ \ge\ \frac1{12}\;n\,\frac{(U/4)^{k}}{k!}\,\frac{(U/2)^{b}}{b!}\,e^{-U}=\frac{\tau}{6}\cdot\frac{\tau^{k}e^{-\tau}}{k!}\cdot\frac{\tau^{b}e^{-\tau}}{b!},
+\]
+because $n=U2^{k}$ gives $n(U/4)^{k}=2\tau\cdot\tau^{k}$. The last two factors are Poisson probabilities with mean $\tau$. For an integer $r\ge1$, $r!\le e\sqrt r\,(r/e)^{r}$ gives
+\[
+\frac{\tau^{r}e^{-\tau}}{r!}\ \ge\ \frac1{e\sqrt r}\exp\Bigl(-\tau\,B\bigl(\tfrac r\tau\bigr)\Bigr),\qquad B(t)=t\ln t-t+1\le(t-1)^{2}.
+\]
+Both $k$ and every $b\in\mathcal B$ differ from $\tau$ by at most $(K+2)\sqrt L$ for large $n$ (for $k$, because $|k-L|\le\log_2L+2$). So $\tau B(r/\tau)\le(r-\tau)^{2}/\tau\le2(K+2)^{2}$ for $r=k$ and for $r=b$, and
+\begin{equation}\label{eq:73-first}
+N_b\varpi_b\ \ge\ c_K:=\frac1{60}\,e^{-4(K+2)^{2}}\quad\text{for every }b\in\mathcal B,\qquad\E W\ \ge\ c_K\,(\sqrt L-1)\ \longrightarrow\ \infty .
+\end{equation}
+So each size of the class contributes an amount of order $1$, and only their number, about $\sqrt L$, makes the expectation large. Without the condition on $n$ the Poisson probability of $k$ is exponentially small in $L$; that is \cref{thm:almost-absent}.
+
+\emph{The second moment.} $\E[W^{2}]=\sum_{\omega,\omega'}\Pr(H_\omega\wedge H_{\omega'})$ over all pairs of configurations $\omega=(v,S,C)$ and $\omega'=(v',S',C')$, with $|C|=b$ and $|C'|=b'$ in $\mathcal B$. Write $i=|S\cap S'|$, $m=k-i$, $I=S\cap S'$, $M=S\setminus S'$ and $M'=S'\setminus S$. We split the pairs into three ranges, $m>L/2$, $1\le m\le L/2$ and $m=0$, and show that they contribute at most $(1+o(1))(\E W)^{2}$, $o(\E W)$ and $(1+o(1))\E W$.
+
+\emph{Range I: $m>L/2$.} Then $2^{i}<2^{k}n^{-1/2}=\sqrt n/U$.
+
+\emph{One pair.} Let $D=T^{+}\cup T'^{+}$, so $|D|\le5L$. Keep of $H_\omega\wedge H_{\omega'}$ only the states prescribed on $F_\omega\cup F_{\omega'}$ and, for every point $u\notin D$, that $u$ sends an arrow into each of $S,C,S',C'$. The first has probability at most $2^{-f_b-f_{b'}+J}$, where $J=|F_\omega\cap F_{\omega'}|$ (and probability $0$ if the two prescriptions disagree). For the second, let $E_u$ be the event that $u$ sends an arrow into $S$ and into $C$, and $E'_u$ the same for $\omega'$. Then $\Pr(E_u)=e:=(1-2^{-k})(1-2^{-b})$ and $\Pr(E'_u)=e':=(1-2^{-k})(1-2^{-b'})$, both at least $\frac12$, and
+\[
+\Pr(E_u\wedge E'_u)=e+e'-1+\Pr(\neg E_u\wedge\neg E'_u)\le e\,e'\,\bigl(1+4\Pr(\neg E_u\wedge\neg E'_u)\bigr),
+\]
+because $e+e'-1\le ee'$ and $ee'\ge\frac14$. If $\neg E_u\wedge\neg E'_u$, then $u$ sends no arrow into $X\cup X'$ for some $X\in\{S,C\}$ and $X'\in\{S',C'\}$; and $n2^{-|X|}\le U$ for both choices of $X$. Put
+\[
+\Delta=\exp\Bigl(4n\sum_{X,X'}2^{-|X|-|X'|+|X\cap X'|}\Bigr).
+\]
+Then $\Delta\le e^{16U}\le n^{50}$ always. Say that the pair has a \emph{large overlap} if $|X\cap X'|>|X'|-2\log_2L$ for one of the four choices of $X,X'$; without one, every term of the sum is at most $U/(nL^{2})$, and $\Delta\le e^{16U/L^{2}}\le e^{34/L}$. The events for different $u\notin D$ are independent of each other and of the prescribed states. Since $e,e'\ge1-3L/n$ and $|D|\le5L$, the factors $(ee')^{-|D|}$ are $1+O(L^{2}/n)$, and $e^{n}\le2^{f_b}\varpi_b\,(1+o(1))$, likewise for $e'$. Altogether
+\begin{equation}\label{eq:73-pair}
+\Pr(H_\omega\wedge H_{\omega'})\le(1+o(1))\,\varpi_b\,\varpi_{b'}\,2^{J}\,\Delta,
+\end{equation}
+with an $o(1)$ that depends only on $n$.
+
+\emph{The number $J$.} Since $F_\omega=T^{+}\times S^{+}$, we have $J=|T^{+}\cap T'^{+}|\cdot|S^{+}\cap S'^{+}|$. Let $a_1=|S\cap C'|$, $a_2=|C\cap C'|$, $a_3=|C\cap S'|$ and $A=a_1+a_2+a_3$. Let $w$ be the number of the following five statements that hold: $v\in S'$; $v\in C'$; $v'\in S$; $v'\in C$; $v=v'$. At most one of them concerns $v$ alone and at most one $v'$ alone, and the last excludes the others, so $w\le2$. Then $|S^{+}\cap S'^{+}|\le i+w$ and $|T^{+}\cap T'^{+}|=i+A+w$, so
+\begin{equation}\label{eq:73-J}
+J\le(i+w)(i+A+w)\le i^{2}+iA+w\,(2i+A+2).
+\end{equation}
+
+\emph{Counting.} Fix $\omega$. The number of $\omega'$ with given $b'$, given $i,a_1,a_2,a_3$ and given truth values of the five statements is at most
+\begin{equation}\label{eq:73-count}
+(1+o(1))\,N_{b'}\Bigl(\frac{2L^{2}}n\Bigr)^{i+A}\Bigl(\frac{2L}n\Bigr)^{w}.
+\end{equation}
+Indeed, as in \Sref{64}, each prescribed common point of two of the sets $S,C,S',C'$ replaces a free choice among about $n$ points by a choice inside a set of at most $1.1L$ points, and so costs a factor at most $(1.1L)^{2}/(n-2L)$; and each of the five statements costs a factor at most $1.1L/(n-2L)$.
+
+\emph{Summing.} By \eqref{eq:73-pair}, \eqref{eq:73-J} and \eqref{eq:73-count}, the pairs with given $b,b',i,a_1,a_2,a_3$ and given statements contribute to $\E[W^{2}]$ at most $(1+o(1))\,N_b\varpi_b\,N_{b'}\varpi_{b'}\,\Delta$ times
+\[
+\Bigl(\frac{2L^{2}}n\Bigr)^{i+A}\Bigl(\frac{2L}n\Bigr)^{w}2^{\,i^{2}+iA+w(2i+A+2)}=\Bigl(\frac{2L^{2}2^{i}}n\Bigr)^{i}\Bigl(\frac{2L^{2}2^{i+w}}n\Bigr)^{A}\Bigl(\frac{8L\,4^{i}}n\Bigr)^{w}\le\Bigl(\frac{2L}{\sqrt n}\Bigr)^{i}\Bigl(\frac{5L}{\sqrt n}\Bigr)^{A}\rho_{i,w},
+\]
+where $\rho_{i,w}=(8L\,4^{i}/n)^{w}$, using $2^{i}/n<1/(U\sqrt n)$ and $U\ge1.9L$. Here $\rho_{i,0}=1$, $\rho_{0,w}\le8L/n$ for $w\ge1$, and $\rho_{i,w}\le1$ always, because $4^{i}/n<1/U^{2}$. There are at most $11$ combinations of the statements, and at most $(A+1)^{2}$ triples $(a_1,a_2,a_3)$ with a given sum.
+\begin{itemize}
+\item \emph{Without a large overlap}, $\Delta\le e^{34/L}$, and the sum over $i$, $A$ and the combinations is at most
+\[
+e^{34/L}\sum_{A\ge0}(A+1)^{2}\Bigl(\frac{5L}{\sqrt n}\Bigr)^{A}\Bigl[1+\frac{88L}n+11\sum_{i\ge1}\Bigl(\frac{2L}{\sqrt n}\Bigr)^{i}\Bigr]=1+o(1).
+\]
+\item \emph{With a large overlap}, the overlap is not $S\cap S'$, because $i<k-L/2<k-2\log_2L$. So $A>k-2\log_2L>L/2$, and with $\Delta\le n^{50}$ these pairs contribute at most $N_b\varpi_bN_{b'}\varpi_{b'}$ times $24\,n^{50}\sum_{A>L/2}(A+1)^{2}(5L/\sqrt n)^{A}\to0$.
+\end{itemize}
+Summing over $b,b'\in\mathcal B$, range~I contributes at most $(1+o(1))(\E W)^{2}$.
+
+\emph{Range II: $1\le m\le L/2$.} Fix $S$ and $S'$. For the given $S'$ at most $2L$ configurations $\omega'$ can have $H_{\omega'}$, and only if $S'$ is independent.
+
+For $\omega=(v,S,C)$ with $|C|=b$ let $a_3=|C\cap S'|$, and let $\zeta=1$ if $v\in S'$ and $\zeta=0$ otherwise. ``$S'$ independent'' prescribes the $k^{2}$ arrows of $S'\times S'$ to be absent. Of these, the arrows of $F_\omega\cap(S'\times S')=(T^{+}\cap S')\times(S^{+}\cap S')$ are prescribed by $H_\omega$ already; there are $(i+a_3+\zeta)(i+\zeta)$ of them. Drop (h3) and (h4) for the points of $S'$; what remains of them concerns arrows that start outside $S'$. Since $k^{2}-i^{2}=m(2k-m)$,
+\begin{equation}\label{eq:73-range2}
+\Pr(H_\omega\wedge S'\text{ independent})\le(1+o(1))\,\varpi_b\,2^{-m(2k-m)}\,2^{\,i\,a_3+\zeta(2i+a_3+1)},
+\end{equation}
+and the same bound with $8\varpi_b$ in place of $\varpi_b$ holds for $H^{-}_\omega$, by \eqref{eq:73-minus}.
+
+The points of $C\cap S'$, and $v$ if $\zeta=1$, lie in $M'$, which has $m$ points. So the number of $\omega$ with the given $S$, $b$, $a_3$ and $\zeta$ is at most $(1+o(1))\binom{n-1-k}b\bigl(\frac{mb}{n-b}\bigr)^{a_3}$ times $n$ (if $\zeta=0$) or $m$ (if $\zeta=1$). Also $2^{i}=n/(U2^{m})$, so $\frac{mb}{n-b}2^{i}\le m$ for large $n$, as $b<1.1L<U$.
+
+\emph{The configurations with $\zeta=0$.} Summing \eqref{eq:73-range2} over $a_3\le m$ with $\sum_{a\le m}m^{a}\le(2m)^{m}$, and then over the $\binom nk\binom km\binom{n-k}m$ pairs $(S,S')$,
+\begin{equation}\label{eq:73-zeta0}
+\sum_{S,S'}\ \sum_{\omega:\,\zeta=0}\Pr(H_\omega\wedge S'\text{ independent})\le3\,N_b\varpi_b\Bigl(\frac{2m\,k\,U^{2}2^{m}}n\Bigr)^{m}\le3\,N_b\varpi_b\Bigl(\frac{5L^{4}}{\sqrt n}\Bigr)^{m},
+\end{equation}
+using $\binom km\binom{n-k}m2^{-m(2k-m)}\le(kn2^{-2k}2^{m})^{m}$, $n2^{-2k}=U^{2}/n$, $kU^{2}\le5L^{3}$, $2m\le L$ and $2^{m}\le\sqrt n$. Each such $\omega$ is paired with at most $2L$ configurations $\omega'$. So these pairs contribute to $\E[W^{2}]$ at most $6L\sum_{m\ge1}(5L^{4}/\sqrt n)^{m}\cdot\E W=o(\E W)$.
+
+\emph{The configurations with $\zeta=1$.} Then $v\in S'$. Together with ``$S'$ independent'' this contradicts $H_\omega$ unless $v$ has no loop and the arrows from $I$ to $v$ are absent ($I\ne\emptyset$, because $i\ge k-L/2$). So it can happen only if $y$ has no loop and $s$ has no arrow to $y$, that is, for frame $13111$. For the other three frames range~II is finished.
+
+For frame $13111$ the bound ``at most $2L$ configurations $\omega'$'' is not enough, because \eqref{eq:73-range2} is now larger by the factor $2^{2i+a_3+1}$. Indeed $S\cup\{v\}$ is then an independent set of $k+1$ points, and each of its $k$-subsets is independent. In the sum of \eqref{eq:73-range2} over $a_3$ the term for $a_3$ is now at most $\bigl(2\cdot\frac{mb}{n-b}2^{i}\bigr)^{a_3}\le(2m)^{a_3}$, and $\sum_{a\le m}(2m)^{a}\le2\,(2m)^{m}$. With the $m$ choices of $v$ and $2^{2i}=n^{2}/(U^{2}4^{m})$ this gives, in place of \eqref{eq:73-zeta0},
+\begin{equation}\label{eq:73-zeta1}
+\sum_{S,S'}\ \sum_{\omega:\,\zeta=1}\varpi_b^{-1}\cdot\bigl(\text{the bound \eqref{eq:73-range2}}\bigr)\ \le\ 3\,N_b\Bigl(\frac{5L^{4}}{\sqrt n}\Bigr)^{m}\cdot\frac{4m\,n}{U^{2}4^{m}} .
+\end{equation}
+Now consider the possible points $v'$ of $\omega'$. Since $v'\notin S'$, either $v'\notin S\cup S'$ or $v'\in M$. For each $v'$ at most one $\omega'$ has $H_{\omega'}$.
+\begin{itemize}
+\item \emph{$v'\notin S\cup S'$.} Then $v'\ne v$, because $v\in S'$; so either $v'\in C$ or $v'\notin T^{+}$. The bound below is for the one configuration $\omega'$ with this $v'$, whatever the size of its class. For frame $13111$, $H_{\omega'}$ requires that there is no arrow between $v'$ and $S'$ in either direction, in particular none between $v'$ and $I$. If $v'\in C$, the arrows from $v'$ to $I$ are absent by (h1), and the $i$ arrows from $I$ to $v'$ are prescribed neither by $H^{-}_\omega$ nor by ``$S'$ independent''. If $v'\notin T^{+}$, drop also (h3) for the point $v'$; then none of the $2i$ arrows between $v'$ and $I$ is prescribed. So the probability of $H_\omega\wedge H_{\omega'}$ is at most the bound \eqref{eq:73-range2} times $8\cdot2^{-i}$, respectively $8\,(1+o(1))\,4^{-i}$. Summing over $v'$, the factor is at most
+\[
+8\,(1+o(1))\bigl(b\,2^{-i}+n\,4^{-i}\bigr)\le17\cdot\frac{4^{m}U^{2}}n .
+\]
+With \eqref{eq:73-zeta1}, these pairs contribute at most $204\,m\,(5L^{4}/\sqrt n)^{m}N_b\varpi_b$.
+\item \emph{$v'\in M$.} Suppose that $H_\omega\wedge H_{\omega'}$ holds and that $z$ is a point outside $T^{+}\cup S'$ that sends no arrow into $S'$. Then $z\in Z(S')\setminus S'=C'\cup\{v'\}$ and $z\ne v'$ (as $v'\in S\subseteq T^{+}$), so $z\in C'$, and $z$ sends no arrow to $v'$. Hence for every $z\notin T^{+}\cup S'$ the event
+\[
+G_z:\quad\text{not}\ \bigl(z\text{ sends no arrow into }S'\text{ and }z\to v'\bigr)
+\]
+holds. Since $v'\in S$, an arrow $z\to v'$ is an arrow into $S$; and $v'\notin S'$. So
+\[
+\Pr\bigl(z\text{ sends an arrow into }S,\text{ and }G_z\bigr)=1-2^{-k}-2^{-k}\cdot\tfrac12\le(1-2^{-k})(1-2^{-k-1}).
+\]
+These events for the at least $n-3L$ points $z$ are independent of each other, of the prescriptions on $F_\omega$ and of ``$S'$ independent''. So $\Pr(H^{-}_\omega\wedge S'\text{ independent}\wedge\bigcap_zG_z)$ is at most the bound \eqref{eq:73-range2} times $8\,(1+o(1))\,e^{-U/2}$. There are $m$ choices of $v'$. With \eqref{eq:73-zeta1}, these pairs contribute at most
+\[
+100\,m^{2}\,\frac{n\,e^{-U/2}}{U^{2}4^{m}}\Bigl(\frac{5L^{4}}{\sqrt n}\Bigr)^{m}N_b\varpi_b\le n\,e^{-U/2}\Bigl(\frac{5L^{4}}{\sqrt n}\Bigr)^{m}N_b\varpi_b ,
+\]
+and $n\,e^{-U/2}\le\exp\bigl(-(1-\ln2)L+\frac K2\sqrt L\bigr)\to0$.
+\end{itemize}
+Summing over $m\ge1$ and $b\in\mathcal B$: for frame $13111$, too, range~II contributes $o(\E W)$.
+
+\emph{Range III: $S=S'$.} Then $C\cup\{v\}=C'\cup\{v'\}=Z(S)\setminus S$, so $b=b'$. The pairs with $\omega=\omega'$ contribute $\E W$. If $v\ne v'$, then $v'\in C$, and $H_{\omega'}$ prescribes the $k$ arrows from $S$ to $v'$ and the $b-1$ arrows from $C\setminus\{v'\}$ to $v'$. None of them is prescribed by $H^{-}_\omega$. So $\Pr(H_\omega\wedge H_{\omega'})\le8\,\varpi_b\,2^{-k-b+1}$, and with at most $b$ choices of $v'$ these pairs contribute at most $16\,b\,2^{-k-b}\,\E W=o(\E W)$.
+
+\emph{Conclusion.} $\E[W^{2}]\le(1+o(1))(\E W)^{2}+(1+o(1))\E W$. By \eqref{eq:73-first}, $\E W\to\infty$ along $(n_i)$, so $\Pr(W=0)\le\E[W^{2}]/(\E W)^{2}-1\to0$. With $\Pr(\neg E_*)\to0$ the theorem follows.
+\end{proof}
+\evidence{Two AI referee checks (S73). The second recomputed every formula ($\Pr(H_\omega)$ exactly, $\E W$ about $0.12\sqrt L$ at $L\approx800$, the three ranges, the constant $17$, whose true value is about $10.4$) and ran a planted test ($200$ of $200$ for each frame). A simulation with all independent sets at $n=64$, $128$, $256$ found partition counts consistent with the exact expected numbers ($0.16$ to $0.21$), but cannot show the convergence to~$1$, which needs much larger $n$.}
+
+The counting \eqref{eq:73-count} follows the proof of \Sref{64}, which \cref{ch:presence-by-a-second-moment} only sketches; it is justified above more briefly than the rest. The bound on $\Pr(\neg E_*)$ and the passage from the kept requirements to \eqref{eq:73-pair} are written out above. The set $F_\omega$ is different here ($T^{+}\times S^{+}$ instead of $(T\times S)\cup(T^{+}\times\{v\})$), which is why \eqref{eq:73-J} and range~II differ. The places where the proof could fail are the three ranges of the second moment, in particular the claim that every overlap of two configurations other than $S\cap S'$ costs a power of $n$. The count is not clumped: for a fixed $v$, the expected number of configurations is of order $\sqrt L/n$, and two configurations with different points $v$ interact only through the arrows at those two points. The proof also works with $K=K(n)\to\infty$ slowly.
+
+\subsection{Four frames without a limiting probability}
+
+\begin{corollary}\stno{74}\label{cor:oscillating-at-half}
+Let $p=\frac12$ and let $\F$ be one of the frames $13111$, $14139$, $15159$, $30077$. Then
+\[
+\liminf_{n\to\infty}\Pr(\G_n\onto\F)=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\onto\F)=1 .
+\]
+So $\chi_\F$ has no asymptotic probability at $p=\frac12$: it is valid in almost all frames of most sizes, and fails in almost all frames of infinitely many other sizes. These frames are oscillating (\cref{def:categories}).
+\end{corollary}
+
+\begin{proof}
+The four frames satisfy the hypotheses of \cref{thm:almost-absent} and of \cref{thm:present-at-exceptional-sizes}. In both descriptions $s$ is the point without a loop, $c$ the point to which every point has an arrow, and $y$ the third point that has no arrow to $s$; the fourth point, $h=y_1$, is the host of $y$.
+
+\emph{Sizes with probability near $0$.} By \cref{cor:almost-absent-density} the probability tends to $0$ along every sequence of sizes for which no point of $\Lam_n$ lies in $2(1\pm KL^{-1/2}\log L)$, and these are all sizes outside a set of density $0$.
+
+\emph{Sizes with probability near $1$.} For an integer $k\ge5$ let $\phi_k(n)=n2^{-k}-2\log_2n$. For $n\ge2^{k+2}$ it increases with $n$, in steps of less than $2^{-k}$. And
+\[
+\phi_k(2^{k+1}k)=-2-2\log_2k<0,\qquad\phi_k(2^{k+2}k)=2k-4-2\log_2k>0 .
+\]
+So there is a size $n_k$ between $2^{k+1}k$ and $2^{k+2}k$ with $|\phi_k(n_k)|<1$. The sequence $(n_k)$ satisfies the hypothesis of \cref{thm:present-at-exceptional-sizes} with $K=1$, and the probability of an $\F$-partition tends to $1$ along it.
+\end{proof}
+\evidence{One AI referee check (S74), which confirmed that there are infinitely many exceptional sizes ($\phi_k$ is increasing on the interval used and changes sign there for $k\ge5$).}
+
+\statementfigure{74}{Left, frame $13111$ (the case of no loop at $y$ and no arrow $s\to y$), drawn by its absent arrows, with the host $h$ of $y$. Right, the sizes: along the sizes $n_k$ between $2^{k+1}k$ and $2^{k+2}k$ with $|n_k2^{-k}-2\log_2n_k|<1$ the probability of a partition tends to $1$ (\Sref{73}), and along a set of sizes of density $1$ it tends to $0$ (\Sref{72}).}{fig:74}
+
+\Cref{fig:74} shows the two kinds of sizes. Some remarks.
+\begin{itemize}
+\item \emph{How rare the exceptional sizes are.} For each $k$ the sizes with $|n2^{-k}-2L|\le K\sqrt L$ form an interval around $n_k\approx2^{k+1}k$ of relative width about $K/\sqrt k$. So among the sizes up to $N$ their proportion is of order $1/\sqrt{\log N}$: density $0$, but they are not sparse. Roughly one size in $\sqrt{\log_2n}$ is exceptional.
+\item \emph{A different reason.} The type E frames and frame $221$ (\cref{sec:lattice-oscillation}) oscillate for an arithmetic reason, a coarse lattice when $q$ is small. Here the lattice has ratio $2$; the exponent of the expected number is at most $0$ and reaches $0$ at exactly one position, and the frame has a partition only where the lattice comes close to that position. Only $p=\frac12$ is treated.
+\item \emph{What rests on what.} The half $\liminf=0$ rests on the first-moment bound of \cref{thm:almost-absent} alone. The half $\limsup=1$ rests on \cref{thm:present-at-exceptional-sizes}, a second moment with a small margin.
+\item \emph{In the classifier.} Before \cref{thm:present-at-exceptional-sizes} these four frames had the holding label \emph{almost absent}; they now have the status OSCILLATING. The same classifier rule, which also uses \Sref{83}, is the first rule for $16$ classes with five non-central points.
+\end{itemize}
+
+\emph{An open point: the gap between the two halves.} \Cref{thm:present-at-exceptional-sizes} needs a lattice point $\gamma$ with $|\gamma-2|\le KL^{-1/2}$, and \cref{cor:almost-absent-density} needs that no lattice point lies within $2KL^{-1/2}\log L$ of $2$. For the sizes in between, where the point of $\Lam_n$ nearest to $2$ satisfies $KL^{-1/2}<|\gamma-2|<K'L^{-1/2}\log L$, the expected number of configurations lies between a negative power of $L$ and $\sqrt L$, and neither argument applies as written. What is proved is $\liminf=0$, $\limsup=1$, and convergence to $0$ on a set of sizes of natural density $1$. The referee of \cref{thm:almost-absent} noted that its error term is in fact $O(\log L)$, so that \cref{cor:almost-absent-density} would need only $|\gamma-2|\ge K'\sqrt{\log L/L}$ and the gap would shrink to $KL^{-1/2}<|\gamma-2|<K'\sqrt{\log L/L}$; this has not been written out. The same mechanism, a first moment of order one inside a window of sizes of density zero, comes back at depth~$3$ (\cref{ch:types-of-depth-three}: \Sref{209} and \Sref{213}).
+
+% Chapter 8, part B1: Oscillation with an upper limit below one. Drafted from statements 93, 94, 159; not reviewed by a person.
+
+\section{Oscillation with an upper limit below one}\label{sec:limsup-below-one}
+
+The frames of \Sref{74} oscillate in the strongest way: the probability of a partition tends to $0$ along a set of sizes of density $1$ and to $1$ along an infinite set of other sizes. This section gives six frames with five non-central points that oscillate in a weaker way. Along most sizes the probability tends to $0$, by \Sref{92}; along infinitely many sizes it stays above a positive constant (\Sref{93}); but it never comes close to $1$: its upper limit is at most $0.0899$ (\Sref{159}). \Cref{sec:poisson-limit} shows that the upper limit is exactly $1-e^{-0.0899\ldots}=0.0860$ (\Sref{160}, \Sref{161}). Everything in this section is for $p=\frac12$, and $L=\log_2n$.
+
+\subsection*{The frames}
+
+The frames of this section have the core of the frames $46973$ and $40699$ of \cref{thm:mutual-pair-frames}: two points $\mathsf r,\mathsf q$ with loops and no arrows between them, and a third point $\mathsf t$ with a loop and no arrow to $\mathsf q$. In addition there is a point $y$ with a host $h$ (\cref{def:host}), and $y$ has arrows to all three of $\mathsf r,\mathsf q,\mathsf t$. Precisely, the non-central points are $h,y,\mathsf r,\mathsf q,\mathsf t$, and
+\begin{itemize}
+\item[(P1)] $h$ is a host for $y$;
+\item[(P2)] among $h,\mathsf r,\mathsf q,\mathsf t$ the only absent arrows are $\mathsf r\to\mathsf q$, $\mathsf q\to\mathsf r$ and $\mathsf t\to\mathsf q$;
+\item[(P3)] $y$ has arrows to $\mathsf r$, $\mathsf q$ and $\mathsf t$.
+\end{itemize}
+The loop at $y$ and the arrows from $\mathsf r,\mathsf q,\mathsf t$ to $y$ are free. By (P1) to (P3) the sets of \cref{lem:set-equations} are
+\[
+N_{\mathsf r}=\{\mathsf q\},\qquad N_{\mathsf q}=\{\mathsf r,\mathsf t\},\qquad N_{\mathsf t}=N_h=N_x=\emptyset,
+\]
+and $N_y$ consists of $h$, of those of $\mathsf r,\mathsf q,\mathsf t$ that have no arrow to $y$, and of $y$ if it has no loop. Sixteen classes with five non-central points satisfy (P1) to (P3). Ten of them are present by other theorems. The other six are the frames of this section; they are listed, with the names of their points, in \cref{tab:limsup-below-one}.
+
+\begin{table}[htbp]\centering
+\begin{tabular}{llcccc}
+\toprule
+class & absent arrows & $h,y,\mathsf r,\mathsf q,\mathsf t$ & arrows into $y$ & loop at $y$ & $e_y,i_y$\\
+\midrule
+$16096495$ & 15 24 25 34 35 43 45 55 & $y_1,y_5,y_3,y_4,y_2$ & none & no & $3,0$\\
+$16103279$ & 15 23 32 35 43 45 55 & $y_1,y_5,y_2,y_3,y_4$ & from $\mathsf r$ & no & $2,1$\\
+$16113007$ & 15 23 25 34 43 45 55 & $y_1,y_5,y_4,y_3,y_2$ & from $\mathsf q$ & no & $2,1$\\
+$20315515$ & 13 23 25 43 45 53 54 & $y_1,y_3,y_4,y_5,y_2$ & none & yes & $3,0$\\
+$20446587$ & 13 23 25 45 53 54 & $y_1,y_3,y_4,y_5,y_2$ & from $\mathsf r$ & yes & $2,1$\\
+$20446843$ & 13 23 24 45 53 54 & $y_1,y_3,y_5,y_4,y_2$ & from $\mathsf q$ & yes & $2,1$\\
+\bottomrule
+\end{tabular}
+\caption{The six classes of \Sref{94}, with five non-central points. An entry $ij$ in the second column is the absent arrow $y_i\to y_j$. The fourth column lists which of $\mathsf r,\mathsf q,\mathsf t$ have an arrow to $y$; $e_y$ is the number of them that have none, and $i_y=3-e_y$ (see the proof of \Sref{159}).}\label{tab:limsup-below-one}
+\end{table}
+
+For instance, class $16096495$ has $h=y_1$, $y=y_5$, $\mathsf r=y_3$, $\mathsf q=y_4$, $\mathsf t=y_2$: the absent arrows $y_3\to y_4$, $y_4\to y_3$ and $y_2\to y_4$ form the core; $y_1\to y_5$ is the arrow that the host lacks; and $y$ has no loop and receives no arrow from $y_2,y_3,y_4$.
+
+\subsection{Not absent}
+
+\begin{theorem}\stno{93}\label{thm:mutual-pair-hosted}
+Let $p=\frac12$ and let $\F$ satisfy \textup{(P1)} to \textup{(P3)}. For an integer $g$ let $\mathcal N_g$ be the set of sizes $n$ with
+\[
+2g+2\log_2g\ \le\ n2^{-g}\ \le\ 2g+2\log_2g+\sqrt g .
+\]
+Then there are constants $c_*>0$ and $g_0$ such that for every $g\ge g_0$ and every $n\in\mathcal N_g$
+\[
+\Pr(\G_n\text{ has an }\F\text{-partition})\ge c_* .
+\]
+In particular $\F$ is not absent.
+\end{theorem}
+
+\emph{The idea.} The proof follows that of \cref{thm:mutual-pair-frames}, with a single point $v$ as the cluster of $y$ and without the fourth cluster. In \cref{thm:mutual-pair-frames} the expected number of configurations is about $e^{1.1L}$. Here the single point $v$ is tied to each of the about $3L$ points of the three clusters, which costs $2^{-3L}$ against the $n$ choices of $v$; what remains is a constant. A constant expected number and a second moment of the same order give a probability bounded away from $0$, not a probability tending to $1$.
+
+\begin{proof}
+Throughout $n\in\mathcal N_g$, $g$ is large, and $C_0,C_1,\dots$ and $c_0,c_1,\dots$ are positive absolute constants. We write $u_k=n2^{-k}$.
+
+\emph{Sizes.} Put
+\[
+\varsigma=n2^{-g},\qquad r=g+1,\qquad\rho=n2^{-r}=\tfrac12\varsigma,\qquad t_0=g+\lceil\log_2g\rceil+3,\qquad I=\{t_0,t_0+1,\dots,t_0+\lfloor\sqrt g\rfloor\},
+\]
+and $M=t_0+\lfloor\sqrt g\rfloor$. The numbers $r$, $g$ and $t\in I$ will be the sizes of the clusters $R$, $Q$, $T$ of the points $\mathsf r$, $\mathsf q$, $\mathsf t$. Then:
+\begin{itemize}
+\item $2g\le\varsigma\le2.1\,g$, and $L=g+\log_2\varsigma$, so $g+1+\log_2g\le L\le g+1.1+\log_2g$;
+\item for $t\in I$: $u_t\le\varsigma2^{-(\log_2g+3)}\le\frac12$;
+\item all of $g$, $r$ and $t\in I$ lie between $L-\log_2L-2$ and $M\le L+3+\sqrt L$, and $u_g,u_r,u_t\le3L$.
+\end{itemize}
+
+\emph{Configurations.} A \emph{configuration} is a tuple $\omega=(v,R,Q,T)$ of a point $v$ and disjoint sets $R,Q,T$ that do not contain $v$, with $|R|=r$, $|Q|=g$ and $|T|=t\in I$. Write $\mathcal U=R\cup Q\cup T$ and $s=r+g+t$. Let $H_\omega$ be the event that
+\begin{itemize}
+\item[(f)] there is no arrow from $R$ to $Q$, from $Q$ to $R$, or from $T$ to $Q$;
+\item[(a)] for every point $u$ of $R$ the arrow $u\to v$ is present if $\mathsf r\to y$ is an arrow of $\F$ and absent otherwise; the same for the points of $Q$ with $\mathsf q\to y$ and for those of $T$ with $\mathsf t\to y$; and $v$ has a loop if and only if $y$ has one;
+\item[(d1)] every point outside $Q$ sends an arrow into $R$;
+\item[(d2)] every point outside $R\cup T$ sends an arrow into $Q$;
+\item[(d3)] every point sends an arrow into $T$.
+\end{itemize}
+Let $W$ be the number of configurations for which $H_\omega$ holds.
+
+\emph{The probability of one configuration.} Sort the arrows by where they end. Those that end in $R$ are subject to (f) if they begin in $Q$ and to (d1) otherwise; those that end in $Q$ to (f) if they begin in $R\cup T$ and to (d2) otherwise; those that end in $T$ to (d3); those that end in $v$ to (a) if they begin in $\mathcal U\cup\{v\}$. So the requirements concern disjoint sets of arrows, and
+\[
+\varpi_t:=\Pr(H_\omega)=2^{-F-s-1}(1-2^{-r})^{n-g}(1-2^{-g})^{n-r-t}(1-2^{-t})^{n},\qquad F=2rg+tg .
+\]
+The number of configurations with $|T|=t$ is $N_t=n\cdot\dfrac{(n-1)!}{r!\,g!\,t!\,(n-1-s)!}$, and $\E W=\sum_{t\in I}N_t\varpi_t$.
+
+\emph{$v$ and $R$ determine the configuration.} If $H_\omega$ holds, then $Q=Z(R)$ by (f) and (d1), and $R\cup T=Z(Q)$ by (f) and (d2), so $T=Z(Q)\setminus R$. So at most one configuration with given $v$ and $R$ has $H_\omega$.
+
+\emph{A configuration gives a partition.} For a point $v$ let $\mathrm{Pre}(v)$ be the set of points other than $v$ with an arrow to $v$, and $\mathrm{Zv}(v)$ the set of points other than $v$ without one. Let $E_*$ be the event that for all points $v,w$ the point $w$ has at least $5L$ successors in $\mathrm{Pre}(v)$ and at least $5L$ in $\mathrm{Zv}(v)$. For $z\notin\{v,w\}$ the arrows $w\to z$ and $z\to v$ are different, so each of these numbers is at least a binomial variable with $n-2$ trials and success probability $\frac14$, and $\Pr(\neg E_*)\to0$ (as in the proof of \Sref{64}). Suppose $E_*$ and $H_\omega$ hold. Put
+\[
+P_y=\{v\},\quad P_{\mathsf r}=R,\quad P_{\mathsf q}=Q,\quad P_{\mathsf t}=T,\quad P_h=\mathrm{Zv}(v)\setminus\mathcal U,\quad A=\mathrm{Pre}(v)\setminus\mathcal U .
+\]
+This is a cover by non-empty disjoint sets. As just seen, $Z(R)=Q$ and $Z(Q)=R\cup T$, and $Z(T)=\emptyset$ by (d3). The points that send no arrow to $v$ are those of $\mathrm{Zv}(v)$, and $v$ if it has no loop; by (a) the sets $R,Q,T$ lie in $\mathrm{Zv}(v)$ or in $\mathrm{Pre}(v)$ according to the arrows of $\F$, and $v$ has a loop if and only if $y$ has one; so $Z(P_y)=\bigcup_{c\in N_y}P_c$. As $|\mathcal U|\le3M<5L$, on $E_*$ every point sends an arrow into $P_h$ and into $A$, so $Z(P_h)=Z(A)=\emptyset$. By \cref{lem:set-equations} this is an $\F$-partition. Hence
+\[
+\Pr(\text{an }\F\text{-partition exists})\ge\Pr(W>0)-\Pr(\neg E_*) .
+\]
+
+\emph{Step 1: the expected number is bounded below.} We claim that $\E W\ge c_1$. We have $N_t\ge(1-o(1))\,n^{s+1}/(r!\,g!\,t!)$, and $(1-x)^{n}\ge(1-o(1))e^{-nx}$ for $x\le3L/n$. With $n^{g}2^{-rg}=\rho^{g}$, $n^{r}2^{-rg}=\varsigma^{r}$, $n^{t}2^{-tg}=\varsigma^{t}$ and $n2^{-s}=\varsigma\,2^{-(r+t)}$,
+\[
+N_t\varpi_t\ \ge\ (1-o(1))\ \frac\varsigma2\cdot\pi(g;\rho)\cdot\pi(r+t;\varsigma)\cdot\binom{r+t}r2^{-(r+t)}\cdot e^{-u_t} .
+\]
+The second and third factors are Poisson probabilities, and the fourth is the probability that a binomial variable with $r+t$ trials and probability $\frac12$ takes the value $r$. There is an absolute constant $c_0>0$ such that $\pi(j;\mu)\ge c_0/\sqrt\mu$ whenever $\mu\ge1$ and $|j-\mu|\le3\sqrt\mu$, and $\binom Nj2^{-N}\ge c_0/\sqrt N$ whenever $|j-N/2|\le\sqrt N$. (These are the local limit theorems in their crudest form; they follow from Stirling's formula, $j!\le e\sqrt j\,(j/e)^{j}$, and $\ln(1+x)\ge x-x^{2}$ for $|x|\le\frac12$.) Here:
+\begin{itemize}
+\item $\rho-g\in[\log_2g,\ \log_2g+\frac12\sqrt g]$, so $|g-\rho|\le3\sqrt\rho$;
+\item $r+t\in[2g+\log_2g+4,\ 2g+\log_2g+5+\sqrt g]$ and $\varsigma\in[2g+2\log_2g,\ 2g+2\log_2g+\sqrt g]$, so $|r+t-\varsigma|\le\sqrt g+\log_2g+5\le3\sqrt\varsigma$;
+\item $\frac12(r+t)-r=\frac12(t-r)\in[0,\ \frac12(\log_2g+4+\sqrt g)]$, which is at most $\sqrt{r+t}$.
+\end{itemize}
+And $e^{-u_t}\ge e^{-1/2}$. So
+\[
+N_t\varpi_t\ge(1-o(1))\,g\cdot\frac{c_0}{\sqrt{1.1g}}\cdot\frac{c_0}{\sqrt{2.1g}}\cdot\frac{c_0}{\sqrt{2.2g}}\cdot e^{-1/2}\ge\frac{c_0^{3}}{4\sqrt g},
+\]
+and $I$ has more than $\sqrt g$ elements. This proves the claim.
+
+\emph{Step 2: the second moment.} We have $\E[W^{2}]=\sum_{\omega,\omega'}\Pr(H_\omega\wedge H_{\omega'})$ over all pairs of configurations; the sizes $t$ of $T$ and $t'$ of $T'$ may differ. We show
+\begin{equation}\label{eq:93-second}
+\E[W^{2}]\le\E W+(1+o(1))\,(\E W)^{2}+o(1)\,\E W.
+\end{equation}
+Then $\Pr(W>0)\ge(\E W)^{2}/\E[W^{2}]\ge(1-o(1))\,\E W/(1+\E W)\ge(1-o(1))\,c_1/(1+c_1)$, because $x/(1+x)$ increases, and the theorem follows with $c_*=c_1/(2+2c_1)$.
+
+The pairs with $\omega'=\omega$ give $\E W$. A pair with $(v',R')=(v,R)$ and $\omega'\ne\omega$ has probability $0$. The other pairs are divided as follows.
+
+\emph{Pairs with $R'=R$ and $v'\ne v$.} If both events hold, then $Q'=Q$ and $T'=T$. The requirement (a) for $v'$ concerns the $s+1$ arrows from $\mathcal U\cup\{v'\}$ to $v'$, none of which is mentioned in $H_\omega$, as $v'\notin\mathcal U\cup\{v\}$. So these pairs contribute at most $\sum_\omega\varpi_t\cdot n2^{-s-1}\le\E W\cdot3L\,2^{-2g}=o(1)\,\E W$.
+
+\emph{Pairs with $R'\ne R$.} Use the nine cells $x_{XY'}=|X\cap Y'|$, $X\in\{R,Q,T\}$, $Y'\in\{R',Q',T'\}$, with sum $a$, and call the pair \emph{near} if $x_{RR'}>\frac34M$, \emph{swapped} if $x_{QR'}>\frac34M$, and \emph{far} otherwise, as in the proof of \cref{thm:mutual-pair-frames}. \Cref{lem:mutual-pair-coinciding} applies to the tuples $(R,Q,T,\emptyset)$ and $(R',Q',T',\emptyset)$: all sets have at most $M$ points, and the forbidden arrows are those of (f). For far pairs it gives $\Lambda\le\frac34Ma$ or $\Lambda\le Ma-\frac18M^{2}$, where $\Lambda$ is the number of arrows forbidden by (f) for both configurations.
+
+\emph{The arrows to $v$ and $v'$.} Call the arrows of (a) the \emph{anchor arrows} of $\omega$. Let $\ell$ be the number of anchor arrows of $\omega$ whose state is also prescribed by (f) or (a) of $\omega'$, plus the number of anchor arrows of $\omega'$ whose state is prescribed by (f) of $\omega$. An anchor arrow $u\to v$ of $\omega$ is an anchor arrow of $\omega'$ only if $v'=v$ and $u\in(\mathcal U\cap\mathcal U')\cup\{v\}$; it is forbidden by (f) of $\omega'$ only if $v\in\mathcal U'$ and $u\in\mathcal U\cap\mathcal U'$; and these two cases exclude each other. The same holds with the roles exchanged. So
+\begin{equation}\label{eq:93-anchor}
+\ell\le2a+1,\qquad\text{and }\ell=0\text{ if }a=0\text{ and }v'\ne v.
+\end{equation}
+
+\emph{One far pair.} As in the proof of \cref{thm:mutual-pair-frames} (the paragraph on one far pair), keep of $H_\omega\wedge H_{\omega'}$ the arrows prescribed by (f) and (a) of both configurations, which are $(F+s+1)+(F'+s'+1)-\Lambda-\ell$ arrows if the prescriptions do not contradict each other, and, for every point outside $\mathcal U\cup\mathcal U'\cup\{v,v'\}$, its requirements (d1) to (d3) for $\omega$ and for $\omega'$. With three requirements instead of four for an outside point, the argument there gives the analogue of \eqref{eq:79-pair}:
+\begin{equation}\label{eq:93-pair}
+\Pr(H_\omega\wedge H_{\omega'})\le(1+o(1))\,\varpi_t\,\varpi_{t'}\,2^{\Lambda+\ell}\,\Delta,\qquad\Delta\le\begin{cases}e^{C_4/L}&\text{without a large overlap,}\\ e^{C_4L}&\text{always,}\end{cases}
+\end{equation}
+where a \emph{large overlap} means $|X\cap X'|>|X'|-2\log_2L$ for some $X\in\{R,Q,T\}$, $X'\in\{R',Q',T'\}$. (The dropped requirements of the at most $6M+2$ points of $\mathcal U\cup\mathcal U'\cup\{v,v'\}$ have probability $1-O(L/n)$ each, which is the factor $1+o(1)$.)
+
+\emph{Counting.} Fix $\omega$ and $t'$. The number of $\omega'$ with $|T'|=t'$ and given cells of sum $a$ is at most $(1+o(1))N_{t'}(M^{2}/n)^{a}$, as in the proof of \cref{thm:mutual-pair-frames}. Among them, those with $v'=v$ are at most the fraction $2/n$.
+
+\emph{Summing over the far pairs.}
+\begin{itemize}
+\item $a=0$, $v'\ne v$: then $\Lambda=\ell=0$ and there is no large overlap. These pairs contribute at most $(1+o(1))\sum_{t,t'}N_t\varpi_tN_{t'}\varpi_{t'}=(1+o(1))(\E W)^{2}$.
+\item $a=0$, $v'=v$: then $\ell\le1$, and these pairs contribute at most $\frac4n(1+o(1))(\E W)^{2}$.
+\item $a\ge1$ and $\Lambda\le\frac34Ma$: by \eqref{eq:93-anchor} and \eqref{eq:93-pair} the pairs with a given pattern of cells contribute at most
+\[
+2(\E W)^{2}\Bigl(\frac{M^{2}}n\Bigr)^{a}2^{\frac34Ma+2a+1}\Delta\le4(\E W)^{2}\bigl(32M^{2}2^{\sqrt L}n^{-1/4}\bigr)^{a}\Delta ,
+\]
+because $2^{\frac34M}\le8n^{3/4}2^{\frac34\sqrt L}$. A large overlap has more than $L/3$ points, all counted in $a$, and then $e^{C_4L}(32M^{2}2^{\sqrt L}n^{-1/4})^{a}\le n^{-L/20}$.
+\item $a\ge1$ and $\Lambda\le Ma-\frac18M^{2}$: since $2^{M}/n\le2^{4+\sqrt L}$ and $a\le3M$, the pairs with this pattern contribute at most $4(\E W)^{2}(4M^{2}2^{4+\sqrt L})^{3M}2^{-M^{2}/8}e^{C_4L}\le(\E W)^{2}n^{-L/9}$.
+\end{itemize}
+There are at most $(a+1)^{9}$ patterns with a given $a$. So the far pairs contribute at most $(1+o(1))(\E W)^{2}$.
+
+\emph{The device.} For a set $U$ of at most $5M$ points let $H^{-U}_\omega$ be the event defined like $H_\omega$ but without the requirements (d1) to (d3) of the points of $U$. As in \eqref{eq:79-device}, $\Pr(H^{-U}_\omega)\le(1+o(1))\varpi_t$, and $H^{-U}_\omega$ says nothing about an arrow that begins and ends in $U$ unless it is prescribed by (f) or (a) of $\omega$.
+
+\emph{The near pairs.} Let $x_{RR'}>\frac34M$, and let $M_1,M',m,K,J',j$ and $U=R\cup Q\cup M'\cup J'$ be as in the proof of \cref{thm:mutual-pair-frames}; again $1\le m<r-\frac34M<L/4$. Here and for the swapped pairs, $O$ denotes the set of points outside $\mathcal U$. The conditions (N1) and (N2) there follow from (f) of $\omega'$ and concern arrows between points of $U$. As shown there, none of the arrows used is prescribed by (f) of $\omega$ (the arrows from a point of $M'\cap T$ to $K$ are, and for that reason such a point gets only the factor $2^{-(g-j)}$). Some may be anchor arrows of $\omega$, namely those that end in $v$, if $v\in M'\cup J'$ (note $v\notin\mathcal U$); these we do not use. So:
+\begin{itemize}
+\item if $v\in M'$, of the arrows between $K$ and $v$ only those from $v$ to $K$ are used, and $v$ gets the factor $2^{-(g-j)}$, like a point of $T$. The sum of $\prod\gamma_z$ over the $m$-sets $M'$ is then at most $\frac1{m!}\bigl((t+1)2^{-(g-j)}+n4^{-(g-j)}\bigr)^{m}\le\frac1{m!}\bigl(4^{j}\cdot13L^{2}/n\bigr)^{m}$, because $(t+1)\varsigma+\varsigma^{2}\le13L^{2}$ (here $t\le1.1L$ and $\varsigma\le2.1L$);
+\item if $v\in J'$, we use only the arrows from $v$ to $R\cap R'$ (those from $R\cap R'$ to $v$ are anchor arrows of $\omega$; the arrows between $v$ and $M'$ are not used), and $v$ gets the factor $2^{-(r-m)}$. The sum of $\prod\gamma'_y$ over the $j$-sets $J'$ is then at most $\frac1{j!}\bigl(n4^{-r}+3M4^{-(r-m)}+2^{-(r-m)}\bigr)^{j}\le\frac1{j!}\bigl((2\rho^{2}+\rho2^{m})/n\bigr)^{j}$.
+\end{itemize}
+With the choices of $M_1$ and $K$ as there, the near pairs with a given $\omega$ and $m$ have, summed over the sets $R'$ and $Q'$, total probability at most
+\[
+(1+o(1))\,\varpi_t\,\frac{L^{m}}{m!}\Bigl(\frac{13L^{2}}n\Bigr)^{m}\sum_{j\ge0}\frac1{j!}\Bigl(\frac{L\,(2\rho^{2}+\rho2^{m})\,4^{m}}n\Bigr)^{j}\le2\varpi_t\Bigl(\frac{13L^{3}}n\Bigr)^{m},
+\]
+because $8^{m}<n^{3/4}$.
+
+It remains to sum over $v'$; the set $T'$ is determined by $R'$ and $Q'$. If $v'=v$ or $v'\in U$, bound the probability of (a) for $\omega'$ by $1$: these are at most $4M+1\le5M+1$ points. Otherwise the $r+g$ arrows from $R'\cup Q'$ to $v'$ begin in $U$ and end outside $U\cup\{v\}$. They are not prescribed by $H^{-U}_\omega$ (a prescription of $\omega$ for an arrow that ends in $v'$ could only be a requirement (d) of its first point, which lies in $U$), and they are not among the arrows of (N1) and (N2). So (a) costs a further factor $2^{-(r+g)}$ for each such $v'$, and $n2^{-(r+g)}=o(1)$. Hence the near pairs contribute at most
+\[
+(5M+2)\sum_\omega\sum_{m\ge1}2\varpi_t\Bigl(\frac{13L^{3}}n\Bigr)^{m}\le\frac{C_5L^{4}}n\,\E W.
+\]
+
+\emph{The swapped pairs.} The same, with the argument for swapped pairs in the proof of \cref{thm:mutual-pair-frames}: $|R'|=r>g=|Q|$ holds here too, and the fourth class is empty. Again the arrows that end in $v$ are not used. If $v\in M'$, it gets the factor $2^{-(g-j)}$ in place of $4^{-(g-j)}$, which multiplies the sum over the sets $M'$ by at most $1+m'2^{g-j}/n\le2$; if $v\in J'$, it gets $2^{-r}$, which adds the term $2^{-r}=\rho/n$ to the sum for $J'$. The bound $2\varpi_t(8L^{3}/n)^{m'}$ becomes $4\varpi_t(8L^{3}/n)^{m'}$, and the sum over $v'$ is as for the near pairs: at most $\frac{C_5L^{4}}n\E W$.
+
+This proves \eqref{eq:93-second}.
+\end{proof}
+\evidence{Two AI referee checks (S93). The first carried the changes through the far, near and swapped arguments of \cref{thm:mutual-pair-frames}, confirmed the formula for $\varpi_t$ by enumerating all $2^{25}$ frames on five points for four choices of the sizes, and confirmed the passage to a partition by planting configurations in small frames for all sixteen classes. The second found step~1 complete, and step~2 proved in full by part~(c) of \Sref{160}, which uses the window only through facts that hold for the sizes $\mathcal N_g$ as well.}
+
+\begin{remark}\label{rem:mutual-pair-hosted}
+(a) \emph{How fully this is written out.} The sizes, the configurations, the passage to a partition, step~1 and the treatment of the point $v$ in step~2 are written out. The bound \eqref{eq:93-pair} for one far pair and the sums for the near and swapped pairs are those of \cref{thm:mutual-pair-frames}, with the changes stated; \cref{lem:mutual-pair-coinciding} is used as it stands, with an empty fourth class. A self-contained version of step~2, with a wider window for $|T|$, is part of the proof of \Sref{160} in \cref{sec:poisson-limit}.
+
+(b) \emph{The numbers.} The constant $c_*$ of the proof is small, because step~1 uses only some of the sizes and crude constants. Numerically, the expected number of configurations of all sizes at the best sizes $n$ is $0.049$, $0.039$, $0.046$, $0.054$, $0.061$, $0.067$ at $L\approx20,\dots,640$ and $0.085$ at $L\approx40960$. \Sref{160} shows that the upper limit is at least $\lambda^*/(1+\lambda^*)=0.0825$, and \Sref{161} gives exactly $0.0860$.
+
+(c) \emph{Which frames.} Of the sixteen classes with five non-central points that satisfy (P1) to (P3), six satisfy the hypothesis of \Sref{92} as well (\Sref{94}); the other ten are present by other theorems.
+
+(d) \emph{Not simulated.} A partition of this kind needs $n$ far beyond any size that can be examined, and at the sizes of $\mathcal N_g$ only a few per cent of the frames would have one.
+\end{remark}
+
+\subsection{No limiting probability}
+
+\begin{corollary}\stno{94}\label{cor:no-limit-below-one}
+Let $p=\frac12$ and let $\F$ satisfy the hypotheses of \Sref{92} and of \Sref{93}. Then
+\[
+\liminf_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})\ge c_*>0 .
+\]
+So $\chi_\F$ has no asymptotic probability, and $\F$ is oscillating. This holds for the six classes $16096495$, $16103279$, $16113007$, $20315515$, $20446587$ and $20446843$ of \cref{tab:limsup-below-one}.
+\end{corollary}
+
+\begin{proof}
+By \Sref{92} the probability tends to $0$ along every sequence of sizes outside a set of density $0$. By \Sref{93} it is at least $c_*$ for all $n$ in the sets $\mathcal N_g$, $g\ge g_0$, which are not empty. That the six classes satisfy both sets of hypotheses is checked by the classifier.
+\end{proof}
+\evidence{Two AI referee checks (S94); the second built the six frames again from (P1) to (P3) and found that $S_0=\{y,\mathsf r,\mathsf q,\mathsf t\}$ is the only proper subset that is neither excluded nor crudely bounded. The hypotheses are checked for the six classes by the classifier.}
+
+\statementfigure{94}{Left: class $16096495$, one of the six classes of \cref{tab:limsup-below-one}, drawn by its absent arrows: the mutual pair $\mathsf r,\mathsf q$ with the leaf $\mathsf t$, and the point $y$ with its host $h$. Right: the upper limit of the probability of a partition, $1$ for the frames of \Sref{74} and $0.0860$ for these six.}{fig:94}
+
+\Cref{fig:94} shows one of the six frames. Three remarks place the corollary.
+
+\emph{The two theorems are consistent.} The sizes of $\mathcal N_g$ must be exceptional in the sense of \Sref{92}. They are. For $n\in\mathcal N_g$ and $k=g$ we have $n2^{-k}=\varsigma=2g+O(\sqrt g)$, and the number $K=\lfloor L-\log_2L\rfloor$ of \Sref{92} is $g$ or $g+1$. So $n2^{-k}/(2K)=1+O(g^{-1/2})$, and $\varphi$ of it is $O(1/g)$, below the threshold $2(C+1)\ln L/L$ of \Sref{92}.
+
+\emph{How this differs from \Sref{74}.} There the upper limit is $1$: at the exceptional sizes the expected number of configurations grows like $\sqrt L$, and a partition exists almost surely. Here the expected number at the best sizes stays bounded, and the probability of a partition never comes close to $1$. By \Sref{159} below the upper limit is at most $0.0899$; by \Sref{160} and \Sref{161} it is exactly $1-e^{-\lambda^*}=0.0860$. In terms of the formula: $\chi_\F$ is valid in almost all frames of most sizes, and at the sizes of $\mathcal N_g$ it fails in a positive proportion of the frames, about one in twelve.
+
+\emph{In the classifier.} These six classes have the status OSCILLATING (rule \texttt{anchoredMutualPair} together with \texttt{criterionWithTies}), and this rule is the first rule for exactly these six classes with five non-central points (\cref{ch:the-classification-of-small-frames}). The other oscillating classes with five non-central points, sixteen by \Sref{83}(b) (which extends \Sref{71} and \Sref{73}) and eight by \Sref{147}, have upper limit $1$.
+
+\subsection{The upper limit is at most 0.0899}
+
+\Sref{92} bounds the one critical set of small clusters only up to a power of $\log n$. The next theorem counts that set exactly. Its partitions with a single-point cluster for the hosted point are determined by two clusters, so the union bound over them counts each partition once, and its value can be computed to the constant. All other partitions contribute $o(1)$.
+
+Let $\Phi$ be the standard normal distribution function, and
+\[
+\lambda(a)=\frac{e^{-a^{2}}}{2\pi}\,\Phi(a),\qquad\lambda^{*}=\max_{a\in\mathbb R}\lambda(a)=0.08988\ldots,
+\]
+attained at the root $a^{*}=0.3067\ldots$ of $e^{-a^{2}/2}/\sqrt{2\pi}=2a\,\Phi(a)$. (In terms of the standard normal density $\phi$, $\lambda(a)=\phi(a)^{2}\Phi(a)$; we avoid the letter $\varphi$, which denotes $w-1-\ln w$.)
+
+\begin{theorem}\stno{159}\label{thm:limsup-below-one}
+Let $p=\frac12$ and let $\F$ satisfy \textup{(P1)} to \textup{(P3)} and
+\begin{itemize}
+\item[(H1)] $\mathsf t\not\to y$, and $\mathsf r\not\to y$ or $\mathsf q\not\to y$;
+\item[(H2)] every $S\subsetneq V$ other than $S_0=\{y,\mathsf r,\mathsf q,\mathsf t\}$ is excluded or crudely bounded in the sense of \Sref{88}.
+\end{itemize}
+Then:
+\begin{enumerate}[label=(\arabic*)]
+\item $\Pr(\G_n\text{ has an }\F\text{-partition})\le\dfrac1{2\pi}+o(1)=0.1592+o(1)$;
+\item $\limsup_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})\le\lambda^{*}=0.0899$;
+\item more precisely, let $d(n)=\min_{k\ge1}|n2^{-k-1}-k|/\sqrt k$. Along every sequence of sizes with $d(n)\to\infty$ the probability tends to $0$; along every sequence with $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a$ for integers $k_n$, its upper limit is at most $\lambda(a)$.
+\end{enumerate}
+\end{theorem}
+
+The hypotheses hold for exactly the six classes of \cref{tab:limsup-below-one} (they need five non-central points, so no frame with fewer satisfies them). Together with \Sref{94},
+\[
+0<\limsup_{n\to\infty}\Pr(\G_n\text{ has an }\F\text{-partition})\le0.0899 .
+\]
+
+\begin{proof}
+We use the notation of the proofs of \Sref{88} and \Sref{90}, with $q=\frac12$: $L=\log_2n$, $M=|V|=6$, the thresholds $B_j$, the numbers $\tau$ and $K_1$, good and bad configurations. From part~2 on, $r,g,t$ denote the sizes of the clusters of $\mathsf r,\mathsf q,\mathsf t$, as in \Sref{93}, and $u_k=n2^{-k}$.
+
+\emph{1. Which partitions matter.} First the set $S_0$. Its large points are the central point $x$ and $h$. \ref{cond:E1} fails: $h$ has a loop and arrows to and from the central point. The patterns of the large points are $S_0$ (for $x$) and $\{\mathsf r,\mathsf q,\mathsf t\}$ (for $h$, as $h\not\to y$ and $h$ has arrows to $\mathsf r,\mathsf q,\mathsf t$ by (P2)); both are reached from all small points ($\mathsf r,\mathsf q,\mathsf t\to h$ by (P2), and $y\to h$ as $h$ is a host). So $\Pi^{*}_{S_0}=\{S_0,\{\mathsf r,\mathsf q,\mathsf t\}\}$, \ref{cond:E2} fails, and the forced points are $\mathsf r,\mathsf q,\mathsf t$; $y$ is not forced. \ref{cond:E3} fails because $h$ has arrows to and from $\mathsf r,\mathsf q,\mathsf t$. In the sense of \Sref{90}, $S_0$ has these roles: the core is the cycle $\{\mathsf r,\mathsf q\}$; $\mathsf t$ is a leaf of $\mathsf q$ with own pair $(\mathsf t,\mathsf q)$; $y$ is paid, and the pairs $(z,y)$ with $z\in\{\mathsf r,\mathsf q,\mathsf t\}$ and $z\not\to y$ are given to $y$. There are no other absent pairs among $\mathsf r,\mathsf q,\mathsf t$, and $y$ has arrows to all three, so $d_{\mathsf t}=0$ and $m_{\mathsf t}=1$ (the pair $(\mathsf t,y)$, by (H1)), and $\mathsf t$ is a tied leaf: $\delta_{\mathsf q}=\log_24-0=2$ and $\delta_{\mathsf r}=0$. The paid point has $e_y=|\{z:z\not\to y\}|\ge2$ by (H1), and $i_y=3-e_y$ pins. Its gain at size $k$ is $k(e_y-1)+i_y\log_2\frac1{1-2^{-k}}$, which at $k=1$ is $e_y-1+i_y=2$. So costs and gains are equal, (S) fails with equality, and $S_0$ is sharply bounded with equality (\cref{def:sharply-bounded-equality}). For $k\ge2$ the gain is at least
+\[
+\gamma'=\min_{k\ge2}\Bigl(k(e_y-1)+i_y\log_2\frac1{1-2^{-k}}\Bigr)=\begin{cases}2+\log_2\frac43=2.415&(e_y,i_y)=(2,1),\\ 4&(e_y,i_y)=(3,0).\end{cases}
+\]
+
+\emph{The decomposition.} By step~1 of the proof of \Sref{88}, every $\F$-partition has a $j\in\{0,\dots,M\}$ such that no cluster has its size in $(B_j,B_{j+1}]$; take the least, and let $S$ be the set of points whose clusters have at most $b=B_j$ points. So every partition falls under one of these cases.
+\begin{itemize}
+\item[(A)] $S\ne S_0$. By (H2) and the proof of \Sref{88}, the sum over the configurations of each such pair $(j,S)$ is at most $n^{-Mb}+\max\bigl(e^{Mb\omega L-p^{2M}n/2},\,n^{-Mb},\,2b^{M}2^{-L^{2}/2}\bigr)$, and the sets excluded by \ref{cond:E1} contribute $2\cdot2^{-3L^{2}}$ in all. Together $o(1)$. These bounds do not depend on the position of $n$.
+\item[(B)] $S=S_0$ and the configuration is bad: at most $n^{-Mb}$ for each $j$.
+\item[(C)] $S=S_0$, the configuration is good, and $|P_y|\ge2$. The computation for sets that are sharply bounded with leaves in the proof of \Sref{90}, with the roles above, applies word for word, except that the sum over the sizes $k_y$ of the paid point $y$ runs over $k_y\ge2$ only, as in part~1 of the proof of \Sref{91}. The tied leaf has $\theta=2^{-k_y}\le\frac12$; \cref{lem:capped-clusters} is applied for each fixed $k_y\ge2$, with $\theta$ constant in the summed sizes, and the sum over $k_y$ is taken outside it. The cycle contributes $L^{C}n^{\delta_{\mathsf q}}=L^{C}n^{2}$. In the paragraph on the paid points every exponent $k(e_y-1)+i_y\log_2\frac1{1-2^{-k}}$ with $k\ge2$ is at least $\gamma'$ and at least $k$, so that sum is at most $L^{C}n^{-\gamma'}$. Together at most $L^{C}n^{2-\gamma'}\le L^{C}n^{-0.41}$ for each $j$.
+\item[(D)] $S=S_0$, the configuration is good, and $|P_y|=1$.
+\end{itemize}
+Let $K_*$ and $B=B_M$ be $K_1$ and $b$ for the largest threshold, $j=M$. As $\tau$ increases with $j$, $K_1$ decreases with $j$; so in case (D) the three clusters $P_{\mathsf r},P_{\mathsf q},P_{\mathsf t}$, which are forced, have between $K_*$ and $B$ points. Note that $n2^{-K_*}\le\tau_M$, the value of $\tau$ for $j=M$, and that $\tau_M$ and $B$ are at most a fixed power of $L$. Let $\mathcal D$ be the event that there is an $\F$-partition with $|P_y|=1$ and $K_*\le|P_{\mathsf r}|,|P_{\mathsf q}|,|P_{\mathsf t}|\le B$. Then
+\begin{equation}\label{eq:159-reduction}
+\Pr(\text{an }\F\text{-partition exists})\le\Pr(\mathcal D)+o(1).
+\end{equation}
+
+\emph{2. The first moment of $\mathcal D$.} A configuration is now $\omega=(v,R,Q,T)$ as in \Sref{93}, with any sizes $r=|R|$, $g=|Q|$, $t=|T|$ in $[K_*,B]$, and $s=r+g+t$; $H_\omega$ is the event (f), (a), (d1) to (d3) of \Sref{93}. If a partition with $P_y=\{v\}$, $P_{\mathsf r}=R$, $P_{\mathsf q}=Q$, $P_{\mathsf t}=T$ exists, then $H_\omega$ holds: by \cref{lem:set-equations}, $Z(R)=Q$, $Z(Q)=R\cup T$ and $Z(T)=\emptyset$, which give (f) and (d1) to (d3); and $Z(\{v\})=\bigcup_{c\in N_y}P_c$ gives (a). So $\mathcal D\subseteq\bigcup_\omega H_\omega$, and by the formula for $\Pr(H_\omega)$ in the proof of \Sref{93}, whose derivation does not use the sizes,
+\[
+\Pr(\mathcal D)\le\sum_{r,g,t\in[K_*,B]}\frac{n\,(n-1)!}{r!\,g!\,t!\,(n-1-s)!}\,2^{-2rg-tg-s-1}(1-2^{-r})^{n-g}(1-2^{-g})^{n-r-t}(1-2^{-t})^{n}.
+\]
+This is the exact expected number of configurations in the box, not a bound up to constants. Now $\frac{n(n-1)!}{(n-1-s)!}\le n^{s+1}$ and $(1-x)^{m}\le e^{-mx}$; and $g2^{-r}$ and $(r+t)2^{-g}$ are at most $2B\tau_M/n\to0$. So
+\[
+\Pr(\mathcal D)\le(1+o(1))\sum_{r,g,t\in[K_*,B]}\frac{n^{s+1}2^{-2rg-tg-s-1}}{r!\,g!\,t!}\,e^{-u_r-u_g-u_t}.
+\]
+Exactly as in step~1 of the proof of \Sref{93} ($n^{g}2^{-rg}=u_r^{g}$, $n^{r+t}2^{-g(r+t)}=u_g^{r+t}$, $n2^{-s}=u_g2^{-(r+t)}$), the summand is
+\[
+\frac{u_g}2\;\pi(g;u_r)\;\pi(r+t;u_g)\binom{r+t}r2^{-(r+t)}\;e^{-u_t}.
+\]
+\emph{Thinning.} For $\mu>0$,
+\[
+\pi(r+t;2\mu)\binom{r+t}r2^{-(r+t)}=e^{-2\mu}\frac{(2\mu)^{r+t}}{(r+t)!}\cdot\frac{(r+t)!}{r!\,t!}2^{-(r+t)}=\pi(r;\mu)\,\pi(t;\mu).
+\]
+With $\mu=u_g/2=u_{g+1}$ the summand is $u_{g+1}\,\pi(g;u_r)\,\pi(r;u_{g+1})\,\pi(t;u_{g+1})\,e^{-u_t}$. Summing over all $t\ge1$ (the terms are non-negative),
+\begin{equation}\label{eq:159-first-moment}
+\Pr(\mathcal D)\le(1+o(1))\sum_{g,r\in[K_*,B]}T(g,r),\qquad T(g,r)=u_{g+1}\,\pi(g;u_r)\,\pi(r;u_{g+1})\,\Psi_g,\qquad\Psi_g=\sum_{t\ge1}\pi(t;u_{g+1})\,e^{-u_t}\le1.
+\end{equation}
+In words: $t$ is the second half of a Poisson number of points of which $r$ fall into $R$, and $\Psi_g$ is the probability that $T$ is large enough to be hit by every point.
+
+\emph{3. Only one term counts.} Let $I(x)=x\ln x-x+1=x\,\varphi(1/x)$. The bound $k!\ge(k/e)^{k}$ gives the Chernoff bound
+\begin{equation}\label{eq:159-chernoff}
+\pi(k;\mu)\le e^{-\mu I(k/\mu)}.
+\end{equation}
+$I(x)/x=\ln x-1+1/x$ increases for $x\ge1$ and decreases on $(0,1]$, so $|k/\mu-1|\ge\frac1{10}$ implies $\mu I(k/\mu)=k\,I(x)/x\ge c_0k$ with $c_0=\min\bigl(I(1.1)/1.1,\,I(0.9)/0.9\bigr)>0.0044$. Note that $u_{g+1}\le n2^{-K_*}\le\tau_M$ for $g\ge K_*$, and that there are at most $B^{2}$ pairs $(g,r)$.
+
+\emph{Terms far from the mean.} If $|g/u_r-1|\ge\frac1{10}$ or $|r/u_{g+1}-1|\ge\frac1{10}$, then by \eqref{eq:159-chernoff} $T(g,r)\le\tau_Me^{-c_0K_*}$. As $K_*\ge L/2$, these pairs contribute at most $B^{2}\tau_Mn^{-0.003}=o(1)$.
+
+\emph{The others have $r=g+1$.} Let $|g/u_r-1|<\frac1{10}$ and $|r/u_{g+1}-1|<\frac1{10}$. Since $u_r/u_{g+1}=2^{g+1-r}$,
+\[
+\tfrac9{11}\,2^{g+1-r}<\frac gr<\tfrac{11}9\,2^{g+1-r}.
+\]
+If $r\le g$, with $d=g-r\ge0$: $g/r=1+d/r\le1+d<\frac{18}{11}2^{d}$, a contradiction. If $r\ge g+2$: $g/r<\frac{11}{18}$, so $r-g-1>0.6g-1\ge L/4$ and $g/r<2^{-L/4+1}$; but $g/r\ge K_*/B$, which is at least a negative power of $L$, a contradiction for large $n$. So $r=g+1$.
+
+\emph{At most one $g$.} Such a $g$ has $|g/u_{g+1}-1|<\frac1{10}$. If $g<g'$ both had it, then $u_{g'+1}\le u_{g+1}/2$ and $g'/u_{g'+1}>2g/u_{g+1}>1.8$, a contradiction. Call this $g$, if it exists, $g^{*}$. By \eqref{eq:159-first-moment},
+\begin{equation}\label{eq:159-one-term}
+\Pr(\mathcal D)\le(1+o(1))\,T(g^{*},g^{*}+1)+o(1),\qquad T(g,g+1)=\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\,\Psi_g\quad(\mu=u_{g+1}),
+\end{equation}
+and $\Pr(\mathcal D)=o(1)$ if there is no $g^{*}$.
+
+\emph{4. The elementary bound: part (1).} The function $\mu\mapsto\mu\,\pi(g;\mu)\,\pi(g+1;\mu)=\mu^{2g+2}e^{-2\mu}/(g!\,(g+1)!)$ is largest at $\mu=g+1$, where $\pi(g;g+1)=\pi(g+1;g+1)$. By Stirling's bound $m!\ge\sqrt{2\pi m}\,(m/e)^{m}$, $\pi(m;m)\le1/\sqrt{2\pi m}$. So for all $g\ge1$ and $\mu>0$
+\begin{equation}\label{eq:159-elementary}
+\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\le(g+1)\,\pi(g+1;g+1)^{2}\le\frac1{2\pi}.
+\end{equation}
+With $\Psi_g\le1$, \eqref{eq:159-reduction} and \eqref{eq:159-one-term} give part (1).
+
+\emph{5. The sharp bound: parts (2) and (3).} Let $g=g^{*}$ and $\mu=u_{g+1}$, so $\mu>g/1.1$. For $t\le g$ we have $u_t=\mu2^{g+1-t}\ge2\mu$ and $e^{-u_t}\le e^{-1.6g}$. So, with $Y$ a Poisson variable with mean $\mu$,
+\[
+\Psi_g\le\Pr(Y\ge g+1)+e^{-1.6g},\qquad T(g,g+1)\le\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\,\Pr(Y\ge g)+o(1)
+\]
+by \eqref{eq:159-elementary}. Put $a=(\mu-g)/\sqrt\mu$.
+
+\emph{If $|\mu-g|>g^{0.6}$:} $I''(x)=1/x$ gives $I(x)\ge(x-1)^{2}/(2\max(1,x))$, so by \eqref{eq:159-chernoff} $\mu I(g/\mu)\ge(g-\mu)^{2}/(2.2\mu)\ge g^{0.2}/2.5$, and, as $\mu<1.12g$, $T(g,g+1)\le1.12g\,e^{-g^{0.2}/2.5}+o(1)=o(1)$.
+
+\emph{If $|\mu-g|\le g^{0.6}$:} then $|a|\le1.1g^{0.1}$. By $k!\ge\sqrt{2\pi k}(k/e)^{k}$, $\pi(k;\mu)\le(2\pi k)^{-1/2}e^{-\mu I(k/\mu)}$. Taylor's formula with $I'''(x)=-1/x^{2}$ gives $I(1+y)\ge\frac{y^{2}}2-\frac{|y|^{3}}6$ for $y>-1$; with $y=(k-\mu)/\mu$ and $x_k=(k-\mu)/\sqrt\mu$ this is $\mu I(k/\mu)\ge\frac{x_k^{2}}2-\frac{|x_k|^{3}}{6\sqrt\mu}$. For $k=g$ and $k=g+1$ we have $x_k=-a$ and $x_k=-a+\mu^{-1/2}$, and $|x_k|^{3}/\sqrt\mu\le2g^{-0.2}$, $|a|/\sqrt\mu\le2g^{-0.4}$, $\mu/g\le1+2g^{-0.4}$. Hence, uniformly,
+\[
+\mu\,\pi(g;\mu)\,\pi(g+1;\mu)\le\frac{\mu}{2\pi\sqrt{g(g+1)}}\,e^{-a^{2}+|a|/\sqrt\mu+O(g^{-0.2})}=(1+o(1))\,\frac{e^{-a^{2}}}{2\pi}.
+\]
+And $\Pr(Y\ge g)=\Pr\bigl((Y-\mu)/\sqrt\mu\ge-a\bigr)\le1-\Phi(-a)+\varepsilon(\mu)=\Phi(a)+\varepsilon(\mu)$, where $\varepsilon(\mu)=\sup_z|\Pr((Y-\mu)/\sqrt\mu\le z)-\Phi(z)|$ tends to $0$ as $\mu\to\infty$: by the Berry--Esseen theorem $\varepsilon(\mu)\le C_{\mathrm{BE}}/\sqrt\mu$, since a Poisson variable with mean $\mu$ is a sum of $m$ independent Poisson variables with mean $\mu/m$ for every $m$; or by the central limit theorem with P\'olya's theorem. So
+\[
+T(g,g+1)\le(1+o(1))\,\frac{e^{-a^{2}}}{2\pi}\bigl(\Phi(a)+\varepsilon(\mu)\bigr)+o(1)\le\lambda(a)+o(1)\le\lambda^{*}+o(1).
+\]
+With \eqref{eq:159-reduction} and \eqref{eq:159-one-term} this proves part (2).
+
+For part (3): if $d(n)\to\infty$, then either $g^{*}$ does not exist, or $|a|\ge|\mu-g^{*}|/\sqrt{1.12g^{*}}\ge0.9\,d(n)\to\infty$ and $T\le(1+o(1))e^{-a^{2}}/(2\pi)+o(1)\to0$ (in the first case of this part, $T=o(1)$ anyway). If $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a$, then for large $n$, if $g^{*}$ exists, it equals $k_n$, by uniqueness: $k_n\approx L-\log_2L$ lies in $[K_*,B]$, since $n2^{-k_n}\approx2k_n<\tau_M$, $K_*$ is the least $k$ with $n2^{-k}\le\tau_M$, and $B\ge3L$. Then $(\mu-g^{*})/\sqrt\mu\to a$, and as $\lambda$ is continuous the upper limit is at most $\lambda(a)$.
+\end{proof}
+\evidence{Two AI referee checks (S159). The first checked that the cases (A) to (D) cover every partition, the thinning identity, the reduction to one term and both bounds, and confirmed (H2) for the six classes with its own implementation of \ref{cond:E1} to \ref{cond:E3}; the second derived the roles of $S_0$ again and evaluated the expected number of configurations of case (D) at $n=2^{g+1}(g+a\sqrt g)$ for several $a$ against $\lambda(a)$. Both recomputed $a^{*}=0.306713$ and $\lambda^{*}=0.0898845$. The table in \cref{rem:limsup-below-one} is from \texttt{thm159\_limsup\_bound.py}.}
+
+For the six classes every set other than $S_0$ is excluded (by \ref{cond:E1}, \ref{cond:E2} or \ref{cond:E3}) or crudely bounded (one set), with or without the refinements of \cref{sec:refinements}; the classifier checks (P1) to (P3), (H1) and (H2).
+
+\begin{remark}\label{rem:limsup-below-one}
+(a) \emph{Why the union bound has the right constant here.} In \Sref{88} to \Sref{92} the union bound runs over the small clusters of a set $S$ and over the thresholds $j$, and is used only up to powers of $\log n$. For $S_0$ and $|P_y|=1$ a partition is determined by its clusters $P_{\mathsf r}$ and $P_y$: $Q=Z(R)$, $T=Z(Q)\setminus R$, and $P_h$ is $Z(\{v\})$ minus $\mathcal U\cup\{v\}$. The event $H_\omega$ is the exact condition on the small clusters. So the sum \eqref{eq:159-first-moment} is the expected number of configurations, and the union over the thresholds $j$ is avoided by the box $[K_*,B]$, which contains the small clusters of all $j$ at once.
+
+(b) \emph{What the number is.} $T(g,g+1)$ is the expected number of configurations at the one relevant $g$. The sizes of $Q$ and $R$ are pinned to $g$ and $g+1$, each at a cost of a factor $1/\sqrt g$ (local limit theorem), and $\mu\approx g$ is the gain from the choice of $v$. The size of $T$ is free above $g+\log_2g$, which gives $\Phi(a)$ and not a third factor $1/\sqrt g$. In \Sref{91} the third cluster is pinned too; hence the extra factor $L^{-1/2}$ there, and absence.
+
+(c) \emph{Numbers.} The right side of \eqref{eq:159-first-moment}, summed over all $g,r,t$, at $n=2^{g+1}(g+a\sqrt g)$ and maximised over $a$, is
+\begin{center}
+\begin{tabular}{lccccccccc}
+\toprule
+$g$ & $20$ & $80$ & $320$ & $1280$ & $5120$ & $40960$ & $2^{20}$ & $2^{24}$ & limit\\
+\midrule
+$\max_a$ & $0.0398$ & $0.0474$ & $0.0615$ & $0.0724$ & $0.0796$ & $0.0854$ & $0.0888$ & $0.0896$ & $\lambda^{*}=0.0899$\\
+best $a$ & $1.03$ & $0.61$ & $0.49$ & $0.41$ & $0.36$ & $0.33$ & $0.31$ & $0.31$ & $a^{*}=0.307$\\
+\bottomrule
+\end{tabular}
+\end{center}
+(computed numerically; it agrees with the exact first moment, with falling factorials and the factors $(1-x)^{m}$ kept, to $0.6\%$ at $L=16$ and $0.1\%$ at $L=20$). The approach is slow, like $\log_2g/\sqrt g$, because the threshold for $T$ is $g+\log_2g$, not $g$. At small sizes the terms with $r\ne g+1$ and a second $g$ still matter; from $L\approx80$ on the one term is everything. The bound \eqref{eq:159-elementary} is $(g+1)\pi(g+1;g+1)^{2}$, which is $0.1465$ at $g=1$ and increases to $1/(2\pi)$.
+
+(d) \emph{The sizes where the probability is not small.} By part (3) the probability tends to $0$ outside the windows $|n2^{-k-1}-k|\le A\sqrt k$ with $A$ large. These windows have relative width of order $1/\sqrt L$, narrower than the exceptional sets of \Sref{92}, of relative width $\sqrt{\ln L/L}$. The sizes $\mathcal N_g$ of \Sref{93} lie inside them: there $a\in[0,\frac12]$ up to $O(\log g/\sqrt g)$.
+
+(e) \emph{The loop at $y$} enters only as one arrow at $v$: the factor $2^{-1}$ in $\Pr(H_\omega)$, which is the $\frac12$ in $\frac{u_g}2$. The absent pair $(y,y)$ of the first three classes is not used in case (C). So the six classes have the same constant.
+
+(f) \emph{The Poisson limit.} If the number $W$ of configurations at the sizes with parameter $a$ is asymptotically Poisson with mean $\lambda(a)$, the probability tends to $1-e^{-\lambda(a)}$ there, and the upper limit is $1-e^{-\lambda^{*}}=0.0860$. The second moment of \Sref{93} points that way: the far pairs factorise, and the near and swapped pairs contribute $O(L^{4}/n)\,\E W$, so configurations do not cluster. \Cref{sec:poisson-limit} proves this: \Sref{160} gives the lower bound $\lambda^{*}/(1+\lambda^{*})=0.0825$ for the upper limit, and \Sref{161}, by the Chen--Stein method, the exact value $1-e^{-\lambda^{*}}=0.0860$.
+\end{remark}
+
+% Chapter 8, part B2: A Poisson limit. Drafted from statements 160 and 161; not reviewed by a person.
+% Local notation (renamed from the statement files to avoid symbols with a fixed meaning in the book):
+%   sizes |Q| = k, |R| = k+1 (the files: q, r); Poisson probabilities pi(j;mu) (the files: p_mu(j));
+%   the normal density is written out (the files: varphi); Pr(H_omega) = rho_t (the files: pi_t);
+%   the number of forbidden arrows beta_t (the files: F); configurations with |T| = t form Omega_t
+%   (the files: N_t configurations); arrows forbidden for both Xi (the files and Lemma 80: Lambda);
+%   the error factors eps_1, eps_2 (the files: eta, eta'); the weights g_z, g'_y, g''_y (the files: gamma);
+%   the device set V_0 (the files: U); the cell sum sigma (Lemma 80 and S161: a).
+
+\section{A Poisson limit}\label{sec:poisson-limit}
+
+\emph{Notation.} In this section the points $\mathsf r,\mathsf q,\mathsf t$ of \cref{sec:limsup-below-one} are written $r,q',t$ (and $|T|$ is written $t$ only where no confusion with the point can arise), the size of the cluster $Q$ is written $k$ (it is $g$ in \cref{sec:limsup-below-one}), the probability of one configuration $\rho_t$ (there $\varpi_t$), and the number of arrows forbidden for both of two configurations $\Xi$ (there $\Lambda$).
+
+For the six frames of \Sref{94} the probability of a partition has lower limit $0$, and \Sref{159} bounds its upper limit by $\lambda^*=0.0899$. In this section we find the upper limit exactly: it is $1-e^{-\lambda^*}=0.0860$. At the sizes with a given parameter $a$ the number of partitions is asymptotically Poisson with mean $\lambda(a)$.
+
+The proof has two parts. The first (\Sref{160}) counts configurations in a window of sizes and computes their first and second moments to the constant; as a bound on the upper limit it gives only $\lambda^*/(1+\lambda^*)=0.0825$, and it is superseded by the second. The second (\Sref{161}) rests on one observation: the event that a configuration is there depends only on the arrows that \emph{end} in its points. So configurations with disjoint point sets are independent, and the Chen--Stein method needs only the overlapping pairs, which the second moment of \Sref{160} already controls.
+
+Throughout, $p=\frac12$, $L=\log_2n$, and we write
+\[
+\pi(j;\mu)=e^{-\mu}\frac{\mu^j}{j!}
+\]
+for the Poisson probabilities and $\Phi$ for the standard normal distribution function. Recall from \Sref{159}
+\[
+\lambda(a)=\frac{e^{-a^2}}{2\pi}\,\Phi(a),\qquad \lambda^*=\max_{a\in\mathbb R}\lambda(a)=0.0898845\ldots\quad\text{at }a^*=0.306713\ldots;
+\]
+here $e^{-a^2}/(2\pi)$ is the square of the standard normal density at $a$. We put $\lambda(\pm\infty)=0$, and for $A>0$
+\[
+\lambda_A(a)=\frac{e^{-a^2}}{2\pi}\bigl(\Phi(a)-\Phi(a-A)\bigr),
+\]
+so that $\lambda_A(a)\to\lambda(a)$ as $A\to\infty$.
+
+\subsection{Configurations of a window}
+
+Let $\F$ satisfy (P1) to (P3) of \Sref{93}: its non-central points are $h,y,r,q',t$; $h$ is a host for $y$; among $h,r,q',t$ the only absent arrows are $r\to q'$, $q'\to r$ and $t\to q'$; and $y$ has arrows to $r$, $q'$ and $t$. The arrows from $r,q',t$ to $y$ and the loop at $y$ are free. As in \Sref{93}, the sets of \cref{lem:set-equations} are
+\[
+N_r=\{q'\},\qquad N_{q'}=\{r,t\},\qquad N_t=N_h=N_x=\emptyset,
+\]
+and $N_y$ consists of $h$, of those of $r,q',t$ that have no arrow to $y$, and of $y$ if $y$ has no loop.
+
+\emph{Sizes.} Fix $A\ge1$. For integers $k$ and $n$ put
+\[
+\mu=n2^{-k-1},\qquad \varsigma=n2^{-k}=2\mu,\qquad t_0=k+\lceil\log_2k\rceil+\lceil\log_2\log_2k\rceil,
+\]
+\[
+I_A=\{t_0,t_0+1,\dots,t_0+\lfloor A\sqrt k\rfloor\},\qquad M=t_0+\lfloor A\sqrt k\rfloor .
+\]
+In the notation of \cref{sec:tools}, $\mu=\mu_{k+1}$ and $\varsigma=U_k$. Everything in this section is proved under the single hypothesis
+\begin{equation}\label{eq:pl-window}
+0.95\,k\le\mu\le1.05\,k,
+\end{equation}
+that is $\varsigma\in[1.9k,2.1k]$. ``For large $k$'' means for $k\ge k_0(A)$, and $o(1)$ stands for a quantity bounded by an explicit function of $L$ and $A$ that tends to $0$ as $L\to\infty$; so all bounds below are uniform over the $n$ that satisfy \eqref{eq:pl-window}. Under \eqref{eq:pl-window}, for large $k$:
+\begin{enumerate}
+\item[(S1)] $L=k+\log_2\varsigma$, so $k+\log_2k+0.92\le L\le k+\log_2k+1.08$. Hence $k+1\le L$ and $k\ge L-\log_2L-1.1$.
+\item[(S2)] $L-1.1\le t_0\le t\le M$ for $t\in I_A$, and $M\le k+\log_2k+\log_2\log_2k+2+A\sqrt k\le L+2A\sqrt L$; in particular $M\le1.1L$. So $k$, $k+1$ and every $t\in I_A$ lie between $L-\log_2L-1.1$ and $M$.
+\item[(S3)] $n2^{-t}\le n2^{-k-1}=\mu\le n2^{-k}=\varsigma\le2.1k\le3L$, so $2^{-j}\le3L/n$ for $j\in\{k,k+1,t\}$; and $\mu\le1.1L$, $\varsigma\le2.1L$.
+\item[(S4)] For $t\in I_A$: $\nu_t:=n2^{-t}\le\varsigma2^{-(t_0-k)}\le2.1k/(k\log_2k)=2.1/\log_2k\to0$.
+\item[(S5)] $(k+1)-\frac34M\le k+1-\frac34(k+\log_2k)<\frac k4<\frac L4$.
+\item[(S6)] $2^M/n=2^{M-L}\le2^{2A\sqrt L}$, and $s:=2k+1+t\le3M\le3.3L<5L$.
+\end{enumerate}
+The lower end $\varsigma\ge1.9k$ is used in (S1), for $k+1\le L$ and for $L-k\ge\log_2k+0.92$. The lower bound $L-\log_2L-1.1$ on the sizes comes from the upper end: $L-k=\log_2\varsigma\le\log_2(2.1k)$.
+
+\emph{Configurations.} As in \Sref{159} (with the sizes of this window), a \emph{configuration} is a tuple $\omega=(v,R,Q,T)$ of a point $v$ and disjoint sets $R,Q,T$ that do not contain $v$, with $|R|=k+1$, $|Q|=k$ and $|T|=t\in I_A$. Write $\mathcal U=R\cup Q\cup T$, $s=2k+1+t$ and $S_\omega=\mathcal U\cup\{v\}$. The event $H_\omega$ is that
+\begin{enumerate}
+\item[(f)] there is no arrow from $R$ to $Q$, from $Q$ to $R$, or from $T$ to $Q$;
+\item[(a)] for every $u\in R$ the arrow $u\to v$ is present iff $r\to y$ in $\F$; the same for $u\in Q$ with $q'\to y$ and for $u\in T$ with $t\to y$; and $v$ has a loop iff $y$ has one;
+\item[(d1)] every point outside $Q$ sends an arrow into $R$;
+\item[(d2)] every point outside $R\cup T$ sends an arrow into $Q$;
+\item[(d3)] every point sends an arrow into $T$.
+\end{enumerate}
+The arrows of (f) are the \emph{forbidden arrows} of $\omega$; there are $\beta_t=2k(k+1)+tk$ of them. The $s+1$ arrows of (a) are its \emph{anchor arrows}. Together they are the \emph{prescribed arrows} of $\omega$. They all begin in $S_\omega$; the forbidden ones end in $\mathcal U$ and the anchor ones in $v\notin\mathcal U$, so there are $\beta_t+s+1$ of them. A loop is never forbidden, since a forbidden arrow joins two different sets. Let $\Omega_t$ be the set of configurations with $|T|=t$, and let $W=W_{k,A}$ be the number of configurations $\omega$ with $|T|\in I_A$ for which $H_\omega$ holds.
+
+\emph{Rows.} The \emph{row} of a point $x$ is the set of the $n$ arrows that begin at $x$. Different rows are disjoint, so events about different rows are independent. Now $H_\omega=\bigcap_xC_x(\omega)$, where $C_x(\omega)$ is the event on the row of $x$ that the prescribed arrows that begin at $x$ have their prescribed states and that $x$ sends an arrow into each set that (d1) to (d3) require of it: into $R$ and $T$ for $x\in R$; into $Q$ and $T$ for $x\in Q$; into $R$ and $T$ for $x\in T$; into $R$, $Q$ and $T$ for $x\notin\mathcal U$, including $v$. No prescribed arrow ends in a set that its first point has to hit: forbidden arrows from $R$ or $T$ end in $Q$, those from $Q$ end in $R$, and anchor arrows end in $v\notin\mathcal U$. Hence
+\begin{equation}\label{eq:pl-rho}
+\rho_t:=\Pr(H_\omega)=2^{-\beta_t-s-1}\,(1-2^{-k-1})^{n-k}\,(1-2^{-k})^{n-k-1-t}\,(1-2^{-t})^{n},
+\end{equation}
+and every factor $1-2^{-|X|}$ that occurs is at least $1-3L/n$ by (S3). The number of configurations with $|T|=t$ is $|\Omega_t|=(n)_{s+1}/((k+1)!\,k!\,t!)$, where $(n)_j=n(n-1)\cdots(n-j+1)$, and $\E W=\sum_{t\in I_A}|\Omega_t|\rho_t$.
+
+\emph{$v$ and $R$ determine the configuration.} On $H_\omega$, $Z(R)=Q$ by (f) and (d1), and $Z(Q)=R\cup T$ by (f) and (d2). So $Q=Z(R)$ and $T=Z(Z(R))\setminus R$. Hence for given $(v,R)$ at most one configuration has its event, and for given $(v,R,Q)$ the events $H_\omega$ with different $T$ are disjoint.
+
+\emph{The event $E_*$.} For a point $v$ let $\mathrm{Pre}(v)$ be the set of points other than $v$ with an arrow to $v$, as in \cref{sec:complete-points}, and $\mathrm{Non}(v)$ the set of points other than $v$ without one. Let $E_*$ be the event that for all points $v,w$ (equal or not), $w$ has at least $5L$ successors in $\mathrm{Pre}(v)$ and at least $5L$ successors in $\mathrm{Non}(v)$.
+
+\begin{corollary}[superseded by \Sref{161}]\stno{160}\label{cor:window-moments}
+Let $p=\frac12$, let $\F$ satisfy (P1) to (P3) of \Sref{93}, fix $A\ge1$, and let $W=W_{k,A}$ be the number of configurations of the window above whose event holds.
+\begin{enumerate}
+\item[(a)] $\Pr(\neg E_*)\le2n^2e^{-(n-2)/32}$. On $E_*$, every configuration $\omega=(v,R,Q,T)$ with $H_\omega$ gives an $\F$-partition with
+\[
+P_y=\{v\},\quad P_r=R,\quad P_{q'}=Q,\quad P_t=T,\quad P_h=\mathrm{Non}(v)\setminus\mathcal U,\quad P_x=\mathrm{Pre}(v)\setminus\mathcal U,
+\]
+and different configurations give different partitions. In particular $\Pr(\text{an }\F\text{-partition exists})\ge\Pr(W>0)-\Pr(\neg E_*)$.
+\item[(b)] Let $Y$ be a Poisson variable with mean $\mu$. Uniformly over the $n$ that satisfy \eqref{eq:pl-window},
+\[
+(1-o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\Pr(Y\in I_A)\ \le\ \E W\ \le\ (1+o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\Pr(Y\in I_A),
+\]
+and $\E W\le\frac1{2\pi}+o(1)$. Along every sequence of sizes with $(\mu-k)/\sqrt k\to a\in\mathbb R$, $\E W\to\lambda_A(a)$.
+\item[(c)] Uniformly over the $n$ that satisfy \eqref{eq:pl-window}, with $\varepsilon_A(L)\to0$ explicit in $L$ and $A$:
+\begin{equation}\label{eq:pl-second-moment}
+\E[W^2]\le\E W+(1+\varepsilon_A(L))(\E W)^2+\varepsilon_A(L)\,\E W .
+\end{equation}
+More precisely, the sum of $\Pr(H_\omega\wedge H_{\omega'})$ over the ordered pairs $\omega\ne\omega'$ is at most $\varepsilon_A(L)\bigl(\E W+(\E W)^2\bigr)$ over the pairs that do not satisfy ``$\mathcal U\cap\mathcal U'=\emptyset$ and $v'\ne v$'', and each pair that does satisfy it has $\Pr(H_\omega\wedge H_{\omega'})\le(1+\varepsilon_A(L))\rho_t\rho_{t'}$.
+\item[(d)] For every real $a$, at the sizes $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$,
+\[
+\liminf_{k\to\infty}\Pr(\G_{n_k}\text{ has an }\F\text{-partition})\ \ge\ \frac{\lambda(a)}{1+\lambda(a)} .
+\]
+\end{enumerate}
+With $a=a^*$ the upper limit of the probability is at least $\lambda^*/(1+\lambda^*)=0.0825$. For the six frames of \Sref{94}, with \Sref{159}, at the sizes $n_k$ the limit points of the probability lie in $[\lambda(a)/(1+\lambda(a)),\,\lambda(a)]$.
+\end{corollary}
+
+As a bound on the upper limit, (d) is superseded by \Sref{161}, which gives $1-e^{-\lambda(a)}$ at the sizes $n_k$ and the exact upper limit $1-e^{-\lambda^*}$. Parts (a) to (c) are the steps that \Sref{161} uses. They hold for all sixteen classes with five non-central points that satisfy (P1) to (P3), and for every real $a$: nothing depends on the sign of $a$. The second moment of \Sref{93} has the same shape; there the window has only $\sqrt k$ sizes for $T$ and the first moment is bounded crudely, which gives a positive constant that is not computed.
+
+\begin{proof}
+\emph{(a)} For $z\notin\{v,w\}$ the arrows $w\to z$ and $z\to v$ are two different arrows, and for different $z$ they are different again. So the number of successors of $w$ in $\mathrm{Pre}(v)$ is at least a binomial variable with $n-2$ trials and success probability $\frac14$, and the same holds for $\mathrm{Non}(v)$. By Chernoff's bound $\Pr(\mathrm{Bin}(N,\frac14)\le N/8)\le e^{-N/32}$, and $5L\le(n-2)/8$. There are $n^2$ pairs $(v,w)$ and two sets, which gives the bound on $\Pr(\neg E_*)$.
+
+Suppose $E_*$ and $H_\omega$ hold, and define the sets as in the statement. They are disjoint and cover all points. They are not empty, since $|\mathrm{Pre}(v)|,|\mathrm{Non}(v)|\ge5L>|\mathcal U|$ by (S6). We check \eqref{eq:set-equations} for every point $c$ of $\F$. $Z(P_r)=Z(R)=Q=P_{q'}$ and $Z(P_{q'})=R\cup T$, as shown above; $Z(P_t)=\emptyset$ by (d3). Every point has at least $5L>|\mathcal U|$ successors in $\mathrm{Non}(v)$ and in $\mathrm{Pre}(v)$, so it sends an arrow into $P_h$ and into $P_x$, and $Z(P_h)=Z(P_x)=\emptyset$. Finally, $Z(P_y)$ consists of $\mathrm{Non}(v)$ and of $v$ if $v$ has no loop. By (a), $R$, $Q$, $T$ lie in $\mathrm{Non}(v)$ exactly when $r$, $q'$, $t$ have no arrow to $y$, and $v$ has no loop exactly when $y$ has none; so $Z(P_y)=\bigcup_{c\in N_y}P_c$. By \cref{lem:set-equations} this is an $\F$-partition. It contains $\omega$ as $(P_y,P_r,P_{q'},P_t)$, so different configurations give different partitions.
+
+\emph{(b)} \emph{Lower bound.} $(n)_{s+1}\ge n^{s+1}(1-(s+1)^2/n)$. In \eqref{eq:pl-rho}, $(1-2^{-k-1})^{n-k}\ge(1-2^{-k-1})^n$ and $(1-2^{-k})^{n-k-1-t}\ge(1-2^{-k})^n$; and $(1-x)^n\ge e^{-nx-nx^2}$ for $0\le x\le\frac12$, with $nx^2\le9L^2/n$ for $x\le3L/n$. Since $\beta_t+s+1=(s+1)(k+1)$ (both are $2k^2+4k+2+tk+t$) and $\log_2\mu=L-k-1$,
+\[
+n^{s+1}2^{-\beta_t-s-1}=\mu^{s+1}.
+\]
+With $n2^{-k-1}=\mu$, $n2^{-k}=2\mu$ and $n2^{-t}=\nu_t$ this gives
+\[
+|\Omega_t|\rho_t\ \ge\ (1-o(1))\frac{\mu^{s+1}e^{-3\mu-\nu_t}}{(k+1)!\,k!\,t!}=(1-o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\pi(t;\mu)\,e^{-\nu_t},
+\]
+and $e^{-\nu_t}\ge e^{-2.1/\log_2k}\to1$ by (S4). Summing over $t\in I_A$ gives the lower bound.
+
+\emph{Upper bound.} $(n)_{s+1}\le n^{s+1}$, and $(1-x)^m\le e^{-mx}$ gives $\rho_t\le2^{-\beta_t-s-1}e^{-3\mu-\nu_t}e^{k2^{-k-1}+(k+1+t)2^{-k}}$, where $k2^{-k-1}+(k+1+t)2^{-k}\le3M\cdot3L/n\to0$. So $|\Omega_t|\rho_t\le(1+o(1))\,\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\pi(t;\mu)$, and summing over $t\in I_A$ gives the upper bound. Moreover $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)=\mu^{2k+2}e^{-2\mu}/(k!\,(k+1)!)$ is largest at $\mu=k+1$, where $\pi(k;k+1)=\pi(k+1;k+1)$; and Stirling's lower bound $m!\ge\sqrt{2\pi m}\,(m/e)^m$ gives $\pi(m;m)\le1/\sqrt{2\pi m}$. So
+\begin{equation}\label{eq:pl-elementary}
+\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\le(k+1)\,\pi(k+1;k+1)^2\le\frac1{2\pi}
+\end{equation}
+for all $k\ge1$ and $\mu>0$, and $\E W\le\frac1{2\pi}+o(1)$. (This is the elementary bound of \Sref{159}.)
+
+\emph{The limit.} Let $(\mu-k)/\sqrt k\to a$. Then $(k-\mu)/\sqrt\mu\to-a$ and $(k+1-\mu)/\sqrt\mu\to-a$. By the local limit theorem for the Poisson law, $\sup_j\bigl|\sqrt\mu\,\pi(j;\mu)-(2\pi)^{-1/2}e^{-(j-\mu)^2/(2\mu)}\bigr|\to0$ as $\mu\to\infty$ (it follows from Stirling's formula with remainder). So $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\to e^{-a^2}/(2\pi)$. By the central limit theorem, $(Y-\mu)/\sqrt\mu$ converges in law to a standard normal variable $N$, and by P\'olya's theorem the distribution functions converge uniformly. Since $(t_0-\mu)/\sqrt\mu\to-a$ (as $t_0-k=O(\log k)=o(\sqrt k)$) and $(t_0+\lfloor A\sqrt k\rfloor-\mu)/\sqrt\mu\to A-a$, we get $\Pr(Y\in I_A)\to\Pr(-a\le N\le A-a)=\Phi(a)-\Phi(a-A)$. With the two bounds, $\E W\to\lambda_A(a)$.
+
+\emph{(c)} $\E[W^2]=\sum_{\omega,\omega'}\Pr(H_\omega\wedge H_{\omega'})$ over all ordered pairs of configurations; the sizes $t=|T|$ and $t'=|T'|$ may differ. Write $\omega'=(v',R',Q',T')$, $\mathcal U'$, $s'$ for the second one. Every ordered pair falls in exactly one of these classes:
+\begin{enumerate}
+\item $\omega'=\omega$;
+\item $(v',R')=(v,R)$ and $\omega'\ne\omega$;
+\item $R'=R$ and $v'\ne v$;
+\item $R'\ne R$. Let $x_{XY'}=|X\cap Y'|$ for $X\in\{R,Q,T\}$ and $Y'\in\{R',Q',T'\}$ be the nine \emph{cells}, and $\sigma$ their sum. The pair is \emph{near} if $x_{RR'}>\frac34M$, \emph{swapped} if $x_{QR'}>\frac34M$, and \emph{far} otherwise.
+\end{enumerate}
+Near and swapped exclude each other, since $x_{RR'}+x_{QR'}\le|R'|=k+1<\frac32M$. A pair with $x_{RR'}\le\frac34M<k+1$ has $R'\ne R$, so the far pairs are exactly the pairs with $x_{RR'},x_{QR'}\le\frac34M$. Near and swapped pairs have $\sigma>\frac34M\ge1$. The pairs with $\mathcal U\cap\mathcal U'=\emptyset$ and $v'\ne v$ are the far pairs with $\sigma=0$ and $v'\ne v$.
+
+Class 1 gives $\E W$. Class 2 gives $0$, since $v$ and $R$ determine the configuration.
+
+\emph{Class 3.} If both events hold, then $Q'=Z(R)=Q$ and $T'=Z(Q)\setminus R=T$, so $\omega'=(v',R,Q,T)$ and $v'\notin\mathcal U$. $H_{\omega'}$ implies that the $s+1$ arrows from $\mathcal U\cup\{v'\}$ to $v'$ have prescribed states. $H_\omega$ concerns only arrows that end in $S_\omega$ (the prescribed arrows, and the arrows of (d1) to (d3), which end in $R$, $Q$, $T$), and $v'\notin S_\omega$. So the two are independent and $\Pr(H_\omega\wedge H_{\omega'})\le\rho_t2^{-s-1}$. Summing over the at most $n$ points $v'$ and over $\omega$, class 3 contributes at most
+\[
+\sum_\omega\rho_t\,n2^{-s-1}\le\E W\cdot\varsigma\,2^{-k-t-2}\le3L\,2^{-2k}\,\E W .
+\]
+
+\emph{The bound for one pair.} Let $\Xi$ be the number of arrows forbidden for both configurations (called $\Lambda$ in \Sref{80}), and $\ell$ the number of anchor arrows of $\omega$ that are also prescribed by $\omega'$, plus the number of anchor arrows of $\omega'$ that are forbidden for $\omega$. Then the prescribed arrows of $\omega$ and $\omega'$ together are exactly $(\beta_t+s+1)+(\beta_{t'}+s'+1)-\Xi-\ell$ different arrows.
+
+\emph{Lemma A.} $\ell\le\sigma+1$ if $v'=v$, and $\ell\le2\sigma$ if $v'\ne v$. In particular $\ell\le2\sigma+1$ always, and $\ell=0$ if $\sigma=0$ and $v'\ne v$.
+
+An anchor arrow $u\to v$ of $\omega$ is an anchor arrow of $\omega'$ only if $v'=v$ and $u\in(\mathcal U\cap\mathcal U')\cup\{v\}$: at most $\sigma+1$ arrows. It is forbidden for $\omega'$ only if $u$ and $v$ lie in $\mathcal U'$ and $u\ne v$, so $u\in\mathcal U\cap\mathcal U'$ and $v\in\mathcal U'$, which excludes $v'=v$: at most $\sigma$ arrows, and only if $v'\ne v$. Symmetrically, an anchor arrow $u\to v'$ of $\omega'$ is forbidden for $\omega$ only if $u\in\mathcal U\cap\mathcal U'$ and $v'\in\mathcal U$, which again excludes $v'=v$. This proves Lemma A.
+
+The pair has a \emph{large overlap} if $x_{XX'}>|X'|-2\log_2L$ for some $X\in\{R,Q,T\}$ and $X'\in\{R',Q',T'\}$.
+
+\emph{Lemma B.} For every pair of configurations,
+\begin{equation}\label{eq:pl-pair-bound}
+\Pr(H_\omega\wedge H_{\omega'})\le(1+\varepsilon_1)\,\rho_t\,\rho_{t'}\,2^{\Xi+\ell}\,\Delta,\qquad \varepsilon_1=(1-3L/n)^{-6(6M+2)}-1=O(L^2/n),
+\end{equation}
+where $\Delta=e^{162L^2/n}$ if $\sigma=0$, $\Delta=e^{54/L}$ if there is no large overlap, and $\Delta=e^{54L}$ always.
+
+Both events are intersections of row events, so $\Pr(H_\omega\wedge H_{\omega'})=\prod_x\Pr(C_x(\omega)\wedge C_x(\omega'))$. Let $D=S_\omega\cup S_{\omega'}$, a set of at most $6M+2$ points; all prescribed arrows of both configurations begin in $D$. For $x\in D$ we bound $\Pr(C_x(\omega)\wedge C_x(\omega'))$ by the probability that the prescribed arrows of both configurations that begin at $x$ have their prescribed states. The product of these over $x\in D$ is $2^{-(\beta_t+s+1)-(\beta_{t'}+s'+1)+\Xi+\ell}$, or $0$ if the prescriptions contradict each other. For $x\notin D$ nothing on the row of $x$ is prescribed; $C_x(\omega)=E_x$ is the event that $x$ sends an arrow into each of $R,Q,T$, and $C_x(\omega')=E'_x$ the same for $R',Q',T'$. These are events on one row, and expanding both sides in terms of the complements,
+\[
+\Pr(E_x\wedge E'_x)\le\Pr(E_x)\Pr(E'_x)+\Pr(\neg E_x\wedge\neg E'_x)\le\Pr(E_x)\Pr(E'_x)\bigl(1+2\Pr(\neg E_x\wedge\neg E'_x)\bigr),
+\]
+since $\Pr(E_x)\Pr(E'_x)\ge(1-3L/n)^6\ge\frac12$. The event $\neg E_x\wedge\neg E'_x$ says that $x$ misses some $X$ and some $X'$, that is, misses $X\cup X'$. So $\Pr(\neg E_x\wedge\neg E'_x)\le\sum_{X,X'}2^{-|X\cup X'|}$, and $2^{-|X\cup X'|}=2^{-|X|}2^{-(|X'|-x_{XX'})}\le\frac{3L}n2^{-(|X'|-x_{XX'})}$. Hence
+\[
+\prod_{x\notin D}\bigl(1+2\Pr(\neg E_x\wedge\neg E'_x)\bigr)\le\exp\Bigl(6L\sum_{X,X'}2^{-(|X'|-x_{XX'})}\Bigr)\le\Delta:
+\]
+each of the nine terms is at most $1$ always, at most $L^{-2}$ without a large overlap, and at most $2^{-|X'|}\le3L/n$ if $\sigma=0$. Finally, by \eqref{eq:pl-rho}, $\rho_t$ is $2^{-(\beta_t+s+1)}$ times the product over all points $x$ of the probability of the hits required of $x$, and for $x\notin D$ these hits are $E_x$; every point's factor is at least $(1-3L/n)^3$. So $\prod_{x\notin D}\Pr(E_x)\le2^{\beta_t+s+1}\rho_t(1-3L/n)^{-3|D|}$, the same holds for $\omega'$, and the three bounds multiply to \eqref{eq:pl-pair-bound}.
+
+\emph{Lemma C.} Fix $\omega$, $t'\in I_A$ and numbers $x_{XY'}$ with sum $\sigma$. The number of configurations $\omega'\in\Omega_{t'}$ with these cells is at most $(1+\varepsilon_2)|\Omega_{t'}|(M^2/n)^\sigma$, and the number of those with $v'=v$ is at most $(1+\varepsilon_2)|\Omega_{t'}|(M^2/n)^\sigma/n$, where $\varepsilon_2=(1-(3M+1)^2/n)^{-1}-1=O(L^2/n)$.
+
+For each $X,Y'$ choose the $x_{XY'}$ points of $X\cap Y'$: at most $\prod|X|^{x_{XY'}}\le M^\sigma$ ways. For each $Y'$ choose its other $|Y'|-x_{\cdot Y'}$ points: at most $n^{|Y'|-x_{\cdot Y'}}/(|Y'|-x_{\cdot Y'})!$ ways, and $1/(j-i)!\le j^i/j!\le M^i/j!$. Choose $v'$: at most $n$ ways, or one if $v'=v$. Together at most $(M^2/n)^\sigma n^{s'+1}/((k+1)!\,k!\,t'!)$, and $|\Omega_{t'}|\ge(1-(s'+1)^2/n)\,n^{s'+1}/((k+1)!\,k!\,t'!)$ with $s'+1\le3M+1$. This proves Lemma C.
+
+There are $\binom{\sigma+8}8\le(\sigma+1)^9$ patterns of cells with sum $\sigma$, and $\sigma\le s'\le3M$.
+
+\emph{The far pairs.} We use \Sref{80} with $V=V'=\emptyset$: then the forbidden arrows there are those of (f), the seven cells that involve $V$ or $V'$ are $0$, and the cell sum there is $\sigma$. All sets have at most $M$ points by (S2). So for a far pair, $\Xi\le\frac34M\sigma$ or $\Xi\le M\sigma-\frac18M^2$. Fix $\omega$ and $t'$, sum over the $\omega'$ with a given pattern of cells, and then over $t'$ and $\omega$, using $\sum_\omega\rho_t=\sum_{t'}|\Omega_{t'}|\rho_{t'}=\E W$.
+\begin{itemize}
+\item $\sigma=0$, $v'\ne v$. Here $\Xi=0$ (a forbidden arrow has both ends in $\mathcal U$, and $\mathcal U\cap\mathcal U'=\emptyset$), $\ell=0$ by Lemma A, and $\Delta=e^{162L^2/n}$. So each such pair has $\Pr(H_\omega\wedge H_{\omega'})\le(1+O(L^2/n))\rho_t\rho_{t'}$, and by Lemma C these pairs contribute at most $(1+O(L^2/n))(\E W)^2$.
+\item $\sigma=0$, $v'=v$. Here $\Xi=0$ and $\ell\le1$: at most $\frac2n(1+O(L^2/n))(\E W)^2$.
+\item $\sigma\ge1$, first alternative $\Xi\le\frac34M\sigma$. With $\ell\le2\sigma+1$, the pairs with a given pattern contribute at most
+\[
+2(1+\varepsilon_1)(1+\varepsilon_2)(\E W)^2\Bigl(\frac{4M^22^{\frac34M}}n\Bigr)^\sigma\Delta\le3(\E W)^2\,\theta^\sigma e^{-54/L}\Delta,\qquad\theta:=4M^22^{2A\sqrt L}n^{-1/4},
+\]
+because $2^{\frac34M}\le n^{3/4}2^{\frac32A\sqrt L}$ by (S2). Note $\theta=n^{-1/4+o(1)}$, so $\theta\le n^{-1/5}$ and $\theta\le2^{-20}$ for large $k$. \emph{Without a large overlap}, $\Delta=e^{54/L}$, and summed over the patterns and $\sigma\ge1$ these pairs contribute at most $3(\E W)^2\sum_{\sigma\ge1}(\sigma+1)^9\theta^\sigma\le3\cdot2^{10}\,\theta\,(\E W)^2$. \emph{With a large overlap}, some $x_{XX'}>|X'|-2\log_2L\ge L-3\log_2L-1.1>L/2$ by (S1) and (S2), so $\sigma>L/2$; with $\Delta=e^{54L}\le2^{78L}$ each pattern contributes at most $3(\E W)^2n^{-L/10}2^{78L}\le(\E W)^2n^{-L/20}$.
+\item $\sigma\ge1$, second alternative $\Xi\le M\sigma-\frac18M^2$. With $\ell\le2\sigma+1$ and $\Delta\le e^{54L}$, each pattern contributes at most
+\[
+3(\E W)^2\Bigl(\frac{4M^22^M}n\Bigr)^\sigma2^{-M^2/8}e^{54L}\le3(\E W)^2\bigl(4M^22^{2A\sqrt L}\bigr)^{3M}2^{-M^2/8}2^{78L}=(\E W)^2\,2^{-M^2/8+O(L^{3/2})}\le(\E W)^2n^{-L/9},
+\]
+using $2^M/n\le2^{2A\sqrt L}$ (S6), $1\le\sigma\le3M$, $M\le1.1L$ and $M\ge L-1.1$.
+\end{itemize}
+There are at most $(3M+1)^{10}$ patterns in all. So the far pairs with $\sigma\ge1$ contribute at most $(\E W)^2\bigl(3\cdot2^{10}\theta+2(3M+1)^{10}n^{-L/20}\bigr)=o(1)(\E W)^2$.
+
+\emph{A device for the near and swapped pairs.} For a set $V_0$ of points let $H^{-V_0}_\omega$ be the event defined like $H_\omega$ but without the requirements (d1) to (d3) for the points of $V_0$: on the row of a point of $V_0$ only the prescribed arrows of $\omega$ are required to have their states. By \eqref{eq:pl-rho}, $\Pr(H^{-V_0}_\omega)\le(1-3L/n)^{-3|V_0|}\rho_t$, which is $(1+o(1))\rho_t$ for $|V_0|\le4M$. On the rows of the points of $V_0$, $H^{-V_0}_\omega$ fixes only the prescribed arrows of $\omega$. So if $N$ is the event that all arrows of a set $\mathcal A$ have given states, where every arrow of $\mathcal A$ begins in $V_0$ and none is prescribed by $\omega$, then
+\begin{equation}\label{eq:pl-device}
+\Pr(H^{-V_0}_\omega\wedge N)=\Pr(H^{-V_0}_\omega)\,2^{-|\mathcal A|}.
+\end{equation}
+
+Fix $\omega$ and a set $R'$. If $H_{\omega'}$ holds, then by (f) of $\omega'$ there is no arrow between $R'$ and $Q'$ in either direction, and by (a) of $\omega'$ the $2k+1$ arrows from $R'\cup Q'$ to $v'$ have their prescribed states; call the last event $\mathsf A(v',R',Q')$. For given $(v',R',Q')$ the events $H_{\omega'}$ with different $T'$ are disjoint. So the sum of $\Pr(H_\omega\wedge H_{\omega'})$ over the $\omega'$ with first set $R'$ is at most
+\begin{equation}\label{eq:pl-sum-v}
+\sum_{Q'}\sum_{v'}\Pr\bigl(H_\omega\wedge\{\text{no arrows between }R'\text{ and }Q'\}\wedge\mathsf A(v',R',Q')\bigr).
+\end{equation}
+In both cases below we take a set $V_0\supseteq R'\cup Q'$ with $|V_0|\le4M$, choose a set $\mathcal A$ of arrows between $R'$ and $Q'$, all beginning in $V_0$ and none prescribed by $\omega$, and bound the summand by $\Pr(H^{-V_0}_\omega\wedge N_{\mathcal A}\wedge\mathsf A^*)$, where $N_{\mathcal A}$ is the event that the arrows of $\mathcal A$ are absent, $\mathsf A^*=\mathsf A(v',R',Q')$ if $v'\notin V_0\cup\{v\}$, and $\mathsf A^*$ is the sure event otherwise. If $v'\notin V_0\cup\{v\}$, the $2k+1$ arrows of $\mathsf A$ begin in $V_0$ and end in $v'$. They are not prescribed by $\omega$ (a forbidden arrow ends in $R\cup Q\subseteq V_0$, an anchor arrow in $v$), and they are not in $\mathcal A$ (whose arrows end in $V_0$). By \eqref{eq:pl-device}, applied to $\mathcal A$ together with the arrows of $\mathsf A$, the sum over $v'$ in \eqref{eq:pl-sum-v} is at most
+\[
+\bigl(|V_0|+1+n2^{-(2k+1)}\bigr)\,\Pr(H^{-V_0}_\omega)\,2^{-|\mathcal A|}\le(4M+2)(1+o(1))\,\rho_t\,2^{-|\mathcal A|},
+\]
+as $n2^{-(2k+1)}=\mu2^{-k}\to0$.
+
+\emph{The near pairs.} Let $x_{RR'}>\frac34M$ and $R'\ne R$. Put $M_1=R\setminus R'$, $M'=R'\setminus R$ and $m=|M_1|=|M'|$; then $1\le m=k+1-x_{RR'}<k+1-\frac34M<\frac L4$ by (S5). Put $K=Q\cap Q'$, $J'=Q'\setminus Q$, $j=|J'|$, so $|K|=k-j$. Let $O$ be the set of points outside $\mathcal U$ (so $v\in O$), and $V_0=R\cup Q\cup M'\cup J'\supseteq R'\cup Q'$, so $|V_0|\le4k+2\le4M$.
+
+``No arrows between $R'$ and $Q'$'' implies in particular: no arrows between $K$ and $M'$ (both directions); none between $J'$ and $R\cap R'$; none between $J'\cap O\setminus\{v\}$ and $M'$. Let $\mathcal A$ be the set of these arrows minus those prescribed by $\omega$. The three groups are disjoint, since $K$, $J'$, $R\cap R'$ and $M'$ are pairwise disjoint. Which are prescribed by $\omega$?
+\begin{itemize}
+\item Between $K\subseteq Q$ and $z\in M'$ (so $z\notin R$): $K\to z$ is never forbidden, and is an anchor arrow iff $z=v$; $z\to K$ is forbidden iff $z\in T$, and is never an anchor arrow. So $z$ contributes $k-j$ arrows to $\mathcal A$ if $z\in T\cup\{v\}$, and $2(k-j)$ otherwise.
+\item Between $y\in J'$ (so $y\notin Q$) and $R\cap R'$: an arrow between $y$ and $R$ is never forbidden, and is an anchor arrow iff it is $u\to v$ with $y=v$. So $y$ contributes $k+1-m$ arrows if $y=v$, and $2(k+1-m)$ otherwise.
+\item Between $y\in J'\cap O$, $y\ne v$, and $M'$: $y\notin S_\omega$, so no arrow at $y$ is prescribed: $2m$ arrows.
+\end{itemize}
+So $2^{-|\mathcal A|}=\prod_{z\in M'}g_z\prod_{y\in J'}g'_y$ with
+\[
+g_z=\begin{cases}2^{-(k-j)}&z\in T\cup\{v\},\\4^{-(k-j)}&\text{otherwise,}\end{cases}\qquad
+g'_y=\begin{cases}4^{-(k+1)}&y\in O\setminus\{v\},\\4^{-(k+1-m)}&y\in\mathcal U\ (\text{then }y\in T\cup M_1),\\2^{-(k+1-m)}&y=v.\end{cases}
+\]
+Sum over $R'$ (that is, $M_1$ and $M'$) and $Q'$ (that is, $K$ and $J'$) for given $m$ and $j$:
+\begin{itemize}
+\item $M_1$: $\binom{k+1}m\le L^m$ choices, as $k+1\le L$;
+\item $M'$: the sum of $\prod_{z}g_z$ over the $m$-sets is at most $\frac1{m!}\bigl(\sum_zg_z\bigr)^m$, and $\sum_zg_z\le(t+1)2^{-(k-j)}+n4^{-(k-j)}=\bigl(2^j(t+1)\varsigma+4^j\varsigma^2\bigr)/n\le4^j\cdot7L^2/n$, as $t+1\le1.2L$ and $\varsigma\le2.1L$;
+\item $K$: $\binom kj\le L^j$ choices;
+\item $J'$: the sum of $\prod_yg'_y$ over the $j$-sets is at most $\frac1{j!}\bigl(\sum_yg'_y\bigr)^j$, and $\sum_yg'_y\le n4^{-(k+1)}+2M4^{-(k+1-m)}+2^{-(k+1-m)}=\bigl(\mu^2+2M4^m\mu^2/n+2^m\mu\bigr)/n\le2^m\cdot3L^2/n$, since $2M4^m\le n$ (as $4^m<n^{1/2}$) and $\mu\le1.1L$.
+\end{itemize}
+Moving the factor $4^{jm}$ of the $M'$-sum into the $J'$-factor, and with the bound for the sum over $v'$, the near pairs with a given $\omega$, $m$ and $j$ contribute at most
+\[
+(4M+2)(1+o(1))\,\rho_t\,\frac{(7L^3/n)^m}{m!}\cdot\frac{(8^m\cdot3L^3/n)^j}{j!}.
+\]
+As $8^m<n^{3/4}$, the sum over $j\ge0$ is at most $\exp(3L^3n^{-1/4})=1+o(1)$, and the sum over $m\ge1$ is at most $(1+o(1))\,7L^3/n$. Summing over $\omega$, with $4M+2\le4.5L$, the near pairs contribute at most $32L^4\E W/n$ for large $k$.
+
+\emph{The swapped pairs.} Let $x_{QR'}>\frac34M$. Put $Q_0=Q\cap R'$, $M'=R'\setminus Q$ and $m'=|M'|=k+1-|Q_0|$. Since $|Q_0|\le k$, $m'\ge1$, and $m'<k+1-\frac34M<\frac L4$ by (S5). Put $K=Q'\cap R$, $J'=Q'\setminus R$, $j=|J'|$, so $|K|=k-j$; $Q'$ is disjoint from $Q_0\subseteq R'$. Let $V_0=R\cup Q\cup M'\cup J'\supseteq R'\cup Q'$, so $|V_0|\le4M$.
+
+``No arrows between $R'$ and $Q'$'' implies: none between $K$ and $M'$; for $y\in J'$, none between $y$ and $Q_0$; for $y\in J'\cap O$, $y\ne v$, none between $y$ and $M'$. These groups are disjoint. Prescribed by $\omega$:
+\begin{itemize}
+\item Between $K\subseteq R$ and $z\in M'$ (so $z\notin Q$): an arrow between $R$ and $z$ is never forbidden, and is an anchor arrow iff it is $K\to v$ with $z=v$. So $z$ contributes $2(k-j)$ arrows, or $k-j$ if $z=v$.
+\item Between $y\in J'$ (so $y\notin R$) and $Q_0\subseteq Q$: $y\to Q_0$ is forbidden iff $y\in T$; $Q_0\to y$ is never forbidden, and is an anchor arrow iff $y=v$. So $y$ contributes $k+1-m'$ arrows if $y\in T\cup\{v\}$, and $2(k+1-m')$ otherwise.
+\item Between $y\in J'\cap O$, $y\ne v$, and $M'$: none prescribed; $2m'$ arrows.
+\end{itemize}
+So $2^{-|\mathcal A|}=\prod_{z\in M'}g_z\prod_{y\in J'}g''_y$ with $g_z=4^{-(k-j)}$, or $2^{-(k-j)}$ for $z=v$, and
+\[
+g''_y=2^{-(k+1-m')}\ (y\in T\cup\{v\}),\qquad4^{-(k+1-m')}\ (y\in Q\setminus Q_0),\qquad4^{-(k+1)}\ (y\in O\setminus\{v\}).
+\]
+Sum over $R'$ ($Q_0$ and $M'$) and $Q'$ ($K$ and $J'$) for given $m'$ and $j$:
+\begin{itemize}
+\item $Q_0$: a subset of $Q$ with $k-(m'-1)$ points: $\binom k{m'-1}\le L^{m'-1}$ choices;
+\item $M'$: at most $\frac1{m'!}\bigl(n4^{-(k-j)}+2^{-(k-j)}\bigr)^{m'}=\frac1{m'!}\bigl((4^j\varsigma^2+2^j\varsigma)/n\bigr)^{m'}\le\frac1{m'!}\bigl(4^j\cdot5L^2/n\bigr)^{m'}$;
+\item $K$: a subset of $R$ with $k-j=(k+1)-(j+1)$ points: $\binom{k+1}{j+1}\le L^{j+1}$ choices;
+\item $J'$: at most $\frac1{j!}\bigl((t+1)2^{-(k+1-m')}+k4^{-(k+1-m')}+n4^{-(k+1)}\bigr)^j=\frac1{j!}\bigl(((t+1)2^{m'}\mu+k4^{m'}\mu^2/n+\mu^2)/n\bigr)^j\le\frac1{j!}\bigl(2^{m'}\cdot4L^2/n\bigr)^j$, as $k4^{m'}\le n$, $(t+1)\mu\le1.32L^2$ and $2\mu^2\le2.42L^2$.
+\end{itemize}
+So the swapped pairs with given $\omega$, $m'$ and $j$ contribute at most
+\[
+(4M+2)(1+o(1))\,\rho_t\,\frac{(5L^3/n)^{m'}}{m'!}\cdot\frac{(8^{m'}\cdot4L^3/n)^j}{j!}
+\]
+(the choices of $Q_0$ and $K$ give $L^{m'-1}L^{j+1}=L^{m'}L^j$, and $4^{jm'}$ has again been moved into the $J'$-factor). As before, the sum over $j$ is $1+o(1)$ and the sum over $m'\ge1$ is $(1+o(1))\,5L^3/n$. Summing over $\omega$, the swapped pairs contribute at most $23L^4\E W/n$.
+
+\emph{Total.} Adding up,
+\[
+\E[W^2]\le\E W+3L2^{-2k}\E W+\Bigl(1+O(L^2/n)+\frac2n\Bigr)(\E W)^2+o(1)(\E W)^2+55\frac{L^4}n\E W,
+\]
+which is \eqref{eq:pl-second-moment}, with $\varepsilon_A(L)$ explicit in $L$ and $A$ through $\theta$, $M\le L+2A\sqrt L$ and the terms $O(L^4/n)$, $n^{-L/20}$ and $n^{-L/9}$. The finer statement of (c) is read off the list: every class except the far pairs with $\sigma=0$ and $v'\ne v$ contributes $o(1)\E W$ or $o(1)(\E W)^2$, and for those pairs the bound $(1+O(L^2/n))\rho_t\rho_{t'}$ holds pair by pair.
+
+\emph{(d)} At $n=n_k$ we have $\mu=k+a\sqrt k+\delta$ with $0\le\delta<2^{-k-1}$, so \eqref{eq:pl-window} holds for large $k$ and $(\mu-k)/\sqrt k\to a$. By (a), $\Pr(\text{partition})\ge\Pr(W>0)-\Pr(\neg E_*)$, and $\Pr(W>0)\ge(\E W)^2/\E[W^2]$ by the Cauchy--Schwarz inequality. By \eqref{eq:pl-second-moment}, $\E[W^2]/\E W\le(1+\varepsilon_A(L))(1+\E W)$, so $\Pr(W>0)\ge(1+\varepsilon_A(L))^{-1}\E W/(1+\E W)$. As $x/(1+x)$ increases, (b) gives
+\[
+\liminf_{k\to\infty}\Pr(\G_{n_k}\text{ has an }\F\text{-partition})\ge\frac{\lambda_A(a)}{1+\lambda_A(a)}\qquad\text{for every }A\ge1,
+\]
+and letting $A\to\infty$ gives (d). For the six frames of \Sref{94}, the upper bound $\lambda(a)$ at the sizes $n_k$ is part~3 of \Sref{159} with $k_n=k$, since $(n_k2^{-k-1}-k)/\sqrt k=a+O(2^{-k})$.
+\end{proof}
+\evidence{Two AI referee checks (S160), the second on a different model; the self-contained proof above was checked case by case, with a randomised test of about $20{,}000$ pairs of small configurations (prescribed arrows never coincide, the arrows prescribed by both number exactly $\Xi+\ell$, Lemma A, every prescribed arrow starts in $D$, the exponents of the near and swapped cases), which found no counterexample.}
+
+The convergence is slow. The far pairs with $\sigma\ge1$ are controlled by $\theta^\sigma$, which is small only once $2A\sqrt L$ is well below $L/4$, that is for $L\gg64A^2$; at such sizes no simulation is possible, and the corollary has not been tested numerically beyond the expected numbers.
+
+\subsection{The Poisson limit}
+
+\statementfigure{161}{Left: frame 16096495, one of the six frames of \Sref{94}, with $h=y_1$, $y=y_5$, $r=y_3$, $q'=y_4$, $t=y_2$ (absent arrows $y_1\to y_5$, $y_2\to y_4$, $y_2\to y_5$, $y_3\to y_4$, $y_3\to y_5$, $y_4\to y_3$, $y_4\to y_5$ and the loop at $y_5$). Right: $\lambda(a)$ and $1-e^{-\lambda(a)}$ as functions of the parameter $a$; the second is the limiting probability of a partition at the sizes with parameter $a$, with maximum $0.0860$. The event of a configuration depends only on the arrows that end in its points, which makes the configurations a dependency graph.}{fig:161}
+
+For a size $n$ let $k_n$ be an integer $k\ge1$ that minimises $|n2^{-k-1}-k|/\sqrt k$, and
+\[
+a_n=\frac{n2^{-k_n-1}-k_n}{\sqrt{k_n}},
+\]
+so that $|a_n|$ is the distance $d(n)$ of \Sref{159}. \Cref{fig:161} shows one of the six frames and the function $1-e^{-\lambda(a)}$. Frame $16096495$ has five non-central points, and the arrows $y_1\to y_5$, $y_2\to y_4$, $y_2\to y_5$, $y_3\to y_4$, $y_3\to y_5$, $y_4\to y_3$, $y_4\to y_5$ and the loop at $y_5$ are absent.
+
+\begin{theorem}\stno{161}\label{thm:poisson-limit}
+Let $p=\frac12$, let $\F$ be one of the six frames of \Sref{94} (the frames with the hypotheses of \Sref{159}), and let $X_n$ be the number of $\F$-partitions of $\G_n$.
+\begin{enumerate}
+\item Along every sequence of sizes $n\to\infty$ with integers $k_n$ such that $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a\in\mathbb R$, $X_n$ converges in total variation to a Poisson variable with mean $\lambda(a)$. In particular $\Pr(\G_n\text{ has an }\F\text{-partition})\to1-e^{-\lambda(a)}$; for instance at $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$, $k\to\infty$.
+\item Uniformly in $n$, $\Pr(\G_n\text{ has an }\F\text{-partition})\le1-e^{-\lambda(a_n)}+o(1)$, and the probability tends to $0$ along every sequence with $|a_n|\to\infty$.
+\item $\limsup_{n\to\infty}\Pr(\text{an }\F\text{-partition exists})=1-e^{-\lambda^*}=0.085963\ldots$, the lower limit is $0$, and the set of limit points of the sequence of probabilities is the whole interval $[0,1-e^{-\lambda^*}]$.
+\item If $\F$ satisfies only (P1) to (P3) of \Sref{93} (sixteen classes with five non-central points), then at the sizes $n_k$ of part~1 the probability has lower limit at least $1-e^{-\lambda(a)}$, for every real $a$.
+\end{enumerate}
+\end{theorem}
+
+Part~3 replaces the interval $[0.0825,0.0899]$ of \Sref{159} and \Sref{160} by the exact value. The probability still has no limit (\Sref{94}): it oscillates between $0$ and $0.0860$, and every value in between is a limit point.
+
+\begin{proof}
+Notation as in \Sref{160} and its proof. For a configuration $\omega$ write $\rho_\omega=\Pr(H_\omega)$. All $o(1)$ are as $n\to\infty$, along the sequence of sizes in question.
+
+\emph{Step 1: the dependency graph.} \emph{Claim~1.} \emph{$H_\omega$ is determined by the arrows that end in a point of $S_\omega$. Consequently, if $\Omega'$ is a set of configurations with $S_{\omega'}\cap S_\omega=\emptyset$ for all $\omega'\in\Omega'$, then $H_\omega$ is independent of the family $(H_{\omega'})_{\omega'\in\Omega'}$.} Indeed, (f) forbids arrows $R\to Q$, $Q\to R$, $T\to Q$, which end in $Q$ or $R$; (a) prescribes the arrows $u\to v$, $u\in\mathcal U\cup\{v\}$, which end in $v$ (the loop at $v$ included); and (d1), (d2), (d3) ask points to send an arrow into $R$, $Q$, $T$, which concerns only arrows that end in $R$, $Q$, $T$. So $H_\omega$ is measurable with respect to the arrows that end in $S_\omega$, and each $H_{\omega'}$, $\omega'\in\Omega'$, with respect to the arrows that end outside $S_\omega$. The arrows are independent, so the two $\sigma$-fields are independent.
+
+(The requirement of an outside point $x$ for $\omega$ concerns the arrows from $x$ \emph{into} $S_\omega$, and that for $\omega'$ the arrows from $x$ into $S_{\omega'}$; for disjoint point sets these are different arrows. The factor $\Delta$ of Lemma B in the proof of \Sref{160} is needed only when the sets overlap.)
+
+\emph{Step 2: Chen--Stein for one window.} We use the Chen--Stein theorem in the form of Arratia, Goldstein and Gordon \cite[Theorem~1]{AGG89}.
+Let $W=\sum_{\alpha\in I}X_\alpha$ be a finite sum of indicators with $\E X_\alpha>0$, and for each $\alpha$ let $B_\alpha\ni\alpha$ be a set of indices. Put
+\[
+b_1=\sum_\alpha\sum_{\beta\in B_\alpha}\E X_\alpha\,\E X_\beta,\qquad b_2=\sum_\alpha\sum_{\beta\in B_\alpha\setminus\{\alpha\}}\E[X_\alpha X_\beta],\qquad b_3=\sum_\alpha\E\bigl|\E[X_\alpha-\E X_\alpha\mid\sigma(X_\beta:\beta\notin B_\alpha)]\bigr| .
+\]
+Then $|\Pr(W\in J)-\Pr(Z\in J)|\le2(b_1+b_2+b_3)$ for every set $J$ of integers, where $Z$ is Poisson with mean $\E W$. (The theorem gives a sharper bound for the total variation norm, which is twice the supremum over $J$; the bound stated is weaker.)
+
+Fix $A\ge1$, and let $W_{k,A}$ be as in \Sref{160}. The index set is the set of configurations of the window, $X_\omega=\mathbf 1_{H_\omega}$, and $B_\omega=\{\omega':S_{\omega'}\cap S_\omega\ne\emptyset\}$.
+
+\emph{Claim 2.} Let $A_0\ge0$. Along every sequence of sizes $n\to\infty$ with integers $k=k_n$ such that $|\mu-k|\le A_0\sqrt k$,
+\[
+\sup_J\bigl|\Pr(W_{k,A}\in J)-\Pr(Z\in J)\bigr|\to0,\qquad Z\text{ Poisson with mean }\E W_{k,A}.
+\]
+
+First, $|\mu-k|\le A_0\sqrt k$ implies \eqref{eq:pl-window} for large $k$, so all bounds of \Sref{160} hold, uniformly; in particular $\E W_{k,A}\le\frac1{2\pi}+o(1)$ is bounded. By step~1, $b_3=0$: the $X_{\omega'}$ with $\omega'\notin B_\omega$ are functions of events $H_{\omega'}$ with $S_{\omega'}\cap S_\omega=\emptyset$.
+
+\emph{$b_1$.} Fix $\omega$ and $t'\in I_A$. The permutations of the points permute the configurations of $\Omega_{t'}$ transitively, so every point lies in $S_{\omega'}$ for the same number $|\Omega_{t'}|(s'+1)/n$ of configurations $\omega'\in\Omega_{t'}$. Hence at most $(s+1)(s'+1)|\Omega_{t'}|/n\le(3M+1)^2|\Omega_{t'}|/n$ configurations $\omega'\in\Omega_{t'}$ meet $S_\omega$, and as $\rho_{\omega'}$ depends only on $t'$,
+\[
+b_1\le\sum_\omega\rho_\omega\sum_{t'\in I_A}\frac{(3M+1)^2}n|\Omega_{t'}|\rho_{t'}=\frac{(3M+1)^2}n(\E W_{k,A})^2=o(1).
+\]
+
+\emph{$b_2$.} This is the sum of $\Pr(H_\omega\wedge H_{\omega'})$ over the ordered pairs $\omega\ne\omega'$ with $S_\omega\cap S_{\omega'}\ne\emptyset$. By \Sref{160}(c), the pairs that do not have both $\mathcal U\cap\mathcal U'=\emptyset$ and $v'\ne v$ contribute at most $o(1)\bigl(\E W_{k,A}+(\E W_{k,A})^2\bigr)=o(1)$. The remaining pairs in $B_\omega$ have $\mathcal U\cap\mathcal U'=\emptyset$, $v'\ne v$, and $v\in\mathcal U'$ or $v'\in\mathcal U$. For them $\Pr(H_\omega\wedge H_{\omega'})\le(1+o(1))\rho_\omega\rho_{\omega'}$ by \Sref{160}(c) (this is Lemma B there with $\Xi=\ell=0$). By transitivity, as for $b_1$, the number of $\omega'\in\Omega_{t'}$ with $v\in\mathcal U'$ is $|\Omega_{t'}|s'/n$, and the number with $v'\in\mathcal U$ is $|\Omega_{t'}|s/n$. So these pairs contribute at most $(1+o(1))\frac{6M}n(\E W_{k,A})^2=o(1)$. Hence $b_2=o(1)$, and with $b_1=o(1)$ and $b_3=0$ the theorem of Arratia, Goldstein and Gordon gives Claim~2.
+
+\emph{Step 3: the expected numbers.} From now on fix a sequence of sizes $n\to\infty$ and integers $k_n$ with $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a\in\mathbb R$, and write $k=k_n$, $\mu=n2^{-k-1}$ and $a'_n=(\mu-k)/\sqrt k\to a$. From the proof of \Sref{159} we use: the box $[K_*,B]$ of sizes, where $K_*$ and $B$ are explicit and $B$ is at most a fixed power of $L$, at least $3L$; the kinds (A) to (D) of partitions, where in kind (D) the cluster of $y$ is a single point and the clusters of $r,q',t$ have sizes in the box; the fact that a partition of kind (D) gives a configuration $(v,P_r,P_{q'},P_t)$ with sizes in the box whose event holds; the termwise bound, which says that the expected number of configurations of the box with sizes $(k',r'',t)$ is at most $(1+o(1))$ times
+\[
+\mu_{k'+1}\,\pi(k';n2^{-r''})\,\pi(r'';\mu_{k'+1})\,\pi(t;\mu_{k'+1})\,e^{-n2^{-t}}\qquad(\mu_{k'+1}=n2^{-k'-1}),
+\]
+with an $o(1)$ that does not depend on the sizes; and the reduction there, which shows that the sum of these terms over all $(k',r'')\ne(k^*,k^*+1)$ and all $t$ is $o(1)$, where $k^*$ is the unique integer, if any, with $|k^*/\mu_{k^*+1}-1|<\frac1{10}$. Here $k/\mu\to1$, so for large $n$ the integer $k$ is $k^*$, and $k\in[K_*,B]$. Let $W_{\mathrm{box}}$ be the number of configurations with all three sizes in $[K_*,B]$ whose event holds. As $k<t_0$ and $t_0+A\sqrt k\le1.1L+A\sqrt L<3L\le B$, every configuration counted by $W_{k,A}$ is counted by $W_{\mathrm{box}}$, so $W_{k,A}\le W_{\mathrm{box}}$.
+
+\emph{Claim 3.} (i) $\E W_{k,A}\to\lambda_A(a)$. (ii) If $A\ge|a|+2$, then $\limsup\E[W_{\mathrm{box}}-W_{k,A}]\le\dfrac1{2\pi(A-a)^2}$.
+
+Part (i) is \Sref{160}(b). For (ii), $\E[W_{\mathrm{box}}-W_{k,A}]$ is the expected number of configurations of the box that are not of the window. By the termwise bound it is at most $(1+o(1))$ times the sum of the terms over the triples in $[K_*,B]^3$ outside $\{k\}\times\{k+1\}\times I_A$. The triples with $(k',r'')\ne(k,k+1)$ give $o(1)$ by the reduction. For $(k',r'')=(k,k+1)$ the term is $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\,\pi(t;\mu)\,e^{-n2^{-t}}$, and $\mu\,\pi(k;\mu)\,\pi(k+1;\mu)\le\frac1{2\pi}$ by \eqref{eq:pl-elementary}. The $t\notin I_A$ fall in three ranges:
+\begin{itemize}
+\item $t\le k$: then $n2^{-t}\ge2\mu$, so these $t$ give at most $B\,e^{-2\mu}=o(1)$;
+\item $k<t<t_0$: $\pi(t;\mu)\le\pi(t;t)\le(2\pi t)^{-1/2}\le(2\pi k)^{-1/2}$ by Stirling's bound, and there are fewer than $\log_2k+\log_2\log_2k+2$ such $t$, so they give $O(\log k/\sqrt k)=o(1)$;
+\item $t>t_0+\lfloor A\sqrt k\rfloor$: then $t>k+A\sqrt k$, and with $Y$ Poisson with mean $\mu=k+a'_n\sqrt k$, Chebyshev's inequality gives $\sum_t\pi(t;\mu)\le\Pr\bigl(Y-\mu\ge(A-a'_n)\sqrt k\bigr)\le\mu/((A-a'_n)^2k)\to1/(A-a)^2$ (note $A-a'_n\ge1$ for large $n$).
+\end{itemize}
+Together $\limsup\E[W_{\mathrm{box}}-W_{k,A}]\le\frac1{2\pi}\cdot\frac1{(A-a)^2}$.
+
+\emph{Step 4: part 1.} Let $\mathcal K$ be the event that $\G_n$ has an $\F$-partition of kind (A), (B) or (C) in the proof of \Sref{159}. There $\Pr(\mathcal K)=o(1)$, with bounds that do not depend on the position of $n$; and $\Pr(\neg E_*)\to0$ by \Sref{160}(a).
+
+\emph{Claim 4.} On $E_*\cap\neg\mathcal K$, $W_{k,A}\le X_n\le W_{\mathrm{box}}$.
+
+\emph{Upper.} On $\neg\mathcal K$ every partition is of kind (D): $P_y=\{v\}$ for a point $v$, and $K_*\le|P_r|,|P_{q'}|,|P_t|\le B$. Then $\omega=(v,P_r,P_{q'},P_t)$ is a configuration of the box with $H_\omega$. Different partitions give different $\omega$: given $\omega$, \cref{lem:set-equations} for $y$ gives $Z(\{v\})=\bigcup_{c\in N_y}P_c$, and $N_y$ consists of $h$ and some of $r,q',t,y$, so $P_h=Z(\{v\})\setminus(\mathcal U\cup\{v\})$, and the central cluster is what is left. So $X_n\le W_{\mathrm{box}}$. \emph{Lower.} On $E_*$ every configuration counted by $W_{k,A}$ gives a partition by \Sref{160}(a), and different configurations give different partitions. So $X_n\ge W_{k,A}$.
+
+Hence, as $W_{k,A}\le W_{\mathrm{box}}$ and so $\Pr(W_{\mathrm{box}}\ne W_{k,A})\le\E[W_{\mathrm{box}}-W_{k,A}]$,
+\begin{equation}\label{eq:pl-X-vs-W}
+\Pr(X_n\ne W_{k,A})\le\Pr(\neg E_*)+\Pr(\mathcal K)+\E[W_{\mathrm{box}}-W_{k,A}] .
+\end{equation}
+Let $Z_\nu$ denote a Poisson variable with mean $\nu$, and $d_{TV}$ the supremum over sets of integers of the difference of the probabilities. Using $d_{TV}(Z_\nu,Z_{\nu'})\le|\nu-\nu'|$ (couple $Z_{\max(\nu,\nu')}=Z_{\min(\nu,\nu')}+Z_{|\nu-\nu'|}$ with independent summands),
+\[
+d_{TV}\bigl(X_n,Z_{\lambda(a)}\bigr)\le\Pr(X_n\ne W_{k,A})+d_{TV}\bigl(W_{k,A},Z_{\E W_{k,A}}\bigr)+\bigl|\E W_{k,A}-\lambda_A(a)\bigr|+\bigl(\lambda(a)-\lambda_A(a)\bigr).
+\]
+The sequence satisfies $|\mu-k|\le A_0\sqrt k$ with $A_0=|a|+1$ for large $n$. By Claims 2, 3 and 4, for every $A\ge|a|+2$ the upper limit of the right side is at most
+\[
+\frac1{2\pi(A-a)^2}+\frac{e^{-a^2}}{2\pi}\Phi(a-A)\le\frac1{2\pi(A-a)^2}+\frac{\Phi(a-A)}{2\pi}.
+\]
+The left side does not depend on $A$; letting $A\to\infty$, $d_{TV}(X_n,Z_{\lambda(a)})\to0$. In particular $\Pr(X_n>0)\to1-e^{-\lambda(a)}$. For $n_k$ take $k_n=k$: $(n_k2^{-k-1}-k)/\sqrt k=a+O(2^{-k})$. This proves part~1.
+
+\emph{Step 5: parts 2, 3 and 4.} \emph{Part 2.} If $|a_n|=d(n)\to\infty$ along a sequence, the probability tends to $0$ by part~3 of \Sref{159}. Suppose the inequality failed: there are $\varepsilon>0$ and infinitely many $n$ with $\Pr(X_n>0)>1-e^{-\lambda(a_n)}+\varepsilon$. Choose a subsequence along which $a_n\to a\in[-\infty,\infty]$. If $a=\pm\infty$, then $\Pr(X_n>0)\to0$, which contradicts $\Pr(X_n>0)>\varepsilon$. If $a\in\mathbb R$, part~1 with the integers $k_n$ gives $\Pr(X_n>0)\to1-e^{-\lambda(a)}$, while $1-e^{-\lambda(a_n)}\to1-e^{-\lambda(a)}$ by continuity: again a contradiction.
+
+\emph{Part 3.} By part~2 and $\lambda(a_n)\le\lambda^*$, the upper limit is at most $1-e^{-\lambda^*}$. Conversely, $\lambda$ is continuous on $\mathbb R$, tends to $0$ at $\pm\infty$ and has maximum $\lambda^*$; so for every $c\in(0,1-e^{-\lambda^*}]$ there is an $a$ with $1-e^{-\lambda(a)}=c$, and part~1 at the sizes $n_k$ gives a sequence along which the probability tends to $c$. The value $0$ is a limit point by \Sref{94}. The set of limit points is closed, so it is $[0,1-e^{-\lambda^*}]$. Numerically $a^*=0.306713$, $\lambda^*=0.0898845$ and $1-e^{-\lambda^*}=0.085963$.
+
+\emph{Part 4.} Claim~1 and Claim~2 use only (P1) to (P3), since \Sref{160} is proved for all frames with these properties. By \Sref{160}(a), $\Pr(\text{partition})\ge\Pr(W_{k,A}>0)-\Pr(\neg E_*)$; by Claim~2, $\Pr(W_{k,A}>0)=1-e^{-\E W_{k,A}}+o(1)$; and $\E W_{k,A}\to\lambda_A(a)$ by \Sref{160}(b). So the lower limit is at least $1-e^{-\lambda_A(a)}$ for every $A$; let $A\to\infty$.
+\end{proof}
+\evidence{Two AI referee checks (S161), the second on a different model. They confirmed that every requirement of $H_\omega$ concerns arrows that end in $S_\omega$ (so $b_3=0$), that the classes of pairs cover every ordered pair that shares a point, the comparison of $X_n$ with the configuration counts, and parts 2 to 4; $a^*$, $\lambda^*$ and $1-e^{-\lambda^*}=0.085963$ were recomputed, and an exact $\E W_{20,5}=0.013956$ at $k=20$, $a=a^*$ (scripts/thm161\_poisson\_limit.py).}
+
+\begin{remark}\label{rem:poisson-limit}
+\emph{Why Chen--Stein.} Once step~1 is known, factorial moments would also work, but they would need the pair analysis of \Sref{160} for $k$-tuples of configurations. With a dependency graph, Chen--Stein needs only pairs. A lower bound for all factorial moments is easy (tuples with pairwise disjoint point sets are independent by step~1), but the upper bound is what Chen--Stein supplies.
+
+\emph{The number of partitions.} Part~1 is about $X_n$, not only about $\Pr(X_n>0)$: with probability $1-o(1)$ every partition is of kind (D), and the partitions are exactly those given by the configurations of the window, up to an event of probability at most $1/(2\pi(A-a)^2)+o(1)$. The mean $\lambda(a)$ is less than $0.09$, so $\Pr(X_n\ge2)\to1-e^{-\lambda}(1+\lambda)\le0.0039$: partitions, when they exist, are almost always unique. This statement about the number does not carry over to a frame with further complete points (one partition gives many), but the statements about the probability do (\Sref{166}).
+
+\emph{The rate.} The approach to the limit is slow, like $\log k/\sqrt k$, because the threshold for $|T|$ is $k+\log_2k$ and not $k$. Numerically, at $n_k$ with $a=a^*$ and $A=5$, $1-e^{-\E W_{k,5}}$ is $0.0139$ at $k=20$, $0.0652$ at $k=1280$ and $0.0848$ at $k=2^{20}$, against the limit $0.0860$. These are values of the expected number, not simulations.
+
+\emph{The sixteen classes.} The theorem does not change the status of any class: the six frames are oscillating by \Sref{94}, and \Sref{161} describes their oscillation exactly. Part~4 gives the lower side for all sixteen classes with (P1) to (P3); the ten that are not among the six are present by other theorems.
+\end{remark}
+
+% Chapter 8, part C: Upper limit one by a cut-off, and complete points. Drafted from statements 147 and 166; not reviewed by a person.
+
+\section{Upper limit one by a cut-off, and complete points}\label{sec:cutoff-oscillation}
+
+The frames of \Sref{94} have no limiting probability, but their upper limit is small: $1-e^{-\lambda^{*}}=0.0860$ (\Sref{161}). This section gives a second family of frames with five non-central points whose probability oscillates between the lower limit $0$ and the upper limit $1$, like the four frames of \Sref{74}. They are the frames of \Sref{73} with one more point $b$ that the seed does not reach. Its cluster must lie among the points that receive no arrow from the seed $S$. There are about $U=n2^{-k}$ such points, and about half of them have the arrow to the anchor $v$ that $b$ needs. At the exceptional sizes of \Sref{73}, $U\approx2L$, so this pool has about $L$ points: just enough for every point to send an arrow into it. If the sizes are chosen so that $U$ exceeds $2L$ by $K\sqrt L$, the pool is large enough with probability close to $1$, and the second moment of \Sref{73} can be used without change. If instead $y$ has no arrow to $b$, the pool is halved once more, and the frame is absent (\cref{thm:cut-off-missed-by-anchor}).
+
+Throughout the section $p=\frac12$ and $L=\log_2n$. For a point $v$, $\mathrm{Pre}(v)$ is the set of points other than $v$ that send an arrow to $v$, and $\mathrm{Zv}(v)$ the set of points other than $v$ that send none, as in \Sref{73}.
+
+\subsection{A cluster that the seed does not reach}
+
+\begin{theorem}\stno{147}\label{thm:cut-off-reached-by-anchor}
+Let $p=\frac12$. Let $\F$ have exactly the non-central points $y,a,s,c,b$, such that the absent arrows among them are
+\[
+a\to y,\quad c\to s,\quad c\to y,\quad s\to s,\quad s\to b,\quad y\to s,
+\]
+and any of $b\to y$, $s\to y$ and the loop at $y$; all other arrows are present (in particular $y\to b$ and $y\to c$). Let $K\ge3$ and let $(n_j)$ be an increasing sequence of sizes such that for every $n=n_j$ there is an integer $k$ with
+\begin{equation}\label{eq:147-sizes}
+\bigl|\,n2^{-k}-2L-K\sqrt L\,\bigr|\le1 .
+\end{equation}
+Then
+\[
+\liminf_{j\to\infty}\Pr(\text{a random frame of size $n_j$ has an $\F$-partition})\ \ge\ \Bigl(1-\frac4{K^{2}}\Bigr)^{2}.
+\]
+Such sequences exist for every $K$. Hence
+\[
+\liminf_{n\to\infty}\Pr(\text{an $\F$-partition exists})=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\text{an $\F$-partition exists})=1,
+\]
+and $\F$ is oscillating.
+\end{theorem}
+
+The eight frames are the following classes with five non-central points. The last column says which point $y_i$ of the code plays the part of $s,c,y,a,b$.
+\begin{center}
+\begin{tabular}{lll}
+\toprule
+class & absent among $b\to y$, $s\to y$, loop at $y$ & $(s,c,y,a,b)$ as $y_i$\\
+\midrule
+3398903 & $b\to y$, $s\to y$, loop & $5,2,4,1,3$\\
+3407095 & $s\to y$, loop & $5,2,4,1,3$\\
+3661047 & $b\to y$, $s\to y$ & $5,2,4,1,3$\\
+3669239 & $s\to y$ & $5,2,4,1,3$\\
+7978223 & $b\to y$, loop & $4,2,5,1,3$\\
+7994607 & loop & $4,2,5,1,3$\\
+8240507 & $b\to y$ & $5,2,3,1,4$\\
+8369661 & none & $5,3,2,1,4$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For example, frame $8369661$ has exactly the absent arrows $y_1\to y_2$, $y_2\to y_5$, $y_3\to y_2$, $y_3\to y_5$, $y_5\to y_4$ and the loop at $y_5$, that is $a\to y$, $y\to s$, $c\to y$, $c\to s$, $s\to b$ and $s\to s$; the other seven frames have in addition the absent arrows of the second column. Before this theorem these classes were classified as almost absent (by \Sref{71} alone).
+
+Let $x$ be the central point. By the hypotheses the sets of \cref{lem:set-equations} are
+\[
+N_s=\{s,c,y\},\quad N_c=N_a=N_x=\emptyset,\quad N_b=\{s\},\quad N_y=\{a,c\}\cup\{b\text{ if }b\not\to y\}\cup\{s\text{ if }s\not\to y\}\cup\{y\text{ if $y$ has no loop}\}.
+\]
+The points $y,a,s,c$ form a frame of \Sref{73}, with $a$ in the part of the host $h$: $a$ is a host for $y$ (\cref{def:host}); among $a,s,c$ only $c\to s$ and the loop at $s$ are absent; $y$ has an arrow to $c$ and none to $s$, and $c$ has none to $y$.
+
+\begin{proof}
+\emph{The sizes with probability near $0$.} $\F$ satisfies the hypotheses of \Sref{71} with the points $s,c,y$: $s$ has no loop, $N_s=\{s,c,y\}$, $N_c=\emptyset$, and $c$ has no arrow to $y$. So by \Sref{72} the probability tends to $0$ along a set of sizes of density $1$, and the lower limit is $0$.
+
+\emph{Sequences as in \eqref{eq:147-sizes} exist.} For an integer $k$ let $\psi(n)=n2^{-k}-2\log_2n-K\sqrt{\log_2n}$. For $n\ge2^{k+2}$ and large $k$ it increases with $n$ in steps of less than $2^{-k}$: the derivative of $2\log_2n+K\sqrt{\log_2n}$ is $(2+K/(2\sqrt L))/(n\ln2)\le0.73\cdot2^{-k}$ there. And $\psi(2^{k+1}k)<0<\psi(2^{k+2}k)$ for large $k$. So there is a size $n_k$ between them with $|\psi(n_k)|<1$, which is \eqref{eq:147-sizes}. If the lower bound holds along every such sequence, then $\limsup\ge(1-4/K^{2})^{2}$ for every $K$, so the upper limit is $1$.
+
+\emph{The configurations of \Sref{73}.} Every $n$ satisfying \eqref{eq:147-sizes} satisfies the hypothesis of \Sref{73} with the constant $K+1$ in place of $K$, since $K\sqrt L+1\le(K+1)\sqrt L$. Take its window of class sizes, its configurations $\omega=(v,S,C)$ with $|S|=k$ and $|C|$ in that window, the events $H_\omega$ (conditions (h1) to (h4) there) and their number $W$, for the frame with the four non-central points $y,a,s,c$ (the loop at $y$ and the arrow $s\to y$ as in $\F$; they enter only (h2)). The proof of \Sref{73} shows, along such a sequence,
+\begin{equation}\label{eq:147-moments}
+\E[W]\ \ge\ c_{K+1}(\sqrt L-1)\to\infty,\qquad \E[W^{2}]\le(1+o(1))\,\E[W]^{2}+(1+o(1))\,\E[W],
+\end{equation}
+where $c_{K+1}=e^{-4(K+3)^{2}}/60$. This is the conclusion of the proof of \Sref{73}, not its statement; it includes the further argument that \Sref{73} needs when $y$ has no loop and $s$ has no arrow to $y$ (here the classes $3398903$ and $3407095$). Nothing in that proof depends on further points of the frame: it concerns the random frame and the events $H_\omega$ only. Recall $T=S\cup C$, $T^{+}=T\cup\{v\}$, $U=n2^{-k}$ and $\tau=U/2$. By \eqref{eq:147-sizes}, $\tau\ge L+\frac K2\sqrt L-\frac12$; and $k<L$, $|C|\le L+\sqrt L$.
+
+\emph{The pool.} For a configuration $\omega$ let
+\[
+B_\omega=\{x\notin T^{+}:\ S\text{ sends no arrow to }x,\ \text{and $x\to v$ is present iff $b\to y$ is an arrow of $\F$}\}.
+\]
+Let $G_\omega$ be the event that
+\begin{enumerate}[label=(g\arabic*)]
+\item $L+2\log_2L\le|B_\omega|\le4L$;
+\item every point outside $S\cup\{v\}$ sends an arrow into $B_\omega$;
+\item $v$ sends an arrow into $B_\omega$.
+\end{enumerate}
+
+\emph{$G_\omega$ is independent of $H_\omega$.} $H_\omega$ concerns the arrows of $T^{+}\times S^{+}$ with $S^{+}=S\cup\{v\}$ ((h1), (h2)), arrows into $S$ ((h3)) and arrows into $C$ ((h4)). $G_\omega$ concerns the arrows $S\to x$, $x\to v$ and $v\to x$ for $x\notin T^{+}$, and arrows $w\to x$ with $x\notin T^{+}$. None of these ends in $S\cup C$, and an arrow $x\to v$ with $x\notin T^{+}$ does not start in $T^{+}$. So the two events depend on disjoint sets of arrows, and $\Pr(H_\omega\wedge G_\omega)=\Pr(H_\omega)\Pr(G_\omega)$.
+
+\emph{$\Pr(G_\omega)\ge1-4/K^{2}-o(1)$, uniformly in $\omega$.} The points $x\notin T^{+}$ lie in $B_\omega$ independently, each with probability $2^{-k}\cdot\frac12$. So $|B_\omega|$ is binomial with $n-k-|C|-1$ trials, mean $\mu_B\ge\tau-1\ge L+\frac K2\sqrt L-2$ and variance at most $\mu_B\le\tau\le1.1L$. By Chebyshev's inequality,
+\[
+\Pr\bigl(|B_\omega|<L+2\log_2L\bigr)\le\frac{\tau}{(\frac K2\sqrt L-2-2\log_2L)^{2}}=\frac{L(1+o(1))}{\frac{K^{2}}4L(1+o(1))}\longrightarrow\frac4{K^{2}},
+\]
+and $\Pr(|B_\omega|>4L)\le e^{-L}$ by Chernoff's bound. Given the arrows that determine $B_\omega$ (those $S\to x$ and $x\to v$), (g2) asks each of at most $n$ points $w\notin S\cup\{v\}$ for one present arrow among the arrows $w\to x$, $x\in B_\omega$. These are not among the determining arrows ($w\notin S$, $x\ne v$), and they are different for different $w$. So on (g1) the conditional probability that (g2) fails is at most $n2^{-|B_\omega|}\le L^{-2}$. (g3) uses the arrows $v\to x$, $x\in B_\omega$, which are not determining either; it fails with probability at most $2^{-|B_\omega|}\le1/n$. Hence $\Pr(G_\omega)\ge1-\frac4{K^{2}}-o(1)$, with an $o(1)$ that depends only on $n$.
+
+\emph{The count.} Let $W_b$ be the number of configurations for which $H_\omega\wedge G_\omega$ holds. As $\mathbf 1[H_\omega\wedge G_\omega]\le\mathbf 1[H_\omega]$, we have $0\le W_b\le W$, so $\E[W_b^{2}]\le\E[W^{2}]$; and $\E[W_b]=\sum_\omega\Pr(H_\omega)\Pr(G_\omega)\ge(1-\frac4{K^{2}}-o(1))\,\E[W]$. By the second-moment inequality $\Pr(X>0)\ge\E[X]^{2}/\E[X^{2}]$ and \eqref{eq:147-moments},
+\[
+\Pr(W_b>0)\ \ge\ \frac{\E[W_b]^{2}}{\E[W_b^{2}]}\ \ge\ \Bigl(1-\frac4{K^{2}}-o(1)\Bigr)^{2}\frac{\E[W]^{2}}{\E[W^{2}]}\ \longrightarrow\ \Bigl(1-\frac4{K^{2}}\Bigr)^{2}.
+\]
+
+\emph{A configuration gives a partition.} Let $E_*^{10}$ be the event that for all points $v,w$ (equal or not), $w$ has at least $10L$ successors in $\mathrm{Pre}(v)$ and at least $10L$ in $\mathrm{Zv}(v)$. As in \cref{thm:anchor-with-seed}, the number of successors of $w$ in $\mathrm{Pre}(v)$ is binomial with at least $n-2$ trials and success probability $\frac14$ (the arrows $w\to z$ and $z\to v$ are different), and similarly for $\mathrm{Zv}(v)$; so $\Pr(\neg E_*^{10})\le2n^{2}e^{-n/40}\to0$.
+
+Suppose that $E_*^{10}$, $H_\omega$ and $G_\omega$ hold. Put
+\[
+P_y=\{v\},\quad P_s=S,\quad P_c=C,\quad P_b=B_\omega,\quad P_a=\mathrm{Zv}(v)\setminus(T\cup B_\omega),\quad P_x=\mathrm{Pre}(v)\setminus(T\cup B_\omega).
+\]
+These sets are disjoint and cover all points. $|T\cup B_\omega|\le k+|C|+4L<7L$, so by $E_*^{10}$ every point (including $v$) sends an arrow into $P_a$ and into $P_x$, and both are non-empty; $P_b\ne\emptyset$ by (g1). We check the equations of \cref{lem:set-equations} for every cluster.
+\begin{itemize}
+\item $Z(P_x)=\emptyset=Z(P_a)$, as $N_x=N_a=\emptyset$ requires.
+\item $Z(S)=S\cup C\cup\{v\}$: by (h1) these points send no arrow into $S$, and by (h3) every point outside $T^{+}$ sends one (this includes all of $P_b$, $P_a$ and $P_x$). This is $P_s\cup P_c\cup P_y$, as $N_s=\{s,c,y\}$ requires.
+\item $Z(C)=\emptyset$ by (h4), as $N_c=\emptyset$ requires.
+\item $Z(P_b)=S$: by the definition of $B_\omega$ no point of $S$ sends an arrow into it; by (g2) every point outside $S\cup\{v\}$ sends one (including the points of $C$ and of $P_b$); by (g3) $v$ sends one. This is what $N_b=\{s\}$ requires.
+\item $Z(\{v\})$: by (h2) the points of $C$ send no arrow to $v$, the points of $S$ send none iff $s\not\to y$, and $v$ sends none iff $y$ has no loop. Outside $T^{+}$, the points that send none are those of $\mathrm{Zv}(v)\setminus T$, that is $P_a$, and $P_b$ if $b\not\to y$ (by the definition of $B_\omega$, every point of $P_b$ sends an arrow to $v$ if $b\to y$, and none otherwise). This is $\bigcup_{t\in N_y}P_t$.
+\end{itemize}
+So $\Pr(\text{an $\F$-partition exists})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})$, and the lower bound follows.
+\end{proof}
+\evidence{Two AI referee checks (S147); both found the proof correct given the second-moment conclusion of \Sref{73}. A Poisson approximation of the probability of (g1) gives $0.703$, $0.920$, $0.987$ at $L=80$ and $K=4,6,8$, and $0.932$, $0.993$, $1.000$ at $L=2000$ (script \texttt{thm147\_pool\_check.py}). The classifier rule \texttt{cutOffReachedByAnchor} accepts, among all classes with three, four and five non-central points, exactly the eight classes above.}
+
+\begin{remark}\label{rem:cut-off-reached-by-anchor}
+\emph{What is new.} The second moment \eqref{eq:147-moments} is that of \Sref{73}, used without change. The new parts are the pool $B_\omega$, its independence from $H_\omega$, and the inequality $\E[W_b^{2}]\le\E[W^{2}]$, which avoids a second moment for the pool. The price is that the sizes are pushed slightly off the centre of the exceptional window of \Sref{73}: $U=2L+K\sqrt L$ instead of $|U-2L|\le K\sqrt L$, so that the pool has more than $L+2\log_2L$ points with probability close to $1$. At $U=2L$ the pool would be large enough with probability about $\frac12$ only, and nothing is claimed there. The upper limit $1$ is reached along the shifted sizes with $K\to\infty$.
+
+\emph{Where the margin is.} $\E[W]$ is of order $\sqrt L$ with the tiny constant $c_{K+1}$, so the theorem is purely asymptotic. It inherits the small margin of the second moment of \Sref{73}. The bound $1-4/K^{2}$ is asymptotic too: at finite $L$ the term $2\log_2L$ matters (at $L=80$ and $K=4$ the probability of (g1) is about $0.70$, while $1-4/K^{2}=0.75$).
+
+\emph{Relation to \cref{thm:anchor-families}.} \Cref{thm:anchor-families}~(b) allows further points that are complete among themselves and towards $h,s,c$. The point $b$ here receives no arrow from $s$, which that theorem does not allow. It does not change the count of \Sref{73}; it only multiplies it by the probability of a good pool, because the pool depends on arrows that $H_\omega$ does not look at. The same argument should cover several such points $b_i$ as long as each pool has mean at least $L+\frac K2\sqrt L$, that is when $y$ has an arrow to every $b_i$; this is not claimed. If $y$ has no arrow to $b$, the pool has mean about $\tau/2$ and the frame is absent (\cref{thm:cut-off-missed-by-anchor}).
+
+\emph{In the classifier.} The rule \texttt{cutOffReachedByAnchor} (status oscillating) checks the hypotheses. It is the first rule for $8$ classes with five non-central points, the eight above; no absence rule applies to any of them.
+\end{remark}
+
+\subsection{Further complete points}
+
+For an oscillating frame two things have to be carried over to $\F^{+r}$, the frame $\F$ with $r$ further complete points (\cref{def:complete-point}): that the probability is small at most sizes, and that it is not small at the good sizes. The first is free, because an $\F^{+r}$-partition gives an $\F$-partition. The second needs the partition found at the good sizes to be divisible. In \Sref{93} and \Sref{147} that partition has an anchor and a host, so the tool is \cref{lem:complete-beside-anchor} and not \cref{lem:adding-complete-points}. The frames of \Sref{73} are not treated here: \cref{thm:anchor-families}~(b) already allows further points.
+
+Write $P_n(\Hh)$ for the probability that a random frame with $n$ points has an $\Hh$-partition. Part (b) below uses the notation of \Sref{93} and \Sref{161}, except that the integer called $g$ in \Sref{93} is called $k$ here, as in \Sref{161}; so the sets $\mathcal N_g$ of \Sref{93} are written $\mathcal N_k$, and the sizes of part 1 of \Sref{161} are $n_k=\lceil2^{k+1}(k+a\sqrt k)\rceil$. The real number $a$ is the parameter of \Sref{161}, and $\lambda(a)=\varphi_0(a)^{2}\Phi(a)$, with $\varphi_0$ and $\Phi$ the standard normal density and distribution function, is the Poisson mean there; $\lambda^{*}=\max_a\lambda(a)=0.0899$.
+
+\begin{corollary}\stno{166}\label{cor:oscillating-complete-points}
+Let $p=\frac12$ and $r\ge1$.
+\begin{enumerate}[label=(\alph*)]
+\item Let $\F$ be one of the eight frames of \Sref{147}. Then $\liminf_nP_n(\F^{+r})=0$ and $\limsup_nP_n(\F^{+r})=1$. More precisely, $P_n(\F^{+r})\to0$ along a set of sizes of density $1$, and along every sequence of sizes as in \eqref{eq:147-sizes} with a constant $K\ge3$ the lower limit of $P_n(\F^{+r})$ is at least $(1-4/K^{2})^{2}$.
+\item Let $\F$ satisfy the hypotheses (P1) to (P3) of \Sref{93}. Then the conclusion of \Sref{93} holds for $\F^{+r}$ with the same constant $c_*$, for all large $k$ (depending on $r$): $P_n(\F^{+r})\ge c_*$ for $n\in\mathcal N_k$. So does part 4 of \Sref{161}: at the sizes $n_k$ the lower limit of $P_n(\F^{+r})$ is at least $1-e^{-\lambda(a)}$, for every real $a$.
+\item Let $\F$ be one of the six frames of \Sref{94} (the frames of \Sref{159}). Then $P_n(\F^{+r})-P_n(\F)\to0$. Hence the statements of \Sref{161} about the probability of a partition hold for $\F^{+r}$: it tends to $1-e^{-\lambda(a)}$ along the sequences of part 1 of \Sref{161}; it is at most $1-e^{-\lambda(a_n)}+o(1)$ uniformly in $n$; its lower limit is $0$ and its upper limit is $1-e^{-\lambda^{*}}=0.0860$; and its limit points fill the interval $[0,1-e^{-\lambda^{*}}]$. So $\F^{+r}$ is oscillating.
+\end{enumerate}
+\end{corollary}
+
+The statement of \Sref{161} about the \emph{number} of partitions does not carry over: one $\F$-partition gives many $\F^{+r}$-partitions.
+
+\begin{proof}
+\emph{The upper side.} Sending the new points to the central point is an onto p-morphism from $\F^{+r}$ to $\F$. So every frame with an $\F^{+r}$-partition has an $\F$-partition (\cref{lem:transfer}), and
+\begin{equation}\label{eq:166-upper}
+P_n(\F^{+r})\le P_n(\F)\qquad\text{for every }n.
+\end{equation}
+
+\emph{The lower side.} Fix blocks $W_0,\dots,W_r$ as in \cref{lem:complete-beside-anchor}, and let $E_{r,1}$ be the event of that lemma for sets $V$ of at most one point; at $p=\frac12$ its threshold is $\nu n=n/(8(r+1))$. In all three parts the central cluster will be $\mathrm{Pre}(v)\setminus X$ with $|X|<7L$, which is at most $\nu n$ for large $n$; and $\mathrm{Pre}(v)=\mathrm{Pre}^{*}(\{v\})$. So \eqref{eq:central-cut-out} holds with $V=\{v\}$, and on $E_{r,1}$ the frame then has an $\F^{+r}$-partition. Also $\Pr(\neg E_{r,1})\to0$.
+
+(a) By \eqref{eq:166-upper} and the first step of the proof of \Sref{147} (which is \Sref{71} with \Sref{72}), $P_n(\F^{+r})\to0$ along a set of sizes of density $1$. Along a sequence as in \eqref{eq:147-sizes}: on $E_*^{10}\wedge H_\omega\wedge G_\omega$ the partition of \Sref{147} has the central cluster
+\[
+P_x=\mathrm{Pre}(v)\setminus(T\cup B_\omega),\qquad|T\cup B_\omega|<7L .
+\]
+So \eqref{eq:central-cut-out} holds with $V=\{v\}$ and $X=T\cup B_\omega$, and on $E_{r,1}$ the frame has an $\F^{+r}$-partition. Hence
+\[
+P_n(\F^{+r})\ge\Pr(W_b>0)-\Pr(\neg E_*^{10})-\Pr(\neg E_{r,1}),
+\]
+and the lower limit is at least $(1-4/K^{2})^{2}$, as in \Sref{147}. Such sequences exist for every $K$, so the upper limit is $1$.
+
+(b) In \Sref{93}, on $E_*\wedge H_\omega$ the partition has the central cluster $P_x=\mathrm{Pre}(v)\setminus\mathcal U$ with $|\mathcal U|\le3M<5L$, in the notation there. So on $E_{r,1}$ the frame has an $\F^{+r}$-partition, and
+\[
+P_n(\F^{+r})\ge\Pr(W>0)-\Pr(\neg E_*)-\Pr(\neg E_{r,1}) .
+\]
+The proof of \Sref{93} gives $\Pr(W>0)\ge(1-o(1))\,c_1/(1+c_1)$ for $n\in\mathcal N_k$ and takes $c_*=c_1/(2+2c_1)$, half of that. So the same $c_*$ serves here for all large $k$, depending on $r$. For part 4 of \Sref{161} the same inequality is used with $W_{k,A}$ in place of $W$, where $W_{k,A}$ is the number of configurations of the window of width $A$ of \Sref{160} whose event holds (these configurations also have $|\mathcal U|<5L$; see the proof of \Sref{161}). So $P_n(\F^{+r})\ge\Pr(W_{k,A}>0)-o(1)=1-e^{-\E[W_{k,A}]}-o(1)$, by the Poisson approximation (Claim 2) in the proof of \Sref{161}; and $\liminf\E[W_{k,A}]\ge\lambda_A(a)$, where $\lambda_A(a)\to\lambda(a)$ as $A\to\infty$. Let $A\to\infty$.
+
+(c) Let $X_n$ be the number of $\F$-partitions. Let $W_{\mathrm{box}}$ and the event $\mathcal K$ be as in the proof of \Sref{161}: $W_{\mathrm{box}}$ counts the configurations of all sizes in a fixed box, and $\mathcal K$ is the event that some $\F$-partition is not given by such a configuration. That proof shows (its Claim 4 and the bound after it), along every sequence of sizes with integers $k_n$ such that $(n2^{-k_n-1}-k_n)/\sqrt{k_n}\to a\in\mathbb R$, and for $A\ge|a|+2$,
+\[
+\Pr(X_n\ne W_{k,A})\le\Pr(\neg E_*)+\Pr(\mathcal K)+\E[W_{\mathrm{box}}-W_{k,A}],
+\]
+with upper limit at most $\frac1{2\pi(A-a)^{2}}$ (Claim 3 (ii) there). So
+\[
+P_n(\F)=\Pr(X_n>0)\le\Pr(W_{k,A}>0)+\frac1{2\pi(A-a)^{2}}+o(1)\le P_n(\F^{+r})+\frac1{2\pi(A-a)^{2}}+o(1),
+\]
+the last step by the inequality of (b) for $W_{k,A}$. With \eqref{eq:166-upper}, and letting $A\to\infty$, $P_n(\F^{+r})-P_n(\F)\to0$ along every such sequence. Along a sequence with $|a_n|\to\infty$ both probabilities tend to $0$, by part 2 of \Sref{161} and \eqref{eq:166-upper}. Every sequence of sizes has a subsequence of one of these two kinds, so $P_n(\F^{+r})-P_n(\F)\to0$. The statements about the probability then follow from parts 1 to 3 of \Sref{161}.
+\end{proof}
+\evidence{One AI referee check (S166): correct, including (c), which uses Claims 3 (ii) and 4 of the proof of \Sref{161}, proved there for exactly these six frames; the inequality used is deterministic on events of probability tending to $1$. The threshold $\nu n=n/(8(r+1))$ is the corrected value of \cref{lem:complete-beside-anchor}; only $\nu n>7L$ for large $n$ is used.}
+
+\begin{remark}\label{rem:oscillating-complete-points}
+\emph{What (c) needs.} Part (c) uses more of \Sref{161} than its statement: Claims 3 (ii) and 4 of its proof. If only the statement is granted, (b) still gives the lower limit $1-e^{-\lambda(a)}$ at the sizes $n_k$, and \eqref{eq:166-upper} gives the upper bounds, which is the same conclusion for the probability at those sizes. The uniform statement $P_n(\F^{+r})-P_n(\F)\to0$ is the part that needs the claims.
+
+\emph{In the classifier.} The rules \texttt{cutOffReachedByAnchor} (\Sref{147}) and \texttt{anchoredMutualPair} with \texttt{criterionWithTies} (\Sref{94}) test frames with exactly five non-central points. In the clause for frames with complete points (\cref{cor:presence-complete-points}) they are applied to the frame without its complete points. For \Sref{94} the smallness at most sizes is inherited through \eqref{eq:166-upper} and need not be proved again for the larger frame. Of the $54$ seven-point classes that the classifier calls oscillating, $14$ are settled by this corollary through a complete point: $6$ from \Sref{94} and $8$ from \Sref{147}. The other $40$ are oscillating by the rules for the frame itself. The eight classes from \Sref{147} with one complete point also satisfy the hypotheses of \Sref{71} themselves, which is consistent with (a).
+\end{remark}
+
+\subsection{What oscillating frames mean for the logic}
+
+An oscillating frame $\F$ is neither absent nor present. Its formula $\chi_\F$ is not an axiom of $\MLas$, because along the good sizes a random frame has an $\F$-partition with probability bounded away from $0$ and then refutes $\chi_\F$ (\cref{lem:chi}). Nor is $\chi_\F$ refuted almost surely, since the probability of a partition tends to $0$ along a set of sizes of density $1$ (by \Sref{72} for the frames of \Sref{147} and \Sref{166}~(a), and by \Sref{92} for those of \Sref{94}). So $\chi_\F$ lies in the density logic $\MLd$ but not in $\MLas$, and these frames separate the two logics (\cref{prop:several-logics}). The frames of this section show that the upper limit can be $1$ as well as $0.0860$; for the logic this makes no difference, as only the lower limit $0$ along a set of density $1$ and a positive upper limit matter. The same mechanism, an expected number of configurations of order $1$ that is large only in a window of sizes of density $0$, comes back at depth $3$ with one variable for formulae that are not characteristic formulae: the type $T_2$ is not realised outside a set of sizes of density $0$ (\Sref{209}) but is realised almost surely along the critical sizes (\Sref{213}), and the type $\tau_2$ has a bounded first moment (\Sref{228}) and is realised with probability at least $0.0725$ inside its window (\Sref{229}); see \cref{ch:types-of-depth-three,ch:the-finite-frame-property-at-depth-three}.
