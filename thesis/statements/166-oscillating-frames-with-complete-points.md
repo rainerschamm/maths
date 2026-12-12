@@ -24,7 +24,7 @@ $$
 P_n(\mathcal F^{+r})\le P_n(\mathcal F)\qquad\text{for every }n. \tag{1}
 $$
 
-*The lower side.* Fix blocks $W_0,\dots,W_r$ and let $E_{r,1}$ be the event of Lemma 163 with $a=1$; $\kappa n=n/(4(r+1))$.
+*The lower side.* Fix blocks $W_0,\dots,W_r$ and let $E_{r,1}$ be the event of Lemma 163 with $a=1$; $\kappa n=n/(8(r+1))$.
 
 (a) By (1) and Theorem 147 (its first step, which is Theorem 71 with Corollary 72), $P_n(\mathcal F^{+r})\to0$ along a set of sizes of density $1$. Along a sequence as in (1) of Theorem 147: on $E_*^{10}\wedge H_\omega\wedge G_\omega$ the partition of Theorem 147 has the central cluster
 
@@ -64,3 +64,4 @@ the last step by (b). With (1) and $A\to\infty$: $P_n(\mathcal F^{+r})-P_n(\math
 - Not reviewed by a person. Written by an AI session in December 2026; to be checked by a separate session before it is numbered. Rests on Theorems 93, 147, 159 and 161 and Corollary 160, which have been checked by a second AI session only.
 
 - Checked by a second AI session, not reviewed by a person. Correct, including (c), which needs Claims 3 (ii) and 4 of Theorem 161 (not Claim 2): they are proved there for exactly these six frames along any sequence with $a'_n\to a$, and the inequality used is deterministic on the events of probability tending to $1$. Eight seven-point frames (the classes of Theorem 147 with one complete point) satisfy Theorem 71 themselves and are oscillating by (a), which is consistent.
+- *Corrected 13 December 2026, from the referee of chapter 7 of the monograph (an AI session):* for $a=1$ at $p=\frac12$, $\kappa n=n/(8(r+1))$, not $n/(4(r+1))$ (which is the threshold $pn/(2(r+1))$ of Lemma 81). Only $\kappa n>40L$ for large $n$ is used, so nothing changes.

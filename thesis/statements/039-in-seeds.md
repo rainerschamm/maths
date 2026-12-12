@@ -8,7 +8,7 @@
 - **(A2)** Every other arrow among the non-central points is present, with two possible exceptions: the loop at a seed, and an arrow from a bulk point to a class.
 - **(A3)** At most one seed has no loop.
 - **(A4)** Let $I$ be the set of $i$ such that some bulk point has no arrow to $c_i$. For every non-empty $J\subseteq I$ there is a bulk point whose missed classes are exactly the $c_i$ with $i\in J$.
-- **(A5)** If the seed without a loop is $s_i$ with $i\in I$, then $q>1/e$. *(Added later: [Theorem 57](057-in-seeds-every-p.md) replaces this by $q>0.0687$, and shows that for $q<0.0686$ the probability of a partition has no limit.)*
+- **(A5)** If the seed without a loop is $s_i$ with $i\in I$, then $q>1/e$. *(Added later: [Theorem 57](057-in-seeds-every-p.md) replaces this by $q>1/(e\gamma_+)\approx0.068677$, and shows that for $q<1/(e\gamma_+)$ the probability of a partition has no limit.)*
 
 Then the probability that a random frame has an $\mathcal F$-partition tends to $1$.
 

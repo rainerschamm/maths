@@ -546,3 +546,16 @@ Not reviewed by a person.
   All were fixed.
 
 Not reviewed by a person.
+
+208. Chapter 7 of the monograph, presence by construction for every $p$ (13 December 2026). It covers the 26 statements 8, 10, 39–44, 57, 58, 60, 61, 81–86, 100, 101, 162–165, 190 and 192, with figures for 10, 39, 85, 100 and 190.
+- **Drafting.** Five AI sessions drafted it in parallel, under a brief that now also carries the lessons of the chapter 6 referees.
+- **Referees.** Two independent AI sessions refereed it and checked about 250 claims. They found no mathematical error.
+  - **Theorem 85(a).** Theorem 171 (Conjecture 4.8) rests on it. It was checked line by line and is correct for every $p$, including a simpler stage 3 written by the drafter.
+  - **Corollary 165** (presence with complete points) had six table rows resting on repository statements that are not in Part 1 (103, 105, 117, 119, 124, 135). A harness over the classifier showed that the 15 seven-point classes resting only on those rows are all accepted on the full frame by the determined schemes (184–187, 191). A scheme keeps its form when complete points are added, as large points. The rows are replaced by that argument, and Lemma 164(c), which rested on statement 103, is dropped.
+  - Statements 163, 165 and 166 had $\kappa n=n/(4(r+1))$ for $a=1$; it is $n/(8(r+1))$. Nothing depends on the constant.
+  - Statements 39 and 57 now use the threshold $1/(e\gamma_+)\approx0.068677$, in step with Corollary 56.
+  - Chapter 4's claim that $K_N$ is the frame with pattern $N$ is corrected: $K_5$ is pattern 1.
+  - About ten smaller findings.
+  All were fixed.
+
+Not reviewed by a person.
