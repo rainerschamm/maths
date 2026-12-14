@@ -96,3 +96,4 @@ The first two columns agree because, given $U$ and $W$, the rest of a 107-partit
 - [Lemma 24](024-inner-sum.md) (b) was checked numerically for $20\le k<400$ and $k<u<2k$ at $p=\tfrac12$: the largest value of $\sqrt k\,D(k,u)$ found was $0.16$.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every fixed $p$, with Lemma 24.
+- *Lean: verified, with the rate and constant (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.S023_exact`, `S023`, `S023_as` (`Maths/Statements/S021.lean`, analysis in `Maths/Random/S021NestedSum.lean`): the exact first moment and E N_n ≤ (1+ε)·2√e(2C₁+1)/√(πL) eventually. No error found. Only the standard axioms; the Lean statement was read by the author.

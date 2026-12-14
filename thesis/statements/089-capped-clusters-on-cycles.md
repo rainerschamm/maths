@@ -4,7 +4,7 @@
 
 This is [Lemma 87](087-cycles-of-absent-arrows.md) for a cycle some of whose clusters carry, instead of their forcing $e^{-nq^{k}}$, a factor that comes from a chain of two further clusters ([Theorem 90](090-criterion-with-leaves.md)). Such a cluster is called *capped*. A second variant, a *tied* cluster, carries a factor that comes from one forced cluster hanging on it whose points are tied to further clusters.
 
-Write $\omega=\ln(1/q)$. Let $r\ge1$, $c_0>0$ and $c_2\ge1$ be fixed, $K=\lfloor L-\log_{1/q}L\rfloor$, and let $A$ be an integer with $0\le A\le c_0\log_{1/q}L$. Let $k^{*}$ be an integer with $K<k^{*}\le K+c_2$, and let $h$ be a function with
+Write $\omega=\ln(1/q)$. Let $r\ge1$, $c_0>0$ and $c_2\ge1$ be fixed, $K=\lfloor L-\log_{1/q}L\rfloor$, and let $A$ be an integer with $0\le A\le c_0\log_{1/q}L$. Let $k^{*}$ be an integer with $K<k^{*}\le K+c_2$, and let $h$ be a non-negative function with
 
 $$
 h(u)\le2e^{u}\ \text{ for }0<u\le nq^{K-A},\qquad h(u)\le2(k^{*}+1)\Big(\frac{eu}{k^{*}}\Big)^{k^{*}}\ \text{ for }k^{*}\le u\le nq^{K-A}. \tag{1}

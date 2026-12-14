@@ -861,3 +861,28 @@ The Lean statements are still to be read by the author.
   - the counts in the remarks.
 
 The Lean statements are still to be read by the author.
+
+228. Lean: the first-moment criterion, two cut-offs, and the first presence proofs by a second moment (14 December 2026).
+- **Verified,** with only the standard axioms, by four parallel AI sessions:
+  - **S87 and S88,** the first-moment criterion behind the classifier's CRITERION rule, with the book's rate (log n)^C/n, for every 0 < p < 1 and any finite frame.
+    - S87 is proved for any permutation, not only one cycle.
+    - The Lean condition agrees with `CentralFrames.criterion(e, false)` on reading; this is not machine-checked.
+  - **S148 and S151** (seed and anchor cut-offs at p = 1/2) with their corollaries (classes 3667631, 8246779, 3530231). The route is different: a union bound over the whole pool, and a tangent line in place of Chernoff.
+    - S151 has the book's rate.
+    - S148 has only a weaker one, e^{-0.069L} against the book's e^{-0.14L}.
+  - **S45,** frame 215 present at p = 1/2, with S29(2) and S46–S49, limit only. In Lemma 48, the count by overlap vectors is replaced by symmetric-function bounds.
+  - **Frame 221 present for q > 1/e,** including p = 1/2: Theorem 32 with Lemmas 31, 33 and 34.
+- **Conditional:**
+  - Theorem 55 in its full range 1/(eγ₊) < q needs one more step, the second-moment ratio of step 3, which is left as a hypothesis.
+  - Theorem 55(b) and Corollary 56 are not formalised.
+- **Findings:** no error. Minor observations:
+  - The event 𝒜 of S88 can be simplified.
+  - Condition (g4) of S29 is needed only for uniqueness.
+  - The conditions "P₁ disjoint" and "A non-empty" of S31 follow from the others.
+- **Not verified:**
+  - that the coded classes are axiom frames;
+  - S29(1), S30 and S53;
+  - most of the book's explicit constants for the presence results.
+
+The Lean statements are still to be read by the author.
+- Also in this step: **S90** (the criterion with leaves, the classifier's LEAVES rule without the later refinements of Theorems 92, 108–110 and 144) is verified for every 0 < p < 1 with a rate n^{-ε}. **S89(a)** is verified with one added hypothesis: the function h must be non-negative. Without it the lemma is false (two capped indices with h ≡ −M give a factor M²). In Theorem 90, h is a sum of non-negative terms, so nothing else changes. "Non-negative" was added to Lemma 89 in the monograph and in the statement file (a referee finding). S89(b) is not formalised; Theorem 90 does not use it.
