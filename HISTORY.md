@@ -793,3 +793,18 @@ No error was found. The Lean statements are still to be read by the author.
 - **Not formalised:** φ† ∉ ML^r ⊕ κ, since κ is not defined in Lean.
 
 No error was found. The Lean statements are still to be read by the author.
+
+224. Lean milestone M5: Goranko's Conjecture 4.8 (S171), verified (14 December 2026).
+- **The headline result.** `Modal.conjecture_4_8` (`Maths/Statements/S171/Final.lean`) states: for every 0 < p < 1, ML^as is not ML^r ⊕ Ψ for any finite set Ψ. Its first part, `Modal.S171`, says that Z_k validates every formula of ML^as with r variables and depth at most d once k > d·2^r. Both use only the standard axioms.
+- **The parts,** following the note `thesis/note/ml-as-not-finitely-axiomatisable.tex`:
+  - Lemmas "singular" and "invisible", and Z_k⁺ ≅ P_k.
+  - S173 (Z_k is absent, for every k ≥ 1): the trace lemma, Pr ≤ tr(Π^k) by independence over the arrows ending in different blocks, and tr(Π^k) → 0. Only the limit is verified, not the rates.
+  - S85(a) for the path frames P_k: the second-moment "cover" lemma and the staged construction. This needed a conditioning lemma for "examine some arrows, choose a set, use fresh arrows". Only the path frames are covered, not S85(a) in general.
+- **How it was done.** Four separate AI sessions did the modal lemmas, the trace analysis, the cover lemma and the staged construction. I did the trace lemma, the conditioning lemma and the assembly.
+- **Findings on the note:** no error. Minor points:
+  - one hypothesis of Lemma "invisible" (d ≥ 1) is not needed;
+  - the cover lemma needs γL ≥ 1, which the note leaves implicit;
+  - its cut-off h ≥ 3 log L can be 2 log L;
+  - "|W_i| ≥ σn" needs n ≥ k + 1.
+
+The Lean statements are still to be read by the author.
