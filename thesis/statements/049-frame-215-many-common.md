@@ -19,3 +19,4 @@ $$
 because $mc/U\le m$ and so the first sum is at most $(m+1)m^{m}\le(2m)^{m}$. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct, for large $n$.
+- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, inside `Maths/Statements/S045.lean` (`ex_pair_R1`), with e^{1+4d} in place of 3(2m)^m. No error found. Only the standard axioms; the Lean statement was read by the author.

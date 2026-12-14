@@ -31,3 +31,4 @@ $$
 Outside the five exceptional events, $(A,Q,C,S)$ satisfies the conditions of [Lemma 31](031-frame-221-partitions.md): $S$ is independent; $C=Z(S)\setminus S$ and $Q=Z(C)$ are non-empty and $Q$ is disjoint from $S\cup C$; every point sends an arrow into $Q$ and into $A$. The sum of the five probabilities is $\varepsilon_n$, and every term tends to $0$. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct, with Lemma 33.
+- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.s055_lemma34`, `s055_lemma34_fixed` (`Maths/Statements/S055.lean`). No error found. Only the standard axioms; the Lean statement was read by the author.

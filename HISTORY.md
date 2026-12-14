@@ -886,3 +886,18 @@ The Lean statements are still to be read by the author.
 
 The Lean statements are still to be read by the author.
 - Also in this step: **S90** (the criterion with leaves, the classifier's LEAVES rule without the later refinements of Theorems 92, 108–110 and 144) is verified for every 0 < p < 1 with a rate n^{-ε}. **S89(a)** is verified with one added hypothesis: the function h must be non-negative. Without it the lemma is false (two capped indices with h ≡ −M give a factor M²). In Theorem 90, h is a sum of non-negative terms, so nothing else changes. "Non-negative" was added to Lemma 89 in the monograph and in the statement file (a referee finding). S89(b) is not formalised; Theorem 90 does not use it.
+
+229. Lean: the rest of chapter 5's absence rules, and chapter 6's presence proofs (14 December 2026).
+- **Verified** with only the standard axioms, by parallel AI sessions:
+  - **S108–S110 and S144,** the refinements of the criterion, for every 0 < p < 1 with a rate n^{-ε}. With S88 and S90 this covers the classifier's LEAVES rule except ties (Theorem 92), as compared with `CentralFrames.criterion(e, true)` by reading.
+  - **S91, S106, S111 and S145,** the tie theorems, at p = 1/2, with weaker rates than the book's (extra log log n factors). Their corollaries cover 21 of the 23 TIE classes. Classes 8101627 and 8363771 need the addendum to Theorem 109.
+  - **S51, S52(a) and S53,** the frames of type E, present at p = 1/2 for every number of complete points. For other p this is conditional on the second moment.
+  - **A shared second moment** (independent k-sets whose class has exactly c points), proved once in `S200Asym.lean`. It makes these unconditional:
+    - frame 221 present in the full range of Theorem 55(a), up to the identification of its hypothesis with q > 1/(eγ₊);
+    - the chain frames 30203, 16253, 30653 and 30139 of Theorem 59, at p = 1/2.
+  - **S59, S62 and S63,** the partitions and reductions. Frames 15831, 30639 and 16239 are still conditional on their second moments.
+- **Findings:** no error. A port of the classifier's chain rules accepts exactly the chain frames among all four-point frames.
+- **Build:** Lake repeated one Mathlib warning per import at every level of the import graph. The trace files grew to gigabytes and `lake build` aborted with a stack overflow. `allowNonModules = true` in `lakefile.toml` stops this.
+- **Not verified:** the book's sharper rates, the axiom-frame claims, S55(b), S56, and Theorem 92.
+
+The Lean statements are still to be read by the author.
