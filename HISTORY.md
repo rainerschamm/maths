@@ -743,3 +743,16 @@ Not reviewed by a person.
 - **Result:** 699 pages.
 
 Not reviewed by a person.
+
+220. Lean refereeing begins (14 December 2026).
+- **The plan.** Agreed with the author, and written down as `PLAN.md` in the Lean project `/Users/rschamm/wip/maths` (Lean 4.37.0-rc2 with Mathlib).
+  - The statements are refereed one by one with Lean proofs, milestone by milestone toward the headline results. M4 is the flagship: Conjecture 4.5 fails (S217).
+  - Statements are sorted into four tiers: logic, first moment, second moment, and computer certificates.
+  - The protocol: the author reads each Lean statement, and a proof counts only with no `sorry` and the three standard axioms.
+- **M0, the foundations:**
+  - modal formulae, Kripke semantics, p-morphisms, 2-step completeness and central points;
+  - δ_F and χ_F in the five groups of the monograph;
+  - the normal logic `K ⊕ Γ`, with soundness.
+- **Lemma 2.2 of the monograph (thesis Lemma 3.26) is verified.** It needs one hypothesis the text leaves implicit: the frame must be non-empty, since on the empty frame every formula is valid, while the empty map is a surjective p-morphism onto the empty frame. Frames are non-empty by convention, so this is not an error. The lemma is stated for 2-step complete frames, which confirms the repair of the thesis's "diameter 2".
+
+The Lean statements are still to be read by the author.
