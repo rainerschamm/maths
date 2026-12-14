@@ -808,3 +808,17 @@ No error was found. The Lean statements are still to be read by the author.
   - "|W_i| ≥ σn" needs n ≥ k + 1.
 
 The Lean statements are still to be read by the author.
+
+225. Lean milestone M6, first half: Conjecture 4.5 fails for every p (S237), verified for the witness (14 December 2026).
+- **The headline result.** `Modal.S237.conjecture_4_5_fails_every_p` (`Maths/Statements/S237/Main.lean`) states: for every 0 < p < 1, φ‡ ∈ ML^as_p and φ‡ ∉ L_p. It uses only the standard axioms. As in M4, L_p admits the χ_F of all absent finite frames.
+- **(a) for the type τ‡ = (1, {A^e}):**
+  - A point of type τ‡ forces three disjoint blocks of the 1-types g₁, d₁, e₀, with 4k² absent arrows between them.
+  - A block with at most k₀ = ⌊(7/8) log_{1/q} n⌋ points would let r have a successor that misses it.
+  - The two union bounds tend to 0. A separate AI session did that analysis, with a cruder but simpler first-moment bound n^{−1/2}.
+- **(c) the frames.** S237 uses 𝒮 with a tail w₁ → 6, w_{i+1} → w_i. Its τ‡ at point 6 and its only trivial congruences, for every tail length, are by a separate AI session. This replaces the book's appeal to Theorem 225(b) for the larger simple frames.
+- **Not verified:**
+  - the general (a) for all 8,192 normal forms;
+  - the rate exp(−(7/16)(ln n)²/ln(1/q)).
+- **Findings:** no error.
+
+The Lean statements are still to be read by the author.
