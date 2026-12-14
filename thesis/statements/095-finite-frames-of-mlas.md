@@ -38,3 +38,4 @@ Let $\mathcal F$ be absent. By (i), $P_n(\chi_{\mathcal F})\ge1-P(\mathcal G_n\t
 | 5 | 678 (648 present, 30 oscillating) | 291,290 | 0 |
 
 - *Elementary; checked by a second AI session, not reviewed by a person.* That session pointed out the need for 2-step completeness in place of the thesis's "diameter 2".
+- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.S095` (`Maths/Statements/S095.lean`): a finite frame with a central point validates ML^as iff it is not absent (0 < p ≤ 1). Only the standard axioms; the Lean statement was read by the author. No error found.

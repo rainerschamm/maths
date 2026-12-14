@@ -841,3 +841,23 @@ The Lean statements are still to be read by the author.
 - **Findings:** no error in any of these. The observations above are simplifications, not corrections.
 
 The Lean statements are still to be read by the author.
+
+227. Lean: the rest of chapter 4's absence theory (14 December 2026).
+- **Verified** with only the standard axioms, by four parallel AI sessions:
+  - **S17–S19 and S50,** the sparse-frame theorem, with the book's explicit bound. S19 is proved in a more general form.
+  - **S20,** in part: the eighteen frames satisfy the hypotheses, are absent, and have χ in ML^as \ ML^r. That they are axiom frames is not verified.
+  - **S21–S24.** S23 (nested kernels) is proved with the book's rate and constant, and S24 with its constants. For S22 only the limits of types 1 and 2 are verified.
+  - **S25–S28,** merged hosts and critical cycles, limit only. Case (3) of S25 is joined to S23 in `S025Final.lean`.
+  - **S102 and S4,** with `cor:converses` and a re-derivation of S99 from S102.
+- **One error in the monograph,** fixed: in the proof of `cor:frames-311-371`, the absent arrows of frame 371 were written with → in place of ↛.
+- **Minor observations, not errors:**
+  - Condition (c) of Lemma 18 is never used.
+  - The hypothesis x ∉ S ∪ T of S25 is not needed.
+  - "Non-empty Y'" in S50 follows from (S1').
+  - The "standard fact" of S96 needs only π_n ≥ 0.
+- **Not verified:**
+  - most rates;
+  - the minimality ("axiom frame") claims of S20, S26 and S28;
+  - the counts in the remarks.
+
+The Lean statements are still to be read by the author.
