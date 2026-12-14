@@ -781,3 +781,15 @@ No error was found in the statements. The Lean statements of S11 and M2 are stil
   - S3, that frames with a kernel are absent, via pulling the kernel back.
 
 No error was found. The Lean statements are still to be read by the author.
+
+223. Lean milestone M4: Conjecture 4.5 fails at p = 1/2 (S217), verified (14 December 2026).
+- **The headline result.** `Modal.S217.conjecture_4_5_fails` (`Maths/Statements/S217/Main.lean` in the Lean project) states φ† ∈ ML^as and φ† ∉ L at p = 1/2. It is proved with only the standard axioms.
+- **The parts:**
+  - (a), the structure lemma, for any frame and valuation.
+  - (b), the union bound, with the exact probability of F(D, r, b). It rests on a new general independence lemma for events on disjoint sets of arrows. The analysis (the sum tends to 0) was done by a separate AI session. Only the limit is verified, not the rate n^{−0.58}.
+  - (c) and (d), for the frames R_k and every k, also by a separate AI session. It checked the book's case analysis for the congruences step by step and found it correct.
+  - (e), via compactness of derivations and the fact that the one-point loop frame is not absent.
+- **Wider than the book in one respect:** the Lean L admits the characteristic formulae of all absent finite frames, not only those with a central point.
+- **Not formalised:** φ† ∉ ML^r ⊕ κ, since κ is not defined in Lean.
+
+No error was found. The Lean statements are still to be read by the author.
