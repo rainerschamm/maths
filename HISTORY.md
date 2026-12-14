@@ -822,3 +822,22 @@ The Lean statements are still to be read by the author.
 - **Findings:** no error.
 
 The Lean statements are still to be read by the author.
+
+226. Lean: S95, S96(a)–(b), S5, S7, S14–S16 and S99 (14 December 2026).
+- **S95 (Proposition 3.1):** a finite frame with a central point validates ML^as iff it is not absent.
+- **S96(a)–(b) (Proposition 3.3):**
+  - the logics ML^as_A along a set of sizes, and the density logic ML^d, are normal;
+  - their inclusions;
+  - their finite frames, with the diagonal argument behind the "standard fact" on sequences that tend to 0 along a set of density 1.
+
+  Parts (c) and (d) need the oscillation results and are not formalised.
+- **S5 (K₅ is absent, Theorem 4.7):** as in the book, with a simpler analysis. Only the limit is verified.
+- **S7 (K₉ is absent, Theorem 4.9):** only via S173, because K₉ is literally Z₂ in the Lean encoding. The book's own proof (cases A–D and the Poisson lemma) is not checked.
+- **S14–S16 (cycle frames, Theorems 4.11 and 4.12, Corollary 4.13):** frames with sparse arrows are absent (limit only); the images of the cycle frames; and the independent family. Frame 20, and the corresponding members of the family, are not formalised.
+- **S99 (frames without a sink, Theorem 4.32):** proved for every 0 < p < 1, limit only.
+  - The book's three critical sub-cases (a receiver without a loop, K₉, critical cycles) are all one fact: the frame maps onto some Z_ℓ. So S99 rests only on S173 and the sparse-frame argument.
+  - Lemma 18 holds in a weaker per-point form for frames without a sink.
+- **How it was done:** four parallel AI sessions, one per group, after a shared brief.
+- **Findings:** no error in any of these. The observations above are simplifications, not corrections.
+
+The Lean statements are still to be read by the author.
