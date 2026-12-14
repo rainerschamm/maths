@@ -266,6 +266,7 @@ A reader who wants to check the new work should start with [REVIEW.md](REVIEW.md
 
 | Path | Contents |
 |---|---|
+| [introduction.md](introduction.md) | A gentle introduction: modal logic and finite structures, a worked three-point example, how characteristic formulae are built, and a detailed proof of Lemma 2.2 of the monograph |
 | [thesis/three-point-frames.md](thesis/three-point-frames.md), [thesis/four-point-frames.md](thesis/four-point-frames.md), [thesis/five-point-frames.md](thesis/five-point-frames.md) | The new work, told in the order of the frame sizes. Each links to the statements it uses |
 | [thesis/six-point-frames.md](thesis/six-point-frames.md) | What the theorems say about the 291,968 six-point frames, all now settled |
 | [thesis/statements/](thesis/statements/README.md) | Every theorem, lemma, proposition and corollary in its own file, with its proof; numbered globally; with an index and the notation |
