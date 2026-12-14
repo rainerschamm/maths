@@ -756,3 +756,17 @@ Not reviewed by a person.
 - **Lemma 2.2 of the monograph (thesis Lemma 3.26) is verified.** It needs one hypothesis the text leaves implicit: the frame must be non-empty, since on the empty frame every formula is valid, while the empty map is a surjective p-morphism onto the empty frame. Frames are non-empty by convention, so this is not an error. The lemma is stated for 2-step complete frames, which confirms the repair of the thesis's "diameter 2".
 
 The Lean statements are still to be read by the author.
+
+221. Lean milestones M1 and M2 (14 December 2026).
+- **M1:**
+  - Proposition 2.1 (S167), (a) to (d): fibres and quotients, central points, the characterisation of congruences, the sets M(C), equal size implies isomorphism.
+  - The equivalence (2.1), that a 2-step complete frame maps onto K₂ iff it has a kernel. Only the direction from a kernel needs 2-step completeness.
+  - **S9, transfer,** in its syntactic form: χ_F is derived in K from the substitution instance of χ_{F'}, by way of the derived rules of K (monotonicity of □ and ◇, ◇ over disjunctions). This is recorded in statement 9.
+- **M2:**
+  - Validity is preserved by surjective p-morphisms and by injective renaming of variables.
+  - Theorem 2.3: "only if" for every frame with the extension property; "if" by an explicit countable frame on ℕ, whose points carry requests and colours.
+  - Corollary 2.4.
+  - **S11, independence,** semantically and, by soundness, syntactically.
+- **One modelling choice:** the uniqueness of the countable random frame is not formalised. So ML^r is defined as the formulae valid on every countable frame with the extension property, which equals the book's definition given uniqueness.
+
+No error was found in the statements. The Lean statements of S11 and M2 are still to be read by the author.
