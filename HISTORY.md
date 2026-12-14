@@ -770,3 +770,14 @@ The Lean statements are still to be read by the author.
 - **One modelling choice:** the uniqueness of the countable random frame is not formalised. So ML^r is defined as the formulae valid on every countable frame with the extension property, which equals the book's definition given uniqueness.
 
 No error was found in the statements. The Lean statements of S11 and M2 are still to be read by the author.
+
+222. Lean milestone M3, probability (14 December 2026).
+- **The model.** The random frame on `Fin n` is modelled elementarily: probability is a finite sum of weights, and independence of arrows is the factorisation of a sum of products. No measure theory is used.
+- **Verified:**
+  - ML^as is a normal modal logic (Proposition 3.3(a));
+  - the random frame is 2-step complete with probability at least 1 − n²(1−p²)^{n−2};
+  - (2.2), χ_F ∈ ML^as iff F is absent, for every finite F and 0 < p ≤ 1;
+  - S1, as far as the limit: Pr(kernel) ≤ E Z_n = Σ C(n,k)q^{k²}(1−q^k)^{n−k} → 0. The analysis was a separate AI session's work, an ε-argument with Stirling's bound rather than the book's three ranges. The rate O(1/√log n) and the constant 2√e/√(πL) are not verified;
+  - S3, that frames with a kernel are absent, via pulling the kernel back.
+
+No error was found. The Lean statements are still to be read by the author.
