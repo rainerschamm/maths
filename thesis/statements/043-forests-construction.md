@@ -32,3 +32,4 @@ The frame $\mathcal F$, the notions of child, leaf, seed and inner class, the co
 By (C1) and (C2) these are all the requirements. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct (Lemma 33 is used with $|V_i|\approx n/(b+1)$ in place of $n$; only constants change).
+- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S041.S043` (`Maths/Random/S041ForestBound.lean`, `S041ForestLim.lean`), for every 0 < p < 1, with ε_n → 0 uniformly in the seeds; fixed reservoirs, one cluster size k for every point with children (not κ and k_t), Chebyshev instead of Chernoff. The size arithmetic here was checked and holds. No error found. Only the standard axioms; the Lean statement was read by the author.
