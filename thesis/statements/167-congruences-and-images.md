@@ -35,3 +35,4 @@ These are necessary, not sufficient: see Proposition 170 for how far they are fr
 ## Remarks
 
 - Checked by a second AI session, not reviewed by a person. Correct: (a) to (d), the two special cases, and the three necessary conditions of the corollary.
+- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S167a_image`, `S167a_quotient`, `S167b`, `S167c`, `S167d`, `S167d_axiom`, `S167_collapse`, `S167_twoBlocks`, `S167_cor1`–`S167_cor3` (`Maths/Statements/S167.lean`). The second special case (A and one block C) needs C non-empty, left implicit here. **Not formalised:** the clause about initial components ([Theorem 102](102-initial-components.md)). No error found. Only the standard axioms; the Lean statement was read by the author.

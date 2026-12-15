@@ -21,13 +21,13 @@ So an index $1$ or $0$ in first place says whether the point has an arrow to $w$
 
 (b) Hence every p-morphic image of $\mathcal F_t$ is present at $p=\frac12$. Among them are five classes with six non-central points that the classifier leaves open (missing arrows among the non-central points $1,\dots,6$, as in [seven-point-unsettled.txt](../seven-point-unsettled.txt)):
 
-| Missing arrows | Blocks of $\mathcal F_t$ (the first is the central block) |
+| Missing arrows | Blocks of $\mathcal F_t$: the central block; then $y_1,\dots,y_6$ |
 |---|---|
-| 15 26 35 36 46 54 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$, $\{w\}$, $\{j\}$, $\{u_0\}$, $\{x_{10},y_{10}\}$, $\{x_{01},y_{01}\}$, $\{y_{00}\}$ |
-| 15 26 35 36 54 55 56 63 64 65 66 | $\{x,y_{11}\}$, $\{w\}$, $\{j\}$, $\{u_1\}$, $\{u_0,x_{01},y_{01}\}$, $\{x_{10},y_{10}\}$, $\{y_{00}\}$ |
-| 15 26 35 45 46 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$, $\{w\}$, $\{j\}$, $\{u_0,x_{01},y_{01}\}$, $\{x_{10}\}$, $\{y_{10}\}$, $\{y_{00}\}$ |
-| 15 26 36 45 46 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$, $\{w\}$, $\{j\}$, $\{u_0,x_{01}\}$, $\{x_{10},y_{10}\}$, $\{y_{01}\}$, $\{y_{00}\}$ |
-| 15 26 45 46 55 56 63 64 65 66 | $\{x,u_1\}$, $\{w\}$, $\{j\}$, $\{u_0,x_{01},y_{01}\}$, $\{x_{10},y_{10}\}$, $\{y_{11}\}$, $\{y_{00}\}$ |
+| 15 26 35 36 46 54 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{x_{01},y_{01}\}$, $\{y_{00}\}$, $\{u_0\}$, $\{j\}$, $\{w\}$ |
+| 15 26 35 36 54 55 56 63 64 65 66 | $\{x,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{00}\}$, $\{u_1\}$, $\{j\}$, $\{w\}$ |
+| 15 26 35 45 46 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$; $\{x_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{10}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$ |
+| 15 26 36 45 46 55 56 63 64 65 66 | $\{x,u_1,y_{11}\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01}\}$, $\{y_{01}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$ |
+| 15 26 45 46 55 56 63 64 65 66 | $\{x,u_1\}$; $\{x_{10},y_{10}\}$, $\{u_0,x_{01},y_{01}\}$, $\{y_{11}\}$, $\{y_{00}\}$, $\{j\}$, $\{w\}$ |
 
 (c) The type $t$ of Proposition 206(d) is realised on $\mathcal F_t$ (valuation true at $w,j,u_1,u_0$; at the point $w$), and on the first frame of the table, which has seven points (valuation true at the blocks $\{w\},\{j\},\{u_0\}$; at $\{w\}$). So the formula $\varphi_t$ is refuted on a present frame with seven points, the least number possible (Proposition 206(d)): $\varphi_t\notin\Lambda$, in agreement with $\varphi_t\notin ML^{as}$ (Theorem 207). The test case does not separate $ML^{as}$ from the logic of its finite frames.
 

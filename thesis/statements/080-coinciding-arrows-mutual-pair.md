@@ -68,3 +68,4 @@ Every bracket is non-negative: a cell has at most $M$ points, and $c+\eta\le|T'|
 - **The constants** are convenient, not sharp. A numerical search gives $\Lambda\le\frac{14}{15}Ma$ under the hypothesis, attained with $x_{RR'}=\frac34M$ and $Q'=Q$, $T'=T$, $V'=V$; that pattern falls under case 2.
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for both types: all 16 pairs of forbidden pairs, the identity for $Ma-\Lambda$ and the two cases were derived again, and an arrow-by-arrow test on about 45,000 pairs per type, with adversarial perturbations, found no violation (worst ratio $14/15$).
+- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.s079_lemma80`, `s079_lemma80_sets` (`Maths/Random/S079Lam.lean`), in full generality (both types, all 16 cells). No error found. Only the standard axioms; the Lean statement was read by the author.
