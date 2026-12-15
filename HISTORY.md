@@ -901,3 +901,20 @@ The Lean statements are still to be read by the author.
 - **Not verified:** the book's sharper rates, the axiom-frame claims, S55(b), S56, and Theorem 92.
 
 The Lean statements are still to be read by the author.
+
+230. Lean: the TIE addendum, chapter 7's anchors and in-seeds, chapter 8's oscillating frames, and more second moments (14 December 2026).
+- **Verified,** with only the standard axioms, by parallel AI sessions:
+  - **The addendum to Theorem 109** (S91, S106, S145, S111 with the refined criterion for the other sets), and the classes 8101627 and 8363771. With step 229, all 23 TIE classes are covered.
+  - **S10, the anchor construction, and S8, the present three-point frames,** for every p. Exactly the frames 5, 10, 11, 13 and 15 have an anchor set.
+  - **S39, the in-seeds, in full with (H1)–(H5),** and S40, for every p. Frames 221, 30651 and 30655 are present for q > 1/e. The unlooped case uses the second moment of step 229 instead of Lemma 33.
+  - **S57, its presence part.**
+  - **S71 and S72,** almost absent at p = 1/2. The exceptional window is narrower than the book's, and χ ∈ ML^d for these frames.
+  - **S73, presence at the exceptional sizes,** and so **S74: frames 13111, 14139, 15159 and 30077 have no limiting probability at p = 1/2** (liminf 0, limsup 1). The proof shifts the window of class sizes so that (h4) is a separate failure event; the book's extra argument for frame 13111 is not needed.
+  - **Frames 15831** (S59 with S125), **30639 and 16239** (S62 with Lemma 63), present at p = 1/2. So all seven chain frames of chapter 6 are present unconditionally.
+- **Correction in the monograph:** the remark after `cor:joint-pairs` said that the other sets of 8101627 and 8363771 "need Theorem 109". Only {y₃,y₄,y₅} does. In 8363771 the set {y₂,…,y₅} needs only Theorem 90 with leaves; in 8101627 it is crudely bounded.
+- **Findings:** no error in the mathematics.
+- **Not verified:**
+  - S57 in sequence form, and S57(b);
+  - most of the book's explicit rates and constants.
+
+The Lean statements are still to be read by the author.
