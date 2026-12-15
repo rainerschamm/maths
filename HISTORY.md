@@ -755,7 +755,7 @@ Not reviewed by a person.
   - the normal logic `K ⊕ Γ`, with soundness.
 - **Lemma 2.2 of the monograph (thesis Lemma 3.26) is verified.** It needs one hypothesis the text leaves implicit: the frame must be non-empty, since on the empty frame every formula is valid, while the empty map is a surjective p-morphism onto the empty frame. Frames are non-empty by convention, so this is not an error. The lemma is stated for 2-step complete frames, which confirms the repair of the thesis's "diameter 2".
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 221. Lean milestones M1 and M2 (14 December 2026).
 - **M1:**
@@ -780,7 +780,7 @@ No error was found in the statements. The Lean statements of S11 and M2 are stil
   - S1, as far as the limit: Pr(kernel) ≤ E Z_n = Σ C(n,k)q^{k²}(1−q^k)^{n−k} → 0. The analysis was a separate AI session's work, an ε-argument with Stirling's bound rather than the book's three ranges. The rate O(1/√log n) and the constant 2√e/√(πL) are not verified;
   - S3, that frames with a kernel are absent, via pulling the kernel back.
 
-No error was found. The Lean statements are still to be read by the author.
+No error was found. The Lean statements were read by the author on 15 December 2026.
 
 223. Lean milestone M4: Conjecture 4.5 fails at p = 1/2 (S217), verified (14 December 2026).
 - **The headline result.** `Modal.S217.conjecture_4_5_fails` (`Maths/Statements/S217/Main.lean` in the Lean project) states φ† ∈ ML^as and φ† ∉ L at p = 1/2. It is proved with only the standard axioms.
@@ -792,7 +792,7 @@ No error was found. The Lean statements are still to be read by the author.
 - **Wider than the book in one respect:** the Lean L admits the characteristic formulae of all absent finite frames, not only those with a central point.
 - **Not formalised:** φ† ∉ ML^r ⊕ κ, since κ is not defined in Lean.
 
-No error was found. The Lean statements are still to be read by the author.
+No error was found. The Lean statements were read by the author on 15 December 2026.
 
 224. Lean milestone M5: Goranko's Conjecture 4.8 (S171), verified (14 December 2026).
 - **The headline result.** `Modal.conjecture_4_8` (`Maths/Statements/S171/Final.lean`) states: for every 0 < p < 1, ML^as is not ML^r ⊕ Ψ for any finite set Ψ. Its first part, `Modal.S171`, says that Z_k validates every formula of ML^as with r variables and depth at most d once k > d·2^r. Both use only the standard axioms.
@@ -807,7 +807,7 @@ No error was found. The Lean statements are still to be read by the author.
   - its cut-off h ≥ 3 log L can be 2 log L;
   - "|W_i| ≥ σn" needs n ≥ k + 1.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 225. Lean milestone M6, first half: Conjecture 4.5 fails for every p (S237), verified for the witness (14 December 2026).
 - **The headline result.** `Modal.S237.conjecture_4_5_fails_every_p` (`Maths/Statements/S237/Main.lean`) states: for every 0 < p < 1, φ‡ ∈ ML^as_p and φ‡ ∉ L_p. It uses only the standard axioms. As in M4, L_p admits the χ_F of all absent finite frames.
@@ -821,7 +821,7 @@ The Lean statements are still to be read by the author.
   - the rate exp(−(7/16)(ln n)²/ln(1/q)).
 - **Findings:** no error.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 226. Lean: S95, S96(a)–(b), S5, S7, S14–S16 and S99 (14 December 2026).
 - **S95 (Proposition 3.1):** a finite frame with a central point validates ML^as iff it is not absent.
@@ -840,7 +840,7 @@ The Lean statements are still to be read by the author.
 - **How it was done:** four parallel AI sessions, one per group, after a shared brief.
 - **Findings:** no error in any of these. The observations above are simplifications, not corrections.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 227. Lean: the rest of chapter 4's absence theory (14 December 2026).
 - **Verified** with only the standard axioms, by four parallel AI sessions:
@@ -860,7 +860,7 @@ The Lean statements are still to be read by the author.
   - the minimality ("axiom frame") claims of S20, S26 and S28;
   - the counts in the remarks.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 228. Lean: the first-moment criterion, two cut-offs, and the first presence proofs by a second moment (14 December 2026).
 - **Verified,** with only the standard axioms, by four parallel AI sessions:
@@ -884,7 +884,7 @@ The Lean statements are still to be read by the author.
   - S29(1), S30 and S53;
   - most of the book's explicit constants for the presence results.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 - Also in this step: **S90** (the criterion with leaves, the classifier's LEAVES rule without the later refinements of Theorems 92, 108–110 and 144) is verified for every 0 < p < 1 with a rate n^{-ε}. **S89(a)** is verified with one added hypothesis: the function h must be non-negative. Without it the lemma is false (two capped indices with h ≡ −M give a factor M²). In Theorem 90, h is a sum of non-negative terms, so nothing else changes. "Non-negative" was added to Lemma 89 in the monograph and in the statement file (a referee finding). S89(b) is not formalised; Theorem 90 does not use it.
 
 229. Lean: the rest of chapter 5's absence rules, and chapter 6's presence proofs (14 December 2026).
@@ -900,7 +900,7 @@ The Lean statements are still to be read by the author.
 - **Build:** Lake repeated one Mathlib warning per import at every level of the import graph. The trace files grew to gigabytes and `lake build` aborted with a stack overflow. `allowNonModules = true` in `lakefile.toml` stops this.
 - **Not verified:** the book's sharper rates, the axiom-frame claims, S55(b), S56, and Theorem 92.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
 
 230. Lean: the TIE addendum, chapter 7's anchors and in-seeds, chapter 8's oscillating frames, and more second moments (14 December 2026).
 - **Verified,** with only the standard axioms, by parallel AI sessions:
@@ -917,4 +917,14 @@ The Lean statements are still to be read by the author.
   - S57 in sequence form, and S57(b);
   - most of the book's explicit rates and constants.
 
-The Lean statements are still to be read by the author.
+The Lean statements were read by the author on 15 December 2026.
+
+231. Lean: chapter 13's general criteria, and the remaining tie and oscillation results of chapters 5 and 8 (15 December 2026; AI sessions, not reviewed by a person). Six sessions, integrated as they report; full build clean, only the standard axioms.
+- **S236 (Theorem 13.20), with S221 (Theorem 13.19) as a corollary, for every 0 < p < 1:** every 3-type with one variable that satisfies the hypotheses is almost surely not realised, so its negation is in ML^as_p (`Maths/Statements/S236.lean`). This is S237(a) in general, not only for the witness. General 1-, 2-, 3-types with one variable and their formulae are now defined in Lean (`Maths/Random/S236Types.lean`). `decide` checks the hypotheses for the witnesses of S237 and S217, and for a type that satisfies 236 but not 221. As a by-product, φ† of S217 is in ML^as_p \ L_p for every p, not only p = 1/2. The step "one more point forces colour 0" holds as stated. Fact (3) of the proof needs no event of its own: the lemma with X = Y = ∅ gives it. Not verified: the counts of normal forms (8,192 and 5,248 new; they need an enumeration), ¬τ ∉ L for the general type (Theorem 225), the rate.
+- **S220 (Theorem 13.16), parts (a) and (b), at p = 1/2:** the general first-moment criterion over the set D and the special points cut off from it, as stated, with no hypothesis added (the normal form is not used, as the book says) (`Maths/Statements/S220.lean`). τ† satisfies it (with one witness the constant 3/8 of S217), so S217(b) follows from the criterion. Not verified: the rates, and parts (c), (d), the computed classification of the 65,761 normal forms (that needs an enumeration).
+- **S215 (Theorem 13.7) and S216 (Theorem 13.13), at p = 1/2:** the second witness. τ* = (1,{A,B'}) is almost surely not realised, so φ* ∈ ML^as, and φ* ∉ L (`Maths/Statements/S215/`, `S216.lean`). So Conjecture 4.5 now fails in Lean with two independent witnesses, φ† and φ*. The structure lemma 215(a) holds exactly as stated. Theorem 215(b), until now checked only by AI sessions, is now proved, by a simpler estimate than the book's (an exact union bound over the set W, exponent about −0.076s instead of −0.11s, without Theorem 209(c)); the book's own steps were not checked line by line, and its conditioning step is valid but terse (it needs the bound monotone in w and stochastic domination of w given j ≥ j₀). For 216(c) the simpler family 𝒬_k of the statement file replaces 216(b). Not verified: 216(b), φ* ∉ ML^r ⊕ κ, the rate.
+- **S146 (Theorem 5.45), at p = 1/2, with the extra hypothesis c → b:** only the case N_b = {s,y} is proved, not N_b = {s,c,y}; all eight classes of the statement have c → b, so all eight are absent in Lean. The term |P_y| = 1 is, after a flip of arrows into v that preserves probabilities at p = 1/2, exactly the a = 1 term of Theorem 151's sum, which explains why both have the exponent ln(8/9).
+- **S147 (Theorem 8.15), at p = 1/2:** the eight classes with a cut-off cluster reached by the anchor have lim sup 1 and lim inf 0, so no limiting probability; the constant is weaker than the book's (1 − 4/K²)², but also tends to 1.
+- **S92 (Theorem 5.32), for every 0 < p < 1:** equality in the criterion of Theorem 90 at a capped or tied leaf still gives probability → 0 outside a set of sizes of density 0, so χ ∈ ML^d. Applied to the six classes of Theorem 93 and Corollary 94: all six are almost absent at p = 1/2. Lemma 89(b) is replaced by its analogue for weight 1/2, which the book's remark announces; the remark is right. Not covered: a capped leaf whose cost line ties with the Θ-line (q^d = 3/4, never at p = 1/2); the other sets may use only Theorems 88 and 90, not 108–110; the rate.
+- **S93 (Theorem 8.7) and S94 (Corollary 8.9), at p = 1/2:** the six classes 16096495, 16103279, 16113007, 20315515, 20446587, 20446843 have no limiting probability, unconditionally (lim inf 0 by Theorem 92 above, lim sup at least an explicit c* = e^{-35}/(12+8e^{-35}) on the book's windows of sizes). The second moment of Corollary 160's step 2 goes through, with constants instead of 1 + o(1); in the near case the arrows J'∩O × M' that the book uses are not needed with this window. Not verified: the sharper constants of Theorems 159 to 161.
+- **Findings of the round:** no error in the mathematics. Two hypotheses were narrowed: Theorem 146 only for N_b = {s,y} (all its classes are of that kind), and Theorem 92 not for a capped leaf whose cost line ties with the Θ-line (never at p = 1/2). Two simpler proofs: Theorem 215(b) by an exact union bound over W (the book's conditioning step is valid but terse), and fact (3) in the proof of Theorem 236 needs no event of its own.
