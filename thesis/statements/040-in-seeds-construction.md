@@ -44,3 +44,4 @@ with $\beta=\min(q\tau/4,\,q\theta_1/4)>0$.
 **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct (see Theorem 39).
+- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.pr_seeds_fail_le` (`Maths/Random/S008Seeds*.lean`), for every 0 < p < 1, as part of Theorem 39. No error found. Only the standard axioms; the Lean statement was read by the author.
