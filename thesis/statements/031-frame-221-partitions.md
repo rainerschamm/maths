@@ -30,4 +30,4 @@ So the cluster of $y_3$ determines the whole partition, with no freedom left. Th
 Here the first-moment sum tells the truth: it counts partitions, they are not bunched, and they exist.
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.s055_lemma31` (`Maths/Statements/S055.lean`), both directions; "P₁ disjoint from P₂ ∪ P₃" and "A non-empty" follow from the other conditions. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.Random.s055_lemma31` (`Maths/Statements/S055.lean`), both directions; "P₁ disjoint from P₂ ∪ P₃" and "A non-empty" follow from the other conditions. No error found. Only the standard axioms; the Lean statement was read by the author.

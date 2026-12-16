@@ -12,4 +12,4 @@
 So unions of clusters inherit some conditions. If the conditions inherited by two unions $P_S$, $P_T$ almost surely cannot be met by any two sets of points, then $\mathcal F$ is absent. This is weaker than a p-morphism onto a smaller frame ([Lemma 9](009-transfer-down.md)), because only some of the conditions have to carry over.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.S021_one`, `S021_two` (`Maths/Statements/S021.lean`); surjectivity is not needed. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.Random.S021_one`, `S021_two` (`Maths/Statements/S021.lean`); surjectivity is not needed. No error found. Only the standard axioms; the Lean statement was read by the author.

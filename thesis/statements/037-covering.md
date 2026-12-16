@@ -32,4 +32,4 @@ Put $m=j-i\in[1,j-1]$ and $h(m)=i-e_i=j-m-\dfrac{j\,q^{m}}{(1-q^{j})^{2}}$. The 
 By Chebyshev's inequality, $P(X=0)\le E[X^{2}]/E[X]^{2}-1\le(j-1)A\,n^{-1/2}+(4j)^{j}n^{-j/4}$. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$, for large $n$; it holds for $N\ge cn$ with any constant $c>0$, which Theorems 58 and 61 use.
-- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S037.S037_cover` (`Maths/Random/S036Cover.lean`), with an explicit constant B/√n for all n ≥ 1; (K3) is not needed for the lemma (only for Theorem 36), and j ≥ 2 follows from (K1). No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (15 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S037.S037_cover` (`Maths/Random/S036Cover.lean`), with an explicit constant B/√n for all n ≥ 1; (K3) is not needed for the lemma (only for Theorem 36), and j ≥ 2 follows from (K1). No error found. Only the standard axioms; the Lean statement was read by the author.

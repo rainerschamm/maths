@@ -35,4 +35,4 @@ for large $n$ (because $k=L-\log_{1/q}U$ and $1\le U\le L$).
   $\sigma$ tends to $1$ slowly when $U/L$ is close to $\theta_1$, because $|C|$ then has to stay below $L-\log_{1/q}L$ and its fluctuations are of order $\sqrt L$.
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for $q>1/e$.
-- *Lean: verified, limit only (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.s055_present_q_large`, `s055_present_half` (`Maths/Statements/S055.lean`): frame 221 is present for q > 1/e, in particular p = 1/2, by a second moment with Chebyshev in place of Chernoff. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified, limit only (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.Random.s055_present_q_large`, `s055_present_half` (`Maths/Statements/S055.lean`): frame 221 is present for q > 1/e, in particular p = 1/2, by a second moment with Chebyshev in place of Chernoff. No error found. Only the standard axioms; the Lean statement was read by the author.

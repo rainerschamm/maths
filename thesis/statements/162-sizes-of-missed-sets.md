@@ -38,4 +38,4 @@ For $Z^{\leftarrow}$ the same proof applies: a point $u$ receives no arrow from 
 - Not reviewed by a person. Written by an AI session in December 2026; to be checked by a separate session before it is numbered.
 
 - Checked by a second AI session, not reviewed by a person. Correct: $|Z(X)|$ is exactly binomial, the Bernstein step and the union bound hold, and monotonicity handles larger sets.
-- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.S162` (`Maths/Statements/S162.lean`), for every 0 < p < 1. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (15 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.Random.S162` (`Maths/Statements/S162.lean`), for every 0 < p < 1. No error found. Only the standard axioms; the Lean statement was read by the author.

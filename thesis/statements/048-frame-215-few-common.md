@@ -85,4 +85,4 @@ $$
 Steps 3 and 4 together prove the lemma. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct: the formula for $\Lambda$ (no triple counting, since $C'$ is disjoint from $S'$), the ten same-direction and six mixed pairs of failures, and the constants $120/L$ and $e^{121L}$.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, inside `Maths/Statements/S045.lean` (`pr_pair_le`, `pr_Eout_pair_le`, `pr_pair_linear`), Step 2 by symmetric-function bounds instead of overlap vectors. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), inside `Maths/Statements/S045.lean` (`pr_pair_le`, `pr_Eout_pair_le`, `pr_pair_linear`), Step 2 by symmetric-function bounds instead of overlap vectors. No error found. Only the standard axioms; the Lean statement was read by the author.

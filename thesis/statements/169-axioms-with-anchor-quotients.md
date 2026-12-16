@@ -25,4 +25,4 @@ The axiom frames with no proper congruence or only complete quotients all have n
 ## Remarks
 
 - Checked by a second AI session, not reviewed by a person. Correct; a kernel needs no separate clause (with $k\ge2$ a kernel gives the proper quotient $K_2$, which is not an anchor frame). The table was recomputed and agrees in every cell: the proposition covers 2 of 2, 22 of 22, 346 of 408 and 26,421 of 31,403 axiom frames.
-- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S169`, `S169_noSink`, `S169_sparse` (`Maths/Statements/S169.lean`), for 0 < p < 1. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (15 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S169`, `S169_noSink`, `S169_sparse` (`Maths/Statements/S169.lean`), for 0 < p < 1. No error found. Only the standard axioms; the Lean statement was read by the author.

@@ -27,4 +27,4 @@ For the last claim, $\binom nkq^{k^{2}}\le U^{k}/k!\le e^{U}\le e^{3L}\le n^{4.4
 The intervals for $\gamma$ and $\beta$ are forced by the fact that $nq^{k}$ can only take values that differ by factors of $2$. The best values would be $\gamma=2$, $\beta=\frac12$, where $\Phi=\ln2$; the proof needs $\Phi>0$ at the worst position.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct: each inequality was checked, and $E[W]\ge L^{-8}e^{0.49L}$ numerically at every $L$ from 20 to 1000.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S045.lemma46`, with E W ≥ e^{0.49L − 12 log(L+1) − 20}. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S045.lemma46`, with E W ≥ e^{0.49L − 12 log(L+1) − 20}. No error found. Only the standard axioms; the Lean statement was read by the author.

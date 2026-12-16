@@ -25,4 +25,4 @@ So $E[X^{2}]/E[X]^{2}\to1$. None of the bounds depends on $d$ or $|M|$ beyond $K
 For $c_1=16$ this is Lemma 60.
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct for every $p$, for large $n$; the uniformity claim is right. In Theorems 85 and 86 it is applied finitely often, each time conditionally on a set fixed by other arrows.
-- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.Random.s084` (`Maths/Random/S044Lemma84.lean`), for every 0 < p < 1, uniformly in M, D and ρ; the cut-off 2 log L suffices. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (15 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.Random.s084` (`Maths/Random/S044Lemma84.lean`), for every 0 < p < 1, uniformly in M, D and ρ; the cut-off 2 log L suffices. No error found. Only the standard axioms; the Lean statement was read by the author.

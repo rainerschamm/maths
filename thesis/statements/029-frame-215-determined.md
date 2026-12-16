@@ -42,4 +42,4 @@ The assumption on $A$ in (2) matters only for small frames. If every point has m
 **What the lemma shows.** The cluster of $y_3$ determines the cluster of $y_2$ completely and the cluster of $y_1$ up to a choice of subset. The first-moment sum counts every such subset. That is why it is large: there are few frames with a partition, and each has many.
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct; both directions were also tested by brute force on random frames.
-- *Lean: verified for (2) (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S045.mapsOnto_of_good` (`Maths/Statements/S045.lean`); (g4) is needed only for the uniqueness of C and P. **Not verified:** (1). Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified for (2) (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S045.mapsOnto_of_good` (`Maths/Statements/S045.lean`); (g4) is needed only for the uniqueness of C and P. **Not verified:** (1). Only the standard axioms; the Lean statement was read by the author.

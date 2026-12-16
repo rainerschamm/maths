@@ -15,4 +15,4 @@ $$
 Now $fk_0\ge(m+1)\lambda L=\frac{2m+1}{2}L=mL+\frac L2$. Hence $P(E_B)\le q^{k_0L/2}=n^{-k_0/2}$. **Q.E.D.**
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct for every $p$ and for all $n$, not only large $n$.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S019` (`Maths/Statements/S017.lean`), in a general form (any m' ≤ m index points with at least m'+1 forbidden pairs, as Theorem 50 needs), bound n^{-k_0/2}. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S019` (`Maths/Statements/S017.lean`), in a general form (any m' ≤ m index points with at least m'+1 forbidden pairs, as Theorem 50 needs), bound n^{-k_0/2}. No error found. Only the standard axioms; the Lean statement was read by the author.

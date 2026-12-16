@@ -1,0 +1,23 @@
+name = "maths"
+version = "0.1.0"
+keywords = ["math"]
+defaultTargets = ["Maths"]
+
+[leanOptions]
+pp.unicode.fun = true # pretty-prints `fun a ↦ b`
+relaxedAutoImplicit = false
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false # not a Mathlib file: no copyright header
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.0-rc2"
+
+[[lean_lib]]
+name = "Maths"
+# Our files are plain (no `module` header) and import Mathlib, which requires the module system.
+# Without this, Lake repeats one warning per import at every level of the import graph, the
+# trace files grow to gigabytes and `lake build` aborts with a stack overflow.
+allowNonModules = true

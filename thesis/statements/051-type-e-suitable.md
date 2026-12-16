@@ -25,4 +25,4 @@ As in [Lemma 29](029-frame-215-determined.md), call an independent set $S$ **sui
 So $P(\text{partition})\le E[Y_n]$ for every frame of type E, with $E[Y_n]$ given by [Proposition 30](030-frame-215-expectation.md) (whose proof does not use $q=\tfrac12$).
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct.
-- *Lean: verified (14 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S052.S051`, `S051_prob` (`Maths/Statements/S052.lean`). No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S052.S051`, `S051_prob` (`Maths/Statements/S052.lean`). No error found. Only the standard axioms; the Lean statement was read by the author.

@@ -28,4 +28,4 @@ Frame 319 has the arrows $y_1\to y_1,y_2,y_3$, $y_2\to y_1,y_2,y_3$ and $y_3\to 
 | 64 | 100 | 5 | $100\%$ |
 
 - Checked by a second AI session in December 2026 (a referee pass on the older statements), not reviewed by a person. Correct.
-- *Lean: verified (15 December 2026)*, in the Lean project `/Users/rschamm/wip/maths`, `Modal.S036.S035` (`Maths/Statements/S036.lean`), with the partition as the fibres of a map. No error found. Only the standard axioms; the Lean statement was read by the author.
+- *Lean: verified (15 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S036.S035` (`Maths/Statements/S036.lean`), with the partition as the fibres of a map. No error found. Only the standard axioms; the Lean statement was read by the author.
