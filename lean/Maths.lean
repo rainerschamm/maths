@@ -162,3 +162,7 @@ import Maths.Random.S184Seven2Groups
 import Maths.Statements.S186
 import Maths.Statements.S187B
 import Maths.Random.S187BAll
+import Maths.Statements.S223
+import Maths.Statements.S224
+import Maths.Statements.S226
+import Maths.Statements.S227
