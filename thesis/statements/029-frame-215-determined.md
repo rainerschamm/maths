@@ -43,3 +43,4 @@ The assumption on $A$ in (2) matters only for small frames. If every point has m
 
 - Checked by a second AI session in December 2026 (a referee pass on the statements that carry the most classes), not reviewed by a person. Correct; both directions were also tested by brute force on random frames.
 - *Lean: verified for (2) (14 December 2026)*, in the Lean project [`lean/`](../../lean), `Modal.S045.mapsOnto_of_good` (`Maths/Statements/S045.lean`); (g4) is needed only for the uniqueness of C and P. **Not verified:** (1). Only the standard axioms; the Lean statement was read by the author.
+- *Lean (22 December 2026)*: part (1) verified, `Modal.S030.s030_lemma29_1` (`Maths/Statements/S030.lean`), for every p. Only the standard axioms; the Lean statement is still to be read by the author.
