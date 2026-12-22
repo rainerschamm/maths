@@ -179,3 +179,5 @@ import Maths.Statements.S086
 import Maths.Statements.S166
 import Maths.Statements.S044B
 import Maths.Statements.S160
+import Maths.Statements.S056
+import Maths.Statements.S054
