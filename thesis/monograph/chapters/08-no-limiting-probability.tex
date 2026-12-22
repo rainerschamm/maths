@@ -26,7 +26,7 @@ Let $0.0491<q<0.2514$, that is, $0.7486<p<0.9509$. Then for every frame $\F$ of 
 \[
 \liminf_{n\to\infty}\Pr(\G_n\onto\F)=0\qquad\text{and}\qquad\limsup_{n\to\infty}\Pr(\G_n\onto\F)=1 .
 \]
-So $\chi_\F$ has no limiting probability: it is valid in almost all frames of some sizes and in almost none of others. The half $\limsup=1$ is proved in closed form, for $q_0<q<1$ with $q_0=0.0490381$. The half $\liminf=0$ rests on a floating-point computation of an explicit function of $q$ (see the proof).
+So $\chi_\F$ has no limiting probability: it is valid in almost all frames of some sizes and in almost none of others. The half $\limsup=1$ is proved in closed form, for $q_0<q<1$ with $q_0=0.0490381$. The half $\liminf=0$ holds for every $q\le0.2514$.
 \end{corollary}
 
 \begin{proof}
@@ -38,15 +38,23 @@ It suffices to find, for each such $q$, an interval of positions on which $\Psi^
 \]
 We have $v'(q)=(1-4q)/(q(1+2q))$, so $v$ increases on $(0,\frac14)$ and decreases on $(\frac14,1)$ to $v(1)=0$. Hence $v(q)>0$ exactly for $q_0<q<1$, where $q_0=0.0490381$ is the root of $(1+2q)^{3}=27q$ in $(0,\frac14)$; for instance $v(0.0491)=0.00092$. As the position moves, the two lattice points $\gamma$ and $q\gamma$ move continuously and $q\gamma$ stays below $1$ nearby. So $\Psi^{-}\ge v(q)/2$ on an interval of positions.
 
-\emph{Positions with $\Psi<0$ (computed).} Let $\ell=\ln(1/q)$ and $\gamma_t=2\ell q/(1-q)$, the point with $\Phi_1(\gamma_t)=\Phi_1(\gamma_t/q)$. At the position whose lattice contains $\gamma_t$, the largest value of $\Phi_1$ on the lattice is $\Phi_1(\gamma_t)$, and
+\emph{Positions with $\Psi<0$.} Let $q\le0.2514$ and take a position whose lattice contains a point $c\in[0.9273,0.9274]$. The lattice is then $\{cq^{i}:i\in\mathbb Z\}$, and
 \[
-\Psi=K(q):=\Phi_1(\gamma_t)+\max_{j\in\mathbb Z}G(\gamma_tq^{j}),
+cq\le0.2332<\tfrac12<c<1,\qquad c/q\ \ge\ 0.9273/0.2514>3.688>2 .
 \]
-with $G$ as before \cref{thm:type-E}. Evaluated in floating point on a grid of step $10^{-6}$ in $q$, the function $K$ is increasing and negative on $[0.04,q^{*})$, where $q^{*}=0.2514976$ is its root; for instance $K(0.2514)=-0.00059$. That $K$ is increasing and negative between the grid points is not proved. The function $\Psi$ is continuous in the position: it is a maximum over the lattice of continuous functions that tend to $-\infty$ at $0$ and at $\infty$ ($G$ is continuous at $1$, where both of its pieces equal $-1$). So $\Psi\le K(q)/2<0$ on an interval of positions.
+The function $\Phi_1$ increases on $(0,2]$ and decreases on $[2,\infty)$, so its largest value on the lattice is at $c$ or at $c/q$, and
+\[
+\max_{\gamma\in\Lam_n}\Phi_1(\gamma)\le\max\big(\Phi_1(0.9274),\,\Phi_1(0.9273/0.2514)\big)=\max(0.92186,\,0.92192).
+\]
+The function $\Phi_2$ increases on $(0,\frac12]$ and decreases on $[\frac12,1]$, and $G(\beta)=-\beta\le-3.688$ at the lattice points from $c/q$ on. So
+\[
+\max_{\beta\in\Lam_n}G(\beta)\le\max\big(\Phi_2(0.9273),\,\Phi_2(0.9274\cdot0.2514)\big)=\max(-0.93008,\,-0.92238).
+\]
+Hence $\Psi\le0.92192-0.92238<-0.0004$ at every such position. These positions form an interval, and the bound holds for every $q\le0.2514$.
 \end{proof}
-\evidence{One AI referee check (S54), which supplied the closed form for the half $\limsup=1$ and the continuity in the position. The half $\liminf=0$ rests on the evaluation of $K$ on a grid of step $10^{-6}$ in $q$, in floating point.}
+\evidence{One AI referee check (S54), which supplied the closed form for the half $\limsup=1$ and the continuity in the position. The half $\liminf=0$ is verified in Lean for every $q\le0.2514$ and every frame of type E; its proof here, with one fixed interval of positions for all $q$, comes from that Lean proof (22 December 2026) and replaces an evaluation on a floating-point grid. The half $\limsup=1$ is not verified in Lean (it needs \cref{thm:type-E}(a) for $p\ne\frac12$).}
 
-{\sloppy The proof gives more than the stated interval: oscillation for every $q$ in $(q_0,q^{*})=\allowbreak(0.0490381,\,0.2514976)$, with the same proviso for the half $\liminf=0$. Together with \Sref{53} (present for $q>0.2515$) this leaves only $q$ between $0.2514976$ and $0.2515$ without a statement. For $q<q_0$ the frames of type E are very probably absent (\cref{rem:type-E}), but that is a computation, not a proof.\par}
+{\sloppy The interval $[0.9273,0.9274]$ is around $\gamma_t=2\ell q/(1-q)$ at $q=0.2514$, where $\ell=\ln(1/q)$ and $\gamma_t$ is the point with $\Phi_1(\gamma_t)=\Phi_1(\gamma_t/q)$; at a fixed lattice point both bounds are monotone in $q$, which is why one check serves every smaller $q$. At the position whose lattice contains $\gamma_t$ one has $\Psi=K(q):=\Phi_1(\gamma_t)+\max_{j}G(\gamma_tq^{j})$, and in floating point on a grid of step $10^{-6}$ the function $K$ is increasing and negative up to its root $q^{*}=0.2514976$. So the frames very probably oscillate for every $q$ in $(q_0,q^{*})=\allowbreak(0.0490381,\,0.2514976)$; beyond $0.2514$ this is computed, not proved. Together with \Sref{53} (present for $q>0.2515$) this leaves only $q$ between $0.2514976$ and $0.2515$ without a statement. For $q<q_0$ the frames of type E are very probably absent (\cref{rem:type-E}), but that is a computation, not a proof.\par}
 
 Frame $221$ behaves in the same way for smaller $q$: by \Sref{56} it is present for $q>1/(e\gamma_+)\approx0.068677$ and has lower limit $0$ and upper limit $1$ for $q<1/(e\gamma_+)$, again because the lattice becomes too coarse to meet the interval $[\frac1e,\gamma_+]$ at every position.
 

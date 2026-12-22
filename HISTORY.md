@@ -1058,3 +1058,8 @@ The Lean statements of step 243 were read by the author on 22 December 2026.
 - **Theorem 52(b) only in window form,** with a shorter first moment (error factor L²·exp(O(log L))) and extra explicit exponent hypotheses; the form exp(LΨ(n) + O(log² L)) for all n is not verified.
 - Checks: full build clean (19,701 jobs); `scripts/AxiomCheck.lean` shows only the standard axioms for the thirteen new lines. The Lean statement is still to be read by the author.
 - **Summary of steps 244 to 246 (the harder group):** S160 and S56 verified in full; S54 half (lim inf), the other half conditional on Theorem 52(a) for p ≠ 1/2.
+
+247. Corollary 54: the grid replaced by the fixed-position argument (22 December 2026; AI session, not reviewed by a person).
+- The half lim inf = 0 of Corollary 54 is now proved in the text as in Lean (step 246): for q ≤ 0.2514 and a lattice point c in [0.9273, 0.9274], max Φ₁ ≤ max(Φ₁(0.9274), Φ₁(0.9273/0.2514)) = 0.92192 and max G ≤ max(Φ₂(0.9273), Φ₂(0.9274·0.2514)) = −0.92238, so Ψ < −0.0004 on an interval of positions. Four logarithms, no grid. Changed: statement 54 (proof and a note), chapter 8 (statement sentence, proof, evidence, the paragraph after), chapter 6 (one clause).
+- What the grid still carries: the extension from 0.2514 to q* = 0.2514976, now marked as computed, not proved. The stated interval of the corollary is unchanged.
+- Checks: the four values recomputed in floating point (0.921859, 0.921920, −0.930078, −0.922377); the monograph compiled (see below).
