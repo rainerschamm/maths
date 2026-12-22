@@ -2,7 +2,7 @@
 
 *New in November 2026 (after the renumbering; it had no earlier name). Range of $p$: p = 1/2. First needed for the six-point frames ([six-point-frames.md](../six-point-frames.md)). [Index and notation](README.md).*
 
-[Theorem 159](159-upper-limit-below-one.md) bounds the upper limit of the probability of a partition by $\lambda^{*}=0.0899$, and [Corollary 160](160-upper-limit-lower-bound.md) bounds it from below by $\lambda^{*}/(1+\lambda^{*})=0.0825$. Both remarks name the Poisson value $1-e^{-\lambda^{*}}=0.0860$ as the conjectured truth. This theorem proves it, and more: at the sizes with parameter $a$ the number of $\mathcal F$-partitions converges in distribution to a Poisson variable with mean $\lambda(a)$.
+[Theorem 159](159-upper-limit-below-one.md) bounds the upper limit of the probability of a partition by $\lambda^{*}=0.0899$, and [Corollary 160](160-upper-limit-lower-bound.md) bounds it from below by $\lambda^{*}/(1+\lambda^{*})=0.08247\ldots$. Both remarks name the Poisson value $1-e^{-\lambda^{*}}=0.0860$ as the conjectured truth. This theorem proves it, and more: at the sizes with parameter $a$ the number of $\mathcal F$-partitions converges in distribution to a Poisson variable with mean $\lambda(a)$.
 
 The new ingredient is a single observation: the event $H_\omega$ of [Theorem 93](093-mutual-pair-with-anchor.md) is determined by the arrows that **end** in the points of $\omega$. The requirements on the outside points (every point sends an arrow into $R$, into $Q$, into $T$) are requirements on arrows that end in $R$, $Q$, $T$. So two configurations with disjoint point sets have independent events, *exactly*, and the configurations form a dependency graph. The Chen–Stein method then needs only the two sums $b_1$, $b_2$ over overlapping pairs, and these are bounded by the pair analysis that Theorem 93 and Corollary 160 already contain.
 
@@ -25,7 +25,7 @@ $$
 3. $\displaystyle\limsup_{n\to\infty}P(\text{an }\mathcal F\text{-partition exists})=1-e^{-\lambda^{*}}=0.08596\ldots$, $\liminf=0$, and the set of limit points of the sequence of probabilities is the whole interval $[0,\,1-e^{-\lambda^{*}}]$.
 4. (Lower side only.) If $\mathcal F$ satisfies only (P1) to (P3) of Theorem 93 (sixteen six-point classes), then at the sizes $n_q$ of part 1 the probability has lower limit at least $1-e^{-\lambda(a)}$, for every real $a$.
 
-Part 3 replaces the interval $[0.0825,\,0.0899]$ of Theorem 159 and Corollary 160 by the exact value. The probability still has no limit (Corollary 94): it oscillates between $0$ and $0.0860$, and every value in between is a limit point.
+Part 3 replaces the interval $[0.0824,\,0.0899]$ of Theorem 159 and Corollary 160 by the exact value. The probability still has no limit (Corollary 94): it oscillates between $0$ and $0.0860$, and every value in between is a limit point.
 
 ## Proof
 

@@ -544,7 +544,7 @@ SPECS = {
                 'not a status rule)',
     ),
     160: dict(
-        kind='Corollary', title='The six frames of Corollary 94: the upper limit is at least 0.0825',
+        kind='Corollary', title='The six frames of Corollary 94: the upper limit is at least 0.0824',
         left={'frame': {'m': 5, 'absent': ['15', '24', '25', '34', '35', '43', '45', '55'],
                         'labels': ['h', 't', 'r', 'q′', 'y'], 'highlight': [5],
                         'note': 'class 16096495; absent 15 24 25 34 35 43 45 55'}},
@@ -552,7 +552,7 @@ SPECS = {
         right=[
             ('plot', 40, 40, 340, 140, [_LAM, _LAM_LOW], 'a, at n_q = ⌈2^(q+1)(q + a√q)⌉',
              'λ (blue), λ/(1+λ) (orange)', [(_ASTAR, '')]),
-            ('math', 20, 238, 'limsup ≥ λ*/(1+λ*) = 0.0825', 13),
+            ('math', 20, 238, 'limsup ≥ λ*/(1+λ*) > 0.0824', 13),
         ],
         right_caption='The second moment of Theorem 93 is already sharp; widening the window to A√q and doing '
                       'the first moment to the constant gives λ(a)/(1+λ(a)).',

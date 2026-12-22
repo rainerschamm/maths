@@ -519,7 +519,7 @@ This proves \eqref{eq:93-second}.
 \begin{remark}\label{rem:mutual-pair-hosted}
 (a) \emph{How fully this is written out.} The sizes, the configurations, the passage to a partition, step~1 and the treatment of the point $v$ in step~2 are written out. The bound \eqref{eq:93-pair} for one far pair and the sums for the near and swapped pairs are those of \cref{thm:mutual-pair-frames}, with the changes stated; \cref{lem:mutual-pair-coinciding} is used as it stands, with an empty fourth cluster. A self-contained version of step~2, with a wider window for $|T|$, is part of the proof of \Sref{160} in \cref{sec:poisson-limit}.
 
-(b) \emph{The numbers.} The constant $c_*$ of the proof is small, because step~1 uses only some of the sizes and crude constants. Numerically, the expected number of configurations of all sizes at the best sizes $n$ is $0.049$, $0.039$, $0.046$, $0.054$, $0.061$, $0.067$ at $L\approx20,\dots,640$ and $0.085$ at $L\approx40960$. \Sref{160} shows that the upper limit is at least $\lambda^*/(1+\lambda^*)=0.0825$, and \Sref{161} gives exactly $0.0860$.
+(b) \emph{The numbers.} The constant $c_*$ of the proof is small, because step~1 uses only some of the sizes and crude constants. Numerically, the expected number of configurations of all sizes at the best sizes $n$ is $0.049$, $0.039$, $0.046$, $0.054$, $0.061$, $0.067$ at $L\approx20,\dots,640$ and $0.085$ at $L\approx40960$. \Sref{160} shows that the upper limit is at least $\lambda^*/(1+\lambda^*)=0.08247\ldots$, and \Sref{161} gives exactly $0.0860$.
 
 (c) \emph{Which frames.} Of the sixteen classes with five non-central points that satisfy (P1) to (P3), six satisfy the hypothesis of \Sref{92} as well (\Sref{94}); the other ten are present by other theorems.
 
@@ -700,7 +700,7 @@ best $a$ & $1.03$ & $0.61$ & $0.49$ & $0.41$ & $0.36$ & $0.33$ & $0.31$ & $0.31$
 
 (e) \emph{The loop at $y$} enters only as one arrow at $v$: the factor $2^{-1}$ in $\Pr(H_\omega)$, which is the $\frac12$ in $\frac{u_g}2$. The absent pair $(y,y)$ of the first three classes is not used in case (C). So the six classes have the same constant.
 
-(f) \emph{The Poisson limit.} If the number $W$ of configurations at the sizes with parameter $a$ is asymptotically Poisson with mean $\lambda(a)$, the probability tends to $1-e^{-\lambda(a)}$ there, and the upper limit is $1-e^{-\lambda^{*}}=0.0860$. The second moment of \Sref{93} points that way: the far pairs factorise, and the near and swapped pairs contribute $O(L^{4}/n)\,\E W$, so configurations do not cluster. \Cref{sec:poisson-limit} proves this: \Sref{160} gives the lower bound $\lambda^{*}/(1+\lambda^{*})=0.0825$ for the upper limit, and \Sref{161}, by the Chen--Stein method, the exact value $1-e^{-\lambda^{*}}=0.0860$.
+(f) \emph{The Poisson limit.} If the number $W$ of configurations at the sizes with parameter $a$ is asymptotically Poisson with mean $\lambda(a)$, the probability tends to $1-e^{-\lambda(a)}$ there, and the upper limit is $1-e^{-\lambda^{*}}=0.0860$. The second moment of \Sref{93} points that way: the far pairs factorise, and the near and swapped pairs contribute $O(L^{4}/n)\,\E W$, so configurations do not cluster. \Cref{sec:poisson-limit} proves this: \Sref{160} gives the lower bound $\lambda^{*}/(1+\lambda^{*})=0.08247\ldots$ for the upper limit, and \Sref{161}, by the Chen--Stein method, the exact value $1-e^{-\lambda^{*}}=0.0860$.
 \end{remark}
 
 % Chapter 8, part B2: A Poisson limit. Drafted from statements 160 and 161; not reviewed by a person.
@@ -718,7 +718,7 @@ best $a$ & $1.03$ & $0.61$ & $0.49$ & $0.41$ & $0.36$ & $0.33$ & $0.31$ & $0.31$
 
 For the six frames of \Sref{94} the probability of a partition has lower limit $0$, and \Sref{159} bounds its upper limit by $\lambda^*=0.0899$. In this section we find the upper limit exactly: it is $1-e^{-\lambda^*}=0.0860$. At the sizes with a given parameter $a$ the number of partitions is asymptotically Poisson with mean $\lambda(a)$.
 
-The proof has two parts. The first (\Sref{160}) counts configurations in a window of sizes and computes their first and second moments to the constant; as a bound on the upper limit it gives only $\lambda^*/(1+\lambda^*)=0.0825$, and it is superseded by the second. The second (\Sref{161}) rests on one observation: the event that a configuration is there depends only on the arrows that \emph{end} in its points. So configurations with disjoint point sets are independent, and the Chen--Stein method needs only the overlapping pairs, which the second moment of \Sref{160} already controls.
+The proof has two parts. The first (\Sref{160}) counts configurations in a window of sizes and computes their first and second moments to the constant; as a bound on the upper limit it gives only $\lambda^*/(1+\lambda^*)=0.08247\ldots$, and it is superseded by the second. The second (\Sref{161}) rests on one observation: the event that a configuration is there depends only on the arrows that \emph{end} in its points. So configurations with disjoint point sets are independent, and the Chen--Stein method needs only the overlapping pairs, which the second moment of \Sref{160} already controls.
 
 Throughout, $p=\frac12$, $L=\log_2n$, and we write
 \[
@@ -810,7 +810,7 @@ More precisely, the sum of $\Pr(H_\omega\wedge H_{\omega'})$ over the ordered pa
 \liminf_{k\to\infty}\Pr(\G_{n_k}\text{ has an }\F\text{-partition})\ \ge\ \frac{\lambda(a)}{1+\lambda(a)} .
 \]
 \end{enumerate}
-With $a=a^*$ the upper limit of the probability is at least $\lambda^*/(1+\lambda^*)=0.0825$. For the six frames of \Sref{94}, with \Sref{159}, at the sizes $n_k$ the limit points of the probability lie in $[\lambda(a)/(1+\lambda(a)),\,\lambda(a)]$.
+With $a=a^*$ the upper limit of the probability is at least $\lambda^*/(1+\lambda^*)=0.08247\ldots$. For the six frames of \Sref{94}, with \Sref{159}, at the sizes $n_k$ the limit points of the probability lie in $[\lambda(a)/(1+\lambda(a)),\,\lambda(a)]$.
 \end{corollary}
 
 As a bound on the upper limit, (d) is superseded by \Sref{161}, which gives $1-e^{-\lambda(a)}$ at the sizes $n_k$ and the exact upper limit $1-e^{-\lambda^*}$. Parts (a) to (c) are the steps that \Sref{161} uses. They hold for all sixteen classes with five non-central points that satisfy (P1) to (P3), and for every real $a$: nothing depends on the sign of $a$. The second moment of \Sref{93} has the same shape; there the window has only $\sqrt k$ sizes for $T$ and the first moment is bounded crudely, which gives a positive constant that is not computed.
@@ -1008,7 +1008,7 @@ Let $p=\frac12$, let $\F$ be one of the six frames of \Sref{94} (the frames with
 \end{enumerate}
 \end{theorem}
 
-Part~3 replaces the interval $[0.0825,0.0899]$ of \Sref{159} and \Sref{160} by the exact value. The probability still has no limit (\Sref{94}): it oscillates between $0$ and $0.0860$, and every value in between is a limit point.
+Part~3 replaces the interval $[0.0824,0.0899]$ of \Sref{159} and \Sref{160} by the exact value. The probability still has no limit (\Sref{94}): it oscillates between $0$ and $0.0860$, and every value in between is a limit point.
 
 \begin{proof}
 Notation as in \Sref{160} and its proof. For a configuration $\omega$ write $\rho_\omega=\Pr(H_\omega)$. All $o(1)$ are as $n\to\infty$, along the sequence of sizes in question.

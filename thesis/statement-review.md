@@ -276,7 +276,7 @@ Notation: "6pt a/b" means the rule is the first rule for a six-point classes and
 ### The oscillating frames of Corollary 94
 
 - **159 Thm, limsup ≤ 0.0899.** ROLE: not a status rule; the Java helper is `limsupBelowOne`. It refines Corollary 94. It is a step for 161 (161's hypotheses are 159's, and 159's $G(n)$ is reused) and is used by 165 and 166. FLAGS: none.
-- **160 Cor, limsup ≥ 0.0825.** ROLE: **superseded as a result** by 161 (0.0860), but still a step: its window second moment is used in 161 and 166. Its remark "The gap (closed since by Theorem 161)" says so correctly.
+- **160 Cor, limsup ≥ 0.0824.** ROLE: **superseded as a result** by 161 (0.0860), but still a step: its window second moment is used in 161 and 166. Its remark "The gap (closed since by Theorem 161)" says so correctly.
 - **161 Thm, Poisson limit, limsup = 1−e^{−0.0899} = 0.0860.** ROLE: end result (exact upper limit for six classes). It is used in logic.md and by 166, and is the analogy cited in 228 and 229.
 
 ### Further complete points (the seven-point classifier)

@@ -1063,3 +1063,11 @@ The Lean statements of step 243 were read by the author on 22 December 2026.
 - The half lim inf = 0 of Corollary 54 is now proved in the text as in Lean (step 246): for q ≤ 0.2514 and a lattice point c in [0.9273, 0.9274], max Φ₁ ≤ max(Φ₁(0.9274), Φ₁(0.9273/0.2514)) = 0.92192 and max G ≤ max(Φ₂(0.9273), Φ₂(0.9274·0.2514)) = −0.92238, so Ψ < −0.0004 on an interval of positions. Four logarithms, no grid. Changed: statement 54 (proof and a note), chapter 8 (statement sentence, proof, evidence, the paragraph after), chapter 6 (one clause).
 - What the grid still carries: the extension from 0.2514 to q* = 0.2514976, now marked as computed, not proved. The stated interval of the corollary is unchanged.
 - Checks: the four values recomputed in floating point (0.921859, 0.921920, −0.930078, −0.922377); the monograph compiled (see below).
+
+The Lean statements of steps 245 and 246 were read by the author on 22 December 2026.
+
+248. The lower bound of Corollary 160 printed as 0.0824 (22 December 2026; AI session, not reviewed by a person).
+- λ* = 0.0898845 and λ*/(1+λ*) = 0.0824716, so "0.0825" as a lower bound was a rounding up (finding of step 244). Now "= 0.08247…" where the value is given and 0.0824 where it is a bound: statement 160 (title, statement, a remark, the Lean line), statements 93, 159 and 161, six-point-frames.md, the index, statement-review.md, chapter 8 (four values and the interval [0.0824, 0.0899]), appendix A5, the image spec of statement 160 (rerendered), `lean/STATUS.md`. The upper value 0.0899 is a correct rounding up and stays.
+- Statement 94 still said that Corollary 160 "gives c_* = 0.0825"; the same wrong remark had been corrected in statement 93 and chapter 8 on 12 December. Corrected: the corollary bounds the upper limit, not the constant of the proof.
+- Not changed: HISTORY entries and dated correction notes that quote the old number, and the docstring of `lean/Maths/Statements/S160.lean`, which describes the book as it was when the proof was written.
+- Checks: the two values recomputed in floating point; the monograph compiled; `check.py` passes.
