@@ -581,3 +581,16 @@ Add each newly refereed theorem below.
 #print axioms Modal.S054.s054_v_eq
 #print axioms Modal.S054.s054q0_bounds
 #print axioms Modal.S054.s054q0_root
+#print axioms Modal.S052B.S052a_window
+#print axioms Modal.S052B.S052a_window'
+#print axioms Modal.S052B.S052a
+#print axioms Modal.S052B.S052a_seq
+#print axioms Modal.S052B.s052b_core
+#print axioms Modal.S052B.s052b_window_at
+#print axioms Modal.S052B.S053_present_le_half
+#print axioms Modal.S052B.S053_chi_le_half
+#print axioms Modal.S052B.S054_full
+#print axioms Modal.S052B.S054_limsup
+#print axioms Modal.S052B.S054_not_absent
+#print axioms Modal.S052B.S052BFacts.bound_le
+#print axioms Modal.S052B.s052b_EW_ge_exp

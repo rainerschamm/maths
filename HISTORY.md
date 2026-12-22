@@ -1071,3 +1071,12 @@ The Lean statements of steps 245 and 246 were read by the author on 22 December 
 - Statement 94 still said that Corollary 160 "gives c_* = 0.0825"; the same wrong remark had been corrected in statement 93 and chapter 8 on 12 December. Corrected: the corollary bounds the upper limit, not the constant of the proof.
 - Not changed: HISTORY entries and dated correction notes that quote the old number, and the docstring of `lean/Maths/Statements/S160.lean`, which describes the book as it was when the proof was written.
 - Checks: the two values recomputed in floating point; the monograph compiled; `check.py` passes.
+
+249. Lean: Theorem 52(a) for every p, Corollary 54 in full, Corollary 53 for p ≤ 1/2 (22 December 2026; one AI session, not reviewed by a person).
+- **Theorem 52(a) (6.12(a)), every 0 < p < 1, every r:** verified (`lean/Maths/Statements/S052B.lean`, `lean/Maths/Random/S052B*.lean`): the probability of a partition tends to 1 along the sizes with Ψ⁻(n) ≥ δ, also in the book's sequence form. The condition Ψ⁻(n) ≥ δ is written as the existence of two lattice points with natural exponents and β ≤ 1; a formal Ψ⁻ as a maximum is not defined. No error found.
+- **Corollary 54 is now verified in full** for q₀ < q ≤ 0.2514 and every frame of type E (lim inf 0, lim sup 1, neither present nor absent): the hypothesis left open in step 246 is proved. The half lim sup = 1 and "not absent" hold for every q > q₀.
+- **Corollary 53 for p ≤ 1/2:** verified by the hand argument (lattice points in [√2, 2√2] and [√2/4, √2/2]). For 1/2 < p < 0.7485 it is not verified; there the book rests on a floating-point grid.
+- **How:** the combinatorial part of the Lean proof of Theorem 45 was already valid for every p; its analytic part was redone with base 1/q and a constant M. The book's list of changes to Theorem 45 was not audited item by item.
+- **Remarks for the text:** the analysis needs k ≤ c, which follows from Φ₁(γ) + Φ₂(β) > 0 with β ≤ 1 (otherwise the sum is at most 3(1 + ln β − β) ≤ 0); the book does not say this. The bounds 3/4 ≤ γ* ≤ 4.2 are not needed, any fixed windows away from 0 and ∞ work.
+- I renamed the session's theorem `S054` to `S054_full` (it clashed with the namespace `Modal.S054`).
+- Checks: full build clean (19,709 jobs); `scripts/AxiomCheck.lean` shows only the standard axioms for the thirteen new lines. The Lean statements are still to be read by the author.

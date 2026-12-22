@@ -181,3 +181,4 @@ import Maths.Statements.S044B
 import Maths.Statements.S160
 import Maths.Statements.S056
 import Maths.Statements.S054
+import Maths.Statements.S052B
