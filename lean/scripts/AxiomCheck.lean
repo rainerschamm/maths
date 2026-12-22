@@ -542,3 +542,12 @@ Add each newly refereed theorem below.
 #print axioms Modal.S044B.s044b_pr_none_le
 #print axioms Modal.S044B.s044b_point
 #print axioms Modal.S044B.s044b_front_le
+#print axioms Modal.Random.S160
+#print axioms Modal.Random.S160_liminf
+#print axioms Modal.Random.S160_limsup
+#print axioms Modal.Random.S160_num
+#print axioms Modal.Random.S160_window
+#print axioms Modal.Random.S160_six
+#print axioms Modal.Random.s160_second_moment
+#print axioms Modal.Random.s160_pi_ge
+#print axioms Modal.Random.s160_EW_liminf
