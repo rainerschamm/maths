@@ -1080,3 +1080,4 @@ The Lean statements of steps 245 and 246 were read by the author on 22 December 
 - **Remarks for the text:** the analysis needs k ≤ c, which follows from Φ₁(γ) + Φ₂(β) > 0 with β ≤ 1 (otherwise the sum is at most 3(1 + ln β − β) ≤ 0); the book does not say this. The bounds 3/4 ≤ γ* ≤ 4.2 are not needed, any fixed windows away from 0 and ∞ work.
 - I renamed the session's theorem `S054` to `S054_full` (it clashed with the namespace `Modal.S054`).
 - Checks: full build clean (19,709 jobs); `scripts/AxiomCheck.lean` shows only the standard axioms for the thirteen new lines. The Lean statements are still to be read by the author.
+- *Added the same day:* the remark k < c (β* < γ*, from Ψ⁻(n) ≥ δ > 0) is now in the proof of Theorem 52(a), in statement 52 and in chapter 6, and the evidence footnote of Theorem 52 in chapter 6 records the Lean results; the monograph compiled.

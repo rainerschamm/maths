@@ -128,7 +128,7 @@ $$
 \Phi_1(\gamma^{*})\ge\ln2,\ \text{ so }\ \tfrac34\le\gamma^{*}\le4.2;\qquad\Phi_2(\beta^{*})\ge\delta-2\ln2,\ \text{ so }\ \beta_\delta\le\beta^{*}\le1
 $$
 
-for a constant $\beta_\delta>0$. Hence $U\le4.2L$, $1\le\mu\le L$, and $L-\log_{1/q}(4.2L)\le k\le L$, $c\le L$, $j\le L+1$: all three sizes are between $L/2$ and $2L$ for large $n$, and $q^{k},q^{c},q^{j}\le4.2L/n$.
+for a constant $\beta_\delta>0$. Hence $U\le4.2L$, $1\le\mu\le L$, and $L-\log_{1/q}(4.2L)\le k\le L$, $c\le L$, $j\le L+1$: all three sizes are between $L/2$ and $2L$ for large $n$, and $q^{k},q^{c},q^{j}\le4.2L/n$. Moreover $k<c$, that is $\beta^{*}<\gamma^{*}$: if $\gamma^{*}\le\beta^{*}\le1$, then $\Phi_1(\gamma^{*})\le\Phi_1(\beta^{*})$, as $\Phi_1$ increases on $(0,2]$, and $\Phi_1(\beta^{*})+\Phi_2(\beta^{*})=3(1+\ln\beta^{*}-\beta^{*})\le0$, against $\Psi^{-}(n)\ge\delta>0$. So the class is larger than the seed, as in Theorem 45, where the proof uses it (*added 22 December 2026, from the Lean proof, which needs $k\le c$; the text did not say it*).
 
 **The count.** $W$, the events $G_{S,C,P}$ with (g1)–(g5), $\pi_0$, $\iota$, $N_\omega$ and $\sigma$ are defined as before. The points $b_1,\dots,b_r$ play no role in $W$.
 
