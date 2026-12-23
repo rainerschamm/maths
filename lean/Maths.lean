@@ -199,3 +199,9 @@ import Maths.Statements.S187D
 import Maths.Statements.S044C
 import Maths.Statements.S225
 import Maths.Statements.S225Cor
+import Maths.Statements.S113
+import Maths.Statements.S120
+import Maths.Statements.S122
+import Maths.Statements.S137
+import Maths.Statements.S152
+import Maths.Statements.S156

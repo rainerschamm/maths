@@ -746,3 +746,16 @@ Add each newly refereed theorem below.
 #print axioms Modal.S225Cor.S225Cor_phiDagger_kappa
 #print axioms Modal.S225Cor.S225Cor_phiStar_kappa
 #print axioms Modal.S225Cor.S225Cor_phi237_kappa
+#print axioms Modal.Random.s120_card_forb_inter
+#print axioms Modal.Random.s120_lemma120
+#print axioms Modal.Random.s120_lemma120_one_side
+#print axioms Modal.Random.s122_lemma122
+#print axioms Modal.Random.s137_lemma137a
+#print axioms Modal.Random.s137_lemma137b
+#print axioms Modal.Random.s152_lemma152
+#print axioms Modal.Random.s152_lemma152_sharp
+#print axioms Modal.Random.s156_identity
+#print axioms Modal.Random.s156_le
+#print axioms Modal.Random.s156_lemma156
+#print axioms Modal.Random.s113_book
+#print axioms Modal.Random.s113
