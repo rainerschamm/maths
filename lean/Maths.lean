@@ -208,3 +208,5 @@ import Maths.Statements.S156
 import Maths.Statements.S121
 import Maths.Statements.S123
 import Maths.Statements.S138
+import Maths.Statements.S136
+import Maths.Statements.S112
