@@ -717,3 +717,16 @@ Add each newly refereed theorem below.
 #print axioms Modal.S044C.S044C_chi
 #print axioms Modal.S044C.S044C_48623
 #print axioms Modal.S044C.s044c_present
+-- S225: the certificate uses native_decide (agreed 23 Dec 2026); S225c, S225d_type, S225d show its axiom
+#print axioms Modal.S225.S225b_sizes
+#print axioms Modal.S225.S225b
+#print axioms Modal.S225.S225b_L
+#print axioms Modal.S225.s225_ext_simple
+#print axioms Modal.S225.s225_check_spec
+#print axioms Modal.S225.s225_mem_E0
+#print axioms Modal.S225.S225c_kernel
+#print axioms Modal.S225.S225c_complete
+#print axioms Modal.S225.S225c_complete_present
+#print axioms Modal.S225.S225c
+#print axioms Modal.S225.S225d_type
+#print axioms Modal.S225.S225d

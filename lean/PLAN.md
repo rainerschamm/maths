@@ -32,7 +32,8 @@ Agreed on 14 December 2026. The statements live in the enclosing repository (`..
 1. **Specification.** The statement file is translated into a Lean `theorem` with `sorry`. The author reads the
    Lean statement and confirms it says what the Markdown says (the one step that needs a person).
 2. **Proof.** No `sorry`. `#print axioms` may show only `propext`, `Classical.choice`, `Quot.sound`.
-   No `native_decide` unless agreed for a tier D certificate, and then flagged.
+   No `native_decide` unless agreed for a tier D certificate, and then flagged (agreed 23 Dec 2026 for
+   the certificate of S225(c) only, for now; a kernel-checked replacement may follow).
 3. **Record.** `STATUS.md` here; in the statements repository a line "Lean: verified (commit, file, theorem)" in
    the statement file, a column in the index, and a HISTORY step.
 4. **Findings.** A proof that fails because the statement is wrong or lacks a hypothesis is a referee finding:

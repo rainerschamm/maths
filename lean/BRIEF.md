@@ -14,7 +14,8 @@ Formalise the book's statement faithfully; if you must weaken or change it, say 
   Maths.lean and scripts/AxiomCheck.lean: the coordinating session integrates your work.
 - Do not run `lake build` for the whole project; build only what you import (`lake build Maths.X.Y`) and
   compile your file with `lake env lean <file>`.
-- No `sorry` in the final files; no `native_decide`; no new axioms. `decide` (also `decide +kernel`) on
+- No `sorry` in the final files; no `native_decide` (sole exception, agreed 23 Dec 2026: the computed
+  certificate of Theorem 225(c), confined to its certificate files and flagged); no new axioms. `decide` (also `decide +kernel`) on
   closed finite goals is fine. Check `#print axioms` of your main theorems in a scratch file: only
   `propext`, `Classical.choice`, `Quot.sound`.
 - Lines ≤ 100 characters; a module docstring with the statement, the book's number, what is and is not
