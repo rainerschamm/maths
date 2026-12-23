@@ -1215,3 +1215,10 @@ The Lean statements of step 268 were read by the author on 23 December 2026.
 - No error found in either. **Appendix A1 so far:** 13 of 37 (112, 113, 114, 120, 121, 122, 123, 130, 136, 137, 138, 152, 156).
 - **Repair:** from step 264 on, the HISTORY update replaced this file instead of appending to it, so commits a1f8cf4, d3b4532, 196fdd9 and fb1410a hold only their own new lines. The file is rebuilt here from 99ee938 and those four commits, in order; no text was lost.
 - Checks: full build clean (20,045 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the eight new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 269 were read by the author on 23 December 2026.
+
+270. Lean: Theorems 126, 127 and 128 (23 December 2026; one AI session, not reviewed by a person).
+- **Verified, p = 1/2, limit only** (`lean/Maths/Statements/S126.lean`, `S127.lean`, `S128.lean`, `lean/Maths/Random/S126*.lean`, `S127*.lean`, `S128*.lean`): the classes 8252919 (A.11), 16117239 (A.13) and 8109819 (A.16) are present, so their χ are not in ML^as. The book's configurations (S, C, T), joint second moment and Lemma 38; the second moment by `s123_present_half` with θ = 2^{(4/5)(L+1)}; step 3 moved inside the good event, Chebyshev for Chernoff; sizes k = c with 2L < n2^{−k} ≤ 4L and y = ⌈2 log₂ L⌉; far pairs |S∩S'| ≤ ⌈3L/5⌉ by a cruder count than the book's lemmas, close pairs cruder too (a factor e^{13ℓ²+6}), still small against the first moment e^{0.38L−O(ℓ²)}. 127 and 128 reuse the sizes and first moment of 126. Only the three coded classes, no general form; the remarks not verified.
+- No error found. **Appendix A1 so far:** 16 of 37 (112, 113, 114, 120, 121, 122, 123, 126, 127, 128, 130, 136, 137, 138, 152, 156).
+- Checks: full build clean (20,079 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the six new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.

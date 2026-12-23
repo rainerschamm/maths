@@ -212,3 +212,6 @@ import Maths.Statements.S136
 import Maths.Statements.S112
 import Maths.Statements.S114
 import Maths.Statements.S130
+import Maths.Statements.S126
+import Maths.Statements.S127
+import Maths.Statements.S128
