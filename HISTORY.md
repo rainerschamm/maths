@@ -1168,3 +1168,8 @@ The Lean statements of steps 255 to 261 were read by the author on 23 December 2
 - Checks: full build clean (19,915 jobs); `scripts/AxiomCheck.lean`: the standard axioms for the nine lines of (b) and the parts without the certificate, plus the `native_decide` axiom for `S225c`, `S225d_type`, `S225d`. The Lean statements are still to be read by the author.
 
 The Lean statements of step 262 were read by the author on 23 December 2026.
+
+263. Lean: corollaries of Theorem 225 (23 December 2026; one AI session, not reviewed by a person).
+- **Verified** (`lean/Maths/Statements/S225Cor.lean`): ¬υ̂₁ ∈ ML^as \ L at p = 1/2 (Theorem 232; the gap left in its Lean row); for every type of Theorem 236, ¬τ̂ ∈ ML^as_p \ L_p for every p; the formulae of υ₂, υ₃ (Theorem 232), T₂ (Theorem 209), τ₂ (Theorem 228), τ₂′ and τ₂″ (Theorem 231) are in ML^d and not in L; φ† (217), φ* (215/216) and the formula of Theorem 237 are not in ML^r ⊕ κ.
+- **The certificate:** only the general statement for the types of Theorem 236 uses the `native_decide` certificate of step 262 (through 225(d)). Every other result uses one explicit simple frame per type, found by the certificate's search and checked by `decide +kernel` through the certificate-free checker, so it rests on the standard axioms only.
+- No error found. Checks: full build clean (19,917 jobs); `scripts/AxiomCheck.lean`: the certificate axiom appears for `S225Cor_236` and the three results of step 262 only. The Lean statements are still to be read by the author.
