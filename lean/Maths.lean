@@ -225,3 +225,4 @@ import Maths.Statements.S107
 import Maths.Statements.S139
 import Maths.Random.PatSMFar
 import Maths.Random.S107SMDefs
+import Maths.Statements.S107Full

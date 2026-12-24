@@ -15,7 +15,7 @@ eleven six-point classes 8370173, 4193527, 8370109, 3931383, 3931639, 8369917, 8
 
 ## What is verified (a reduction, not the theorem)
 
-**The theorem is NOT verified.** Verified is everything except the second moment:
+**Update (24 Dec 2026):** `S107Count` is now proved (`S107_count` in `Maths/Statements/S107Full.lean`), so the theorem is verified there (`S107_full`, `S107_classes`). This file holds the reduction: everything except the second moment:
 
 * `S107_of`: **if** `S107Count` holds (the book's claim `P(W = 0) → 0` for its extended
   configurations `(v, S, C, Q)`, its event `H⁺` = (h1)–(h8), and its sizes

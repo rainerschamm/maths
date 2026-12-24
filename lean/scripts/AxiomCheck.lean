@@ -847,3 +847,8 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.s107sm_card_A
 #print axioms Modal.Random.s107sm_pr_out
 #print axioms Modal.Random.s107sm_pr_good_ge
+#print axioms Modal.Random.S107_count
+#print axioms Modal.Random.S107_full
+#print axioms Modal.Random.S107_full_chi
+#print axioms Modal.Random.S107_classes
+#print axioms Modal.Random.S107_classes_chi
