@@ -862,3 +862,14 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S149_t1_chi
 #print axioms Modal.Random.S149_classes
 #print axioms Modal.Random.S149_classes_chi
+#print axioms Modal.Random.S142_count
+#print axioms Modal.Random.S142_full
+#print axioms Modal.Random.S142_full_chi
+#print axioms Modal.Random.S142_hyp_classes
+#print axioms Modal.Random.S142_classes
+#print axioms Modal.Random.S142_classes_chi
+#print axioms Modal.Random.S140_full
+#print axioms Modal.Random.S140_full_chi
+#print axioms Modal.Random.S140_hyp_classes
+#print axioms Modal.Random.S140_classes
+#print axioms Modal.Random.S140_classes_chi

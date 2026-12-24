@@ -1291,3 +1291,11 @@ The Lean statement of step 278 was read by the author on 24 December 2026.
 - **Engine extension** (`lean/Maths/Random/PatSMIn.lean`, `psmi_ratio_half`): requirements on the configuration's own points with their exact probability β in the first moment, so the constant factors 7/8 of (d3), (d4) are kept; (q1), a requirement on one of several arrows, is a pattern on an outside point. This is the conditioning of range I that step 274 found missing. |T| = 3 as in the book; c = ⌈L⌉ + 1 instead of the book's window; two ranges of pairs (for close pairs the requirements of S' are dropped at a cost (64/49)^k, and Cl ≤ 2); E_low ≥ e^{L/10}.
 - No error found. **Appendix A1 so far:** 25 of 37 in full (107, 113, 112, 114, 120, 121, 122, 123, 125, 126, 127, 128, 129, 130, 132, 133, 136, 137, 138, 139, 149, 152, 156, 157, 158).
 - Checks: full build clean (20,195 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the five new lines (`native_decide` still only in the four certificate lines). The Lean statement is still to be read by the author.
+
+The Lean statement of step 279 was read by the author on 24 December 2026.
+
+280. Lean: Theorems 142 and 140 (24 December 2026; one AI session, not reviewed by a person).
+- **Theorem 142 (A.46), p = 1/2, in general:** verified (`lean/Maths/Statements/S142.lean`, `lean/Maths/Random/S142Part.lean`, `S142SM*.lean`, on the pattern engine of step 276): every frame with (E1)–(E3) in case (D) or (T) is present, and so are the 26 classes of the corollary (`decide`). In case (T) every ordered split of the class is a configuration (at most 4^c per anchor and seed), paid from the 2c fewer prescribed arrows, instead of the book's fixed rule; two ranges of pairs instead of three; E_low ≥ M e^{L/4} (the book's exponent at its largest cost, not its sharper n^{0.45}).
+- **Theorem 140 (A.43):** verified as a corollary of 142 (c₁ = c, c₂ = z falls in case (D)), with its four classes; the book proves it directly. Its clause "all other arrows are present" follows from (J1)–(J4).
+- No error found. **Appendix A1 so far:** 27 of 37 in full (140 and 142 added).
+- Checks: full build clean (20,213 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the eleven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.

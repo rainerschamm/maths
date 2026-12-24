@@ -228,3 +228,5 @@ import Maths.Random.S107SMDefs
 import Maths.Statements.S107Full
 import Maths.Statements.S139Full
 import Maths.Statements.S149Full
+import Maths.Statements.S142
+import Maths.Statements.S140
