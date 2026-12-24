@@ -835,3 +835,15 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S139_chi_of
 #print axioms Modal.Random.S139_hyp_classes
 #print axioms Modal.Random.S139_classes_of
+#print axioms Modal.PatSM.psm_pr_holds
+#print axioms Modal.PatSM.psm_pr_pair
+#print axioms Modal.PatSM.psm_pr_avoid_pair_cov
+#print axioms Modal.PatSM.psm_cov_le
+#print axioms Modal.PatSM.psm_pr_in_ge
+#print axioms Modal.PatSM.psm_ratio_half
+#print axioms Modal.PatSM.psm_W0_tendsto
+#print axioms Modal.PatSM.psm_present_half
+#print axioms Modal.Random.s107sm_valid
+#print axioms Modal.Random.s107sm_card_A
+#print axioms Modal.Random.s107sm_pr_out
+#print axioms Modal.Random.s107sm_pr_good_ge
