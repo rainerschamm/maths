@@ -1299,3 +1299,11 @@ The Lean statement of step 279 was read by the author on 24 December 2026.
 - **Theorem 140 (A.43):** verified as a corollary of 142 (c₁ = c, c₂ = z falls in case (D)), with its four classes; the book proves it directly. Its clause "all other arrows are present" follows from (J1)–(J4).
 - No error found. **Appendix A1 so far:** 27 of 37 in full (140 and 142 added).
 - Checks: full build clean (20,213 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the eleven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 280 were read by the author on 24 December 2026.
+
+281. Lean: Theorem 150 (24 December 2026; one AI session, not reviewed by a person).
+- **Theorem 150 (A.51), p = 1/2, in general:** verified (`lean/Maths/Statements/S150.lean`, `lean/Maths/Random/S150*.lean`, on the pattern engine with inside requirements): every frame with (K1)–(K4) is present, and so are the four classes of the corollary, 3657211, 8232443, 3665403 and 16113143 (`decide`). The table gives 16113143 (present also by Theorem 130) no labelling; h, c, z, y, s = y₁, …, y₅ is one. Two ranges of pairs instead of four; |Q| = ⌈L⌉ instead of ⌈L⌉ + 1; the event E_* (in its corrected form) by a union bound instead of Chernoff.
+- **Theorem 153 not started.** What remains, concretely: Lemma 152's second alternative Λ ≤ Mh − M²/16 is not of the engine's θ^h form once h > 2M (an engine extension with a second far bound, or routing those pairs into the close term); the requirements overlap (C₁ → V₂ in both (d4) and (m1)), so the first moment needs Harris rather than an exact product; the order condition (o) (encode C₁ ∪ C₂ as one part with C₁ its first a points); and the exponent T(γ, η) ≥ 0.3167.
+- No error found. **Appendix A1 so far:** 28 of 37 in full (150 added).
+- Checks: full build clean (20,227 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the four new lines (`native_decide` still only in the four certificate lines). The Lean statement is still to be read by the author.
