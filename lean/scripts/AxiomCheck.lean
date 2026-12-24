@@ -819,3 +819,7 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S133_chi
 #print axioms Modal.Random.S133_six
 #print axioms Modal.Random.S133_six_chi
+#print axioms Modal.Random.S149
+#print axioms Modal.Random.S149_chi
+#print axioms Modal.Random.S149_8251375
+#print axioms Modal.Random.S149_8251375_chi
