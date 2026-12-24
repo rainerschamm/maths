@@ -17,7 +17,7 @@ fourteen six-point classes 4054519, 8248827, 3792119, 3792375, 3923191, 3923447,
 
 ## What is verified (a reduction, not the theorem)
 
-**The theorem is NOT verified**, for the reason given in `Maths/Statements/S107.lean`: the
+**Update (24 Dec 2026):** `S139Count` is now proved (`S139_count` in `Maths/Statements/S139Full.lean`), so the theorem is verified there (`S139_full`, `S139_classes`). Originally: the theorem was not verified here, the reason given in `Maths/Statements/S107.lean`: the
 second moment needs a requirement on the outside points that mixes the arrow `u → v` (here
 present if `z → y`, *absent* if `z ↛ y`), the absent arrow `v → u` (if `y ↛ z`) and the arrows
 from `S` (the last part of (h7\*), which makes `Q` determined by `(v, S)`); no verified
