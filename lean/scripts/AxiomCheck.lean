@@ -857,3 +857,8 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S139_full_chi
 #print axioms Modal.Random.S139_classes
 #print axioms Modal.Random.S139_classes_chi
+#print axioms Modal.PatSM.psmi_ratio_half
+#print axioms Modal.Random.S149_t1
+#print axioms Modal.Random.S149_t1_chi
+#print axioms Modal.Random.S149_classes
+#print axioms Modal.Random.S149_classes_chi
