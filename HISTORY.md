@@ -1322,3 +1322,11 @@ The Lean statement of step 282 was read by the author on 24 December 2026.
 - **Theorem 115 (A.53):** its conclusion (class 24625019 present) is verified as the (Z, Z) example of 118, which the book says contains 115 with another construction; the book's own proof of 115 is not verified. Likewise class 20905711 of Theorem 117 (outside Part 1) is covered by 118.
 - No error found. **Appendix A1 so far:** 31 of 37 (115 by its conclusion only); left: 104, 131, 141, 143, 154, 155.
 - Checks: full build clean (20,255 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the seven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 283 were read by the author on 24 December 2026.
+
+284. Lean: Theorems 131 and 141 (24 December 2026; one AI session, not reviewed by a person).
+- **Theorem 131 (A.57), p = 1/2, in general:** verified (`lean/Maths/Statements/S131.lean`, `lean/Maths/Random/S131*.lean`): every frame of the theorem (types A and B, with or without a loop at v) is present, and so are the classes 24625021, 20905723, 8255343, 16119663 (`decide`). One construction (Q, R, T, V) serves both cases; the second moment of Theorem 79 with Lemma 80 and |V∩U'|² ≤ y|U∩U'|; first moment e^{L−O((ln L)²)} instead of the book's 1.18L exponent; step 3 by Theorem 132's event.
+- **Theorem 141 (A.59), p = 1/2, in general:** verified (`lean/Maths/Statements/S141.lean`, `lean/Maths/Random/S141*.lean`): every frame with (P1)–(P4) is present, and so are the classes 7724535, 8248827, 16113147, 8248823, 16113143, 16250747 (`decide`). The quadratic margin enters as the book's Claim 0, proved with its weights in the form the generic theorem takes, so every pair is far and there is no close term; configurations (R, Y) with a fixed Q ⊆ Y, so that "hit Q ∪ S" is a single-set requirement.
+- No error found. **Appendix A1 so far:** 33 of 37 (115 by its conclusion only); left: 104, 143, 154, 155.
+- Checks: full build clean (20,279 jobs); `scripts/AxiomCheck.lean`: only the standard axioms for the eight new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.

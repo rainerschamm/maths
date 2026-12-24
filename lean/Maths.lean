@@ -234,3 +234,5 @@ import Maths.Statements.S150
 import Maths.Statements.S153
 import Maths.Statements.S118
 import Maths.Statements.S115
+import Maths.Statements.S131
+import Maths.Statements.S141
