@@ -252,3 +252,8 @@ import Maths.Random.S104Eng
 import Maths.Random.S104Lam
 import Maths.Random.S104Pr
 import Maths.Random.S104First
+import Maths.Random.S104Gen
+import Maths.Random.S104Num
+import Maths.Random.S104Size
+import Maths.Random.S104Low
+import Maths.Random.S104Elow
