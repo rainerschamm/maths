@@ -1388,3 +1388,5 @@ The Lean statements of step 290 were read by the author on 25 December 2026.
 - **Observations:** the cross pairs (D, out)/(E′, out) and (E, out)/(D′, out), bounded only by q^e, cost at most a factor e³; the condition |R∩R′| < j₀ of N4 is essential when B′ = B (without it the sum over R′ is of order e^{7.7L}); near |S∩S′| ≈ k the close terms are of order 1/n, so five excluded levels suffice against M ≤ 4n³. No error found.
 - **Appendix A1:** all 37 statements now have a Lean verification (115 by its conclusion only, through 118; 154 in the form 155 uses).
 - Checks: full build clean (20,367 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 291 were read by the author on 25 December 2026.
