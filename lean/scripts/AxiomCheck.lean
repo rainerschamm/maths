@@ -944,3 +944,17 @@ Add each newly refereed theorem below.
 #print axioms Modal.S104.s104_close_bd
 #print axioms Modal.S104.s104_Elm_ge
 #print axioms Modal.S104.s104_far
+#print axioms Modal.s197_point_z
+#print axioms Modal.S197a
+#print axioms Modal.S197a_rigid
+#print axioms Modal.S197a_two
+#print axioms Modal.S197a_axiom
+#print axioms Modal.S197b
+#print axioms Modal.S197b_axiom
+#print axioms Modal.S198a_C
+#print axioms Modal.S198a_miss
+#print axioms Modal.S198b
+#print axioms Modal.S198c_sink
+#print axioms Modal.S198c_xV
+#print axioms Modal.S198c_kinds
+#print axioms Modal.S198c_axiom

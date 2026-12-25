@@ -1,5 +1,6 @@
 import Maths.Statements.S197
 import Maths.Random.PathStages
+import Maths.Random.Indep
 
 /-!
 # S198 (monograph Proposition 10.39, `prop:simple-upper-first`): a first upper bound for the
@@ -14,7 +15,11 @@ Notation as in `Maths/Statements/S197.lean` (`S225Simple`, `s197Proper`, `s197Ad
 (b) `S198b`: for `k ≥ 3` the number `S_k` of labelled simple frames with `k` non-central points
   satisfies `S_k ≤ k(k-1)(3/4)^{k-1} 2^{k(k-1)}`. Labelled frames are the maps
   `e : Fin k × Fin k → Bool` (the arrows among the non-central points, loops included), the frame
-  `s198Frame e` on `Option (Fin k)` with the central point `none`; `S_k = s198S k`.
+  `s198Frame e` on `Option (Fin k)` with the central point `none`; `S_k = s198S k`, the number of
+  `e` with `S225Simple (s198Frame e) none`. The bound is stated in `ℝ`. Helpers: `s198E z y` (row
+  `z` empty and `y` misses `C`), `s198_simple_E` (every simple `e` lies in `s198E z y` for some
+  `z ≠ y`, by (a)), `s198_pr_E` (its probability at `1/2` is `2^{-k} (3/4)^{k-1}`), and
+  `s198_pr_half` (`pr` at `1/2` is the count over `2^{#coordinates}`, any finite coordinates).
 (c) For `t ∈ V ∖ {z}` and `𝒢 = ℱ + (z → t)`:
   * `S198c_sink`: `𝒢` has a sink iff `t` has a loop and every non-central point other than `z`
     and `t` has an arrow to `t`; `S198c_sink_t`: the sink is then `t`.
@@ -37,7 +42,10 @@ and is not restated here.
 **Proof.** The book's. In (b) the count is done with the probability `pr` at `p = 1/2` of
 `Maths/Random/Indep.lean`: the event "row `z` empty and `y` misses `C`" has probability
 `2^{-k} (3/4)^{k-1}` by independence (`pr_and`, `pr_forall_finset`), and the union bound over the
-`k(k-1)` pairs `(z, y)`; `pr` at `1/2` is the count divided by `2^{k²}` (`s198_pr_half`).
+`k(k-1)` ordered pairs `(z, y)` with `z ≠ y` (`Finset.offDiag`); `pr` at `1/2` is the count divided
+by `2^{k²}` (`s198_pr_half`), so the book's exact count `(3/4)^{k-1} 2^{k(k-1)}` for one pair is
+proved as an equality on the way. The structural step uses Lemma 10.38 (`s197_point_z`) for `z`
+and (a) (`S198a_miss`) for `y`.
 
 Verified, no `sorry`; axioms `propext`, `Classical.choice`, `Quot.sound`.
 -/
@@ -133,6 +141,184 @@ theorem S198a_miss (hx : IsCentral R x) (hs : S225Simple R x) (hzx : z ≠ x)
 
 end partA
 
+/-! ## (b) -/
+
+section partB
+
+variable {k : ℕ}
+
+/-- The labelled frame with `k` non-central points given by the arrows `e` among them: the point
+`none` is central (all arrows to and from it), and `some i → some j` iff `e (i, j)`. -/
+def s198Frame (e : Fin k × Fin k → Bool) : Option (Fin k) → Option (Fin k) → Prop
+  | some i, some j => e (i, j) = true
+  | _, _ => True
+
+lemma s198Frame_central (e : Fin k × Fin k → Bool) : IsCentral (s198Frame e) none :=
+  ⟨trivial, fun u => by cases u <;> exact ⟨trivial, trivial⟩⟩
+
+open Classical in
+/-- `S_k`: the number of labelled simple frames with `k` non-central points. -/
+noncomputable def s198S (k : ℕ) : ℕ :=
+  (Finset.univ.filter fun e : Fin k × Fin k → Bool => S225Simple (s198Frame e) none).card
+
+/-- At `p = 1/2` the probability of an event is the number of states in it over
+`2^{#coordinates}`. -/
+lemma s198_pr_half {ι : Type*} [Fintype ι] [DecidableEq ι] (A : (ι → Bool) → Prop)
+    [DecidablePred A] :
+    pr (1 / 2) A = ((Finset.univ.filter A).card : ℝ) / 2 ^ Fintype.card ι := by
+  classical
+  have hw : ∀ x : ι → Bool, wt (1 / 2) x = (1 / 2) ^ Fintype.card ι := fun x => by
+    unfold wt
+    rw [Finset.prod_congr rfl fun i _ =>
+      (by cases x i <;> norm_num [af] : af (1 / 2) (x i) = 1 / 2)]
+    simp
+  unfold pr
+  simp only [hw]
+  rw [← Finset.sum_filter, Finset.sum_const, nsmul_eq_mul]
+  rw [one_div, inv_pow, ← div_eq_mul_inv]
+
+/-- The event of (b) for the pair `(z, y)`: `z` has no arrows to non-central points and `y` has no
+arrow into `C = {u ≠ z : u ↛ z}`. -/
+def s198E (z y : Fin k) (e : Fin k × Fin k → Bool) : Prop :=
+  (∀ j ∈ (Finset.univ : Finset (Fin k)), e (z, j) = false) ∧
+    ∀ u ∈ Finset.univ.erase z, ¬ (e (u, z) = false ∧ e (y, u) = true)
+
+/-- By (a), every simple labelled frame with `k ≥ 3` lies in the event of some pair `z ≠ y`. -/
+lemma s198_simple_E (hk : 3 ≤ k) {e : Fin k × Fin k → Bool}
+    (hs : S225Simple (s198Frame e) none) :
+    ∃ z y : Fin k, z ≠ y ∧ s198E z y e := by
+  have hx := s198Frame_central e
+  obtain ⟨zo, ⟨hzx, hz⟩, -⟩ := s197_point_z hx hs (y1 := some ⟨0, by omega⟩)
+    (y2 := some ⟨1, by omega⟩) (by simp) (by simp) (by simp)
+  obtain ⟨z, rfl⟩ := Option.ne_none_iff_exists'.1 hzx
+  have hk2 : ∃ y1 y2 : Option (Fin k), y1 ≠ none ∧ y2 ≠ none ∧ y1 ≠ some z ∧ y2 ≠ some z ∧
+      y1 ≠ y2 := by
+    -- three distinct points of `Fin k`, two of them different from `z`
+    have : ∃ a b : Fin k, a ≠ z ∧ b ≠ z ∧ a ≠ b := by
+      let f : Fin 3 → Fin k := Fin.castLE hk
+      have hf : Function.Injective f := Fin.castLE_injective hk
+      by_cases h0 : f 0 = z
+      · exact ⟨f 1, f 2, fun h => by rw [← h0] at h; exact absurd (hf h) (by decide),
+          fun h => by rw [← h0] at h; exact absurd (hf h) (by decide),
+          fun h => absurd (hf h) (by decide)⟩
+      by_cases h1 : f 1 = z
+      · exact ⟨f 0, f 2, h0, fun h => by rw [← h1] at h; exact absurd (hf h) (by decide),
+          fun h => absurd (hf h) (by decide)⟩
+      · exact ⟨f 0, f 1, h0, h1, fun h => absurd (hf h) (by decide)⟩
+    obtain ⟨a, b, ha, hb, hab⟩ := this
+    exact ⟨some a, some b, by simp, by simp, by simpa using ha, by simpa using hb,
+      by simpa using hab⟩
+  obtain ⟨yo, hyx, hyz, hy⟩ := S198a_miss hx hs hzx hz hk2
+  obtain ⟨y, rfl⟩ := Option.ne_none_iff_exists'.1 hyx
+  refine ⟨z, y, fun h => hyz (by rw [h]), fun j _ => ?_, fun u hu ⟨h1, h2⟩ => ?_⟩
+  · have := hz (some j) (by simp)
+    simpa [s198Frame] using this
+  · have hu' : u ≠ z := Finset.ne_of_mem_erase hu
+    refine hy (some u) (by simp) (by simpa using hu') ?_ ?_
+    · simp [s198Frame, h1]
+    · simpa [s198Frame] using h2
+
+/-- The probability of the event of (b) at `p = 1/2`. -/
+lemma s198_pr_E {z y : Fin k} (hzy : z ≠ y) :
+    pr (1 / 2) (s198E z y) = (1 / 2) ^ k * (3 / 4) ^ (k - 1) := by
+  classical
+  have h1 : ∀ i : Fin k × Fin k, pr (1 / 2) (fun e => e i = false) = 1 / 2 := fun i => by
+    have := pr_allFalse (p := (1 / 2 : ℝ)) {i}
+    rw [pr_congr (fun e => (by simp : (∀ j ∈ ({i} : Finset _), e j = false) ↔ e i = false))]
+      at this
+    rw [this]; norm_num
+  have h2 : ∀ i : Fin k × Fin k, pr (1 / 2) (fun e => e i = true) = 1 / 2 := fun i => by
+    have := pr_allTrue (p := (1 / 2 : ℝ)) {i}
+    rw [pr_congr (fun e => (by simp : (∀ j ∈ ({i} : Finset _), e j = true) ↔ e i = true))]
+      at this
+    rw [this]; norm_num
+  have dep1 : ∀ i : Fin k × Fin k, ∀ b : Bool, DependsOn (fun e => e i = b) {i} :=
+    fun i b e e' h => by
+      change e i = b ↔ e' i = b
+      rw [h i (Set.mem_singleton i)]
+  -- the row of `z`
+  have hA : pr (1 / 2) (fun e : Fin k × Fin k → Bool =>
+      ∀ j ∈ (Finset.univ : Finset (Fin k)), e (z, j) = false) = (1 / 2) ^ k := by
+    rw [pr_forall_finset _ (fun j e => e (z, j) = false) (fun j => {(z, j)})
+      (fun j _ => dep1 _ _) (fun j _ j' _ hjj' => by simpa using hjj')]
+    rw [Finset.prod_congr rfl fun j _ => h1 (z, j)]
+    simp
+  -- one `u`
+  have hB : ∀ u, u ≠ z → pr (1 / 2) (fun e : Fin k × Fin k → Bool =>
+      ¬ (e (u, z) = false ∧ e (y, u) = true)) = 3 / 4 := fun u hu => by
+    have hd : Disjoint ({(u, z)} : Set (Fin k × Fin k)) {(y, u)} := by
+      simp only [Set.disjoint_singleton]
+      intro h; simp only [Prod.mk.injEq] at h; exact hu h.2.symm
+    have := pr_add_not (p := (1 / 2 : ℝ)) (fun e : Fin k × Fin k → Bool =>
+      e (u, z) = false ∧ e (y, u) = true)
+    rw [pr_and (dep1 _ _) (dep1 _ _) hd, h1, h2] at this
+    linarith
+  have dB : ∀ u, Random.DependsOn (fun e : Fin k × Fin k → Bool =>
+      ¬ (e (u, z) = false ∧ e (y, u) = true)) {(u, z), (y, u)} := fun u e e' h => by
+    change ¬ (e (u, z) = false ∧ e (y, u) = true) ↔ ¬ (e' (u, z) = false ∧ e' (y, u) = true)
+    rw [h (u, z) (by simp), h (y, u) (by simp)]
+  have hrest : pr (1 / 2) (fun e : Fin k × Fin k → Bool =>
+      ∀ u ∈ Finset.univ.erase z, ¬ (e (u, z) = false ∧ e (y, u) = true)) =
+      (3 / 4) ^ (k - 1) := by
+    rw [pr_forall_finset _ _ (fun u => {(u, z), (y, u)}) (fun u _ => dB u)]
+    · rw [Finset.prod_congr rfl fun u hu => hB u (Finset.ne_of_mem_erase hu)]
+      simp [Finset.card_erase_of_mem, div_pow]
+    · intro u hu u' hu' huu'
+      have hu := Finset.ne_of_mem_erase hu
+      have hu' := Finset.ne_of_mem_erase hu'
+      simp only [Set.disjoint_insert_left, Set.disjoint_singleton_left, Set.mem_insert_iff,
+        Set.mem_singleton_iff, Prod.mk.injEq, not_or, not_and]
+      exact ⟨⟨fun h _ => huu' h, fun _ h => hu' h.symm⟩, fun _ h => hu h, fun _ => huu'⟩
+  have hdisj : Disjoint (⋃ j ∈ (Finset.univ : Finset (Fin k)), ({(z, j)} : Set _))
+      (⋃ u ∈ Finset.univ.erase z, ({(u, z), (y, u)} : Set (Fin k × Fin k))) := by
+    simp only [Set.disjoint_iUnion_left, Set.disjoint_iUnion_right, Set.disjoint_singleton_left,
+      Set.mem_insert_iff, Set.mem_singleton_iff, Prod.mk.injEq, not_or, not_and]
+    intro u hu j _
+    exact ⟨fun h => absurd h.symm (Finset.ne_of_mem_erase hu), fun h => absurd h hzy⟩
+  refine (pr_and (DependsOn.forall_finset _ _ _ fun j _ => dep1 (z, j) false)
+    (DependsOn.forall_finset _ _ _ fun u _ => dB u) hdisj).trans ?_
+  rw [hA, hrest]
+
+/-- **Proposition 198(b)**: for `k ≥ 3`, `S_k ≤ k(k-1)(3/4)^{k-1} 2^{k(k-1)}`. -/
+theorem S198b (hk : 3 ≤ k) :
+    (s198S k : ℝ) ≤ k * (k - 1) * (3 / 4) ^ (k - 1) * 2 ^ (k * (k - 1)) := by
+  classical
+  -- the count of one event
+  have hcount : ∀ z y : Fin k, z ≠ y →
+      ((Finset.univ.filter (s198E z y)).card : ℝ) = (3 / 4) ^ (k - 1) * 2 ^ (k * (k - 1)) := by
+    intro z y hzy
+    have h := s198_pr_E hzy
+    rw [s198_pr_half, Fintype.card_prod, Fintype.card_fin] at h
+    have hkk : k * k = k * (k - 1) + k := by
+      cases k with
+      | zero => omega
+      | succ m => simp [Nat.mul_succ]
+    rw [div_eq_iff (by positivity)] at h
+    rw [h, hkk, pow_add]
+    have h2k : ((1 : ℝ) / 2) ^ k * 2 ^ k = 1 := by rw [← mul_pow]; norm_num
+    linear_combination (3 / 4 : ℝ) ^ (k - 1) * 2 ^ (k * (k - 1)) * h2k
+  have hsub :
+      Finset.univ.filter (fun e : Fin k × Fin k → Bool => S225Simple (s198Frame e) none) ⊆
+      (Finset.univ.offDiag : Finset (Fin k × Fin k)).biUnion
+        (fun q => Finset.univ.filter (s198E q.1 q.2)) := by
+    intro e he
+    obtain ⟨z, y, hzy, hE⟩ := s198_simple_E hk (Finset.mem_filter.1 he).2
+    exact Finset.mem_biUnion.2 ⟨(z, y), by simpa using hzy, by simpa using hE⟩
+  have hle := (Finset.card_le_card hsub).trans (Finset.card_biUnion_le)
+  have hle' : (s198S k : ℝ) ≤ ∑ q ∈ (Finset.univ.offDiag : Finset (Fin k × Fin k)),
+      ((Finset.univ.filter (s198E q.1 q.2)).card : ℝ) := by
+    unfold s198S
+    exact_mod_cast hle
+  rw [Finset.sum_congr rfl fun q hq => hcount q.1 q.2 (Finset.mem_offDiag.1 hq).2.2,
+    Finset.sum_const, nsmul_eq_mul, Finset.offDiag_card, Finset.card_univ, Fintype.card_fin,
+    Nat.cast_sub (Nat.le_mul_self k)] at hle'
+  have : ((k : ℝ) * k - k) = k * (k - 1) := by ring
+  push_cast at hle'
+  rw [this] at hle'
+  linarith
+
+end partB
+
 /-! ## (c) -/
 
 section partC
@@ -212,7 +398,8 @@ theorem S198c_kinds (hx : IsCentral R x) (hs : S225Simple R x) (hz : ∀ y, y �
       obtain ⟨v', hv', hvv'⟩ := hc u0 u v0 (s.trans hu0 (s.symm hu)) hG0
       exact ⟨v', hv', s.trans (s.symm hvv') hv0⟩
     push Not at hsee
-    refine Or.inr ⟨fun u v hu huv => hsee u hu v huv, fun h => hsee t (s.refl t) t (Or.inl h) (s.refl t), fun a b => ?_⟩
+    refine Or.inr ⟨fun u v hu huv => hsee u hu v huv,
+      fun h => hsee t (s.refl t) t (Or.inl h) (s.refl t), fun a b => ?_⟩
     induction a using Quotient.ind with | _ a => ?_
     induction b using Quotient.ind with | _ b => ?_
     constructor
