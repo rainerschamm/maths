@@ -246,3 +246,6 @@ import Maths.Random.S143Part
 import Maths.Random.S143Gen
 import Maths.Random.S143Inst
 import Maths.Statements.S143Full
+import Maths.Random.S104Defs
+import Maths.Random.S104Good
+import Maths.Random.S104Eng

@@ -908,3 +908,9 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S143
 #print axioms Modal.Random.S143_full
 #print axioms Modal.Random.S143_full_chi
+#print axioms Modal.S104.s104_mapsOnto_of_good
+#print axioms Modal.S104.s104_mult
+#print axioms Modal.S104.s104_val
+#print axioms Modal.S104.s104_N1_pair
+#print axioms Modal.S104.s104_N4_pair
+#print axioms Modal.Random.s104_ex_W_sq_le
