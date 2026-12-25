@@ -268,3 +268,6 @@ import Maths.Random.S104Main
 import Maths.Statements.S104
 import Maths.Statements.S197
 import Maths.Statements.S198
+import Maths.Statements.S182
+import Maths.Statements.S188
+import Maths.Statements.S183
