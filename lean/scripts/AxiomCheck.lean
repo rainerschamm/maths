@@ -1022,3 +1022,10 @@ Add each newly refereed theorem below.
 #print axioms Modal.s199d_classes
 #print axioms Modal.S199d_classes_log
 #print axioms Modal.s199d_factorial_le
+#print axioms Modal.S200
+#print axioms Modal.S197c_count
+#print axioms Modal.s200_count
+#print axioms Modal.s200_rigid
+#print axioms Modal.s200_simple
+#print axioms Modal.s200_pr_simple
+#print axioms Modal.s200_ratio

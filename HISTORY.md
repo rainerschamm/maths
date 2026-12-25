@@ -1443,3 +1443,12 @@ The Lean statements of step 297 were read by the author on 25 December 2026.
 - **Deviations:** no lower-tail Chernoff bound was available, so an exact product over the points and the binomial theorem take its place; "good" asks that every pattern occur at least m₀ = 2ℓ + 4 times and κ₀ = 2^30 points have the pattern of C_2 (the book: |C_j|, |C_j \ C_{j+1}| ≥ 8 log k); the congruences in which the special points are blocks are handled by a union bound over witnesses with (1/32)^u per size, not by regime 1 of Theorem 189; ℓ = ⌈log₂ k⌉ in place of log k. Error bounds: 1/31 (witnesses), s·k·2^{−m₀} for (E3), 1/10 for (E4).
 - No error found; the threshold 2^38 is confirmed.
 - Checks: full build clean (20,437 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the eight new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 298 were read by the author on 25 December 2026.
+
+299. Lean: Theorem 200, and the count of Theorem 197(c) for k ≥ 2^38 (25 December 2026; one AI session, not reviewed by a person).
+- **Theorem 200 (10.49):** verified (`lean/Maths/Statements/S200Omega.lean`, `S200Conf`, `S200Wit`, `S200Simple`, `S200Prob`, `S200`): `S200`, for every k ≥ 2^38 at least 2^{k² − (log₂ 3 + 1)k − k/(4 log₂ k)} labelled frames with k non-central points are rigid, not simple, and axiom frames for every 0 < p < 1 (`s200R`), exactly the book's bound; general form `s200_count`; Theorem 197(a) enters through `s200_rigid`.
+- **Theorem 197(c), the count:** `S197c_count`, at least 2^{k² − 9.82k} such frames, but only for k ≥ 2^38, as a corollary of 200; the book states it from 2^18 + 1 through Theorem 195(b), which is not in Lean. The statement on classes (N′_k) is not formalised: the relabelling argument of Theorem 175 needs simple frames.
+- **Deviations:** the probability of (T) only as pr(Ω ∧ T) ≥ 2^{−k} pr(Ω) (dropping a factor 1/τ); the not-good bound transferred from 199(c) with m₀ + 1 and κ₀ + 1 by a ratio lemma; (E4) with 1/10 + 2^{−κ₀}; witnesses with t outside U, by a copy lemma instead of conditioning; the patterns of the second layer differ from a_t by a lemma, where the book chooses the c_j.
+- No error found.
+- Checks: full build clean (20,449 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
