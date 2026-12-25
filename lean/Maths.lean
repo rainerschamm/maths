@@ -273,3 +273,11 @@ import Maths.Statements.S188
 import Maths.Statements.S183
 import Maths.Statements.S175
 import Maths.Statements.S175Count
+import Maths.Statements.S189Gad
+import Maths.Statements.S189Frame
+import Maths.Statements.S189Count
+import Maths.Statements.S189Sums
+import Maths.Statements.S189Bad
+import Maths.Statements.S189Arith
+import Maths.Statements.S189
+import Maths.Statements.S189c

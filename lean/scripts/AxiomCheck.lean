@@ -989,3 +989,12 @@ Add each newly refereed theorem below.
 #print axioms Modal.S175d_card
 #print axioms Modal.S175d_classes
 #print axioms Modal.S175d_classes_pow
+#print axioms Modal.S189a
+#print axioms Modal.S189a_book
+#print axioms Modal.S189b
+#print axioms Modal.S189b_general
+#print axioms Modal.S189c
+#print axioms Modal.S189c_axiom
+#print axioms Modal.S189d
+#print axioms Modal.S189d_general
+#print axioms Modal.S189d_axiom
