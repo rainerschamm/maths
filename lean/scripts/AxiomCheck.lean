@@ -975,3 +975,17 @@ Add each newly refereed theorem below.
 #print axioms Modal.S183a_16241663
 #print axioms Modal.S183a_18841591
 #print axioms Modal.S183a_axiom
+#print axioms Modal.S175a
+#print axioms Modal.S175b
+#print axioms Modal.S175c
+#print axioms Modal.S175c_present
+#print axioms Modal.s175_res_proper
+#print axioms Modal.s175_shape_present
+#print axioms Modal.S175d_simple
+#print axioms Modal.S175d_axiom
+#print axioms Modal.S175d_pairs
+#print axioms Modal.S175d_T3
+#print axioms Modal.S175d_T4
+#print axioms Modal.S175d_card
+#print axioms Modal.S175d_classes
+#print axioms Modal.S175d_classes_pow

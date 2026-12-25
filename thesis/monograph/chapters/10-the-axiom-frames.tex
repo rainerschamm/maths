@@ -445,6 +445,11 @@ Let $\F$ be any frame with non-central points $Y$, $|Y|=k$. Let $\Hh$ be a simpl
 r(k)=\max\bigl(5,\lceil4+3\log_3k\rceil\bigr).
 \]
 In particular every axiom frame lies, as an induced subframe, inside axiom frames of every size from $k+O(\log k)$ on, for every $p$.
+\item \emph{Sharper form.} In \cref{def:simple-embedding} the condition $|N(v)|\ge t>|R_y|$ may be replaced by: $\Hh$ has a non-central point $u_0$ that no non-central point of $\Hh$ sees, and the sets $R_y\subseteq V\setminus\{u_0\}$ are distinct and non-empty; then $\G$ is simple. Hence every frame $\F$ with $k$ non-central points is an induced subframe of a simple frame with $k+r$ non-central points for every
+\[
+r\ \ge\ \max\bigl(3,\,1+\lceil\log_2(k+1)\rceil\bigr),
+\]
+that is, for every $r\ge3$ with $k+1\le2^{r-1}$.
 \end{enumerate}
 \end{theorem}
 
@@ -472,8 +477,14 @@ In both cases $\theta$ is not proper, so $\G$ is simple. It is an axiom frame fo
 \binom r{t-1}\ \ge\ \Bigl(\frac r{t-1}\Bigr)^{t-1}\ \ge\ 3^{(r-4)/3}\ \ge\ k\qquad\text{for }r\ge4+3\log_3k .
 \]
 So the sets $R_y$ can be taken among the $(t-1)$-subsets of $V$, and (a) gives a simple frame with $k+r(k)$ non-central points containing $\F$. Each larger size follows by \Sref{175}(b): a one-point extension $\G^{O,\ell}$ of a simple frame, with $O\ne\emptyset$ and $(O,\ell)$ not a twin, is simple and contains $\G$, hence $\F$, as an induced subframe. Such a pair exists, since a frame with $j$ non-central points has at least $2^{j+1}-3j-2>0$ of them for $j\ge3$ (the count in the proof of \Sref{175}(d) holds for every frame); here $j\ge k+5\ge6$.
+
+(c) In the proof of (a) the bound $|N(v)|\ge t>|R_y|$ is used only to pick $u\in N(v)\setminus R_y$; the point $u_0$ lies in every $N(v)$ and in no $R_y$, so $u=u_0$ will do, and the rest of the proof is unchanged. For the gadget take the frame $\mathcal D_r$ with non-central points $0,1,\dots,r-1$ and the arrows
+\[
+1\to1,\qquad 2\to0,\qquad j\to i\quad\text{for }j\ge3\text{ and }1\le i\le j-1,
+\]
+and no others among the non-central points. $\mathcal D_1$ is $K_2$, which is simple, and $\mathcal D_{j+1}$ arises from $\mathcal D_j$ by adding the point $j$, which no earlier point sees, which misses the point $0$ or the point $1$, and which is not a twin of an earlier point; so every $\mathcal D_r$ is simple by \Sref{175}(b). For $r\ge3$ no point sees $u_0=r-1$. There are $2^{r-1}-1$ non-empty subsets of $V\setminus\{u_0\}$, so distinct sets $R_y$ exist when $k\le2^{r-1}-1$ (for instance, $R_y$ the set of binary digits equal to $1$ of the index of $y$ plus one). This gives every size $r$ directly, without \Sref{181} and the extension step of (b).
 \end{proof}
-\evidence{One AI referee check (S182), with an independent brute-force checker that confirmed the construction for the gadgets $\F_5,\dots,\F_8$ and $18$ random simple gadgets with $|N(v)|\ge2$, over all frames with $k\le2$ and random ones with $k\le5$, and found non-simple frames when a hypothesis was broken. A script (\texttt{thm182\_check.py}) builds $\G$ with $\Hh=\F_5$ and tests it over all divisions into blocks for all frames $\F$ with $k=1,2$ and $30$ random ones with $k=3$, and checks the inequality of (b).}
+\evidence{Parts (a) to (c) are verified in Lean (\texttt{Maths/Statements/S182.lean}; part (c) was found there, December 2026). One AI referee check (S182), with an independent brute-force checker that confirmed the construction for the gadgets $\F_5,\dots,\F_8$ and $18$ random simple gadgets with $|N(v)|\ge2$, over all frames with $k\le2$ and random ones with $k\le5$, and found non-simple frames when a hypothesis was broken. A script (\texttt{thm182\_check.py}) builds $\G$ with $\Hh=\F_5$ and tests it over all divisions into blocks for all frames $\F$ with $k=1,2$ and $30$ random ones with $k=3$, and checks the inequality of (b).}
 
 The gadget $\Hh$ sees nothing of $\F$, so a congruence keeps the points of $\Hh$ apart. A point of $\F$ that misses fewer points of $\Hh$ than any point of $\Hh$ does can neither copy one of them nor join the central block, and distinct miss sets tell the points of $\F$ apart. The arrows inside $\F$ play no role. This is the mechanism of \Sref{181} made deterministic.
 
@@ -548,23 +559,23 @@ For example, the non-central points of a complete frame form an out-twin set, an
 \item Let $\C_k$ be the complete frame with $k\ge1$ non-central points. Every simple extension of $\C_k$ by $r$ points has $2^{r}-1\ge k$, that is, $r\ge\log_2(k+1)$.
 \item Hence the least number $r(\C_k)$ of extra points in a simple frame containing $\C_k$ as an induced subframe satisfies
 \[
-\log_2(k+1)\ \le\ r(\C_k)\ \le\ \max\bigl(5,\lceil4+3\log_3k\rceil\bigr).
+\log_2(k+1)\ \le\ r(\C_k)\ \le\ \max\bigl(3,\,1+\lceil\log_2(k+1)\rceil\bigr).
 \]
 \end{enumerate}
 \end{proposition}
 
-So the $O(\log k)$ of \Sref{182} cannot be improved in general by more than a constant factor: $3\log_3k$ is about $1.89\log_2k$. The proposition is not about $p$.
+So the $O(\log k)$ of \Sref{182} cannot be improved in general, and for $k\ge3$ the least number $r(\C_k)$ is $\lceil\log_2(k+1)\rceil$ or one more. The proposition is not about $p$.
 
 \begin{proof}
 (a) Let $\G$ be an extension by the points $W$, $|W|=r$. The \emph{out-type} of a point $y$ of $\F$ is the set of $w\in W$ with $y\to w$; there are $2^{r}$ out-types. Suppose two points $y,y'$ of the out-twin set have the same out-type. Then they are an out-twin pair of $\G$: the other points of $\G$ are those of $\F$ and those of $W$, and the second condition is unchanged. Divide the points of $\G$ into the block $\{y,y'\}$ and single points. This is a congruence: a single point has an arrow into a block or not, so ``all or none'' is trivial for the single blocks as sources; and $y$ and $y'$ have arrows to the same single points, and each has an arrow into $\{y,y'\}$ if and only if the other has, by the second condition. It has one block fewer than $\G$ has points and at least two blocks, so it is proper. So a simple extension has distinct out-types on the out-twin set, and $t\le2^{r}$.
 
 (b) $\C_k$ has sinks, so $r\ge1$. The non-central points of $\C_k$ form an out-twin set, so by (a) their out-types are distinct (for $k=1$ there is nothing to show). No point $y$ of $\C_k$ has arrows to all points of $W$. Otherwise divide the points into $\{x,y\}$ and single points: $y$ has an arrow to every other point (to the other points of $\C_k$ and to all of $W$), so (i) of \cref{prop:congruences}(b) holds, and (ii) is trivial for single points; the division has $k+r\ge2$ blocks and is a proper congruence. So the out-types are distinct proper subsets of $W$, and $k\le2^{r}-1$.
 
-(c) is (b) together with \Sref{182}(b).
+(c) is (b) together with \Sref{182}(c).
 \end{proof}
-\evidence{One AI referee check (S188); the referee sharpened a first version that counted arrows to and from the new points, and supplied the example below. By brute force over all extensions and all divisions into blocks (\texttt{thm188\_189\_check.py}, and the referee's own exhaustive enumeration), $r(\C_k)=\lceil\log_2(k+1)\rceil$ for $k\le5$; for $k=4,\dots,7$ a random search finds simple extensions by three points.}
+\evidence{Verified in Lean (\texttt{Maths/Statements/S188.lean}), with (c) through \Sref{182}(c). One AI referee check (S188); the referee sharpened a first version that counted arrows to and from the new points, and supplied the example below. By brute force over all extensions and all divisions into blocks (\texttt{thm188\_189\_check.py}, and the referee's own exhaustive enumeration), $r(\C_k)=\lceil\log_2(k+1)\rceil$ for $k\le5$; for $k=4,\dots,7$ a random search finds simple extensions by three points.}
 
-For $k\le7$, $r(\C_k)=\lceil\log_2(k+1)\rceil$, that is $1,2,2,3,3,3,3$: for $k\le5$ and $r\le2$ by brute force (for example, none of the $16{,}777{,}216$ two-point extensions of $\C_5$ is simple), and for $k=4,\dots,7$ a random search finds simple extensions by three points. Whether the lower bound of (b) is attained for all $k$ is open.
+For $k\le7$, $r(\C_k)=\lceil\log_2(k+1)\rceil$, that is $1,2,2,3,3,3,3$: for $k\le5$ and $r\le2$ by brute force (for example, none of the $16{,}777{,}216$ two-point extensions of $\C_5$ is simple), and for $k=4,\dots,7$ a random search finds simple extensions by three points. Whether the lower bound of (b) is attained for all $k$ is open; by (c) it is missed by at most one point.
 
 Frames without twins in the usual sense can still need about $\log k$ points. Take $t$ points $a_i$ without loops, with no arrows among them and none to the points $b_j$, and $\lceil\log_2t\rceil$ points $b_j$ with $b_j\to a_i$ according to the binary digits of $i$. No two points have the same arrows to and from all other points, but the $a_i$ form an out-twin set, so $r\ge\log_2t$. (For $t=4$, none of the $8{,}192$ one-point extensions is simple.) Whether frames without out-twin pairs always have a simple extension by a bounded number of points is open.
 
