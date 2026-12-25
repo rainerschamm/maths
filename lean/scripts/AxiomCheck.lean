@@ -937,3 +937,10 @@ Add each newly refereed theorem below.
 #print axioms Modal.S104.s104_E3
 #print axioms Modal.S104.s104_e0n
 #print axioms Modal.S104.s104_core_ge
+#print axioms Modal.Random.S104
+#print axioms Modal.Random.S104_chi
+#print axioms Modal.S104.s104_same_ratio
+#print axioms Modal.S104.s104_iota_tendsto
+#print axioms Modal.S104.s104_close_bd
+#print axioms Modal.S104.s104_Elm_ge
+#print axioms Modal.S104.s104_far
