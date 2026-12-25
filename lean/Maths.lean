@@ -289,3 +289,15 @@ import Maths.Statements.S199LemmaA
 import Maths.Statements.S201Sum
 import Maths.Statements.S201
 import Maths.Statements.S201E4
+import Maths.Statements.S199cOmega
+import Maths.Statements.S199cTau
+import Maths.Statements.S199cTail
+import Maths.Statements.S199cConf
+import Maths.Statements.S199cE3
+import Maths.Statements.S199cE4
+import Maths.Statements.S199cTheta
+import Maths.Statements.S199cSimple
+import Maths.Statements.S199cProb
+import Maths.Statements.S199cParams
+import Maths.Statements.S199c
+import Maths.Statements.S199d

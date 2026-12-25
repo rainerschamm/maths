@@ -1014,3 +1014,11 @@ Add each newly refereed theorem below.
 #print axioms Modal.s201_pr_NK
 #print axioms Modal.s201_pr_E4
 #print axioms Modal.S201a_E4
+#print axioms Modal.S199c
+#print axioms Modal.s199c_count
+#print axioms Modal.s199c_simple
+#print axioms Modal.S199d_log
+#print axioms Modal.S199d_share
+#print axioms Modal.s199d_classes
+#print axioms Modal.S199d_classes_log
+#print axioms Modal.s199d_factorial_le
