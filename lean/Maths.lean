@@ -281,3 +281,11 @@ import Maths.Statements.S189Bad
 import Maths.Statements.S189Arith
 import Maths.Statements.S189
 import Maths.Statements.S189c
+import Maths.Statements.S199a
+import Maths.Statements.S199Weight
+import Maths.Statements.S199b
+import Maths.Statements.S199bAsym
+import Maths.Statements.S199LemmaA
+import Maths.Statements.S201Sum
+import Maths.Statements.S201
+import Maths.Statements.S201E4
