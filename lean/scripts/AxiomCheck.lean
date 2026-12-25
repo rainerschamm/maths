@@ -905,3 +905,6 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.s143_case_table
 #print axioms Modal.Random.S143_partial
 #print axioms Modal.Random.S143_partial_chi
+#print axioms Modal.Random.S143
+#print axioms Modal.Random.S143_full
+#print axioms Modal.Random.S143_full_chi
