@@ -914,3 +914,11 @@ Add each newly refereed theorem below.
 #print axioms Modal.S104.s104_N1_pair
 #print axioms Modal.S104.s104_N4_pair
 #print axioms Modal.Random.s104_ex_W_sq_le
+#print axioms Modal.S104.s104_Lam
+#print axioms Modal.S104.s104_pr_G_ge
+#print axioms Modal.S104.s104_pr_kill_out
+#print axioms Modal.S104.s104_pr_kill_abs
+#print axioms Modal.S104.s104_kill_N1
+#print axioms Modal.S104.s104_kill_near
+#print axioms Modal.S104.s104_kill_far
+#print axioms Modal.S104.s104_pr_good_ge
