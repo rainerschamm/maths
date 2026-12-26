@@ -1041,3 +1041,6 @@ Add each newly refereed theorem below.
 #print axioms Modal.S172b_loops_nosink
 #print axioms Modal.S172b_classes
 #print axioms Modal.S172b_classes_loops
+#print axioms Modal.S196b_of_a
+#print axioms Modal.s196_eps_le
+#print axioms Modal.s196_pools
