@@ -1044,3 +1044,12 @@ Add each newly refereed theorem below.
 #print axioms Modal.S196b_of_a
 #print axioms Modal.s196_eps_le
 #print axioms Modal.s196_pools
+#print axioms Modal.S177
+#print axioms Modal.S177_codes
+#print axioms Modal.S177_absent_image
+#print axioms Modal.S177_present
+#print axioms Modal.S177_29951_axiom
+#print axioms Modal.s177_present16056311
+#print axioms Modal.s177_present16056303
+#print axioms Modal.s177_present16056315
+#print axioms Modal.s177_targets_absent
