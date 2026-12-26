@@ -432,3 +432,6 @@ import Maths.Statements.S196Plan
 import Maths.Statements.S196Pool
 import Maths.Statements.S196PoolEst
 import Maths.Statements.S196PoolAsym
+import Maths.Statements.S196C1
+import Maths.Statements.S196C1Pools
+import Maths.Statements.S196C2

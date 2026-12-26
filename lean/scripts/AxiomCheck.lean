@@ -1277,3 +1277,8 @@ Add each newly refereed theorem below.
 #print axioms Modal.s196_choose_d
 #print axioms Modal.s196_R_explicit
 #print axioms Modal.s196_lemmaS
+#print axioms Modal.s196_claim1
+#print axioms Modal.s196_SDep
+#print axioms Modal.s196_poolsFail
+#print axioms Modal.s196_goodOfNoTrouble
+#print axioms Modal.s196_claim2

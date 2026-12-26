@@ -1650,3 +1650,12 @@ The Lean statements of step 319 were read by the author on 26 December 2026.
 - No error or gap found in the book's argument; two tight points are correct (the upper bound on d rests on 1.5 ln 2 ≈ 1.0397 > 1, the book's 0.04εh²; (1 − 2^{−t})^{−m′g} ≤ 2 only asymptotically, as the book says).
 - **Remaining:** stages 3 (Claim 1, the pools fail rarely), 4 (Step 2, Claim 2), 5 (Step 3, Claims 3 to 5) and 6 (assembly with thresholds), about 3,500–4,000 lines.
 - Checks: full build clean (20,699 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the twelve new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 320 were read by the author on 26 December 2026.
+
+321. Lean: Theorem 196(a), stages 3 and 4 of 6 (26 December 2026; one AI session, not reviewed by a person).
+- **Stage 3, Claim 1** (`lean/Maths/Statements/S196C1.lean`, `S196C1Pools.lean`): Pr(¬S_i) bounded by the local η of the plan, through the second-moment reduction over a pool (`s196_pool_sm`) with (G2_i) as the second condition, the two tails by Theorem 172's bounds over V \ T restricted to Q, a union bound over at most 2^t cells (`s196_claim1`); the S_i depend only on the arrows of their own pool (`s196_SDep`); few pools fail, by `s196_pools` in place of Hoeffding (`s196_poolsFail`; useful when the failure probability is about 1/8 or less).
+- **Stage 4, Step 2** (`S196C2.lean`): the deterministic step, no trouble ⇒ the selected set is good ((G1) from (G1_i) and "no (B)"; (G2)(ii) as |U_a \ V_i| < r, else an r-set with one pattern gives (C)) (`s196_goodOfNoTrouble`); Claim 2, unconditional, the conditioning on 𝔖₁ through the existing conditioning lemma, Pr(all i ∈ I in trouble) ≤ ϱ^{|I|} (`s196_claim2`).
+- All five plan statements of these stages proved exactly as stated in `S196Plan.lean`; two hypotheses of the plan turn out unused (`Disjoint P Q` in `s196SDep`, `r ≤ t` in Claim 2). No error found; the book's Claim 2 checked in detail (disjointness of the first-kind arrow sets, at most r affected columns per second-kind witness, the witness arrows disjoint from 𝔖₁).
+- **Remaining:** stage 5 (Step 3, Claims 3 to 5) and stage 6 (assembly, the asymptotic sizes ϱ ≤ 2k^{−δ/5}, the choice of ε₁ and n).
+- Checks: full build clean (20,705 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the five new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
