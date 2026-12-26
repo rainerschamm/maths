@@ -1152,3 +1152,11 @@ Add each newly refereed theorem below.
 #print axioms Modal.S091Ax_images
 #print axioms Modal.S091Ax_axiom
 #print axioms Modal.S091Ax_independent
+#print axioms Modal.saxT2_notAbsent
+#print axioms Modal.S146Ax_images
+#print axioms Modal.S146Ax_axiom
+#print axioms Modal.S146Ax_independent
+#print axioms Modal.S108Ax_images
+#print axioms Modal.S108Ax_minimal
+#print axioms Modal.S108Ax_axiom_of_absent
+#print axioms Modal.S108Ax_independent_of_absent
