@@ -416,3 +416,11 @@ import Maths.Statements.S225Count
 import Maths.Statements.S225a
 import Maths.Statements.S225e
 import Maths.Statements.S206Classes
+import Maths.Random.S053Real
+import Maths.Statements.S052Psi
+import Maths.Statements.S053Full
+import Maths.Statements.S054Qstar
+import Maths.Random.S089B
+import Maths.Statements.S092Book
+import Maths.Statements.S202D
+import Maths.Statements.S020Table
