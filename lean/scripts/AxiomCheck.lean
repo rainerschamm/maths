@@ -1192,3 +1192,10 @@ Add each newly refereed theorem below.
 #print axioms Modal.S231.s231sg_range_attained
 #print axioms Modal.S231.s231sg_card_key
 #print axioms Modal.S231.s231sg_bookS_adm
+#print axioms Modal.S231.S231sg_card
+#print axioms Modal.S231.S231sg_b
+#print axioms Modal.S231.S231sg_c
+#print axioms Modal.S231.S231sg_tau2''
+#print axioms Modal.S231.S231sg_tau2'
+#print axioms Modal.S231.s231sg_maps
+#print axioms Modal.S231.s231sg_W_pos
