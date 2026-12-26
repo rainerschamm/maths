@@ -336,3 +336,13 @@ import Maths.Statements.S197cCls
 import Maths.Statements.S174
 import Maths.Statements.S181Bad
 import Maths.Statements.S181
+import Maths.Statements.S193a
+import Maths.Statements.S193Arith
+import Maths.Statements.S193b
+import Maths.Statements.S193
+import Maths.Statements.S194a
+import Maths.Statements.S194Count
+import Maths.Statements.S194Bad
+import Maths.Statements.S194Params
+import Maths.Statements.S194b
+import Maths.Statements.S194
