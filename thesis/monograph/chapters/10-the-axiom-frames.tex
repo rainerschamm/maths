@@ -860,7 +860,7 @@ where $\mathcal W$ is the event that there are $J'\subseteq[b]$ with $|J'|=m'$ a
 \end{description}
 Let $S_i$ be the event that some $t$-set $T\subseteq D_i$ satisfies (G1$_i$) and (G2$_i$). $S_i$ is a function of the arrows between $D_i$ and $Q$ (in both directions) and inside $D_i$. These sets of arrows are disjoint for different $i$, so the events $S_1,\dots,S_b$ are independent.
 
-\emph{Claim 1: $\Pr(S_i)\ge\frac12$ for large $k$.} The number of $t$-sets $T\subseteq D_i$ with (G1$_i$) is the variable $X$ of \cref{lem:196-pools} for the frame on $V_i$ with $D=D_i$, so it is $0$ with probability $o(1)$, uniformly in the loops. Given (G1$_i$) for a fixed $T$, the pairs $(a_w,M_w)$, $w\in V_i\setminus T$, are independent and uniform on $\mathcal P$. Then:
+\emph{Claim 1: $\Pr(\neg S_i)\to0$, uniformly in the loops; in particular $\Pr(S_i)\ge\frac12$ for large $k$.} The number of $t$-sets $T\subseteq D_i$ with (G1$_i$) is the variable $X$ of \cref{lem:196-pools} for the frame on $V_i$ with $D=D_i$, so it is $0$ with probability $o(1)$, uniformly in the loops. Given (G1$_i$) for a fixed $T$, the pairs $(a_w,M_w)$, $w\in V_i\setminus T$, are independent and uniform on $\mathcal P$. Then:
 \begin{itemize}
 \item (i) $|C_a\cap \Xi_s\cap Q|$ is binomial with $|Q|\ge0.99k'$ trials and success probability $2^{t-1}/|\mathcal P|\ge2^{-t-1}$, so its mean is $\nu\ge0.49\,\omega$. By Chernoff's bound it is below $\nu/2$ (and $\omega/5<\nu/2$) with probability at most $e^{-\nu/8}\le e^{-0.03\varepsilon h^2}$. There are at most $2^tt\le k'$ pairs $(a,s)$.
 \item (ii) $|U_a\cap V_i|$ is binomial with at most $k'$ trials and success probability $(2^{t-j}-1)/|\mathcal P|\le2^{1-t-j}$, so
@@ -940,9 +940,9 @@ There are at most $k$ choices of $u_i$ and $k$ of $G_i$ for each $i$, and $2^{m'
 \]
 because there are at most $|I'|g\le m'g$ non-empty sets $B_{v,l}$, and $(1-2^{-t})^{-m'g}\le e^{2^{1-t}m'g}\le2$ for large $k$ (by (P1), $2^{-t}m'g\le11h^3m'/k'\to0$). Moreover $\sum_l|B_{v,l}|\ge1$ whenever $v$ lies in some $G_i^\circ$, so $\sum_{v,l}|B_{v,l}|\ge|\bigcup_{i\in I'}G_i^\circ|\ge|I'|g-\mathrm{ov}(I',(a_i))\ge|I'|g/2$. There are at most $b\cdot t\cdot2^tt\le2^{2.5h}$ choices of $(\iota(i),u_i,a_i,s_i)$ for each $i$ (as $2^t\le2k'/(\varepsilon h^2)$), and $2^{m'}$ of $I'$ (again the bound is largest for the smallest size), and $g/2-2.5h\ge2.5h$. This proves Claim~5.\par}
 
-\emph{The sum.} By \eqref{eq:196-varpi} and Claims 3 to 5, $\varpi\le(1-\beta)^{m'(k-m't)}\cdot2^{-m'h/3}$ for large $k$. Now $(1-\beta)^{k-m't}\le(1-\beta)^{k'-t}(1-\beta)^{-m't}$, and $(1-\beta)^{-m'^2t}\le e^{2\beta m'^2t}\le e^{m'}$ for large $k$ (as $2\beta m't\le2h^3m'/k'\le1$). Summing over the $t$-sets, $\sum_{T_i\subseteq D_i}(1-\beta)^{k'-t}=\mu(d)\le2h$. So, with $\binom b{m'}\le2^b\le2^{7m'}$ (valid as $b\le6m'+5\le7m'$),
+\emph{The sum.} By \eqref{eq:196-varpi} and Claims 3 to 5, $\varpi\le(1-\beta)^{m'(k-m't)}\cdot2^{-m'h/3}$ for large $k$. Now $(1-\beta)^{k-m't}\le(1-\beta)^{k'-t}$, since $k-m't\ge k'-t$: indeed $(m'-1)t\le k^{1-0.7\delta}h\le\lceil k^{1-\delta/4}\rceil=k-k'$ for large $k$. Summing over the $t$-sets, $\sum_{T_i\subseteq D_i}(1-\beta)^{k'-t}=\mu(d)\le2h$. So, with $\binom b{m'}\le2^b\le2^{7m'}$ (valid as $b\le6m'+5\le7m'$),
 \begin{equation}\label{eq:196-W}
-\Pr(\mathcal W)\le\binom b{m'}\,(2h)^{m'}e^{m'}\cdot2^{-m'h/3}\le\big(2^7\cdot2eh\,2^{-h/3}\big)^{m'}\le2^{-m'}
+\Pr(\mathcal W)\le\binom b{m'}\,(2h)^{m'}\cdot2^{-m'h/3}\le\big(2^8h\,2^{-h/3}\big)^{m'}\le2^{-m'}
 \end{equation}
 for large $k$.
 

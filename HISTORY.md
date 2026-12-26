@@ -1678,3 +1678,10 @@ The Lean statements of step 322 were read by the author on 26 December 2026.
 - **Findings:** no error. Two remarks on the book: Claim 1's heading ("Pr(S_i) ≥ 1/2") understates what its proof gives (Pr(¬S_i) → 0), and the weaker form would not suffice with n ≈ b/3 pools (C(b,n)ε₁ⁿ is small only for ε₁ < 1/8); the factor e^{m′} from (1 − β)^{−m′²t} in "The sum" is unnecessary, since k − mt ≥ k′ − t once (m − 1)t ≤ K. The rough check of step 322 holds rigorously: every base at most k′^{−2}, and (1 + 8ϑ²)^{|Q|} ≤ e^m.
 - Not formalised: an explicit k₁(δ); the class error term of (b) is left as ε_k of Theorem 172 (`s196_eps_le` gives at most 2k²2^{−⌊(k−1)/3⌋}), not converted to the book's 4k²2^{−(k−1)}.
 - Checks: full build clean (20,729 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the nine new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 323 were read by the author on 26 December 2026.
+
+324. The book: two remarks on the proof of Theorem 196 (26 December 2026; by the coordinating AI session, at the author's request, not reviewed by a person).
+- Claim 1's heading now says what its proof gives: Pr(¬S_i) → 0, uniformly in the loops, in particular Pr(S_i) ≥ 1/2 for large k. **Correction of step 323:** that step said the stronger form "is needed". It is needed only by the Lean proof, which counts failed pools by a union bound (`s196_pools`); the book's own proof, with Hoeffding's inequality at 1/2, is valid with the old heading. So this is a sharpening of the wording, not a repair.
+- "The sum": the factor e^{m′} from (1 − β)^{−m′²t} is dropped, since k − m′t ≥ k′ − t once (m′ − 1)t ≤ k − k′ = ⌈k^{1−δ/4}⌉, which holds for large k; the bound (4) becomes (2^8 h 2^{−h/3})^{m′} ≤ 2^{−m′}.
+- Changed: `thesis/monograph/chapters/10-the-axiom-frames.tex` (Claim 1, "The sum"), `thesis/statements/196-the-share-of-axiom-frames-is-nearly-exponentially-small.md` (the same, and the wording of its Lean line). `latexmk -pdf main.tex` clean, `scripts/check.py` passes.
