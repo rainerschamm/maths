@@ -1160,3 +1160,12 @@ Add each newly refereed theorem below.
 #print axioms Modal.S108Ax_minimal
 #print axioms Modal.S108Ax_axiom_of_absent
 #print axioms Modal.S108Ax_independent_of_absent
+#print axioms Modal.S108Cls_criterion
+#print axioms Modal.S108Cls_absent
+#print axioms Modal.S108Cls_chi
+#print axioms Modal.S108Cls_axiom
+#print axioms Modal.S108Cls_independent
+#print axioms Modal.S108Cls_jointly_forced
+#print axioms Modal.S108Cls_joint_pairs
+#print axioms Modal.S108Cls_pinned_leaves
+#print axioms Modal.S108Cls_pinning_families

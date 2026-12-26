@@ -385,3 +385,8 @@ import Maths.Statements.S146AxData
 import Maths.Statements.S146Ax
 import Maths.Statements.S108AxData
 import Maths.Statements.S108Ax
+import Maths.Statements.S108ClsTools
+import Maths.Statements.S108ClsJF
+import Maths.Statements.S108ClsJP
+import Maths.Statements.S108ClsPL
+import Maths.Statements.S108Cls
