@@ -1169,3 +1169,9 @@ Add each newly refereed theorem below.
 #print axioms Modal.S108Cls_joint_pairs
 #print axioms Modal.S108Cls_pinned_leaves
 #print axioms Modal.S108Cls_pinning_families
+#print axioms Modal.S230.S230sg
+#print axioms Modal.S230.S230sg_a
+#print axioms Modal.S230.S230sg_b
+#print axioms Modal.S230.S230sg_c
+#print axioms Modal.S230.S230sg_card
+#print axioms Modal.S230.s230sg_labs_eq
