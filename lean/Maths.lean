@@ -398,3 +398,5 @@ import Maths.Statements.S238SigmaFrame
 import Maths.Random.S238SigmaCond
 import Maths.Random.S238SigmaLim
 import Maths.Statements.S238Sigma
+import Maths.Random.S231SigmaFrame
+import Maths.Random.S231SigmaPart

@@ -1575,3 +1575,11 @@ The Lean statements of step 311 were read by the author on 26 December 2026.
 - **Not verified:** the constants 0.0213 and 0.00060, N_τ and S₀; that σ is determined by n (here σ comes from a pigeonhole); the factor 2^189 and the counts of the corollary.
 - No error found.
 - Checks: full build clean (20,631 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 312 were read by the author on 26 December 2026.
+
+313. Lean: Theorem 231, the book's frames, deterministic part (26 December 2026; the session of steps 311 and 312, not reviewed by a person).
+- **Theorem 231 (14.40):** the book's frames 𝓗^τ_σ defined in Lean from scratch, with the deterministic part verified (`lean/Maths/Random/S231SigmaFrame.lean`, `S231SigmaPart.lean`): 26 keys, 82 + 8N_σ points, between 82 and 290 with both ends attained (`decide +kernel`); the book's label sets are admissible and have a central point; r̂ has type τ₂″ (f = true) and τ₂′ (f = false) (`s231sg_type''`, `s231sg_type'`); the book's partition lemma (`s231sg_partition`); and the deterministic step of the sign pattern (`s231sg_SL_eq`: if the labels that occur are the K-labels with M_K = ∅ and the others with s(t) ≤ s₀, and the class sizes lie in [lo, hi] with hi ≤ s₀ < 3lo, they are the book's set for σ = [s(t) ≤ s₀]).
+- **Not verified:** the probability chain, so that some 𝓗^τ_σ is not absent is not yet proved for the book's frames; (b) in Lean still rests on the other frames of `S231.lean` (built from 238's classes), which do not map onto the book's. The session's estimate: 2,500–3,500 lines (rr's row in the conditioning, K defined through labels and split by one arrow in and one out, D and E split by the arrow to o*, every point of Q seeing every label class), 2–3 sessions; it notes to check first that the cores of part (2) force E⁻ to be exactly the bulk-free set.
+- No error found: the counts, the central label, the types and the partition check hold as the book states them.
+- Checks: full build clean (20,635 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the ten new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
