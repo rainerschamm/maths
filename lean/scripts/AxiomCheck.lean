@@ -1029,3 +1029,15 @@ Add each newly refereed theorem below.
 #print axioms Modal.s200_simple
 #print axioms Modal.s200_pr_simple
 #print axioms Modal.s200_ratio
+#print axioms Modal.s172_cong
+#print axioms Modal.s172_not_axiom_of_SC
+#print axioms Modal.s172_bound
+#print axioms Modal.s172_noSC_le
+#print axioms Modal.s172_noSC_tendsto
+#print axioms Modal.S172a_loops
+#print axioms Modal.S172a_uniform
+#print axioms Modal.S172b_labelled
+#print axioms Modal.S172b_loops
+#print axioms Modal.S172b_loops_nosink
+#print axioms Modal.S172b_classes
+#print axioms Modal.S172b_classes_loops

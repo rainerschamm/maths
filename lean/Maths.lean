@@ -307,3 +307,11 @@ import Maths.Statements.S200Wit
 import Maths.Statements.S200Simple
 import Maths.Statements.S200Prob
 import Maths.Statements.S200
+import Maths.Statements.S172Det
+import Maths.Statements.S172Tools
+import Maths.Statements.S172Prob
+import Maths.Statements.S172Moment
+import Maths.Statements.S172Ratio
+import Maths.Statements.S172Asym
+import Maths.Statements.S172Label
+import Maths.Statements.S172Class
