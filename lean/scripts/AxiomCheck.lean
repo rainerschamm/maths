@@ -1282,3 +1282,10 @@ Add each newly refereed theorem below.
 #print axioms Modal.s196_poolsFail
 #print axioms Modal.s196_goodOfNoTrouble
 #print axioms Modal.s196_claim2
+#print axioms Modal.s196_pr_G1minus
+#print axioms Modal.s196_claim3
+#print axioms Modal.s196_claim4
+#print axioms Modal.s196_claim5
+#print axioms Modal.s196_quarter
+#print axioms Modal.s196_witSplit
+#print axioms Modal.s196_step3

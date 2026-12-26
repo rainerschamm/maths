@@ -435,3 +435,8 @@ import Maths.Statements.S196PoolAsym
 import Maths.Statements.S196C1
 import Maths.Statements.S196C1Pools
 import Maths.Statements.S196C2
+import Maths.Statements.S196C3Blocks
+import Maths.Statements.S196C3
+import Maths.Statements.S196C4
+import Maths.Statements.S196C5
+import Maths.Statements.S196Step3
