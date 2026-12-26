@@ -321,3 +321,13 @@ import Maths.Statements.S177Present
 import Maths.Statements.S177Targets
 import Maths.Statements.S177Data
 import Maths.Statements.S177
+import Maths.Statements.S195a
+import Maths.Statements.S195Omega
+import Maths.Statements.S195Tau
+import Maths.Statements.S195Conf
+import Maths.Statements.S195Bad
+import Maths.Statements.S195Simple
+import Maths.Statements.S195Prob
+import Maths.Statements.S195Params
+import Maths.Statements.S195
+import Maths.Statements.S197c

@@ -1053,3 +1053,14 @@ Add each newly refereed theorem below.
 #print axioms Modal.s177_present16056303
 #print axioms Modal.s177_present16056315
 #print axioms Modal.s177_targets_absent
+#print axioms Modal.S195a
+#print axioms Modal.S195a_labelled
+#print axioms Modal.s195_simple
+#print axioms Modal.s195_pr_Ω
+#print axioms Modal.S195b
+#print axioms Modal.S195b_T
+#print axioms Modal.S195b_std
+#print axioms Modal.S195c_share
+#print axioms Modal.S197c_count'
+#print axioms Modal.s197c_rigid
+#print axioms Modal.s197c_card
