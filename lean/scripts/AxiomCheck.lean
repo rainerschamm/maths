@@ -1120,3 +1120,15 @@ Add each newly refereed theorem below.
 #print axioms Modal.Random.S165_123A
 #print axioms Modal.Random.S165_123B
 #print axioms Modal.Random.S165_123C
+#print axioms Modal.Random.S165_104
+#print axioms Modal.Random.S165_115
+#print axioms Modal.Random.S165_126
+#print axioms Modal.Random.S165_127
+#print axioms Modal.Random.S165_128
+#print axioms Modal.Random.S165_129
+#print axioms Modal.Random.S165_131
+#print axioms Modal.Random.S165_133
+#print axioms Modal.Random.S165_141
+#print axioms Modal.Random.S165_143
+#print axioms Modal.Random.S165_155
+#print axioms Modal.Random.S165_158

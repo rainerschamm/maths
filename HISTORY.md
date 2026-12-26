@@ -1517,3 +1517,11 @@ The Lean statements of step 305 were read by the author on 26 December 2026.
 - **Not done:** the rows 104, 126, 127, 128, 129, 131, 133, 141, 143, 155, 158 (the session's estimate: the same route, 150–300 lines each; 126–129 need a size lemma for |T| ≈ 2 log₂ L, 143 its event (E2)). The rows 103, 105, 119, 124, 135 of the repository file are not in the book's table (those theorems are not in Part 1) and are not in Lean.
 - No error found in the book's table.
 - Checks: full build clean (20,553 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the twenty-two new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 306 were read by the author on 26 December 2026.
+
+307. Lean: Corollary 165, the remaining rows (26 December 2026; the session of step 306, not reviewed by a person).
+- **Corollary 165 (7.48):** the rows 104 (class 16119775), 126–129 (classes 8252919, 16117239, 8109819, 8109821), 131, 133, 141, 143, 155 (class 20904703) and 158 (class 16121695), all class S, by Lemma 81 with Lemma 162 for the clusters in Z(T), Z(V), Z(Y), Z(Q) ∪ Z(S) or Z(B), whose defining sets have sizes tending to infinity (`S165Gen2`: if 2^{−y} ≤ 1/L² eventually then y → ∞); `S165_115` explicitly through 118. Files `lean/Maths/Statements/S165Gen2.lean`, `S165S104`, `S165S126`–`S165S129`, `S165S131`, `S165S133`, `S165S141`, `S165S143`, `S165S155`, `S165S158`, and `S165.lean`, whose docstring maps every row of the book's table to its Lean theorem. With step 306 every row of the book's table is verified, row 130 only for the case without the point r (Lean's Theorem 130 has only that case).
+- **Deviations:** the sizes are the Lean proofs' own (104: at most 6L non-central points against the book's 8L; 131: one proof for both cases, as Lean's 131 uses one size of V); 143 by Lemma 162 without its event (E2). A wrong "Not formalised" note in the new `S165S143.lean` (class L with (E2)) was corrected by the coordinator before integration.
+- No error found in the book's table.
+- Checks: full build clean (20,579 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the twelve new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
