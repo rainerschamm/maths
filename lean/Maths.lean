@@ -407,3 +407,8 @@ import Maths.Random.S231SigmaMaps
 import Maths.Random.S231SigmaGood
 import Maths.Random.S231SigmaLim
 import Maths.Statements.S231Sigma
+import Maths.Statements.S200Cls
+import Maths.Statements.S198Log
+import Maths.Statements.S188Small
+import Maths.Statements.S175Est
+import Maths.Statements.S174Neck
