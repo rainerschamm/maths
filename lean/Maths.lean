@@ -427,3 +427,8 @@ import Maths.Statements.S020Table
 import Maths.Random.S052bTerms
 import Maths.Random.S052bbMoment
 import Maths.Statements.S052bBook
+import Maths.Statements.S196Det
+import Maths.Statements.S196Plan
+import Maths.Statements.S196Pool
+import Maths.Statements.S196PoolEst
+import Maths.Statements.S196PoolAsym

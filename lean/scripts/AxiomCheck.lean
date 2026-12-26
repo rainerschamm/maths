@@ -1265,3 +1265,15 @@ Add each newly refereed theorem below.
 #print axioms Modal.S052bB.S052b_book_seq
 #print axioms Modal.S052bB.S052b_book_bound
 #print axioms Modal.S052bB.s052b_EY_le
+#print axioms Modal.s196_cong
+#print axioms Modal.s196_SC_of
+#print axioms Modal.s196_res_sub
+#print axioms Modal.s196_res_disj
+#print axioms Modal.s196_notG3_iff
+#print axioms Modal.s196_G3_congr
+#print axioms Modal.s196_pr_G1V
+#print axioms Modal.s196_pool_sm
+#print axioms Modal.s196_ratio_le'
+#print axioms Modal.s196_choose_d
+#print axioms Modal.s196_R_explicit
+#print axioms Modal.s196_lemmaS
