@@ -1566,3 +1566,12 @@ The Lean statements of step 310 were read by the author on 26 December 2026.
 - **Assessment:** the same gap for Theorem 238 (sign-pattern frames 𝓗^τ_{σ,f}, 186 keys, 1,047–2,535 points; Bal for the K-classes inside the sum over K) about 1.5–2.5 sessions; for Theorem 231 (the book's 𝓗^τ_σ with its partition lemma, not in Lean) 2–3 sessions; their constants after the sharpening of 229.
 - No error found; the book's lower bound for the class sizes (≥ k/5) is used together with an upper bound that is implicit in its (S5) estimate.
 - Checks: full build clean (20,623 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the six new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 311 were read by the author on 26 December 2026.
+
+312. Lean: Theorem 238 for the book's frames 𝓗^τ_{σ,f} (26 December 2026; the session of step 311, not reviewed by a person).
+- **Theorem 238 (14.65):** at p = 1/2, for each of υ₂, υ₃, ψ₃ there are flags f and a sign pattern σ such that the book's frame 𝓗^τ_{σ,f} has a central point, realises the type at r̂, has 15 + 8·(129 + N_σ) points (between 1,047 and 2,535, both attained; 129 low triples and 186 keys, by `decide +kernel`), and is neither absent nor present, so ¬τ̂ ∉ Λ (`lean/Maths/Statements/S238SigmaFrame.lean`, `Maths/Random/S238SigmaCond.lean`, `Maths/Random/S238SigmaLim.lean`, `Maths/Statements/S238Sigma.lean`: `S238sg_ups2`, `S238sg_ups3`, `S238sg_psi3`, `S238sg_card`, `S238sg_b`, `S238sg_c`). This closes the gap left on 21 December, when the Lean frame was only some admissible frame.
+- **Method:** the deterministic step `s238sg_SL_eq` is the book's argument (weight ≤ 3 gives s(M) ≤ s₀, weight ≥ 5 gives s(M) > s₀, and for weight 4 the components r̂, ŷ_C, ŷ_B shift s(M) by at most 3 < s₁ − s₀); the good event gains (Bal), each D-, E- and K-class within k/48 of a quarter of its set (Chebyshev, the K-classes inside the sum over K, with the window ⌊17k/10⌋ ≤ |K| ≤ ⌊23k/10⌋); the existing (N3), (N4) already fix the labels. The constant e^{−36}/32768 is unchanged.
+- **Not verified:** the constants 0.0213 and 0.00060, N_τ and S₀; that σ is determined by n (here σ comes from a pigeonhole); the factor 2^189 and the counts of the corollary.
+- No error found.
+- Checks: full build clean (20,631 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.

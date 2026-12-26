@@ -1175,3 +1175,10 @@ Add each newly refereed theorem below.
 #print axioms Modal.S230.S230sg_c
 #print axioms Modal.S230.S230sg_card
 #print axioms Modal.S230.s230sg_labs_eq
+#print axioms Modal.S238.S238sg_ups2
+#print axioms Modal.S238.S238sg_ups3
+#print axioms Modal.S238.S238sg_psi3
+#print axioms Modal.S238.S238sg_card
+#print axioms Modal.S238.S238sg_b
+#print axioms Modal.S238.s238sg_labs_eq
+#print axioms Modal.S238.s238sg_range_attained
