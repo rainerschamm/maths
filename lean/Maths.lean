@@ -412,3 +412,7 @@ import Maths.Statements.S198Log
 import Maths.Statements.S188Small
 import Maths.Statements.S175Est
 import Maths.Statements.S174Neck
+import Maths.Statements.S225Count
+import Maths.Statements.S225a
+import Maths.Statements.S225e
+import Maths.Statements.S206Classes

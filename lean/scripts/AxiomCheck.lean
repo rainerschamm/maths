@@ -1215,3 +1215,17 @@ Add each newly refereed theorem below.
 #print axioms Modal.s174_burnside
 #print axioms Modal.s174_N2_ge
 #print axioms Modal.S174c_necklaces
+#print axioms Modal.S225Count.S225n_card
+#print axioms Modal.S225Count.S225n_card0
+#print axioms Modal.S225Count.S225n_orbits
+#print axioms Modal.S225Count.S225n_normal
+#print axioms Modal.S225Count.S225n_orbit_normal
+#print axioms Modal.S225A.S225a
+#print axioms Modal.S225E.S225e_pn
+#print axioms Modal.S225E.s225e_MLr_iff
+#print axioms Modal.S225E.S225e
+#print axioms Modal.S225E.S225e_never
+#print axioms Modal.S225E.S225e_of_S220
+#print axioms Modal.S225E.S225e_kernel
+#print axioms Modal.S206C.S206d_classes
+#print axioms Modal.S206C.s206c_length
