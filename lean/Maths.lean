@@ -424,3 +424,6 @@ import Maths.Random.S089B
 import Maths.Statements.S092Book
 import Maths.Statements.S202D
 import Maths.Statements.S020Table
+import Maths.Random.S052bTerms
+import Maths.Random.S052bbMoment
+import Maths.Statements.S052bBook

@@ -1261,3 +1261,7 @@ Add each newly refereed theorem below.
 #print axioms Modal.S020_table_two
 #print axioms Modal.S020_table_three
 #print axioms Modal.S099_counts
+#print axioms Modal.S052bB.S052b_book
+#print axioms Modal.S052bB.S052b_book_seq
+#print axioms Modal.S052bB.S052b_book_bound
+#print axioms Modal.S052bB.s052b_EY_le
