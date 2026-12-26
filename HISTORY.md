@@ -1507,3 +1507,13 @@ The Lean statements of step 304 were read by the author on 26 December 2026.
 - **Findings (no error):** 194(b) holds with 2^{nk−n−2} (not carried into the book); the book's step "holds at k = 2^16 and grows faster" in 194(b) is informal, and the Lean proof replaces it by an explicit estimate (128s² + 65s ≤ 2^{s−15} for s ≥ 33, r = 8 for s ≤ 32).
 - With this every statement of chapter 10 has a Lean result; 196(a) is the one part not proved.
 - Checks: full build clean (20,527 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the fifteen new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
+
+The Lean statements of step 305 were read by the author on 26 December 2026.
+
+306. Lean: Corollary 165, partial (26 December 2026; one AI session, not reviewed by a person).
+- **Corollary 165 (7.48):** at p = 1/2 and for every r, 𝓕^{+r} is present for the rows 107, 112, 114, 118, 121, 123 (classes 20839933, 20840189, 20840317), 130 (the case without the point r, the only one in Lean), 132, 136 (class 20971231), 138 (classes 20839903, 20840159, 20840287, 20905943), 139, 140, 142, 149 (t = 0 and t = 1), 150, 153; 115 is covered through 118, as Lean proves those classes by Theorem 118; rows 100/101 were already in Lean (`S164a_plus`, `S101*_plus`). Files `lean/Maths/Statements/S165Base.lean`, `S165Gen`, `S165Own`, `S165L107`, `S165L142`, `S165T149`, `S165T149B`, `S165L150`, `S165S136`, `S165S138`, `S165S153`, `S165S121`, `S165S123`.
+- **Routes:** (own) rows by carrying the hypotheses to 𝓕^{+r} along Option (Fin m) ⊕ Fin r ≃ Option (Fin (m+r)); class L rows by Lemma 163 with the Lean proofs' own exceptional sets (|X| ≤ 4L for 107/139/140/142, ≤ 21L for 150, against the book's 5L and 19L); class S rows by Lemma 81 with Lemma 162 for the clusters in Z(T). The partition lemmas of the S and L rows are copied in new files to expose the map; the second-moment ratios are reused.
+- **Deviation:** row 149 with t = 0 by class S, not L, since Lean's configuration (frame 15831) has |T| = ⌈2 log₂ L⌉ → ∞.
+- **Not done:** the rows 104, 126, 127, 128, 129, 131, 133, 141, 143, 155, 158 (the session's estimate: the same route, 150–300 lines each; 126–129 need a size lemma for |T| ≈ 2 log₂ L, 143 its event (E2)). The rows 103, 105, 119, 124, 135 of the repository file are not in the book's table (those theorems are not in Part 1) and are not in Lean.
+- No error found in the book's table.
+- Checks: full build clean (20,553 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the twenty-two new lines (`native_decide` still only in the four certificate lines). The Lean statements are still to be read by the author.
