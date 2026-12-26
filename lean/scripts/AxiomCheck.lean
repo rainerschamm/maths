@@ -1289,3 +1289,12 @@ Add each newly refereed theorem below.
 #print axioms Modal.s196_quarter
 #print axioms Modal.s196_witSplit
 #print axioms Modal.s196_step3
+#print axioms Modal.s196_tSpec
+#print axioms Modal.s196_cover
+#print axioms Modal.s196_fixed
+#print axioms Modal.s196_cond_bound
+#print axioms Modal.s196_eta_le
+#print axioms Modal.s196_at_k
+#print axioms Modal.s196_main
+#print axioms Modal.S196a
+#print axioms Modal.S196b

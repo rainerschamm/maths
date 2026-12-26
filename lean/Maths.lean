@@ -440,3 +440,10 @@ import Maths.Statements.S196C3
 import Maths.Statements.S196C4
 import Maths.Statements.S196C5
 import Maths.Statements.S196Step3
+import Maths.Statements.S196AsmFixed
+import Maths.Statements.S196AsmT
+import Maths.Statements.S196AsmCond
+import Maths.Statements.S196AsmEta
+import Maths.Statements.S196AsmK
+import Maths.Statements.S196AsmAtK
+import Maths.Statements.S196Final
