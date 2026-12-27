@@ -14,6 +14,12 @@ from collections import Counter, defaultdict
 HERE = os.path.dirname(os.path.abspath(__file__))
 MONO = os.path.dirname(HERE)
 OUTLINE = os.path.join(MONO, '..', 'outline.md')
+STATEMENTS = os.path.join(MONO, '..', 'statements')
+
+
+def last_statement():
+    """The highest statement number, from the file names NNN-*.md in thesis/statements/."""
+    return max(int(m.group(1)) for f in os.listdir(STATEMENTS) if (m := re.match(r'(\d{3})-.*\.md$', f)))
 
 
 def tex_files():
@@ -100,7 +106,7 @@ def main():
 
     h = homes()
     allnums = Counter(n for v in h.values() for n in v)
-    bad = [n for n in range(1, 239) if allnums[n] != 1]
+    bad = [n for n in range(1, last_statement() + 1) if allnums[n] != 1]
     print(f'homes in the outline: {sum(allnums.values())} entries; ' + ('every statement exactly once' if not bad else f'NOT exactly once: {bad}'))
     home_of = {n: k for k, v in h.items() for n in v}
     errors = []

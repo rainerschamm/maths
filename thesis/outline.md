@@ -20,14 +20,14 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
 1. $ML^{as}$ lies between $L = ML^r \oplus \{\chi_F : F \text{ absent}\}$ and $\Lambda$, the logic of its finite frames (Proposition 203).
 2. $ML^{as}$ is not finitely axiomatisable (Theorem 171, Goranko's Conjecture 4.8).
 3. $L \ne ML^{as}$ for every $p$ (Theorems 216, 217, 237 with 225, Goranko's Conjecture 4.5), so the $\chi_F$ are not enough. Formulae that forbid a 3-type are a second kind of axiom.
-4. Whether $ML^{as} = \Lambda$ (the finite frame property) is open. It is reduced to types (Proposition 218) and decided type by type at depth 3 with one variable, except for 19,759 normal forms, all of them with $g_1$.
+4. Whether $ML^{as} = \Lambda$ (the finite frame property) is open. It is reduced to types (Proposition 218) and decided type by type at depth 3 with one variable, except for 8,673 normal forms, all of them with $g_1$.
 5. To get there, one must decide which finite frames are absent. That is complete for frames of up to six points (the central point and five others), and closed but not complete at seven points. It needs a set of absence, presence and oscillation theorems, and it shows that a frame's formula can have no limiting probability.
 
 **Proposed title:** *Almost sure frame validity: towards an axiomatisation of $ML^{as}$. Part 1.*
 
 ## Conventions for the document
 
-- **Statement numbers.** The global numbers 1 to 238 are kept as labels; the document numbers its own results and gives the repository number in brackets at first mention. A concordance in an appendix maps one to the other.
+- **Statement numbers.** The global numbers 1 to 239 are kept as labels; the document numbers its own results and gives the repository number in brackets at first mention. A concordance in an appendix maps one to the other.
 - **Depth of treatment.** **Bold** numbers below are main results, proved in full. Plain numbers are steps, proved in full or sketched. Numbers marked (h) are historical steps superseded by a named later statement; they are cited in passing, with what superseded them. Numbers marked (A) are proved in appendix A1. Numbers marked (X) are left out of Part 1, because every class they settle is proved in the main chapters.
 - **Range of p.** Each result states its range of $p$, and each chapter opens by saying whether it is for every $p$ or for $p = \tfrac12$.
 - **Evidence.** Each result carries a footnote with its kind of evidence: proof refereed by AI sessions (with the count), computer-checked hypotheses (with the script), or numerics only. The front matter says plainly that no person has reviewed the 2026 work.
@@ -224,11 +224,12 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
   3. Upper-bound criteria:
      - 220: the $\log n$ scale; 3,840 normal forms never realised; the never/critical/open split;
      - 221 (h), superseded by 236;
-     - **236**: 5,248 more never realised.
+     - **236**: 5,248 more never realised;
+     - **239**: three blocks with one of about $\log n$ points and witness sets; 11,086 more never realised (patterns (A) and (B) of the types with $g_1$).
   4. For every $p$ (**237**): blocks of about $\log_{1/q} n$ points, rate $\exp(-(7/16)(\ln n)^2/\ln(1/q))$, and a witness on a simple frame with seven points. With 225, $L \ne ML^{as}$ for every $p \in (0,1)$.
   5. What this means: formulae that forbid a 3-type are a second kind of axiom, not derivable from the $\chi_F$.
-- **Homes:** 215, 216 (h), 217, 220, 221 (h), 236, 237.
-- **Figures.** 217, 220, 236, 237.
+- **Homes:** 215, 216 (h), 217, 220, 221 (h), 236, 237, 239.
+- **Figures.** 217, 220, 236, 237, 239.
 - **Evidence.** The chapter repeats that the refutation is checked by AI sessions only.
 
 ### Chapter 14. The finite frame property at depth 3
@@ -248,8 +249,8 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
      - $\psi_1$ and $\psi_2$ (233, 234);
      - $\upsilon_2$, $\upsilon_3$, $\psi_3$ (235, **238**).
      Every type without $g_1$ is classified, and none is a counterexample to the finite frame property.
-  3. The table of 65,761 normal forms: 11,076 never realised, 34,926 not absent, 19,759 unclassified (17,911 open, 1,846 critical, 2 without a D). How it is reproduced (`depth3_table.py`).
-  4. The types with $g_1$: patterns A, B, C, with C done by 236. A plan for A and B.
+  3. The table of 65,761 normal forms: 22,162 never realised, 34,926 not absent, 8,673 unclassified (7,162 open, 1,173 critical, 336 never by the heuristic but outside the hypotheses of 239, 2 without a D). How it is reproduced (`depth3_table.py`).
+  4. The types with $g_1$: patterns A, B, C, with C done by 236 and all of B and most of A that the heuristic calls never done by 239. What is left.
 - **Homes:** 222 (h), 223, 224, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 238.
 - **Figures.** 223, 226, 229, 230, 238, and a bar chart of the table (`figures/src/depth-three-table.svg`, by `scripts/book_figures.py`).
 
@@ -296,7 +297,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
   - **Not in Part 1 (X):** 103, 105, 116, 117, 119, 124, 134, 135. Their classes are proved in the main chapters (by 184 to 187, 191 and the older rules of chapters 6 and 7); the concordance lists them with that proof.
 - **A2. Computations and software.** The Java classifier, the check scripts, the kinds of evidence and what each does not show (from [REVIEW.md](../REVIEW.md), section 4), and how to reproduce every count.
 - **A3. The 2002 thesis.** What it proved, what it labelled by growth rate, and the corrections (Corrections.txt; pages 34 and 35).
-- **A4. Concordance.** Repository number to document number to chapter, for all 238 statements, with the AI-check counts.
+- **A4. Concordance.** Repository number to document number to chapter, for all 239 statements, with the AI-check counts.
 - **A5. History of claims.** The wrong turns and corrections worth recording (from [HISTORY.md](../HISTORY.md)), so that no superseded claim is lost.
 
 ## Rough length
@@ -315,4 +316,4 @@ Most of the length is in proofs that already exist in the statement files. The n
 
 ## Checked
 
-Every statement from 1 to 238 has exactly one home above, counting the list "Not in Part 1 (X)" as a home. A script over this file's "Homes" and "Not in Part 1" lines finds 238 distinct numbers, with no number missing and none repeated. The list for A1 comes from a run of a scratch program over `CentralFrames.classify(6)` on 12 December 2026. The program was not kept; it takes 5 seconds and is easy to rebuild from the rule chain in `CentralFrames.status`.
+Every statement from 1 to 239 has exactly one home above, counting the list "Not in Part 1 (X)" as a home. A script over this file's "Homes" and "Not in Part 1" lines finds 239 distinct numbers, with no number missing and none repeated. The list for A1 comes from a run of a scratch program over `CentralFrames.classify(6)` on 12 December 2026. The program was not kept; it takes 5 seconds and is easy to rebuild from the rule chain in `CentralFrames.status`.

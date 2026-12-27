@@ -1,4 +1,4 @@
-"""Write appendices/a4-concordance.tex: for every repository statement 1-238 its number in the book (\\Snum), its kind,
+"""Write appendices/a4-concordance.tex: for every repository statement (1 to the highest number in thesis/statements/) its number in the book (\\Snum), its kind,
 its home (chapter, appendix A1, or not in Part 1) and the number of AI referee checks, from thesis/outline.md and the
 statement index thesis/statements/README.md. Standard library only. Rerun when homes or the index change.
 
@@ -9,7 +9,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 MONO = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
-from check import homes   # noqa: E402
+from check import homes, last_statement   # noqa: E402
 
 INDEX = os.path.join(MONO, '..', 'statements', 'README.md')
 OUT = os.path.join(MONO, 'appendices', 'a4-concordance.tex')
@@ -58,7 +58,8 @@ def main():
            '\\toprule', 'S & in this book & kind & AI checks & home \\\\', '\\midrule', '\\endfirsthead',
            '\\toprule', 'S & in this book & kind & AI checks & home \\\\', '\\midrule', '\\endhead',
            '\\bottomrule', '\\endfoot']
-    for n in range(1, 239):
+    last = last_statement()
+    for n in range(1, last + 1):
         d = rows.get(n, {})
         kind = d.get('Kind', '').replace('Theorem and Corollary', 'Thm./Cor.').replace(
             'Lemma and Theorem', 'Lemma/Thm.').replace('Theorem, Addendum and Corollary', 'Thm./Add./Cor.')
@@ -72,7 +73,7 @@ def main():
         out.append(f'{n} & {book} & {kind} & {checks} & {home} \\\\')
     out += ['\\end{longtable}', '}', '']
     open(OUT, 'w').write('\n'.join(out))
-    print(f'wrote {os.path.relpath(OUT)}: 238 rows')
+    print(f'wrote {os.path.relpath(OUT)}: {last} rows')
 
 
 if __name__ == '__main__':

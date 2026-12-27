@@ -98,20 +98,20 @@ def results_map():
     s.text(20, yb + 4, 'Over ML^{r}:', 12, weight='bold')
     s.text(110, yb + 4, 'ML^{as} is not finitely axiomatisable, for every p (Conjecture 4.8) [S171].', 12)
     s.text(20, yb + 24, 'Depth 3, one variable:', 12, weight='bold')
-    s.text(170, yb + 24, 'L = ML^{r} ⊕ κ for every p [S225]; 11,076 types are never realised at p = ½,', 12)
+    s.text(170, yb + 24, 'L = ML^{r} ⊕ κ for every p [S225]; 22,162 types are never realised at p = ½,', 12)
     s.text(170, yb + 41, 'each an axiom of ML^{as}; all but the two kernel types lie outside L.', 12)
     s.save('results-map.svg', top=60)
 
 
 def depth_three_table():
     rows = [  # (category, total, [(label, count)], ramp light -> dark)
-        ('never realised', 11076, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('4 single types', 4)],
-         ['#f6b9a8', '#ec8a70', '#d9573b', '#a3301b']),
+        ('never realised', 22162, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('S239', 11086), ('4 single types', 4)],
+         ['#f6b9a8', '#ec8a70', '#d9573b', '#a3301b', '#6e1d0f']),
         ('realised by a frame that is not absent', 34926,
          [('small frames', 758), ('S223, S224', 12083), ('S226', 20918), ('S227', 1156), ('11 single types', 11)],
          ['#bcd6f3', '#8cb8ea', '#5b97dd', '#2f72c4', '#1c4f8f']),
-        ('not classified (all contain g_{1})', 19759,
-         [('open for S220', 17911), ('critical for S220', 1846), ('2 others', 2)], ['#d9d9d9', '#a8a8a8', '#6f6f6f']),
+        ('not classified (all contain g_{1})', 8673,
+         [('open', 7162), ('critical', 1173), ('heuristic never, not S239', 336), ('2 others', 2)], ['#e3e3e3', '#b8b8b8', '#8a8a8a', '#5a5a5a']),
     ]
     s = Svg(760, 300)
     x0, bw = 20, 700
@@ -120,7 +120,7 @@ def depth_three_table():
     for name, total, parts, ramp in rows:
         assert sum(c for _, c in parts) == total, name
         s.text(x0, y + 14, name, 13, weight='bold')
-        s.text(x0 + total * scale, y + 14, f'{total:,}', 13, 'end', weight='bold')
+        s.text(max(x0 + total * scale, x0 + 7.6 * len(name) + 60), y + 14, f'{total:,}', 13, 'end', weight='bold')
         yb = y + 22
         x = x0
         legend = []
