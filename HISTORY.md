@@ -1695,3 +1695,13 @@ The Lean statements of step 323 were read by the author on 26 December 2026.
 - **Deviations:** an ε-argument with a limit for each fixed offset and geometric tails in place of asymptotics uniform in a; the ratio bound 3/5 for j ≥ k in place of the book's 0.51; the sizes j < k and k′ ≠ k, which the book does not write out, proved negligible.
 - No error found: the limits S₁(a₀), S₀(a₀) of Lemma 2 and Φ(a₀) of part (b) are confirmed.
 - Checks: full build clean (20,739 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the six new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 326 were read by the author on 27 December 2026.
+
+327. Lean: the sharp form of Theorem 229, session 2: Stages A, D and K (27 December 2026; one AI session, not reviewed by a person).
+- **Stage A, the exact first moments** (`lean/Maths/Random/S229SAFirst.lean`, `s229s_stageA`): for 2 ≤ m₀ and 4k ≤ n, E[Y₀] = Σ_{m₀≤m≤3k} y(n,k,m−2) and E[Z] = Σ_{m₀≤m≤3k} e_{k,m}, the union bound of Theorem 228 turned into equalities (the events for different S are disjoint; each term factors into the pattern and the conditions on S, reusing the lemmas of `S228`). With step 326, Lemma 2 now holds for the expectations themselves.
+- **Stage D, the mean of part (b)** (`S229SDMean.lean`, `s229s_stageD`): ∫₀¹ Φ(2^t) dt = 1/(2π ln 2), by integrating each term on [0, 1] and a telescoping sum over ℤ (not the plan's substitution over ℝ). The numerical range of Φ (Stage D′) is not formalised.
+- **Stage K, the constant** (`S229SKConst.lean`, `s229s_stageK`): 0.0725 < S₁(a)²/(S₀(a) + S₀(a)²) for every a ∈ [1, 2], by monotonicity on 32 pieces with a lower bound for S₁ from Taylor polynomials, each piece checked by `norm_num`; tight at a = 2 (the last piece is [1.9996, 2]), in line with the book's minimum 0.072521 there.
+- No error found; the three propositions of the plan hold as stated.
+- Remaining: Stage E (Lemma 3, the second moment, 2–3 sessions), F (restoring (G)), L (Lemma 1 on coordinates) and the final Paley–Zygmund step.
+- Checks: full build clean (20,745 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the three new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.

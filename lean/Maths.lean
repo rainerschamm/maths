@@ -452,3 +452,6 @@ import Maths.Random.S229SAsym
 import Maths.Random.S229SLim
 import Maths.Random.S229SOther
 import Maths.Random.S229SPartB
+import Maths.Random.S229SAFirst
+import Maths.Random.S229SDMean
+import Maths.Random.S229SKConst
