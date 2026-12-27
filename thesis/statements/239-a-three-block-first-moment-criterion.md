@@ -53,7 +53,7 @@ Fix $\tau$ and $Q$ satisfying the hypotheses. All "with high probability" statem
 
 **(F1)** With probability at least $1-n^2(3/4)^n-n2^{-n}$, under every valuation every point has one of the four 1-types (Theorem 221, fact (3)). Assume it. Let $r$ have the type $\tau$ under some valuation, and let $D$, $E_{\rm all}$, $G_{\rm all}$ be the sets of all points of type $d_1$, $e_0$, $g_1$. $D$ has no arrow inside it and none to a point of colour 1; the same holds for arrows out of $E_{\rm all}$ (their points see only colour 0). By (H1) there are points of type $g_0$, $g_1$ and $d_1$ ($g_0$ lies in every $S_\sigma$ and $T\ne\emptyset$).
 
-**Lemma A.** Put $k_0=\lfloor L-3\log L\rfloor$. With high probability, for every point $r$, every point $z$, every set $X$ of at most $k_0$ points and every set $Y$ of at most 3 points, there is $v\notin X\cup Y\cup\{r,z\}$ with $r\to v$, $z\to v$, $v\to y$ for $y\in Y$, and no arrow from $v$ into $X$.
+**Lemma A.** Put $k_0=\lfloor L-3\log L\rfloor$. With high probability, for every point $r$, every point $z$, every set $X$ of at most $k_0$ points and every set $Y$ of at most 3 points disjoint from $X$, there is $v\notin X\cup Y\cup\{r,z\}$ with $r\to v$, $z\to v$, $v\to y$ for $y\in Y$, and no arrow from $v$ into $X$.
 
 *Proof.* For fixed data the events for different $v$ concern disjoint sets of arrows (the arrow $r\to v$, $z\to v$, and those out of $v$), and each has probability at least $2^{-5-k_0}\ge 2^{-5}L^3/n$. So all fail with probability at most $\exp(-(n-L-5)2^{-5-k_0})\le\exp(-L^3/33)$, and there are at most $n^{k_0+6}\le2^{L^2+6L}$ choices. **Q.E.D.**
 
@@ -62,7 +62,7 @@ Fix $\tau$ and $Q$ satisfying the hypotheses. All "with high probability" statem
 - if $Z^e\notin T$ and ($e_0$ occurs, or $W_0\notin T$), then $|G_{\rm all}|>k_0$ (take $X=G_{\rm all}$, $Y=\{$a $g_0$-point, an $e_0$-point if there is one, $z\}$: $v$ has exactly the 2-type $Z^e$, or $W_0$ if there is no point of type $e_0$);
 - if $W_0\notin T$, then $|G_{\rm all}|+|E_{\rm all}|>k_0$ (take $X=G_{\rm all}\cup E_{\rm all}$, $Y=\{$a $g_0$-point, $z\}$: $v$ has exactly the 2-type $W_0$).
 
-**Lemma B.** With high probability, for every $r$, $z$, every set $Y$ of at most 3 points and every set $D'$ of $s$ points without arrows inside it (no loops either) with $n2^{-s}\ge640s$, there is $v\notin D'\cup Y\cup\{r,z\}$ with $r\to v$, $z\to v$, $v\to Y$ and no arrow from $v$ into $D'$.
+**Lemma B.** With high probability, for every $r$, $z$, every set $D'$ of $s$ points without arrows inside it (no loops either) with $n2^{-s}\ge640s$ and every set $Y$ of at most 3 points disjoint from $D'$, there is $v\notin D'\cup Y\cup\{r,z\}$ with $r\to v$, $z\to v$, $v\to Y$ and no arrow from $v$ into $D'$.
 
 *Proof.* For fixed $r,z,Y,D'$ the events for different $v$ concern disjoint sets of arrows, none inside $D'$, and each has probability at least $2^{-5-s}$. Put $u=n2^{-s}=\theta s$. The expected number of failing $(r,z,Y,D')$ is at most
 $$n^5\sum_s\binom ns2^{-s^2}\big(1-2^{-5-s}\big)^{n-s-5}\le 2n^5\sum_s\Big(\frac{eu}s\Big)^se^{-u/32}=2n^5\sum_s\exp\big(s(1+\ln\theta-\theta/32)\big).$$
@@ -81,8 +81,8 @@ For $\theta\ge640$ the exponent is at most $-12.5s$ and at most $-\theta s/64$. 
 The script tests (P1) to (P5), (L) and (S) on 19,529 (frame, valuation, $r$, $Q$) with 6 to 12 points (3,358 distinct types in scope), with no violation.
 
 **Independence.** Given the sets $D$, $E$, $G$ (large $E$) or $G_1$ (small $E$) and $W$, every event used is a conjunction of events $A_x$, one for each point $x\notin W$ (or for $r$ when $r\in D$), each depending on the following arrows:
-- $x\in D$: the arrows out of $x$ into $D$, to the special points and to the points of type $e_0$ (for (P4)); the arrows from $W$ into $x$ (including $r\to x$);
-- $x\in E$: the arrows out of $x$ into $D$, to the special points and to the points of type $e_0$ (for (P5)); in the large-$E$ regime also those into the first $\min(h,8)$ points of $G$ (see below); the arrows from $W$ into $x$;
+- $x\in D$: the arrows out of $x$ into $D$, to the special points and to the points of type $e_0$ (for (P4)); the arrows from $W\cup\{r\}$ into $x$ (including $r\to x$; when $\rho_1=d_1$, $r$ lies in $D$, not in $W$);
+- $x\in E$: the arrows out of $x$ into $D$, to the special points and to the points of type $e_0$ (for (P5)); in the large-$E$ regime also those into the first $\min(h,8)$ points of $G$ (see below); the arrows from $W\cup\{r\}$ into $x$ (including $r\to x$, used by (P5));
 - $x\in G$ (large $E$): the arrows from $D$ into $x$ and, if $x$ is not among the first 8 points of $G$, from $E$ into $x$; the arrows from $W$ into $x$ (not used);
 - $x\in G_1$ (small $E$): the arrows from $D$ into $x$, out of $x$ into $G_1$, out of $x$ to the special points and into $D$ (its classification), from $W$ and from $E$ into $x$;
 - any other $x$: the arrows out of $x$ (into $D$, $E$, $G$, to the special points), from $D$, $W$, $E$ and (small $E$) $G_1$ into $x$.
