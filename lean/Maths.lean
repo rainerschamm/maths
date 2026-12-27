@@ -462,3 +462,6 @@ import Maths.Random.S229SECount
 import Maths.Random.S229SECase1
 import Maths.Random.S229SEFixed
 import Maths.Random.S229SECoinc
+import Maths.Random.S229SERatioComb
+import Maths.Random.S229SERatioProb
+import Maths.Random.S229SERatio

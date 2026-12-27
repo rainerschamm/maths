@@ -1724,3 +1724,12 @@ The Lean statements of step 328 were read by the author on 27 December 2026.
 - **Assembly** (`s229se_stageE_of_two`): Lemma 3 now follows from the two pieces still open, case (ii) (`s229se_Piece2`) and the likelihood ratio of the generic pairs of case (iii) (`s229se_Piece3Ratio`), the core of the second moment.
 - No error found.
 - Checks: full build clean (20,759 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the four new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 329 were read by the author on 27 December 2026.
+
+330. Lean: the sharp form of Theorem 229, Stage E (Lemma 3), session 3: the likelihood ratio of case (iii) (27 December 2026; one AI session, not reviewed by a person).
+- **The likelihood ratio** (`lean/Maths/Random/S229SERatioComb.lean`, `S229SERatioProb.lean`, `S229SERatio.lean`; `s229se_piece3Ratio`): for generic admissible pairs with |D ∩ D′| = i ≤ i₀, E[wX] ≤ (1 + δ_k) 2^{i²} q_k² with δ_k = e^{440/k}/(1 − (k+2)2^{−k})² − 1 → 0, uniformly in the pair, as the book states. The book's route made exact: E[wX] as an explicit finite sum (`s229sr_ex_wX`, from a four-family product formula), each ordinary point compared with the product law, the weight c^{|S∩S′|} expanded over subsets so that the sums separate (in place of the book's E[c^{|E∩E′|}] ≤ exp(9ck²/n)), the special points of D △ D′ and r, y, r′, y′ with their size shifts in the window (W), and the counts along n*_k; a bound at every size (`s229sr_fixed`).
+- **Assembly** (`s229se_stageE_of_piece2`): Lemma 3 now follows from case (ii) alone (D′ ≠ D, |D ∩ D′| > i₀).
+- No error found; the book's case (iii) is sound, with the factor 1 + o(1) uniform in i ≤ i₀. Remark: the o(1) is slow, about 8/k; an exact computation of the ratio at i = i₀ (a scratch script, not kept) gives 1.50, 1.54, 1.66, 1.16, 1.18 at k = 20, 24, 32, 40, 48, consistent with the 144/u of `thm229_check.py`.
+- The session notes for case (ii): a crude absolute bound fails there (without the window (W) the sum over the triples grows like (2/√e)^k), so the book's step Σ_t P(ℰ^B_t) ≤ C·2^{|B|} with the sharp f is needed.
+- Checks: full build clean (20,765 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
