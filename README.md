@@ -162,11 +162,23 @@ Theorems [153](thesis/statements/153-seed-with-two-reached-parts-and-leaves.md),
 
 The first 72 statement files were re-read end to end on 28 November 2026 (by the AI): the frame conditions were re-derived from the arrow lists, and the constants recomputed. That is a consistency check, not a review.
 
+### Checked in Lean
+
+From 14 to 26 December 2026 the statements were refereed one by one in Lean 4 with Mathlib ([lean/](lean/), [lean/STATUS.md](lean/STATUS.md); protocol in `lean/PLAN.md`): no `sorry`, only the axioms `propext`, `Classical.choice` and `Quot.sound`, and `native_decide` only for the certificate of Theorem 225(c), as agreed. Every statement of the monograph has a line "Lean: …" in its statement file saying what was verified and what was not; of the eight statements left out of the monograph, seven (103, 105, 116, 119, 124, 134, 135) were not formalised; their classes have other proofs in the main chapters. The Lean statements were read by the author; the proofs were written by AI sessions and are not reviewed by a person, but they are checked by Lean's kernel.
+
+What this does and does not cover:
+
+- **The theorems behind the classifier's rules** are verified, mostly at $p=\tfrac12$ or for the range of $p$ the book states. The **counts of the classification** (for example that all 291,968 six-point classes are settled) are not: they come from the Java classifier applying those rules, and Lean checks the rules' hypotheses only on sample classes.
+- **About a hundred presence theorems are verified as limits** ("probability → 1"), not with the book's rates or explicit size thresholds.
+- **Some constants are weaker in Lean** than in the book, chiefly the probabilities 0.0725, 0.0098, 0.0402, 0.0213, 0.00060 and 0.0143 of Theorems 229 to 238 (the Lean proofs give positive constants such as $e^{-12}/32$, which is enough for every logical consequence). Work on the sharp form of 229 began on 26 December 2026.
+- **Not formalised:** Proposition 183(b) (counts over millions of extensions, by the classifier), the Sahlqvist case of Proposition 204(c) (it needs Sahlqvist's correspondence theorem, which the book cites), the classifier observations of Proposition 202(d), the four-point rows of Corollary 20's table, the counts of Theorem 102 and the tables of Proposition 30.
+- **Referee findings** (a statement wrong as written, a missing hypothesis, a sharper form) are recorded in [HISTORY.md](HISTORY.md) and in the statement files. As far as recorded there, they were missing or unneeded hypotheses, sharper or corrected constants, and points of presentation; none reversed a main result.
+
 ### Computed or conjectured, not proved
 
 | Claim | Evidence | Where |
 |---|---|---|
-| The thresholds $p=0.7485$, $0.9509$ for frames of type E. | A numerical scan of the explicit exponent $\Psi$ over all positions (`thesis/scripts/frame215_exponent.py`); the theorem itself is proved for any sequence of sizes on which the exponent keeps its sign. | [Corollary 53](thesis/statements/053-type-e-present.md), [Corollary 54](thesis/statements/054-type-e-oscillating.md) |
+| The thresholds $p=0.7485$, $0.9509$ for frames of type E. | First a numerical scan of the explicit exponent $\Psi$ over all positions (`thesis/scripts/frame215_exponent.py`). Since December 2026 both are proved in Lean: presence for every $p<0.7485$, with the threshold $q^*$ in $(0.2514975,0.2514977]$, by joint concavity and rigorous checks at the vertices of a grid (HISTORY step 317); and the lower end of the oscillation, $q_0=(3\sqrt3-5)/4$, in closed form. | [Corollary 53](thesis/statements/053-type-e-present.md), [Corollary 54](thesis/statements/054-type-e-oscillating.md) |
 | Frames of type E are absent for $p>0.951$. | Proved except near one arithmetic position of $n$ (a neighbourhood shrinking like $\log L/\sqrt L$), where the exact sum was computed and decays like $1/\log n$. | [Theorem 52](thesis/statements/052-type-e.md) |
 | Rates and sharpness | Tables comparing every bound with exact sums. | in the statement files, under "Remarks and checks" |
 

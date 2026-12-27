@@ -1298,3 +1298,9 @@ Add each newly refereed theorem below.
 #print axioms Modal.s196_main
 #print axioms Modal.S196a
 #print axioms Modal.S196b
+#print axioms Modal.S229S.s229s_y_eq
+#print axioms Modal.S229S.s229s_R_tendsto
+#print axioms Modal.S229S.S229S_lemma2
+#print axioms Modal.S229S.s229s_other_tendsto
+#print axioms Modal.S229S.s229s_Phi_split
+#print axioms Modal.S229S.S229S_partB_limit
