@@ -1307,3 +1307,15 @@ Add each newly refereed theorem below.
 #print axioms Modal.S229S.s229s_stageA
 #print axioms Modal.S229S.s229s_stageD
 #print axioms Modal.S229S.s229s_stageK
+#print axioms Modal.S229S.s229se_stageE_of
+#print axioms Modal.S229S.s229se_stageE_of'
+#print axioms Modal.S229S.s229se_stageE_of_open
+#print axioms Modal.S229S.s229se_pair_of
+#print axioms Modal.S229S.s229se_gen_of
+#print axioms Modal.S229S.s229se_piece3Cond
+#print axioms Modal.S229S.s229se_piece3F
+#print axioms Modal.S229S.s229se_piece3Count
+#print axioms Modal.S229S.s229se_piece1_of
+#print axioms Modal.S229S.s229se_pr_Ev
+#print axioms Modal.S229S.s229se_pr_cond
+#print axioms Modal.S229S.s229se_ex_Y0

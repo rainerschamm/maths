@@ -455,3 +455,8 @@ import Maths.Random.S229SPartB
 import Maths.Random.S229SAFirst
 import Maths.Random.S229SDMean
 import Maths.Random.S229SKConst
+import Maths.Random.S229SEPlan
+import Maths.Random.S229SEAssem
+import Maths.Random.S229SECond
+import Maths.Random.S229SECount
+import Maths.Random.S229SECase1
