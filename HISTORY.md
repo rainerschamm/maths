@@ -1743,3 +1743,13 @@ The Lean statements of step 330 were read by the author on 27 December 2026.
 - No error found; the book's case (ii) holds, and its window-preserving bound is not needed. The docstring of `S229SEPlan.lean` now says where each piece is proved.
 - Remaining for the sharp Theorem 229: Stages F (restoring (G)) and L (Lemma 1 on coordinates) and the final Paley–Zygmund step.
 - Checks: full build clean (20,769 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the five new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 331 were read by the author on 27 December 2026.
+
+332. Lean: the sharp form of Theorem 229 complete (27 December 2026; one AI session, not reviewed by a person).
+- **Stage L** (`lean/Maths/Random/S229SLRealise.lean`, `s229s_stageL`): Z* ≠ 0 gives a point realising τ₂, through the earlier Lemma 1 (`S229_lemma1`).
+- **Stage F** (`S229SFRestore.lean`, `s229s_stageF`): E[Z] − E[Z*] → 0 along n*_k, by a cruder argument than the book's: a triple counted by Z and not by Z* needs a point that misses a set of at least n − 4k points, and a union bound gives E[Z] − E[Z*] ≤ 2^{−k} for k ≥ 6; the book's conditioning (each arrow into T present with probability ≥ 0.49) is not needed.
+- **Theorem 229(a), sharp** (`lean/Maths/Statements/S229Sharp.lean`, `s229s_final`): p_{n*_k}(τ₂) ≥ 0.0725 for all large k, by Paley–Zygmund applied to Z*, with E[Z*²] ≤ E[Y₀²], Stages A, B, E, F, K, L; a uniform margin over a₀ ∈ [1, 2) from the continuity of S₁ and S₀ on [1, 2] (`s229ss_margin`). Corollary `s229s_Pn_le`: the probability that ¬τ̂₂ is valid is at most 0.9275 along n*_k.
+- With steps 326 to 331 the book's Theorem 229 is verified as stated, including part (b) as a limit and the mean 1/(2π ln 2). Not verified: the numerical range of Φ (Stage D′), the lower bound 1 − 0.2297 − o(1), the siblings with the sharp constant (Theorem 231). No error was found in the book in the whole sharp form; several steps were done by cruder routes than the book's (case (ii) and the coincidences of Lemma 3, Stage F).
+- README: the remark on weaker Lean constants now excludes Theorem 229.
+- Checks: full build clean (20,775 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the four new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.

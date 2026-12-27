@@ -1335,3 +1335,7 @@ Add each newly refereed theorem below.
 #print axioms Modal.S229S.s229sb_fixed
 #print axioms Modal.S229S.s229sb_pp_num
 #print axioms Modal.S229S.s229sb_B_le
+#print axioms Modal.S229S.s229s_stageL
+#print axioms Modal.S229S.s229s_stageF
+#print axioms Modal.S229S.s229s_final
+#print axioms Modal.S229S.s229s_Pn_le
