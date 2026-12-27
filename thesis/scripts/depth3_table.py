@@ -1,12 +1,13 @@
 # The table of logic.md, section 7: the status of the 65,761 normal forms of the 3-types with one variable that
 # finite frames with a central point realise (p = 1/2). Standard library only.
 #   never realised: Theorem 220 (never), Theorem 221 (covered), Theorem 236 (Theorem 221 for colour 0), tau* (Theorem 215), upsilon1 (Theorem 232), and the two kernel types (their
-#   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225);
+#   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225), and Theorem 239 (a three-block first moment, F < 0);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
 #   Theorems 223/224, those of Theorems 226 and 227, and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
-# Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; ~8 minutes)
+# Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorem 239
+# about 14 minutes with 2 processes)
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -14,7 +15,8 @@ from thm221_check import covered, parse
 from thm236_check import covered as covered236
 from thm223_check import criterion
 from thm225_check import sigma_x_candidates, k2_forced
-import thm226_check, thm227_check
+import thm226_check, thm227_check, thm239_check
+PROCS = 2
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -22,8 +24,9 @@ def main():
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
-    with Pool() as _p: r226 = {t for t, r in zip(N, _p.map(thm226_check.criterion, N, chunksize=300)) if r}
-    with Pool() as _p: r227 = {t for t, r in zip(N, _p.map(thm227_check.criterion, N, chunksize=300)) if r}
+    with Pool(PROCS) as _p: r226 = {t for t, r in zip(N, _p.map(thm226_check.criterion, N, chunksize=300)) if r}
+    with Pool(PROCS) as _p: r227 = {t for t, r in zip(N, _p.map(thm227_check.criterion, N, chunksize=300)) if r}
+    with Pool(PROCS) as _p: n239 = {t for t, r in zip(N, _p.map(thm239_check.analyse, N, chunksize=200)) if r and r[0] == 'never'}
     known = {normalise(parse(l)) for l in open(os.path.join(here, '..', 'depth-three-known-types.txt')) if l.strip()} & set(N)
 
     A, B, C = (0, frozenset({G0, G1, D1})), (1, frozenset({G0, G1})), (1, frozenset({G0}))
@@ -50,6 +53,7 @@ def main():
         elif t == tau_star: rows['never'] += 1; sub['never: tau* (Theorem 215)'] += 1
         elif t == upsilon1: rows['never'] += 1; sub['never: upsilon1 (Theorem 232)'] += 1
         elif all(k2_forced(*sx) for sx in sigma_x_candidates(t)): rows['never'] += 1; sub['never: kernel types (Theorems 3, 225)'] += 1
+        elif t in n239: rows['never'] += 1; sub['never: Theorem 239'] += 1
         elif t in known: rows['not absent'] += 1; sub['not absent: known frames'] += 1
         elif t in res: rows['not absent'] += 1; sub['not absent: Theorems 223, 224'] += 1
         elif t in own: rows['not absent'] += 1; sub['not absent: ' + own[t]] += 1
@@ -59,7 +63,7 @@ def main():
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (11076, 34926, 19759)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22162, 34926, 8673)
 
 if __name__ == '__main__':
     main()

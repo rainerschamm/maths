@@ -863,7 +863,7 @@ SPECS = {
             ('text', 220, 128, 'w has the 1-type t_x of x; sees U ∋ y′, U ≠ V', 11, 'middle', 'grey'),
             ('text', 10, 165, 'old 1-, 2-, 3-types unchanged; non-twin ⇒ still simple', 11),
             ('math', 15, 212, 'L ∩ Fm₃,₁ = (ML^r ⊕ κ) ∩ Fm₃,₁', 13),
-            ('text', 10, 252, 'p = ½: 11,074 never-realised types give axioms of ML^as ∖ L', 11),
+            ('text', 10, 252, 'p = ½: 22,160 never-realised types give axioms of ML^as ∖ L', 11),
         ],
         right_caption='Simple frames have only trivial images, so no finite set of χ_F refutes them; a type on '
                       'simple frames of every size cannot be excluded by L.',

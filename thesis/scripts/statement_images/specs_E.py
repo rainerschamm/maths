@@ -721,4 +721,27 @@ SPECS = {
                       'present (232(d), 235(a)), so it oscillates.',
         used_by='all nine types without g₁ classified; table of logic.md §7: 34,926 not absent, 19,759 unclassified',
     ),
+    239: dict(
+        kind='Theorem', title='A three-block first moment: 11,086 more types never realised',
+        left=[
+            ('blob', 'D', 60, 90, 90, 60, 'D', 'type d₁', 'orange'),
+            ('blob', 'G', 230, 90, 90, 60, 'G ⊆ N(D)', 'type g₁', 'green'),
+            ('blob', 'E', 145, 205, 90, 60, 'E', 'type e₀', 'blue'),
+            ('none', 'D', 'G'), ('none', 'E', 'D'), ('none', 'E', 'G'), ('loop', 'D', 'none'),
+        ],
+        left_heading='the blocks of a realisation',
+        left_caption='D independent, G in the points D does not hit, E fixed by D, G and the special points; '
+                     'every other point has an exact 2-type.',
+        right=[
+            ('text', 15, 45, 'Lemma A: X, Zᵉ or W₀ ∉ T forces E, G or G ∪ E large', 12),
+            ('text', 15, 70, 'Lemma B: Yᵉ ∉ T keeps θ = n2^(−|D|)/|D| < 640', 12),
+            ('text', 15, 95, 'large G: pay its existence, not its choice', 12),
+            ('bars', 40, 120, 340, 60, [4374 / 11086, 6712 / 11086, 1.0], ['4,374 of pattern (A)', '6,712 of (B)', '11,086 new']),
+            ('math', 20, 250, 'p_n(τ) ≤ n^(F(τ) + o(1)),  F < 0 decided exactly', 13),
+        ],
+        right_caption='The first moment of Theorem 220 refined by the blocks G and E, with regimes for small and '
+                      'large E; the slowest rate is n^(−0.0179).',
+        used_by='11,086 new axioms of ML^as outside L (and τ*, a second proof of Theorem 215); never realised: '
+                '11,076 → 22,162 in the table',
+    ),
 }
