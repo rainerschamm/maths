@@ -460,3 +460,5 @@ import Maths.Random.S229SEAssem
 import Maths.Random.S229SECond
 import Maths.Random.S229SECount
 import Maths.Random.S229SECase1
+import Maths.Random.S229SEFixed
+import Maths.Random.S229SECoinc

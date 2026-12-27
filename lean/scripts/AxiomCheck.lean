@@ -1319,3 +1319,7 @@ Add each newly refereed theorem below.
 #print axioms Modal.S229S.s229se_pr_Ev
 #print axioms Modal.S229S.s229se_pr_cond
 #print axioms Modal.S229S.s229se_ex_Y0
+#print axioms Modal.S229S.s229se_case1Set
+#print axioms Modal.S229S.s229se_piece3C
+#print axioms Modal.S229S.s229se_stageE_of_two
+#print axioms Modal.S229S.s229sc_fixed

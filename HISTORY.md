@@ -1715,3 +1715,12 @@ The Lean statements of step 327 were read by the author on 27 December 2026.
 - No error found. One looseness in the book: in case (iii) the factor e^{1/4} in f(|H₁|) f(|H₂|) ≤ e^{1/4} 16^X f(|E|) f(|E′|) is not needed, since f(h) ≤ 8^{m−h} f(m) for 2 ≤ h ≤ m; the book's bound holds. The book's claims that r′ = y and y′ = r have probability 0 in case (i) were checked and are correct.
 - Remaining for Stage E: the four open pieces, estimated 2,300–3,400 lines over 2–3 sessions; then Stages F and L and the final step.
 - Checks: full build clean (20,755 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the twelve new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 328 were read by the author on 27 December 2026.
+
+329. Lean: the sharp form of Theorem 229, Stage E (Lemma 3), session 2 (27 December 2026; one AI session, not reviewed by a person).
+- **Case (i) for one fixed set** (`lean/Maths/Random/S229SEFixed.lean`, `s229se_case1Set`): the book's route with explicit independent blocks (the probability of the two Q₀ events as 2^{−|F|−|T|} h(|R|, m)^{|V|}); r′ = r and y′ = y give at most 16·2^{−m} f, four distinct points at most 64·4^{−m} f, and r′ = y or y′ = r probability 0, as the book says. With step 328 this proves case (i).
+- **The coincidences of case (iii)** (`S229SECoinc.lean`, `s229se_piece3C`, with the fixed-size bound `s229sc_fixed`): proved by a cruder route of its own, not by the book's comparison with the generic pairs: for one pair, condition on the arrows into D ∪ D′, keep only a reduced pattern, weaken (C3), (C4) to blocks and drop (W); at most 4(k+1)n³ of the tuples (r, y, r′, y′) are not generic; along n*_k the total is at most 512e³k⁴(2/e)^k → 0. The book's claim about the ratio for the coincidences is thus bypassed, neither confirmed nor refuted.
+- **Assembly** (`s229se_stageE_of_two`): Lemma 3 now follows from the two pieces still open, case (ii) (`s229se_Piece2`) and the likelihood ratio of the generic pairs of case (iii) (`s229se_Piece3Ratio`), the core of the second moment.
+- No error found.
+- Checks: full build clean (20,759 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the four new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
