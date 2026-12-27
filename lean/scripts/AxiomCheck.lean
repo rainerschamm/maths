@@ -1330,3 +1330,8 @@ Add each newly refereed theorem below.
 #print axioms Modal.S229S.s229sr_J_le
 #print axioms Modal.S229S.s229sr_Gam_le
 #print axioms Modal.S229S.s229sr_delta_tendsto
+#print axioms Modal.S229S.s229se_piece2
+#print axioms Modal.S229S.s229se_stageE
+#print axioms Modal.S229S.s229sb_fixed
+#print axioms Modal.S229S.s229sb_pp_num
+#print axioms Modal.S229S.s229sb_B_le

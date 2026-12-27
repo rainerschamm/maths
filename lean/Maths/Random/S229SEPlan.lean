@@ -62,7 +62,10 @@ pairs fall into four disjoint classes:
 This file proves nothing; it fixes the interfaces. The proved implications are in
 `S229SEAssem.lean`, the proved pieces in `S229SECount.lean` (`s229se_Piece3Count`) and
 `S229SECond.lean` (`s229se_Piece3Cond`, `s229se_Piece3F`); `S229SECase1.lean` reduces
-`s229se_Piece1` to `s229se_Case1Set`. Open: `Case1Set`, `Piece2`, `Piece3Ratio`, `Piece3C`.
+`s229se_Piece1` to `s229se_Case1Set`. The rest were proved later (27 December 2026):
+`Case1Set` in `S229SEFixed.lean`, `Piece3C` in `S229SECoinc.lean`, `Piece3Ratio` in
+`S229SERatio.lean`, `Piece2` in `S229SEBigSum.lean` (by a route without `ℰ^B`), where
+`s229se_stageE : s229s_StageE` is proved. The "not yet proved" notes above are from the plan.
 -/
 
 namespace Modal.S229S

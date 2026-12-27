@@ -465,3 +465,5 @@ import Maths.Random.S229SECoinc
 import Maths.Random.S229SERatioComb
 import Maths.Random.S229SERatioProb
 import Maths.Random.S229SERatio
+import Maths.Random.S229SEBigPair
+import Maths.Random.S229SEBigSum

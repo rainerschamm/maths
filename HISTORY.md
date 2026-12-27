@@ -1733,3 +1733,13 @@ The Lean statements of step 329 were read by the author on 27 December 2026.
 - No error found; the book's case (iii) is sound, with the factor 1 + o(1) uniform in i ≤ i₀. Remark: the o(1) is slow, about 8/k; an exact computation of the ratio at i = i₀ (a scratch script, not kept) gives 1.50, 1.54, 1.66, 1.16, 1.18 at k = 20, 24, 32, 40, 48, consistent with the 144/u of `thm229_check.py`.
 - The session notes for case (ii): a crude absolute bound fails there (without the window (W) the sum over the triples grows like (2/√e)^k), so the book's step Σ_t P(ℰ^B_t) ≤ C·2^{|B|} with the sharp f is needed.
 - Checks: full build clean (20,765 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the seven new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
+
+The Lean statements of step 330 were read by the author on 27 December 2026.
+
+331. Lean: the sharp form of Theorem 229, Stage E (Lemma 3) complete: case (ii) (27 December 2026; one AI session, not reviewed by a person).
+- **Case (ii)** (`lean/Maths/Random/S229SEBigPair.lean`, `S229SEBigSum.lean`; `s229se_piece2`): the pairs of triples with D′ ≠ D and |D ∩ D′| > i₀ contribute at most 2^15 k^12 e^{−k/2} → 0 along n*_k (for k ≥ 32), with a bound at every size (`s229sb_fixed`) and for one pair (`s229sb_pp_num`).
+- **Lemma 3** (`s229se_stageE : s229s_StageE`): E[Y₀²] ≤ E[Y₀] + (1 + δ_k) E[Y₀]² + δ_k along n*_k, with no open hypothesis (steps 328 to 331).
+- **Deviation:** not the book's route with the events ℰ^B and the bound Σ_t P(ℰ^B_t) ≤ C·2^{|B|}: the window (W) is dropped, the full patterns of both triples are kept, and the conditioning on the arrows into D ∪ D′ of step 329 is reused (its reduced pattern, which costs 16^i, is not); the sum over D′ charges 1/k to each point of D ∖ D′; the coincidences need no separate case. The sum over t without (W) grows like (2/√e)^k, but the choice of t′ costs 2^{−k}·poly(k), so a crude bound suffices here (step 330's warning holds for case (iii), not for case (ii)).
+- No error found; the book's case (ii) holds, and its window-preserving bound is not needed. The docstring of `S229SEPlan.lean` now says where each piece is proved.
+- Remaining for the sharp Theorem 229: Stages F (restoring (G)) and L (Lemma 1 on coordinates) and the final Paley–Zygmund step.
+- Checks: full build clean (20,769 jobs); `scripts/AxiomCheck.lean`: only standard axioms for the five new lines (the certificate axiom still only in the eight lines of S225). The Lean statements are still to be read by the author.
