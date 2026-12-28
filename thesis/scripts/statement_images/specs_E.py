@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-241 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-242 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -794,5 +794,32 @@ SPECS = {
                       'configurations independent up to 1 + O(1/k), so p_n → 1; 1,237 tail and 721 refined-tail types pass.',
         used_by='1,958 types new in the table of logic.md §7 (all of pattern (A), 1,551 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 35,910 → 37,868',
+    ),
+    242: dict(
+        kind='Theorem', title='Self-designation: a witness that is its own e₀-successor; 846 more types',
+        left=[
+            ('blob', 'S', 80, 70, 120, 56, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 85, 100, 56, 'G ⊆ U(S)', 'colour 1, g₁', 'green'),
+            ('dot', 'r', 45, 175, '', W0), ('text', 33, 180, 'r', 12, 'end'),
+            ('dot', 'w1', 160, 220, '', W0), ('text', 160, 245, 'w₁: (0,{g₀,e₀}), designated, no arrow into S', 11, 'middle'),
+            ('dot', 'w2', 265, 175, '', 'ink'), ('text', 265, 162, 'w₂', 12, 'middle'),
+            ('all', 'r', 'w1'), ('all', 'r', 'w2'), ('loop', 'w1'),
+            ('none', 'r', 'S'), ('none', 'w2', 'S'),
+        ],
+        left_heading='The scheme of the example τ° (with the loop at w₁)',
+        left_caption='w₁ sees itself, so it has an e₀-successor without z; z would halve the pool (q: 1/4 → 1/8) '
+                     'and add bad profiles (λ: 1/4 → 3/8).',
+        right=[
+            ('text', 15, 45, 'τ°: λ = q = 1/4, one pattern (C, λ₂) = (1, 1/4)', 12),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (4 * math.log(2)) - 1, 1, 12, -0.6, 1.4),
+                                       curve(lambda t: max(0.0, (math.log(4 / t) - 1 + t / 4) / math.log(2)), 1, 12, -0.6, 1.4)],
+             'θ', 'Ψ(id, θ) (blue) against τ(θ/4) (orange)',
+             [(at(1.522, 1, 12), '1.52'), (at(4, 1, 12), '4'), (at(10.71, 1, 12), '10.71')], at(0, -0.6, 1.4)),
+            ('math', 20, 240, "window (1.52, 10.71): all sizes; with z: value 0", 12),
+        ],
+        right_caption='(K2) of Theorem 240 or (K2′) of Theorem 241 on the extended schemes; every new scheme has '
+                      'exactly one looped witness and no z. 389 in the range of 240, 457 need the tail of 241.',
+        used_by='846 types new in the table of logic.md §7 (all of pattern (A), 771 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 37,868 → 38,714',
     ),
 }

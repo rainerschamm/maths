@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 242</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">Self-designation: a witness that is its own e₀-successor; 846 more types</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">The scheme of the example τ° (with the loop at w₁)</text>
+<ellipse cx="100.0" cy="128.0" rx="60.0" ry="28.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="100.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="100.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points, d₁</text>
+<ellipse cx="250.0" cy="143.0" rx="50.0" ry="28.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="250.0" y="143.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">G ⊆ U(S)</text>
+<text x="250.0" y="159.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">colour 1, g₁</text>
+<circle cx="65.0" cy="233.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="65.0" y="222.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="53.0" y="238.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">r</text>
+<circle cx="180.0" cy="278.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="180.0" y="267.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="180.0" y="303.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">w₁: (0,{g₀,e₀}), designated, no arrow into S</text>
+<circle cx="285.0" cy="233.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="285.0" y="222.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="285.0" y="220.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">w₂</text>
+<path d="M72.4,235.9 Q121.6,255.1 170.7,274.4" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M73.0,233.0 Q174.0,233.0 275.0,233.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M176.0,269.0 C164.0,249.0 196.0,249.0 184.0,269.0" fill="none" stroke="#222" stroke-width="1.6" marker-end="url(#ah)"/>
+<path d="M67.5,225.4 Q78.8,191.5 90.1,157.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M74.8,187.5 L82.8,195.5 M74.8,195.5 L82.8,187.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M278.0,229.1 Q208.9,189.8 139.8,150.6" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M204.9,185.8 L212.9,193.8 M204.9,193.8 L212.9,185.8" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">w₁ sees itself, so it has an e₀-successor</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">without z; z would halve the pool (q: 1/4 →</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">1/8) and add bad profiles (λ: 1/4 → 3/8).</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">τ°: λ = q = 1/4, one pattern (C, λ₂) = (1, 1/4)</text>
+<line x1="370" y1="212.5" x2="690" y2="212.5" stroke="#888" stroke-width="1"/>
+<text x="366.0" y="216.5" font-size="10" text-anchor="end" fill="#888" font-weight="normal" font-style="normal">0</text>
+<line x1="370" y1="238" x2="690" y2="238" stroke="#222" stroke-width="1.2"/>
+<line x1="370" y1="153" x2="370" y2="238" stroke="#222" stroke-width="1.2"/>
+<path d="M370.0,209.0 L374.0,203.2 L378.0,198.3 L382.0,194.2 L386.0,190.6 L390.0,187.5 L394.0,184.8 L398.0,182.4 L402.0,180.4 L406.0,178.6 L410.0,177.1 L414.0,175.7 L418.0,174.6 L422.0,173.6 L426.0,172.7 L430.0,172.0 L434.0,171.4 L438.0,170.9 L442.0,170.6 L446.0,170.3 L450.0,170.1 L454.0,170.0 L458.0,170.0 L462.0,170.0 L466.0,170.2 L470.0,170.3 L474.0,170.6 L478.0,170.9 L482.0,171.2 L486.0,171.6 L490.0,172.0 L494.0,172.5 L498.0,173.1 L502.0,173.6 L506.0,174.2 L510.0,174.9 L514.0,175.5 L518.0,176.2 L522.0,177.0 L526.0,177.8 L530.0,178.6 L534.0,179.4 L538.0,180.2 L542.0,181.1 L546.0,182.0 L550.0,182.9 L554.0,183.9 L558.0,184.8 L562.0,185.8 L566.0,186.8 L570.0,187.9 L574.0,188.9 L578.0,190.0 L582.0,191.1 L586.0,192.2 L590.0,193.3 L594.0,194.4 L598.0,195.5 L602.0,196.7 L606.0,197.9 L610.0,199.1 L614.0,200.3 L618.0,201.5 L622.0,202.7 L626.0,204.0 L630.0,205.2 L634.0,206.5 L638.0,207.8 L642.0,209.0 L646.0,210.3 L650.0,211.7 L654.0,213.0 L658.0,214.3 L662.0,215.6 L666.0,217.0 L670.0,218.3 L674.0,219.7 L678.0,221.1 L682.0,222.5 L686.0,223.9 L690.0,225.3" fill="none" stroke="#0072B2" stroke-width="2"/>
+<path d="M370.0,173.5 L374.0,179.3 L378.0,184.2 L382.0,188.3 L386.0,191.9 L390.0,195.0 L394.0,197.7 L398.0,200.1 L402.0,202.1 L406.0,203.9 L410.0,205.4 L414.0,206.8 L418.0,207.9 L422.0,208.9 L426.0,209.8 L430.0,210.5 L434.0,211.1 L438.0,211.6 L442.0,211.9 L446.0,212.2 L450.0,212.4 L454.0,212.5 L458.0,212.5 L462.0,212.5 L466.0,212.3 L470.0,212.2 L474.0,211.9 L478.0,211.6 L482.0,211.3 L486.0,210.9 L490.0,210.5 L494.0,210.0 L498.0,209.4 L502.0,208.9 L506.0,208.3 L510.0,207.6 L514.0,207.0 L518.0,206.3 L522.0,205.5 L526.0,204.7 L530.0,203.9 L534.0,203.1 L538.0,202.3 L542.0,201.4 L546.0,200.5 L550.0,199.6 L554.0,198.6 L558.0,197.7 L562.0,196.7 L566.0,195.7 L570.0,194.6 L574.0,193.6 L578.0,192.5 L582.0,191.4 L586.0,190.3 L590.0,189.2 L594.0,188.1 L598.0,187.0 L602.0,185.8 L606.0,184.6 L610.0,183.4 L614.0,182.2 L618.0,181.0 L622.0,179.8 L626.0,178.5 L630.0,177.3 L634.0,176.0 L638.0,174.7 L642.0,173.5 L646.0,172.2 L650.0,170.8 L654.0,169.5 L658.0,168.2 L662.0,166.9 L666.0,165.5 L670.0,164.2 L674.0,162.8 L678.0,161.4 L682.0,160.0 L686.0,158.6 L690.0,157.2" fill="none" stroke="#D55E00" stroke-width="2"/>
+<line x1="385.2" y1="153" x2="385.2" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="385.2" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">1.52</text>
+<line x1="457.3" y1="153" x2="457.3" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="457.3" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">4</text>
+<line x1="652.5" y1="153" x2="652.5" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="652.5" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">10.71</text>
+<text x="690.0" y="252.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">θ</text>
+<text x="366.0" y="135.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">Ψ(id, θ) (blue) against τ(θ/4) (orange)</text>
+<rect x="332.0" y="283.0" width="350.1" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">window (1.52, 10.71): all sizes; with z: value 0</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">(K2) of Theorem 240 or (K2′) of Theorem 241 on the extended schemes;</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">every new scheme has exactly one looped witness and no z. 389 in the</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">range of 240, 457 need the tail of 241.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: 846 types new in the table of logic.md §7 (all of pattern (A), 771 at all sizes); their formulae ∉</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">ML^as and ∉ Λ; realised: 37,868 → 38,714</text>
+</svg>
