@@ -1,6 +1,6 @@
 % Chapter 14 of Part 1. Plan: thesis/outline.md, chapter 14.
 % STATUS: refereed by two AI sessions (12 December 2026; no mathematical error in the statements; the constant of 231 for tau_2'' corrected to 0.0213; a wrong divisor in a lemma proof corrected; notation and counts fixed), not reviewed by a person.
-% Sources: statements 222-224, 226-235, 238; thesis/logic.md section 7; thesis/depth-three-types.md. Parts drafted by
+% Sources: statements 222-224, 226-235, 238, 240 (added 28 December 2026, not yet refereed as part of the chapter); thesis/logic.md section 7; thesis/depth-three-types.md. Parts drafted by
 % AI sessions from the statement files, assembled and edited; the table and the section on the types with g_1 written
 % from logic.md and depth-three-types.md.
 
@@ -8,7 +8,7 @@
 
 By \cref{prop:between}, $\MLas$ lies between $L$ and the logic $\Lam$ of the finite frames that are not absent, and by \cref{ch:conjecture-4-5-fails} it is strictly larger than $L$. The remaining candidate for a description of $\MLas$ is the finite frame property, $\MLas=\Lam$. By \cref{prop:types} it holds at depth $3$ with one variable if and only if every 3-type with one variable that random frames realise with probability not tending to $0$ is realised by some finite frame that is not absent. This chapter decides that question for most of the $65{,}761$ normal forms.
 
-The method is the same for every type. If random frames realise a type, one finds the configuration that realises it, proves by a second moment that the configuration exists, and then reads off a finite frame from the configuration and proves that frame not absent. \Cref{sec:realisation-criterion,sec:more-realisation} give three general realisation criteria of this kind, which together with the known small frames cover all but ten of the $34{,}926$ normal forms now known to be realised by a frame that is not absent; the ten are $T_2$, $T_3$ (\cref{ch:types-of-depth-three}) and the eight types of \cref{sec:tau2,sec:siblings,sec:psi12,sec:last-without-g1}. \Cref{sec:tau2,sec:siblings,sec:psi12,sec:last-without-g1} treat the types without the 1-type $g_1$ that the general criteria leave: some are realised only at a sparse set of sizes or only with probability bounded away from $1$, and need frames read off with sign patterns of the class sizes. With \Sref{238} every type without $g_1$ is classified. \Cref{sec:depth-three-table} gives the table of all normal forms, and \cref{sec:types-with-g1} describes what is left: $8{,}673$ normal forms, all containing $g_1$.
+The method is the same for every type. If random frames realise a type, one finds the configuration that realises it, proves by a second moment that the configuration exists, and then reads off a finite frame from the configuration and proves that frame not absent. \Cref{sec:realisation-criterion,sec:more-realisation} give four general realisation criteria of this kind, which together with the known small frames cover all but eleven of the $35{,}910$ normal forms now known to be realised by a frame that is not absent; the eleven are $T_2$, $T_3$, $T_4$ (\cref{ch:types-of-depth-three}) and the eight types of \cref{sec:tau2,sec:siblings,sec:psi12,sec:last-without-g1}. \Cref{sec:tau2,sec:siblings,sec:psi12,sec:last-without-g1} treat the types without the 1-type $g_1$ that the general criteria leave: some are realised only at a sparse set of sizes or only with probability bounded away from $1$, and need frames read off with sign patterns of the class sizes. With \Sref{238} every type without $g_1$ is classified. \Cref{sec:depth-three-table} gives the table of all normal forms, and \cref{sec:types-with-g1} describes what is left: $7{,}689$ normal forms, all containing $g_1$.
 
 No counterexample to the finite frame property is known. Every realisation proved so far has come with a frame that is not absent.
 
@@ -359,15 +359,15 @@ The type at $r$ can also be read off the table directly. Under $\mathcal V$: $j_
 \emph{What it says for the finite frame property.} \Sref{224} removes the $12{,}083$ types of \Sref{223}(c) that no frame known before realises from the types that could be counterexamples to the finite frame property. Every type that random frames are now known to realise by a configuration of \Sref{223} is also realised by a frame that is not absent: no counterexample can come from this criterion. The current counts are in the table of this chapter. Other $p$ have not been worked out.
 \end{remark}
 
-% Chapter 14, part B: Two more realisation criteria. Drafted from statements 226, 227; not reviewed by a person.
+% Chapter 14, part B: Three more realisation criteria. Drafted from statements 226, 227 and (part B2) 240; not reviewed by a person.
 
-\section{Two more realisation criteria}\label{sec:more-realisation}
+\section{Three more realisation criteria}\label{sec:more-realisation}
 
-The criterion of \Sref{223} has a large independent block $S$ of type $d_1$, of about $\log n$ points, and a bounded set $G$ of type $g_1$. Its hypothesis (H3) is the price of every special point that is cut off from $S$: each such block of arrows costs a factor $n^{-1}$, which the count of $S$, only exponential in $k$, must cover. This section gives two variants. In the first (\Sref{226}) the roles of the two blocks are exchanged: a large set $G$ of colour $1$ that almost every point sees, and a bounded independent set $D$. The number of choices of $G$ is superpolynomial, so every cost that is a power of $n$ is paid and there is no hypothesis like (H3). In the second (\Sref{227}) there is no set $G$ at all: the colour $1$ is put also on the points that $S$ does not hit, and the points of type $e_0$ are special points chosen in advance.
+The criterion of \Sref{223} has a large independent block $S$ of type $d_1$, of about $\log n$ points, and a bounded set $G$ of type $g_1$. Its hypothesis (H3) is the price of every special point that is cut off from $S$: each such block of arrows costs a factor $n^{-1}$, which the count of $S$, only exponential in $k$, must cover. This section gives three variants. In the first (\Sref{226}) the roles of the two blocks are exchanged: a large set $G$ of colour $1$ that almost every point sees, and a bounded independent set $D$. The number of choices of $G$ is superpolynomial, so every cost that is a power of $n$ is paid and there is no hypothesis like (H3). In the second (\Sref{227}) there is no set $G$ at all: the colour $1$ is put also on the points that $S$ does not hit, and the points of type $e_0$ are special points chosen in advance. The third (\Sref{240}) extends the second: the arrows from $r$ into $S$ and into the points of colour $1$ that $S$ misses are restricted to points whose $2$-type lies in $T$, and the second moment is taken over overlap patterns of the special points.
 
 Throughout the section $p=\frac12$ and logarithms are to base $2$. The $1$-types $g_0,g_1,d_1,e_0$ are those of \cref{def:one-types}; a $2$-type is written $(c,X)$ with $X$ a set of $1$-types, and a $3$-type $\tau=(c,T)$ with $T$ a set of $2$-types. The notions of a scheme, its special points and witnesses, profiles and their weights, $e_0$-like profiles, forbidden points, configurations $Z$ and the events $D_Z$, the bulk, and genericity are as in \Sref{223} and \Sref{224}; we say what changes. As in \Sref{223} we write $\nu$ for the probability that a given outside point is forbidden (it is $2^{-k}\lambda$ in \Sref{223}). The letter $\pi$ denotes a profile, as in \Sref{223}, not the Poisson weights of \cref{ch:no-limiting-probability}.
 
-The types covered by both criteria were found by computer searches over all $65{,}761$ normal forms; the counts below are computations.
+The types covered by these criteria were found by computer searches over all $65{,}761$ normal forms; the counts below are computations.
 
 \subsection{A near-dominating set}
 
@@ -639,6 +639,233 @@ A computer search over all normal forms, with at most ten witnesses, finds admis
 
 \begin{remark}[why it works]\label{rem:227-why}
 In \Sref{223} a point of type $e_0$ is a point that misses $S$, $G$ and the special points of colour $1$. There are about $\theta m_ek$ of them, and the bulk sees them unless that number is below $\log n$. Here the points that $S$ does not hit are coloured $1$; they are more than $\log n$ (this is $\theta>2^e$), so every point sees them, and no point outside $Z$ has the type $e_0$. The type $e_0$ comes only from the designated special points, and $W$ is defined so as to avoid their successors. So a designated point costs only its one block of prescribed absent arrows $x\not\to S$, and its predecessors see $e_0$ through it. Colouring $W$ gives the successors of $r$ the $1$-type $g_1$ without a set $G$.
+\end{remark}
+
+% Chapter 14, part B2: An abundant point r. Drafted from statement 240 (28 December 2026); not reviewed by a person.
+% Local renamings against the statement file (to avoid clashes inside the chapter):
+%   the witnesses W are W_\Sigma (as in S227); the colour of a special point p is c_p, its cost c_p is \bar b_p;
+%   L_D is \eta_D; w_G is \beta_G; the pool fraction q is q_G (|Q| is always written |Q|); q_0 is \nu, q_v is \nu_v;
+%   C(\mu) is \Gamma(\mu) (C is a constant); T_2(\Sigma) is T^\circ(\Sigma); \gamma(A) and \sigma_S(I) are s_G(A) and s_S(I);
+%   in Lemma 1, K = S\S' has h points, J is P_{S'}, X is Q_S, F is S'_{out}, u_X is m_S; the shape is \varsigma (\pi is a profile here); \kappa_Q is \iota_Q (\kappa is the kernel formula); the events (Y1)-(Y5) are (R1)-(R5);
+%   in the frames, \nu_A and \gamma_A are \hat n_A and \hat g_A, w_I is \omega_I, M is \mathcal M, \eta (S224) is \xi; L_D is not \Delta_D (ch. 13, S239).
+
+\subsection{An abundant point \texorpdfstring{$r$}{r}}\label{sec:abundant-r}
+
+The criterion of \Sref{227} pays for every special point that is cut off from $S$ in both directions with a factor $n^{-1}$, and for the forbidden points with $e^{-u\lambda}$, once, through the count of $S$. Two changes make it reach further. First, the arrows from $r$ into $S$ and into the points of colour $1$ that $S$ misses are restricted to points whose $2$-type lies in $T$: $r$ sees only such points, not necessarily all of them. Such an $r$ is cheap, a fraction of a block instead of a block. Second, the second moment is taken over $S$ and the special points jointly, with \emph{overlap patterns} that record which special points two configurations share. Two configurations with different points $r$ have independent forbidden events, so $r$ pays for $\lambda$ only in the patterns that contain it, and there its own low cost is credited. The resulting criterion contains \Sref{227} and realises $984$ normal forms that were unclassified, all of pattern (A) of \cref{sec:types-with-g1}.
+
+In this subsection the set of the points of colour $1$ among the points that $S$ misses is called $G$ (it is the set $W$ of \Sref{227}), and the set of the witnesses is $W_\Sigma$.
+
+\begin{definition}\label{def:240-scheme}
+Let $\tau=(c,T)$ be a $3$-type. A \emph{scheme} for $\tau$ (in the sense of this subsection) is $\Sigma=(\rho_S,\rho_G,z,\ell,W_\Sigma)$ with $\rho_S\in\{\mathrm{none},\mathrm{part}\}$, $\rho_G\in\{\mathrm{excl},\mathrm{part}\}$, $z,\ell\in\{0,1\}$, and $W_\Sigma\subseteq T$ a set of $2$-types each containing $g_0$. It describes a configuration of an independent set $S$ of $k$ points and the following \emph{special points} $P$:
+\begin{itemize}
+\item the point $r$, of colour $c$; it has arrows into $S$ iff $\rho_S=\mathrm{part}$, it is \emph{excluded} iff $\rho_G=\mathrm{excl}$, and it has a loop iff $\ell=1$;
+\item one \emph{witness} $w_\sigma$ for each $\sigma=(c_\sigma,X)\in W_\Sigma$, of colour $c_\sigma$, with arrows into $S$ iff $d_1\in X$, and excluded iff $g_1\notin X$;
+\item if $z=1$, an auxiliary point $z$ of colour $0$, without arrows into $S$, excluded.
+\end{itemize}
+Write $c_p$ for the colour of a special point $p$, and $P_1$, $P_0$ for the special points of colour $1$ and $0$. A special point is \emph{designated} if it has the colour $0$, is excluded, has no arrows into $S$ and has no arrow to a special point of colour $1$. The arrows among the points of $P$ are exactly: from $r$ to every witness; from $r$ to itself iff $\ell=1$; and from each witness with $e_0\in X$ to every designated point other than itself. The scheme is \emph{admissible} if every witness with $e_0\in X$ has a designated point other than itself. The $1$-type $t(p)$ of a special point $p$ is $(c_p,\{0,1\})$ if $p$ has arrows into $S$, is not excluded, or has an arrow to a special point of colour $1$ (for $r$ with a loop and $c=1$, to itself); otherwise it is $(c_p,\{0\})$. The designated points have the type $e_0$.
+
+\emph{Profiles.} For $A\subseteq P$ put $\operatorname{seen}(A)=\{t(p):p\in A\}$, and
+\begin{itemize}
+\item the \emph{small $2$-type} $s(A)=(0,\{g_0,g_1\}\cup\operatorname{seen}(A))$; the set $A$ is \emph{bad} if $s(A)\notin T$;
+\item the \emph{$G$-type} $s_G(A)=(1,\{g_0,g_1,d_1\}\cup\operatorname{seen}(A))$;
+\item for $I\subseteq P_0$, the \emph{$S$-type} $s_S(I)=(1,\{g_0\}\cup\operatorname{seen}(I))$.
+\end{itemize}
+
+\emph{The numbers of the scheme.} Let $e'$ be the number of excluded special points other than $r$, and
+\[
+\lambda=2^{-|P|-1}\#\{A\subseteq P:s(A)\notin T\},\qquad\beta_G=2^{-|P|}\#\{A\subseteq P:s_G(A)\in T\};
+\]
+$q_D=1-2^{-|P_0|-1}\#\{I\subseteq P_0:s_S(I)\notin T\}$ if $\rho_S=\mathrm{part}$ and $q_D=1$ otherwise, and $\eta_D=\log(1/q_D)\in[0,1]$; the \emph{pool fraction} $q_G=2^{-e'}\cdot\frac12$ if $\rho_G=\mathrm{excl}$ and $q_G=2^{-e'}\cdot\frac{1+\beta_G}2$ if $\rho_G=\mathrm{part}$. A special point $p$ has $b_p=[c_p=1]+[p\text{ has no arrows into }S]$ \emph{blocks} and the \emph{cost} $\bar b_p=b_p$ for $p\ne r$, $\bar b_r=b_r+[\rho_S=\mathrm{part}]\,\eta_D$. We require that some $s_S(I)$ lies in $T$ if $\rho_S=\mathrm{part}$ and that $\beta_G>0$ if $\rho_G=\mathrm{part}$ (otherwise take $\mathrm{none}$, $\mathrm{excl}$).
+
+$T^\circ(\Sigma)$ is the union of: the \emph{bulk $2$-types} $(0,\{g_0,g_1,d_1\}\cup\operatorname{seen}(A))$ for all $A\subseteq P$; the small $2$-types $s(A)$ that lie in $T$; if $\rho_G=\mathrm{part}$, the $G$-types $s_G(A)$ that lie in $T$; if $\rho_S=\mathrm{part}$, the $S$-types $s_S(I)$ that lie in $T$; $W_\Sigma$; and, if $\ell=1$, the \emph{loop type} $(c,\{g_0\}\cup\{g_1:\rho_G=\mathrm{part}\}\cup\{d_1:\rho_S=\mathrm{part}\}\cup\{t(w):w\text{ a witness}\}\cup\{t(r)\})$.
+\end{definition}
+
+So $2^{-k}\lambda$ will be the probability that a point is forbidden, $q_D$ the probability of the condition on $r$ at a point of $S$, and $q_Gk\theta$ the typical size of $G$. For $\rho_S=\mathrm{none}$ the cost of $r$ is $[c=1]+1$, and for $\rho_S=\mathrm{part}$ it is $[c=1]+\eta_D$, which is less than $1$ for $c=0$.
+
+\begin{definition}\label{def:240-patterns}
+A \emph{pattern} is a partial injective map $\mu$ from $P$ to $P$ (it will say which role of a second configuration $Z'$ sits on which special point of $Z$); $Q=\operatorname{dom}\mu$. Put
+\[
+\Gamma(\mu)=\sum_{\rho\in Q}(\bar b_\rho-1)+[\rho_S=\mathrm{part},\ r\notin Q,\ Q\cap P_0\ne\emptyset]\,\eta_D,\qquad\lambda_2(\mu)=f_\mu\cdot\Pr(A\text{ bad and }A'\text{ bad}),
+\]
+with $f_\mu=\frac12$ if $\mu(r)=r$ and $f_\mu=\frac14$ otherwise, where $A\subseteq P$ contains each point independently with probability $\frac12$, and $A'$ (read with the $1$-types $t(\rho)$ of the roles) contains a role $\rho\in Q$ iff $\mu(\rho)\in A$, and each role $\rho\notin Q$ independently with probability $\frac12$. For $\theta>0$ let
+\[
+\Psi(\mu,\theta)=\log(e\theta)-\frac{\theta\,\lambda_2(\mu)}{\ln2}-\Gamma(\mu).
+\]
+\end{definition}
+
+The identity pattern has $\lambda_2=\lambda$ and $\Gamma=\sum_p(\bar b_p-1)$, so $\Psi(\mathrm{id},\theta)$ is the exponent of the first moment; the empty pattern has $\lambda_2=\lambda^2$ and $\Gamma=0$. Since $s(A)$ always contains $g_0$ and $g_1$, whether $A$ is bad depends only on whether it contains a point of type $d_1$ and one of type $e_0$, which makes the maximum over the patterns easy to compute.
+
+\begin{theorem}\stno{240}\label{thm:abundant-r}
+Let $p=\frac12$. Let $\tau=(c,T)$ and let $\Sigma$ be an admissible scheme for $\tau$ with
+\begin{itemize}
+\item[(K1)] $T^\circ(\Sigma)=T$;
+\item[(K2)] at $\theta$: $\theta q_G>1$, and $\Psi(\mu,\theta)>0$ for every pattern $\mu$.
+\end{itemize}
+\begin{enumerate}[label=(\alph*)]
+\item Along $n_k=\lceil\theta k2^k\rceil$ the probability that $\G_{n_k}$ realises $\tau$ tends to $1$. So $\neg\hat\tau\notin\MLas$.
+\item The set of the $\theta$ with (K2) is an open interval. If it contains $[\theta_1,\theta_2]$ with $\theta_2>2\theta_1$, the probability that $\G_n$ realises $\tau$ tends to $1$ along all $n$, and $\neg\hat\tau$ is in none of the logics $\MLd$, $\MLas_A$ ($A$ infinite).
+\item For all but finitely many $\theta$ with (K2) the frame $\F^\circ_{\Sigma,\theta}$ defined in the proof has a partition with probability tending to $1$ along $n_k$, so it is not absent, and under the valuation $\mathcal V^\circ$ defined there its point $r$ has the type $\tau$. So $\neg\hat\tau\notin\Lam$.
+\end{enumerate}
+The same holds for the type obtained by exchanging the colours.
+\end{theorem}
+
+\statementfigure{240}{Left, the configuration of \cref{thm:abundant-r}: the independent set $S$ of type $d_1$, the set $G$ of the points of colour $1$ among the points that $S$ misses, the point $r$, which sees only the points of $S$ and of $G$ with a good profile, a designated point of type $e_0$, and the bulk. Right, for the example $\tau_\star$, the window of $\theta$ between $\theta q_G=1$ and the zero of $\Psi(\mathrm{id},\theta)$. In the figure the scheme is written with $W$ for $W_\Sigma$, and the pool fraction $q_G$ is $q$.}{fig:240}
+
+\emph{An example.} Let $X=(0,\{g_0,g_1,d_1\})$ and $X^e=(0,\{g_0,g_1,d_1,e_0\})$ (as in \cref{sec:types-with-g1}), and
+\[
+\tau_\star=\bigl(0,\{X^e,X,(1,\{g_0,e_0\}),(1,\{g_0,g_1\})\}\bigr),
+\]
+one of the types left unclassified after \Sref{239} (it is not the type $\tau^*$ of \Sref{215}). Take $\rho_S=\mathrm{part}$, $\rho_G=\mathrm{excl}$, $z=1$, $\ell=0$, $W_\Sigma=\{(1,\{g_0,g_1\})\}$. Then $t(r)=g_0$; the witness $w$ has colour $1$, no arrows into $S$, and is not excluded ($t(w)=g_1$, $\bar b_w=2$); $z$ is designated ($e_0$, $\bar b_z=1$); and $P_0=\{r,z\}$. The bulk $2$-types are $X$ and $X^e$; no small $2$-type lies in $T$, so $\lambda=\frac12$; the $S$-types are $(1,\{g_0\})\notin T$ (for $z\notin I$) and $(1,\{g_0,e_0\})\in T$, so $q_D=\frac34$ and $\bar b_r=\log\frac43\approx0.415$; and $q_G=\frac14$. (K1) holds. Every $A$ is bad, so $\lambda_2(\mu)=\frac12$ if $\mu(r)=r$ and $\frac14$ otherwise. Only $\theta q_G>1$ and the identity pattern ($\Gamma=\log\frac43$, $\lambda_2=\frac12$), with the patterns that agree with it on $r$ and $w$, bind: (K2) holds exactly for $4<\theta<4.378$, with $\max_\theta\min_\mu\Psi\approx0.142$ as $\theta\to4$. The pattern $\mu=\{w\mapsto w,z\mapsto z\}$ has $\Gamma=1+\log\frac43$ and $\lambda_2=\frac14$, and $\Psi\approx0.585$ at $\theta=4$. With every $\lambda_2$ replaced by $\lambda$, as in \cref{lem:223-second}, it would have $\Psi=\log(4e)-4\cdot\frac12/\ln2-1-\log\frac43\approx-0.858<0$ at the best $\theta=4$. So the type needs the abundance of $r$, and no earlier theorem covers it.
+
+\begin{proof}
+\emph{The configuration.} A configuration is $Z=(S,P)$: a set $S$ of $k$ points and distinct points for the roles of $P$, all different. Write $U(S)$ for the set of the points outside $Z$ that no point of $S$ has an arrow to; for $v\notin Z$ let $A(v)=\{p\in P:v\to p\}$ be its \emph{profile}, and for $x\in S$ let $I(x)=\{p\in P_0:x\to p\}$. Let
+\[
+G=\{v\in U(S):\text{no excluded special point sees }v,\text{ and }s_G(A(v))\in T\text{ if }r\to v\},
+\]
+and take the valuation true exactly on $S\cup G\cup P_1$. Let $D_Z$ be the event that
+\begin{itemize}
+\item[(R1)] no point of $S$ has an arrow to a point of $S\cup P_1$ (loops included);
+\item[(R2)] a special point without arrows into $S$ has no arrow to a point of $S$;
+\item[(R3)] if $\rho_S=\mathrm{part}$: for every $x\in S$, if $r\to x$ then $s_S(I(x))\in T$;
+\item[(R4)] the arrows among the points of $P$ are exactly those of the scheme;
+\item[(R5)] no \emph{small} point $v$ (outside $Z$, without an arrow into $S$) is \emph{forbidden}, that is, has $r\to v$ and $s(A(v))\notin T$.
+\end{itemize}
+$G$ does not enter $D_Z$; it is a function of the arrows. (R1) and (R2) prescribe $k^2+k\sum_pb_p$ arrows and (R4) a constant number $\alpha_0$. The events (R3) for different $x$ concern disjoint sets of arrows ($r\to x$ and the arrows from $x$ to $P_0$), each of probability $q_D$ (the $S$-type is bad with probability $2(1-q_D)$, and then $r\not\to x$ with probability $\frac12$), and they are disjoint from the prescribed arrows (for $c=1$ the arrow $x\to r$ is prescribed absent and $r\notin P_0$). The event (R5) at $v\notin Z$ has probability $\nu=2^{-k}\lambda$ and concerns the arrows from $v$ into $S\cup P$ and $r\to v$; different $v$ concern different arrows. Hence
+\[
+\Pr(D_Z)=2^{-k^2-k\sum_pb_p-\alpha_0}\,q_D^{\,k}\,(1-\nu)^{n-k-|P|}.
+\]
+Let $Y$ be the number of configurations with $D_Z$, $u=n2^{-k}$ and $M=\binom nk2^{-k^2}=2^{k\log(e\theta)+O(\log k)}$. As in \Sref{223},
+\[
+\log\E Y=k\Bigl(\log(e\theta)-\frac{\theta\lambda}{\ln2}+\sum_{p\in P}(1-\bar b_p)\Bigr)+O(\log k)=k\,\Psi(\mathrm{id},\theta)+O(\log k)\to\infty.
+\]
+
+\begin{lemma}[the second moment]\label{lem:240-second}
+Under (K2), $\E[Y^2]\le(1+o(1))(\E Y)^2$ along $n_k$.
+\end{lemma}
+
+\begin{proof}
+As in \cref{lem:223-second}, $\E[Y^2]/(\E Y)^2$ is the average over $Z'$ of $R(Z,Z')=\Pr(D_Z\cap D_{Z'})/(\Pr(D_Z)\Pr(D_{Z'}))$ for a fixed $Z$. One inequality is used throughout. \emph{(Shared coins.)} If an event $\mathcal E$ depends on a set $\mathcal A\cup\mathcal S$ of arrows and $\mathcal E'$ on $\mathcal A'\cup\mathcal S$, with $\mathcal A,\mathcal A',\mathcal S$ disjoint, then $\Pr(\mathcal E\cap\mathcal E')\le\Pr(\mathcal E)\max_{\mathcal S}\Pr(\mathcal E'\mid\mathcal S)\le2^{|\mathcal S|}\Pr(\mathcal E)\Pr(\mathcal E')$.
+
+\emph{The outside points.} For $v\notin Z\cup Z'$ the conditions (R5) of $Z$ and $Z'$ concern the arrows from $v$ into $S\cup S'\cup P\cup P'$ and $r\to v$, $r'\to v$, which neither configuration otherwise involves. Dropping (R5) at the points of $Z\cup Z'$,
+\[
+R(Z,Z')\le(1+o(1))\,R_0(Z,Z')\prod_{v\notin Z\cup Z'}\frac{1-2\nu+\nu_v}{(1-\nu)^2},
+\]
+where $R_0$ is the ratio for (R1) to (R4) and $\nu_v$ is the probability that $v$ is forbidden for both.
+
+\emph{The overlap.} Let $i=|S'\cap Z|$ and let $Q$ be the set of the roles of $Z'$ whose point lies in $Z$. Then $R_0\le C\,2^{i^2+i(b_Q+[Q\ne\emptyset])}$ with $b_Q=\sum_{\rho\in Q}b_\rho\le2|Q|$ and $C$ depending only on $|P|$. The arrows inside $S'\cap Z$ give at most $2^{i^2}$. For $x\in S\cap S'$ let $\Lambda_x,\Lambda'_x$ be the parts of the two events on the arrows between $x$ and the points of $P\cup P'\cup(S\setminus S')\cup(S'\setminus S)$. The part of $\Lambda'_x$ on arrows to points outside $Z$ is independent of $\Lambda_x$; the blocks of the roles in $Q$ have probability $2^{-b_Q}$; and the event (R3) of $Z'$ at $x$ uses the arrows $r'\to x$ and $x\to P'_0$, disjoint from all blocks, and is independent of everything else unless $r'$ or a colour-$0$ role lies in $Q$. Dropping the shared parts of $\Lambda'_x$,
+\begin{equation}\label{eq:240-one}
+\frac{\Pr(\Lambda_x\cap\Lambda'_x)}{\Pr(\Lambda_x)\Pr(\Lambda'_x)}\le2^{b_Q}\,q_D^{-\iota_Q},\qquad\iota_Q=[\rho_S=\mathrm{part}\text{ and }(r'\in Q\text{ or a colour-$0$ role lies in }Q)],
+\end{equation}
+where the arrows between $x$ and the points of $S'\cap P$ are counted in $i^2$; the remaining arrows shared by the two events join two of the boundedly many points of $(S'\cap P)\cup(P'\cap Z)$, and the shared-coins inequality gives the constant $C$. As $q_D\ge\frac12$, \eqref{eq:240-one} is at most $2^{b_Q+1}$, and $\iota_Q=0$ when $Q=\emptyset$. For $v\notin Z\cup Z'$, being forbidden for $Z'$ needs no arrow from $v$ into $S'\setminus Z$, so $\nu_v\le2^{-(k-i)}\nu$.
+
+\emph{Small overlaps}, $i\le i_0=k-\lceil2\log k\rceil$. The computation of \cref{lem:223-second} applies with the $\ell_Q$ of \Sref{223} replaced by $b_Q+1$ when $Q\ne\emptyset$: the contribution of $(i,Q)$ is at most $C(2^{|Q|+2}/u)^i(2/(uk))^{|Q|}$ for $Q\ne\emptyset$ and at most $C(2/u)^i$ for $Q=\emptyset$, $i\ge1$, and the product over the outside points is $1+o(1)$. Summed, this is $O(1/u)\to0$; the term $i=0$, $Q=\emptyset$ is at most $1+o(1)$.
+
+\emph{Large overlaps}, $i>i_0$. Let $h=|S\setminus S'|<\lceil2\log k\rceil+|P|$, $P_{S'}=P\cap S'$ (the special points of $Z$ in $S'$), $Q_S$ the set of the roles of $Z'$ whose point lies in $S$, $\mu$ the map from the roles of $Z'$ whose point is a special point of $Z$ to that point, and $S'_{\rm out}=S'\setminus Z$; so $h=|P_{S'}|+|S'_{\rm out}|$, $|Q_S|\le h$ and $|P_{S'}|\le h$. For $x\in S\cap S'$ the bound \eqref{eq:240-one} now reads, with the arrows to $P_{S'}$ and to the points of $Q_S$ included,
+\[
+\frac{\Pr(\Lambda_x\cap\Lambda'_x)}{\Pr(\Lambda_x)\Pr(\Lambda'_x)}\le2^{2|P_{S'}|+\sum_{\rho\in Q_S\cup\operatorname{dom}\mu}b_\rho}\,q_D^{-\iota_{Q_S\cup\operatorname{dom}\mu}}.
+\]
+For $v\notin Z\cup Z'$: forbidden for $Z$ needs $v\not\to S$, $r\to v$ and $A(v)$ bad; for $Z'$, $v\not\to S'$, $r'\to v$ and $A'(v)$ bad. The arrows $r\to v$ and $r'\to v$ are one arrow if $r'$ sits on $r$ and two fair coins otherwise; given $v\not\to S\cup S'$, the arrows from $v$ to $P_{S'}$ and to the points of $Q_S$ are absent and the others are fair. So
+\[
+\nu_v=2^{-(k+h)}\lambda_2(\varsigma),\qquad\lambda_2(\varsigma)=f\cdot\Pr(A\text{ bad},\ A'\text{ bad}\mid v\not\to P_{S'},\ v\not\to Q_S),
+\]
+with $f=\frac12$ iff $\mu(r')=r$, where $\varsigma$ stands for the shape $(S\setminus S',P_{S'},S'_{\rm out},Q_S,\mu)$. The number of $Z'$ of a given shape is at most $\binom kh\binom{|P|}{|P_{S'}|}n^{|S'_{\rm out}|}k^{|Q_S|}|P|^{|\operatorname{dom}\mu|}n^{|P|-|Q_S|-|\operatorname{dom}\mu|}$, out of $(1+o(1))n^{|P|}\binom nk$, and the arrows inside $S\cap S'$ give $2^{(k-h)^2}$. With $2^{-2kh+2k|P_{S'}|}=2^{-2k|S'_{\rm out}|}=(u/n)^{2|S'_{\rm out}|}$, $2^{(k-h)b}\le(n/u)^b$ with $b=\sum_{\rho\in Q_S\cup\operatorname{dom}\mu}b_\rho$, $\log n=k+O(\log k)$ and $h^2\le2|P|^2+2|S'_{\rm out}|^2$, the contribution of the shape is at most
+\[
+k^{O(1)}\Bigl(\frac{2^{2|S'_{\rm out}|}u^2k}n\Bigr)^{|S'_{\rm out}|}\cdot2^{-k\Psi(\varsigma)+o(k)},\qquad\Psi(\varsigma)=\log(e\theta)-\frac{\theta\,2^{-h}\lambda_2(\varsigma)}{\ln2}-\Gamma(Q_S\cup\operatorname{dom}\mu),
+\]
+where $\Gamma(\cdot)$ is defined as for patterns: $\sum(\bar b_\rho-1)$ over the roles, plus $\eta_D$ when $\rho_S=\mathrm{part}$, $r'$ is not among them and a colour-$0$ role is. A point of $P_{S'}$ costs nothing: the $2^{2k}$ of its arrows to $S\cap S'$ replaces the $2^{2k}$ of the point of $S\setminus S'$ it stands in for.
+
+\emph{Reduction to patterns.} Pair the points of $P_{S'}$ with the roles of $Q_S$ as far as possible, and let $\tilde\mu$ be the pattern that extends $\mu$ by these pairs (a role of $Q_S$ paired with a point $p\in P_{S'}$ is sent to $p$). Then:
+\begin{itemize}
+\item $\lambda_2(\varsigma)\le2^{\max(|P_{S'}|,|Q_S|)}\lambda_2(\tilde\mu)\le2^h\lambda_2(\tilde\mu)$: the law of $(A,A')$ for $\varsigma$ is that for $\tilde\mu$ conditioned on $\max(|P_{S'}|,|Q_S|)$ coins being $0$ (one shared coin per pair, one coin per unpaired point of $P_{S'}$ or role of $Q_S$), and $f$ does not increase ($r\in P_{S'}$ or $r'\in Q_S$ forces $f=\frac14$);
+\item $\Gamma(Q_S\cup\operatorname{dom}\mu)\le\Gamma(\tilde\mu)+m_S$, where $m_S$ is the number of unpaired roles of $Q_S$: such a role adds $\bar b_\rho-1\le1$, a colour-$0$ role adds $\bar b_\rho-1\le0$ and at most one $\eta_D\le1$, and $r'$ adds $\bar b_r-1\le1$;
+\item each unpaired role of $Q_S$ forces a point of $S'_{\rm out}$ ($|S'_{\rm out}|=h-|P_{S'}|\ge|Q_S|-|P_{S'}|=m_S$), and each point of $S'_{\rm out}$ costs a factor $2^{-k+O(\log k)}$ above.
+\end{itemize}
+So the contribution of the shape is at most $k^{O(1)}2^{-k\Psi(\tilde\mu,\theta)+o(k)}$, summed over finitely many shapes and values of $h$ and $|S'_{\rm out}|$. By (K2) every $\Psi(\tilde\mu,\theta)>0$, so the large overlaps contribute $o(1)$.
+\end{proof}
+
+The term with $\tilde\mu=\mathrm{id}$, $h=0$ is $Z'=Z$, of size $1/\E Y$. The term with $\tilde\mu=\emptyset$, $h=0$ is $S'=S$ with disjoint special points, of size $e^{u\lambda^2}/M$: given $S$ the small points are the same for $Z$ and $Z'$, but the forbidden events for two different points $r,r'$ are independent. This is where the abundance of $r$ enters.
+
+\emph{The structure given $D_Z$.} Given $D_Z$ the prescribed arrows are fixed; for $x\in S$ the pair ($r\to x$, the arrows from $x$ to $P_0$) is uniform on the pairs allowed by (R3), independently; the \emph{pattern} of a point $v\notin Z$ (its arrows into $S\cup P$ and from $P$ to $v$) is uniform on the patterns that are not forbidden, independently; every other arrow is a fair coin, independent of these. A point $v\notin Z$ is \emph{bulk} if it has an arrow into $S$ and $v\notin G$. Fix $\varepsilon>0$ with $(1-\varepsilon)\theta q_G>1+\varepsilon$.
+
+\begin{lemma}[the structure given $D_Z$]\label{lem:240-structure}
+Given $D_Z$, with probability $1-o(1)$ uniformly in $Z$:
+\begin{itemize}
+\item[(S1)] every point has an arrow to a bulk point; for every $A\subseteq P$ some bulk point outside $U(S)$ has the profile $A$ and receives an arrow from $r$;
+\item[(S2)] at most $2u$ points outside $Z$ are small, and none of them lies in $U(S)$;
+\item[(W1)] $|G|\ge(1-\varepsilon)\theta q_Gk>(1+\varepsilon)k$, and every point other than the points of $S$ and the excluded special points has an arrow into $G$;
+\item[(W2)] every point of $G$ has an arrow into $S$ and an arrow into $G$; if $\rho_G=\mathrm{part}$, for every $A$ with $s_G(A)\in T$ some point of $G$ has the profile $A$ and receives an arrow from $r$;
+\item[(S5)] for every $A$ with $s(A)\in T$ some small point has the profile $A$ and receives an arrow from $r$;
+\item[(S6)] every witness with arrows into $S$ has one; if $\rho_S=\mathrm{part}$, for every $I\subseteq P_0$ with $s_S(I)\in T$ some $x\in S$ has $I(x)=I$ and $r\to x$.
+\end{itemize}
+\end{lemma}
+
+\begin{proof}
+(S1), (S2) and (S5) are proved as in \cref{lem:223-structure}; no small point lies in $U(S)$, since $|U(S)|=O(k)$ with high probability and each of its points is small with probability $2^{-k}$, the arrows from $S$ being independent of the patterns.
+
+(W1) A point $v\notin Z$ that is not small has a uniform pattern, and the arrows from $S$ to $v$ are fair coins independent of it. It lies in $G$ iff the $k$ arrows from $S$ to $v$ and the $e'$ arrows from the excluded witnesses and $z$ are absent, and $r\not\to v$ (if $\rho_G=\mathrm{excl}$) or ($r\to v$ implies $s_G(A(v))\in T$) (if $\rho_G=\mathrm{part}$); this has probability $2^{-k}q_G$. So $|G|$ is binomial with mean $(1+o(1))\theta q_Gk$, and Chernoff's bound gives the first claim. For a point $y\ne r$ outside $S$ that is not an excluded special point, the arrows from $y$ to the points of $G$ are fair coins given $G$: for $y\notin P$ they are in no pattern, and for a witness that is not excluded they are in the patterns but do not enter the definition of $G$. So $y$ misses $G$ with probability $2^{-|G|}$, and $(n+|P|)2^{-(1+\varepsilon)k}\to0$. The point $r$, if it is not excluded, has arrows into $G$ by (W2).
+
+(W2) The arrows from a point of $G$ into $S$ are part of its pattern, uniform given that it is not small; into $G$ they are fair coins; and the classes $\{v\in G:A(v)=A,\ r\to v\}$ for the $A$ with $s_G(A)\in T$ have expected size $\Theta(k)$. Chernoff's bound.
+
+(S6) The arrows from the witnesses with arrows into $S$ to $S$ are not prescribed. The pairs at the points $x\in S$ are uniform on the allowed ones, so $I(x)=I$ and $r\to x$ with probability $2^{-|P_0|-1}/q_D>0$ for $I$ with $s_S(I)\in T$, independently over the $k$ points.
+\end{proof}
+
+\emph{Proof of (a).} Let $Y^*$ count the configurations with $D_Z$ and the properties of \cref{lem:240-structure}. Then $\E Y^*=(1-o(1))\E Y$ and $\E[Y^{*2}]\le\E[Y^2]$, so by \cref{lem:240-second} $\Pr(Y^*>0)\to1$. Take such a $Z$ and the valuation true exactly on $S\cup G\cup P_1$.
+
+\emph{$1$-types.} A point of $S$ has the colour $1$, sees no point of $S$ or $P_1$ (R1) and none of $G\subseteq U(S)$, and sees a bulk point (S1): $d_1$. A point of $G$ has the colour $1$ and sees $S$ and $G$ (W2): $g_1$. Every point outside $Z$ not in $G$ (bulk or small) has the colour $0$ and sees $G$ (W1): $g_0$. A special point $p$ sees the colour $1$ iff it sees $S$ ((R2), (R3) with (S6)), or $G$ (if it is not excluded, by (W1); if it is, by the definition of $G$ it does not), or a special point of colour $1$ (R4); so its $1$-type is $t(p)$. A designated point sees only colour $0$: $e_0$. So the points of type $e_0$ are exactly the designated points.
+
+\emph{The successors of $r$.}
+\begin{itemize}
+\item \emph{Bulk points.} A bulk point with profile $A$ sees $S$ ($d_1$), $G$ ($g_1$), a bulk point ($g_0$) and the special points in $A$; its $2$-type is the bulk $2$-type of $A$, and by (S1) all of them occur. (A successor of $r$ in $U(S)\setminus G$ is bulk: when $\rho_G=\mathrm{excl}$ every successor of $r$ is outside $G$, and when $\rho_G=\mathrm{part}$ these are the successors with a $G$-type outside $T$.)
+\item \emph{Small points.} A small successor is not forbidden (R5), so its $2$-type $s(A(v))$ lies in $T$; by (S5) every $s(A)\in T$ occurs.
+\item \emph{Points of $G$.} If $\rho_G=\mathrm{excl}$ there are none, by the definition of $G$. If $\rho_G=\mathrm{part}$, they have profiles with $s_G(A(v))\in T$ and the $2$-type $s_G(A(v))$: a point of $G$ sees $S$, $G$, bulk points and its profile. By (W2) every $s_G(A)\in T$ occurs.
+\item \emph{Points of $S$.} None if $\rho_S=\mathrm{none}$ (R2). If $\rho_S=\mathrm{part}$, a successor $x$ has $s_S(I(x))\in T$ (R3), and this is its $2$-type: it sees bulk and small points ($g_0$) and the special points of colour $0$ in $I(x)$, and nothing of colour $1$. By (S6) every $s_S(I)\in T$ occurs.
+\item \emph{The witnesses.} $w_\sigma$ sees $g_0$; $d_1$ iff $d_1\in X$ ((R2), (S6)); $g_1$ iff it is not excluded ((W1) and the definition of $G$; it sees no special point of colour $1$); and $e_0$ iff it sees a designated point, that is iff $e_0\in X$. So its $2$-type is $\sigma$.
+\item \emph{$r$ itself}, if $\ell=1$: its successors have the $1$-types $g_0$, $g_1$ (iff $\rho_G=\mathrm{part}$), $d_1$ (iff $\rho_S=\mathrm{part}$), $t(w)$ for the witnesses and $t(r)$, so its $2$-type is the loop type.
+\end{itemize}
+$r$ does not see $z$. So the set of the $2$-types of the successors of $r$ is $T^\circ(\Sigma)$, which is $T$ by (K1), and $r$ has the type $\tau$. This proves (a).
+
+(b) $\Psi(\mu,\theta)$ is concave in $\ln\theta$, so $\min_\mu\Psi$ is too, and with $\theta q_G>1$ the set of (K2) is an open interval. The rest is as in \Sref{223}(b): every $o(1)$ above is uniform for $\theta$ in a compact subinterval.
+
+(c) \emph{The frame.} For $I\subseteq P_0$ let $\omega_I=2^{-|P_0|}\bigl(1-\frac12[\rho_S=\mathrm{part},\ s_S(I)\notin T]\bigr)/q_D$, the probability that a point of $S$ has $I(x)=I$ (so $\sum_I\omega_I=1$); and for $A\subseteq P$ give the classes the weights
+\[
+\omega(N_A)=2^{-|P|}\bigl(1-\tfrac12[s(A)\notin T]\bigr),\qquad\omega(G_A)=2^{-|P|-e'}\cdot\begin{cases}\frac12,&\rho_G=\mathrm{excl},\\\frac12\bigl(1+[s_G(A)\in T]\bigr),&\rho_G=\mathrm{part},\end{cases}
+\]
+so $\sum_A\omega(G_A)=q_G$. For a non-empty set $K$ of subsets of $P_0$ and a set $\mathcal M$ of classes put $\delta(K,\mathcal M)=\sum_{I\notin K}\omega_I+\theta\sum_{N\in\mathcal M}\omega(N)$; $\theta$ is \emph{generic} if $\delta(K,\mathcal M)\ne1$ for all such $K$ and $\mathcal M$. All but finitely many $\theta$ are generic.
+
+The frame $\F^\circ_{\Sigma,\theta}$ has the points: the special points; $j_I$ for $I\subseteq P_0$; $\hat n_A$ and $\hat g_A$ for $A\subseteq P$; and $v_{K,A,\mathcal M}$ for $K\ne\emptyset$, $A\subseteq P$ and $\mathcal M$ with $\delta(K,\mathcal M)<1$. Its arrows (all others absent):
+
+\smallskip
+\begin{tabular}{@{}p{0.18\textwidth}p{0.75\textwidth}@{}}
+\toprule
+from & to\\
+\midrule
+$j_I$ & the special points in $I$; every $\hat n_A$; every $v$\\
+a special point $p$ & $j_I$: all if $p$ is a witness with arrows into $S$; if $p=r$ and $\rho_S=\mathrm{part}$, those with $s_S(I)\in T$; otherwise none. The special points as in the scheme ($r\to r$ iff $\ell=1$). $\hat n_A$: all, except that $r$ only those with $s(A)\in T$. $\hat g_A$: none if $p$ is excluded; if $p=r$ (then $\rho_G=\mathrm{part}$), those with $s_G(A)\in T$; otherwise all. Every $v$\\
+$\hat n_A$ & every $\hat g_{A'}$; the special points in $A$; every $\hat n_{A'}$; every $v$\\
+$\hat g_A$ & every $j_I$; every $\hat g_{A'}$; the special points in $A$; every $\hat n_{A'}$; every $v$\\
+$v_{K,A,\mathcal M}$ & $j_I$ for $I\in K$; the special points in $A$; the points $\hat n_{A'}$, $\hat g_{A'}$ whose classes are not in $\mathcal M$; every $v$\\
+\bottomrule
+\end{tabular}
+\smallskip
+
+$\mathcal V^\circ$ is true at the points $j_I$, $\hat g_A$ and the special points of colour $1$. The point $v_{K,P,\emptyset}$ with $K$ the set of all parts is central. Every $v_{K,A,\mathcal M}$ sees some $\hat g_{A'}$: $\theta\sum_A\omega(G_A)=\theta q_G>1$, so no allowed $\mathcal M$ contains all the classes $G_A$.
+
+\emph{The partition.} Given $D_Z$ the clusters are $\{p\}$ for the special points; $S_I=\{x\in S:I(x)=I\}$; $N_A$, the small points with profile $A$; $G_A$, the points of $G$ with profile $A$; and $V_{K,A,\mathcal M}$, the bulk points with profile $A$ whose set of parts hit is $K$, with no arrow into the clusters of $\mathcal M$ and an arrow into every other cluster $N_{A'}$, $G_{A'}$. Let $H_Z$ be the event that, besides the properties of \cref{lem:240-structure}, (P1) $|S_I|=(1\pm\varepsilon)\omega_Ik$; (P2) $|N_A|=(1\pm\varepsilon)\theta\omega(N_A)k$ and $|G_A|=(1\pm\varepsilon)\theta\omega(G_A)k$; (P3) every point of $S$, of $G$, every small point and every special point has an arrow into each cluster $N_A$, $G_A$, $S_I$ to which the table gives the corresponding point an arrow (the condition (P4) of \cref{lem:224-likely} is part of (P3) here); (P5) $V_{K,A,\mathcal M}$ has at least $n^\xi$ points outside $U(S)$ if $\delta(K,\mathcal M)<1$ and is empty if $\delta(K,\mathcal M)>1$; (P6) every point has an arrow into every non-empty $V_{K,A,\mathcal M}$. On $D_Z\cap H_Z$ the clusters form an $\F^\circ_{\Sigma,\theta}$-partition: this is checked row by row as in \cref{lem:224-partition}, with (R1) to (R5) in place of (Z1) to (Z5), and for the rows that \Sref{224} does not have (the row of $S_I$ into the classes $G_A$: none, as $G\subseteq U(S)$; the rows of the classes $G_A$) as in the proof of \Sref{227}(c) for its classes $W_A$; the rows of the special points into $S_I$, $N_A$ and $G_A$ use (R2), (R3), (R5) and the definition of $G$, and a point outside $Z$ is small, in $G$ (and then not small, by (S2)) or bulk.
+
+That $\Pr(H_Z\mid D_Z)\to1$ uniformly in $Z$ for generic $\theta$ is proved as \cref{lem:224-likely} and, for the classes $G_A$, as in the proof of \Sref{227}(c) for its classes $W_A$, with the law given $D_Z$ described before \cref{lem:240-structure}. For (P2) at $G_A$: by the computation in (W1), a point $v\notin Z$ lies in $G_A$ with probability $(1+o(1))2^{-k}\omega(G_A)$, independently over $v$, so $|G_A|$ is binomial with mean $(1+o(1))\theta\omega(G_A)k$, and Chernoff's bound applies. Four points differ from \cref{lem:224-likely}. The pairs at the points of $S$ are independent with $\Pr(I(x)=I)=\omega_I$, which gives (P1), and the parts of $S$ enter $\delta(K,\mathcal M)$ with these weights instead of $1/Q_0$. The arrow from a special point to a point of $N_A$ or $G_A$ is a fair coin given the cluster except where the table forbids it (for $r\to y$ with $s(A)\in T$, resp.\ $s_G(A)\in T$, both values are allowed), which gives (P3). And the emptiness in (P5) for $\delta>1$ also needs the bulk points inside $U(S)$ (in $U(S)$ but not in $G$): there are $O(k)$ of them by (S2), and each lies in a given cluster with probability at most $2^{-k\delta(K,\mathcal M)+\xi k}$, so with probability $1-o(1)$ none lies in a cluster with $\delta>1$. In (P6), for $y\in V_{K,A,\mathcal M}\setminus U(S)$ the cluster of $y$ does not depend on the arrows from $P$ to $y$, since $y\notin U(S)$ is not in $G$ whatever they are, and conditioning on $y\notin U(S)$ changes the law of the arrows from $S$ to $y$ only by excluding one of $2^k$ patterns.
+
+Let $Y^{**}$ count the configurations with $D_Z$ and $H_Z$. Then $\E Y^{**}=(1-o(1))\E Y$, and $\Pr(Y^{**}>0)\to1$ along $n_k$ by \cref{lem:240-second}; such a frame has an $\F^\circ_{\Sigma,\theta}$-partition, so $\F^\circ_{\Sigma,\theta}$ is not absent. The valuation of the proof of (a) is the preimage of $\mathcal V^\circ$ under the onto p-morphism, so $r$ has the type $\tau$ in $\F^\circ_{\Sigma,\theta}$, as in \Sref{224}(b). Directly from the table: $j_I$ has the $2$-type $s_S(I)$, $\hat g_A$ has $s_G(A)$, $\hat n_A$ has $s(A)$, $v_{K,A,\mathcal M}$ has the bulk $2$-type of $A$ (it sees a part, a point $\hat g$ and points of colour $0$), the witnesses $\sigma$, and $r$ the loop type; these are exactly the successors of $r$ listed above. As (K2) is open and only finitely many $\theta$ are not generic, (c) follows. For the exchanged type, exchange the valuation with its complement.
+\end{proof}
+\evidence{One AI referee check (S240) of a proof written by an AI session. The referee reimplemented the criterion from the statement (an exact enumeration of the patterns as orbits of partial injections, margins in $60$-digit decimals): for all $984$ new types (K1) and (K2) hold at the stored schemes, with the same $\lambda$, $q_G$, $q_D$ and the margins agreeing to $2\cdot10^{-11}$; the reduced pattern table of the script dominates every exact pattern for each of these schemes ($2$ to $9$ special points), and its orbit enumeration agrees with a brute force over all partial injections on $33$ schemes with $6$ to $9$ special points; its own search agrees with the script on $916$ types, no control type passes and all $12{,}849$ types of \Sref{227} pass; the $139$ certificates for all sizes were re-verified. It built $20$ frames itself ($152$ to $315{,}863$ points; the type $\tau$ at $r$, a central point, $\theta$ generic), re-derived \eqref{eq:240-one}, the outside points, the large overlaps, the reduction to patterns and the lemmas, and found two small gaps, both fixed (the bulk points inside $U(S)$ in (P5); a sentence on the binding patterns of $\tau_\star$). A script (\texttt{thm240\_check.py}, about $10$ minutes) decides (K2) for every normal form in exact rational arithmetic at a rational $\theta$, tests the reduction of the patterns against brute force on $150$ schemes, runs the controls (no never-realised, kernel or critical type passes; every type of \Sref{227} does; \Sref{239} declares none of the passing types never), and computes the type at $r$ on $\F^\circ_{\Sigma,\theta}$ for all $984$ new types and $300$ types of \Sref{227}, building $148$ frames in full (up to $321{,}811$ points).}
+
+\begin{remark}[what the criterion covers; a computation]\label{rem:240-covers}
+A computer search over all $65{,}761$ normal forms, with the $16$ choices of $(\rho_S,\rho_G,z,\ell)$ and the witnesses added by closure (a witness for every $2$-type of $T$ not yet produced, at most ten), finds schemes satisfying (K1) and (K2) for $15{,}377$ normal forms: all $12{,}849$ of \Sref{227}, $4{,}254$ of the $12{,}227$ of \Sref{223}, $13{,}126$ of the $32{,}816$ of \Sref{226}, and $984$ of the $8{,}673$ types that were unclassified after \Sref{239}. These $984$ all have the pattern (A) of \cref{sec:types-with-g1} and are open for the heuristic three-block bound; none is critical for it or called never. $619$ of them pass with every $\lambda_2(\mu)$ replaced by $\lambda$, and $365$ need the exact $\lambda_2$. For $139$ the window of $\theta$ has ratio more than $2$, so (b) applies. The margins $\max_\theta\min_\mu\Psi$ are at least $0.0105$ bits per $k$ (median $0.50$; $193$ below $0.02$); the smallest come from closed forms at the edge $\theta q_G=1$, such as $(1+\ln\frac{16}3-\frac83)/\ln2$, and every verdict is decided in rational arithmetic. The schemes use $2$ to $9$ special points. By (c), none of the $984$ types is a counterexample to the finite frame property. Other $p$ have not been worked out.
+\end{remark}
+
+\begin{remark}[how it relates to \Sref{223} and \Sref{227}, and what is not covered]\label{rem:240-relation}
+\Sref{227} is the case $\rho_S=\mathrm{part}$ with every $S$-type in $T$ (so $q_D=1$) or $\rho_S=\mathrm{none}$; $\rho_G=\mathrm{excl}$ (its $x_r=1$) or $\rho_G=\mathrm{part}$ with every $G$-type in $T$ (its $x_r=0$); no loop; and the second moment of \cref{lem:223-second}, that is, every $\lambda_2(\mu)$ bounded by $\lambda$ and every pattern cost by the number of blocks. In particular the arrows from $r$ into $S$ and into $G$ are random there too; what \Sref{227} needs is that every $2$-type they can produce lies in $T$. Its parameter $\delta\in\{\mathrm{all},\mathrm{none}\}$ is replaced by $\rho_S=\mathrm{part}$, which costs $\eta_D\le1$ instead of a block of $k$ arrows per designated point. In \Sref{223} and \Sref{227} the cost $e^{-u\lambda}$ of the forbidden points is paid once by the count of $S$, because two configurations with the same $S$ and the same $r$ have the same small points and the same forbidden events. When they have different points $r$, the forbidden events are independent given the small points, with correlation $\lambda_2\le\lambda/2$ ($\lambda^2$ for the empty pattern). So a cheap $r$ pays for $\lambda$ only in the patterns that contain it, where its own negative $\bar b_r-1$ is credited. Witnesses with the same $r$ share the forbidden events, so their multiplicity cannot be used in the same way.
+
+Not covered are the realisations in which $G$ exists only by a large deviation ($\theta q_G<1$): a heuristic scoping of the types with $g_1$ puts $1{,}237$ and $721$ types there, and they need a decoupling lemma for the two tails in the second moment. A first attempt at this criterion, with a second moment in two stages (count $S$, then a good $r$ given $S$), fails, because the passing sizes are those where a good $r$ is rare for a typical $S$; the single-stage second moment above replaces it.
 \end{remark}
 
 % Chapter 14, part C: a critical type, tau_2. Drafted from statements 228, 229, 230; not reviewed by a person.
@@ -1963,7 +2190,7 @@ Let $p=\frac12$ and $\tau\in\{\upsilon_2,\upsilon_3,\psi_3\}$.
 \statementfigure{238}{The frames $\Hh^\tau_{\sigma,f}$ schematically: the points $\hat r$, $\hat y_C$, $\hat y_B$, the four $D$-, $E$- and $K$-classes, and the bulk labels sorted by the classes they miss, with the keys of weight $4$ decided by the sign pattern $\sigma$. The arrows from $\hat r$ into the $D$- and $E$-classes decide which of $\upsilon_2,\upsilon_3,\psi_3$ the point $\hat r$ has.}{fig:238}
 
 \begin{corollary}\label{cor:without-g1-classified}
-Let $p=\frac12$. All nine normal forms with one variable that do not mention $g_1$ and were unclassified after \Sref{227} are classified (\cref{prop:types}): $\upsilon_1$ is never realised (\Sref{232}), and $\tau_2,\tau_2',\tau_2''$ (\Sref{229}, \Sref{230}, \Sref{231}), $\psi_1,\psi_2$ (\Sref{233}, \Sref{234}) and $\upsilon_2,\upsilon_3,\psi_3$ (\Sref{235} and \cref{thm:last-three-frames}) are realised by frames that are not absent. So for every $3$-type $\tau$ with one variable that does not mention $g_1$, $\neg\hat\tau\in\MLas$ iff $\neg\hat\tau\in\Lam$, and every unclassified type at depth $3$ with one variable mentions $g_1$. In the table of the $65{,}761$ normal forms, a computation, the types realised by frames that are not absent go from $34{,}923$ to $34{,}926$ and the unclassified ones from $19{,}762$ to $19{,}759$ ($8{,}673$ in the present table, after \Sref{239}).
+Let $p=\frac12$. All nine normal forms with one variable that do not mention $g_1$ and were unclassified after \Sref{227} are classified (\cref{prop:types}): $\upsilon_1$ is never realised (\Sref{232}), and $\tau_2,\tau_2',\tau_2''$ (\Sref{229}, \Sref{230}, \Sref{231}), $\psi_1,\psi_2$ (\Sref{233}, \Sref{234}) and $\upsilon_2,\upsilon_3,\psi_3$ (\Sref{235} and \cref{thm:last-three-frames}) are realised by frames that are not absent. So for every $3$-type $\tau$ with one variable that does not mention $g_1$, $\neg\hat\tau\in\MLas$ iff $\neg\hat\tau\in\Lam$, and every unclassified type at depth $3$ with one variable mentions $g_1$. In the table of the $65{,}761$ normal forms, a computation, the types realised by frames that are not absent go from $34{,}923$ to $34{,}926$ and the unclassified ones from $19{,}762$ to $19{,}759$ ($35{,}910$ and $7{,}689$ in the present table, after \Sref{239} and \Sref{240}).
 \end{corollary}
 
 \begin{proof}[Proof of \cref{thm:last-three-frames}(a)]
@@ -2044,7 +2271,7 @@ The corollary collects the earlier theorems; the counts of the table are reprodu
 \end{remark}
 
 \begin{remark}[what is left at depth 3 with one variable]\label{rem:left-with-g1}
-The unclassified $3$-types with one variable all mention $g_1$. In the scoping of the types with $g_1$ (\cref{sec:types-with-g1}) they fall into the patterns (A) and (B), with $8{,}194$ and $477$ types, and two types that do not force $d_1$; the pattern (C) is never realised by \Sref{236}, and \Sref{239} shows $11{,}086$ more types of (A) and (B) never realised.
+The unclassified $3$-types with one variable all mention $g_1$. In the scoping of the types with $g_1$ (\cref{sec:types-with-g1}) they fall into the patterns (A) and (B), with $7{,}210$ and $477$ types, and two types that do not force $d_1$; the pattern (C) is never realised by \Sref{236}, \Sref{239} shows $11{,}086$ more types of (A) and (B) never realised, and \Sref{240} realises $984$ more types of (A).
 \end{remark}
 
 With \cref{thm:last-three-frames}, every $3$-type with one variable that does not mention $g_1$ is classified: it is either realised by a frame that is not absent or never realised, and none of them is a counterexample to the finite frame property.
@@ -2060,8 +2287,8 @@ With \cref{thm:last-three-frames}, every $3$-type with one variable that does no
 normal forms & number & by \\
 \midrule
 never realised ($p_n\to0$); $\neg\hat\tau\in\MLas\setminus\MLr$, and outside $L$ except the kernel types & $22{,}162$ & $3{,}840$ by \Sref{220}; $1{,}984$ by \Sref{221}; $5{,}248$ by \Sref{236}; $11{,}086$ by \Sref{239}; $\tau^*$ by \Sref{215} (also by \Sref{239}); $\upsilon_1$ by \Sref{232}; and the two kernel types (\Sref{3}, \Sref{225}) \\
-realised by a frame that is not absent; $\neg\hat\tau\notin\Lam$ & $34{,}926$ & $758$ by known small frames; $12{,}083$ more by \Sref{223} and \Sref{224}; $20{,}918$ more by \Sref{226}; $1{,}156$ more by \Sref{227}; $T_2,T_3,T_4$ (\Sref{214}, \Sref{212}); $\tau_2$ and its siblings (\Sref{230}, \Sref{231}); $\psi_1,\psi_2$ (\Sref{234}); $\upsilon_2,\upsilon_3,\psi_3$ (\Sref{238}) \\
-not classified & $8{,}673$ & for the heuristic three-block bound (\cref{sec:types-with-g1}): $7{,}162$ open, $1{,}173$ critical, and $336$ never but outside the hypotheses of \Sref{239}; and $2$ that do not force $d_1$; all contain $g_1$ \\
+realised by a frame that is not absent; $\neg\hat\tau\notin\Lam$ & $35{,}910$ & $758$ by known small frames; $12{,}083$ more by \Sref{223} and \Sref{224}; $20{,}918$ more by \Sref{226}; $1{,}156$ more by \Sref{227}; $984$ more by \Sref{240}; $T_2,T_3,T_4$ (\Sref{214}, \Sref{212}); $\tau_2$ and its siblings (\Sref{230}, \Sref{231}); $\psi_1,\psi_2$ (\Sref{234}); $\upsilon_2,\upsilon_3,\psi_3$ (\Sref{238}) \\
+not classified & $7{,}689$ & for the heuristic three-block bound (\cref{sec:types-with-g1}): $6{,}178$ open ($5{,}701$ of pattern (A), $477$ of (B)), $1{,}173$ critical, and $336$ never but outside the hypotheses of \Sref{239}; and $2$ that do not force $d_1$; all contain $g_1$ \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -2072,20 +2299,20 @@ What follows for the logics:
 \begin{itemize}
 \item \emph{Conjecture 4.5.} Of the $22{,}162$ axioms, only the two kernel types are in $L$ (\Sref{225}). For every $p$, the $8{,}192$ types of \Sref{221} and \Sref{236} are never realised (\Sref{237}).
 \item \emph{The finite frame property.} At depth $3$ with one variable it holds if and only if no unclassified type has $\limsup_np_n>0$ while being realised only by absent frames. No such type is known.
-\item \emph{Several almost sure logics.} For $T_2$, $\tau_2$ and its siblings, and $\upsilon_2,\upsilon_3,\psi_3$, the formula $\neg\hat\tau$ lies in $\MLd\setminus\MLas$. For at least $29{,}756$ of the $34{,}926$ it lies outside $\MLd$.
+\item \emph{Several almost sure logics.} For $T_2$, $\tau_2$ and its siblings, and $\upsilon_2,\upsilon_3,\psi_3$, the formula $\neg\hat\tau$ lies in $\MLd\setminus\MLas$. For at least $29{,}895$ of the $35{,}910$ it lies outside $\MLd$ (among them the $139$ of \Sref{240}(b)).
 \item \emph{Decidability.} $\MLas\cap\Fm_{3,1}$ is a finite object, determined by which of the unclassified types have $p_n\to0$.
 \end{itemize}
 
 \section{The types with \texorpdfstring{$g_1$}{g1}}\label{sec:types-with-g1}
 
-All $8{,}673$ unclassified normal forms contain the 1-type $g_1$. Most have a successor of $r$ of type $g_1$, a successor that misses every point of type $g_1$, and successors that see no point of colour $1$.
+All $7{,}689$ unclassified normal forms contain the 1-type $g_1$. Most have a successor of $r$ of type $g_1$, a successor that misses every point of type $g_1$, and successors that see no point of colour $1$.
 
 Under a valuation in normal form, colour $1$ splits into the set $D$ of the points of type $d_1$, which is independent and has no arrow into the rest of colour $1$, and the set $G$ of the points of type $g_1$. So $G$ lies among the points that $D$ does not see, and the points of colour $0$ of type $e_0$ miss both. A typical point of colour $0$ sees $D$ and $G$, so the 2-type $X=(0,\{g_0,d_1,g_1\})$, or $X^e=(0,\{g_0,d_1,g_1,e_0\})$, is forced among the successors of $r$, unless $D$ or $G$ is so small that missing it has constant probability. This gives three patterns, by the set $T$ of successor 2-types:
 \begin{itemize}
-\item[(A)] $X\in T$: $8{,}194$ unclassified types ($12{,}568$ before \Sref{239}, which shows $4{,}374$ never realised): $6{,}685$ open and $1{,}173$ critical for the heuristic three-block bound, and $336$ that it calls never but that lie outside the hypotheses of \Sref{239}. The candidate regime has two large blocks, $|D|\approx\log n-\log\log n$ and $G$ inside the points $D$ does not see, with $|G|\ge\log n-\log\log n$.
+\item[(A)] $X\in T$: $7{,}210$ unclassified types ($12{,}568$ before \Sref{239}, which shows $4{,}374$ never realised, and $8{,}194$ before \Sref{240}, which realises $984$): $5{,}701$ open and $1{,}173$ critical for the heuristic three-block bound, and $336$ that it calls never but that lie outside the hypotheses of \Sref{239}. The candidate regime has two large blocks, $|D|\approx\log n-\log\log n$ and $G$ inside the points $D$ does not see, with $|G|\ge\log n-\log\log n$.
 \item[(B)] $X\notin T$, $X^e\in T$, $Z^e\in T$ and $Y^e\notin T$, for the 2-types $Y^e$ and $Z^e$ of \cref{sec:three-block-criterion}: $477$ unclassified types ($7{,}189$ before \Sref{239}, which shows the other $6{,}712$ never realised). The regime of \Sref{223} forces the right 2-types, but its exponent condition presumably fails, or $G$ must be larger than bounded.
 \item[(C)] $X\notin T$, $X^e\in T$ and $Y^e,Z^e\notin T$: this is exactly the hypothesis of \Sref{236}, and all its types are never realised.
 \end{itemize}
 The two types to which \Sref{220} does not apply, which do not force $d_1$, complete the count. These patterns are observations from a script, not proofs. The \emph{heuristic three-block bound} used to sort the types of (A) and (B) is the first moment of \Sref{239} without \cref{lem:three-block-B} and without (H3), with a lower bound on $|G|$ from the successors of $r$ that must see a point of type $g_1$; it is evaluated by a script and is not a proof. A type is \emph{never}, \emph{critical} or \emph{open} for it if its exponent $F$ is negative, zero or positive. By a heuristic analysis, also not a proof, the $1{,}173$ critical types are variants of the configuration of $T_2$: the bound is exactly balanced by the identity $A=2^C$ of \Sref{209}, so a parametrised version of \Sref{209}, \Sref{213} and \Sref{214} is the natural tool for them.
 
-The upper-bound criterion with three blocks $D$, $G$, $E$ and special points is \Sref{239}; it leaves the $336$ types of (A) for which the heuristic bound needs a lower bound on $|G|$. What is still needed is a realisation criterion with two large blocks, generalising \Sref{227}, for the open types, with frames read off as in \Sref{224}, and a treatment of the critical types. These, and the finite frame property beyond depth $3$ with one variable, are questions for Part~2 (\cref{ch:open-questions}).
+The upper-bound criterion with three blocks $D$, $G$, $E$ and special points is \Sref{239}; it leaves the $336$ types of (A) for which the heuristic bound needs a lower bound on $|G|$. The realisation criterion with two large blocks, generalising \Sref{227}, is \Sref{240}, with frames read off as in \Sref{224}; for a heuristic scoping of the realisations in which the set $G$ exists at its typical size, it proves its plain and refined levels ($918$ types) and realises $66$ of its tail types without the tail, $984$ types of (A) in all. Still needed are: the realisations in which $G$ exists only by a large deviation ($1{,}237$ and $721$ types of (A) at the two such levels of the scoping, which need a decoupling lemma in the second moment); the $3{,}741$ types of (A) with many witnesses that neither the heuristic upper bound nor the scoping decides, and $2$ of (A) for which the scoping finds no scheme; the $477$ types of (B), which need $|E|$ at least of order $\log n$; and a treatment of the critical types. These, and the finite frame property beyond depth $3$ with one variable, are questions for Part~2 (\cref{ch:open-questions}).
