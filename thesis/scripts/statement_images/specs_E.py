@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-240 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-241 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -769,5 +769,30 @@ SPECS = {
                       'r pays for λ only in the patterns that contain it; 619 plain and 365 refined types pass.',
         used_by='984 types new in the table of logic.md §7 (all of pattern (A), 139 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 34,926 → 35,910',
+    ),
+    241: dict(
+        kind='Theorem', title='A pool made large by a large deviation: 1,958 more types',
+        left=[
+            ('blob', 'S', 80, 70, 120, 56, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 85, 100, 56, 'G ⊆ U(S)', '≥ (1+β) log n', 'green'),
+            ('dot', 'r', 60, 185, '', W0), ('text', 60, 207, 'r', 11, 'middle'),
+            ('dot', 'z', 145, 185, '', W0), ('text', 145, 207, 'designated: e₀', 11, 'middle'),
+            ('blob', 'B', 240, 222, 90, 44, 'bulk', 'see S, G', 'blue'),
+            ('loop', 'S', 'none'), ('none', 'S', 'G'), ('some', 'r', 'S', 'good I'), ('all', 'B', 'S'),
+        ],
+        left_heading='Theorem 240 with T_Z = {|G| ≥ h}',
+        left_caption='Typically G has θq·k < log n points (θq ≤ 1); each configuration pays the tail 2^(−kτ(θq)).',
+        right=[
+            ('text', 15, 45, 'τ_e = (0,{X, Xᵉ, (1,{g₀,d₁,e₀})}): λ = 1/2, q = 1/8', 12),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (2 * math.log(2)), 1, 6.5, -0.6, 1.4),
+                                       curve(lambda t: (math.log(8 / t) - 1 + t / 8) / math.log(2), 1, 6.5, -0.6, 1.4)],
+             'θ', 'Ψ(id, θ) (blue) against τ(θ/8) (orange)',
+             [(at(1.862, 1, 6.5), '1.862'), (at(5.063, 1, 6.5), '5.063')], at(0, -0.6, 1.4)),
+            ('math', 20, 240, "(K2′)  Ψ(μ, θ) > τ(θq) for every overlap pattern μ", 12),
+        ],
+        right_caption='A decoupling lemma (Harris, log-concave binomial tails) makes the two pools of overlapping '
+                      'configurations independent up to 1 + O(1/k), so p_n → 1; 1,237 tail and 721 refined-tail types pass.',
+        used_by='1,958 types new in the table of logic.md §7 (all of pattern (A), 1,551 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 35,910 → 37,868',
     ),
 }

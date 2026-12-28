@@ -4,11 +4,11 @@
 #   realisation forces a partition onto K_2, absent by Theorem 3; Theorem 225), and Theorem 239 (a three-block first moment, F < 0);
 #   realised by a frame that is not absent: the types in depth-three-known-types.txt (frames known before, one
 #   type per line as written by the scratch enumerations: colour, then the 2-types as integers), the types of
-#   Theorems 223/224, those of Theorems 226, 227 and 240 (Theorem 240 run only on the types left by the rules
-#   before it), and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
+#   Theorems 223/224, those of Theorems 226, 227, 240 and 241 (Theorems 240 and 241 run only on the types left by the
+#   rules before them), and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
-# Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
-# and 240 about 16 minutes with 2 processes)
+# Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239,
+# 240 and 241 about 20 minutes with 2 processes)
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -16,10 +16,11 @@ from thm221_check import covered, parse
 from thm236_check import covered as covered236
 from thm223_check import criterion
 from thm225_check import sigma_x_candidates, k2_forced
-import thm226_check, thm227_check, thm239_check, thm240_check
+import thm226_check, thm227_check, thm239_check, thm240_check, thm241_check
 PROCS = 2
 
 def passes240(t): return thm240_check.criterion(t)['verdict'] == 'pass'
+def passes241(t): return thm241_check.criterion(t)['verdict'] == 'pass'
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -64,13 +65,16 @@ def main():
         elif t in r227: rows['not absent'] += 1; sub['not absent: Theorem 227'] += 1
         else: rest.append((t, v))
     with Pool(PROCS) as _p: r240 = {t for (t, v), r in zip(rest, _p.map(passes240, [t for t, v in rest], chunksize=100)) if r}
+    rest = [(t, v) for t, v in rest if t not in r240]
+    rows['not absent'] += len(r240); sub['not absent: Theorem 240'] += len(r240)
+    with Pool(PROCS) as _p: r241 = {t for (t, v), r in zip(rest, _p.map(passes241, [t for t, v in rest], chunksize=100)) if r}
     for t, v in rest:
-        if t in r240: rows['not absent'] += 1; sub['not absent: Theorem 240'] += 1
+        if t in r241: rows['not absent'] += 1; sub['not absent: Theorem 241'] += 1
         else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22162, 35910, 7689)
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22162, 37868, 5731)
 
 if __name__ == '__main__':
     main()
