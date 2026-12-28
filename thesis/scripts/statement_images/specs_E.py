@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-240 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -743,5 +743,31 @@ SPECS = {
                       'large E; the slowest rate is n^(−0.0179).',
         used_by='11,086 new axioms of ML^as outside L (and τ*, a second proof of Theorem 215); never realised: '
                 '11,076 → 22,162 in the table',
+    ),
+    240: dict(
+        kind='Theorem', title='A two-block realisation criterion: 984 more types realised',
+        left=[
+            ('blob', 'S', 80, 70, 120, 56, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 85, 100, 56, 'G ⊆ U(S)', 'g₁, pool q', 'green'),
+            ('dot', 'r', 60, 185, '', W0), ('text', 60, 207, 'r (abundant)', 11, 'middle'),
+            ('dot', 'z', 145, 185, '', W0), ('text', 145, 207, 'designated: e₀', 11, 'middle'),
+            ('blob', 'B', 240, 222, 90, 44, 'bulk', 'see S, G', 'blue'),
+            ('loop', 'S', 'none'), ('none', 'S', 'G'), ('some', 'r', 'S', 'good I'), ('all', 'B', 'S'),
+        ],
+        left_heading='a scheme Σ = (ρ_S, ρ_G, z, ℓ, W)',
+        left_caption='Theorem 227 with a cheap r of colour 0: it sees only the points of S (and of G) '
+                     'with a good profile.',
+        right=[
+            ('text', 15, 45, 'τ⋆ = (0,{Xᵉ, X, (1,{g₀,e₀}), (1,{g₀,g₁})}): q = 1/4, q_D = 3/4', 12),
+            ('plot', 50, 95, 320, 85, curve(lambda t: math.log2(math.e * t) - t / (2 * math.log(2))
+                                            - math.log2(4 / 3), 3, 5, -0.4, 0.6), 'θ',
+             'Ψ(id, θ) = log eθ − θ/(2 ln 2) − log 4/3', [(at(4, 3, 5), 'θq = 1'), (at(4.378, 3, 5), '4.378')],
+             at(0, -0.4, 0.6)),
+            ('math', 20, 240, '(K2)  θq > 1,  Ψ(μ, θ) > 0 for every overlap pattern μ', 12),
+        ],
+        right_caption='Two configurations with different points r have independent forbidden events (λ₂ ≤ λ/2), so '
+                      'r pays for λ only in the patterns that contain it; 619 plain and 365 refined types pass.',
+        used_by='984 types new in the table of logic.md §7 (all of pattern (A), 139 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 34,926 → 35,910',
     ),
 }
