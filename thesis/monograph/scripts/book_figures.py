@@ -107,11 +107,12 @@ def depth_three_table():
     rows = [  # (category, total, [(label, count)], ramp light -> dark)
         ('never realised', 22162, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('S239', 11086), ('4 single types', 4)],
          ['#f6b9a8', '#ec8a70', '#d9573b', '#a3301b', '#6e1d0f']),
-        ('realised by a frame that is not absent', 35910,
-         [('small frames', 758), ('S223, S224', 12083), ('S226', 20918), ('S227', 1156), ('S240', 984), ('11 single types', 11)],
-         ['#d6e6f8', '#bcd6f3', '#8cb8ea', '#5b97dd', '#2f72c4', '#1c4f8f']),
-        ('not classified (all contain g_{1})', 7689,
-         [('open', 6178), ('critical', 1173), ('heuristic never, not S239', 336), ('2 others', 2)], ['#e3e3e3', '#b8b8b8', '#8a8a8a', '#5a5a5a']),
+        ('realised by a frame that is not absent', 37868,
+         [('small frames', 758), ('S223, S224', 12083), ('S226', 20918), ('S227', 1156), ('S240', 984), ('S241', 1958),
+          ('11 single types', 11)],
+         ['#e4eefa', '#d6e6f8', '#bcd6f3', '#8cb8ea', '#5b97dd', '#2f72c4', '#1c4f8f']),
+        ('not classified (all contain g_{1})', 5731,
+         [('open', 4220), ('critical', 1173), ('heuristic never, not S239', 336), ('2 others', 2)], ['#e3e3e3', '#b8b8b8', '#8a8a8a', '#5a5a5a']),
     ]
     s = Svg(760, 300)
     x0, bw = 20, 700
