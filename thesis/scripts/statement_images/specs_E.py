@@ -812,7 +812,7 @@ SPECS = {
         right=[
             ('text', 15, 45, 'τ°: λ = q = 1/4, one pattern (C, λ₂) = (1, 1/4)', 12),
             ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (4 * math.log(2)) - 1, 1, 12, -0.6, 1.4),
-                                       curve(lambda t: max(0.0, (math.log(4 / t) - 1 + t / 4) / math.log(2)), 1, 12, -0.6, 1.4)],
+                                       curve(lambda t: (math.log(4 / t) - 1 + t / 4) / math.log(2) if t < 4 else 0.0, 1, 12, -0.6, 1.4)],
              'θ', 'Ψ(id, θ) (blue) against τ(θ/4) (orange)',
              [(at(1.522, 1, 12), '1.52'), (at(4, 1, 12), '4'), (at(10.71, 1, 12), '10.71')], at(0, -0.6, 1.4)),
             ('math', 20, 240, "window (1.52, 10.71): all sizes; with z: value 0", 12),
