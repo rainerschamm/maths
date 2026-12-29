@@ -907,7 +907,8 @@ SPECS = {
              'θ', 'log(eθ) − θ/(2 ln 2) (blue) against τ^(a)(θ/8) (orange); best value (green)',
              [(at(1.8618, 1.5, 5.5), '1.86'), (at(3.297, 1.5, 5.5), '3.30'), (at(5.0634, 1.5, 5.5), '5.06')],
              at(0, -0.35, 1.45)),
-            ('math', 20, 240, "stage 2: 1 > a(1 − H(1/a)); at a = 1.061: 0.724", 12),
+            ('math', 20, 224, "stage 2: 1 > a(1 − H(1/a))", 12),
+            ('math', 20, 254, "at a = 1.061: right side 0.724, margin 0.276", 12),
         ],
         right_caption='Green: max over a of min(stage 1, stage 2), positive on (1.8618, 5.0634), best 0.2747 at '
                       'θ ≈ 3.30; Theorem 243 gave −0.0548. 610 of the 903 at all sizes.',
