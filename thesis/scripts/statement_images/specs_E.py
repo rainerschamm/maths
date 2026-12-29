@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-243 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-244 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -56,6 +56,27 @@ def J_rate(x, y):    # Theorem 243: the joint rate J_0(x, y) of two pools in bit
         return 0.0
     s = (y - x + math.sqrt((x - y) ** 2 + 4 * y)) / (2 * y) if y > 0 else 1 / x
     return (2 * math.log(s) - 2 * x * (s - 1) - y * (s - 1) ** 2) / math.log(2)
+
+
+def tau_level(x, a):  # Theorem 244: the tail rate tau^(a)(x) at the level a in bits, 0 for x >= a
+    return (a * math.log(a / x) - a + x) / math.log(2) if x < a else 0.0
+
+
+def H2(x):           # the binary entropy in bits
+    return 0.0 if x <= 0 or x >= 1 else -x * math.log2(x) - (1 - x) * math.log2(1 - x)
+
+
+def flat_stage1(t, a):   # Theorem 244, example tau_flat (beta -> 0): log(e theta) - theta/(2 ln 2) - tau^(a)(theta/8)
+    return math.log2(math.e * t) - t / (2 * math.log(2)) - tau_level(t / 8, a)
+
+
+def flat_stage2(a):      # Theorem 244, example tau_flat, |E| = 1 (beta -> 0): 1 - a (1 - H(1/a))
+    return 1 - a * (1 - H2(1 / a))
+
+
+def flat_best(t):        # max over the level a > max(1, theta/8) of min(stage 1, stage 2)
+    lo = max(1.0, t / 8)
+    return max(min(flat_stage1(t, a), flat_stage2(a)) for a in (lo + 3.0 * (i / 2000) ** 3 for i in range(1, 2001)))
 
 
 # the lattice of Theorem 234: |M_D| = 0..7, |M_E| = 0..4, admissible iff 4|M_D| + 9|M_E| <= 31
@@ -861,5 +882,36 @@ SPECS = {
                       'leaves the window (2.2597, 3.7479). 279 of the 652 at all sizes.',
         used_by='652 types new in the table of logic.md §7 (all of pattern (A), 279 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 38,714 → 39,366',
+    ),
+    244: dict(
+        kind='Theorem', title='Counting in two stages: 903 more types',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 70, 120, 56, 'pool G_X', '≈ a log n points', 'green'),
+            ('dot', 'r', 45, 165, '', W0), ('text', 33, 170, 'r', 12, 'end'),
+            ('dot', 'v', 130, 160, '', 'ink'), ('text', 124, 182, 'v', 12, 'middle'),
+            ('dot', 'z', 75, 230, '', W0), ('text', 75, 252, 'z: e₀', 11, 'middle'),
+            ('rect', 160, 180, 125, 65, 'blue', 'stage 2'),
+            ('dot', 'w', 195, 220, '', W0), ('text', 207, 225, 'w: inert', 11, 'start'),
+            ('all', 'r', 'v'), ('all', 'r', 'w'), ('all', 'v', 'S'), ('all', 'w', 'S'), ('none', 'r', 'S'),
+            ('some', 'w', 'G', 'thins'),
+        ],
+        left_heading='The split of the example τ♭: X = {r, v, z}, E = {w}',
+        left_caption='Stage 1: (S, X), its pool G_X of a log n points. Stage 2: a point for w (≈ n candidates) '
+                     'that keeps log n of them.',
+        right=[
+            ('text', 15, 45, 'τ♭: λ = 1/2, q_X = 1/8; identity dominates; a = 1.061', 12),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (2 * math.log(2)), 1.5, 5.5, -0.35, 1.45),
+                                       curve(lambda t: tau_level(t / 8, 1.061), 1.5, 5.5, -0.35, 1.45),
+                                       curve(flat_best, 1.5, 5.5, -0.35, 1.45)],
+             'θ', 'log(eθ) − θ/(2 ln 2) (blue) against τ^(a)(θ/8) (orange); best value (green)',
+             [(at(1.8618, 1.5, 5.5), '1.86'), (at(3.297, 1.5, 5.5), '3.30'), (at(5.0634, 1.5, 5.5), '5.06')],
+             at(0, -0.35, 1.45)),
+            ('math', 20, 240, "stage 2: 1 > a(1 − H(1/a)); at a = 1.061: 0.724", 12),
+        ],
+        right_caption='Green: max over a of min(stage 1, stage 2), positive on (1.8618, 5.0634), best 0.2747 at '
+                      'θ ≈ 3.30; Theorem 243 gave −0.0548. 610 of the 903 at all sizes.',
+        used_by='903 types new in the table of logic.md §7 (all of pattern (A), 610 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 39,366 → 40,269',
     ),
 }
