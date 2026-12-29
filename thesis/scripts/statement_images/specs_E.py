@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-242 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-243 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -45,6 +45,17 @@ def N230(a):
 
 def R230(a):
     return N230(a) ** 2 / (S0(a) + S0(a) ** 2)
+
+
+def tau_rate(x):     # Theorems 241 to 243: the Poisson tail rate in bits, 0 for x >= 1
+    return (math.log(1 / x) - 1 + x) / math.log(2) if x < 1 else 0.0
+
+
+def J_rate(x, y):    # Theorem 243: the joint rate J_0(x, y) of two pools in bits, 0 for x >= 1
+    if x >= 1:
+        return 0.0
+    s = (y - x + math.sqrt((x - y) ** 2 + 4 * y)) / (2 * y) if y > 0 else 1 / x
+    return (2 * math.log(s) - 2 * x * (s - 1) - y * (s - 1) ** 2) / math.log(2)
 
 
 # the lattice of Theorem 234: |M_D| = 0..7, |M_E| = 0..4, admissible iff 4|M_D| + 9|M_E| <= 31
@@ -821,5 +832,34 @@ SPECS = {
                       'exactly one looped witness and no z. 389 in the range of 240, 457 need the tail of 241.',
         used_by='846 types new in the table of logic.md §7 (all of pattern (A), 771 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 37,868 → 38,714',
+    ),
+    243: dict(
+        kind='Theorem', title='The joint large deviation of the two pools: 652 more types',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 215, 70, 130, 56, 'pools G_Z, G_Z′', '⊆ U(S), differ', 'green'),
+            ('dot', 'r', 50, 165, '', 'ink'), ('text', 38, 170, 'r = r′', 12, 'end'),
+            ('dot', 'w', 130, 215, '', W0), ('text', 130, 238, 'w', 12, 'middle'),
+            ('dot', 'w2', 205, 165, '', W0), ('text', 217, 170, 'w′', 12, 'start'),
+            ('dot', 'z', 260, 225, '', W0), ('text', 260, 248, 'z = z′: e₀', 11, 'middle'),
+            ('all', 'r', 'w'), ('all', 'r', 'w2'), ('all', 'w', 'z'), ('all', 'w2', 'z'),
+            ('none', 'w', 'G'), ('none', 'w2', 'G'),
+        ],
+        left_heading='The pattern μ₁ of the example τ♯',
+        left_caption='G_Z misses r, z, w; G_Z′ misses r, z, w′. An outside point lies in both pools with '
+                     'q₁₁ = 1/16 = q/2, not q = 1/8.',
+        right=[
+            ('text', 15, 45, 'τ♯: λ = 1/2, q = 1/8, q_D = 3/4; μ₁: q₁₁ = 1/16', 12),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (2 * math.log(2)) - math.log2(4 / 3), 1.5, 5, -0.3, 1.3),
+                                       curve(lambda t: 2 * tau_rate(t / 8) - J_rate(t / 8, t / 16), 1.5, 5, -0.3, 1.3),
+                                       curve(lambda t: tau_rate(t / 8), 1.5, 5, -0.3, 1.3)],
+             'θ', 'Ψ(μ₁, θ) (blue) against 2τ(θ/8) − J(θ/8, θ/16) (orange) and τ(θ/8) (green)',
+             [(at(2.2597, 1.5, 5), '2.26'), (at(3, 1.5, 5), '3'), (at(3.7479, 1.5, 5), '3.75')], at(0, -0.3, 1.3)),
+            ('math', 20, 240, "(K2″)  Ψ(μ, θ) > 2τ(θq) − J(θq, θq₁₁(μ)) for every μ", 12),
+        ],
+        right_caption='Theorem 241 charged μ₁ the full tail τ(θ/8) (green), which Ψ never exceeds; the joint rate '
+                      'leaves the window (2.26, 3.75). 279 of the 652 at all sizes.',
+        used_by='652 types new in the table of logic.md §7 (all of pattern (A), 279 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 38,714 → 39,366',
     ),
 }

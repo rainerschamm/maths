@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="460" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif">
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#222"/></marker><marker id="ahr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#C0392B"/></marker><marker id="ahg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0,1 L10,5 L0,9 z" fill="#888"/></marker></defs>
+<rect width="760" height="460" fill="#fff"/>
+<text x="20.0" y="32.0" font-size="20" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Theorem 243</text>
+<text x="158.0" y="32.0" font-size="15" text-anchor="start" fill="#333" font-weight="normal" font-style="normal">The joint large deviation of the two pools: 652 more types</text>
+<rect x="20" y="58" width="290" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="30.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">The pattern μ₁ of the example τ♯</text>
+<ellipse cx="95.0" cy="120.0" rx="57.5" ry="25.0" fill="#D55E00" fill-opacity="0.12" stroke="#D55E00" stroke-width="1.8"/>
+<text x="95.0" y="120.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">S</text>
+<text x="95.0" y="136.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">k points, d₁</text>
+<ellipse cx="235.0" cy="128.0" rx="65.0" ry="28.0" fill="#009E73" fill-opacity="0.12" stroke="#009E73" stroke-width="1.8"/>
+<text x="235.0" y="128.0" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-style="normal">pools G_Z, G_Z′</text>
+<text x="235.0" y="144.0" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-style="normal">⊆ U(S), differ</text>
+<circle cx="70.0" cy="223.0" r="6" fill="#222" stroke="#222" stroke-width="1.2"/>
+<text x="70.0" y="212.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="58.0" y="228.0" font-size="12" text-anchor="end" fill="#222" font-weight="normal" font-style="normal">r = r′</text>
+<circle cx="150.0" cy="273.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="150.0" y="262.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="150.0" y="296.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">w</text>
+<circle cx="225.0" cy="223.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="225.0" y="212.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="237.0" y="228.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">w′</text>
+<circle cx="280.0" cy="283.0" r="6" fill="#fff" stroke="#222" stroke-width="1.2"/>
+<text x="280.0" y="272.0" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-style="italic"></text>
+<text x="280.0" y="306.0" font-size="11" text-anchor="middle" fill="#222" font-weight="normal" font-style="normal">z = z′: e₀</text>
+<path d="M76.8,227.2 Q109.2,247.5 141.5,267.7" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M78.0,223.0 Q146.5,223.0 215.0,223.0" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M158.0,273.6 Q214.0,277.9 270.0,282.2" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M230.4,228.9 Q251.8,252.3 273.2,275.6" fill="none" stroke="#222" stroke-width="1.8" marker-end="url(#ah)"/>
+<path d="M154.0,266.1 Q186.1,211.5 218.1,156.9" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M182.1,207.5 L190.1,215.5 M182.1,215.5 L190.1,207.5" stroke="#C0392B" stroke-width="2"/>
+<path d="M225.8,215.0 Q228.8,186.5 231.8,158.0" fill="none" stroke="#C0392B" stroke-width="1.8" stroke-dasharray="6,4" marker-end="url(#ahr)"/>
+<path d="M224.8,182.5 L232.8,190.5 M224.8,190.5 L232.8,182.5" stroke="#C0392B" stroke-width="2"/>
+<text x="165.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">G_Z misses r, z, w; G_Z′ misses r, z, w′. An</text>
+<text x="165.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">outside point lies in both pools with q₁₁ =</text>
+<text x="165.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">1/16 = q/2, not q = 1/8.</text>
+<rect x="320" y="58" width="420" height="270" rx="10" fill="#FAFAFA" stroke="#DDD"/>
+<text x="330.0" y="75.0" font-size="12" text-anchor="start" fill="#888" font-weight="bold" font-style="normal">why it works</text>
+<text x="335.0" y="103.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">τ♯: λ = 1/2, q = 1/8, q_D = 3/4; μ₁: q₁₁ = 1/16</text>
+<line x1="370" y1="222.1" x2="690" y2="222.1" stroke="#888" stroke-width="1"/>
+<text x="366.0" y="226.1" font-size="10" text-anchor="end" fill="#888" font-weight="normal" font-style="normal">0</text>
+<line x1="370" y1="238" x2="690" y2="238" stroke="#222" stroke-width="1.2"/>
+<line x1="370" y1="153" x2="370" y2="238" stroke="#222" stroke-width="1.2"/>
+<path d="M370.0,193.9 L374.0,193.3 L378.0,192.9 L382.0,192.5 L386.0,192.1 L390.0,191.8 L394.0,191.6 L398.0,191.4 L402.0,191.2 L406.0,191.1 L410.0,191.0 L414.0,191.0 L418.0,191.0 L422.0,191.0 L426.0,191.1 L430.0,191.2 L434.0,191.3 L438.0,191.5 L442.0,191.7 L446.0,191.9 L450.0,192.2 L454.0,192.5 L458.0,192.8 L462.0,193.1 L466.0,193.4 L470.0,193.8 L474.0,194.2 L478.0,194.6 L482.0,195.1 L486.0,195.5 L490.0,196.0 L494.0,196.5 L498.0,197.0 L502.0,197.5 L506.0,198.1 L510.0,198.6 L514.0,199.2 L518.0,199.8 L522.0,200.4 L526.0,201.0 L530.0,201.7 L534.0,202.3 L538.0,203.0 L542.0,203.7 L546.0,204.4 L550.0,205.1 L554.0,205.8 L558.0,206.5 L562.0,207.3 L566.0,208.0 L570.0,208.8 L574.0,209.5 L578.0,210.3 L582.0,211.1 L586.0,211.9 L590.0,212.7 L594.0,213.6 L598.0,214.4 L602.0,215.2 L606.0,216.1 L610.0,216.9 L614.0,217.8 L618.0,218.7 L622.0,219.6 L626.0,220.5 L630.0,221.4 L634.0,222.3 L638.0,223.2 L642.0,224.1 L646.0,225.0 L650.0,226.0 L654.0,226.9 L658.0,227.9 L662.0,228.8 L666.0,229.8 L670.0,230.8 L674.0,231.7 L678.0,232.7 L682.0,233.7 L686.0,234.7 L690.0,235.7" fill="none" stroke="#0072B2" stroke-width="2"/>
+<path d="M370.0,172.8 L374.0,174.2 L378.0,175.6 L382.0,176.9 L386.0,178.2 L390.0,179.4 L394.0,180.6 L398.0,181.7 L402.0,182.8 L406.0,183.9 L410.0,184.9 L414.0,185.9 L418.0,186.9 L422.0,187.8 L426.0,188.7 L430.0,189.6 L434.0,190.5 L438.0,191.3 L442.0,192.1 L446.0,192.9 L450.0,193.6 L454.0,194.4 L458.0,195.1 L462.0,195.8 L466.0,196.5 L470.0,197.2 L474.0,197.8 L478.0,198.4 L482.0,199.1 L486.0,199.7 L490.0,200.2 L494.0,200.8 L498.0,201.4 L502.0,201.9 L506.0,202.4 L510.0,202.9 L514.0,203.5 L518.0,203.9 L522.0,204.4 L526.0,204.9 L530.0,205.3 L534.0,205.8 L538.0,206.2 L542.0,206.6 L546.0,207.1 L550.0,207.5 L554.0,207.9 L558.0,208.2 L562.0,208.6 L566.0,209.0 L570.0,209.4 L574.0,209.7 L578.0,210.0 L582.0,210.4 L586.0,210.7 L590.0,211.0 L594.0,211.3 L598.0,211.6 L602.0,211.9 L606.0,212.2 L610.0,212.5 L614.0,212.8 L618.0,213.1 L622.0,213.3 L626.0,213.6 L630.0,213.9 L634.0,214.1 L638.0,214.3 L642.0,214.6 L646.0,214.8 L650.0,215.0 L654.0,215.3 L658.0,215.5 L662.0,215.7 L666.0,215.9 L670.0,216.1 L674.0,216.3 L678.0,216.5 L682.0,216.7 L686.0,216.9 L690.0,217.0" fill="none" stroke="#D55E00" stroke-width="2"/>
+<path d="M370.0,156.0 L374.0,157.8 L378.0,159.5 L382.0,161.2 L386.0,162.8 L390.0,164.4 L394.0,165.9 L398.0,167.3 L402.0,168.8 L406.0,170.1 L410.0,171.5 L414.0,172.8 L418.0,174.0 L422.0,175.2 L426.0,176.4 L430.0,177.6 L434.0,178.7 L438.0,179.8 L442.0,180.8 L446.0,181.9 L450.0,182.9 L454.0,183.9 L458.0,184.8 L462.0,185.7 L466.0,186.6 L470.0,187.5 L474.0,188.4 L478.0,189.2 L482.0,190.1 L486.0,190.9 L490.0,191.6 L494.0,192.4 L498.0,193.2 L502.0,193.9 L506.0,194.6 L510.0,195.3 L514.0,196.0 L518.0,196.6 L522.0,197.3 L526.0,197.9 L530.0,198.5 L534.0,199.1 L538.0,199.7 L542.0,200.3 L546.0,200.9 L550.0,201.4 L554.0,202.0 L558.0,202.5 L562.0,203.0 L566.0,203.5 L570.0,204.0 L574.0,204.5 L578.0,205.0 L582.0,205.4 L586.0,205.9 L590.0,206.3 L594.0,206.8 L598.0,207.2 L602.0,207.6 L606.0,208.0 L610.0,208.4 L614.0,208.8 L618.0,209.2 L622.0,209.6 L626.0,209.9 L630.0,210.3 L634.0,210.6 L638.0,211.0 L642.0,211.3 L646.0,211.6 L650.0,212.0 L654.0,212.3 L658.0,212.6 L662.0,212.9 L666.0,213.2 L670.0,213.4 L674.0,213.7 L678.0,214.0 L682.0,214.3 L686.0,214.5 L690.0,214.8" fill="none" stroke="#009E73" stroke-width="2"/>
+<line x1="439.5" y1="153" x2="439.5" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="439.5" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">2.26</text>
+<line x1="507.1" y1="153" x2="507.1" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="507.1" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">3</text>
+<line x1="575.5" y1="153" x2="575.5" y2="238" stroke="#888" stroke-dasharray="3,3"/>
+<text x="575.5" y="149.0" font-size="10" text-anchor="middle" fill="#888" font-weight="normal" font-style="normal">3.75</text>
+<text x="690.0" y="252.0" font-size="11" text-anchor="end" fill="#444" font-weight="normal" font-style="normal">θ</text>
+<text x="366.0" y="135.0" font-size="11" text-anchor="start" fill="#444" font-weight="normal" font-style="normal">Ψ(μ₁, θ) (blue) against 2τ(θ/8) − J(θ/8, θ/16) (orange) and τ(θ/8) (green)</text>
+<rect x="332.0" y="283.0" width="377.9" height="22.0" rx="5" fill="#FFF7E0" stroke="#E0C060" stroke-width="1"/>
+<text x="340.0" y="298.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">(K2″)  Ψ(μ, θ) &gt; 2τ(θq) − J(θq, θq₁₁(μ)) for every μ</text>
+<text x="530.0" y="344.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">Theorem 241 charged μ₁ the full tail τ(θ/8) (green), which Ψ never</text>
+<text x="530.0" y="359.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">exceeds; the joint rate leaves the window (2.26, 3.75). 279 of the 652</text>
+<text x="530.0" y="374.0" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-style="normal">at all sizes.</text>
+<text x="20.0" y="430.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">used by: 652 types new in the table of logic.md §7 (all of pattern (A), 279 at all sizes); their formulae ∉</text>
+<text x="20.0" y="445.0" font-size="12" text-anchor="start" fill="#8E44AD" font-weight="normal" font-style="normal">ML^as and ∉ Λ; realised: 38,714 → 39,366</text>
+</svg>
