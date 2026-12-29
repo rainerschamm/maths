@@ -854,11 +854,11 @@ SPECS = {
                                        curve(lambda t: 2 * tau_rate(t / 8) - J_rate(t / 8, t / 16), 1.5, 5, -0.3, 1.3),
                                        curve(lambda t: tau_rate(t / 8), 1.5, 5, -0.3, 1.3)],
              'θ', 'Ψ(μ₁, θ) (blue) against 2τ(θ/8) − J(θ/8, θ/16) (orange) and τ(θ/8) (green)',
-             [(at(2.2597, 1.5, 5), '2.26'), (at(3, 1.5, 5), '3'), (at(3.7479, 1.5, 5), '3.75')], at(0, -0.3, 1.3)),
+             [(at(2.2597, 1.5, 5), '2.260'), (at(3, 1.5, 5), '3'), (at(3.7479, 1.5, 5), '3.748')], at(0, -0.3, 1.3)),
             ('math', 20, 240, "(K2″)  Ψ(μ, θ) > 2τ(θq) − J(θq, θq₁₁(μ)) for every μ", 12),
         ],
         right_caption='Theorem 241 charged μ₁ the full tail τ(θ/8) (green), which Ψ never exceeds; the joint rate '
-                      'leaves the window (2.26, 3.75). 279 of the 652 at all sizes.',
+                      'leaves the window (2.2597, 3.7479). 279 of the 652 at all sizes.',
         used_by='652 types new in the table of logic.md §7 (all of pattern (A), 279 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 38,714 → 39,366',
     ),
