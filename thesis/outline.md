@@ -248,7 +248,7 @@ The goal of the work is an axiomatisation of $ML^{as}$, the modal logic of the f
      - the same with a pair of overlapping configurations charged the joint large deviation of its two pools instead of the full tail of one (**243**: 21,859, 652 more of them unclassified before, all of pattern (A));
      - the same counted in two stages, the cheap inert witnesses chosen after the rest so that configurations sharing the first stage share its pool (**244**: 1,207 of the types that fail 243, 903 of them unclassified before, all of pattern (A)).
      - the same with a small pool, $\theta q<1$ and no pool tail, the bulk points that miss it a forced class $(0,\{g_0,d_1\}\cup\mathrm{seen}(A))$ (**245**: 6,415, 507 of them unclassified before, all of pattern (A), 433 at all sizes);
-     - the schemes of 240, 242 and 245 at margin 0, at a size $\theta^*k2^k$ where every pattern of value 0 is tangent, in the manner of 213 (**247**: 749, 652 of them unclassified before, 602 critical and 50 open; realised only in windows of density 0, $ML^d$ open).
+     - the schemes of 240, 242 and 245 at margin 0, at a size $\theta^*k2^k$ where every pattern of value 0 is tangent, in the manner of 213 (**247**: 749, 652 of them unclassified before, 602 critical and 50 open; shown to be realised only in windows of density 0, other sizes open, $ML^d$ open).
   2. Critical types without $g_1$:
      - bounded first moments (228);
      - $\tau_2$ is realised with probability at least 0.0725 inside the window (**229**), with frames $F_\sigma$ (**230**);
