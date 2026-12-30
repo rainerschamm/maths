@@ -10,11 +10,16 @@
 #   types left by the rules before them; Theorems 242 to 245 each in its own pool after the others, so that the extended
 #   schemes of Theorem 242, installed in thm240_check only while the criteria of Theorems 242 to 244 run, cannot touch
 #   the counts of Theorems 240 and 241, nor Theorem 243 those of Theorem 242, nor Theorem 244 those of Theorem 243, nor
-#   Theorem 245 (whose small-pool builds are copies made by depth3_small_pool) those of Theorem 244), and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
+#   Theorem 245 (whose small-pool builds are copies made by depth3_small_pool) those of Theorem 244), those of Theorem 247
+#   (the two-block criterion at margin 0, run last, in its own pool, on the types still left: realised by random frames
+#   only in windows around theta* k 2^k, by frames that are not absent; it covers critical types as well as open ones),
+#   and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
-# to 246 about 47 minutes with 2 processes; Theorem 245 is computed afresh on the types left, a few seconds, rather than
-# read from the cache of thm245_check.py)
+# to 247 about 47 minutes with 2 processes; Theorem 245 is computed afresh on the types left, a few seconds, rather than
+# read from the cache of thm245_check.py; Theorem 247 is read from the cache of thm247_check.py (scratch
+# t247/thm247_passed.pkl, the per-type results of its exact certificates) if it exists, since computing it afresh on
+# the types left takes more than an hour; with the option --fresh247 it is computed afresh in its own pool)
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -42,10 +47,16 @@ def passes244(t):
 def passes245(t):
     import depth3_small_pool      # imported only here, in the workers of its own pool (Theorem 245 = its family (i))
     return depth3_small_pool.crit_small(t, exact=True)['verdict'] == 'cert'
+def passes247(t):
+    import thm247_check           # imported only here, in the workers of its own pool (it imports thm242_check, depth3_small_pool)
+    d = thm247_check.analyse(t, True)['passed']
+    return d['fam'] if d else None
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     N = sorted({normalise(t) for t in enumerate_types()}, key=str)
+    fresh247 = '--fresh247' in sys.argv
+    sys.argv = [a for a in sys.argv if a != '--fresh247']
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
@@ -114,18 +125,33 @@ def main():
     assert not any(m in sys.modules for m in ('thm242_check', 'thm243_check', 'thm244_check', 'depth3_small_pool'))
     with Pool(PROCS) as _p: r245 = {t for (t, v), r in zip(rest, _p.map(passes245, [t for t, v in rest], chunksize=20)) if r}
     assert not (r245 & new246)
+    rest = [(t, v) for t, v in rest if t not in r245]
+    rows['not absent'] += len(r245); sub['not absent: Theorem 245'] += len(r245)
+    assert not any(m in sys.modules for m in ('thm242_check', 'thm243_check', 'thm244_check', 'depth3_small_pool', 'thm247_check'))
+    c247 = os.path.join(thm240_check.SCR, 't247', 'thm247_passed.pkl')
+    if not fresh247 and os.path.exists(c247):
+        D247 = pickle.load(open(c247, 'rb'))
+        f247 = {t: D247[t]['fam'] for t, v in rest if t in D247}
+        assert set(D247) <= set(N) and len(D247) == 749 and not (set(D247) & (n239 | n246))   # none proved never
+        print('Theorem 247 read from %s: %d passing, %d of them among the types left' % (c247, len(D247), len(f247)))
+    else:
+        with Pool(PROCS) as _p: f247 = {t: r for (t, v), r in zip(rest, _p.map(passes247, [t for t, v in rest], chunksize=10)) if r}
+    assert not (set(f247) & new246)
+    fam247 = collections.Counter(f247.values())
     for t, v in rest:
-        if t in r245: rows['not absent'] += 1; sub['not absent: Theorem 245'] += 1
+        if t in f247: rows['not absent'] += 1; sub['not absent: Theorem 247'] += 1; sub['not absent: Theorem 247, unclassified before as ' + v] += 1
         elif t in new246: rows['never'] += 1; sub['never: Theorem 246'] += 1
         else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 40776, 2487)
+    print('    Theorem 247 by family: %s' % dict(sorted(fam247.items())))
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 41428, 1835)
+    assert sub['not absent: Theorem 247'] == 652 and fam247 == {'small': 602, 't241': 33, 't242': 17}
     assert sub['never: Theorem 246'] == len(new246) == 336
     assert (sub['not absent: Theorem 240'], sub['not absent: Theorem 241'], sub['not absent: Theorem 242'],
-            sub['not absent: Theorem 243'], sub['not absent: Theorem 244'], sub['not absent: Theorem 245']) == (
-            984, 1958, 846, 652, 903, 507)
+            sub['not absent: Theorem 243'], sub['not absent: Theorem 244'], sub['not absent: Theorem 245'],
+            sub['not absent: Theorem 247']) == (984, 1958, 846, 652, 903, 507, 652)
 
 if __name__ == '__main__':
     main()

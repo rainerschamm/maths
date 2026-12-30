@@ -228,7 +228,7 @@ That is $T_2^\flat(\Sigma)=T$. The frame has the central point $v_{K,P,\emptyset
   - all 477 of pattern (B) and the 2 of pattern (A) without a closing scheme;
   - 48 of the class "small", 7 of "$\mu<1$" and 40 of "$\mu\ge1$" whose scheme here closes at a value $\le0$ or does not close (scoping, sections 3 and 5).
 
-  The 55 types of its family (ii) with v223 > 0 are the next candidate (scoping, section 8). (*Added 30 December 2026:* of the other unclassified types, the 336 heuristic nevers are proved never by [Theorem 246](246-the-three-block-first-moment-without-a-forced-block.md), with a bound that holds for every size of $G$, including the small pool here; the table of [logic.md](../logic.md), section 7, reads 22,498 / 40,776 / 2,487.)
+  The 55 types of its family (ii) with v223 > 0 are the next candidate (scoping, section 8). (*Added 30 December 2026:* of the other unclassified types, the 336 heuristic nevers are proved never by [Theorem 246](246-the-three-block-first-moment-without-a-forced-block.md), with a bound that holds for every size of $G$, including the small pool here; the table of [logic.md](../logic.md), section 7, reads 22,498 / 40,776 / 2,487. *Added 30 December 2026, later:* this configuration at margin 0 is [Theorem 247](247-the-two-block-criterion-at-margin-zero.md): 602 of the critical types and 50 open ones realised in windows around $\theta^*k2^k$, by frames that are not absent; the table reads 22,498 / 41,428 / 1,835.)
 - **Other $p$.** Not worked out.
 
 ## Check

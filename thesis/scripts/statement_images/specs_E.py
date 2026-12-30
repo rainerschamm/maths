@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-246 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-247 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -968,5 +968,32 @@ SPECS = {
                       'rates n^(−0.263) to n^(−0.678). Example τ₀: F′ = log(3/4).',
         used_by='336 new axioms of ML^as outside L (the heuristic nevers of pattern (A)); never realised: '
                 '22,162 → 22,498, unclassified 2,823 → 2,487 in the table',
+    ),
+    247: dict(
+        kind='Theorem', title='At margin 0: 652 more types realised in windows around θ*k2^k',
+        left=[
+            ('blob', 'S', 220, 70, 110, 50, 'S', 'k points, d₁', 'orange'),
+            ('dot', 'r', 60, 70, '', 'ink'), ('text', 45, 75, 'r', 13, 'end'),
+            ('blob', 'B', 210, 200, 130, 50, 'bulk', 'X = (0,{g₀,g₁,d₁})', 'blue'),
+            ('none', 'r', 'S'), ('none', 'S', 'r'), ('loop', 'S', 'none'), ('all', 'B', 'S'),
+            ('text', 60, 140, 'r: colour 1, no loop,', 11, 'middle'),
+            ('text', 60, 156, 'sees no point that', 11, 'middle'),
+            ('text', 60, 172, 'misses S', 11, 'middle'),
+        ],
+        left_heading='the example τ_γ = (1,{X, Γ}): θ* = 2, a = 1/2',
+        left_caption='Theorem 240\'s scheme with P = {r}: the pattern r ↦ r has λ₂ = 1/2, C = 1, '
+                     'so at θ* = 2 its value touches 0. E[Y] ~ √(k/2π).',
+        right=[
+            ('plot', 40, 62, 340, 95, curve(lambda x: (1 + math.log(x) - x) / math.log(2), 0.5, 1.6, -0.6, 0.1),
+             'x = θ/θ*', 'Ψ of a tangent pattern: (1 + ln x − x)/ln 2',
+             [(at(1, 0.5, 1.6), '1')], at(0, -0.6, 0.1)),
+            ('bars', 40, 182, 340, 40, [130 / 260, 260 / 260, 146 / 260, 116 / 260],
+             ['a = 1/2: 130', 'a = 3/2: 260', 'a = 5/2: 146', 'a = 7/2: 116']),
+            ('math', 20, 262, 'p_n → 1 for |n/(θ*k2^k) − 1| ≤ c₀√(ln k/k)', 12),
+        ],
+        right_caption='Every pattern of value 0 at θ* is tangent; the order k^a, a > 0, is decided exactly; c₀ < √(2a). '
+                      'Windows of density 0: whether ¬τ̂ ∈ ML^d is open.',
+        used_by='652 types new in the table of logic.md §7 (602 critical, 50 open; 602 small pool, 33 Theorem 240, '
+                '17 Theorem 242); their formulae ∉ ML^as and ∉ Λ; realised: 40,776 → 41,428',
     ),
 }
