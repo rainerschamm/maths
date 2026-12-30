@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-244 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-245 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -914,5 +914,35 @@ SPECS = {
                       'θ ≈ 3.30; Theorem 243 gave −0.0548. 610 of the 903 at all sizes.',
         used_by='903 types new in the table of logic.md §7 (all of pattern (A), 610 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 39,366 → 40,269',
+    ),
+    245: dict(
+        kind='Theorem', title='A small pool: the bulk points that miss G form a forced class; 507 more types',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 225, 62, 95, 46, 'small pool G', '≈ θq log n < log n', 'green'),
+            ('dot', 'r', 45, 165, '', 'ink'), ('text', 33, 170, 'r', 12, 'end'),
+            ('dot', 'w', 120, 215, '', 'ink'), ('text', 120, 238, 'w', 12, 'middle'),
+            ('dot', 'z', 45, 235, '', W0), ('text', 45, 257, 'z: e₀', 11, 'middle'),
+            ('blob', 'B', 255, 200, 105, 50, 'n^(1−θq) bulk pts', 'miss G: φ(A)', 'blue'),
+            ('all', 'r', 'w'), ('all', 'w', 'z'), ('some', 'r', 'S', 'good I'), ('all', 'w', 'S'),
+            ('all', 'B', 'S'), ('none', 'B', 'G'),
+        ],
+        left_heading='The scheme of the example τ_♭ at θq < 1',
+        left_caption='The bulk points with no arrow into G have the 2-types φ(A) = (0,{g₀,d₁} ∪ seen(A)); '
+                     '(K1♭) asks them to lie in T. No pool tail is paid.',
+        right=[
+            ('text', 15, 45, 'τ_♭: λ = 1/2, q = 1/8, q_D = 3/4; identity binds', 12),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: math.log2(math.e * t) - t / (2 * math.log(2)) - math.log2(4 / 3), 0.4, 10, -1.2, 1.2),
+                                       curve(lambda t: tau_rate(t / 8), 0.4, 10, -1.2, 1.2)],
+             'θ', 'Ψ(id, θ) (blue) against the tail τ(θ/8) of Theorem 241 (orange)',
+             [(at(0.694, 0.4, 10), '0.69'), (at(2, 0.4, 10), '2'), (at(4.378, 0.4, 10), '4.38'), (at(8, 0.4, 10), '8 = 1/q')],
+             at(0, -1.2, 1.2)),
+            ('math', 20, 224, "(K2♭)  θq < 1 and Ψ(μ, θ) > 0 for every μ", 12),
+            ('math', 20, 254, "best log(3/2) at θ = 2 (θq = 1/4), = the upper bound", 12),
+        ],
+        right_caption='Theorem 240 needs θ > 8, where Ψ < 0; Theorem 241 pays τ(1/4) ≈ 0.918 > 0.585 at θ = 2. '
+                      'Window (0.694, 4.378), ratio 6.3: all sizes. 433 of the 507 at all sizes.',
+        used_by='507 types new in the table of logic.md §7 (all of pattern (A), 433 at all sizes); their formulae '
+                '∉ ML^as and ∉ Λ; realised: 40,269 → 40,776',
     ),
 }
