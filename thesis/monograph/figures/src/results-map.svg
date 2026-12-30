@@ -34,6 +34,6 @@
 <text x="20.0" y="304.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Over ML<tspan dy="-5" font-size="8.6">r</tspan><tspan dy="5">:</tspan></text>
 <text x="110.0" y="304.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">ML<tspan dy="-5" font-size="8.6">as</tspan><tspan dy="5"> is not finitely axiomatisable, for every p (Conjecture 4.8) [S171].</tspan></text>
 <text x="20.0" y="324.0" font-size="12" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">Depth 3, one variable:</text>
-<text x="170.0" y="324.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">L = ML<tspan dy="-5" font-size="8.6">r</tspan><tspan dy="5"> ⊕ κ for every p [S225]; 22,162 types are never realised at p = ½,</tspan></text>
+<text x="170.0" y="324.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">L = ML<tspan dy="-5" font-size="8.6">r</tspan><tspan dy="5"> ⊕ κ for every p [S225]; 22,498 types are never realised at p = ½,</tspan></text>
 <text x="170.0" y="341.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">each an axiom of ML<tspan dy="-5" font-size="8.6">as</tspan><tspan dy="5">; all but the two kernel types lie outside L.</tspan></text>
 </svg>

@@ -1,24 +1,27 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 65 760 300" font-family="Helvetica, Arial, sans-serif">
 <rect y="65" width="760" height="300" fill="#fff"/>
 <text x="20.0" y="94.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">never realised</text>
-<text x="400.5" y="94.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">22,162</text>
+<text x="406.2" y="94.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">22,498</text>
 <rect x="20.0" y="102.0" width="63.9" height="26.0" rx="4" fill="#f6b9a8" stroke="none" stroke-width="1"/>
 <text x="26.0" y="120.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">3,840</text>
 <rect x="85.9" y="102.0" width="32.1" height="26.0" rx="4" fill="#ec8a70" stroke="none" stroke-width="1"/>
 <rect x="120.0" y="102.0" width="88.1" height="26.0" rx="4" fill="#d9573b" stroke="none" stroke-width="1"/>
-<text x="126.0" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">5,248</text>
-<rect x="210.1" y="102.0" width="188.3" height="26.0" rx="4" fill="#a3301b" stroke="none" stroke-width="1"/>
+<text x="126.0" y="120.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">5,248</text>
+<rect x="210.1" y="102.0" width="188.3" height="26.0" rx="4" fill="#b8402a" stroke="none" stroke-width="1"/>
 <text x="216.1" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">11,086</text>
+<rect x="400.4" y="102.0" width="3.8" height="26.0" rx="0" fill="#8a2615" stroke="none" stroke-width="1"/>
 <rect x="20.0" y="138.0" width="10.0" height="10.0" rx="2" fill="#f6b9a8" stroke="none" stroke-width="1"/>
 <text x="34.0" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S220</text>
 <rect x="75.2" y="138.0" width="10.0" height="10.0" rx="2" fill="#ec8a70" stroke="none" stroke-width="1"/>
 <text x="89.2" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S221: 1,984</text>
 <rect x="174.5" y="138.0" width="10.0" height="10.0" rx="2" fill="#d9573b" stroke="none" stroke-width="1"/>
 <text x="188.5" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S236</text>
-<rect x="229.7" y="138.0" width="10.0" height="10.0" rx="2" fill="#a3301b" stroke="none" stroke-width="1"/>
+<rect x="229.7" y="138.0" width="10.0" height="10.0" rx="2" fill="#b8402a" stroke="none" stroke-width="1"/>
 <text x="243.7" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S239</text>
-<rect x="284.9" y="138.0" width="10.0" height="10.0" rx="2" fill="#6e1d0f" stroke="none" stroke-width="1"/>
-<text x="298.9" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">4 single types: 4</text>
+<rect x="284.9" y="138.0" width="10.0" height="10.0" rx="2" fill="#8a2615" stroke="none" stroke-width="1"/>
+<text x="298.9" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S246: 336</text>
+<rect x="371.6" y="138.0" width="10.0" height="10.0" rx="2" fill="#5e170b" stroke="none" stroke-width="1"/>
+<text x="385.6" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">4 single types: 4</text>
 <text x="20.0" y="194.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">realised by a frame that is not absent</text>
 <text x="720.0" y="194.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">40,776</text>
 <rect x="20.0" y="202.0" width="11.0" height="26.0" rx="4" fill="#e4eefa" stroke="none" stroke-width="1"/>
@@ -56,16 +59,13 @@
 <rect x="280.1" y="256.0" width="10.0" height="10.0" rx="2" fill="#1c4f8f" stroke="none" stroke-width="1"/>
 <text x="294.1" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">11 single types: 11</text>
 <text x="20.0" y="294.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">not classified (all contain g<tspan dy="4" font-size="9.4">1</tspan><tspan dy="-4">)</tspan></text>
-<text x="338.4" y="294.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">2,823</text>
+<text x="338.4" y="294.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">2,487</text>
 <rect x="20.0" y="302.0" width="20.5" height="26.0" rx="4" fill="#e3e3e3" stroke="none" stroke-width="1"/>
-<rect x="42.5" y="302.0" width="18.1" height="26.0" rx="4" fill="#b8b8b8" stroke="none" stroke-width="1"/>
-<rect x="62.7" y="302.0" width="3.8" height="26.0" rx="0" fill="#8a8a8a" stroke="none" stroke-width="1"/>
+<rect x="42.5" y="302.0" width="18.1" height="26.0" rx="4" fill="#a8a8a8" stroke="none" stroke-width="1"/>
 <rect x="20.0" y="338.0" width="10.0" height="10.0" rx="2" fill="#e3e3e3" stroke="none" stroke-width="1"/>
 <text x="34.0" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">open: 1,312</text>
-<rect x="119.3" y="338.0" width="10.0" height="10.0" rx="2" fill="#b8b8b8" stroke="none" stroke-width="1"/>
+<rect x="119.3" y="338.0" width="10.0" height="10.0" rx="2" fill="#a8a8a8" stroke="none" stroke-width="1"/>
 <text x="133.3" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">critical: 1,173</text>
-<rect x="243.8" y="338.0" width="10.0" height="10.0" rx="2" fill="#8a8a8a" stroke="none" stroke-width="1"/>
-<text x="257.8" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">heuristic never, not S239: 336</text>
-<rect x="462.8" y="338.0" width="10.0" height="10.0" rx="2" fill="#5a5a5a" stroke="none" stroke-width="1"/>
-<text x="476.8" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">2 others: 2</text>
+<rect x="243.8" y="338.0" width="10.0" height="10.0" rx="2" fill="#5a5a5a" stroke="none" stroke-width="1"/>
+<text x="257.8" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">2 others: 2</text>
 </svg>

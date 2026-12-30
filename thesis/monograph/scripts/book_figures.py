@@ -98,21 +98,21 @@ def results_map():
     s.text(20, yb + 4, 'Over ML^{r}:', 12, weight='bold')
     s.text(110, yb + 4, 'ML^{as} is not finitely axiomatisable, for every p (Conjecture 4.8) [S171].', 12)
     s.text(20, yb + 24, 'Depth 3, one variable:', 12, weight='bold')
-    s.text(170, yb + 24, 'L = ML^{r} ⊕ κ for every p [S225]; 22,162 types are never realised at p = ½,', 12)
+    s.text(170, yb + 24, 'L = ML^{r} ⊕ κ for every p [S225]; 22,498 types are never realised at p = ½,', 12)
     s.text(170, yb + 41, 'each an axiom of ML^{as}; all but the two kernel types lie outside L.', 12)
     s.save('results-map.svg', top=60)
 
 
 def depth_three_table():
     rows = [  # (category, total, [(label, count)], ramp light -> dark)
-        ('never realised', 22162, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('S239', 11086), ('4 single types', 4)],
-         ['#f6b9a8', '#ec8a70', '#d9573b', '#a3301b', '#6e1d0f']),
+        ('never realised', 22498, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('S239', 11086), ('S246', 336), ('4 single types', 4)],
+         ['#f6b9a8', '#ec8a70', '#d9573b', '#b8402a', '#8a2615', '#5e170b']),
         ('realised by a frame that is not absent', 40776,
          [('small frames', 758), ('S223, S224', 12083), ('S226', 20918), ('S227', 1156), ('S240', 984), ('S241', 1958),
           ('S242', 846), ('S243', 652), ('S244', 903), ('S245', 507), ('11 single types', 11)],
          ['#e4eefa', '#d6e6f8', '#bcd6f3', '#a3c7ef', '#8cb8ea', '#6fa6e3', '#5594da', '#4483d0', '#3571c2', '#285eab', '#1c4f8f']),
-        ('not classified (all contain g_{1})', 2823,
-         [('open', 1312), ('critical', 1173), ('heuristic never, not S239', 336), ('2 others', 2)], ['#e3e3e3', '#b8b8b8', '#8a8a8a', '#5a5a5a']),
+        ('not classified (all contain g_{1})', 2487,
+         [('open', 1312), ('critical', 1173), ('2 others', 2)], ['#e3e3e3', '#a8a8a8', '#5a5a5a']),
     ]
     s = Svg(760, 300)
     x0, bw = 20, 700

@@ -280,7 +280,7 @@ def main():
     insc = [t for t in N if res[t] is not None]
     PASS = {t for t in insc if res[t][0] == 'never'}
     in239 = {t for t in insc if T.scope(t) is not None}
-    print('   in scope ((H1), (H2)): %d (%d of them in Theorem 239\'s scope); F\' < 0: %d (%d of them in 239\'s scope)'
+    print('   in scope ((H1), (H2), (H3′)): %d (%d of them in Theorem 239\'s scope); F\' < 0: %d (%d of them in 239\'s scope)'
           % (len(insc), len(in239), len(PASS), len(PASS & in239)))
     c = collections.Counter(st[t] for t in PASS)
     # labels from Theorem 220's level (critical/open), not the three-block scoping's: all 336 are heuristic nevers there
