@@ -1,5 +1,5 @@
 # Theorem 246: Theorem 239's three-block first moment without hypothesis (H3); the 336 heuristic nevers of pattern (A).
-# By an AI session, not reviewed by a person; not yet refereed. Statement and proof: thesis/statements/246-*.md.
+# By an AI session, not reviewed by a person; refereed by an independent AI session (see the statement). Statement and proof: thesis/statements/246-*.md.
 # Standard library only.
 #
 # Theorem 239 needs (H3), a block forced to be large by its Lemma A, only for the sizes m = |E| that its small-E

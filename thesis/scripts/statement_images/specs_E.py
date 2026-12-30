@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-245 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-246 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -944,5 +944,29 @@ SPECS = {
                       'Window (0.694, 4.378), ratio 6.3: all sizes. 433 of the 507 at all sizes.',
         used_by='507 types new in the table of logic.md §7 (all of pattern (A), 433 at all sizes); their formulae '
                 '∉ ML^as and ∉ Λ; realised: 40,269 → 40,776',
+    ),
+    246: dict(
+        kind='Theorem', title='Three blocks, no block forced large: 336 more types never realised',
+        left=[
+            ('blob', 'D', 60, 90, 90, 60, 'D', 'type d₁', 'orange'),
+            ('blob', 'G', 230, 90, 90, 60, 'G, any size', 'type g₁', 'green'),
+            ('blob', 'E', 145, 205, 120, 60, 'E: type e₀', 'm < M or m ≥ M', 'blue'),
+            ('none', 'D', 'G'), ('none', 'E', 'D'), ('none', 'E', 'G'), ('loop', 'D', 'none'),
+        ],
+        left_heading='the blocks of Theorem 239, split at |E| = M = 16',
+        left_caption='A successor of r outside D ∪ E ∪ W that misses D is not of type e₀ (those are in E), '
+                     'so it sees a point of type g₁, whatever G is.',
+        right=[
+            ('text', 15, 45, 'small E (m < M): no G enumerated, uniform in |G|', 12),
+            ('text', 15, 70, 'large E (m ≥ M): Lemma C, Σ over G ≤ exp(θs2^(−m))', 12),
+            ('text', 15, 95, 'no block forced large: (H3) of Theorem 239 dropped', 12),
+            ('bars', 40, 120, 340, 60, [48 / 240, 240 / 240, 48 / 240],
+             ['2^F′ = 5/6: 48', '2^F′ = 3/4: 240', '2^F′ = 5/8: 48']),
+            ('math', 20, 250, "p_n(τ) ≤ n^(F′(τ) + o(1)),  F′ < 0 decided exactly", 13),
+        ],
+        right_caption='All 336 attained at m = 0 or 1, equal to the heuristic three-block bound; '
+                      'rates n^(−0.263) to n^(−0.678). Example τ₀: F′ = log(3/4).',
+        used_by='336 new axioms of ML^as outside L (the heuristic nevers of pattern (A)); never realised: '
+                '22,162 → 22,498, unclassified 2,823 → 2,487 in the table',
     ),
 }

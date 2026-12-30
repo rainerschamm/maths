@@ -14,7 +14,7 @@ Rebuilt from the caches of the earlier scripts (the verdicts of `depth3_exponent
 | (A), no closing scheme, $E_{\rm up}>0$ | **2** |
 | (B), no closing scheme (needs $\lvert E\rvert\ge L$) | **477** |
 | critical for the three-block bound ($E_{\rm up}=0$) | 1,173 |
-| heuristic never outside Theorem 239 | 336 |
+| heuristic never outside Theorem 239 (since proved never by [Theorem 246](statements/246-the-three-block-first-moment-without-a-forced-block.md)) | 336 |
 | $D$ not forced | 2 |
 
 Everything matched; nothing had to be stopped.
@@ -98,7 +98,7 @@ The 737 of "large" are untouched: no new scheme closes for 498 of them, and fami
 
 ## 7. The critical and heuristic-never types
 
-Nothing here is an attack on them, but the computation bears on both. For **517 of the 1,173 critical types** a realisation family of this note sits at exactly 0, the same value as the upper bound (family (i) for 493): before, only 97 had $E_{\rm low}=0$. So the small-pool configuration is, for 493 of the 1,173 critical types (42%; 517 counting both families), the extremal one, and a parametrised critical theorem (first moment of order $s^{a}$ at the critical sizes, second moment, oscillating frames, as for $T_2$) could be set up on it, with no pool tail to carry. For the **336 heuristic nevers**, family (i) closes on all of them and its value equals the negative heuristic rate for 224: the small-pool configuration is the extremal configuration of the bound there too, which is consistent with "never" (the evidence for never is the negative upper bound itself; the match says only that the bound is attained by a configuration there) and points to where a first-moment proof would have to look (a block $G$ of $\eta\log n$ points, which no block of Theorem 239 forces to be large). All "exactly 0" values are floating point (within $10^{-9}$), not rechecked in rational arithmetic.
+Nothing here is an attack on them, but the computation bears on both. For **517 of the 1,173 critical types** a realisation family of this note sits at exactly 0, the same value as the upper bound (family (i) for 493): before, only 97 had $E_{\rm low}=0$. So the small-pool configuration is, for 493 of the 1,173 critical types (42%; 517 counting both families), the extremal one, and a parametrised critical theorem (first moment of order $s^{a}$ at the critical sizes, second moment, oscillating frames, as for $T_2$) could be set up on it, with no pool tail to carry. For the **336 heuristic nevers**, family (i) closes on all of them and its value equals the negative heuristic rate for 224: the small-pool configuration is the extremal configuration of the bound there too, which is consistent with "never" (the evidence for never is the negative upper bound itself; the match says only that the bound is attained by a configuration there) and points to where a first-moment proof would have to look (a block $G$ of $\eta\log n$ points, which no block of Theorem 239 forces to be large). (*Added 30 December 2026:* [Theorem 246](statements/246-the-three-block-first-moment-without-a-forced-block.md) proves all 336 never realised, with the heuristic's rates; its small-$E$ bound holds for every size of $G$, so it covers this configuration, and its referee computed by hand that for the example $\tau_0$ the first moment of the small-pool configuration attains $F'=\log\frac34$. Refereed by an AI session, not reviewed by a person.) All "exactly 0" values are floating point (within $10^{-9}$), not rechecked in rational arithmetic.
 
 ## 8. Judgment
 

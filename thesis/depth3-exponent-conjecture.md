@@ -122,7 +122,7 @@ maximised over the schemes (at most 11 special points). Every realisation by the
 | (A), no closing scheme | 2 | 0.83, 1.0 | none | 0 | not tested |
 | (B) | 477 | $+$ (0.36 to 3.0, median 0.83) | none | 0 | a gap of unknown size: they need $|E|\ge\log n$, which no realisation scheme has |
 | critical | 1,173 | **0** (all) | 0 for **97**, $<0$ for 1,073, none for 3 | 0 | sit at $E=0$ |
-| heuristic never outside 239 | 336 | $-0.68$ to $-0.26$ | $-4.91$ to $-0.59$ | 0 | consistent with never; no proof (no block forced large) |
+| heuristic never outside 239 | 336 | $-0.68$ to $-0.26$ | $-4.91$ to $-0.59$ | 0 | consistent with never; no proof (no block forced large) (*since 30 December 2026: proved never by [Theorem 246](statements/246-the-three-block-first-moment-without-a-forced-block.md), at exactly these upper values*) |
 | no $D$ forced | 2 | $+\infty$ | none | 0 | out of scope |
 
 - **The critical types sit at $E=0$, not at a gap**: the upper bound is exactly 0 for all 1,173, the sharper heuristics keep it at 0, and for 97 the best realisation value is exactly 0 too: (K2′) fails only by equality. Together with $T_2$ these 98 are the cleanest instances of "$E=0$". For the other 1,073 the realisation family is below 0 (median $-1.67$), so for them the lower side says nothing.

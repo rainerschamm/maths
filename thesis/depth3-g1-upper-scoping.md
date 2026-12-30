@@ -81,7 +81,7 @@ $$F=\log_2(e\theta)+\log_2q_D+\sum_{p\text{ special}}(1-\mathrm{cut}_D(p))-\frac
 
 ## 4. Judgment
 
-- **The never part looks reachable.** If the heuristic is right, 11,422 of the 19,759 types are never realised, and with Theorems 220, 221, 236 the never-realised normal forms would go from 11,076 to about 22,500. The criterion is one first moment of the kind of 220, with four new ingredients:
+- **The never part looks reachable.** If the heuristic is right, 11,422 of the 19,759 types are never realised, and with Theorems 220, 221, 236 the never-realised normal forms would go from 11,076 to about 22,500. (*Added 30 December 2026:* this is now proved, at the heuristic's rates: [Theorem 239](statements/239-a-three-block-first-moment-criterion.md) proves 11,086 of the 11,422, those for which a block is forced to be large, and [Theorem 246](statements/246-the-three-block-first-moment-without-a-forced-block.md) the other 336 (pattern (A), $X,Z^e,W_0\in T$), where the need points turned out to follow from the definition of $E$ and large $E$ is handled by splitting its sizes at a constant; the never-realised normal forms are 22,498. Both refereed by an AI session, not reviewed by a person.) The criterion is one first moment of the kind of 220, with four new ingredients:
   - exact types in forced classes;
   - the Poisson law of the determined set $E$;
   - an existence tail instead of a count for a large $G$;

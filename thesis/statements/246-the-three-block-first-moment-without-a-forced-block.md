@@ -100,7 +100,7 @@ Hence $F^S_1=-1+\log\frac34+\log2=\log\frac34$. The other small-$E$ values decre
   4. *Sensitivity:* $M=8,12,16,24$ give the same 336 and the same values.
   5. *Structure lemma* by Theorem 239's brute force (random frames with 6 to 12 points), with the scope of this theorem: 43,735 cases (4,670 distinct types), 4,962 of them (252 types) outside Theorem 239's scope; 0 violations.
   6. *Monte Carlo* of $\varphi_M$ from the law of the structure lemma (largest deviation 1.8 standard errors). This checks only the exact computation of $\varphi_M$; the lemma itself is checked by the brute force in 5.
-- Not yet refereed. Not reviewed by a person.
+- Refereed by an independent AI session (section below). Not reviewed by a person.
 
 ## Referee check (30 December 2026)
 
