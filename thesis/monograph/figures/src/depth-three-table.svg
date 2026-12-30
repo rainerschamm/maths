@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="760" height="300" viewBox="0 65 760 300" font-family="Helvetica, Arial, sans-serif">
 <rect y="65" width="760" height="300" fill="#fff"/>
 <text x="20.0" y="94.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">never realised</text>
-<text x="405.2" y="94.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">22,162</text>
-<rect x="20.0" y="102.0" width="64.8" height="26.0" rx="4" fill="#f6b9a8" stroke="none" stroke-width="1"/>
+<text x="400.5" y="94.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">22,162</text>
+<rect x="20.0" y="102.0" width="63.9" height="26.0" rx="4" fill="#f6b9a8" stroke="none" stroke-width="1"/>
 <text x="26.0" y="120.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">3,840</text>
-<rect x="86.8" y="102.0" width="32.5" height="26.0" rx="4" fill="#ec8a70" stroke="none" stroke-width="1"/>
-<rect x="121.2" y="102.0" width="89.2" height="26.0" rx="4" fill="#d9573b" stroke="none" stroke-width="1"/>
-<text x="127.2" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">5,248</text>
-<rect x="212.5" y="102.0" width="190.7" height="26.0" rx="4" fill="#a3301b" stroke="none" stroke-width="1"/>
-<text x="218.5" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">11,086</text>
+<rect x="85.9" y="102.0" width="32.1" height="26.0" rx="4" fill="#ec8a70" stroke="none" stroke-width="1"/>
+<rect x="120.0" y="102.0" width="88.1" height="26.0" rx="4" fill="#d9573b" stroke="none" stroke-width="1"/>
+<text x="126.0" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">5,248</text>
+<rect x="210.1" y="102.0" width="188.3" height="26.0" rx="4" fill="#a3301b" stroke="none" stroke-width="1"/>
+<text x="216.1" y="120.0" font-size="12" text-anchor="start" fill="#fff" font-weight="normal" font-style="normal">11,086</text>
 <rect x="20.0" y="138.0" width="10.0" height="10.0" rx="2" fill="#f6b9a8" stroke="none" stroke-width="1"/>
 <text x="34.0" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S220</text>
 <rect x="75.2" y="138.0" width="10.0" height="10.0" rx="2" fill="#ec8a70" stroke="none" stroke-width="1"/>
@@ -20,18 +20,19 @@
 <rect x="284.9" y="138.0" width="10.0" height="10.0" rx="2" fill="#6e1d0f" stroke="none" stroke-width="1"/>
 <text x="298.9" y="147.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">4 single types: 4</text>
 <text x="20.0" y="194.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">realised by a frame that is not absent</text>
-<text x="720.0" y="194.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">40,269</text>
-<rect x="20.0" y="202.0" width="11.2" height="26.0" rx="4" fill="#e4eefa" stroke="none" stroke-width="1"/>
-<rect x="33.2" y="202.0" width="208.0" height="26.0" rx="4" fill="#d6e6f8" stroke="none" stroke-width="1"/>
-<text x="39.2" y="220.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">12,083</text>
-<rect x="243.2" y="202.0" width="361.6" height="26.0" rx="4" fill="#bcd6f3" stroke="none" stroke-width="1"/>
-<text x="249.2" y="220.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">20,918</text>
-<rect x="606.8" y="202.0" width="18.1" height="26.0" rx="4" fill="#a3c7ef" stroke="none" stroke-width="1"/>
-<rect x="626.9" y="202.0" width="15.1" height="26.0" rx="4" fill="#8cb8ea" stroke="none" stroke-width="1"/>
-<rect x="644.0" y="202.0" width="32.0" height="26.0" rx="4" fill="#6fa6e3" stroke="none" stroke-width="1"/>
-<rect x="678.1" y="202.0" width="12.7" height="26.0" rx="4" fill="#5594da" stroke="none" stroke-width="1"/>
-<rect x="692.8" y="202.0" width="9.3" height="26.0" rx="4" fill="#3d7ccc" stroke="none" stroke-width="1"/>
-<rect x="704.1" y="202.0" width="13.7" height="26.0" rx="4" fill="#2a64b3" stroke="none" stroke-width="1"/>
+<text x="720.0" y="194.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">40,776</text>
+<rect x="20.0" y="202.0" width="11.0" height="26.0" rx="4" fill="#e4eefa" stroke="none" stroke-width="1"/>
+<rect x="33.0" y="202.0" width="205.4" height="26.0" rx="4" fill="#d6e6f8" stroke="none" stroke-width="1"/>
+<text x="39.0" y="220.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">12,083</text>
+<rect x="240.4" y="202.0" width="357.1" height="26.0" rx="4" fill="#bcd6f3" stroke="none" stroke-width="1"/>
+<text x="246.4" y="220.0" font-size="12" text-anchor="start" fill="#222" font-weight="normal" font-style="normal">20,918</text>
+<rect x="599.5" y="202.0" width="17.8" height="26.0" rx="4" fill="#a3c7ef" stroke="none" stroke-width="1"/>
+<rect x="619.4" y="202.0" width="14.9" height="26.0" rx="4" fill="#8cb8ea" stroke="none" stroke-width="1"/>
+<rect x="636.3" y="202.0" width="31.6" height="26.0" rx="4" fill="#6fa6e3" stroke="none" stroke-width="1"/>
+<rect x="669.9" y="202.0" width="12.5" height="26.0" rx="4" fill="#5594da" stroke="none" stroke-width="1"/>
+<rect x="684.4" y="202.0" width="9.2" height="26.0" rx="4" fill="#4483d0" stroke="none" stroke-width="1"/>
+<rect x="695.6" y="202.0" width="13.5" height="26.0" rx="4" fill="#3571c2" stroke="none" stroke-width="1"/>
+<rect x="711.1" y="202.0" width="6.7" height="26.0" rx="4" fill="#285eab" stroke="none" stroke-width="1"/>
 <rect x="20.0" y="238.0" width="10.0" height="10.0" rx="2" fill="#e4eefa" stroke="none" stroke-width="1"/>
 <text x="34.0" y="247.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">small frames: 758</text>
 <rect x="157.1" y="238.0" width="10.0" height="10.0" rx="2" fill="#d6e6f8" stroke="none" stroke-width="1"/>
@@ -46,19 +47,21 @@
 <text x="505.3" y="247.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S241: 1,958</text>
 <rect x="590.6" y="238.0" width="10.0" height="10.0" rx="2" fill="#5594da" stroke="none" stroke-width="1"/>
 <text x="604.6" y="247.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S242: 846</text>
-<rect x="20.0" y="256.0" width="10.0" height="10.0" rx="2" fill="#3d7ccc" stroke="none" stroke-width="1"/>
+<rect x="20.0" y="256.0" width="10.0" height="10.0" rx="2" fill="#4483d0" stroke="none" stroke-width="1"/>
 <text x="34.0" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S243: 652</text>
-<rect x="106.7" y="256.0" width="10.0" height="10.0" rx="2" fill="#2a64b3" stroke="none" stroke-width="1"/>
+<rect x="106.7" y="256.0" width="10.0" height="10.0" rx="2" fill="#3571c2" stroke="none" stroke-width="1"/>
 <text x="120.7" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S244: 903</text>
-<rect x="193.4" y="256.0" width="10.0" height="10.0" rx="2" fill="#1c4f8f" stroke="none" stroke-width="1"/>
-<text x="207.4" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">11 single types: 11</text>
+<rect x="193.4" y="256.0" width="10.0" height="10.0" rx="2" fill="#285eab" stroke="none" stroke-width="1"/>
+<text x="207.4" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">S245: 507</text>
+<rect x="280.1" y="256.0" width="10.0" height="10.0" rx="2" fill="#1c4f8f" stroke="none" stroke-width="1"/>
+<text x="294.1" y="265.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">11 single types: 11</text>
 <text x="20.0" y="294.0" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-style="normal">not classified (all contain g<tspan dy="4" font-size="9.4">1</tspan><tspan dy="-4">)</tspan></text>
-<text x="338.4" y="294.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">3,330</text>
-<rect x="20.0" y="302.0" width="29.6" height="26.0" rx="4" fill="#e3e3e3" stroke="none" stroke-width="1"/>
-<rect x="51.6" y="302.0" width="18.4" height="26.0" rx="4" fill="#b8b8b8" stroke="none" stroke-width="1"/>
-<rect x="72.0" y="302.0" width="3.8" height="26.0" rx="0" fill="#8a8a8a" stroke="none" stroke-width="1"/>
+<text x="338.4" y="294.0" font-size="13" text-anchor="end" fill="#222" font-weight="bold" font-style="normal">2,823</text>
+<rect x="20.0" y="302.0" width="20.5" height="26.0" rx="4" fill="#e3e3e3" stroke="none" stroke-width="1"/>
+<rect x="42.5" y="302.0" width="18.1" height="26.0" rx="4" fill="#b8b8b8" stroke="none" stroke-width="1"/>
+<rect x="62.7" y="302.0" width="3.8" height="26.0" rx="0" fill="#8a8a8a" stroke="none" stroke-width="1"/>
 <rect x="20.0" y="338.0" width="10.0" height="10.0" rx="2" fill="#e3e3e3" stroke="none" stroke-width="1"/>
-<text x="34.0" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">open: 1,819</text>
+<text x="34.0" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">open: 1,312</text>
 <rect x="119.3" y="338.0" width="10.0" height="10.0" rx="2" fill="#b8b8b8" stroke="none" stroke-width="1"/>
 <text x="133.3" y="347.0" font-size="11" text-anchor="start" fill="#555" font-weight="normal" font-style="normal">critical: 1,173</text>
 <rect x="243.8" y="338.0" width="10.0" height="10.0" rx="2" fill="#8a8a8a" stroke="none" stroke-width="1"/>

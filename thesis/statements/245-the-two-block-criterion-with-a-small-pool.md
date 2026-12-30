@@ -53,7 +53,7 @@ So $P_0=\{z\}$ and $\operatorname{seen}(A)\subseteq\{g_1,e_0\}$. The numbers:
 
 Every $A$ is bad, so $\lambda_2(\mu)=\frac12$ if $\mu(r)=r$ and $\frac14$ otherwise; $C(\mu)=L_D$ or 0. The binding pattern is the identity:
 $$\log(e\theta)-\frac{\theta}{2\ln2}-\log\tfrac43>0 .$$
-Its maximum is at $\theta=2$, with value $1-\log\frac43=\log\frac32\approx0.585$, and there $\theta q=\frac14$. The condition holds exactly for $0.694<\theta<4.378$, all inside $\theta<8=1/q$. The window has ratio $6.3>2$, so $\tau_\flat$ is realised at all sizes. Theorem 240 needs $\theta>8$, where the left side is negative. Theorem 241 at $\theta=2$ pays the tail $\tau(\frac14)=(\ln4-\frac34)/\ln2\approx0.918>0.585$. The three-block upper bound is also $\log\frac32$ (regime $|G|=\eta\log n$, one $E$-point), so the small pool is the extremal configuration here.
+Its maximum is at $\theta=2$, with value $1-\log\frac43=\log\frac32\approx0.585$, and there $\theta q=\frac14$. The condition holds exactly for $0.694<\theta<4.378$, all inside $\theta<8=1/q$. The window has ratio $6.3>2$, so $\tau_\flat$ is realised at all sizes. Theorem 240 needs $\theta>8$, where the left side is negative. Theorem 241 at $\theta=2$ pays the tail $\tau(\frac14)=(\ln4-\frac34)/\ln2\approx0.918>0.585$. The three-block upper bound is also $\log\frac32$ (regime $|G|=\eta\log n$, one $E$-point), so the small pool attains the heuristic upper bound here.
 
 ## The configuration and the first moment
 
@@ -120,7 +120,7 @@ So $y$ misses $G$ with probability $2^{-|G|}\le2^{-(1-\varepsilon)\theta qk}$. O
 
 *(S1♭).* Condition on the patterns of all points outside $Z$ and on all arrows from $S$. These determine which points are small, $U(S)$, the profiles, the arrows from $r$ and $G$. Given $D_Z$, the patterns are independent over the points, and the arrows from $S$ to points outside $Z$ are fair coins independent of them.
 
-Let $B_A$ be the set of points $v\notin Z\cup U(S)$ that have an arrow into $S$, have profile $A$ and receive an arrow from $r$. Each $v\notin Z$ lies in $B_A$ independently, with probability at least $(1-2^{-k})^22^{-s-1}$, so $|B_A|\ge n2^{-s-3}$ with probability $1-e^{-\Omega(n)}$. The points of $B_A$ are bulk (outside $U(S)$, hence outside $G$).
+Let $B_A$ be the set of points $v\notin Z\cup U(S)$ that have an arrow into $S$, have profile $A$ and receive an arrow from $r$. Before this conditioning, each $v\notin Z$ lies in $B_A$ independently, with probability at least $(1-2^{-k})^22^{-s-1}$, so $|B_A|\ge n2^{-s-3}$ with probability $1-e^{-\Omega(n)}$; given the conditioning, on this event, the following holds. The points of $B_A$ are bulk (outside $U(S)$, hence outside $G$).
 
 For $v\in B_A$ the arrows from $v$ to the points of $G$ are arrows between two points outside $Z$ ($v\notin G$). They are fair coins independent of the conditioning, and independent over $v$. So the number of points of $B_A$ without an arrow into $G$ is binomial, with mean
 $$|B_A|\,2^{-|G|}\ge n2^{-s-3}\,2^{-(1+\varepsilon)\theta qk}=n^{1-(1+\varepsilon)\theta q-o(1)}\to\infty .$$
@@ -179,9 +179,11 @@ The weights $w_I$, $\omega(N_A)$, $\omega(G_A)$ (with $\sum_A\omega(G_A)=q$), th
 
 *Lemma A* (on $D_Z\cap H_Z$ the clusters form an $\mathcal F_{\Sigma,\theta}$-partition) holds with the same proof. Its row for $V_{K,A,M}$ ("into $S_I$, $P$, $N$, $G$ by definition; into $V$ (P6)") never used that $M$ misses a class $\gamma$, and the covering uses (P5) for every $M$.
 
+Here $H_Z$ is the event (P1)–(P6) of the proof of Theorem 240(c), with the properties of Lemma 2♭ in place of those of Lemma 2 (so not (W1), which fails at $\theta q<1$).
+
 *Lemma B* ($P(H_Z\mid D_Z)\to1$ uniformly in $Z$, for generic $\theta$) holds with the same proof, with Lemma 2♭ in place of Lemma 2. It uses only facts that hold for every fixed $\theta>0$:
 
-- each cluster $S_I$, $N_A$, $G_A$ has $\Theta(k)$ points: (P1), (P2), with $|G_A|=(1\pm\varepsilon)\theta\omega(G_A)k$ and $\theta\omega(G_A)\ge\theta q2^{-s}>0$;
+- each cluster $S_I$, $N_A$, $G_A$ has $\Theta(k)$ points: (P1), (P2), with $|G_A|=(1\pm\varepsilon)\theta\omega(G_A)k$ and $\theta\omega(G_A)\ge\theta q2^{-s-1}>0$ (for $\rho_G=\mathrm{part}$ a class with $\gamma(A)\notin T$ has $\omega(G_A)=2^{-s}q/(1+w_G)$; corrected 30 December 2026, the bound $\theta q2^{-s}$ held only for $\rho_G=\mathrm{excl}$);
 - the requirements of (P3) fail with probability $2^{-\Theta(k)}$ each, for $O(k)$ points;
 - for $v\notin Z$ with an arrow into $S$, $P(v\in V_{K,A,M}\setminus U(S))=2^{-k\delta(K,M)\pm\eta k}$, for every $M$, also those that contain every $G_A$: (P5);
 - the genericity gap $|\delta-1|\ge4\eta$ gives at least $n^\eta$ points in every cluster with $\delta<1$ (in particular the forced clusters $V_{K,A,M}$, $M\supseteq M_G$, $\delta=\theta q+\sum_{I\notin K}w_I+\theta\sum_{N\in M}\omega(N)$) and none in a cluster with $\delta>1$, also among the $O(k)$ bulk points inside $U(S)$;
@@ -219,8 +221,8 @@ That is $T_2^\flat(\Sigma)=T$. The frame has the central point $v_{K,P,\emptyset
   - Against the three-block upper bound $E_{\rm up}$: no value above it, and equal for 128.
 
   These are exactly the scoping's numbers.
-- **The trade with Theorems 240 and 241.** Theorem 240 needs the pool to be typical and large ($\theta q>1$). Theorem 241 makes it large by a large deviation, at the price $\tau(\theta q)$ per $k$. Both are needed when some forced class $\varphi(A)$ without $g_1$ is not in $T$: then no bulk point may miss $G$. When all the forced classes are in $T$, the pool may stay at its typical size $\theta q\log n<\log n$ at no cost. Then the excluded witnesses, each of which halves $q$, cost nothing either: they only move the upper end $1/q$ of the range of $\theta$, which never binds here. In Theorems 240 to 244, the 2-types $(0,\{g_0,d_1\}\cup\ldots)$ without $g_1$ needed excluded witnesses, which shrank the pool. Here they are forced classes and need no witness at all.
-- **Why this is the extremal configuration for many types.** For 128 of the 507, the value equals the heuristic three-block upper bound. For 493 of the 1,173 critical types, the same configuration (with the floating-point value 0) attains the bound (scoping, section 7). So a parametrised critical theorem could be built on this configuration, with no pool tail. Not attempted here.
+- **The trade with Theorems 240 and 241.** Theorem 240 needs the pool to be typical and large ($\theta q>1$). Theorem 241 makes it large by a large deviation, at the price $\tau(\theta q)$ per $k$. One of them is needed (a pool of at least $\log n$ points, at its typical size or by a large deviation) when some forced class $\varphi(A)$ without $g_1$ is not in $T$: then no bulk point may miss $G$. When all the forced classes are in $T$, the pool may stay at its typical size $\theta q\log n<\log n$ at no cost. Then the excluded witnesses, each of which halves $q$, cost nothing either: they only move the upper end $1/q$ of the range of $\theta$, which never binds here. In Theorems 240 to 244, the 2-types $(0,\{g_0,d_1\}\cup\ldots)$ without $g_1$ needed excluded witnesses, which shrank the pool. Here they are forced classes and need no witness at all.
+- **Why this configuration attains the heuristic upper bound for many types.** For 128 of the 507, the value equals the heuristic three-block upper bound (in floating point). For 493 of the 1,173 critical types, the same configuration (with the floating-point value 0) attains the bound (scoping, section 7). So a parametrised critical theorem could be built on this configuration, with no pool tail. Not attempted here.
 - **What is left.** Of the 1,819 targets of the scoping, 1,312 remain unclassified:
   - the 738 of the class "large", whose bound is attained with $|G|\ge\log n$;
   - all 477 of pattern (B) and the 2 of pattern (A) without a closing scheme;
@@ -251,6 +253,7 @@ That is $T_2^\flat(\Sigma)=T$. The frame has the central point $v_{K,P,\emptyset
   - Lemma 2♭ (S1♭) and (W1♭): the conditioning, and that the arrows from a non-excluded special point into $G$ are fair given $G$;
   - the claim that Lemma 1 of Theorem 240 nowhere uses $\theta q>1$;
   - Lemma B at $\theta q<1$, in particular the clusters $V_{K,A,M}$ with $M\supseteq M_G$.
+- **Chapter referee (30 December 2026).** The book step (monograph chapter 14, subsection `sec:small-pool`) was refereed by an independent AI session: correct, no number errors. The book-step session's correction to Lemma B (the bound $\theta\omega(G_A)\ge\theta q2^{-s-1}$ for $\rho_G=\mathrm{part}$) was confirmed. Wording fixes applied here as in the book: $H_Z$ in part (c) stated explicitly (it contains the properties of Lemma 2♭, not (W1) of Lemma 2, which fails at $\theta q<1$); in the remark on the trade, one of Theorems 240 and 241 is needed, not both; in (S1♭), the independence of the events $v\in B_A$ is before the conditioning; "extremal configuration" replaced by "attains the heuristic upper bound" (in floating point). Not reviewed by a person.
 
 ## Referee check (29 December 2026)
 
