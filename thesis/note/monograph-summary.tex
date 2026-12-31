@@ -1,0 +1,665 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb,amsmath,amsthm}
+\usepackage[margin=1.15in]{geometry}
+\usepackage{enumitem}
+\usepackage{array,booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\MLas}{\mathrm{ML}^{\mathrm{as}}}
+\newcommand{\MLr}{\mathrm{ML}^{\mathrm{r}}}
+\newcommand{\MLd}{\mathrm{ML}^{\mathrm{d}}}
+\newcommand{\Lam}{\Lambda}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\Cna}{\mathcal{C}_{\mathrm{na}}}
+\newcommand{\onto}{\twoheadrightarrow}
+\newcommand{\A}{\mathbf{A}}
+\newcommand{\E}{\mathbf{E}}
+\renewcommand{\Pr}{\mathbf{P}}
+\newcommand{\Fm}{\mathrm{Fm}}
+% A book reference: kind and number in the compiled monograph, then the repository statement number.
+\newcommand{\bk}[3]{#1~#2~[S#3]}
+\newcommand{\Sn}[1]{[S#1]}
+
+\title[A summary of the monograph on $\MLas$, Part 1]{Almost sure frame validity: towards an axiomatisation of $\MLas$.\\ A summary of Part~1 of the monograph}
+\author{Rainer Schamm}
+\date{December 2026. Draft for comments.}
+
+\begin{document}
+
+\begin{abstract}
+This is a summary, in about twenty pages, of a draft monograph of 771 pages on the modal logic $\MLas$ of the formulae that are almost surely valid in finite random frames. The monograph responds to Goranko's paper \cite{Gor20}. Its main results are these.
+\begin{itemize}
+\item Conjecture~4.8 of \cite{Gor20} holds: $\MLas$ is not finitely axiomatisable over $\MLr$, for every edge probability $p$.
+\item Conjecture~4.5 fails: the characteristic formulae of the absent frames do not axiomatise $\MLas$. A formula of modal depth $3$ in one variable separates the two logics, at $p=\frac12$ and, in its analogue, for every $p$.
+\item At depth at most $2$ the logics $\MLr$, $L$, $\MLas$ and $\Lam$ coincide. At depth $3$ with one variable, $L=\MLr\oplus\kappa$, where $\kappa$ is the kernel formula.
+\item The probability of frame validity has no limit for some formulae of depth $3$ in one variable, and for characteristic formulae of some frames with four non-central points.
+\end{itemize}
+The finite frame property $\MLas=\Lam$ remains open. A programme decides it type by type at depth $3$ with one variable, and all but $1{,}835$ of the $65{,}761$ normal forms are classified. Underneath lies a theory of which finite frames random frames map onto. For $p=\frac12$ it classifies all frames with a central point and up to five further points. The proofs were written and refereed by AI sessions and have not been reviewed by a person. The summary says what is proved, how the key arguments go, how far each part can be trusted, and where the details are in the book.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}\label{sec:intro}
+
+\subsection{The setting}
+
+A \emph{random frame} $\G_n$ has the points $1,\dots,n$. Each of the $n^2$ possible arrows, loops included, is present independently with probability $p$, where $0<p<1$ is fixed, and $q=1-p$. For a modal formula $\varphi$ in the basic language let
+\[
+P_n(\varphi)=\Pr(\G_n\models\varphi),\qquad \MLas=\MLas_p=\{\varphi:P_n(\varphi)\to1\}.
+\]
+$\MLr$ is the logic of the countable random frame, axiomatised by Goranko and Kapron \cite{GK03}, and $\MLr\subseteq\MLas$. Goranko \cite{Gor20} works at $p=\frac12$. The definitions make sense for every $p$, and we write $L_p$ and $\MLas_p$ when $p$ matters.
+
+A point is \emph{central} if it has arrows to and from every point, itself included. Random frames are almost surely \emph{2-step complete}: any two points $u,v$, equal or not, are joined by a path $u\to z\to v$. On such frames $\A=\Box\Box$ is the universal modality. Each finite frame $\F$ then has a characteristic formula $\chi_\F$ with this property: a 2-step complete frame $\G$ refutes $\chi_\F$ iff $\G\onto\F$, that is, iff $\F$ is a p-morphic image of $\G$. The thesis this work continues stated the lemma for frames of diameter $2$. With $\A=\Box\Box$ it needs 2-step completeness; this is corrected in the book (Lemma~2.2 there). A surjective p-morphism is the same as a partition of the points of $\G$ into classes indexed by the points of $\F$, with conditions on the arrows between the classes; we call it an \emph{$\F$-partition}.
+
+Let $\C$ be the class of finite frames with a central point. Then $\chi_\F\notin\MLr$ iff $\F\in\C$. A frame $\F\in\C$ is
+\begin{itemize}
+\item \emph{absent} if $\Pr(\G_n\onto\F)\to0$, so that $\chi_\F\in\MLas\setminus\MLr$;
+\item \emph{present} if $\Pr(\G_n\onto\F)\to1$;
+\item \emph{oscillating} if the probability has no limit.
+\end{itemize}
+Let $\Cna$ be the frames of $\C$ that are not absent. Define
+\[
+L=\MLr\oplus\{\chi_\F:\F\in\C\text{ absent}\},\qquad\Lam=\text{the logic of }\Cna .
+\]
+The \emph{axiom frames} are the minimal absent frames, those with no smaller absent image. By \cite[Props.~4.2, 4.4]{Gor20} only these matter, and each of their formulae is independent of all the others together (\bk{Corollary}{2.8}{12}). The smallest is $K_2$: a central point $x$ and a point $y$ without a loop. A 2-step complete frame maps onto $K_2$ iff it has a kernel. Random frames almost surely have no kernel (Le Bars, as reported in \cite{Gor20}; an independent proof with the rate $O((\log n)^{-1/2})$ for every $p$ is \bk{Theorem}{4.2}{1}). Call the formula of $K_2$ the \emph{kernel formula} $\kappa$.
+
+The two conjectures of \cite{Gor20} that the book addresses are:
+\begin{itemize}
+\item \textbf{Conjecture 4.5.} $\MLas=L$.
+\item \textbf{Conjecture 4.8.} $\MLas$ is not finitely axiomatisable over $\MLr$.
+\end{itemize}
+
+\subsection{Background}
+For first-order logic the zero-one law holds \cite{GKLT69,Fag76}. Frame validity is a universal monadic second-order property, and for monadic second-order logic convergence fails on random graphs \cite{KS85}. Halpern and Kapron \cite{HK94} claimed a zero-one law for frame validity, and Le Bars \cite{LB02} refuted it with a formula whose probability of validity has no limit. Loops matter: random digraphs without loops almost surely have kernels \cite{FdlV90}, while random frames with loops almost surely have none. Related almost sure logics are studied in \cite{Ver21,Sli24}.
+
+\subsection{The four logics}
+
+Two further logics appear because some probabilities have no limit (\bk{Proposition}{3.3}{96}). For a set $A$ of sizes, $\MLas_A$ consists of the formulae with $P_n\to1$ along $A$. $\MLd$ consists of those with $P_n\to1$ outside a set of sizes of density $0$. The position of $\MLas$ is fixed by the following proposition.
+
+\begin{proposition}[\bk{Propositions}{3.1, 3.3 and 3.5}{95, 96, 203}]\label{prop:position}
+For every $p$:
+\begin{enumerate}[label=(\alph*)]
+\item a frame of $\C$ validates $\MLas$ iff it is not absent;
+\item $\MLr\subseteq L\subseteq\MLas\subseteq\Lam$, and $\MLas\subseteq\MLd$;
+\item the normal extensions $M$ of $\MLr$ whose frames in $\C$ are exactly $\Cna$ are exactly the logics with $L\subseteq M\subseteq\Lam$;
+\item $L=\Lam$ iff both Conjecture~4.5 and the finite frame property $\MLas=\Lam$ hold.
+\end{enumerate}
+\end{proposition}
+
+The proof is short. For (a): if $\F\in\C$ is not absent, $\G_n\onto\F$ with probability not tending to $0$; p-morphic images preserve validity, so every $\varphi\in\MLas$ holds on $\F$. If $\F$ is absent, then $\chi_\F\in\MLas$ and $\F$ refutes it. The book's Proposition~3.5(a) is a Jankov lemma: if a finite frame $\F$ refutes $\varphi$, then $\chi_\F\in K^u\oplus\varphi$, where $K^u$ is $K$ with $\Box\Box$ as the universal modality. In this picture, Conjecture~4.5 says that $\MLas$ is the least logic of the interval, and the finite frame property says that it is the greatest. The book's answer is
+\[
+\MLr\ \subsetneq\ L\ \subsetneq\ \MLas\ \overset{?}{\subseteq}\ \Lam,\qquad \MLas\subsetneq\MLd\ (p=\tfrac12),\qquad \MLd\not\subseteq\Lam\ (p=\tfrac12).
+\]
+The first strict inclusion is the kernel formula. The second is the failure of Conjecture~4.5 (\S\ref{sec:c45}). Whether the third is an equality is open (\S\ref{sec:depth3}). The last two facts are in \S\ref{sec:mld}. Figure~1.1 of the book (p.~5) draws this chain with the theorem at each step.
+
+\subsection{Summary of results}
+
+Table~\ref{tab:results} lists the main results. In the column \emph{book}, numbers refer to the compiled monograph (\texttt{thesis/monograph/main.pdf}, build of 30 December 2026, 771 pages). Results there are numbered by chapter, and each also carries its repository statement number, printed as [S$N$]. \S\ref{sec:guide} explains the two numberings. The column \emph{Lean} says whether a formal version is verified in Lean~4 with Mathlib (\S\ref{sec:lean}); ``limit'' means that the limit is verified but not the book's rate.
+
+\begin{table}[htbp]\centering\small
+\caption{The main results. ``all $p$'' means every fixed $p\in(0,1)$.}\label{tab:results}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{6.6cm}>{\raggedright\arraybackslash}p{3.1cm}l>{\raggedright\arraybackslash}p{1.9cm}@{}}
+\toprule
+result & book (page) & $p$ & Lean \\
+\midrule
+$\MLas$ is not finitely axiomatisable over $\MLr$ (Conj.~4.8) & Thm 11.3 \Sn{171} (380) & all $p$ & yes \\
+$Z_k$ (all arrows but a $k$-cycle) is absent & Thm 11.1 \Sn{173} (375) & all $p$ & limit \\
+$L\subsetneq\MLas$ (Conj.~4.5 fails): the elementary witness & Thm 13.2 \Sn{217} (432) & $\frac12$ & limit \\
+the first witness & Thms 13.7, 13.13 \Sn{215}, \Sn{216} & $\frac12$ & limit \\
+$L_p\subsetneq\MLas_p$ & Thm 13.33 \Sn{237} (461) & all $p$ & yes (witness) \\
+depth $\le2$: $\MLr=L=\MLas=\Lam$ (also $\MLd$); zero-one law & Prop 3.10 \Sn{205} (24) & all $p$ & yes \\
+depth 3, one variable: $L=\MLr\oplus\kappa$ & Thm 12.10 \Sn{225} (395) & all $p$ & yes (\S\ref{sec:lean}) \\
+no limiting probability at depth 3, one variable & Thms 12.19, 12.22, 12.26 \Sn{209}, \Sn{213}, \Sn{214} & $\frac12$ & limit \\
+$\MLas\subsetneq\MLd$ & Prop 3.3 \Sn{96}; Thm 12.22 & $\frac12$ & yes (via 12.22) \\
+reduction of $\MLas=\Lam$ to types & Prop 3.12 \Sn{218} (26) & all $p$ & yes \\
+depth 3, one variable: $22{,}498$ / $41{,}428$ / $1{,}835$ & Table 14.1 (591) & $\frac12$ & partly \\
+frames with $\le5$ non-central points classified & Ch.~9, Table 9.1 (307) & $\frac12$ & rules only \\
+four oscillating frames with four non-central points & Cor 8.6 \Sn{74} (274) & $\frac12$ & yes \\
+first-moment criterion for absence & Thm 5.9 \Sn{88} (75) & all $p$ & yes \\
+frames without a sink are absent & Thm 4.32 \Sn{99} (55) & all $p$ & limit \\
+$\log_2N_k=k^2-k\log_2k+O(k)$ axiom classes & Thms 10.25, 10.41 \Sn{196}, \Sn{199} & all $p$ & yes \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Status of the work}\label{sec:status}
+
+The work is AI-assisted. It continues the author's MSc dissertation of 2002 \cite{Sch02}, which posed the question and treated the frames with two non-central points. The 2026 results were found and their proofs written by AI sessions (Claude, Anthropic), in conversation with the author. Each result was then checked by at least one other AI session, acting as an independent referee. The referee was asked to look for errors, to recompute the formulae, and to test the statement numerically. Most main results were checked two or three times, partly on another model; Theorems~11.1 \Sn{173}, 13.33 \Sn{237} and 7.17 \Sn{85} had one referee each in the book, and the notes on Theorems~11.3 and 13.2 had their own referees. Each result in the book carries a footnote marked \emph{Evidence} with the number of checks and the computer checks. \textbf{No result of the 2026 work has been reviewed by a person.} Refereeing by AI sessions is a useful filter, and it found real errors. It is not a review: two sessions can share a blind spot.
+
+A second layer of checking was added from 14 to 26 December 2026. A large part of the book was formalised in Lean~4 with Mathlib, and the author read each Lean statement against the book (\S\ref{sec:lean}). Several parts of the book are computations, among them the classification of small frames, the counts of 3-types, and the certificates behind Theorem~12.10(c) and Theorems 13.25, 13.30 and 14.27--14.69. Each such place says so. Where a decision is made in exact rational arithmetic, the book says that too. Words such as ``heuristic'', ``scoping'' and ``observation'' mark claims that are not proved. This summary keeps those distinctions.
+
+Three of the results have already been written up as self-contained notes:
+\begin{itemize}
+\item \texttt{conjecture-4-5-fails.tex}, on Theorem~13.2 \Sn{217};
+\item \texttt{characteristic-formulae-at-depth-three.tex}, on Theorem~12.10 \Sn{225};
+\item \texttt{ml-as-not-finitely-axiomatisable.tex}, on Theorem~11.3 \Sn{171}.
+\end{itemize}
+All three are in \texttt{thesis/note/}. Below we only sketch these three proofs and point to the notes.
+
+\section{Frames and their asymptotic status}\label{sec:frames}
+
+This section summarises Section~II of the book (chapters 4 to 9, pp.~31--316) and chapter~10. It is the engine behind the logic, and most of the book's length.
+
+\subsection{Partitions as solutions of set equations}
+
+For a set $X$ of points of $\G$ let $Z(X)$ be the set of points that send no arrow into $X$. For a point $t$ of $\F$ let $N_t$ be the set of points of $\F$ without an arrow to $t$. Almost everything rests on one reformulation.
+
+\begin{proposition}[\bk{Lemma}{2.10}{38}]
+Disjoint non-empty sets $(P_t)_{t\in\F}$ covering $\G$ form an $\F$-partition iff $Z(P_t)=\bigcup_{c\in N_t}P_c$ for every point $t$ of $\F$.
+\end{proposition}
+
+The images of a frame of $\C$ are its quotients by congruences, and a congruence has a simple description (\bk{Proposition}{2.1}{167}). A \emph{simple} frame is one with no sink (defined below) and only the two trivial congruences. Such a frame has no image except itself and the one-point reflexive frame. Simple frames are axiom frames (\bk{Theorem}{10.12(a)}{175}), and they drive the separations of \S\ref{sec:logic}.
+
+\subsection{Absence}
+
+Absence is proved by first moments. In a partition of $\G_n$ some classes are small, of about $L_q=\log_{1/q}n$ points, and their sizes are forced by the arrows that $\F$ lacks. The large classes are then determined by the small ones through the set equations. One bounds the expected number of the forced configurations. The main absence results are the following.
+The prototype is the kernel. A set of $k$ points is a kernel of $\G_n$ if it has no arrows inside, loops included (probability $q^{k^2}$), and every other point has an arrow into it (probability $(1-q^k)^{n-k}$). So the expected number of kernels is
+\[
+\E Z_n=\sum_{k=1}^n\binom nk q^{k^2}(1-q^k)^{n-k}\le\frac{2\sqrt e}{\sqrt{\pi L_q}}(1+o(1))
+\]
+by a calculation (\bk{Theorem}{4.2}{1}). A frame with a kernel is absent, because a partition onto it pulls the kernel back. Most absence proofs in the book have this shape, with a configuration found by a structure lemma in place of the kernel. The difficulty is to find the right configuration.
+\begin{itemize}
+\item \emph{Kernels} (\bk{Theorem}{4.3}{3}). A frame with a kernel is absent, for every $p$. This settles $108{,}154$ of the $291{,}290$ absent classes with five non-central points. With \emph{transfer} (an absent image makes a frame absent, \bk{Lemma}{2.5}{9}) and the sparse-frame theorem (\bk{Theorem}{4.17}{17}) it settles $290{,}574$ of them.
+\item \emph{No sink} (\bk{Theorems}{4.32 and 4.35}{99, 102}). A \emph{sink} is a non-central point to which every non-central point, itself included, has an arrow. Every frame of $\C$ without a sink is absent, for every $p$. More generally, in a frame that is not absent, every initial strong component of the graph of absent arrows is a single sink.
+\item \emph{The first-moment criterion} (\bk{Theorem}{5.9}{88}). Suppose every proper set $S$ of points of $\F$ is \emph{excluded}, \emph{crudely bounded} or \emph{sharply bounded}; these are explicit conditions on $\F$ that a program checks. Then $\Pr(\G_n\onto\F)\le(\log n)^C/n$, for every $p$. The proof is a union bound over the sets of small clusters, using a gap in the cluster sizes, with clusters on cycles of absent arrows treated separately (Lemma~5.1 \Sn{87}). The refinement with leaves, pins and ties, \bk{Theorem}{5.15}{90}, has a hypothesis that depends on $p$; the classifier applies it at $p=\frac12$. At ties, where gain and cost balance exactly, absence comes from powers of $\log n$ (\S5.4), and equality gives absence only outside a set of sizes of density $0$ (\bk{Theorem}{5.32}{92}).
+\end{itemize}
+
+\subsection{Presence}
+
+Presence is proved by construction or by a second moment.
+\begin{itemize}
+\item \emph{Constructions, for every $p$} (chapter~7). The main ones are the following.
+\begin{itemize}
+\item The anchor construction (\bk{Lemma}{7.1}{10}). An \emph{anchor frame} has a set $S$ of anchors; the other points carry all arrows among themselves, and for every $\alpha\subseteq S$ there is a covering point that sees exactly the anchors in $\alpha$.
+\item Out-forests, in which every non-central point has a loop and is missed by at most one other (\bk{Theorem}{7.17}{85}), and out-forests with hosts (\bk{Theorem}{7.24}{190}).
+\item Joins of frames that satisfy the conditions (X) and (Y) of \bk{Lemma}{7.28}{100}, which is proved by Harris's inequality. Whether joins of present frames are present in general is open (Question~15.11).
+\item Complete points (\S7.5).
+\end{itemize}
+The constants are towers of exponentials.
+\item \emph{Second moments at $p=\frac12$} (chapter~6). A partition is determined by one independent set, the \emph{seed}, with prescribed neighbourhoods. One counts seeds, and controls overlapping pairs by lemmas on coinciding absent arrows. The template is frame $215$ (\bk{Theorem}{6.9}{45}). The general form is the \emph{determined schemes} of \bk{Theorem}{6.39}{184}: presence follows when a first-moment exponent is positive at every position and an overlap constant, certified by a linear program, is below $1$. Theorems 6.51, 6.56, 6.60 and 6.63 \Sn{185}--\Sn{187}, \Sn{191} extend it.
+\end{itemize}
+The template deserves a word, since every later second moment, including those of chapter~14, follows it. Frame $215$ has three non-central points $y_1,y_2,y_3$ and lacks only the arrows $y_2\to y_1$, $y_2\to y_3$ and the loop at $y_3$. By the set equations, the class of $y_2$ must be both $Z(P_1)$ and $Z(P_3)\setminus P_3$. No choice of typical sizes achieves both, the first-moment sum grows like $n^{1.9}$, and yet no first-moment criterion applies. The proof (\S6.1 of the book) proceeds in steps.
+\begin{enumerate}[label=(T\arabic*)]
+\item One independent set $S$, the class of $y_3$, determines the partition (Lemma~6.2 \Sn{29}). So one counts sets $S$, not partitions.
+\item The sizes are prescribed so that the first moment is largest, and $\E W\to\infty$ for the number $W$ of good sets.
+\item The ratio $\E[W^2]/(\E W)^2$ is a sum over the overlap $|S\cap S'|$.
+\item When $S$ and $S'$ share few points, a \emph{coinciding-arrows lemma} shows that each coincidence costs about $n^{-1/2}$, more than it gains through shared absent arrows.
+\item When they share most points, a crude bound suffices.
+\end{enumerate}
+Chebyshev's inequality then gives a good set with probability $\to1$.
+Expectations mislead in both directions. Four frames with two non-central points have a growing expected number of partitions and are absent: they have a kernel, and the rare frames with a kernel have exponentially many partitions. Frame $215$ has a growing count and a probability of a few percent at every size that can be simulated, and it is present.
+
+\subsection{Oscillation}
+
+Partitions often need small classes whose sizes are integers near $\log_{1/q}n$ that must hit targets within a bounded factor. So the arithmetic of $n$ can switch the answer.
+\begin{itemize}
+\item \bk{Corollary}{8.6}{74}. At $p=\frac12$ the four frames $13111$, $14139$, $15159$ and $30077$, each with four non-central points, have $\liminf\Pr(\G_n\onto\F)=0$ and $\limsup=1$. The probability tends to $0$ along a set of sizes of density $1$ (\bk{Theorem}{8.2}{71}) and to $1$ along infinitely many sizes, those of \bk{Theorem}{8.5}{73} (a second moment). Between the sizes of Theorem~8.4 and those of Theorem~8.5 there is a gap (Question~15.12).
+\item Six frames with five non-central points (\bk{Corollary}{8.9}{94}). Here the upper limit is exactly $1-e^{-\lambda^*}=0.0859\ldots$, by a Poisson limit (Chen--Stein \cite{AGG89}, \bk{Theorem}{8.13}{161}).
+\item As a function of $p$: frames of type E, among them frame $215$, oscillate for $0.7486<p<0.9509$ (\bk{Corollary}{8.1}{54}), and are present for $p<0.7485$.
+\end{itemize}
+
+\subsection{The classification of small frames}
+
+A Java program, the \emph{classifier}, applies the theorems as a chain of rules to every class of frames (up to relabelling of the non-central points). It records the first rule that applies. Unit tests check that no absence rule and no presence rule meet on any class. Table~\ref{tab:census} is Table~9.1 of the book. For up to five non-central points the classification is complete at $p=\frac12$. For six it is ``closed but not complete'': all $96{,}928{,}992$ classes were run by two AI sessions with independent enumerators, whose lists agree, and no further theorems for them are planned. (The book counts points with the central point: its ``six-point'' frames have five non-central points.)
+
+\begin{table}[htbp]\centering\small
+\caption{Classes of frames with a central point and $m$ non-central points, $p=\frac12$ (book, Table 9.1, p.~307).}\label{tab:census}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+$m$ & 2 & 3 & 4 & 5 & 6 \\
+\midrule
+classes & 10 & 104 & 3{,}044 & 291{,}968 & 96{,}928{,}992 \\
+absent & 7 & 92 & 2{,}966 & 291{,}290 & 96{,}919{,}897 \\
+present & 3 & 12 & 74 & 648 & 5{,}374 \\
+oscillating & 0 & 0 & 4 & 30 & 54 \\
+absent only at almost all sizes & 0 & 0 & 0 & 0 & 255 \\
+open & 0 & 0 & 0 & 0 & 3{,}412 \\
+axiom frames & 2 & 22 & 408 & 31{,}403 & $\approx1.137\cdot10^7$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With two non-central points the axiom frames besides $K_2$ are $K_5$ and $K_9$ (\bk{Theorems}{4.7 and 4.9}{5, 7}). We do not know whether $\chi_{K_5}$ and $\chi_{K_9}$ appear in the literature. With five non-central points, $113$ present classes are accepted by no general theorem of the main chapters. Their proofs are theorems written for one or a few classes (37 statements for 113 classes, in seven groups), collected in Appendix~A of the book (pp.~601--748).
+
+\subsection{The axiom frames, and the frames \texorpdfstring{$Z_k$}{Zk}}\label{sec:Zk}
+
+Let $Z_k$ be the frame with a central point and $k$ further points, with all arrows present except a directed $k$-cycle through the $k$ points. For every $k$ and $p$, $Z_k$ is an axiom frame, and its proper quotients are complete frames (\bk{Theorem}{10.3}{168}). So there is an independent axiom with $k$ non-central points for every $k$. On counting:
+\begin{itemize}
+\item almost no frame is an axiom frame (\bk{Theorem}{10.21}{172});
+\item for every $\delta>0$ the share of axiom frames is at most $\exp(-k^{1-\delta})$ (\bk{Theorem}{10.25}{196});
+\item the simple frames have share $3^{-k}2^{O(k/\log k)}$ (\bk{Theorem}{10.41}{199}; effective for $k\ge2^{38}$ by Lemma~10.45 \Sn{201}).
+\end{itemize}
+Hence the number $N_k$ of axiom classes satisfies $\log_2N_k=k^2-k\log_2k+O(k)$, and $\log_2N_k\ge k^2-k\log_2k-0.143k-o(k)$, for every $p$. Whether the share is at most $2^{-ck}$ for some $c>0$ is open. In samples with $5$ to $12$ non-central points it rises from about $11\%$ to about $28\%$, so no computation bears on these asymptotic statements.
+
+\section{The main logic results}\label{sec:logic}
+
+\subsection{Conjecture 4.8: \texorpdfstring{$\MLas$}{MLas} is not finitely axiomatisable}
+
+\begin{theorem}[\bk{Theorem}{11.3}{171}]\label{thm:48}
+Fix $0<p<1$. Let $\varphi\in\MLas$ have $r$ variables and modal depth $d\ge1$. Then $Z_k\models\varphi$ for every $k>d\cdot2^r$. Consequently $\MLas$ is not finitely axiomatisable over $\MLr$, nor over $K$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+There are three steps.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{$Z_k$ is absent} (\bk{Theorem}{11.1}{173}). In a $Z_k$-partition the class $P_i$ must be exactly the set of points with no arrow into $P_{i+1}$ (indices mod $k$). So the expected number of partitions is at most the trace of $K^k$, where $K(t,s)=\Pr(\mathrm{Bin}(n,q^t)=s)$. This trace is $O((\log n)^{-k/2})$, so $\chi_{Z_k}\in\MLas$.
+\item \emph{One more arrow gives a present frame.} Adding to $Z_k$ one arrow of the cycle gives the frame $P_k$, whose absent arrows form a directed path. $P_k$ is an out-forest, so it is present by \bk{Theorem}{7.17(a)}{85}. By Proposition~\ref{prop:position}(a), $P_k\models\MLas$.
+\item \emph{Invisibility.} Fix a valuation with $r$ variables on $Z_k$. At most $(m+1)2^r$ points are definable as singletons by formulae of depth at most $m$. Adding the arrow into a point that is not so definable at depth $d-1$ changes the truth value of no formula of depth at most $d$ at any point. When $k>d\cdot2^r$ such a point exists.
+\end{enumerate}
+Suppose $Z_k$ refuted $\varphi$ under some valuation. By (3), $P_k$ would refute it too, against (2). So $Z_k\models\varphi$. Now suppose $\MLas$ were axiomatised over $\MLr$ by one formula $\varphi$. For large $k$, $Z_k\models\MLr\oplus\varphi$, because $Z_k$ has a central point; but $Z_k$ refutes $\chi_{Z_k}\in\MLas$ by (1).
+\end{proof}
+
+The note \texttt{ml-as-not-finitely-axiomatisable.tex} gives the full proof. There, Theorem 7.17(a) is cut down to path frames and Theorem~11.1 has simpler constants. Over $K$ the statement is elementary and apparently known (\cite{Sli24}, Section~5). We found nothing in the literature that settles it over $\MLr$, and would be glad to learn otherwise. The probabilistic weight lies on the presence of path frames, a staged construction whose constants are astronomically large; this part is now also verified in Lean (\S\ref{sec:lean}).
+
+\subsection{Depth two}
+
+\begin{proposition}[\bk{Proposition}{3.10}{205}]\label{prop:depth2}
+For every $p$:
+\begin{enumerate}[label=(\alph*)]
+\item On formulae of modal depth at most $2$, the logics $\MLr$, $L$, $\MLas$, $\Lam$, $\MLd$ and every $\MLas_A$ agree, so every such formula has limiting probability $0$ or $1$.
+\item With $\kappa=\neg\bigl(\Diamond\Diamond p\wedge\Diamond\Diamond\neg p\wedge\Box\Box((\neg p\to\Diamond\neg p\wedge\Diamond p)\wedge(p\to\Diamond\neg p\wedge\Box\neg p))\bigr)$, a 2-step complete frame refutes $\kappa$ iff it has a kernel. So $\kappa\in\MLas\setminus\MLr$, and the logics differ at depth $3$ with one variable. Every $\chi_\F$ is interderivable over $\MLr$ with a formula of depth $3$ in $\lceil\log_2|\F|\rceil$ variables.
+\end{enumerate}
+\end{proposition}
+
+The proof of (a) copies a refutation of a formula of depth at most $2$ from any frame of $\C$ onto an anchor frame. Anchor frames are present for every $p$ (Lemma~7.1). (Here and below, $p$ inside a formula is the propositional variable, not the edge probability; the book uses the same convention.)
+
+\subsection{Types of depth three with one variable}\label{sec:types}
+
+Fix one variable $p$, and call its two truth values \emph{colours}. A \emph{$1$-type} is a pair $(c,X)$: the colour of a point and the set of colours of its successors. Four $1$-types matter:
+\[
+g_0=(0,\{0,1\}),\quad g_1=(1,\{0,1\}),\quad d_1=(1,\{0\}),\quad e_0=(0,\{0\}).
+\]
+A $2$-type is $(c,S)$ with $S$ a set of $1$-types, and a $3$-type is $\tau=(c,T)$ with $T$ a set of $2$-types. Every formula of depth at most $3$ in $p$ is $K$-equivalent to $\bigwedge_{\tau\in T_\varphi}\neg\hat\tau$, where $\hat\tau$ describes $\tau$ and $T_\varphi$ is the set of the types at which $\varphi$ is false. Exchanging the colours, by the substitution $p\mapsto\neg p$, changes nothing. A frame \emph{realises} $\tau$ if some point has the type $\tau$ under some valuation, and $p_n(\tau)$ is the probability that $\G_n$ realises $\tau$.
+
+\bk{Proposition}{12.4}{219} gives a criterion for which $3$-types are realised by frames of $\C$. A computer enumeration finds $131{,}520$ of them, with $65{,}760$ orbits under the exchange of colours and $65{,}761$ \emph{normal forms}; both complete types are normal forms. Apart from two one-colour types, every such type uses, after exchanging the colours, only the $1$-types $g_0,g_1,d_1,e_0$ and the sixteen $2$-types $(c,S)$ with $g_0\in S\subseteq\{g_0,g_1,d_1,e_0\}$. With $\sigma_K=(0,\{g_0,d_1\})$, the two \emph{kernel types} are $(1,\{\sigma_K\})$ and $(0,\{\sigma_K,(1,\{g_0\})\})$ (Definition~12.9). A frame of $\C$ realises one of them only if its points of colour~$1$ form a kernel.
+
+Realising a type in a random frame comes down to a set $W$ of colour-$1$ points and a point $r$ with prescribed patterns of arrows. All the probabilistic arguments of chapters 12 to 14 are of this kind.
+
+\subsection{The logic \texorpdfstring{$L$}{L} at depth three with one variable}
+
+\begin{theorem}[\bk{Theorem}{12.10}{225}]\label{thm:225}
+For every $p\in(0,1)$ and every formula $\varphi$ of depth at most $3$ in one variable,
+\[
+\varphi\in L\iff\varphi\in\MLr\oplus\kappa .
+\]
+Equivalently, for a $3$-type $\tau$ realised by a frame of $\C$, $\neg\hat\tau\in L$ iff $\tau$ is a kernel type or the exchange of one. Hence, at $p=\frac12$, for every other realisable type: $\neg\hat\tau\in\MLas$ iff $\neg\hat\tau\in\MLas\setminus L$ iff $p_n(\tau)\to0$, where $p_n(\tau)$ is the probability that $\G_n$ realises $\tau$.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Part (b) of the theorem is a growth step. If a type is realised at a non-central point of a simple frame with $j\ge5$ non-central points, it is realised in simple frames with $N$ non-central points for every $N\ge j$. The new point has the $1$-type of the central point, and no old non-central point sees it.
+
+Part (c) is a computer search. For each of the $65{,}757$ normal forms other than the two kernel types and the two complete types, it produces a simple frame with $6$ to $23$ non-central points that realises the form. Each frame can be checked independently.
+
+Now suppose $\neg\hat\tau\in L$. A derivation uses finitely many $\chi_{\F_i}$ with $\F_i$ absent. Take a simple frame $\G$ realising $\tau$ with more points than every $\F_i$. Its only images are itself and the one-point reflexive frame, so $\G$ validates every $\chi_{\F_i}$, and it validates $\MLr$ because it has a central point. So $\G\models\neg\hat\tau$, which contradicts the choice of $\G$.
+
+The kernel types force a congruence with quotient $K_2$, so $\kappa$ derives them. The complete types are realised by complete frames, which are present.
+\end{proof}
+
+The note \texttt{characteristic-formulae-at-depth-three.tex} gives the full proof. In Lean the certificate of part (c) is checked with \texttt{native\_decide}, the only use of it in the project.
+
+\subsection{Conjecture 4.5 fails at \texorpdfstring{$p=\frac12$}{p=1/2}}\label{sec:c45}
+
+Let $A^e=(0,\{g_0,g_1,d_1,e_0\})$, $B=(1,\{g_0,g_1\})$, $C'=(0,\{g_0\})$, $\tau^\dagger=(1,\{A^e,B,C'\})$ and $\varphi^\dagger=\neg\hat\tau^\dagger$, a formula of depth $3$ in one variable (written out in \S13.1 of the book and in the note). For $k\ge0$ let $\mathcal R_k$ have a central point $x$ and non-central points $b,z,d,r,w_1,\dots,w_k$. Its only arrows among the non-central points are $b\to b$, $d\to z$, $r\to b$, $r\to z$, $w_1\to r$ and $w_i\to w_{i-1}$.
+
+\begin{theorem}[\bk{Theorem}{13.2}{217}]\label{thm:217}
+\leavevmode
+\begin{enumerate}[label=(\alph*)]
+\item \emph{(Structure, every frame.)} If $r$ has type $\tau^\dagger$ and $D$ is the set of the points of type $d_1$, then $D\ne\emptyset$. There is no arrow inside $D$ and none between $r$ and $D$, and $r\not\to r$. Also $r$ has a successor $b$ of $2$-type $B$ with no arrow between $b$ and $D$, and every successor $v\notin D$ of $r$ either has an arrow into $D$, or has no arrow between itself and $D$, or has no arrow to $r$, to $b$ or into $D$.
+\item \emph{(Random frames, $p=\frac12$.)} $\Pr(\G_n\text{ realises }\tau^\dagger)\le\sum_{s\ge1}\binom ns(n-s)(n-s-1)2^{-s^2-4s-2}\bigl(1-\frac38 2^{-s}(1-2^{-s})\bigr)^{n-s-2}=n^{-\log_2(3/2)+o(1)}$.
+\item \emph{(Frames.)} $r$ has type $\tau^\dagger$ in $\mathcal R_k$, and $\mathcal R_k$ has only the two trivial congruences.
+\item \emph{(Consequence.)} $\varphi^\dagger\in\MLas\setminus L$ at $p=\frac12$; indeed $\varphi^\dagger\notin\MLr\oplus\{\chi_\F:\F\in\mathfrak F\}$ for every finite set $\mathfrak F$ of frames other than the one-point reflexive frame. Every frame of $\C$ that realises $\tau^\dagger$ is absent.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}[Sketch]
+Part (a) is ten lines from the definitions. It was also checked by brute force on all frames with four and five points.
+
+For (b), choose $D$ with $|D|=s$ and the points $r,b$. The constraints of (a) fix $s^2+4s+2$ arrows. Every other point must avoid one forbidden pattern, of probability $\frac38 2^{-s}(1-2^{-s})$, and these events are independent. For $s\ge\frac12\log n$ with $\theta=n2^{-s}/s\le16$ each term is at most $70s^{3/2}(2/3)^s$; the terms with $\theta>16$ and those with $s<\frac12\log n$ are bounded separately. The sum is $n^{-0.58\ldots+o(1)}$. No large deviations enter.
+
+Part (c) is a direct case analysis of the congruences of $\mathcal R_k$. Part (d) then follows as in the proof of Theorem~\ref{thm:225}: $\mathcal R_k$ for large $k$ validates $\MLr$ and the finitely many $\chi_{\F_i}$ but refutes $\varphi^\dagger$.
+\end{proof}
+
+The note \texttt{conjecture-4-5-fails.tex} gives the full proof. Its formula $\alpha$ omits a box conjunct that the book's version has; the frames satisfy both, and the structure lemma needs neither.
+
+The \emph{first} refutation used another type, $\tau^*=(1,\{A,B'\})$, a five-point frame $\F^*$ without a kernel, and its one-point extensions (\bk{Theorem}{13.7}{215} and \bk{Theorem}{13.13}{216}). The step that random frames avoid $\tau^*$ is a delicate first moment with exponent about $-0.11s$, ending in a large deviation. Theorem~13.2 makes the refutation independent of it. By Proposition~3.5(e) of the book, the failure of Conjecture~4.5 also shows that no set of characteristic formulae whatever axiomatises $\MLas$ over $\MLr$. It does not contradict Proposition~4.6 of \cite{Gor20}: $\varphi^\dagger$ follows from the $\chi_\F$ semantically over finite frames, but it is derivable from no finite number of them.
+
+\subsection{Conjecture 4.5 fails for every \texorpdfstring{$p$}{p}}
+
+\begin{theorem}[\bk{Theorem}{13.33}{237}]\label{thm:237}
+Fix the edge probability $p\in(0,1)$, and for $u\in\{g_1,d_1,e_0\}$ let $S^-_u=\{g_0,g_1,d_1,e_0\}\setminus\{u\}$. Let a $3$-type $\tau=(c,T)$ satisfy three conditions:
+\begin{enumerate}[label=(\roman*)]
+\item each of $g_1,d_1,e_0$ occurs in $\tau$;
+\item none of $(0,S^-_{g_1})$, $(0,S^-_{d_1})$, $(0,S^-_{e_0})$ is in $T$;
+\item $g_0\in S$ for every $(c',S)\in T$.
+\end{enumerate}
+Then
+\[
+p_n(\tau)\le\exp\bigl(-(\tfrac7{16}+o(1))(\ln n)^2/\ln(1/q)\bigr).
+\]
+The $8{,}192$ normal forms with (i) to (iii) give formulae of $\MLas_p\setminus L_p$, so $L_p\subsetneq\MLas_p$ for every $p$. An explicit witness is $\tau^\ddagger=(1,\{A^e\})$, which is refuted on a simple frame with seven points and on simple frames of every larger size.
+\end{theorem}
+
+\begin{proof}[Sketch]
+Let $G_1$, $D$ and $E$ be the sets of the points of types $g_1$, $d_1$ and $e_0$. A lemma, proved by a union bound, says that with high probability, for every point $r$, every set $X$ of at most $\frac78\log_{1/q}n$ points and a few further points, $r$ has a successor that misses $X$ and has prescribed arrows to the few points. If one of the three blocks were small, this successor would have one of the $2$-types $(0,S^-_u)$ that (ii) excludes. One extra point of $D$ fixes its colour to $0$; this point is the difference from the first version, \bk{Theorem}{13.19}{221}. So all three blocks are large. The colours then force about $4b^2$ absent arrows among blocks of $b$ points, at a cost $q^{4b^2}$ against $n^{3b}$ choices.
+
+Nothing here depends on $p$ beyond the constants. The frame of $\tau^\ddagger$ is checked by hand and by program, and Theorem~12.10(b) extends it to every size.
+\end{proof}
+
+\subsection{Non-convergence at depth three}
+
+Let $A=(0,\{g_0,g_1,d_1\})$, $B=(1,\{g_0,g_1\})$ and $T_2=(1,\{A,B\})$. This is one of four $3$-types realised on the absent frame $K_5$ (\S12.4 of the book).
+
+\begin{theorem}[\bk{Theorems}{12.19, 12.22, 12.26}{209, 213, 214}]\label{thm:T2}
+Let $p=\frac12$.
+\begin{enumerate}[label=(\alph*)]
+\item $p_n(T_2)\le\sum_se_s(n)$ with $e_s(n)=\binom ns(n-s)2^{-s^2-2s}(1-2^{-s-1}(1-2^{-s}))^{n-s-1}$. This tends to $0$ outside the set $W_8=\bigcup_k\{n:|n2^{-k}/k-2|<8\sqrt{\ln k/k}\}$, which has density $0$, for instance along $\lceil2.8k2^k\rceil$. So $\neg\hat T_2\in\MLd$.
+\item Along $n^*_s=\lceil(2+\sqrt{2\ln s/s})s2^s\rceil$, $p_n(T_2)=1-O(s^{-1/4})$. So $\neg\hat T_2$ has no limiting probability, and $\neg\hat T_2\in\MLd\setminus\MLas$.
+\item A frame $\F_2$ with $16$ points realises $T_2$. The probability of an $\F_2$-partition tends to $1$ along $n^*_s$ and to $0$ outside $W_8$. So $\F_2$ oscillates, and $\neg\hat T_2\notin\Lam$.
+\end{enumerate}
+\end{theorem}
+
+For (b), the first moment of the configurations forced by (a) is only of order $s^{1/4}$ at $n^*_s$, so every term of order $1$ in the second moment matters. The bounds exceed $\frac12$ only near $n=2^{10000}$. The frame in (c) is read off the configuration: its points are the roles in the configuration and classes of bulk points, sorted by the small sets they miss. This method recurs in \S\ref{sec:depth3}.
+
+So at depth $3$ with one variable the zero-one law, and even convergence, fail for frame validity, while at depth $2$ every formula converges to $0$ or $1$ (Proposition~\ref{prop:depth2}). Le Bars \cite{LB02} gave a formula without a limiting probability; we know his result only through \cite{Gor20}.
+
+\subsection{\texorpdfstring{$\MLd$}{MLd} versus \texorpdfstring{$\MLas$}{MLas}}\label{sec:mld}
+
+\bk{Proposition}{3.3}{96} gives the basic facts. All $\MLas_A$ and $\MLd$ are normal logics, and $\MLas\subseteq\MLd$. A frame of $\C$ validates $\MLd$ iff there is no set of sizes of density $1$ along which its probability of a partition tends to $0$. At $p=\frac12$, $\MLas\subsetneq\MLd$, witnessed by the $\chi_\F$ of the four oscillating frames of Corollary~8.6 and of the six of Corollary~8.9. At depth $3$ with one variable the following hold, all at $p=\frac12$.
+\begin{itemize}
+\item $\neg\hat T_2\in\MLd\setminus\MLas$, and $\neg\hat T_2\notin\Lam$. So $\MLd\not\subseteq\Lam$.
+\item For the critical type $\tau_2=(0,\{(0,\{g_0,d_1,e_0\}),(0,\{g_0\})\})$, the first moment is bounded and tends to $0$ outside a set of density $0$ (\bk{Theorem}{14.76}{228}). Inside a window it is realised with probability at least $0.0725$ along $\lceil2k2^k\rceil$ (\bk{Theorem}{14.79}{229}). So $\neg\hat\tau_2\in\MLd\setminus\MLas$, and its probability of validity oscillates between $1$ and at most $0.93$. A frame with $1{,}026$ points that realises $\tau_2$ is not absent; it oscillates (\bk{Theorem}{14.87}{230}). The same holds for two siblings of $\tau_2$ (\bk{Theorem}{14.90}{231}) and for three further types $\upsilon_2,\upsilon_3,\psi_3$ (the $\upsilon_i$ and $\psi_i$ are named types without $g_1$, defined in \S\S14.4--14.6 of the book) (\bk{Theorems}{14.105, 14.115}{235, 238}).
+\item For at least $33{,}539$ of the realised normal forms $\tau$, $\neg\hat\tau\notin\MLd$ (book, \S14.7).
+\item For the $652$ types of \bk{Theorem}{14.69}{247}, realisation is shown only in windows of density $0$. Whether their formulae are in $\MLd$ is open.
+\end{itemize}
+Which of $\MLas$, $\MLd$ and the $\MLas_A$ is the right object is Question~15.7 of the book. Two further facts belong here.
+\begin{itemize}
+\item \bk{Proposition}{3.9}{204} (in substance in \cite{Gor20}): on formulae with a first-order frame condition (on all frames, including the random frame), in particular Sahlqvist formulae, $\MLas$ and $\MLr$ agree.
+\item \bk{Proposition}{3.8}{98}: absence is $\Pi^0_3$, and a finite axiomatisation of $\MLas$ would make absence decidable. (Theorem~11.3 makes the hypothesis false.)
+\end{itemize}
+
+\section{The depth-three, one-variable programme}\label{sec:depth3}
+
+\subsection{The reduction to types}
+
+For depth $d$ and $m$ variables, sort the $d$-types realised by frames of $\C$ into three sets (\bk{Proposition}{3.12}{218}):
+\begin{itemize}
+\item $\mathcal N_{d,m}$: types realised by some frame of $\Cna$;
+\item $\mathcal Z_{d,m}$: types realised by no frame of $\C$;
+\item $\mathcal A_{d,m}$: the rest, realised only by absent frames.
+\end{itemize}
+A formula $\varphi$ is in $\MLas$ iff $p_n(\tau)\to0$ for every $\tau\in T_\varphi$. On the fragment $\Fm_{d,m}$, $\MLas=\Lam$ iff $p_n(\tau)\to0$ for every $\tau\in\mathcal A_{d,m}$. If $\tau\in\mathcal A_{d,m}$ has $p_n(\tau)\to0$, then $\neg\hat\tau\in\MLas\setminus\MLr$. If instead $\limsup p_n(\tau)>0$, then $\neg\hat\tau\in\Lam\setminus\MLas$, and $\tau$ is a counterexample to the finite frame property. By Proposition~3.10, $\mathcal A_{d,m}=\emptyset$ for $d\le2$.
+
+So at depth $3$ with one variable each of the $65{,}761$ normal forms needs one of two verdicts. \emph{Never realised}: $p_n\to0$, giving an axiom $\neg\hat\tau$ of $\MLas$, outside $L$ unless it is a kernel type. \emph{Realised by a frame that is not absent}: then $\neg\hat\tau\notin\Lam$, and the type is no counterexample. A counterexample would be a type that random frames realise with positive upper probability but that only absent frames realise.
+
+\subsection{The four types of \texorpdfstring{$K_5$}{K5}}
+
+These were the first test cases (chapter~12). The type $t=(1,\{(0,\{g_0,g_1,d_1\})\})$ is realised on $K_5$ and on no anchor frame. At $p=\frac12$:
+\begin{itemize}
+\item random frames realise $t$ with probability $\to1$, by a second moment over independent sets seen by every successor of one of their points (\bk{Theorem}{12.13}{207});
+\item a frame $\F_t$ with ten non-central points realises $t$ and is present (\bk{Theorem}{12.15}{208}); its images settle $5$ open seven-point classes (Theorem~12.15(b)), and fifteen similar frames $75$ more (Theorem~12.18 \Sn{210});
+\item $T_2$ oscillates (Theorem~\ref{thm:T2});
+\item $T_3=(0,\{A,B,(1,\{g_0\})\})$ and $T_4=(0,\{(0,\{g_0,g_1,e_0\}),B,(0,\{g_0\})\})$, with $A$, $B$ as for $T_2$, are realised (\bk{Theorem}{12.31}{211}), and a frame with $56$ points that realises both is not absent (\bk{Theorem}{12.35}{212}).
+\end{itemize}
+
+\subsection{A worked example: how a realisation yields a frame}
+
+The type $t$ shows the method of all realisation results in miniature (\S12.3). Let $S$ be a set of points and $w\in S$. Let $D_{S,w}$ be the event that $S$ is independent and that no point $v\notin S$ with $w\to v$ has no arrow into $S$. Let $U$ be the set of the points outside $S$ that receive no arrow from $S$, and $T$ the set of the other points outside $S$. Make the variable true exactly on $S\cup U$. Suppose $D_{S,w}$ holds, together with two covering conditions: every point outside $S$ has an arrow into $U$, and every point has an arrow into $T$. Then the points of $S$ have type $d_1$, those of $U$ type $g_1$ and those of $T$ type $g_0$. The successors of $w$ lie in $T$ and see $T$, $U$ and $S$, so $w$ has the type $t$ (Lemma~12.12). Now let $k$ be the largest integer with $n2^{-k}\ge2.6k$, and let $Y$ count the pairs $(S,w)$ with $|S|=k$ for which $D_{S,w}$ holds. Then $\Pr(D_{S,w})=2^{-k^2}(1-2^{-k-1})^{n-k}$ and $\E Y/k\ge(1-o(1))e^{0.017k}/(e\sqrt k)\to\infty$. A second moment over the overlap $|S\cap S'|$ gives $\E[Y^2]\le(1+o(1))(\E Y)^2$. The covering conditions hold with conditional probability $\to1$. So $\G_n$ realises $t$ with probability $\to1$ (Theorem~12.13).
+
+The configuration sorts the points into a bounded number of kinds:
+\begin{itemize}
+\item $w$;
+\item the rest of $S$;
+\item the points of $U$ and of $T$, split by their arrows to and from $w$ and into $S\setminus\{w\}$.
+\end{itemize}
+These kinds are the classes of a partition onto a frame $\F_t$ with ten non-central points and $19$ absent arrows among them (Definition~12.14). Proving that random frames have an $\F_t$-partition with probability $\to1$ is a further lemma, an $11\times11$ table of pairs of clusters. So $\F_t$ is present (Theorem~12.15) and realises $t$, and $\neg\hat t\notin\Lam$. By a computation, no frame of $\Cna$ with at most five non-central points realises $t$. So six non-central points is the least size for a witness, and an image of $\F_t$ of that size realises $t$ (Theorem~12.15(c)).
+
+The general criteria of chapter~14 industrialise this. A configuration is described by a \emph{scheme}. A script searches for schemes for every normal form, and the inequalities of the second moment are checked for each scheme. The read-off frame is then proved not absent once for all schemes of a kind (Theorem~14.9 for Theorem~14.4, and analogues for later theorems). Where a type is realised only with probability bounded away from $1$, or only near special sizes, the read-off frame may oscillate. It is then still not absent, and that is all the finite frame property needs.
+
+\subsection{Criteria for ``never realised''}\label{sec:never}
+
+All of these criteria are in chapter~13 and are for $p=\frac12$, except Theorem~13.33. Each is a first moment over a structure that a structure lemma forces. A script then decides the hypotheses over all normal forms.
+\begin{itemize}
+\item \bk{Theorem}{13.16}{220}: a criterion at the scale $\log n$. It applies to the set $D$ of points of type $d_1$, which is independent and cut off from $r$, together with \emph{special points} cut off from it, and it bounds $p_n$ by a power of $n$. It shows $3{,}840$ normal forms never realised, with rates $n^{-0.17}$ to $n^{-1}$. It finds $2{,}454$ \emph{critical} forms, whose bound is exactly balanced and grows like a power of $\log n$, as for $T_2$.
+\item \bk{Theorem}{13.20}{236}, superseding Theorem~13.19 \Sn{221}: three large blocks (the proof sketch of Theorem~\ref{thm:237}), with rate $2^{-(7/16+o(1))(\log n)^2}$. It adds $1{,}984$ forms through Theorem~13.19 and $5{,}248$ more through Theorem~13.20.
+\item \bk{Theorem}{13.25}{239}: three blocks $D$, $G$, $E$, at least one of them forced to be large (hypothesis (H3)), with the witness sets of Theorem~13.16. The exponent $F(\tau,Q)<0$ is decided in exact rational arithmetic. It adds $11{,}086$ forms, with rates $n^{-0.0179}$ to $n^{-10}$ (the bound is capped at $n^{-10}$). The slowest are useless at any realistic size.
+\item \bk{Theorem}{13.30}{246}: the same without a block forced to be large. It splits the sizes of $E$ at a constant $M=16$ and gives a bound uniform in $|G|$ for small $E$. It adds $336$ forms, with rates $n^{-0.263}$ to $n^{-0.678}$, again decided exactly.
+\item Single types: $\tau^*$ (Theorem~13.7) and $\upsilon_1$ (\bk{Theorem}{14.93}{232}, by comparison with a sibling of $\tau_2$).
+\end{itemize}
+
+\subsection{Criteria for ``realised by a frame that is not absent''}\label{sec:realised}
+
+All of these are in chapter~14 and are for $p=\frac12$. Each has two halves.
+\begin{itemize}
+\item \emph{Random frames realise the type}, by a second moment over a configuration: an independent set $S$ of about $\log n$ colour-$1$ points, further blocks, a point $r$, and \emph{witnesses} for the required successor types.
+\item \emph{A finite frame records it.} One reads off a frame $\F(\Sigma,\theta)$ from the configuration and proves it not absent. The frame's points are the roles in the configuration, classes of about $k$ points among the points that miss $S$, and the bulk sorted by which of these classes it misses. The proof is that it has a partition with probability $\to1$ along sizes $\lceil\theta k2^k\rceil$.
+\end{itemize}
+The criteria are the following.
+\begin{itemize}
+\item \bk{Theorem}{14.4}{223} with \bk{Theorem}{14.9}{224} (frames): an independent set, a bounded set $G$ of colour~$1$, and witnesses with blocks of cut-offs. Together they cover $12{,}227$ forms, $12{,}083$ of them new.
+\item \bk{Theorem}{14.14}{226}: the blocks exchanged. A near-dominating set $G$ of colour~$1$ of about $\log n-\log\log n$ points, which almost every point sees, and a bounded independent set. The forms are realised at all sizes. This adds $20{,}918$ new forms, the largest contribution.
+\item \bk{Theorem}{14.20}{227}: colour~$1$ on the points that $S$ does not hit, giving $1{,}156$ new forms.
+\item \bk{Theorems}{14.27--14.63}{240--245}: the two-block regime of pattern (A) below, with an abundant point $r$ and a second moment over overlap patterns. The pool is either at its typical size or made large by a large deviation, with a decoupling lemma for two pools. Further refinements are self-designation, the joint large deviation of two pools, a count in two stages, and a small pool with no tail. The conditions are decided in exact rational arithmetic. These theorems add $984$, $1{,}958$, $846$, $652$, $903$ and $507$ forms.
+\item \bk{Theorem}{14.69}{247}: the schemes of Theorems~14.27, 14.40 and 14.63 at margin $0$. At sizes $\theta^*k2^k$, with $\theta^*\in\{2,4,8\}$, every pattern of value $0$ is tangent, and the first moment has a polynomial order $k^a$, with $a>0$ decided exactly. As in Theorem~\ref{thm:T2}(b), random frames realise $652$ more forms \emph{in windows of sizes of density $0$}, and frames that are not absent realise them. At other sizes it is open, and so is whether their formulae are in $\MLd$.
+\item The critical and remaining types without $g_1$: $\tau_2$ and its siblings, $\psi_1,\psi_2$, and $\upsilon_2,\upsilon_3,\psi_3$ (\bk{Theorems}{14.76--14.115}{228--235, 238}). Here the frames are read off with sign patterns of the class sizes, and some of them oscillate. With Theorem~14.115 every type without $g_1$ is classified.
+\end{itemize}
+
+\subsection{The current table}
+
+Table~\ref{tab:depth3} is Table~14.1 of the book and the table of \texttt{thesis/logic.md}, \S7, as committed. The counts are reproduced by a script from the scripts of the theorems and a list of types realised by small frames known not to be absent.
+
+\begin{table}[htbp]\centering\small
+\caption{The $65{,}761$ normal forms at $p=\frac12$ (book, Table~14.1, p.~591).}\label{tab:depth3}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}r>{\raggedright\arraybackslash}p{8.2cm}@{}}
+\toprule
+verdict & number & by \\
+\midrule
+never realised: $\neg\hat\tau\in\MLas$, outside $L$ except the kernel types & $22{,}498$ & $3{,}840$ (13.16); $1{,}984$ (13.19); $5{,}248$ (13.20); $11{,}086$ (13.25); $336$ (13.30); $\tau^*$, $\upsilon_1$; the two kernel types \\
+realised by a frame that is not absent: $\neg\hat\tau\notin\Lam$ & $41{,}428$ & $758$ known small frames; $12{,}083$ (14.4, 14.9); $20{,}918$ (14.14); $1{,}156$ (14.20); $984+1{,}958+846+652+903+507$ (14.27--14.63); $652$ (14.69, only in windows of density $0$); eleven single types \\
+unclassified & $1{,}835$ & all contain $g_1$: $1{,}262$ open, $571$ critical (for a heuristic bound), $2$ that do not force $d_1$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+After the table was committed, an exhaustive search over the witness sets of the existing two-block schemes found $765$ more unclassified types that pass Theorems~14.27 to 14.69 as stated, with exact certificates. The search is documented in \texttt{thesis/depth3-witness-search.md} and refereed by one AI session. The theorems' own scheme search was a greedy closure, which missed these types. Of the $765$, $12$ pass only at margin $0$ (Theorem~14.69), so for them realisation is shown only in windows of density $0$. This is pending integration into the book; it would make the counts $22{,}498$ / $42{,}193$ / $1{,}070$.
+
+In logical terms: $\MLas$ has at least $22{,}498$ axioms $\neg\hat\tau$ at depth $3$ with one variable beyond $\MLr$, and $22{,}496$ of them are outside $L$. No counterexample to the finite frame property is known. Every realisation proved so far has come with a frame that is not absent.
+
+\subsection{What is left, and why it is hard}
+
+The unclassified types all contain $g_1$. Under a valuation in normal form, colour~$1$ splits into an independent set $D$ (type $d_1$) and a set $G$ (type $g_1$) among the points $D$ does not see. A script sorts the types into patterns by whether the $2$-type $X=(0,\{g_0,d_1,g_1\})$ is forced among the successors of $r$. These patterns are observations, not theorems. Pattern (C) is exactly the hypothesis of Theorem~13.20. What remains is the following.
+\begin{itemize}
+\item \emph{$571$ critical types of pattern (A)}, where a heuristic three-block bound is exactly balanced. They are variants of the configuration of $T_2$. Theorem~14.69 realises $602$ of the original $1{,}173$ in windows, and the witness search adds $10$ of the $571$. For the $602$ realised in windows the missing half is an upper bound at polylogarithmic precision, which would put their formulae in $\MLd$, as for $T_2$. The $571$ critical types left lack both halves.
+\item \emph{$785$ open types of pattern (A).} Of the $835$ such types counted before Theorem~14.69, $833$ have a scheme from the theorems' greedy closure search, and these schemes fail the conditions (K2$''$), (K3) and (K2$^\flat$) of Theorems~14.45, 14.53 and 14.63; $2$ have no scheme. For $738$ of them the heuristic upper bound has its maximum at a pool of at least $\log n$ points, where a sub-configuration of the scheme has first moment at most $0$ ($E_{\rm mid}\le0$). This diagnostic is heuristic, and it did not exclude the small-pool regime of Theorem~14.63. The witness search, over all witness sets, realises $755$ of the $785$.
+\item \emph{$477$ types of pattern (B)}. The regime of Theorem~14.4 forces the right $2$-types, but its exponent condition presumably fails, or $G$ must be larger than bounded; they seem to need a set of type $e_0$ of order $\log n$ points. A heuristic small-pool scoping finds $55$ candidates, mostly of (B). The witness search (refereed) shows that none of the $477$ has a closing scheme of the existing kind for any witness set, so a new configuration is needed.
+\end{itemize}
+The difficulty is structural. Both kinds of tool work at the scale of blocks of about $\log n$ points: first moments over forced blocks, and second moments over configurations. At the boundary between ``never'' and ``realised'' the exponents vanish, and the answer is decided by polynomial or polylogarithmic factors, or by the arithmetic of $n$. That is where oscillation lives. A proof of the finite frame property itself would need a general argument that turns realisations into a fixed finite frame, as Theorem~14.9 does for one family of configurations. A counterexample would need a type realised through clusters whose sizes must keep growing relative to each other, or through a structure without bounded quotients.
+
+\section{Reliability}\label{sec:reliability}
+
+\subsection{How the proofs were checked}
+
+Every result of the 2026 work was drafted by an AI session and refereed by at least one other. Statements 87 to 161 were refereed a second time on a different model. Theorem~11.3 was checked by three sessions, and Theorems 13.2, 13.7, 13.13 and 12.10 and Propositions 3.5 and 3.12 twice. Each statement file records what the referee recomputed and what it found. The findings included missing hypotheses (one of them made a book lemma false as stated: Lemma~5.12(a) \Sn{89} needs $h\ge0$, found in Lean), proof gaps (for example in Theorem~5.49 \Sn{151}, listed in Appendix~E, and in part (c) of Theorem~14.53, whose referee also found an error in the search for the level $a$ that had missed $54$ types) and wrong constants. All were fixed, and none changed a main result. Some referee checks were explicitly ``blind'': the referee derived the bound before reading the proof. \textbf{None of this is a review by a person.}
+
+\subsection{Lean}\label{sec:lean}
+
+From 14 to 26 December 2026 the statements were formalised one by one in Lean~4 with Mathlib (\texttt{lean/}, with \texttt{lean/STATUS.md}). The protocol was: no \texttt{sorry}; only the axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}; and \texttt{native\_decide} only for the certificate of Theorem~12.10(c), as agreed. The author read each Lean statement against the book; this is the one layer of the work with human involvement. The Lean proofs were written by AI sessions and checked by Lean's kernel. In outline:
+\begin{itemize}
+\item \emph{Verified}:
+\begin{itemize}
+\item Theorem~11.3 (Conjecture~4.8), with Theorem~11.1 (limit only) and the presence of the path frames $P_k$ (not Theorem~7.17 in general);
+\item Theorem~13.2 (part (b) as a limit, not with the rate $n^{-0.58}$), including the formal statement \texttt{conjecture\_4\_5\_fails};
+\item Theorem~13.33 for $\tau^\ddagger$, and Theorem~13.20 for every $p$;
+\item Theorems~13.7 and 13.13, where 13.7(b) is proved by a different, simpler estimate, so the book's own steps were not checked line by line;
+\item Theorem~12.10, with the \texttt{native\_decide} certificate;
+\item Propositions~3.5, 3.10 and 3.12;
+\item Theorems~12.22 and 12.26 (limits);
+\item Theorems~13.16, 14.4, 14.9, 14.14 and 14.20 (limits);
+\item Theorems~14.76 to 14.115, partly with weaker constants: Theorem~14.79 has its sharp constant $0.0725$, but e.g.\ $0.0098$ of Theorem~14.87 is replaced by a smaller positive constant;
+\item Theorems~5.9 (with the book's rate) and 5.15;
+\item Corollaries~8.6 and 8.9;
+\item Theorem~6.39 (without large points);
+\item Theorems~10.25 and 10.41.
+\end{itemize}
+\item \emph{Not verified}:
+\begin{itemize}
+\item the counts of the classification, which come from the Java classifier; Lean checks the rules' hypotheses only on sample classes;
+\item the counts of the depth-three table, which come from Python scripts;
+\item many rates and explicit thresholds: about a hundred presence theorems are verified as limits only;
+\item Theorems~13.25 and 13.30 and Theorems~14.27 to 14.69 (statements 239 to 247), which were added after the Lean pass and have no Lean entry.
+\end{itemize}
+\end{itemize}
+Lean shows that the formal statement holds. Whether the formal statement says what the book says rests on the author's reading.
+
+\subsection{What rests on computation}
+
+Several parts of the book are computations.
+\begin{itemize}
+\item \emph{The classification} (Table~\ref{tab:census}) is a program applying theorems. Every rule was compared with an independent implementation of its hypotheses on all classes with up to five non-central points. The construction step of every presence theorem from statement 101 on was tested on about $16{,}000$ planted configurations. These tests check the application of the theorems, not the probabilistic estimates.
+\item \emph{The count of types} (Prop.~12.4(c)) is an enumeration, reproduced by a referee with its own encoding.
+\item \emph{Theorem 12.10(c)} is a certificate: for each normal form, a simple frame that realises it.
+\item \emph{The never and realised counts} of Theorems~13.16 to 13.30 and 14.4 to 14.69 are decided over all normal forms by scripts. Those of Theorems~13.25, 13.30 and 14.27 to 14.69 are decided in exact rational arithmetic. Theorem~6.39 uses an exact linear-programming certificate. In Theorems~14.27 to 14.69 the reduction of overlap patterns to a finite table was checked against brute force.
+\item \emph{Heuristics, not proofs.} The patterns (A), (B), (C), the ``heuristic three-block bound'' with its verdicts open, critical and never, the scoping documents, and the witness search of \S\ref{sec:depth3} are not proved. Neither are the numerical evaluation \texttt{FirstMoment} and the exponent diagnostic $E_{\rm mid}$.
+\end{itemize}
+
+\subsection{Known weak points}
+
+The following are from the reviewer's guide \texttt{REVIEW.md} of the repository.
+\begin{itemize}
+\item \emph{Astronomically large $n$.} Most second moments and all constructions take effect only far beyond computable sizes. Simulation tests formulae and lemmas, not limits. For example, the type $\tau^\dagger$ of Theorem~13.2 occurs in about one or two percent of random frames with $8$ to $20$ points, and the decay $n^{-0.58}$ is not visible there; and Theorem~12.22's bounds exceed $\frac12$ only near $n=2^{10000}$.
+\item \emph{Small margins.} Theorem~8.5 (the exceptional sizes of the oscillating frames) has no room in its overlap estimates. Several single-frame second moments have exponent margins of a few hundredths. The smallest certified margins in chapter~14 are a few thousandths of a bit per $k$.
+\item \emph{Proofs written as changes to other proofs.} A list is in the repository README. The main logic results are written out in full.
+\item \emph{Found by experiment.} The hypotheses of the first-moment criterion were adjusted until they worked. Four rounds of checking agree with the classifier on $18$ million divisions, but a misunderstanding shared by the statement and the program would not show.
+\item \emph{Only $p=\frac12$} for the classification and for most of chapters 12 to 14. Conjecture~4.8, the failure of Conjecture~4.5, Theorem~12.10 and the constructions hold for every $p$.
+\item \emph{One late fix not re-refereed}: condition (s4) of Theorem~14.53.
+\item \emph{The list of known small frames} for the depth-three table includes a scan of seven-point classes that is not reproduced. An earlier version contained two impossible types, now removed.
+\item \emph{Reversed forecasts.} The repository's history records confident predictions that were later reversed. The proofs were not affected, but commentary should be read with that in mind.
+\end{itemize}
+
+\subsection{Relation to \texorpdfstring{\cite{Gor20}}{Goranko 2020}}
+
+We compared our work with \cite{GK03} and \cite{Gor20} only after the first results were written. We know \cite{LB02} only through Goranko's report. The citations of \cite{GK03} were not rechecked against the paper in the last round. Three points concern \cite{Gor20} directly.
+\begin{itemize}
+\item The kernel theorem is Le Bars's, and the redundancy criterion is Propositions~4.2 and~4.4 of \cite{Gor20}.
+\item Unless we misread the definitions, the frames $F_n$ of Proposition~4.7 of \cite{Gor20} (a central point and a path $1\to2\to\dots\to n$) all have the kernel $\{n,n-2,\dots\}$ and so map onto $K_2$. A computer search confirms this for $n\le7$. The cycle frames of \bk{Theorem}{4.13}{16} give a family for which the statement holds.
+\end{itemize}
+
+\section{Open questions}\label{sec:open}
+
+The following is a selection from chapter~15 of the book, pp.~597--600.
+\begin{enumerate}[label=\arabic*.]
+\item \emph{The finite frame property} (Question~15.1). Is $\MLas=\Lam$? Already at depth~$3$ with one variable: is every type with $\limsup p_n>0$ realised by a frame that is not absent? If it holds, $\MLas$ is axiomatised over $\MLr$ by the formulae $\neg\hat\tau$ of the types realised by no frame of $\Cna$, at all depths and numbers of variables, and the $\chi_\F$ follow from them.
+\item \emph{The types with $g_1$} (Question~15.2): classify the $1{,}835$, or $1{,}070$ after the witness search.
+\item \emph{Reduction} (Question~15.3). Do the axioms $\neg\hat\tau$ reduce over $\MLr$ to a small family? Is there a description of the types with $p_n\to0$ that does not mention probability, as Theorem~4.35 gives one direction for frames?
+\item \emph{Non-convergence} (Question~15.4). Is the oscillation of $T_2$ and $\tau_2$ the only kind at depth~$3$ with one variable? Not every critical type lacks a limit: $\tau^*$ is critical and never realised.
+\item \emph{More variables and depth} (Question~15.5). Every $\chi_\F$ has depth $3$ in $\lceil\log_2|\F|\rceil$ variables, so depth~$3$ with many variables already contains all characteristic formulae.
+\item \emph{Decidability} (Question~15.6). Is absence decidable, or recursively enumerable, at $p=\frac12$? Is $\MLas$ decidable? Kripke completeness and recursive axiomatisability of $\MLas$ are untouched.
+\item \emph{Which logic} (Question~15.7): $\MLas$, $\MLd$, or the $\MLas_A$?
+\item \emph{Other $p$} (Question~15.8). Most of chapters 9 and 12 to 14 is proved only at $p=\frac12$.
+\item \emph{Frames} (Questions~15.9--15.13):
+\begin{itemize}
+\item the $3{,}412$ open seven-point classes;
+\item a general absence rule;
+\item whether joins of present frames are present;
+\item the gap between Theorems~8.4 and 8.5;
+\item whether the share of axiom frames is at most $2^{-ck}$.
+\end{itemize}
+\end{enumerate}
+Section~15.5 of the book also lists questions for a reader who knows the area:
+\begin{itemize}
+\item whether $\chi_{K_5}$ and $\chi_{K_9}$ are known;
+\item whether our reading of Proposition~4.7 is right;
+\item whether Theorem~11.3 is new over $\MLr$;
+\item whether the set equations of Lemma~2.10 are known in this form.
+\end{itemize}
+
+\section{A guide to the book}\label{sec:guide}
+
+\subsection{Numbering}
+
+The book numbers its results per chapter, with one counter for theorems, lemmas, propositions, corollaries, definitions and questions; so ``Theorem~13.2'' is the second numbered item of chapter~13. Appendix~A numbers its results A.1, A.2, and so on. Each result also prints its repository statement number, as in [S217]. In the repository, the file \texttt{217-*.md} in \texttt{thesis/statements/} holds that statement with its proof, the referee reports, the checks, and a line on its Lean status. The repository numbers run from $1$ to $247$ in order of discovery. They are stable, while the book numbers change as chapters grow; this summary uses those of the build of 30 December 2026. Appendix~D of the book is a concordance from repository numbers to book numbers. A result superseded by a later one is marked so in its heading, for instance Theorem~13.13 [S216] ``superseded by [S225] and [S237]''. A superseded result is still true; it is just no longer needed. The planning document \texttt{thesis/outline.md} calls the appendices A1 to A5; in the compiled book they are Appendices A to E.
+
+\subsection{The chapters}
+
+\begin{table}[htbp]\centering\small
+\begin{tabular}{@{}r>{\raggedright\arraybackslash}p{4.4cm}r>{\raggedright\arraybackslash}p{7.2cm}@{}}
+\toprule
+ch. & title & page & contents \\
+\midrule
+\multicolumn{4}{@{}l}{\emph{Section I. The question and the logics}}\\
+1 & Introduction & 3 & results in summary (Theorems A--F), methods, literature \\
+2 & Frames, partitions, random frames & 11 & $\chi_\F$, congruences (Prop.~2.1), transfer, set equations (Lemma~2.10), categories (Def.~2.7), the probabilistic tools \\
+3 & The almost sure logics & 19 & Props.~3.1--3.12: frames of $\MLas$, $\MLd$, $L\subseteq\MLas\subseteq\Lam$, complexity, depth 2, types \\
+\multicolumn{4}{@{}l}{\emph{Section II. Which frames are absent} (every $p$ unless stated)}\\
+4 & Absence by structure & 31 & kernels, $K_5$, $K_9$, cycles, sparse frames, merged hosts, no sink (Thm 4.32) \\
+5 & The first-moment criterion & 71 & Thm~5.9, leaves (Thm~5.15), ties, cut-offs \\
+6 & Presence by a second moment & 131 & frame 215, type E, chains, mutual pairs, determined schemes (Thm~6.39); $p=\frac12$ \\
+7 & Presence by construction & 213 & anchors, seeds, out-forests (Thm~7.17), hosts, joins, complete points \\
+8 & No limiting probability & 265 & type E in $p$, Cor.~8.6, Cor.~8.9 and the Poisson limit, cut-offs \\
+9 & The classification of small frames & 307 & census (Tables 9.1, 9.2), the classifier, patterns, ranges of $p$ \\
+\multicolumn{4}{@{}l}{\emph{Section III. The characteristic formulae as axioms}}\\
+10 & The axiom frames & 317 & $Z_k$, simple frames and extensions, counting (Thms~10.21, 10.25, 10.41) \\
+11 & Not finitely axiomatisable & 375 & Thm~11.1 ($Z_k$ absent), Thm~11.3 (Conj.~4.8), prior work \\
+\multicolumn{4}{@{}l}{\emph{Section IV. Beyond the characteristic formulae: depth three}}\\
+12 & Types of depth three & 389 & types (Prop.~12.4), $L$ at depth 3 (Thm~12.10), the types of $K_5$, non-convergence \\
+13 & Conjecture 4.5 fails & 431 & Thm~13.2 (read first), $\tau^*$, never criteria 13.16--13.30, every $p$ (Thm~13.33) \\
+14 & The finite frame property at depth three & 467 & realisation criteria 14.4--14.69, the types without $g_1$, Table~14.1, the types with $g_1$ \\
+\multicolumn{4}{@{}l}{\emph{Section V. Outlook}}\\
+15 & Open questions & 597 & Questions~15.1--15.13 \\
+\midrule
+A & Six-point theorems that some class needs & 601 & the $113$ present classes with five non-central points not covered by general rules \\
+B--E & Software; the 2002 thesis; concordance; history of claims & 749 & B: what each kind of evidence does not show; D: [S$N$] $\to$ book number \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{A reading path}
+
+For a logician with limited time we suggest the following order.
+\begin{enumerate}
+\item Chapter~1, then Propositions~3.1, 3.5, 3.10 and 3.12.
+\item Theorem~13.2 (or the note on it), then Theorem~12.10 and Theorem~13.33.
+\item Chapter~11 (or its note), which needs from Section~II only Theorem~7.17(a) for paths.
+\item Theorems~12.19, 12.22 and 12.26 for non-convergence.
+\item Table~14.1 and \S14.8 for the state of the finite frame property.
+\end{enumerate}
+Section~II is needed only as a reference. The parts most in need of a human referee are Theorem~13.2(b) and Theorem~11.1, on which the two answers to \cite{Gor20} rest, and the three-block lemma behind Theorem~13.33.
+
+\begin{thebibliography}{GKLT69}
+
+\bibitem[AGG89]{AGG89} R.~Arratia, L.~Goldstein and L.~Gordon, Two moments suffice for Poisson approximations: the Chen--Stein method, \emph{Ann. Probab.} 17 (1989), 9--25.
+
+\bibitem[Fag76]{Fag76} R.~Fagin, Probabilities on finite models, \emph{J. Symbolic Logic} 41 (1976), 50--58.
+
+\bibitem[FdlV90]{FdlV90} W.~Fernandez de la Vega, Kernels in random graphs, \emph{Discrete Math.} 82 (1990), 213--217.
+
+\bibitem[GKLT69]{GKLT69} Y.~V.~Glebskii, D.~I.~Kogan, M.~I.~Liogon'kii and V.~A.~Talanov, Range and degree of realizability of formulas in the restricted predicate calculus, \emph{Cybernetics} 5 (1969), 142--154.
+
+\bibitem[GK03]{GK03} V.~Goranko and B.~Kapron, The modal logic of the countable random frame, \emph{Arch. Math. Logic} 42 (2003), 221--243.
+
+\bibitem[Gor20]{Gor20} V.~Goranko, The modal logic of almost sure frame validities in the finite, in: \emph{Advances in Modal Logic} 13 (2020), 249--268.
+
+\bibitem[HK94]{HK94} J.~Y.~Halpern and B.~Kapron, Zero-one laws for modal logic, \emph{Ann. Pure Appl. Logic} 69 (1994), 157--193.
+
+\bibitem[KS85]{KS85} M.~Kaufmann and S.~Shelah, On random models of finite power and monadic logic, \emph{Discrete Math.} 54 (1985), 285--293.
+
+\bibitem[LB02]{LB02} J.-M.~Le~Bars, The 0-1 law fails for frame satisfiability of propositional modal logic, in: \emph{Proceedings of LICS 2002}, 225--234.
+
+\bibitem[Sch02]{Sch02} R.~Schamm, \emph{Zero-one laws and almost sure validities on finite structures}, MSc dissertation, Rand Afrikaans University, 2002.
+
+\bibitem[Sli24]{Sli24} V.~Sliusarev, Modal logics of almost sure validities in some classes of Euclidean and transitive frames, \emph{Combinatorics and Number Theory} 14 (2025), 49--64; arXiv:2406.10770.
+
+\bibitem[Ver21]{Ver21} R.~Verbrugge, Zero-one laws for provability logic: axiomatizing validity in almost all models and almost all frames, in: \emph{Proceedings of LICS 2021}; arXiv:2102.05947.
+
+\end{thebibliography}
+
+\end{document}
