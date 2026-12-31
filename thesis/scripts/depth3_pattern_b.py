@@ -307,7 +307,9 @@ def certify223(lam, me, N2, th_float):
         if 1 + lo_ln - th * Fr(lam) - T240.mul_ln2(N2, 'hi') > 0: return th
     return None
 
-def analyse(tau, verbose=False):
+def analyse(tau, verbose=False, part2=True):
+    """Theorem 223 with every witness set (exact) and, if part2, the heuristic levels P, L1, L2. With part2=False
+    (used by depth3_table.py --freshpb) only out['best223'] is computed."""
     c, T = tau
     TL = sorted(T, key=str)
     out = dict(n223=0, best223=None, schemes=0, lev={}, idb=None)
@@ -360,6 +362,7 @@ def analyse(tau, verbose=False):
         b['window'] = T223.window(b)
         try: b['cluster'] = T223.cluster_type(tau, b) == T
         except Exception as e: b['cluster'] = repr(e)
+    if not part2: return out
     # Part 2: the e0-pool levels; only schemes with ne = 0 (theta m_e > 1 or the tail; X not allowed in pattern B)
     seen = {}
     for sch, sig, R, lam, me, N2, csum in data:
@@ -399,6 +402,30 @@ def analyse(tau, verbose=False):
     return out
 
 def _work(t): return t, analyse(t)
+
+def closing226(tau):
+    """every scheme of Theorem 226 with every witness set W (s, r_D, r_G, ne) for which T(Sigma) = T, m_e > 0."""
+    TL = sorted(tau[1], key=str); found = []
+    for s in T226.SS:
+        for rD in ((0, 1) if s else (0,)):
+            for rG in (0, 1):
+                for k in range(len(TL) + 1):
+                    for W in itertools.combinations(TL, k):
+                        W = list(W)
+                        if s == 0 and any(D1 in X for _, X in W): continue
+                        lam, me, small, be, bn, fixed = T226.scheme(tau, s, rD, rG, W)
+                        if me <= 0: continue
+                        for ne in (0, 1):
+                            prod = be | fixed | (bn if ne else set())
+                            if prod <= tau[1] and not (tau[1] - prod - small): found.append((s, rD, rG, ne, W, me, lam))
+    return found
+
+def frame226(tau, sch):
+    """the frame F'(Sigma, theta) of Theorem 226(b) at a generic theta just beside 2/m_e (or 1/(2 m_e) if ne), and
+    whether its 3-type at r is tau."""
+    th = (Fr(1, 2) / sch['me'] if sch['ne'] else 2 / sch['me']) * Fr(1000003, 1000000)
+    F = T226.build(tau, sch, th)
+    return th, F is not None and T226.type_at_r(*F) == tau
 
 def features(tau):
     """type data that the costs of the configuration depend on."""
@@ -441,27 +468,13 @@ def main():
     # the two types without d1: Theorem 226 with every W
     print('   the 2 types without d1, Theorem 226 with every witness set:')
     for tau in O:
-        TL = sorted(tau[1], key=str); found = []
-        for s in T226.SS:
-            for rD in ((0, 1) if s else (0,)):
-                for rG in (0, 1):
-                    for k in range(len(TL) + 1):
-                        for W in itertools.combinations(TL, k):
-                            W = list(W)
-                            if s == 0 and any(D1 in X for _, X in W): continue
-                            lam, me, small, be, bn, fixed = T226.scheme(tau, s, rD, rG, W)
-                            if me <= 0: continue
-                            for ne in (0, 1):
-                                prod = be | fixed | (bn if ne else set())
-                                if prod <= tau[1] and not (tau[1] - prod - small): found.append((s, rD, rG, ne, W, me, lam))
+        found = closing226(tau)
         print('     %s: greedy 226 %s; closing schemes %d' % (show(tau), T226.criterion(tau) is not None, len(found)))
         for (s, rD, rG, ne, W, me, lam) in found[:1]:
             sch = dict(s=s, rD=rD, rG=rG, ne=ne, wits=W, lam=lam, me=me)
-            th = (Fr(1, 2) / me if ne else 2 / me) * Fr(1000003, 1000000)
-            F = T226.build(tau, sch, th)
-            ok = F is not None and T226.type_at_r(*F) == tau
-            print('       s=%d rD=%d rG=%d ne=%d W={%s} m_e=%s lambda=%s; frame at theta=%s built: %s, type at r = tau: %s'
-                  % (s, rD, rG, ne, ' '.join(s2(x) for x in W), me, lam, float(th), F is not None, ok))
+            th, ok = frame226(tau, sch)
+            print('       s=%d rD=%d rG=%d ne=%d W={%s} m_e=%s lambda=%s; frame at theta=%s built, type at r = tau: %s'
+                  % (s, rD, rG, ne, ' '.join(s2(x) for x in W), me, lam, float(th), ok))
     print('   (%.0f s)' % (time.time() - t0)); sys.stdout.flush()
     # ----- part 2
     os.makedirs(scr + 'patb', exist_ok=True)

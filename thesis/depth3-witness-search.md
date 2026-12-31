@@ -24,7 +24,7 @@ Background: [Theorems 240](statements/240-a-two-block-realisation-criterion.md) 
   So the gain is almost entirely the critical scoping's first kind, now on the open types.
 - **Every theorem's statement allows arbitrary $W$.** No wording needs to change for the 765 (section 4). Only the counts in the Remarks and Check sections, and the table of logic.md, would change: they describe the closure search.
 - **What is left: 1,070 types**, "left" meaning no pass for any $W$ at the $\theta$, $a$, $\beta$ tried.
-  - 477 of pattern (B) and the 2 that do not force $d_1$: no closing scheme with any builder for any $W$.
+  - 477 of pattern (B) and the 2 that do not force $d_1$: no closing scheme with any builder for any $W$. (*Later, 31 December 2026:* see the pattern-(B) scoping, [depth3-pattern-b-scoping.md](depth3-pattern-b-scoping.md): the obstruction is structural (exact), 15 of the 477 satisfy Theorem 223 as stated with $h=0$ and the 2 satisfy Theorem 226 with $s=0$; adopted in the table (HISTORY, step 376), which then reads 22,498 / 42,210 / 1,053.)
   - 457 critical types without a zero: best values between $-0.501$ and $-0.024$.
   - 84 boundary zeros and 20 pool-LD zeros: value exactly 0, but not of Theorem 247's interior form.
   - 30 open types of pattern (A): best values between $-1.055$ and $-0.261$.
