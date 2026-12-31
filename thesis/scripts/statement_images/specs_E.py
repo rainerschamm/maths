@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-247 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-248 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -995,5 +995,38 @@ SPECS = {
                       'Windows of density 0: whether ¬τ̂ ∈ ML^d is open.',
         used_by='652 types new in the table of logic.md §7 (602 critical, 50 open; 602 small pool, 33 Theorem 240, '
                 '17 Theorem 242); their formulae ∉ ML^as and ∉ Λ; realised: 40,776 → 41,428',
+    ),
+    248: dict(
+        kind='Theorem', title='Theorem 223 with patterns and a pool tail: 148 more types',
+        left=[
+            ('blob', 'S', 75, 70, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'E', 235, 70, 115, 50, 'pool E: e₀', '(1+β) log n, pinned', 'blue'),
+            ('dot', 'r', 45, 175, '', W0), ('text', 33, 180, 'r', 12, 'end'),
+            ('dot', 'w1', 120, 215, '', W0), ('dot', 'w2', 175, 215, '', W0), ('dot', 'w3', 230, 215, '', 'ink'),
+            ('text', 175, 245, 'witnesses W, h = 0', 11, 'middle'),
+            ('all', 'r', 'S'), ('all', 'r', 'w1'), ('all', 'r', 'w2'), ('all', 'r', 'w3'),
+            ('none', 'E', 'S'), ('some', 'w3', 'S'),
+        ],
+        left_heading='The scheme of the example τ♮ (four roles)',
+        left_caption='h = 0, r_S = 1, three witnesses: λ = 11/16, m_e = 1/16. E: the e₀-like points '
+                     'without an arrow into S.',
+        right=[
+            ('text', 15, 45, 'Pareto front (C, λ₂, q₁₁): (0, 33/64, 1/64), (−1, 21/32, 1/32), (−2, 11/16, 1/16)', 11),
+            ('plot', 50, 95, 320, 85, [curve(lambda t: min(math.log2(math.e * t) - t * l2 / math.log(2) - C
+                                                           - (2 * tau_rate(t / 16) - J_rate(t / 16, t * q))
+                                                           for C, l2, q in ((0, 33 / 64, 1 / 64), (-1, 21 / 32, 1 / 32), (-2, 11 / 16, 1 / 16))),
+                                             1.5, 4.5, -0.9, 0.3),
+                                       curve(lambda t: min(math.log2(math.e * t) - t * l2 / math.log(2) - C - tau_rate(t / 16)
+                                                           for C, l2, q in ((0, 33 / 64, 1 / 64), (-1, 21 / 32, 1 / 32), (-2, 11 / 16, 1 / 16))),
+                                             1.5, 4.5, -0.9, 0.3)],
+             'θ', 'min over μ of Ψ(μ, θ) − (2τ − J) (blue, K2) and of Ψ(μ, θ) − τ (orange, L1)',
+             [(at(1.981, 1.5, 4.5), '1.981'), (at(2.888, 1.5, 4.5), '2.888'), (at(3.954, 1.5, 4.5), '3.954')],
+             at(0, -0.9, 0.3)),
+            ('math', 20, 240, "(K2)  Ψ(μ, θ) > 2τ(θm_e) − J(θm_e, θq₁₁(μ)) for every μ", 12),
+        ],
+        right_caption='The joint rate is needed: level L1 is at most −0.42. Cross placements reduce to patterns '
+                      '(Lemma R). 106 of the 148 at all sizes; 148 is a lower bound (search not exhaustive).',
+        used_by='148 types new in the table of logic.md §7 (146 of pattern (B), 2 open of (A), 106 at all sizes); '
+                'their formulae ∉ ML^as and ∉ Λ; realised: 42,210 → 42,358',
     ),
 }

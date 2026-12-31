@@ -20,10 +20,13 @@
 #   still left: 15 of pattern (B) that satisfy Theorem 223 as stated with h = 0 (its condition "h >= 1 if some member of W
 #   contains g1" is on W; thm223_check.criterion skipped h = 0 whenever g1 is in T), with the frames of Theorem 224, and the
 #   2 that do not force d1 (nu1, nu2), which satisfy Theorem 226 as stated with s = 0; a row of their own),
+#   those of Theorem 248 (thm248_check.py: Theorem 223's configuration with overlap patterns, a pool large deviation and
+#   the joint pool rate; run last, on the types still left; 146 of pattern (B) and 2 open of (A), 106 at all sizes; a
+#   row of their own),
 #   and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
-# to 247 about 47 minutes with 2 processes; Theorem 245 is computed afresh on the types left, a few seconds, rather than
+# to 248 about 48 minutes with 2 processes; Theorem 245 is computed afresh on the types left, a few seconds, rather than
 # read from the cache of thm245_check.py; Theorem 247 is read from the cache of thm247_check.py (scratch
 # t247/thm247_passed.pkl, the per-type results of its exact certificates) if it exists, since computing it afresh on
 # the types left takes more than an hour; with the option --fresh247 it is computed afresh in its own pool; the
@@ -33,7 +36,11 @@
 # from the cache of depth3_pattern_b.py (scratch patb/results.pkl, its per-type results on the 477 open types of pattern
 # (B)) if it exists, re-certifies each pass in exact arithmetic, and searches Theorem 226 with every witness set afresh
 # (seconds); with the option --freshpb Theorem 223 is computed afresh in its own pool (part 1 of depth3_pattern_b.analyse
-# only, without its heuristic levels))
+# only, without its heuristic levels); the Theorem 248 step reads the cache of thm248_check.py (scratch t248/results.pkl,
+# its per-type results on the 1,053 types left and the 15 of Theorem 223 with h = 0) if it exists and re-certifies each
+# pass in exact arithmetic: the scheme closes T (K1), lambda and m_e, the exact pattern table recomputed, (K2) at the
+# certified (theta, beta), and the all-sizes interval (about a minute with 2 processes); with the option --fresh248
+# Theorem 248 is computed afresh in its own pool (thm248_check.analyse, about 50 minutes with 2 processes))
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -72,6 +79,31 @@ def witness_search(t):
 def pattern_b_223(t):
     import depth3_pattern_b       # Theorem 223 with every witness set (exact part of the pattern-(B) scoping)
     return depth3_pattern_b.analyse(t, part2=False)
+def thm248_fresh(t):
+    import thm248_check           # imported only here and in the last step (it imports thm243_check)
+    return thm248_check.analyse(t)
+def thm248_recertify(a):
+    """EXACT re-certification of a pass of Theorem 248 from its cached data: the scheme closes T ((K1), as one of
+    thm248_check.closing_schemes), lambda and m_e recomputed, the exact pattern table recomputed and equal to the
+    cached one, (K2) certified at the cached rational (theta, beta), and the all-sizes interval (ratio > 2) if any."""
+    import thm248_check as T248
+    from fractions import Fraction
+    t, d = a
+    sch = d['scheme']
+    assert sch in T248.closing_schemes(t)
+    R = T248.roles248(t, *sch)
+    lam, me = T248.numbers(t, R)
+    assert (lam, me) == (d['lam'], d['me']) and me > 0
+    pts, _npat = T248.pattern_table(t, R)
+    assert sorted(pts) == sorted(d['pts'])
+    th, beta, _c = d['cert']
+    c2 = T248.cert(th, beta, pts, me, 'L2')
+    assert c2 is not None and c2 > 0
+    al = d.get('allsizes')
+    if al:
+        t1, t2, b2 = al
+        assert t2 > 2 * t1 and T248.T243.certify_interval(t1, t2, b2, [(C, 0, l2, q) for C, l2, q in pts], me, Fraction(1))
+    return t, bool(al)
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -79,7 +111,8 @@ def main():
     fresh247 = '--fresh247' in sys.argv
     freshws = '--freshws' in sys.argv
     freshpb = '--freshpb' in sys.argv
-    sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws', '--freshpb')]
+    fresh248 = '--fresh248' in sys.argv
+    sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws', '--freshpb', '--fresh248')]
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
@@ -219,12 +252,37 @@ def main():
         p226[t] = len(found)
     assert not ((set(p223) | set(p226)) & (n239 | n246 | known | set(res) | r226 | r227))   # none proved never, none counted before
     assert len(p223) == 15 and sum(p223.values()) == 1 and len(p226) == 2
+    # the Theorem 248 step (thm248_check.py), on the 1,053 types still left
+    unc2 = [t for t in unc if t not in p223 and t not in p226]
+    kc = collections.Counter(K[t] for t in unc2)
+    assert len(unc2) == 1053 and kc == {'open (B)': 462, 'critical, no zero': 457, 'critical, boundary zero': 84,
+                                        'critical, pool-LD zero': 20, 'open (A)': 30}, kc   # 462 = 477 - 15; none without d1
+    c248 = os.path.join(thm240_check.SCR, 't248', 'results.pkl')
+    if not fresh248 and os.path.exists(c248):
+        R248 = pickle.load(open(c248, 'rb'))
+        assert set(R248) == set(unc2) | set(p223)    # the criterion ran on exactly the types left here and the 15 controls
+        print('Theorem 248 read from %s: %d types' % (c248, len(R248)))
+        P248 = [t for t in unc2 if R248[t]['L2'] and R248[t]['L2'].get('cert')]
+        with Pool(PROCS) as _p: a248 = dict(_p.map(thm248_recertify, [(t, R248[t]['L2']) for t in P248], chunksize=1))
+    else:
+        o248 = sorted(unc2, key=lambda t: -len(t[1]))   # the largest types first (as in thm248_check.py)
+        with Pool(PROCS) as _p: R248 = dict(zip(o248, _p.map(thm248_fresh, o248, chunksize=1)))
+        P248 = [t for t in unc2 if R248[t]['L2'] and R248[t]['L2'].get('cert')]
+        a248 = {t: bool(R248[t]['L2'].get('allsizes')) for t in P248}
+    p248 = set(P248)
+    lev248 = collections.Counter('P' if (R248[t]['P'] or {}).get('cert') else 'L1' if (R248[t]['L1'] or {}).get('cert') else 'L2'
+                                 for t in P248)
+    assert not (p248 & (n239 | n246 | known | set(res) | set(own) | r226 | r227 | r240 | r241 | r242 | r243 | r244 | r245
+                        | set(f247) | set(fws) | set(p223) | set(p226)))   # none proved never, none counted before
+    assert len(p248) == 148 and sum(a248.values()) == 106 and dict(lev248) == {'L1': 131, 'L2': 17}, (len(p248), sum(a248.values()), lev248)
+    assert collections.Counter(K[t] for t in p248) == {'open (B)': 146, 'open (A)': 2}
     for t, v in rest:
         if t in f247: rows['not absent'] += 1; sub['not absent: Theorem 247'] += 1; sub['not absent: Theorem 247, unclassified before as ' + v] += 1
         elif t in new246: rows['never'] += 1; sub['never: Theorem 246'] += 1
         elif t in fws: rows['not absent'] += 1; sub['not absent: witness search'] += 1; sub['not absent: witness search, Theorem ' + fws[t]] += 1
         elif t in p223: rows['not absent'] += 1; sub['not absent: pattern (B) scoping, Theorem 223 with h = 0'] += 1
         elif t in p226: rows['not absent'] += 1; sub['not absent: pattern (B) scoping, Theorem 226 with s = 0'] += 1
+        elif t in p248: rows['not absent'] += 1; sub['not absent: Theorem 248'] += 1
         else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
@@ -236,15 +294,19 @@ def main():
     print('    witness-search passes by kind: %s' % dict(sorted(collections.Counter(K[t] for t in fws).items())))
     print('    pattern (B) scoping: Theorem 223 with h = 0: %d (%d at all sizes by 223(b)); Theorem 226 with s = 0: %d (closing schemes %s)'
           % (len(p223), sum(p223.values()), len(p226), sorted(p226.values())))
-    unc2 = [t for t in unc if t not in p223 and t not in p226]
-    kc = collections.Counter(K[t] for t in unc2)
+    print('    Theorem 248: %d (by kind %s; %d at all sizes by 248(b); by the lowest level %s)'
+          % (len(p248), dict(sorted(collections.Counter(K[t] for t in p248).items())), sum(a248.values()), dict(sorted(lev248.items()))))
+    unc3 = [t for t in unc2 if t not in p248]
+    kc = collections.Counter(K[t] for t in unc3)
     print('    unclassified by kind: %s' % dict(sorted(kc.items())))
     assert len(fws) == 765 and dict(indep) == {'240': 100, '241': 280, '242': 427, '243': 501, '244': 241, '245': 17, '247': 12}
     assert dict(collections.Counter(fws.values())) == {'240': 100, '241': 180, '242': 147, '243': 74, '244': 241, '245': 13, '247': 10}
     assert len(margin0) == 10 and indep['247'] == 12   # 2 of the 12 passes of 247 also pass a theorem with a positive margin
-    assert kc == {'open (B)': 462, 'critical, no zero': 457, 'critical, boundary zero': 84, 'critical, pool-LD zero': 20,
-                  'open (A)': 30}, kc                                # 462 = 477 - 15; none left that does not force d1
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42210, 1053)
+    assert kc == {'open (B)': 316, 'critical, no zero': 457, 'critical, boundary zero': 84, 'critical, pool-LD zero': 20,
+                  'open (A)': 28}, kc                                # 316 = 462 - 146, 28 = 30 - 2
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42358, 905)
+    assert sub['not absent: pattern (B) scoping, Theorem 223 with h = 0'] == 15 and sub['not absent: pattern (B) scoping, Theorem 226 with s = 0'] == 2
+    assert sub['not absent: witness search'] == 765 and sub['not absent: Theorem 248'] == 148
     assert sub['not absent: Theorem 247'] == 652 and fam247 == {'small': 602, 't241': 33, 't242': 17}
     assert sub['never: Theorem 246'] == len(new246) == 336
     assert (sub['not absent: Theorem 240'], sub['not absent: Theorem 241'], sub['not absent: Theorem 242'],
