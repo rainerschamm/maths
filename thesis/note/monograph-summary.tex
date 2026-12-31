@@ -37,14 +37,14 @@
 \begin{document}
 
 \begin{abstract}
-This is a summary, in about twenty pages, of a draft monograph of 775 pages on the modal logic $\MLas$ of the formulae that are almost surely valid in finite random frames. The monograph responds to Goranko's paper \cite{Gor20}. Its main results are these.
+This is a summary, in about twenty pages, of a draft monograph of 785 pages on the modal logic $\MLas$ of the formulae that are almost surely valid in finite random frames. The monograph responds to Goranko's paper \cite{Gor20}. Its main results are these.
 \begin{itemize}
 \item Conjecture~4.8 of \cite{Gor20} holds: $\MLas$ is not finitely axiomatisable over $\MLr$, for every edge probability $p$.
 \item Conjecture~4.5 fails: the characteristic formulae of the absent frames do not axiomatise $\MLas$. A formula of modal depth $3$ in one variable separates the two logics, at $p=\frac12$ and, in its analogue, for every $p$.
 \item At depth at most $2$ the logics $\MLr$, $L$, $\MLas$ and $\Lam$ coincide. At depth $3$ with one variable, $L=\MLr\oplus\kappa$, where $\kappa$ is the kernel formula.
 \item The probability of frame validity has no limit for some formulae of depth $3$ in one variable, and for characteristic formulae of some frames with four non-central points.
 \end{itemize}
-The finite frame property $\MLas=\Lam$ remains open. A programme decides it type by type at depth $3$ with one variable, and all but $1{,}053$ of the $65{,}761$ normal forms are classified. Underneath lies a theory of which finite frames random frames map onto. For $p=\frac12$ it classifies all frames with a central point and up to five further points. The proofs were written and refereed by AI sessions and have not been reviewed by a person. The summary says what is proved, how the key arguments go, how far each part can be trusted, and where the details are in the book.
+The finite frame property $\MLas=\Lam$ remains open. A programme decides it type by type at depth $3$ with one variable, and all but $905$ of the $65{,}761$ normal forms are classified. Underneath lies a theory of which finite frames random frames map onto. For $p=\frac12$ it classifies all frames with a central point and up to five further points. The proofs were written and refereed by AI sessions and have not been reviewed by a person. The summary says what is proved, how the key arguments go, how far each part can be trusted, and where the details are in the book.
 \end{abstract}
 
 \maketitle
@@ -104,7 +104,7 @@ The first strict inclusion is the kernel formula. The second is the failure of C
 
 \subsection{Summary of results}
 
-Table~\ref{tab:results} lists the main results. In the column \emph{book}, numbers refer to the compiled monograph (\texttt{thesis/monograph/main.pdf}, build of 31 December 2026, 775 pages). Results there are numbered by chapter, and each also carries its repository statement number, printed as [S$N$]. \S\ref{sec:guide} explains the two numberings. The column \emph{Lean} says whether a formal version is verified in Lean~4 with Mathlib (\S\ref{sec:lean}); ``limit'' means that the limit is verified but not the book's rate.
+Table~\ref{tab:results} lists the main results. In the column \emph{book}, numbers refer to the compiled monograph (\texttt{thesis/monograph/main.pdf}, build of 31 December 2026, 785 pages). Results there are numbered by chapter, and each also carries its repository statement number, printed as [S$N$]. \S\ref{sec:guide} explains the two numberings. The column \emph{Lean} says whether a formal version is verified in Lean~4 with Mathlib (\S\ref{sec:lean}); ``limit'' means that the limit is verified but not the book's rate.
 
 \begin{table}[htbp]\centering\small
 \caption{The main results. ``all $p$'' means every fixed $p\in(0,1)$.}\label{tab:results}
@@ -122,7 +122,7 @@ depth 3, one variable: $L=\MLr\oplus\kappa$ & Thm 12.10 \Sn{225} (395) & all $p$
 no limiting probability at depth 3, one variable & Thms 12.19, 12.22, 12.26 \Sn{209}, \Sn{213}, \Sn{214} & $\frac12$ & limit \\
 $\MLas\subsetneq\MLd$ & Prop 3.3 \Sn{96}; Thm 12.22 & $\frac12$ & yes (via 12.22) \\
 reduction of $\MLas=\Lam$ to types & Prop 3.12 \Sn{218} (26) & all $p$ & yes \\
-depth 3, one variable: $22{,}498$ / $42{,}210$ / $1{,}053$ & Table 14.1 (595) & $\frac12$ & partly \\
+depth 3, one variable: $22{,}498$ / $42{,}358$ / $905$ & Table 14.1 (605) & $\frac12$ & partly \\
 frames with $\le5$ non-central points classified & Ch.~9, Table 9.1 (307) & $\frac12$ & rules only \\
 four oscillating frames with four non-central points & Cor 8.6 \Sn{74} (274) & $\frac12$ & yes \\
 first-moment criterion for absence & Thm 5.9 \Sn{88} (75) & all $p$ & yes \\
@@ -229,7 +229,7 @@ axiom frames & 2 & 22 & 408 & 31{,}403 & $\approx1.137\cdot10^7$ \\
 \end{tabular}
 \end{table}
 
-With two non-central points the axiom frames besides $K_2$ are $K_5$ and $K_9$ (\bk{Theorems}{4.7 and 4.9}{5, 7}). We do not know whether $\chi_{K_5}$ and $\chi_{K_9}$ appear in the literature. With five non-central points, $113$ present classes are accepted by no general theorem of the main chapters. Their proofs are theorems written for one or a few classes (37 statements for 113 classes, in seven groups), collected in Appendix~A of the book (pp.~605--752).
+With two non-central points the axiom frames besides $K_2$ are $K_5$ and $K_9$ (\bk{Theorems}{4.7 and 4.9}{5, 7}). We do not know whether $\chi_{K_5}$ and $\chi_{K_9}$ appear in the literature. With five non-central points, $113$ present classes are accepted by no general theorem of the main chapters. Their proofs are theorems written for one or a few classes (37 statements for 113 classes, in seven groups), collected in Appendix~A of the book (pp.~615--762).
 
 \subsection{The axiom frames, and the frames \texorpdfstring{$Z_k$}{Zk}}\label{sec:Zk}
 
@@ -377,8 +377,8 @@ So at depth $3$ with one variable the zero-one law, and even convergence, fail f
 \bk{Proposition}{3.3}{96} gives the basic facts. All $\MLas_A$ and $\MLd$ are normal logics, and $\MLas\subseteq\MLd$. A frame of $\C$ validates $\MLd$ iff there is no set of sizes of density $1$ along which its probability of a partition tends to $0$. At $p=\frac12$, $\MLas\subsetneq\MLd$, witnessed by the $\chi_\F$ of the four oscillating frames of Corollary~8.6 and of the six of Corollary~8.9. At depth $3$ with one variable the following hold, all at $p=\frac12$.
 \begin{itemize}
 \item $\neg\hat T_2\in\MLd\setminus\MLas$, and $\neg\hat T_2\notin\Lam$. So $\MLd\not\subseteq\Lam$.
-\item For the critical type $\tau_2=(0,\{(0,\{g_0,d_1,e_0\}),(0,\{g_0\})\})$, the first moment is bounded and tends to $0$ outside a set of density $0$ (\bk{Theorem}{14.76}{228}). Inside a window it is realised with probability at least $0.0725$ along $\lceil2k2^k\rceil$ (\bk{Theorem}{14.79}{229}). So $\neg\hat\tau_2\in\MLd\setminus\MLas$, and its probability of validity oscillates between $1$ and at most $0.93$. A frame with $1{,}026$ points that realises $\tau_2$ is not absent; it oscillates (\bk{Theorem}{14.87}{230}). The same holds for two siblings of $\tau_2$ (\bk{Theorem}{14.90}{231}) and for three further types $\upsilon_2,\upsilon_3,\psi_3$ (the $\upsilon_i$ and $\psi_i$ are named types without $g_1$, defined in \S\S14.4--14.6 of the book) (\bk{Theorems}{14.105, 14.115}{235, 238}).
-\item For at least $33{,}922$ of the realised normal forms $\tau$, $\neg\hat\tau\notin\MLd$ (book, \S14.7).
+\item For the critical type $\tau_2=(0,\{(0,\{g_0,d_1,e_0\}),(0,\{g_0\})\})$, the first moment is bounded and tends to $0$ outside a set of density $0$ (\bk{Theorem}{14.87}{228}). Inside a window it is realised with probability at least $0.0725$ along $\lceil2k2^k\rceil$ (\bk{Theorem}{14.90}{229}). So $\neg\hat\tau_2\in\MLd\setminus\MLas$, and its probability of validity oscillates between $1$ and at most $0.93$. A frame with $1{,}026$ points that realises $\tau_2$ is not absent; it oscillates (\bk{Theorem}{14.98}{230}). The same holds for two siblings of $\tau_2$ (\bk{Theorem}{14.101}{231}) and for three further types $\upsilon_2,\upsilon_3,\psi_3$ (the $\upsilon_i$ and $\psi_i$ are named types without $g_1$, defined in \S\S14.4--14.6 of the book) (\bk{Theorems}{14.116, 14.126}{235, 238}).
+\item For at least $34{,}028$ of the realised normal forms $\tau$, $\neg\hat\tau\notin\MLd$ (book, \S14.7).
 \item For $662$ types, the $652$ of \bk{Theorem}{14.69}{247} and $10$ more from the search over all witness sets (\S14.2.10), realisation is shown only in windows of density $0$. Whether their formulae are in $\MLd$ is open.
 \end{itemize}
 Which of $\MLas$, $\MLd$ and the $\MLas_A$ is the right object is Question~15.7 of the book. Two further facts belong here.
@@ -433,7 +433,7 @@ All of these criteria are in chapter~13 and are for $p=\frac12$, except Theorem~
 \item \bk{Theorem}{13.20}{236}, superseding Theorem~13.19 \Sn{221}: three large blocks (the proof sketch of Theorem~\ref{thm:237}), with rate $2^{-(7/16+o(1))(\log n)^2}$. It adds $1{,}984$ forms through Theorem~13.19 and $5{,}248$ more through Theorem~13.20.
 \item \bk{Theorem}{13.25}{239}: three blocks $D$, $G$, $E$, at least one of them forced to be large (hypothesis (H3)), with the witness sets of Theorem~13.16. The exponent $F(\tau,Q)<0$ is decided in exact rational arithmetic. It adds $11{,}086$ forms, with rates $n^{-0.0179}$ to $n^{-10}$ (the bound is capped at $n^{-10}$). The slowest are useless at any realistic size.
 \item \bk{Theorem}{13.30}{246}: the same without a block forced to be large. It splits the sizes of $E$ at a constant $M=16$ and gives a bound uniform in $|G|$ for small $E$. It adds $336$ forms, with rates $n^{-0.263}$ to $n^{-0.678}$, again decided exactly.
-\item Single types: $\tau^*$ (Theorem~13.7) and $\upsilon_1$ (\bk{Theorem}{14.93}{232}, by comparison with a sibling of $\tau_2$).
+\item Single types: $\tau^*$ (Theorem~13.7) and $\upsilon_1$ (\bk{Theorem}{14.104}{232}, by comparison with a sibling of $\tau_2$).
 \end{itemize}
 
 \subsection{Criteria for ``realised by a frame that is not absent''}\label{sec:realised}
@@ -450,7 +450,8 @@ The criteria are the following.
 \item \bk{Theorem}{14.20}{227}: colour~$1$ on the points that $S$ does not hit, giving $1{,}156$ new forms.
 \item \bk{Theorems}{14.27--14.63}{240--245}: the two-block regime of pattern (A) below, with an abundant point $r$ and a second moment over overlap patterns. The pool is either at its typical size or made large by a large deviation, with a decoupling lemma for two pools. Further refinements are self-designation, the joint large deviation of two pools, a count in two stages, and a small pool with no tail. The conditions are decided in exact rational arithmetic. These theorems add $984$, $1{,}958$, $846$, $652$, $903$ and $507$ forms.
 \item \bk{Theorem}{14.69}{247}: the schemes of Theorems~14.27, 14.40 and 14.63 at margin $0$. At sizes $\theta^*k2^k$, with $\theta^*\in\{2,4,8\}$, every pattern of value $0$ is tangent, and the first moment has a polynomial order $k^a$, with $a>0$ decided exactly. As in Theorem~\ref{thm:T2}(b), random frames realise $652$ more forms \emph{in windows of sizes of density $0$}, and frames that are not absent realise them. At other sizes it is open, and so is whether their formulae are in $\MLd$.
-\item The critical and remaining types without $g_1$: $\tau_2$ and its siblings, $\psi_1,\psi_2$, and $\upsilon_2,\upsilon_3,\psi_3$ (\bk{Theorems}{14.76--14.115}{228--235, 238}). Here the frames are read off with sign patterns of the class sizes, and some of them oscillate. With Theorem~14.115 every type without $g_1$ is classified.
+\item \bk{Theorem}{14.76}{248}: Theorem~14.4 sharpened as Theorems~14.27, 14.32 and 14.45 sharpened the two-block criterion: overlap patterns of the roles (cross placements reduce to patterns, by the monotonicity of the forbidden event and of the pool in the arrows from the roles to a point), the pool $E$ of type $e_0$ made to have $(1+\beta)\log n$ points by a large deviation, and the joint rate of two pools; frames of Theorem~14.9 with the pool pinned at weight $1+\beta$. It realises $148$ more forms, $146$ of pattern (B) and $2$ open of (A), $106$ of them at all sizes. The search for its schemes is not exhaustive, so $148$ is a lower bound.
+\item The critical and remaining types without $g_1$: $\tau_2$ and its siblings, $\psi_1,\psi_2$, and $\upsilon_2,\upsilon_3,\psi_3$ (\bk{Theorems}{14.87--14.126}{228--235, 238}). Here the frames are read off with sign patterns of the class sizes, and some of them oscillate. With Theorem~14.126 every type without $g_1$ is classified.
 \end{itemize}
 
 \subsection{The current table}
@@ -458,19 +459,19 @@ The criteria are the following.
 Table~\ref{tab:depth3} is Table~14.1 of the book and the table of \texttt{thesis/logic.md}, \S7, as committed. The counts are reproduced by a script from the scripts of the theorems and a list of types realised by small frames known not to be absent.
 
 \begin{table}[htbp]\centering\small
-\caption{The $65{,}761$ normal forms at $p=\frac12$ (book, Table~14.1, p.~595).}\label{tab:depth3}
+\caption{The $65{,}761$ normal forms at $p=\frac12$ (book, Table~14.1, p.~605).}\label{tab:depth3}
 \begin{tabular}{@{}>{\raggedright\arraybackslash}p{3.6cm}r>{\raggedright\arraybackslash}p{8.2cm}@{}}
 \toprule
 verdict & number & by \\
 \midrule
 never realised: $\neg\hat\tau\in\MLas$, outside $L$ except the kernel types & $22{,}498$ & $3{,}840$ (13.16); $1{,}984$ (13.19); $5{,}248$ (13.20); $11{,}086$ (13.25); $336$ (13.30); $\tau^*$, $\upsilon_1$; the two kernel types \\
-realised by a frame that is not absent: $\neg\hat\tau\notin\Lam$ & $42{,}210$ & $758$ known small frames; $12{,}083$ (14.4, 14.9); $20{,}918$ (14.14); $1{,}156$ (14.20); $984+1{,}958+846+652+903+507$ (14.27--14.63); $652$ (14.69, only in windows of density $0$); $765$ by the same criteria over all witness sets (\S14.2.10; $10$ of them only in windows); $17$ by Theorems~14.4 and 14.14 with every scheme (\S14.2.11); eleven single types \\
-unclassified & $1{,}053$ & all contain $g_1$; for a heuristic bound: $492$ open ($462$ of pattern (B), $30$ of (A)) and $561$ critical ($457$ with no zero found, $84$ boundary zeros, $20$ that need the pool large deviation) \\
+realised by a frame that is not absent: $\neg\hat\tau\notin\Lam$ & $42{,}358$ & $758$ known small frames; $12{,}083$ (14.4, 14.9); $20{,}918$ (14.14); $1{,}156$ (14.20); $984+1{,}958+846+652+903+507$ (14.27--14.63); $652$ (14.69, only in windows of density $0$); $765$ by the same criteria over all witness sets (\S14.2.10; $10$ of them only in windows); $17$ by Theorems~14.4 and 14.14 with every scheme (\S14.2.11); $148$ (14.76, \S14.2.12); eleven single types \\
+unclassified & $905$ & all contain $g_1$; for a heuristic bound: $344$ open ($316$ of pattern (B), $28$ of (A)) and $561$ critical ($457$ with no zero found, $84$ boundary zeros, $20$ that need the pool large deviation) \\
 \bottomrule
 \end{tabular}
 \end{table}
 
-The row of $765$ is the subsection ``Every witness set'' (\S14.2.10, p.~543). The criteria of Theorems~14.27 to 14.69 are stated for any set of witnesses, but the computer searches behind their counts chose the witnesses by a greedy closure, which can miss a closing scheme. An exhaustive search over every witness set, the options and the constructions of schemes (not over $\theta$, $a$, $\beta$, which are optimised in floating point on the theorems' grids before a candidate is certified) finds $765$ of the then $1{,}835$ unclassified types that satisfy one of the theorems as stated, with the theorems' own exact certificates. These are $755$ of the $785$ open types of pattern (A), $380$ of them realised at all sizes, and $10$ critical types that pass only Theorem~14.69, at margin $0$, so they are shown realised only in windows of density $0$. The search was refereed by one AI session. The row of $17$ (\S14.2.11, p.~545) is the same for Theorems~14.4 and 14.14: $15$ types of pattern (B) satisfy 14.4 with $h=0$ (frames by 14.9), and the $2$ types that do not force $d_1$ satisfy 14.14 with $s=0$.
+The row of $765$ is the subsection ``Every witness set'' (\S14.2.10, p.~543). The criteria of Theorems~14.27 to 14.69 are stated for any set of witnesses, but the computer searches behind their counts chose the witnesses by a greedy closure, which can miss a closing scheme. An exhaustive search over every witness set, the options and the constructions of schemes (not over $\theta$, $a$, $\beta$, which are optimised in floating point on the theorems' grids before a candidate is certified) finds $765$ of the then $1{,}835$ unclassified types that satisfy one of the theorems as stated, with the theorems' own exact certificates. These are $755$ of the $785$ open types of pattern (A), $380$ of them realised at all sizes, and $10$ critical types that pass only Theorem~14.69, at margin $0$, so they are shown realised only in windows of density $0$. The search was refereed by one AI session. The row of $17$ (\S14.2.11, p.~545) is the same for Theorems~14.4 and 14.14: $15$ types of pattern (B) satisfy 14.4 with $h=0$ (frames by 14.9), and the $2$ types that do not force $d_1$ satisfy 14.14 with $s=0$. The row of $148$ (\S14.2.12, p.~547) is Theorem~14.76; it matches exactly a heuristic estimate of $146$ types of (B).
 
 In logical terms: $\MLas$ has at least $22{,}498$ axioms $\neg\hat\tau$ at depth $3$ with one variable beyond $\MLr$, and $22{,}496$ of them are outside $L$. No counterexample to the finite frame property is known. Every realisation proved so far has come with a frame that is not absent.
 
@@ -479,8 +480,8 @@ In logical terms: $\MLas$ has at least $22{,}498$ axioms $\neg\hat\tau$ at depth
 The unclassified types all contain $g_1$. Under a valuation in normal form, colour~$1$ splits into an independent set $D$ (type $d_1$) and a set $G$ (type $g_1$) among the points $D$ does not see. A script sorts the types into patterns by whether the $2$-type $X=(0,\{g_0,d_1,g_1\})$ is forced among the successors of $r$. These patterns are observations, not theorems. Pattern (C) is exactly the hypothesis of Theorem~13.20. What remains is the following (book, \S\S14.2.10, 14.2.11 and 14.8). The best values quoted are floating-point optima on the grids, not certified bounds.
 \begin{itemize}
 \item \emph{$561$ critical types of pattern (A)}, where a heuristic three-block bound is exactly balanced; they are variants of the configuration of $T_2$. For $457$ of them no scheme at value $0$ was found for any witness set (the best values found lie between $-0.501$ and $-0.024$ bits per $k$); $84$ have their zero at the boundary $\theta q_G=1$ and $20$ need the pool large deviation, so they are not of the interior form of Theorem~14.69. These $561$ lack both halves. For the $662$ realised in windows the missing half is an upper bound at polylogarithmic precision, which would put their formulae in $\MLd$, as for $T_2$.
-\item \emph{$30$ open types of pattern (A).} The best value found over all witness sets lies between $-1.055$ and $-0.261$ bits per $k$, so the two-block schemes do not seem to fit them.
-\item \emph{$462$ types of pattern (B).} They have no closing scheme of Theorems~14.14, 14.20 or 14.27--14.69 for any witness set (exact: these always produce a successor $2$-type outside $T$). They need nearly dominating sets of both types $e_0$ and $d_1$. In 14.20 and 14.27--14.69 the $e_0$ points are boundedly many special points; in 14.14 they form a nearly dominating pool, but the dominating colour-$1$ block has type $g_1$. Only 14.4 has a nearly dominating $e_0$ pool together with a nearly dominating $d_1$ set, and $15$ types of (B) pass it as stated. What is missing is 14.4 sharpened as Theorems~14.27, 14.32 and 14.45 sharpened the two-block criterion; by a heuristic estimate it would realise about $146$ of the $462$.
+\item \emph{$28$ open types of pattern (A)} (of $30$ before Theorem~14.76, which realises $2$). The best two-block value found over all witness sets is at most $-0.261$ bits per $k$, so the two-block schemes do not seem to fit them.
+\item \emph{$316$ types of pattern (B).} They have no closing scheme of Theorems~14.14, 14.20 or 14.27--14.69 for any witness set (exact: these always produce a successor $2$-type outside $T$). They need nearly dominating sets of both types $e_0$ and $d_1$. In 14.20 and 14.27--14.69 the $e_0$ points are boundedly many special points; in 14.14 they form a nearly dominating pool, but the dominating colour-$1$ block has type $g_1$. Only 14.4 has a nearly dominating $e_0$ pool together with a nearly dominating $d_1$ set; $15$ types of (B) pass it as stated, and its sharpened form, Theorem~14.76, $146$ more. For the $316$ left the best values of 14.76 over the schemes evaluated are at most $-0.1$ bits per $k$; that search is not exhaustive (more roles, more schemes per type, $h\ge3$ and witnesses inside $S$ are not tried).
 \end{itemize}
 The difficulty is structural. Both kinds of tool work at the scale of blocks of about $\log n$ points: first moments over forced blocks, and second moments over configurations. At the boundary between ``never'' and ``realised'' the exponents vanish, and the answer is decided by polynomial or polylogarithmic factors, or by the arithmetic of $n$. That is where oscillation lives. A proof of the finite frame property itself would need a general argument that turns realisations into a fixed finite frame, as Theorem~14.9 does for one family of configurations. A counterexample would need a type realised through clusters whose sizes must keep growing relative to each other, or through a structure without bounded quotients.
 
@@ -504,7 +505,7 @@ From 14 to 26 December 2026 the statements were formalised one by one in Lean~4 
 \item Propositions~3.5, 3.10 and 3.12;
 \item Theorems~12.22 and 12.26 (limits);
 \item Theorems~13.16, 14.4, 14.9, 14.14 and 14.20 (limits);
-\item Theorems~14.76 to 14.115, partly with weaker constants: Theorem~14.79 has its sharp constant $0.0725$, but e.g.\ $0.0098$ of Theorem~14.87 is replaced by a smaller positive constant;
+\item Theorems~14.87 to 14.126, partly with weaker constants: Theorem~14.90 has its sharp constant $0.0725$, but e.g.\ $0.0098$ of Theorem~14.98 is replaced by a smaller positive constant;
 \item Theorems~5.9 (with the book's rate) and 5.15;
 \item Corollaries~8.6 and 8.9;
 \item Theorem~6.39 (without large points);
@@ -515,7 +516,7 @@ From 14 to 26 December 2026 the statements were formalised one by one in Lean~4 
 \item the counts of the classification, which come from the Java classifier; Lean checks the rules' hypotheses only on sample classes;
 \item the counts of the depth-three table, which come from Python scripts;
 \item many rates and explicit thresholds: about a hundred presence theorems are verified as limits only;
-\item Theorems~13.25 and 13.30 and Theorems~14.27 to 14.69 (statements 239 to 247), which were added after the Lean pass and have no Lean entry.
+\item Theorems~13.25 and 13.30 and Theorems~14.27 to 14.76 (statements 239 to 248), which were added after the Lean pass and have no Lean entry.
 \end{itemize}
 \end{itemize}
 Lean shows that the formal statement holds. Whether the formal statement says what the book says rests on the author's reading.
@@ -527,7 +528,7 @@ Several parts of the book are computations.
 \item \emph{The classification} (Table~\ref{tab:census}) is a program applying theorems. Every rule was compared with an independent implementation of its hypotheses on all classes with up to five non-central points. The construction step of every presence theorem from statement 101 on was tested on about $16{,}000$ planted configurations. These tests check the application of the theorems, not the probabilistic estimates.
 \item \emph{The count of types} (Prop.~12.4(c)) is an enumeration, reproduced by a referee with its own encoding.
 \item \emph{Theorem 12.10(c)} is a certificate: for each normal form, a simple frame that realises it.
-\item \emph{The never and realised counts} of Theorems~13.16 to 13.30 and 14.4 to 14.69 are decided over all normal forms by scripts. Those of Theorems~13.25, 13.30 and 14.27 to 14.69 are decided in exact rational arithmetic. Theorem~6.39 uses an exact linear-programming certificate. In Theorems~14.27 to 14.69 the reduction of overlap patterns to a finite table was checked against brute force.
+\item \emph{The never and realised counts} of Theorems~13.16 to 13.30 and 14.4 to 14.69 are decided over all normal forms by scripts, and those of Theorem~14.76 over the types left before it. Those of Theorems~13.25, 13.30 and 14.27 to 14.76 are decided in exact rational arithmetic. Theorem~6.39 uses an exact linear-programming certificate. In Theorems~14.27 to 14.76 the reduction of overlap patterns to a finite table was checked against brute force.
 \item \emph{Heuristics, not proofs.} The patterns (A), (B), (C), the ``heuristic three-block bound'' with its verdicts open, critical and never, the scoping documents, and the floating-point best values that the witness search reports for the types it leaves are not proved. Neither are the numerical evaluation \texttt{FirstMoment} and the exponent diagnostic $E_{\rm mid}$.
 \end{itemize}
 
@@ -555,10 +556,10 @@ We compared our work with \cite{GK03} and \cite{Gor20} only after the first resu
 
 \section{Open questions}\label{sec:open}
 
-The following is a selection from chapter~15 of the book, pp.~601--604.
+The following is a selection from chapter~15 of the book, pp.~611--614.
 \begin{enumerate}[label=\arabic*.]
 \item \emph{The finite frame property} (Question~15.1). Is $\MLas=\Lam$? Already at depth~$3$ with one variable: is every type with $\limsup p_n>0$ realised by a frame that is not absent? If it holds, $\MLas$ is axiomatised over $\MLr$ by the formulae $\neg\hat\tau$ of the types realised by no frame of $\Cna$, at all depths and numbers of variables, and the $\chi_\F$ follow from them.
-\item \emph{The types with $g_1$} (Question~15.2): classify the $1{,}053$ that are left.
+\item \emph{The types with $g_1$} (Question~15.2): classify the $905$ that are left.
 \item \emph{Reduction} (Question~15.3). Do the axioms $\neg\hat\tau$ reduce over $\MLr$ to a small family? Is there a description of the types with $p_n\to0$ that does not mention probability, as Theorem~4.35 gives one direction for frames?
 \item \emph{Non-convergence} (Question~15.4). Is the oscillation of $T_2$ and $\tau_2$ the only kind at depth~$3$ with one variable? Not every critical type lacks a limit: $\tau^*$ is critical and never realised.
 \item \emph{More variables and depth} (Question~15.5). Every $\chi_\F$ has depth $3$ in $\lceil\log_2|\F|\rceil$ variables, so depth~$3$ with many variables already contains all characteristic formulae.
@@ -612,12 +613,12 @@ ch. & title & page & contents \\
 \multicolumn{4}{@{}l}{\emph{Section IV. Beyond the characteristic formulae: depth three}}\\
 12 & Types of depth three & 389 & types (Prop.~12.4), $L$ at depth 3 (Thm~12.10), the types of $K_5$, non-convergence \\
 13 & Conjecture 4.5 fails & 431 & Thm~13.2 (read first), $\tau^*$, never criteria 13.16--13.30, every $p$ (Thm~13.33) \\
-14 & The finite frame property at depth three & 467 & realisation criteria 14.4--14.69, the types without $g_1$, Table~14.1, the types with $g_1$ \\
+14 & The finite frame property at depth three & 467 & realisation criteria 14.4--14.76, the types without $g_1$, Table~14.1, the types with $g_1$ \\
 \multicolumn{4}{@{}l}{\emph{Section V. Outlook}}\\
-15 & Open questions & 601 & Questions~15.1--15.13 \\
+15 & Open questions & 611 & Questions~15.1--15.13 \\
 \midrule
-A & Six-point theorems that some class needs & 605 & the $113$ present classes with five non-central points not covered by general rules \\
-B--E & Software; the 2002 thesis; concordance; history of claims & 753 & B: what each kind of evidence does not show; D: [S$N$] $\to$ book number \\
+A & Six-point theorems that some class needs & 615 & the $113$ present classes with five non-central points not covered by general rules \\
+B--E & Software; the 2002 thesis; concordance; history of claims & 763 & B: what each kind of evidence does not show; D: [S$N$] $\to$ book number \\
 \bottomrule
 \end{tabular}
 \end{table}
