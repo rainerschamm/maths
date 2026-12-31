@@ -15,7 +15,7 @@ Background: [Theorems 240](statements/240-a-two-block-realisation-criterion.md) 
   | first theorem (order 240, …, 245, 247) | 100 | 180 | 147 | 74 | 241 | 13 | 10 | 765 |
   | only this theorem | – | – | – | 74 | 238 | 13 | 10 | |
 
-  Theorem 244 was run only on the types where Theorem 243 fails, as `thm244_check.py` did. 753 types pass with a positive margin; 12 pass only at margin 0 (Theorem 247), and 10 of those 12 are critical boundary zeros.
+  Theorem 244 was run only on the types where Theorem 243 fails, as `thm244_check.py` did. 755 types pass with a positive margin (all open types of pattern (A)); 10 pass only at margin 0 (Theorem 247), and these 10 are the critical boundary zeros. 12 pass Theorem 247; the other 2 are open (A) types that also pass a theorem with a positive margin. (*Corrected 31 December 2026, at the integration:* this line read "753 with a positive margin; 12 only at margin 0, 10 of them critical boundary zeros"; the script's report counted the types that pass Theorem 247 as the types that pass only it. The script is corrected; checked by `depth3_table.py`.)
 - **Why the theorems' search missed them.** For each of the 765, the greedy closure for the same builder and option did one of three things:
   - 668: it stops at once, because the scheme with $W=\emptyset$ is inconsistent;
   - 91: it adds every missing 2-type at once and so forces a 2-type outside $T$;
@@ -104,7 +104,7 @@ Further details:
 - For the Theorem 241 to 243 certificates, $\theta q$ lies between 0.074 and 1.386, below 1 for 259 (Theorem 241), 385 (Theorem 242) and 459 (Theorem 243) of the schemes.
 - For Theorem 247, $\theta^*$ is 4 for 10 types and 2 for 2; 10 schemes are small-pool, 1 is t241 and 1 is t242.
 - A certified all-sizes window (part (b) of Theorems 240, 241, 243, 245(a)) exists for 380 of the 765 on the certifying scheme of some family. Theorem 244's all-sizes intervals were not computed.
-- If the 765 are accepted, the table of logic.md, section 7, would move from 22,498 / 41,428 / 1,835 to **22,498 / 42,193 / 1,070**. This is not done here.
+- If the 765 are accepted, the table of logic.md, section 7, would move from 22,498 / 41,428 / 1,835 to **22,498 / 42,193 / 1,070**. (*Adopted 31 December 2026* (HISTORY, step 372): `depth3_table.py` reads this search's cache and asserts these counts; the 765 form a row of their own in the table of logic.md, section 7.)
 
 The full list (type, the first theorem in the order 240, …, 245, 247, its scheme and certificate) is printed by `depth3_witness_search.py --reuse --list`.
 
@@ -213,6 +213,6 @@ The best value is the maximum over the families with a margin (240 to 245) among
 - W4: completeness is in $W$, the options and the builders, not in $(\theta,a,\beta)$ (summary, sections 1 and 5).
 - W5: this section, the status line, and the note that C3 is a sample.
 
-**Not applied here:** W3, integration into the statements, the table of logic.md and the other documents, is a separate step.
+**Not applied here:** W3, integration into the statements, the table of logic.md and the other documents, is a separate step. (*Done 31 December 2026*, HISTORY step 372: a dated remark in each of Theorems 240 to 245 and 247, the table of logic.md, depth-three-types.md, README, REVIEW.)
 
 Still not reviewed by a person.

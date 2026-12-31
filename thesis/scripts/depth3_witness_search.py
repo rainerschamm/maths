@@ -408,8 +408,8 @@ def report(R, K, unc):
         w = why_greedy(t, R[t]['fam'][f]['passed'])
         why['closes with another W' if w.startswith('closes') else (w if not w.startswith('inconsistent at') else 'inconsistent after adding witnesses')] += 1
     print('   why the greedy closure missed the passing scheme (for its builder and option, first family): %s' % dict(sorted(why.items())))
-    pos = allp - P['247']
-    print('   positive margin (some family other than 247): %d; only at margin 0 (247): %d' % (len(pos), len(P['247'] - pos)))
+    pos = set().union(*(P[f] for f in FAMS if f != '247'))   # corrected 31 December 2026 (was allp - P['247'], which gave 753 and 12)
+    print('   positive margin (some family other than 247): %d; only at margin 0 (247): %d' % (len(pos), len(allp - pos)))
     asz = set()
     for t in allp:
         for f in ('241', '242', '243', '245', '240'):

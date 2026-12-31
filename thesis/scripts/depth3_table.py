@@ -13,13 +13,19 @@
 #   Theorem 245 (whose small-pool builds are copies made by depth3_small_pool) those of Theorem 244), those of Theorem 247
 #   (the two-block criterion at margin 0, run last, in its own pool, on the types still left: realised by random frames
 #   only in windows around theta* k 2^k, by frames that are not absent; it covers critical types as well as open ones),
+#   those of the exhaustive witness search (depth3_witness_search.py, thesis/depth3-witness-search.md; run last, on the
+#   types still left: the same theorems 240 to 245 and 247 with every witness set W of T_g0, not only the greedy closure;
+#   each type attributed to the first theorem in the order 240, 241, 242, 243, 244, 245, 247 that it passes),
 #   and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
 # to 247 about 47 minutes with 2 processes; Theorem 245 is computed afresh on the types left, a few seconds, rather than
 # read from the cache of thm245_check.py; Theorem 247 is read from the cache of thm247_check.py (scratch
 # t247/thm247_passed.pkl, the per-type results of its exact certificates) if it exists, since computing it afresh on
-# the types left takes more than an hour; with the option --fresh247 it is computed afresh in its own pool)
+# the types left takes more than an hour; with the option --fresh247 it is computed afresh in its own pool; the
+# witness search is read from its cache (scratch wsearch/results.pkl, the per-type results of depth3_witness_search.py
+# on the 1,835 types left after Theorem 247) if it exists, since computing it afresh takes about 55 minutes; with the
+# option --freshws it is computed afresh in its own pool)
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -51,12 +57,16 @@ def passes247(t):
     import thm247_check           # imported only here, in the workers of its own pool (it imports thm242_check, depth3_small_pool)
     d = thm247_check.analyse(t, True)['passed']
     return d['fam'] if d else None
+def witness_search(t):
+    import depth3_witness_search  # imported only here, in the workers of the last pool (it imports thm242_check to thm247_check)
+    return depth3_witness_search.analyse(t)
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
     N = sorted({normalise(t) for t in enumerate_types()}, key=str)
     fresh247 = '--fresh247' in sys.argv
-    sys.argv = [a for a in sys.argv if a != '--fresh247']
+    freshws = '--freshws' in sys.argv
+    sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws')]
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
@@ -138,15 +148,48 @@ def main():
         with Pool(PROCS) as _p: f247 = {t: r for (t, v), r in zip(rest, _p.map(passes247, [t for t, v in rest], chunksize=10)) if r}
     assert not (set(f247) & new246)
     fam247 = collections.Counter(f247.values())
+    # the exhaustive witness search, on the types still left (neither 247 nor 246)
+    left = [t for t, v in rest if t not in f247 and t not in new246]
+    assert len(left) == 1835
+    cws = os.path.join(thm240_check.SCR, 'wsearch', 'results.pkl')
+    if not freshws and os.path.exists(cws):
+        RWS = pickle.load(open(cws, 'rb'))
+        assert set(RWS) == set(left)       # the search ran on exactly the types left here
+        print('witness search read from %s: %d types' % (cws, len(RWS)))
+    else:
+        with Pool(PROCS) as _p: RWS = dict(zip(left, _p.map(witness_search, left, chunksize=1)))
+    WFAMS = ('240', '241', '242', '243', '244', '245', '247')
+    fws = {t: next(f for f in WFAMS if RWS[t]['fam'][f]['passed']) for t in left if any(RWS[t]['fam'][f]['passed'] for f in WFAMS)}
+    indep = collections.Counter(f for t in left for f in WFAMS if RWS[t]['fam'][f]['passed'])
+    assert not (set(fws) & (n239 | n246))  # none of the passes is proved never
     for t, v in rest:
         if t in f247: rows['not absent'] += 1; sub['not absent: Theorem 247'] += 1; sub['not absent: Theorem 247, unclassified before as ' + v] += 1
         elif t in new246: rows['never'] += 1; sub['never: Theorem 246'] += 1
+        elif t in fws: rows['not absent'] += 1; sub['not absent: witness search'] += 1; sub['not absent: witness search, Theorem ' + fws[t]] += 1
         else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
     print('    Theorem 247 by family: %s' % dict(sorted(fam247.items())))
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 41428, 1835)
+    print('    witness search, each theorem counted independently: %s' % dict(sorted(indep.items())))
+    margin0 = {t for t in fws if fws[t] == '247'}
+    print('    witness search: %d with a positive margin, %d only at margin 0 (Theorem 247)' % (len(fws) - len(margin0), len(margin0)))
+    # the kinds of the types left, as the witness search classifies them (critical scoping, patterns of depth3_g1_patterns)
+    import depth3_witness_search as WS  # after all pools
+    L, _r246, _p247 = WS.load_state(thm240_check.SCR)
+    K = WS.kinds(L, left, thm240_check.SCR)
+    unc = [t for t in left if t not in fws]
+    nocl = {t for t in unc if not any(RWS[t]['ncl'].values())}
+    kc = collections.Counter(K[t] for t in unc)
+    print('    unclassified by kind: %s; no closing scheme for any W: %d' % (dict(sorted(kc.items())), len(nocl)))
+    print('    witness-search passes by kind: %s' % dict(sorted(collections.Counter(K[t] for t in fws).items())))
+    assert len(fws) == 765 and dict(indep) == {'240': 100, '241': 280, '242': 427, '243': 501, '244': 241, '245': 17, '247': 12}
+    assert dict(collections.Counter(fws.values())) == {'240': 100, '241': 180, '242': 147, '243': 74, '244': 241, '245': 13, '247': 10}
+    assert len(margin0) == 10 and indep['247'] == 12   # 2 of the 12 passes of 247 also pass a theorem with a positive margin
+    kc2 = collections.Counter('other' if K[t].startswith('other') else K[t] for t in unc)
+    assert len(nocl) == 479 and kc2 == {'open (B)': 477, 'other': 2, 'critical, no zero': 457, 'critical, boundary zero': 84,
+                                        'critical, pool-LD zero': 20, 'open (A)': 30}, kc2
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42193, 1070)
     assert sub['not absent: Theorem 247'] == 652 and fam247 == {'small': 602, 't241': 33, 't242': 17}
     assert sub['never: Theorem 246'] == len(new246) == 336
     assert (sub['not absent: Theorem 240'], sub['not absent: Theorem 241'], sub['not absent: Theorem 242'],

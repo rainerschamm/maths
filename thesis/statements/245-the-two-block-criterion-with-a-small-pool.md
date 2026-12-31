@@ -213,7 +213,7 @@ That is $T_2^\flat(\Sigma)=T$. The frame has the central point $v_{K,P,\emptyset
 
 ## Remarks
 
-- **What it covers** (from [`scripts/thm245_check.py`](../scripts/thm245_check.py), 29 December 2026).
+- **What it covers** (from [`scripts/thm245_check.py`](../scripts/thm245_check.py), 29 December 2026). (The closure is a search heuristic, not a hypothesis of the theorem; it misses schemes that the theorem allows, see the remark on the exhaustive witness search below.)
   - **6,415** normal forms pass. **507** of them are new: all of pattern (A), all among the 1,340 targets of the scoping with a closing scheme of Theorem 240, 494 with the maximum of the three-block bound in its class "small" and 13 in "$\mu<1$". **433** of them are realised at all sizes.
   - Margins ($\max_\theta\min_\mu\Psi$): 0.0135 to 1.329 bits per $k$, median 0.415. The smallest certified value is 0.01346.
   - $\theta q$ at the certified $\theta$: 0.031 to 0.462, median 0.099. No optimum is at the edge $\theta q\to1$, and every window lies in $\theta q<0.654$, so the constraint $\theta q<1$ never binds for these types.
@@ -230,6 +230,7 @@ That is $T_2^\flat(\Sigma)=T$. The frame has the central point $v_{K,P,\emptyset
 
   The 55 types of its family (ii) with v223 > 0 are the next candidate (scoping, section 8). (*Added 30 December 2026:* of the other unclassified types, the 336 heuristic nevers are proved never by [Theorem 246](246-the-three-block-first-moment-without-a-forced-block.md), with a bound that holds for every size of $G$, including the small pool here; the table of [logic.md](../logic.md), section 7, reads 22,498 / 40,776 / 2,487. *Added 30 December 2026, later:* this configuration at margin 0 is [Theorem 247](247-the-two-block-criterion-at-margin-zero.md): 602 of the critical types and 50 open ones realised in windows around $\theta^*k2^k$, by frames that are not absent; the table reads 22,498 / 41,428 / 1,835.)
 - **Other $p$.** Not worked out.
+- **The exhaustive witness search** (*added 31 December 2026; by an AI session, refereed by one AI session, not reviewed by a person*). The hypotheses allow any witness set $W\subseteq T$ of 2-types containing $g_0$; the closure search above is only how the script looks for one, and it misses schemes. The exhaustive search over all $W$ ([depth3-witness-search.md](../depth3-witness-search.md), script [`scripts/depth3_witness_search.py`](../scripts/depth3_witness_search.py)), with this theorem's own criterion and exact certificates, finds **17** more normal forms that satisfy (K1♭) and (K2♭), among the 1,835 types left unclassified after Theorem 247: all open types of pattern (A), all 17 with a certified window of all sizes; smallest certified margin 0.415 bits per $k$. 13 of them are attributed to this theorem (and pass no other). In the table of [logic.md](../logic.md), section 7, these types are counted in a row of their own, "by the witness search" (765 in all), each under the first of Theorems 240, 241, 242, 243, 244, 245, 247 that it passes. The theorem and its proof are unchanged.
 
 ## Check
 
