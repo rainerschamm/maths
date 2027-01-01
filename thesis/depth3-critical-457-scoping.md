@@ -84,7 +84,7 @@ Keeping the best split for each type (interior before boundary before pool-LD, t
 | pool-LD, $x=1/2$, $\theta^*=4,8$ | 0 only in the limit | 34 | 6 | 1.0 to 3.0 |
 | none | | 0 | 9 | |
 
-The order is $a=J_{\min}-\frac12$ for the binding class; for pool-LD, subtract a further $\frac12-\log_2(1/x)$. It is heuristic, as in Theorem 247.
+The order is $a=J_{\min}-\frac12$ for the binding class; for pool-LD, subtract a further $\frac12+\log_2(1/x)$ (corrected 1 January 2027, referee of Theorem 251). It is heuristic, as in Theorem 247.
 
 **The interior kind needs a modified Theorem 244 (W1).** Theorem 244 requires the level $a>\theta q_X=3/2$. At any such $a$, stage 1 pays $2\tau^{(a)}-J^{(a)}>0$ on top of a pattern already at 0, so (K3) fails. The zero is reached only for $a\le\theta q_X$. The modification takes the level below the typical pool, $a\in(1+\beta,\theta q_X)$, which changes three things:
 - Lemma 3 (A1) loses its upper pinning; binomial concentration at $x\log n$ takes its place.
