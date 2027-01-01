@@ -32,7 +32,7 @@ and a split $P=X\cup\{w\}$ with **one** inert witness $w$. By Lemma I of Theorem
 - The LD-tangent kind tables number 1 (6 schemes), 2 (10), 5 (4), 17 (16), 27 (4); the order is the minimum over all of them. The binding pattern has $(C_{\rm int},m,\lambda_2)=(1,0,\frac38)$ for the 22 with $\theta^*=4$ and $(2,1,\frac3{16})$ for the 18 with $\theta^*=8$.
 - The smallest certified lower bound of $f_X$ over the patterns that are not LD-tangent is $0.0569$ nats $=0.0820$ bits ($\theta^*=8$; $0.25$ nats at $\theta^*=4$). The scoping had checked this positivity in floating point only.
 - $\theta^*$ equals the critical size $\theta_{\rm up}$ of the heuristic three-block upper bound for 22 and $2\theta_{\rm up}$ for 18 (the same sizes up to a factor $1+O(1/k)$, as in Theorem 250).
-- So the table of [logic.md](../logic.md), section 7, would move from 22,498 / 42,618 / 645 to **22,498 / 42,658 / 605** (unclassified: 261 critical without a zero scheme, the 9 of R1 without a split at 0 and the 252 of R2, and the 344 open types). **Not adopted**: the table, the index and the other documents are unchanged until the referee.
+- So the table of [logic.md](../logic.md), section 7, moves from 22,498 / 42,618 / 645 to **22,498 / 42,658 / 605** (unclassified: 261 critical without a zero scheme, the 9 of R1 without a split at 0 and the 252 of R2, and the 344 open types). Adopted after the referee (1 January 2027; `depth3_table.py` re-certifies each of the 40 in exact arithmetic with `decide` and the type at $r$).
 
 The same holds for the types with the colours exchanged.
 

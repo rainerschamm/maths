@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-250 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-251 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1086,5 +1086,34 @@ SPECS = {
                       'shifted up (Theorem 249(A)), target log n + log log k, a family F_B.',
         used_by='156 of the 457 critical types without a zero scheme new in logic.md §7; their formulae ∉ ML^as and '
                 '∉ Λ, ML^d open; realised: 42,462 → 42,618, unclassified 801 → 645',
+    ),
+    251: dict(
+        kind='Theorem', title='Two stages with the pool\'s large deviation: the 40 pool-LD zeros',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 70, 120, 56, 'pool G_X', 'log n + log log k + 1', 'green'),
+            ('dot', 'r', 45, 165, '', 'ink'), ('text', 33, 170, 'r', 12, 'end'),
+            ('loop', 'r'),
+            ('dot', 'v', 130, 160, '', W0), ('text', 124, 182, 'v₁, v₂: e₀', 11, 'middle'),
+            ('rect', 160, 195, 125, 55, 'blue', 'stage 2'),
+            ('dot', 'w', 195, 230, '', W0), ('text', 207, 235, 'w: inert', 11, 'start'),
+            ('none', 'r', 'S'), ('none', 'v', 'S'), ('all', 'w', 'S'),
+            ('some', 'w', 'G', 'drops ≤ 1'),
+        ],
+        left_heading='Example τ_L: X = {r, v₁, v₂}, E = {w}',
+        left_caption='Stage 1: Theorem 249(B) for Σ_X, one pool point more (cost 1/x* = 2). '
+                     'Stage 2: a point for w keeps all but one: mean ≈ k/log k.',
+        right=[
+            ('plot', 40, 62, 340, 95, [curve(lambda x: (math.log(1 / x) - 1 + x) / math.log(2), 0.25, 1.0, -0.05, 1.2)],
+             'x = θ q_X', 'pool tail τ₀(x) = (ln(1/x) − 1 + x)/ln 2; all 40 at x* = 1/2',
+             [(at(0.5, 0.25, 1.0), '1/2'), (at(1.0, 0.25, 1.0), '1')], at(0, -0.05, 1.2)),
+            ('bars', 40, 182, 340, 40, [10 / 24, 24 / 24, 6 / 24, 22 / 24, 18 / 24],
+             ['a_L = 1: 10', '2: 24', '3: 6', 'θ* = 4: 22', 'θ* = 8: 18']),
+            ('math', 20, 262, 'a_L = a − 1/2 − log(1/x*) > 0;  (s9): anti-concentration', 11),
+        ],
+        right_caption='Realised in windows |n/(θ*k2^k) − 1| ≤ c₀√(ln k/k), c₀ < √a_L; '
+                      'a family F_B over the borderline pairs, one not absent by pigeonhole.',
+        used_by='the 40 pool-LD edge zeros of the 457 new in logic.md §7; their formulae ∉ ML^as and '
+                '∉ Λ, ML^d open; realised: 42,618 → 42,658, unclassified 645 → 605',
     ),
 }
