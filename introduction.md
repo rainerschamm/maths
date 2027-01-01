@@ -893,6 +893,144 @@ But $\mathcal R_k$ has no kernel and only trivial congruences, so $\neg\hat\tau^
 
 **The finite frame property on this fragment** (S218) holds iff no type ends up with "realised by some finite frame with a central point, but only by absent ones, and still not almost surely unrealised". Classifying every one of the 65,761 types into the first two rows would prove $\mathrm{ML}^{\mathrm{as}}=\Lambda$ on depth 3 with one variable.
 
+### How the classification decides whether $\mathrm{ML}^{\mathrm{as}}=\Lambda$
+
+So far everything was about $\mathrm{ML}^{\mathrm{as}}$: $\neg\hat\tau\in\mathrm{ML}^{\mathrm{as}}$ iff random frames almost surely do not realise $\tau$. The question of Chapter 14 is about a second logic, $\Lambda$, and whether the two coincide. This subsection explains what $\Lambda$ is, why it contains $\mathrm{ML}^{\mathrm{as}}$, and why the type-by-type classification is exactly what decides whether they are equal (S203, S218).
+
+#### Absent frames and the logic $\Lambda$
+
+Call a finite frame $\mathcal F$ **absent** if random frames almost surely do **not** map onto it by an onto p-morphism:
+
+$$
+\Pr(\mathcal G_n\twoheadrightarrow\mathcal F)\to0 .
+$$
+
+Otherwise $\mathcal F$ is **not absent**: along infinitely many sizes $n$, a random frame maps onto $\mathcal F$ with probability bounded away from 0. Let
+
+$$
+\Lambda=\text{the formulae valid on every finite frame with a central point that is not absent.}
+$$
+
+(Frames with a central point suffice, S203 and S218.) $\Lambda$ is the natural candidate for "$\mathrm{ML}^{\mathrm{as}}$ described by finite frames". The **finite frame property** of $\mathrm{ML}^{\mathrm{as}}$ is the statement $\mathrm{ML}^{\mathrm{as}}=\Lambda$.
+
+#### The easy inclusion: $\mathrm{ML}^{\mathrm{as}}\subseteq\Lambda$
+
+Let $\varphi\in\mathrm{ML}^{\mathrm{as}}$ and let $\mathcal F$ be not absent. For infinitely many $n$, the random frame $\mathcal G_n$ maps onto $\mathcal F$ with probability at least some $\delta>0$, and it validates $\varphi$ with probability tending to 1. So for large such $n$ some frame does both. Validity is preserved by onto p-morphisms (Section 1), so $\mathcal F\models\varphi$. Hence every formula of $\mathrm{ML}^{\mathrm{as}}$ is valid on every frame that is not absent, which is the inclusion.
+
+Together with the results of Chapter 13 the picture is
+
+$$
+\mathrm{ML}^{\mathrm r}\;\subseteq\;L\;\subsetneq\;\mathrm{ML}^{\mathrm{as}}\;\subseteq\;\Lambda ,
+$$
+
+where $L=\mathrm{ML}^{\mathrm r}\oplus\{\chi_{\mathcal F}:\mathcal F\text{ absent}\}$ is Goranko's conjectured axiomatisation. The first $\subsetneq$ is the refutation of Conjecture 4.5 (S216, S217). **The open question is the last $\subseteq$.**
+
+#### Three kinds of types (S218)
+
+Fix a depth $d$ and the number of variables; here $d=3$ and one variable. Sort the 3-types by the finite frames with a central point that realise them:
+
+| kind | definition | $\neg\hat\tau\in\Lambda$? | $\neg\hat\tau\in\mathrm{ML}^{\mathrm{as}}$? |
+|---|---|---|---|
+| $\mathcal Z$ | realised by **no** finite frame with a central point | yes (it is even in $\mathrm{ML}^{\mathrm r}$) | yes |
+| $\mathcal N$ | realised by **some** finite frame with a central point that is **not absent** | **no**: that frame refutes it | **no**: see below |
+| $\mathcal A$ | realised by finite frames with a central point, but **all of them are absent** | **yes**: no frame that is not absent realises $\tau$ | **?** yes iff $p_n(\tau)\to0$ |
+
+Here $p_n(\tau)$ is the probability that a random frame with $n$ points realises $\tau$ under some colouring.
+
+**Why the $\mathcal N$ row is "no" for $\mathrm{ML}^{\mathrm{as}}$ too.** Suppose $\mathcal F$ is not absent and realises $\tau$ at a point $r$ under a colouring $V$. Whenever $\mathcal G_n\twoheadrightarrow\mathcal F$ by a map $h$, colour each point $u$ of $\mathcal G_n$ by the colour of $h(u)$. Onto p-morphisms preserve types, so every point that $h$ sends to $r$ has type $\tau$. Hence $p_n(\tau)\ge\Pr(\mathcal G_n\twoheadrightarrow\mathcal F)$, which does not tend to 0. So $\neg\hat\tau\notin\mathrm{ML}^{\mathrm{as}}$.
+
+**The consequence.** The two logics can differ only on types of kind $\mathcal A$:
+
+- For $\tau\in\mathcal A$ with $p_n(\tau)\to0$: $\neg\hat\tau$ is in both logics. It is a genuine axiom of $\mathrm{ML}^{\mathrm{as}}$, and not in $\mathrm{ML}^{\mathrm r}$, since a finite frame with a central point refutes it.
+- For $\tau\in\mathcal A$ with $p_n(\tau)\not\to0$: $\neg\hat\tau\in\Lambda$ but $\notin\mathrm{ML}^{\mathrm{as}}$. **This would be a counterexample to the finite frame property.** Random frames keep realising $\tau$, yet every finite frame with a central point that realises it is absent.
+
+So (S218(c)):
+
+> $\mathrm{ML}^{\mathrm{as}}$ and $\Lambda$ agree on depth 3 with one variable **iff every type of kind $\mathcal A$ has $p_n(\tau)\to0$.**
+
+#### Why $\neg\hat\tau\in\Lambda$ for a type of kind $\mathcal A$, from the definitions
+
+1. **$\Lambda$.** A formula is in $\Lambda$ iff it is valid on every finite frame with a central point that is not absent. *Valid on $\mathcal F$* means true at every point of $\mathcal F$ under every valuation.
+2. **When a frame validates $\neg\hat\tau$.** $\hat\tau$ is true at a point exactly when the point has the type $\tau$ under the valuation. So $\neg\hat\tau$ is true at a point iff the point does not have type $\tau$ there. Taking every point and every valuation: $\mathcal F$ validates $\neg\hat\tau$ iff no point of $\mathcal F$ has type $\tau$ under any valuation, that is, iff **$\mathcal F$ does not realise $\tau$**.
+3. **Kind $\mathcal A$.** Every finite frame with a central point that realises $\tau$ is absent. Contrapositively, a finite frame with a central point that is not absent does not realise $\tau$.
+
+Now take any $\mathcal F$ in the class that defines $\Lambda$. By 3 it does not realise $\tau$, so by 2 it validates $\neg\hat\tau$. This holds for every such $\mathcal F$, so $\neg\hat\tau\in\Lambda$ by 1. The frames that do realise $\tau$ are absent, so $\Lambda$ never looks at them.
+
+For kind $\mathcal N$ the same reading gives the opposite: the frame that is not absent and realises $\tau$ refutes $\neg\hat\tau$, so $\neg\hat\tau\notin\Lambda$. For kind $\mathcal Z$ the argument works even for *all* finite frames with a central point, whose logic is $\mathrm{ML}^{\mathrm r}$.
+
+#### The harder inclusion, $\Lambda\subseteq\mathrm{ML}^{\mathrm{as}}$, step by step
+
+Unlike $\mathrm{ML}^{\mathrm{as}}\subseteq\Lambda$, this is **not** a theorem. The argument below reduces it to one condition per type, and that condition is the open question (S218(c)).
+
+Take $\varphi\in\Lambda$, of modal depth $d$ in $m$ variables ($d=3$, $m=1$ here). We want $\Pr(\mathcal G_n\text{ refutes }\varphi)\to0$.
+
+**Step 1 (finitely many types).** The truth of $\varphi$ at a point depends only on the point's $d$-type. Let $T_\varphi$ be the finite set of $d$-types at which $\varphi$ is false. A frame refutes $\varphi$ iff some point, under some valuation, has a type in $T_\varphi$.
+
+**Step 2 (union bound).** With $p_n(\tau)=\Pr(\mathcal G_n\text{ realises }\tau)$,
+$$
+\Pr(\mathcal G_n\text{ refutes }\varphi)\;\le\;\sum_{\tau\in T_\varphi}p_n(\tau).
+$$
+The sum is finite, so it suffices that $p_n(\tau)\to0$ for each $\tau\in T_\varphi$.
+
+**Step 3 (use $\varphi\in\Lambda$).** Every finite frame with a central point that is not absent validates $\varphi$. So none of them realises a type in $T_\varphi$, since at such a point it would refute $\varphi$. Hence **$T_\varphi$ contains no type of kind $\mathcal N$**: each $\tau\in T_\varphi$ is of kind $\mathcal Z$ or $\mathcal A$. This is the only place where $\varphi\in\Lambda$ is used, and it speaks only about *finite* frames, not about random ones.
+
+**Step 4 (kind $\mathcal Z$ costs nothing).** If $\tau$ is of kind $\mathcal Z$, every finite frame with a central point validates $\neg\hat\tau$. $\mathrm{ML}^{\mathrm r}$ is the logic of those frames (the finite frame property of $\mathrm{ML}^{\mathrm r}$, cited in S218(b)), so $\neg\hat\tau\in\mathrm{ML}^{\mathrm r}\subseteq\mathrm{ML}^{\mathrm{as}}$. That is, $p_n(\tau)\to0$.
+
+**Step 5 (kind $\mathcal A$ is the gap).** If $\tau$ is of kind $\mathcal A$, nothing in the definitions forces $p_n(\tau)\to0$.
+- Each realising finite frame $\mathcal F$ is absent, but absence says $\Pr(\mathcal G_n\twoheadrightarrow\mathcal F)\to0$ for **one frame at a time**.
+- Random frames could still realise $\tau$ through configurations that do not factor through any single finite frame: a different, growing structure at each size.
+
+**Step 6 (the gap is real).** If some $\tau$ of kind $\mathcal A$ has $\limsup_n p_n(\tau)>0$, then $\neg\hat\tau\in\Lambda$ (previous subsection) but $\neg\hat\tau\notin\mathrm{ML}^{\mathrm{as}}$, since $T_{\neg\hat\tau}=\{\tau\}$. So $\Lambda\not\subseteq\mathrm{ML}^{\mathrm{as}}$. With Steps 1 to 5 this gives S218(c): **on formulae of depth $d$ in $m$ variables, $\Lambda\subseteq\mathrm{ML}^{\mathrm{as}}$ iff every type of kind $\mathcal A$ has $p_n(\tau)\to0$.**
+
+#### Closing the argument when every type of kind $\mathcal A$ has $p_n\to0$
+
+Now *assume* that every type of kind $\mathcal A$ has $p_n(\tau)\to0$, and let $\varphi\in\Lambda$ with $T_\varphi=\{\tau_1,\dots,\tau_k\}$. Four steps take us from $\varphi\in\Lambda$ back to $\varphi\in\mathrm{ML}^{\mathrm{as}}$, through the formulae $\neg\hat\tau_i$.
+
+**Step A (each $\neg\hat\tau_i\in\mathrm{ML}^{\mathrm{as}}$).** By Step 3, $\tau_i$ is of kind $\mathcal Z$ or $\mathcal A$.
+- *Kind $\mathcal Z$:* $\neg\hat\tau_i\in\mathrm{ML}^{\mathrm r}\subseteq\mathrm{ML}^{\mathrm{as}}$ (Step 4). This includes the $d$-types that no frame with a central point realises, even if some other frame does.
+- *Kind $\mathcal A$:* a frame refutes $\neg\hat\tau_i$ iff it realises $\tau_i$, so $\Pr(\mathcal G_n\text{ refutes }\neg\hat\tau_i)=p_n(\tau_i)\to0$ by the assumption.
+
+**Step B ($\varphi$ is equivalent to $\neg\hat\tau_1\wedge\dots\wedge\neg\hat\tau_k$).** Take any point $w$ in any model on any frame. It has exactly one $d$-type $\sigma$, and $\hat\tau$ is true at $w$ iff $\sigma=\tau$. So:
+$$
+\varphi\text{ true at }w\iff\sigma\notin T_\varphi\iff\sigma\ne\tau_i\text{ for all }i\iff\text{every }\neg\hat\tau_i\text{ is true at }w .
+$$
+So $\varphi\leftrightarrow\bigwedge_i\neg\hat\tau_i$ is valid on all frames: it is a theorem of $K$. (If $T_\varphi=\emptyset$, $\varphi$ is valid and the conjunction is $\top$.) This step is pure syntax and does not use the assumption.
+
+**Step C ($\mathrm{ML}^{\mathrm{as}}$ is closed under finite conjunctions).** A frame refutes a conjunction iff it refutes some conjunct, so
+$$
+\Pr\Big(\mathcal G_n\text{ refutes }\bigwedge_i\neg\hat\tau_i\Big)\;\le\;\sum_{i=1}^k p_n(\tau_i)\;\to\;0,
+$$
+with $k$ fixed, independent of $n$.
+
+**Step D (closed under equivalence).** By Step B, a frame validates $\varphi$ iff it validates $\bigwedge_i\neg\hat\tau_i$. So "$\mathcal G_n$ refutes $\varphi$" and "$\mathcal G_n$ refutes the conjunction" are the same event, and its probability tends to 0. **Hence $\varphi\in\mathrm{ML}^{\mathrm{as}}$.**
+
+Steps B to D are S218(a): $\varphi\in\mathrm{ML}^{\mathrm{as}}$ iff $p_n(\tau)\to0$ for every $\tau\in T_\varphi$. The membership $\varphi\in\Lambda$ enters only in Step A, where it keeps types of kind $\mathcal N$ out of $T_\varphi$; for those $p_n\not\to0$, and the argument would fail.
+
+**A by-product.** On the fragment, every formula of $\mathrm{ML}^{\mathrm{as}}$ is, over $K$, a conjunction of formulae $\neg\hat\tau$ with $p_n(\tau)\to0$. So once the classification is complete, the list of never-realised types, together with $K$, is an explicit axiomatisation of $\mathrm{ML}^{\mathrm{as}}$ on depth 3 with one variable.
+
+#### What "classifying a type" therefore means
+
+We do not know in advance which types are of kind $\mathcal N$ and which of kind $\mathcal A$. Deciding absence is itself hard: whole chapters of the monograph do it for small frames. So the classification proves, for each of the 65,761 normal forms, **one of two things**, each of which settles the type whatever its kind:
+
+| what is proved | what it shows | effect on the question |
+|---|---|---|
+| **never realised**: $p_n(\tau)\to0$ | $\tau\in\mathcal Z$, or $\tau\in\mathcal A$ with $p_n\to0$ | $\neg\hat\tau$ in both logics: they agree on it |
+| **realised by a frame that is not absent**: exhibit a finite frame with a central point that is not absent and realises $\tau$ | $\tau\in\mathcal N$ | $\neg\hat\tau$ in neither logic: they agree on it |
+
+A type for which neither has been proved is **unclassified**. It might still turn out either way. Or it might be the counterexample: a type that random frames keep realising while every finite frame that realises it is absent.
+
+**Why the theorems always have a part (b) with frames.** Proving only that random frames realise $\tau$ (a second moment) shows $\neg\hat\tau\notin\mathrm{ML}^{\mathrm{as}}$. It says nothing about $\Lambda$: if every frame realising $\tau$ were absent, $\tau$ would be exactly a counterexample. To put $\tau$ into the second row one needs an actual finite frame that is not absent. So each realisation theorem (S222 to S250) reads a finite frame off the random configuration. Its points are the special points together with classes of points sorted by their arrows to the independent set and the pool. It then shows that random frames map onto this frame with probability bounded away from 0, along the same sizes.
+
+#### The three examples again
+
+- **$\tau^\dagger$** is realised by the finite frames $\mathcal R_k$ with a central point, so it is not in $\mathcal Z$. S217 proves $p_n(\tau^\dagger)\to0$. So it is settled by the first row: $\neg\hat\tau^\dagger$ is in $\mathrm{ML}^{\mathrm{as}}$ and in $\Lambda$, and every $\mathcal R_k$ is absent. It is not in $L$: a derivation uses only finitely many $\chi_{\mathcal F}$, and for $k$ large $\mathcal R_k$ maps onto none of those frames (its only images are itself and the one-point frame with a loop), so it validates them and $\mathrm{ML}^{\mathrm r}$ while refuting $\neg\hat\tau^\dagger$ (S217(e)). It is an axiom of $\mathrm{ML}^{\mathrm{as}}$ that Goranko's list misses, but it is no obstacle to $\mathrm{ML}^{\mathrm{as}}=\Lambda$.
+- **$T_2$** was for a while the worrying case. Its probability does not tend to 0: it oscillates, because random frames realise it along special sizes (S213). If every finite frame realising it had been absent, it would have refuted the finite frame property. S214 found a 16-point frame, read off from the configuration of S213, that is not absent (it oscillates too). So $T_2\in\mathcal N$, and $\neg\hat T_2$ is in neither logic. Note that $\neg\hat T_2\in\mathrm{ML}^d$, the density logic: being "in neither" is about $\mathrm{ML}^{\mathrm{as}}$ and $\Lambda$ only.
+- **$t_0$**: random frames realise it at all sizes, and a 16-point frame that is not absent realises it (S222). So $t_0\in\mathcal N$.
+
+#### Summary in one line
+
+For every depth-3 type with one variable, either prove it is almost surely not realised, or find a finite frame with a central point that is not absent and realises it. If this succeeds for all 65,761 normal forms, then $\mathrm{ML}^{\mathrm{as}}=\Lambda$ on this fragment. If some type is realised by random frames infinitely often with probability bounded below, yet only by absent finite frames, then $\mathrm{ML}^{\mathrm{as}}\ne\Lambda$, and the finite frame property fails.
+
 ### Where the classification stands
 
 The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read **22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified**. Theorem 250, once integrated, brings the unclassified to 645.
