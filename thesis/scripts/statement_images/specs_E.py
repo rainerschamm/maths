@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-249 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-250 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1056,5 +1056,35 @@ SPECS = {
                       '(B) 20 pool-LD zeros (θ* = 4, x* = 1/2): h = ⌈log n + log log k⌉, a family of frames F_B.',
         used_by='104 types new in the table of logic.md §7 (all critical; none with a zero scheme left); their formulae '
                 '∉ ML^as and ∉ Λ, ML^d open; realised: 42,358 → 42,462, unclassified 905 → 801',
+    ),
+    250: dict(
+        kind='Theorem', title='Two stages at margin 0: 156 of the 457',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 230, 70, 120, 56, 'pool G_X', '≈ (3/2) log n points', 'green'),
+            ('dot', 'r', 45, 165, '', 'ink'), ('text', 33, 170, 'r', 12, 'end'),
+            ('dot', 'v', 130, 160, '', 'ink'), ('text', 124, 182, 'v', 12, 'middle'),
+            ('dot', 'z', 75, 230, '', W0), ('text', 75, 252, 'z: e₀', 11, 'middle'),
+            ('rect', 160, 180, 125, 65, 'blue', 'stage 2'),
+            ('dot', 'w', 195, 220, '', W0), ('text', 207, 225, 'w: inert', 11, 'start'),
+            ('none', 'r', 'S'), ('none', 'v', 'S'), ('all', 'w', 'S'),
+            ('some', 'w', 'G', 'thins'),
+        ],
+        left_heading='The split of the example τ_ι: X = {r, v, z}, E = {w}',
+        left_caption='Stage 1: (S, X) at a tangency (θ* = 4), no pool event. '
+                     'Stage 2: a point for w keeps (1 + β) log n of the pool.',
+        right=[
+            ('plot', 50, 62, 320, 85, [curve(lambda x: 1 - x * (1 - H2(1 / x)), 1.0, 2.0, -0.1, 1.1)],
+             'x = θ* q_X', 'stage 2 in bits: 1 − x(1 − H(1/x)); interior x* = 3/2, boundary x* = 1',
+             [(at(1.0, 1.0, 2.0), '1'), (at(1.5, 1.0, 2.0), '3/2'), (at(2.0, 1.0, 2.0), '2')],
+             at(0, -0.1, 1.1)),
+            ('bars', 40, 182, 340, 40, [24 / 36, 24 / 36, 12 / 36, 24 / 36, 36 / 36, 36 / 36],
+             ['I, a = 5/2: 24', 'I, 7/2: 24', 'II, 1/2: 12', 'II, 3/2: 24', 'II, 5/2: 36', 'II, 7/2: 36']),
+            ('math', 20, 262, '(I) margin 0.877 bits;  (II) mean 2^((log k)²(1−o(1)))', 11),
+        ],
+        right_caption='(I) 48 interior: windows around θ*k2^k, frames F⁺. (II) 108 boundary: θ* q_X = 1, sizes '
+                      'shifted up (Theorem 249(A)), target log n + log log k, a family F_B.',
+        used_by='156 of the 457 critical types without a zero scheme new in logic.md §7; their formulae ∉ ML^as and '
+                '∉ Λ, ML^d open; realised: 42,462 → 42,618, unclassified 801 → 645',
     ),
 }

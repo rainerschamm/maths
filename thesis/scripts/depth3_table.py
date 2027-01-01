@@ -27,6 +27,11 @@
 #   with Theorem 213's upward shift (the 84 boundary zeros), and with the pool's large deviation (the 20 pool-LD zeros);
 #   run last, on the types still left; realised only along shifted sizes or in windows of density 0, by frames that are
 #   not absent; a row of their own),
+#   those of Theorem 250 (thm250_check.py: Theorem 244's two-stage count with its first stage at margin 0, interior
+#   (theta* q_X = 3/2, windows around theta* k 2^k) or boundary (theta* q_X = 1, sizes shifted upwards), one inert witness
+#   that thins the pool; run last, on the 205 types of the group R1 of the 457 critical types without a zero scheme
+#   (depth3_critical_457.py); 48 interior, 108 boundary; realised only in windows or along shifted sizes, by frames that
+#   are not absent; a row of their own),
 #   and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
@@ -51,7 +56,14 @@
 # equalities, the order a (resp. a_L) > 0 and strict positivity of every other pattern at theta* by rigorous rational
 # bounds, all by thm249_check.decide; under a second); with the option --fresh249 the criterion of Theorem 249 is
 # computed afresh in its own pool on the types left (thm249_check.analyse with every witness set; not timed here, at
-# most 240 s per type))
+# most 240 s per type); the Theorem 250 step reads the best splits at 0 of the 205 types of R1 from the cache of
+# thm250_check.py (scratch t250/results.pkl) if it exists and re-certifies every one in exact arithmetic with
+# thm250_check.decide (the scheme rebuilt closes T (K1), q_D > 1/2, one inert witness, theta* q_X = 3/2 with (K2^I),
+# (K3^I) by thm247_check.certify0 and (K4^I) by thm244_check.stage2_cert, or theta* q_X = 1 with (K2^B), (K3^B) by
+# thm249_check.certify) and the 3-type at r on the frame F^+ (interior) or F_0 (boundary), compressed; about 30 s with
+# 2 processes; with the option --fresh250 the splits are recomputed (depth3_critical_457.seeded_zero_splits, about
+# 80 s with 2 processes); the groups R1/R2 of the 457 come from depth3_critical_457.load and .groups (the caches of
+# depth3_g1_upper.py, depth3_critical_scoping.py, depth3_g1_critical.py and thm244_check.py))
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -135,6 +147,24 @@ def thm249_recertify(a):
     assert ok and c['nb'] >= 1 and c['a'] > 0 and (c['worst'] is None or c['worst'] > 0)
     assert c['a'] == d['a'] and c['nb'] == d['nb']
     return t, (d['kind'], str(d['theta']), str(c['a']), round(c['aL'], 6))
+def thm250_split(t):
+    import thm250_check           # imported only here and in the last step (it imports thm249_check)
+    return thm250_check._split(t)
+def thm250_recertify(a):
+    """EXACT certification of Theorem 250 on the best split at 0 of a type of R1 (from the cache of thm250_check.py or
+    recomputed): thm250_check.decide (the scheme rebuilt from its options closes T (K1), q_D > 1/2, a split with exactly
+    one inert witness, Sigma_X with q_X = 2q; interior: 1 < theta* q_X < 2, (K2^I), (K3^I) by thm247_check.certify0 and
+    (K4^I) with room by thm244_check.stage2_cert; boundary: theta* q_X = 1, (K2^B), (K3^B) by thm249_check.certify),
+    and for a pass the 3-type at r, compressed, on F^+ (interior) or F_0 (boundary). Returns the kind of the first stage
+    and, for a pass, (theta*, a, the number of tangent kind tables)."""
+    import thm250_check as T250
+    t, s = a
+    d = T250.decide(t, s)
+    if not d['ok']:
+        return t, (False, d.get('kind0', 'none'), d.get('why'))
+    assert d['kind'] in ('interior', 'boundary') and len(d['E']) == 1 and d['qX'] == 2 * d['q']
+    assert thm240_check.normalise(T250.frame_type(t, d, 1)) == t      # tau at r on F^+ resp. F_0
+    return t, (True, d['kind'], str(d['theta']), str(d['a']), d['nb'], str(d['x']))
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -144,7 +174,8 @@ def main():
     freshpb = '--freshpb' in sys.argv
     fresh248 = '--fresh248' in sys.argv
     fresh249 = '--fresh249' in sys.argv
-    sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws', '--freshpb', '--fresh248', '--fresh249')]
+    fresh250 = '--fresh250' in sys.argv
+    sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws', '--freshpb', '--fresh248', '--fresh249', '--fresh250')]
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
@@ -339,6 +370,44 @@ def main():
     assert collections.Counter(a249[t][2] for t in B249) == {'1/2': 8, '3/2': 16, '5/2': 30, '7/2': 30}
     assert collections.Counter(a249[t][1] for t in L249) == {'4': 20}
     assert collections.Counter(a249[t][3] for t in L249) == {1.0: 5, 2.0: 12, 3.0: 3}
+    # the Theorem 250 step (thm250_check.py), on the 801 types still left
+    unc4 = [t for t in unc3 if t not in p249]
+    kc = collections.Counter(K[t] for t in unc4)
+    assert len(unc4) == 801 and kc == {'open (B)': 316, 'critical, no zero': 457, 'open (A)': 28}, kc   # the 801 as before
+    import depth3_critical_457 as D457
+    L457 = D457.load(thm240_check.SCR)
+    _rc, G457 = D457.groups(L457)
+    c457 = {t for t in unc4 if K[t] == 'critical, no zero'}
+    assert set(L457['rest']) == c457
+    R1_457 = sorted((t for t in c457 if G457[t] != 'R2'), key=str)
+    assert len(R1_457) == 205 and collections.Counter(G457[t] for t in c457) == {'R1-244': 166, 'R1-other': 39, 'R2': 252}
+    c250 = os.path.join(thm240_check.SCR, 't250', 'results.pkl')
+    if not fresh250 and os.path.exists(c250):
+        S250 = pickle.load(open(c250, 'rb'))
+        assert set(S250) == set(R1_457)
+        print('Theorem 250 read from %s: the best splits at 0 of %d types' % (c250, len(S250)))
+    else:
+        with Pool(PROCS) as _p: S250 = dict(_p.map(thm250_split, R1_457, chunksize=2))
+    with Pool(PROCS) as _p: a250 = dict(_p.map(thm250_recertify, [(t, S250[t]) for t in R1_457], chunksize=2))
+    p250 = {t for t in R1_457 if a250[t][0]}
+    I250 = {t for t in p250 if a250[t][1] == 'interior'}; B250 = p250 - I250
+    assert not (p250 & (n239 | n246 | known | set(res) | set(own) | r226 | r227 | r240 | r241 | r242 | r243 | r244 | r245
+                        | set(f247) | set(fws) | set(p223) | set(p226) | p248 | p249))   # none proved never, none counted before
+    assert p250 <= c457 and len(I250) == 48 and len(B250) == 108                         # all new, among the 457
+    assert collections.Counter(a250[t][2] for t in I250) == {'4': 44, '8': 4} and {a250[t][5] for t in I250} == {'3/2'}
+    assert collections.Counter(a250[t][3] for t in I250) == {'5/2': 24, '7/2': 24}
+    assert collections.Counter(a250[t][2] for t in B250) == {'2': 28, '4': 68, '8': 12} and {a250[t][5] for t in B250} == {'1'}
+    assert collections.Counter(a250[t][3] for t in B250) == {'1/2': 12, '3/2': 24, '5/2': 36, '7/2': 36}
+    d250 = os.path.join(thm240_check.SCR, 't250', 'thm250_passed.pkl')
+    if os.path.exists(d250):
+        D250 = pickle.load(open(d250, 'rb'))                           # the passes recorded by thm250_check.py
+        assert set(D250) == p250 and all(str(D250[t]['a']) == a250[t][3] for t in p250)
+    # the 301 critical types left: the groups of the scoping depth3-critical-457-scoping.md
+    why250 = {t: ('pool-LD edge zero of R1' if a250[t][1] == 'pool-LD' else 'R1 without a split at 0' if a250[t][1] == 'none'
+                  else 'FAIL') for t in R1_457 if t not in p250}
+    why250.update({t: 'R2' for t in c457 if G457[t] == 'R2'})
+    g301 = collections.Counter(why250.values())
+    assert g301 == {'pool-LD edge zero of R1': 40, 'R1 without a split at 0': 9, 'R2': 252}, g301   # no interior or boundary split fails
     for t, v in rest:
         if t in f247: rows['not absent'] += 1; sub['not absent: Theorem 247'] += 1; sub['not absent: Theorem 247, unclassified before as ' + v] += 1
         elif t in new246: rows['never'] += 1; sub['never: Theorem 246'] += 1
@@ -347,7 +416,10 @@ def main():
         elif t in p226: rows['not absent'] += 1; sub['not absent: pattern (B) scoping, Theorem 226 with s = 0'] += 1
         elif t in p248: rows['not absent'] += 1; sub['not absent: Theorem 248'] += 1
         elif t in p249: rows['not absent'] += 1; sub['not absent: Theorem 249'] += 1; sub['not absent: Theorem 249, ' + a249[t][0]] += 1
-        else: rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
+        elif t in p250: rows['not absent'] += 1; sub['not absent: Theorem 250'] += 1; sub['not absent: Theorem 250, ' + a250[t][1]] += 1
+        else:
+            rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
+            sub['unclassified by kind: ' + (K[t] if K[t] != 'critical, no zero' else 'critical, no zero scheme, ' + why250[t])] += 1
     print(f'{len(N)} normal forms')
     for k in ('never', 'not absent', 'unclassified'): print(f'  {k}: {rows[k]}')
     for k, v in sorted(sub.items()): print(f'    {k}: {v}')
@@ -364,14 +436,20 @@ def main():
           ' shifted sizes or in windows of density 0)' % (len(p249), len(B249),
           dict(sorted(collections.Counter(a249[t][1] for t in B249).items())), dict(sorted(collections.Counter(a249[t][2] for t in B249).items())),
           len(L249), dict(sorted(collections.Counter(a249[t][1] for t in L249).items())), dict(sorted(collections.Counter(a249[t][3] for t in L249).items()))))
-    unc4 = [t for t in unc3 if t not in p249]
-    kc = collections.Counter(K[t] for t in unc4)
-    print('    unclassified by kind: %s' % dict(sorted(kc.items())))
+    print('    Theorem 250: %d (%d interior, theta* %s, a %s; %d boundary, theta* %s, a %s; tangent kind tables %s; realised'
+          ' only in windows or along shifted sizes)' % (len(p250), len(I250),
+          dict(sorted(collections.Counter(a250[t][2] for t in I250).items())), dict(sorted(collections.Counter(a250[t][3] for t in I250).items())),
+          len(B250), dict(sorted(collections.Counter(a250[t][2] for t in B250).items())), dict(sorted(collections.Counter(a250[t][3] for t in B250).items())),
+          dict(sorted(collections.Counter(a250[t][4] for t in p250).items()))))
+    unc5 = [t for t in unc4 if t not in p250]
+    kc = collections.Counter(K[t] for t in unc5)
+    print('    unclassified by kind: %s; the critical ones without a zero scheme: %s' % (dict(sorted(kc.items())), dict(sorted(g301.items()))))
     assert len(fws) == 765 and dict(indep) == {'240': 100, '241': 280, '242': 427, '243': 501, '244': 241, '245': 17, '247': 12}
     assert dict(collections.Counter(fws.values())) == {'240': 100, '241': 180, '242': 147, '243': 74, '244': 241, '245': 13, '247': 10}
     assert len(margin0) == 10 and indep['247'] == 12   # 2 of the 12 passes of 247 also pass a theorem with a positive margin
-    assert kc == {'open (B)': 316, 'critical, no zero': 457, 'open (A)': 28}, kc   # no zero scheme left
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42462, 801)
+    assert kc == {'open (B)': 316, 'critical, no zero': 301, 'open (A)': 28}, kc   # no zero scheme left; 301 = 457 - 156
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42618, 645)
+    assert sub['not absent: Theorem 250'] == 156 and sub['not absent: Theorem 250, interior'] == 48 and sub['not absent: Theorem 250, boundary'] == 108
     assert sub['not absent: pattern (B) scoping, Theorem 223 with h = 0'] == 15 and sub['not absent: pattern (B) scoping, Theorem 226 with s = 0'] == 2
     assert sub['not absent: witness search'] == 765 and sub['not absent: Theorem 248'] == 148
     assert sub['not absent: Theorem 249'] == 104 and sub['not absent: Theorem 249, boundary'] == 84 and sub['not absent: Theorem 249, pool-LD'] == 20

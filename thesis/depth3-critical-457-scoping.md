@@ -3,6 +3,8 @@
 *Status: by an AI session (1 January 2027). Heuristic unless marked "exact"; computational; not reviewed by a person. Script: `thesis/scripts/depth3_critical_457.py` (standard library; imports `depth3_g1_upper.py`, `depth3_g1_critical.py`, `depth3_g1_exact.py`, `depth3_critical_scoping.py`, `thm240_check.py` to `thm244_check.py` and does not copy them; cache `SCR/c457/results.pkl`; about 100 s from scratch with 2 processes, of which part 2b takes about 95 s, and 3.4 s with `--reuse`; needs the caches of `depth3_g1_upper.py`, `depth3_g1_critical.py`, `depth3_critical_scoping.py` and `thm244_check.py`). No statement is proved here.*
 
 *Refereed by an independent AI session (1 January 2027); its findings W1 to W8 are applied below.*
+
+*Later (1 January 2027): recommendation 1 (section 5) is done as [Theorem 250](statements/250-the-two-stage-count-at-margin-zero.md), Theorem 244's two-stage count with its first stage at margin 0 and no pool event (Lemma 1⁰ of Theorem 247 for $\Sigma_X$; so not the "level below the typical pool" of W1, but no level at all), one inert witness in the second stage: the 48 interior types (findings W1, W6) and the 108 boundary types (W2, with Theorem 249's upward shift; the several tangent patterns of W3 handled by the minimum order over all of them) are realised, in windows or along shifted sizes of density 0, by frames that are not absent; each best split recomputed and certified in exact rational arithmetic; whether their formulae are in $ML^d$ is open. Left of the 457: the 40 pool-LD edge zeros (recommendation 2), the 9 of R1 without a split at 0 and the 252 of R2 (recommendation 3); adopted in the table of [logic.md](logic.md), section 7: 22,498 / 42,618 / 645. Proof by an AI session, refereed by an independent AI session, not reviewed by a person.*
 - The referee reproduced every count.
 - It rechecked the 48 interior types exactly: $\theta^*q_X=3/2$; $\theta^*=4$ for 44 of them ($q_X=3/8$, $\lambda=1/4$) and $\theta^*=8$ for 4 ($q_X=3/16$, $\lambda=1/8$); $q_D=1$ and $e=1$ throughout. Exactly one overlap pattern is at 0, the identity. Every other pattern is at least 0.721 bits (certified). The stage-2 margin at $a=x=3/2$ is 0.877 bits.
 - It tested the edge zeros on samples.
@@ -170,7 +172,7 @@ Each of the 457 would move from "critical, no zero" to "realised in windows". Wh
 
 ## 5. Recommendation (revised after the referee, W1 and W6)
 
-1. **First: a modified Theorem 244 at margin 0 for the 48 interior and the 108 boundary types (156).**
+1. **First: a modified Theorem 244 at margin 0 for the 48 interior and the 108 boundary types (156).** *(Done, 1 January 2027: [Theorem 250](statements/250-the-two-stage-count-at-margin-zero.md), all 156.)*
    - *Interior (48):* the level lies below the typical pool, $a\in(1+\beta,\theta q_X)$, with the changes listed in §2 (binomial concentration at $x\log n$ in (A1), Lemma 1⁰ for $\Sigma_X$, part (c) since $x2^{-e}=3/4$). These are the cleanest cases: the identity is the only tangent pattern, the other patterns are at least 0.721 bits, and the stage-2 margin is 0.877 bits.
    - *Boundary (108):* $\beta$ is replaced by a pool of $L+j_2+m$ points, which is free under Theorem 249's upward shift. Stage 2 is a sum of conditionally independent indicators with a polylog mean, since $e=1$. The shape bound must handle the 2 or 3 tangent patterns per class.
    - Risk: small for the interior types, moderate for the boundary ones.

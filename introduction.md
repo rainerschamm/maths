@@ -10,6 +10,7 @@ Contents:
 4. Lemma 2.2, with a detailed proof
 5. Formulae with one variable, part 1: colours and 1-types
 6. Formulae with one variable, part 2: 2-types
+7. Formulae with one variable, part 3: 3-types and the 65,761 normal forms
 
 ---
 
@@ -749,3 +750,157 @@ In general, a 2-type $(c,S)$ survives these tests only if no two types in $S$ mi
 At depth 2 every one of the 16 2-types occurs in a large random frame under a suitable colouring. The rare ones need only a few points, and a random frame has plenty of candidates. This is why all four logics agree at depth 2 (S205).
 
 The tension appears only at depth 3, when one point $r$ must see **several** 2-types at once, some of them rare, while its other successors are forbidden certain 2-types. That is a 3-type $(c,T)$, $T$ a set of these sixteen. S219 shows exactly which of the $2\cdot2^{16}$ candidates can occur in frames with a central point: 131,520 of them, which is **65,761 normal forms** up to exchanging the colours. That will be the next part.
+
+---
+
+## 7. Formulae with one variable, part 3: 3-types and the 65,761 normal forms
+
+*Added 1 January 2027 by an AI session from a conversation with the author; not reviewed by a person.*
+
+This is the level at which everything happens. This part defines 3-types, shows how the 65,761 normal forms are enumerated, works through three famous examples on small frames, and explains what "never realised", "realised" and "critical" mean for the logic.
+
+### Definition
+
+The **3-type** of a point is
+
+$$
+(c,T),\qquad c=\text{its colour},\qquad T=\text{the set of 2-types of its successors}.
+$$
+
+Its characteristic formula is the same pattern once more, now of depth 3:
+
+$$
+\hat\tau \;=\; \ell_c\;\wedge\;\bigwedge_{\sigma\in T}\Diamond\hat\sigma\;\wedge\;\Box\bigvee_{\sigma\in T}\hat\sigma .
+$$
+
+Every formula of depth at most 3 in $p$ is equivalent to the disjunction of the 3-types at which it holds (S206). So a depth-3 formula $\varphi$ is in $\mathrm{ML}^{\mathrm{as}}$ iff for every 3-type $\tau$ at which $\varphi$ fails, $\neg\hat\tau$ is in $\mathrm{ML}^{\mathrm{as}}$. The whole fragment is known once we know, **type by type**, whether $\neg\hat\tau\in\mathrm{ML}^{\mathrm{as}}$. That is the classification of Chapter 14.
+
+Throughout, $r$ denotes the point whose 3-type we look at.
+
+### How many 3-types, and which can occur?
+
+Without restrictions there are $2\cdot(2^{126}-1)$ 3-types, far too many. As before, frames with a central point are what matter (S218), and there every successor of $r$ has one of the sixteen 2-types of Section 6. So, in normal form (the central point has colour 0), a candidate is
+
+> a colour $c\in\{0,1\}$ for $r$, and a non-empty subset $T$ of the sixteen 2-types,
+
+which gives $2\cdot(2^{16}-1)=131{,}070$ candidates. Not all of them can occur, because the **central point is itself a successor of $r$** and its 2-type must therefore be in $T$. That single observation is the heart of S219(b). In normal form it reads:
+
+> **Criterion.** Let $U(T)$ be the set of all 1-types that the type mentions: the 1-types inside the sets $S$ of the members of $T$, the own 1-types of the members of $T$, and the 1-type $(c,\mathrm{col}(T))$ of $r$ itself. Then $(c,T)$ occurs on some finite frame with a central point iff
+> 1. $(0,U(T))\in T$, which is the 2-type of the central point, since it sees every point and so sees exactly the 1-types present; and
+> 2. $U(T)$ contains $g_1$ or $d_1$, so that colour 1 occurs at all.
+
+If the criterion holds, S219 builds a frame of at most $|T|+|U(T)|+1$ points that realises the type.
+
+**Example that passes: $T_2=(1,\{A,B\})$**, with $A=(0,\{g_0,g_1,d_1\})$ and $B=(1,\{g_0,g_1\})$. The 1-types mentioned are $g_0,g_1,d_1$ (inside $A$ and $B$), $g_0$ (own type of $A$), $g_1$ (own type of $B$) and $(1,\{0,1\})=g_1$ (the type of $r$). So $U=\{g_0,g_1,d_1\}$, and $(0,U)=A\in T$. It passes: the central point plays $A$.
+
+**Example that fails: $(0,\{C'\})$**, with $C'=(0,\{g_0\})$. "$r$ has colour 0, and every successor of $r$ has colour 0 and sees only points of type $g_0$." Here $U=\{g_0\}\cup\{e_0\}\cup\{e_0\}=\{g_0,e_0\}$ ($C'$ itself has 1-type $e_0$, and so does $r$). Condition 1 asks for $(0,\{g_0,e_0\})\in T$, which fails. In words: the central point is a successor of $r$, it sees everything, and in particular it sees $r$, which has type $e_0$. So the central point cannot have 2-type $C'$.
+
+**The count.**
+
+| step | number |
+|---|---|
+| candidates $(c,T)$ with $T\subseteq$ the sixteen, in normal form | 131,070 |
+| passing the criterion | 65,760 |
+| plus the one-colour type $(0,\{(0,\{e_0\})\})$ (everything colour 0; no $g_0$ at all) | 1 |
+| **normal forms** | **65,761** |
+| all 3-types realised on finite frames with a central point, both orientations (S219(c)) | 131,520 |
+
+Why is 131,520 not simply $2\cdot65{,}761$? Exchanging $p$ and $\neg p$ maps realisable types to realisable types, and each orbit has two members. So there are $131{,}520/2=65{,}760$ orbits. The two complete types $(0,T_0)$ and $(1,T_0)$, with $T_0=\{(0,\{g_0,g_1\}),(1,\{g_0,g_1\})\}$, form one orbit in which **both** members are already in normal form. That orbit contributes two normal forms, hence $65{,}761$. (The counts were recomputed for this section from `prop219_check.py`, and the criterion above was checked to give exactly the 65,760 two-colour normal forms.)
+
+The sizes of $T$ range from 1 to 16. Most types mention all four 1-types: $U(T)=\{g_0,g_1,d_1,e_0\}$ for 65,536 of the 65,760, with the central 2-type $A^e=(0,\{g_0,g_1,d_1,e_0\})$.
+
+### Reading a 3-type in a random frame
+
+Recall the three special sets for a colouring (Sections 5 and 6):
+
+```
+   G = g₁ points   (colour 1, see colour 1)
+   D = d₁ points   (colour 1, see no colour 1)      independent: no arrows inside, no loops
+   E = e₀ points   (colour 0, see no colour 1)
+```
+
+Every successor of $r$ has a 2-type, which is a colour and three bits (sees $G$? sees $D$? sees $E$?). The 3-type of $r$ fixes **exactly which of these patterns occur among its successors, and forbids all others**. Realising $\tau$ in a random frame means finding a colouring, that is, sets $G,D,E$, and a point $r$ such that:
+
+- every required 2-type occurs among the successors of $r$, and
+- no successor of $r$ has a forbidden 2-type.
+
+Section 6 explained the price. If $|D|=s$, a point misses $D$ with probability $2^{-s}$. When $D$ is large, about $\log_2 n$ points, the 2-types without $d_1$ are **rare**: only about $n2^{-s}$ points have them. A 3-type that requires rare 2-types needs special points; one that forbids the bulk 2-type needs $r$ to avoid many points. Whether the expected number of configurations grows or shrinks decides the type.
+
+### Three types on small frames
+
+**1. $T_2=(1,\{A,B\})$ on the frame $K_5$.** $K_5$ has a central point $x$, a point $y_1$ with a loop, and a point $y_2$ with no arrows except to and from $x$. Colour $y_1$ and $y_2$ with 1, and $x$ with 0.
+
+```
+           ┌──┐
+           ↓  │
+        ● y₁ ─┘
+          ↕
+          ○ x ←┐        x ↔ everything, x has a loop
+          ↕  ──┘
+        ● y₂
+```
+
+| point | colour | 1-type | successors (their 1-types) | 2-type |
+|---|---|---|---|---|
+| $x$ | 0 | $g_0$ | $x\,(g_0)$, $y_1\,(g_1)$, $y_2\,(d_1)$ | $(0,\{g_0,g_1,d_1\})=A$ |
+| $y_1$ | 1 | $g_1$ | $x\,(g_0)$, $y_1\,(g_1)$ | $(1,\{g_0,g_1\})=B$ |
+| $y_2$ | 1 | $d_1$ | $x\,(g_0)$ | $(1,\{g_0\})=C$ |
+
+The successors of $y_1$ are $x$ (2-type $A$) and $y_1$ (2-type $B$), so $y_1$ has the 3-type $(1,\{A,B\})=T_2$. Here $D=\{y_2\}$ and $G=\{y_1\}$.
+
+*In random frames.* $r$ has colour 1, so no point of $D$ sees it. Its successors must be of type $A$ (they see $D$ and $G$) or $B$ (colour 1, seeing $G$ but **not** $D$). Moreover no successor of $r$ may lie in $D$, have colour 0 while missing $D$, and so on. A $B$-successor must miss $D$: a rare 2-type. $r$ itself must miss $D$ in both directions. The first moment of such configurations is of order 1 up to powers of $\log n$, exactly at the edge (S209). This is the prototype of a **critical** type. The answer turned out to be subtle:
+
+- random frames do **not** realise $T_2$ outside a set of sizes of density 0 (S209), so $\neg\hat T_2\in\mathrm{ML}^d$;
+- along the sizes $\lceil(2+\sqrt{2\ln s/s})\,s2^s\rceil$ they **do** realise it (S213), so $\neg\hat T_2\notin\mathrm{ML}^{\mathrm{as}}$, and the formula has no limiting probability;
+- a 16-point frame read off from that configuration is not absent and realises $T_2$ (S214), so $\neg\hat T_2\notin\Lambda$ either.
+
+So $T_2$ is *classified*: realised by a frame that is not absent.
+
+**2. $\tau^\dagger=(1,\{A^e,B,C'\})$ on the frames $\mathcal R_k$.** Take $\mathcal R_0$: the central point $x$, a point $q$ with a loop, and points $z$, $d$, $r$, with $d\to z$, $r\to q$ and $r\to z$. Colour every non-central point 1 except $z$.
+
+```
+      ┌──┐
+      ↓  │
+    ● q ─┘ ←──── ● r ────→ ○ z ←──── ● d
+                                              x (colour 0) ↔ every point, with a loop
+```
+
+| point | colour | 1-type | successors | 2-type |
+|---|---|---|---|---|
+| $x$ | 0 | $g_0$ | all: $g_0,g_1,e_0,d_1$ present | $(0,\{g_0,g_1,d_1,e_0\})=A^e$ |
+| $q$ | 1 | $g_1$ | $x\,(g_0)$, $q\,(g_1)$ | $(1,\{g_0,g_1\})=B$ |
+| $z$ | 0 | $e_0$ | $x\,(g_0)$ | $(0,\{g_0\})=C'$ |
+| $d$ | 1 | $d_1$ | $x\,(g_0)$, $z\,(e_0)$ | $(1,\{g_0,e_0\})$ |
+| $r$ | 1 | $g_1$ | $x\,(A^e)$, $q\,(B)$, $z\,(C')$ | 3-type $(1,\{A^e,B,C'\})=\tau^\dagger$ |
+
+*In random frames* (S217). Let $D$ be the set of $d_1$ points, with $s$ points. The structure lemma shows that $r$ and its $B$-successor $q$ both have **no arrows to or from $D$**, in both directions. That is two special points cut off from $D$ twice each, about $2^{-4s}$, against only about $n^2$ choices of $(r,q)$. S217 sums this exactly and gets a total probability at most $n^{-0.58+o(1)}\to0$. So random frames almost surely do **not** realise $\tau^\dagger$, and
+
+$$
+\neg\hat\tau^\dagger\in\mathrm{ML}^{\mathrm{as}} .
+$$
+
+But $\mathcal R_k$ has no kernel and only trivial congruences, so $\neg\hat\tau^\dagger$ does **not** follow from $\mathrm{ML}^{\mathrm r}$ and the characteristic formulae of absent frames. That is the refutation of Goranko's Conjecture 4.5 (Chapter 13). A **never realised** type can be a genuinely new axiom.
+
+**3. $t_0=(0,\{(0,\{g_0,d_1,e_0\})\})$.** "$r$ has colour 0, and every successor of $r$ has colour 0 and sees $D$ and $E$ but not $G$." Its criterion: $U=\{g_0,d_1,e_0\}$, and $(0,U)$ is the single member of $T$, so the central point plays it. In a random frame: take $D$ to be a large independent set $S$, about $\log_2 n$ points; take $r$ of colour 0 outside it; colour so that every successor of $r$ has colour 0, sees $D$ and some $e_0$ point, and sees no $g_1$ point. S222 shows that a second-moment argument finds such a configuration with probability tending to 1, and a frame with 16 non-central points read off from it is not absent. So $\neg\hat t_0\notin\mathrm{ML}^{\mathrm{as}}$ and $\notin\Lambda$. This is the typical **realised** type.
+
+### The three outcomes, and what they mean for the logic
+
+| outcome for $\tau$ | method | consequence |
+|---|---|---|
+| **never realised**: $\Pr(\text{some colouring realises }\tau)\to0$ | a first moment over the set $D$ and the special points that tends to 0 (S220, S221, S236, S239, S246, …) | $\neg\hat\tau\in\mathrm{ML}^{\mathrm{as}}$, often a new axiom outside $L$ (S216, S217, S225) |
+| **realised by a frame that is not absent** | a second moment showing random frames realise $\tau$ (at all sizes, along a sequence, or in windows), and a finite frame read off from the configuration that is not absent (S222 to S250) | $\neg\hat\tau\notin\mathrm{ML}^{\mathrm{as}}$ and $\notin\Lambda$ |
+| **critical** (unclassified) | the first moment sits exactly at the edge, like $T_2$: neither method closes yet | open |
+
+**The finite frame property on this fragment** (S218) holds iff no type ends up with "realised by some finite frame with a central point, but only by absent ones, and still not almost surely unrealised". Classifying every one of the 65,761 types into the first two rows would prove $\mathrm{ML}^{\mathrm{as}}=\Lambda$ on depth 3 with one variable.
+
+### Where the classification stands
+
+The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read **22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified**. Theorem 250, once integrated, brings the unclassified to 645.
+
+The unclassified types all contain $g_1$. The ones that are still open, rather than critical, are sorted by the 2-type that the bulk of $r$'s successors is forced to take:
+
+- pattern (A): the bulk is $X=(0,\{g_0,g_1,d_1\})$, which is $A$ above;
+- pattern (B): the realisation needs a nearly dominating set of $e_0$ points together with a nearly dominating set $D$ of $d_1$ points;
+- pattern (C): proved never realised by S236.
+
+What is left is a few hundred critical types of the kind of $T_2$, 316 open types of pattern (B) and 28 of pattern (A).
