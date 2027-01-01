@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-251 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-252 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1115,5 +1115,33 @@ SPECS = {
                       'a family F_B over the borderline pairs, one not absent by pigeonhole.',
         used_by='the 40 pool-LD edge zeros of the 457 new in logic.md §7; their formulae ∉ ML^as and '
                 '∉ Λ, ML^d open; realised: 42,618 → 42,658, unclassified 645 → 605',
+    ),
+    252: dict(
+        kind='Theorem', title='A critical independent set with a steered colour-1 block: 124 of R2',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 225, 62, 100, 46, 'G', 'log k − log log k', 'green'),
+            ('blob', 'E', 225, 215, 100, 46, 'E', '≈ log k, e₀', 'blue'),
+            ('dot', 'r', 45, 170, '', 'ink'), ('text', 33, 175, 'r', 12, 'end'),
+            ('dot', 'w', 140, 170, '', 'ink'), ('text', 140, 192, 'w: cut 2', 11, 'middle'),
+            ('some', 'r', 'S'), ('none', 'S', 'r'), ('all', 'r', 'w'),
+            ('none', 'w', 'S'), ('all', 'w', 'G'), ('some', 'r', 'G'),
+            ('all', 'S', 'E'), ('none', 'E', 'G'),
+        ],
+        left_heading='Example τ_252: r_S = r_G = 1, W = {(1,{g₀,g₁,e₀})}',
+        left_caption='The core (S, r, w) at θ* = 2 does not mention G; '
+                     'G is steered afterwards and E is what misses S and G.',
+        right=[
+            ('plot', 40, 62, 340, 95, [curve(lambda x: (1 + math.log(x) - x) / math.log(2), 0.5, 1.6, -0.9, 0.1)],
+             'x = θ/θ*', 'core: Ψ(id) = (1 + ln x − x)/ln 2, tangent at θ* = 2; a = 3/2 for all',
+             [(at(1, 0.5, 1.6), '1')], at(0, -0.9, 0.1)),
+            ('bars', 40, 182, 340, 40, [60 / 64, 64 / 64, 22 / 64, 38 / 64, 40 / 64, 24 / 64],
+             ['w* sees E: 60', 'w* not: 64', 's = 2, 3: 22', 's = 4: 38', 's = 5: 40', 's = 6, 7: 24']),
+            ('math', 20, 262, '(K2): one cut 2, none 0;  G: C(N, h) pays e^(−μ₁)', 11),
+        ],
+        right_caption='Windows |n/(2k2^k) − 1| ≤ c₀√(ln k/k), c₀ < √3; frames F⁺, F⁻ on either side '
+                      'of the shifted sizes, no family, no pigeonhole.',
+        used_by='124 of the 252 types of R2 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, ML^d open; '
+                'realised: 42,658 → 42,782, unclassified 605 → 481; the 128 of R2 need a truncation',
     ),
 }

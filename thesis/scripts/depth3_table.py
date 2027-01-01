@@ -36,6 +36,11 @@
 #   Theorem 249(B) for Sigma_X with the pool made large to ceil(log n + log log k) + 1 points, theta* q_X = 1/2, and one
 #   inert witness that thins it by one point; run last, on the 40 pool-LD edge zeros of R1 left by Theorem 250; realised
 #   only in windows of density 0, by frames that are not absent; a row of their own),
+#   those of Theorem 252 (thm252_check.py: a critical independent set S at theta* = 2 with r forbidden every point without
+#   an arrow into S (the core, Theorem 247's Lemma 1^0 at margin 0, exactly one special point of cut 2, order a = 3/2),
+#   and a colour-1 block G of about log k - log log k points steered afterwards by a second moment over its choices; run
+#   last, on the 252 types of the group R2 of the 457; the 124 that need no truncation; realised only in windows of
+#   density 0, by frames that are not absent; a row of their own),
 #   and T2, T3, T4 (Theorems 214, 212) tau2 (Theorem 230) and its siblings (Theorem 231), psi1 and psi2 (Theorems 233, 234), upsilon2, upsilon3, psi3 (Theorems 235, 238);
 #   the rest unclassified, by verdict of Theorem 220.
 # Usage: python3 depth3_table.py [schemes.pkl]  (the schemes of Theorem 223 are computed if not given; with Theorems 239
@@ -72,7 +77,13 @@
 # if it exists (else from Theorem 250's splits; with the option --fresh251 they are recomputed with
 # depth3_critical_457.seeded_zero_splits) and re-certifies every one in exact arithmetic with thm251_check.decide (the
 # scheme rebuilt closes T (K1), q_D > 1/2, one inert witness, q_X = 2q, theta* q_X < 1, (K2^L) and the order a of
-# Sigma_X by thm249_check.certify in mode L, (K3^L) a_L > 0 exactly) and the 3-type at r on the frame F_0, compressed)
+# Sigma_X by thm249_check.certify in mode L, (K3^L) a_L > 0 exactly) and the 3-type at r on the frame F_0, compressed;
+# the Theorem 252 step reads the schemes of the 252 types of R2 from the cache of thm252_check.py (scratch
+# t252/results.pkl, the schemes with (K1) and (K2) of every normal form) if it exists (with the option --fresh252, or
+# without the cache, they are recomputed with thm252_check.schemes_fast), checks them against schemes_fast, and
+# re-certifies every passing scheme in exact arithmetic (thm252_check.certify over all partial injections: (K2) every
+# pattern Psi >= 0 with the zeros exactly the tangent ones, (K3) the order a > 0) and the 3-type at r on the frame F^+
+# of part (b); seconds)
 import sys, os, pickle, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from thm220_check import classify, normalise, enumerate_types, G0, G1, D1, E0
@@ -193,6 +204,29 @@ def thm251_recertify(a):
     assert d['worst'] is None or d['worst'] > 0
     assert thm240_check.normalise(T250.frame_type(t, d, 1)) == t      # tau at r on F_0
     return t, (True, str(d['theta']), str(d['a']), round(float(d['aL']), 6), str(d['x']), d['m'])
+def thm252_recertify(a):
+    """EXACT certification of Theorem 252 on a type of the group R2 of the 457: the schemes with (K1) and (K2) recomputed
+    by thm252_check.schemes_fast (the closure T'(Sigma) = T, exactly one special point of cut 2 and none of cut 0) and
+    compared with the given ones (from the cache of thm252_check.py or recomputed); for the canonical scheme and every
+    other one, thm252_check.certify over all partial injections (every pattern Psi(mu, 2) = alpha + beta/ln 2 >= 0
+    decided exactly, the zeros exactly the tangent patterns, the order a > 0); for a pass the 3-type at r, compressed, on
+    the frame F^+ of part (b). Returns, for a pass, (a, the cut-2 witness, the number of special points, colour of r,
+    cut of r)."""
+    import thm252_check as T252
+    t, ss = a
+    ss2 = T252.schemes_fast(t)
+    assert sorted(ss2) == sorted(ss)
+    if not ss2:
+        return t, (False, 'no scheme with (K1) and (K2)')
+    sch = T252.canonical(ss2)
+    P = T252.specials(t[0], *sch)
+    cert = T252.certify(P)
+    if not cert['ok']:
+        return t, (False, cert.get('why'))
+    assert all(T252.certify(T252.specials(t[0], *s))['ok'] for s in ss2)
+    assert sum(1 for p in P if p['cut'] == 2) == 1 and all(p['cut'] in (1, 2) for p in P)
+    assert T252.frame(t, sch, '+')['ok']                              # tau at r on F^+
+    return t, (True, str(cert['a']), next(p['name'] for p in P if p['cut'] == 2), len(P), t[0], P[0]['cut'])
 
 def main():
     here = os.path.dirname(os.path.abspath(__file__))
@@ -204,8 +238,9 @@ def main():
     fresh249 = '--fresh249' in sys.argv
     fresh250 = '--fresh250' in sys.argv
     fresh251 = '--fresh251' in sys.argv
+    fresh252 = '--fresh252' in sys.argv
     sys.argv = [a for a in sys.argv if a not in ('--fresh247', '--freshws', '--freshpb', '--fresh248', '--fresh249', '--fresh250',
-                                                 '--fresh251')]
+                                                 '--fresh251', '--fresh252')]
     if len(sys.argv) > 1: res = pickle.load(open(sys.argv[1], 'rb'))
     else: res = {t: s for t in N for s in [criterion(t)] if s}
     from multiprocessing import Pool
@@ -468,6 +503,35 @@ def main():
     for t in p251: why250[t] = 'Theorem 251'
     g261 = collections.Counter(v for t, v in why250.items() if t not in p251)
     assert g261 == {'R1 without a split at 0': 9, 'R2': 252}, g261
+    # the Theorem 252 step (thm252_check.py), on the 252 types of the group R2 of the 457
+    R2_252 = sorted((t for t in c457 if G457[t] == 'R2'), key=str)
+    assert len(R2_252) == 252 and not (set(R2_252) & (p250 | p251))
+    c252 = os.path.join(thm240_check.SCR, 't252', 'results.pkl')
+    if not fresh252 and os.path.exists(c252):
+        _res252 = pickle.load(open(c252, 'rb'))
+        S252 = {t: _res252[t] for t in R2_252}
+        del _res252
+        print('Theorem 252 read from %s: the schemes of %d types' % (c252, len(S252)))
+    else:
+        import thm252_check
+        S252 = {t: thm252_check.schemes_fast(t) for t in R2_252}
+    with Pool(PROCS) as _p: a252 = dict(_p.map(thm252_recertify, [(t, S252[t]) for t in R2_252], chunksize=4))
+    p252 = {t for t in R2_252 if a252[t][0]}
+    assert not (p252 & (n239 | n246 | known | set(res) | set(own) | r226 | r227 | r240 | r241 | r242 | r243 | r244 | r245
+                        | set(f247) | set(fws) | set(p223) | set(p226) | p248 | p249 | p250 | p251))   # none proved never, none counted before
+    C457 = pickle.load(open(os.path.join(thm240_check.SCR, 'c457', 'results.pkl'), 'rb'))
+    assert p252 == {t for t in R2_252 if C457[t]['p3_untrunc'] > -1e-7} and len(p252) == 124   # the scoping's 124 without the truncation
+    del C457
+    assert {a252[t][1] for t in p252} == {'3/2'} and {(a252[t][4], a252[t][5]) for t in p252} == {(1, 1)}
+    assert collections.Counter(a252[t][2] for t in p252) == {'(1,{g0,g1,e0})': 60, '(1,{g0,g1})': 64}
+    assert collections.Counter(a252[t][3] for t in p252) == {2: 4, 3: 18, 4: 38, 5: 40, 6: 20, 7: 4}
+    d252 = os.path.join(thm240_check.SCR, 't252', 'thm252_passed.pkl')
+    if os.path.exists(d252):
+        D252 = pickle.load(open(d252, 'rb'))                           # the passes recorded by thm252_check.py
+        assert set(D252) == p252 and all(str(D252[t]['a']) == a252[t][1] and D252[t]['nsp'] == a252[t][3] for t in p252)
+    for t in p252: why250[t] = 'Theorem 252'
+    g137 = collections.Counter(v for t, v in why250.items() if t not in p251 and t not in p252)
+    assert g137 == {'R1 without a split at 0': 9, 'R2': 128}, g137
     for t, v in rest:
         if t in f247: rows['not absent'] += 1; sub['not absent: Theorem 247'] += 1; sub['not absent: Theorem 247, unclassified before as ' + v] += 1
         elif t in new246: rows['never'] += 1; sub['never: Theorem 246'] += 1
@@ -478,6 +542,7 @@ def main():
         elif t in p249: rows['not absent'] += 1; sub['not absent: Theorem 249'] += 1; sub['not absent: Theorem 249, ' + a249[t][0]] += 1
         elif t in p250: rows['not absent'] += 1; sub['not absent: Theorem 250'] += 1; sub['not absent: Theorem 250, ' + a250[t][1]] += 1
         elif t in p251: rows['not absent'] += 1; sub['not absent: Theorem 251'] += 1; sub['not absent: Theorem 251, theta* = ' + a251[t][1]] += 1
+        elif t in p252: rows['not absent'] += 1; sub['not absent: Theorem 252'] += 1; sub['not absent: Theorem 252, cut-2 witness ' + a252[t][2]] += 1
         else:
             rows['unclassified'] += 1; sub['unclassified: ' + v] += 1
             sub['unclassified by kind: ' + (K[t] if K[t] != 'critical, no zero' else 'critical, no zero scheme, ' + why250[t])] += 1
@@ -507,14 +572,18 @@ def main():
           dict(sorted(collections.Counter(a251[t][1] for t in p251).items())), dict(sorted(collections.Counter(a251[t][2] for t in p251).items())),
           dict(sorted(collections.Counter(a251[t][3] for t in p251).items())), sorted({a251[t][4] for t in p251}),
           dict(sorted(collections.Counter(a251[t][5] for t in p251).items()))))
-    unc5 = [t for t in unc4 if t not in p250 and t not in p251]
+    print('    Theorem 252: %d (R2 without the truncation; theta* = 2, a %s, cut-2 witness %s, special points %s; realised only'
+          ' in windows of density 0)' % (len(p252), dict(sorted(collections.Counter(a252[t][1] for t in p252).items())),
+          dict(sorted(collections.Counter(a252[t][2] for t in p252).items())), dict(sorted(collections.Counter(a252[t][3] for t in p252).items()))))
+    unc5 = [t for t in unc4 if t not in p250 and t not in p251 and t not in p252]
     kc = collections.Counter(K[t] for t in unc5)
-    print('    unclassified by kind: %s; the critical ones without a zero scheme: %s' % (dict(sorted(kc.items())), dict(sorted(g261.items()))))
+    print('    unclassified by kind: %s; the critical ones without a zero scheme: %s' % (dict(sorted(kc.items())), dict(sorted(g137.items()))))
     assert len(fws) == 765 and dict(indep) == {'240': 100, '241': 280, '242': 427, '243': 501, '244': 241, '245': 17, '247': 12}
     assert dict(collections.Counter(fws.values())) == {'240': 100, '241': 180, '242': 147, '243': 74, '244': 241, '245': 13, '247': 10}
     assert len(margin0) == 10 and indep['247'] == 12   # 2 of the 12 passes of 247 also pass a theorem with a positive margin
-    assert kc == {'open (B)': 316, 'critical, no zero': 261, 'open (A)': 28}, kc   # no zero scheme left; 261 = 457 - 156 - 40
-    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42658, 605)
+    assert kc == {'open (B)': 316, 'critical, no zero': 137, 'open (A)': 28}, kc   # no zero scheme left; 137 = 457 - 156 - 40 - 124
+    assert (rows['never'], rows['not absent'], rows['unclassified']) == (22498, 42782, 481)
+    assert sub['not absent: Theorem 252'] == 124
     assert sub['not absent: Theorem 251'] == 40 and sub['not absent: Theorem 251, theta* = 4'] == 22 and sub['not absent: Theorem 251, theta* = 8'] == 18
     assert sub['not absent: Theorem 250'] == 156 and sub['not absent: Theorem 250, interior'] == 48 and sub['not absent: Theorem 250, boundary'] == 108
     assert sub['not absent: pattern (B) scoping, Theorem 223 with h = 0'] == 15 and sub['not absent: pattern (B) scoping, Theorem 226 with s = 0'] == 2
