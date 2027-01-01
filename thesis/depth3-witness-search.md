@@ -26,7 +26,7 @@ Background: [Theorems 240](statements/240-a-two-block-realisation-criterion.md) 
 - **What is left: 1,070 types**, "left" meaning no pass for any $W$ at the $\theta$, $a$, $\beta$ tried.
   - 477 of pattern (B) and the 2 that do not force $d_1$: no closing scheme with any builder for any $W$. (*Later, 31 December 2026:* see the pattern-(B) scoping, [depth3-pattern-b-scoping.md](depth3-pattern-b-scoping.md): the obstruction is structural (exact), 15 of the 477 satisfy Theorem 223 as stated with $h=0$ and the 2 satisfy Theorem 226 with $s=0$; adopted in the table (HISTORY, step 376), which then read 22,498 / 42,210 / 1,053; after [Theorem 248](statements/248-theorem-223-with-overlap-patterns-and-a-pool-large-deviation.md), which realises 146 more of the 477 (HISTORY, step 379), 22,498 / 42,358 / 905.)
   - 457 critical types without a zero: best values between $-0.501$ and $-0.024$.
-  - 84 boundary zeros and 20 pool-LD zeros: value exactly 0, but not of Theorem 247's interior form.
+  - 84 boundary zeros and 20 pool-LD zeros: value exactly 0, but not of Theorem 247's interior form. (*Later, 1 January 2027:* all 104 are realised by [Theorem 249](statements/249-the-two-block-criterion-at-margin-zero-at-the-edge-of-the-pool.md), Theorem 247 at the edge of the pool with Theorem 213's shift and with the pool's large deviation, in windows or along shifted sizes of density 0 (HISTORY, step 382); the table then reads 22,498 / 42,462 / 801.)
   - 30 open types of pattern (A): best values between $-1.055$ and $-0.261$.
 - **Controls:** all pass (section 3):
   - the prefilter agrees with the builder on every subset (C1);

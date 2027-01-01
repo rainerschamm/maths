@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-248 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-249 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1028,5 +1028,33 @@ SPECS = {
                       '(Lemma R). 106 of the 148 at all sizes; 148 is a lower bound (search not exhaustive).',
         used_by='148 types new in the table of logic.md §7 (146 of pattern (B), 2 open of (A), 106 at all sizes); '
                 'their formulae ∉ ML^as and ∉ Λ; realised: 42,210 → 42,358',
+    ),
+    249: dict(
+        kind='Theorem', title='At the edge of the pool: the last 104 zeros realised',
+        left=[
+            ('blob', 'S', 220, 70, 110, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'G', 220, 200, 120, 50, 'pool G', 'mean θqk = k at θ*', 'green'),
+            ('dot', 'r', 60, 70, '', 'ink'), ('text', 45, 75, 'r', 13, 'end'),
+            ('dot', 'w', 60, 200, '', 'ink'), ('text', 45, 205, 'w', 13, 'end'),
+            ('none', 'r', 'S'), ('some', 'w', 'S'), ('loop', 'S', 'none'),
+            ('text', 60, 130, 'r, w: colour 1', 11, 'middle'),
+            ('text', 60, 146, 'w excluded from G', 11, 'middle'),
+        ],
+        left_heading='example: θ* = 2 = 1/q, r ↦ r tangent, a = 1/2',
+        left_caption='At θ* = 1/q the pool has mean k < log n; the sizes are '
+                     'shifted up by 1 + ε_k, ε_k√k → ∞ (Theorem 213).',
+        right=[
+            ('plot', 40, 62, 340, 95, [curve(lambda x: (1 + math.log(x) - x) / math.log(2), 0.5, 1.6, -0.9, 0.1),
+                                       curve(lambda x: 2 * (1 + math.log(x) - x) / math.log(2), 0.5, 1.6, -0.9, 0.1)],
+             'y = θ/θ*', 'boundary (blue): (1 + ln y − y)/ln 2; LD (orange): twice',
+             [(at(1, 0.5, 1.6), '1')], at(0, -0.9, 0.1)),
+            ('bars', 40, 182, 340, 40, [8 / 30, 16 / 30, 30 / 30, 30 / 30, 20 / 30],
+             ['a = 1/2: 8', '3/2: 16', '5/2: 30', '7/2: 30', 'pool-LD: 20']),
+            ('math', 20, 262, '(A) c₀ < √(2a);  (B) a_L = a − 1/2 − log(1/x*) > 0', 11),
+        ],
+        right_caption='(A) 84 boundary zeros: Lemma 1⁰ of Theorem 247 unchanged, Lemma 2ᴮ for the pool. '
+                      '(B) 20 pool-LD zeros (θ* = 4, x* = 1/2): h = ⌈log n + log log k⌉, a family of frames F_B.',
+        used_by='104 types new in the table of logic.md §7 (all critical; none with a zero scheme left); their formulae '
+                '∉ ML^as and ∉ Λ, ML^d open; realised: 42,358 → 42,462, unclassified 905 → 801',
     ),
 }
