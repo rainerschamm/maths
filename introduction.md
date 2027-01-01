@@ -9,6 +9,7 @@ Contents:
 3. How the characteristic formula of a frame is built
 4. Lemma 2.2, with a detailed proof
 5. Formulae with one variable, part 1: colours and 1-types
+6. Formulae with one variable, part 2: 2-types
 
 ---
 
@@ -497,3 +498,171 @@ In the five-point example, $D=\{a\}$: $a$ has no loop and sees no colour-1 point
 At depth 1 nothing surprising happens. In a large random frame every 1-type allowed above occurs under a suitable colouring, so random frames validate the same depth-1 formulae as all frames with a central point. S205 extends this to depth 2: there all four logics ($\mathrm{ML}^{\mathrm r}$, $L$, $\mathrm{ML}^{\mathrm{as}}$ and $\Lambda$) agree.
 
 The differences start at depth 3. There a point's type records the 1-types of its successors' successors, and whether random frames can realise a given pattern becomes a delicate counting question about independent sets like $D$. The next part will do for **2-types** what this part did for 1-types. A 2-type is a colour together with the set of 1-types among the successors. Since every point sees the central point of type $g_0$, there are exactly 16 of them.
+
+---
+
+## 6. Formulae with one variable, part 2: 2-types
+
+*Added 1 January 2027 by an AI session from a conversation with the author; not reviewed by a person.*
+
+This part goes one level up. A 1-type told us what a point sees one step ahead. A 2-type tells us which **1-types** it sees one step ahead, and so what it knows two steps ahead.
+
+### Definition
+
+The **2-type** of a point is the pair
+
+$$
+(c,S),\qquad c=\text{its colour},\qquad S=\text{the set of 1-types of its successors}.
+$$
+
+Its characteristic formula follows the same pattern as before, one level up:
+
+$$
+\widehat{(c,S)} \;=\; \ell_c\;\wedge\;\bigwedge_{t\in S}\Diamond\hat t\;\wedge\;\Box\bigvee_{t\in S}\hat t .
+$$
+
+Here $\hat t$ is the characteristic formula of the 1-type $t$, of depth 1, so $\widehat{(c,S)}$ has depth 2. As at depth 1, every formula of depth at most 2 in $p$ is equivalent to the disjunction of the 2-types at which it holds (S206).
+
+**A 2-type determines the 1-type.** The colours of a point's successors are the colours of the 1-types in $S$. So a point of 2-type $(c,S)$ has 1-type $(c,\mathrm{col}(S))$, where $\mathrm{col}(S)$ is the set of colours occurring in $S$.
+
+For example, a point of 2-type $(1,\{g_0,e_0\})$ has colour 1 and successors of colours $\{0\}$ only (both $g_0$ and $e_0$ have colour 0), so its 1-type is $(1,\{0\})=d_1$.
+
+### How many 2-types?
+
+On frames where every point has a successor, $S$ is a non-empty set of the six 1-types, so there are $2\cdot(2^6-1)=126$ 2-types.
+
+On frames with a **central point** $c$ of colour 0, two facts cut this down:
+
+1. Only $g_0,g_1,d_1,e_0$ occur as 1-types (Section 5), so $S\subseteq\{g_0,g_1,d_1,e_0\}$.
+2. Every point sees $c$, and $c$ has type $g_0$ (when both colours occur). So $g_0\in S$ **always**.
+
+So a 2-type is a colour together with any subset of $\{g_1,d_1,e_0\}$ added to $g_0$. That gives $2\cdot2^3=$ **16 2-types**.
+
+### The sixteen, as three bits
+
+Recall the picture of Section 5. Fix a colouring, let $W$ be the points of colour 1 and $M$ the points that see no colour 1. Three sets of points carry the types other than $g_0$:
+
+```
+   G = g₁ points = W \ M       (colour 1, see colour 1)
+   D = d₁ points = W ∩ M       (colour 1, see no colour 1)      an independent set
+   E = e₀ points = M \ W       (colour 0, see no colour 1)
+```
+
+Every point sees the central point, so it sees $g_0$. Its 2-type is its colour plus **three bits**: does it have a successor in $G$, in $D$, in $E$?
+
+```
+                          sees G?   sees D?   sees E?
+   point v  ─────────→     g₁ ∈ S    d₁ ∈ S    e₀ ∈ S        plus its colour c
+```
+
+Here are all sixteen, with the point's own 1-type and the names used in parts of the repository. The names are not uniform across all files, and the explicit form $(c,S)$ is always unambiguous.
+
+| colour | $S$ | bits (G, D, E) | own 1-type | name(s) used |
+|---|---|---|---|---|
+| 0 | $\{g_0\}$ | 0 0 0 | $e_0$ | $C'$ |
+| 0 | $\{g_0,e_0\}$ | 0 0 1 | $e_0$ | |
+| 0 | $\{g_0,d_1\}$ | 0 1 0 | $g_0$ | $A'$ |
+| 0 | $\{g_0,d_1,e_0\}$ | 0 1 1 | $g_0$ | |
+| 0 | $\{g_0,g_1\}$ | 1 0 0 | $g_0$ | $A^\circ$ |
+| 0 | $\{g_0,g_1,e_0\}$ | 1 0 1 | $g_0$ | $Y^e$ |
+| 0 | $\{g_0,g_1,d_1\}$ | 1 1 0 | $g_0$ | $A$, $X$ |
+| 0 | $\{g_0,g_1,d_1,e_0\}$ | 1 1 1 | $g_0$ | $A^e$, $X^e$ |
+| 1 | $\{g_0\}$ | 0 0 0 | $d_1$ | $C$ |
+| 1 | $\{g_0,e_0\}$ | 0 0 1 | $d_1$ | |
+| 1 | $\{g_0,d_1\}$ | 0 1 0 | $g_1$ | $B'$ |
+| 1 | $\{g_0,d_1,e_0\}$ | 0 1 1 | $g_1$ | |
+| 1 | $\{g_0,g_1\}$ | 1 0 0 | $g_1$ | $B$ |
+| 1 | $\{g_0,g_1,e_0\}$ | 1 0 1 | $g_1$ | $B^e$ |
+| 1 | $\{g_0,g_1,d_1\}$ | 1 1 0 | $g_1$ | $B^d$ |
+| 1 | $\{g_0,g_1,d_1,e_0\}$ | 1 1 1 | $g_1$ | |
+
+Two things to notice:
+
+- **The own 1-type is read off the first two bits.** A point that sees neither $G$ nor $D$ sees no colour 1. It is therefore in $M$: of type $e_0$ if it has colour 0 and $d_1$ if it has colour 1. Every other point is $g_0$ or $g_1$.
+- **Consistency comes for free.** A point of type $d_1$ must have 2-type $(1,\{g_0\})$ or $(1,\{g_0,e_0\})$. It cannot see $D$, since $D$ is independent, and it cannot see $G$, since it sees no colour 1. The table respects this automatically.
+
+### Worked example 1: the five-point frame of Section 5
+
+Recall: central $c$ (colour 0); $a,b$ of colour 1; $e,f$ of colour 0; extra arrows $b\to a$ and $f\to a$. Here $G=\{b\}$, $D=\{a\}$, $E=\{e\}$.
+
+```
+              ┌───┐
+              ↓   │
+   ┌────────→ ○ c ┘ ←────────┐        every point ↔ c
+   │          ↑   ↑          │
+   │          │   │          │
+ ● a ←───── ● b   ○ e        ○ f
+  d₁          g₁    e₀       g₀
+   ↑                         │
+   └─────────────────────────┘        f → a
+```
+
+| point | successors (1-types) | $S$ | 2-type | name |
+|---|---|---|---|---|
+| $c$ | $c\,(g_0), a\,(d_1), b\,(g_1), e\,(e_0), f\,(g_0)$ | $\{g_0,g_1,d_1,e_0\}$ | $(0,\{g_0,g_1,d_1,e_0\})$ | $A^e$ |
+| $a$ | $c\,(g_0)$ | $\{g_0\}$ | $(1,\{g_0\})$ | $C$ |
+| $b$ | $c\,(g_0), a\,(d_1)$ | $\{g_0,d_1\}$ | $(1,\{g_0,d_1\})$ | $B'$ |
+| $e$ | $c\,(g_0)$ | $\{g_0\}$ | $(0,\{g_0\})$ | $C'$ |
+| $f$ | $c\,(g_0), a\,(d_1)$ | $\{g_0,d_1\}$ | $(0,\{g_0,d_1\})$ | $A'$ |
+
+Check the rule "own 1-type from the bits": $a$ sees neither $G$ nor $D$ and has colour 1, so it is $d_1$. $e$ sees neither and has colour 0, so it is $e_0$. $b$ and $f$ see $D$, so they are $g_1$ and $g_0$. The central point always has 2-type $(0,\Pi)$, where $\Pi$ is the set of all 1-types present. Here that is all four.
+
+### Worked example 2: adding a point
+
+Add a point $h$ of colour 0 with arrows $h\to c$, $c\to h$ (it must be in contact with the central point), $h\to b$ and $h\to e$.
+
+```
+ ● a ←───── ● b ←──────── ○ h ──────→ ○ e
+             g₁            │            e₀
+                           ↓
+                           c   (and c → h)
+```
+
+- $h$ sees $c\,(g_0)$, $b\,(g_1)$ and $e\,(e_0)$. So $S=\{g_0,g_1,e_0\}$, its 2-type is $(0,\{g_0,g_1,e_0\})$, and its 1-type is $g_0$ (it sees both colours).
+- Nothing else changes: only $c$ sees $h$, and $h$ has type $g_0$, which $c$ already saw.
+
+In the bit picture: $h$ sees $G$ and $E$ but **not** $D$. That last bit is where all the difficulty of Chapter 14 lives, as the next subsection explains.
+
+### Depth-2 formulae as sets of 2-types
+
+**Example: $\Box\Diamond p$** ("every successor has a successor of colour 1"). It holds at a point iff every 1-type in $S$ has colour 1 among its successors' colours. Among our four 1-types that is true of $g_0$ and $g_1$, and false of $d_1$ and $e_0$, which see only colour 0. So
+
+$$
+\Box\Diamond p \quad\text{holds at } (c,S)\iff S\subseteq\{g_0,g_1\}\iff\text{the point sees neither } D \text{ nor } E .
+$$
+
+That is 4 of the 16 2-types: $(0,\{g_0\})$, $(0,\{g_0,g_1\})$, $(1,\{g_0\})$, $(1,\{g_0,g_1\})$.
+
+In worked example 1, $\Box\Diamond p$ fails at $c$, $b$ and $f$, because each sees $a\in D$, and $a$ sees only $c$, of colour 0. It holds at $a$ and $e$, which see only $c$, and $c$ sees a colour-1 point.
+
+**Example: $\Diamond\Box\neg p$** ("some successor sees no colour 1"). This holds iff $S$ contains $d_1$ or $e_0$: 12 of the 16.
+
+### Why some 2-types are cheap and others expensive in random frames
+
+Take a random frame with $n$ points and a colouring whose set $D$ has $s$ points. Look at a point $v$ outside $D$.
+
+- The chance that $v$ has **no** arrow into $D$ is $2^{-s}$, one factor $\frac12$ per point of $D$.
+- So the expected number of points that miss $D$ is about $n\,2^{-s}$.
+
+In the theorems of Chapter 14, $D$ (the set $S$ there) has $k\approx\log_2 n$ points, and the sizes are $n\approx\theta\,k\,2^k$. Then
+
+$$
+n\,2^{-k}\approx\theta k\approx\theta\log_2 n :
+$$
+
+**only about $\theta\log_2 n$ points miss $D$**, out of $n$. For example, with $k=10$ and $\theta=2$ we get $n=2\cdot10\cdot2^{10}=20{,}480$ points, of which only about 20 miss $D$.
+
+This splits the sixteen 2-types into two kinds:
+
+| kind | 2-types | how many points can have it |
+|---|---|---|
+| **bulk** | those with $d_1\in S$ (the second bit is 1) | almost all points: nearly every point sees $D$ |
+| **rare** | those with $d_1\notin S$, such as $A^\circ=(0,\{g_0,g_1\})$, $B=(1,\{g_0,g_1\})$, $Y^e$, $B^e$, and the 2-types of $D$ and $E$ themselves | only about $\theta\log_2 n$ points |
+
+So a 3-type that asks its point $r$ to see successors of rare 2-types is a statement about a few special points that must miss $D$. Each special point costs a factor $2^{-k}=\theta k/n$ for every extra set it must avoid: cheap to choose (there are $n$ candidates), expensive to constrain. Whether the total count of configurations grows or shrinks with $n$ is the first-moment calculation behind "never realised" (the count shrinks) and "critical" (it sits exactly at the edge, like $T_2$). The other bits play the same game one level further: seeing $E$ needs $E$ to be large enough to be seen, and $E$ consists of colour-0 points that miss all of $W$.
+
+### Depth 2 decides nothing yet
+
+At depth 2 every one of the 16 2-types occurs in a large random frame under a suitable colouring. The rare ones need only a few points, and a random frame has plenty of candidates. This is why all four logics agree at depth 2 (S205).
+
+The tension appears only at depth 3, when one point $r$ must see **several** 2-types at once, some of them rare, while its other successors are forbidden certain 2-types. That is a 3-type $(c,T)$, $T$ a set of these sixteen. S219 shows exactly which of the $2\cdot2^{16}$ candidates can occur in frames with a central point: 131,520 of them, which is **65,761 normal forms** up to exchanging the colours. That will be the next part.
