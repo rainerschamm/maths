@@ -493,6 +493,29 @@ In a random frame a given set of $s$ points is independent with probability $2^{
 
 In the five-point example, $D=\{a\}$: $a$ has no loop and sees no colour-1 point. The $e_0$ point $e$ and the $d_1$ point $a$ make up $M$, and $b$ and $f$ are the points that "see into" $D$.
 
+### Table: the 1-types, their formulae, and $\mathrm{ML}^{\mathrm{as}}$
+
+What does "this type is part of $\mathrm{ML}^{\mathrm{as}}$" mean? The characteristic formula $\hat t$ itself is never almost surely valid: it fixes the colour of the point, and the opposite colouring falsifies it. The formula that matters is its negation,
+
+$$
+\neg\hat t \;=\;\text{"no point has 1-type } t\text{"},
+$$
+
+which is in $\mathrm{ML}^{\mathrm{as}}$ exactly when, with probability tending to 1, **no colouring** of a random frame gives any point the 1-type $t$. So the last column asks: *is $t$ almost surely impossible?* The answers rest on two facts about a random frame with $n$ points, each with probability tending to 1: every point has a successor (it fails with probability at most $n2^{-n}$), and some point has no loop.
+
+| 1-type $t$ | $\hat t$ | $\neg\hat t\in\mathrm{ML}^{\mathrm{as}}$? | why |
+|---|---|---|---|
+| $(0,\emptyset)$ | $\neg p\wedge\Box\bot$ | **yes** | $t$ is a dead end, and random frames have none (this is $\Diamond\top$, already in $\mathrm{ML}^{\mathrm r}$) |
+| $(1,\emptyset)$ | $p\wedge\Box\bot$ | **yes** | the same |
+| $(0,\{0\})=e_0$ | $\neg p\wedge\Box\neg p$ | no | colour every point 0 |
+| $(1,\{1\})$ | $p\wedge\Box p$ | no | colour every point 1 |
+| $(0,\{1\})$ | $\neg p\wedge\Box p$ | no | take a point $v$ without a loop; colour $v$ 0 and all other points 1 |
+| $(1,\{0\})=d_1$ | $p\wedge\Box\neg p$ | no | take $v$ without a loop; colour $v$ 1 and all other points 0 |
+| $(0,\{0,1\})=g_0$ | $\neg p\wedge\Diamond p\wedge\Diamond\neg p$ | no | colour $v$ 0, one successor of $v$ 1 and everything else 0 ($v$ has many successors) |
+| $(1,\{0,1\})=g_1$ | $p\wedge\Diamond p\wedge\Diamond\neg p$ | no | colour $v$ 1, one successor 1 and the others 0 |
+
+So at depth 1 the only types that $\mathrm{ML}^{\mathrm{as}}$ rules out are the dead ends. That is already true in the countable random frame, so at depth 1 $\mathrm{ML}^{\mathrm{as}}=\mathrm{ML}^{\mathrm r}$. A depth-1 formula is in $\mathrm{ML}^{\mathrm{as}}$ iff it holds at all six serial 1-types. For example, $\Diamond p\to p$ fails at two of them, so it is not in $\mathrm{ML}^{\mathrm{as}}$, while $\Diamond p\vee\Diamond\neg p$ (i.e. $\Diamond\top$) holds at all six and is in it.
+
 ### What depth 1 does and does not decide
 
 At depth 1 nothing surprising happens. In a large random frame every 1-type allowed above occurs under a suitable colouring, so random frames validate the same depth-1 formulae as all frames with a central point. S205 extends this to depth 2: there all four logics ($\mathrm{ML}^{\mathrm r}$, $L$, $\mathrm{ML}^{\mathrm{as}}$ and $\Lambda$) agree.
@@ -660,6 +683,66 @@ This splits the sixteen 2-types into two kinds:
 | **rare** | those with $d_1\notin S$, such as $A^\circ=(0,\{g_0,g_1\})$, $B=(1,\{g_0,g_1\})$, $Y^e$, $B^e$, and the 2-types of $D$ and $E$ themselves | only about $\theta\log_2 n$ points |
 
 So a 3-type that asks its point $r$ to see successors of rare 2-types is a statement about a few special points that must miss $D$. Each special point costs a factor $2^{-k}=\theta k/n$ for every extra set it must avoid: cheap to choose (there are $n$ candidates), expensive to constrain. Whether the total count of configurations grows or shrinks with $n$ is the first-moment calculation behind "never realised" (the count shrinks) and "critical" (it sits exactly at the edge, like $T_2$). The other bits play the same game one level further: seeing $E$ needs $E$ to be large enough to be seen, and $E$ consists of colour-0 points that miss all of $W$.
+
+### Table: the sixteen 2-types, their formulae, and $\mathrm{ML}^{\mathrm{as}}$
+
+For the 2-types we write the characteristic formulae with the four 1-type formulae of the previous table as building blocks:
+
+$$
+\hat g_0=\neg p\wedge\Diamond p\wedge\Diamond\neg p,\quad
+\hat g_1=p\wedge\Diamond p\wedge\Diamond\neg p,\quad
+\hat d_1=p\wedge\Box\neg p,\quad
+\hat e_0=\neg p\wedge\Box\neg p .
+$$
+
+For example, written out in full:
+
+$$
+\widehat{(0,\{g_0,d_1\})}=\neg p\wedge\Diamond(\neg p\wedge\Diamond p\wedge\Diamond\neg p)\wedge\Diamond(p\wedge\Box\neg p)\wedge\Box\big((\neg p\wedge\Diamond p\wedge\Diamond\neg p)\vee(p\wedge\Box\neg p)\big).
+$$
+
+As before, the question is whether $\neg\hat t$ ("no point has 2-type $t$") is in $\mathrm{ML}^{\mathrm{as}}$. For all sixteen the answer is **no**: each is realised in a random frame, with probability tending to 1, by one recipe.
+
+> **Recipe.** Take a point $v$ without a loop, give it the colour $c$, and let $U$ be its set of successors (about $n/2$ points). Colour $U$ with colour 0, except for the designated points below. Then choose, inside $U$, the points that the type asks for:
+>
+> - for $g_1\in S$: a point $u_g$ of colour 1;
+> - for $d_1\in S$: a point $u_d$ of colour 1 without a loop;
+> - for $e_0\in S$: a point $u_e$ of colour 0.
+>
+> Choose them so that $u_d$ and $u_e$ see none of $u_g$, $u_d$, and $v$ if $c=1$. Finally colour with colour 1 a set $H$ of points outside $U\cup\{v\}$ that $u_d$ and $u_e$ do not see (about $n/8$ points). All other points get colour 0.
+>
+> Then $u_g$ has type $g_1$, $u_d$ has type $d_1$, $u_e$ has type $e_0$, and every other point of $U$ sees $H$ and so has type $g_0$.
+
+Each of the few required non-arrows holds for some choice of points with probability tending to 1, since there are many candidates and the arrows are independent.
+
+| $t$ | name | $\hat t$ | $\neg\hat t\in\mathrm{ML}^{\mathrm{as}}$? | why |
+|---|---|---|---|---|
+| $(0,\{g_0\})$ | $C'$ | $\neg p\wedge\Diamond\hat g_0\wedge\Box\hat g_0$ | no | recipe, nothing designated |
+| $(0,\{g_0,e_0\})$ | | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat e_0)$ | no | recipe with $u_e$ |
+| $(0,\{g_0,d_1\})$ | $A'$ | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat d_1\wedge\Box(\hat g_0\vee\hat d_1)$ | no | recipe with $u_d$ |
+| $(0,\{g_0,d_1,e_0\})$ | | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat d_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat d_1\vee\hat e_0)$ | no | recipe with $u_d,u_e$ |
+| $(0,\{g_0,g_1\})$ | $A^\circ$ | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Box(\hat g_0\vee\hat g_1)$ | no | recipe with $u_g$ |
+| $(0,\{g_0,g_1,e_0\})$ | $Y^e$ | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat g_1\vee\hat e_0)$ | no | recipe with $u_g,u_e$ |
+| $(0,\{g_0,g_1,d_1\})$ | $A$, $X$ | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat d_1\wedge\Box(\hat g_0\vee\hat g_1\vee\hat d_1)$ | no | recipe with $u_g,u_d$ |
+| $(0,\{g_0,g_1,d_1,e_0\})$ | $A^e$, $X^e$ | $\neg p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat d_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat g_1\vee\hat d_1\vee\hat e_0)$ | no | recipe with all three |
+| $(1,\{g_0\})$ | $C$ | $p\wedge\Diamond\hat g_0\wedge\Box\hat g_0$ | no | recipe with $c=1$, nothing designated |
+| $(1,\{g_0,e_0\})$ | | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat e_0)$ | no | recipe with $c=1$, $u_e$ |
+| $(1,\{g_0,d_1\})$ | $B'$ | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat d_1\wedge\Box(\hat g_0\vee\hat d_1)$ | no | recipe with $c=1$, $u_d$ |
+| $(1,\{g_0,d_1,e_0\})$ | | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat d_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat d_1\vee\hat e_0)$ | no | recipe with $c=1$, $u_d,u_e$ |
+| $(1,\{g_0,g_1\})$ | $B$ | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Box(\hat g_0\vee\hat g_1)$ | no | recipe with $c=1$, $u_g$ |
+| $(1,\{g_0,g_1,e_0\})$ | $B^e$ | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat g_1\vee\hat e_0)$ | no | recipe with $c=1$, $u_g,u_e$ |
+| $(1,\{g_0,g_1,d_1\})$ | $B^d$ | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat d_1\wedge\Box(\hat g_0\vee\hat g_1\vee\hat d_1)$ | no | recipe with $c=1$, $u_g,u_d$ |
+| $(1,\{g_0,g_1,d_1,e_0\})$ | | $p\wedge\Diamond\hat g_0\wedge\Diamond\hat g_1\wedge\Diamond\hat d_1\wedge\Diamond\hat e_0\wedge\Box(\hat g_0\vee\hat g_1\vee\hat d_1\vee\hat e_0)$ | no | recipe with $c=1$ and all three |
+
+**Which 2-types *are* ruled out?** Among all 126 2-types of frames where every point has a successor, many are impossible in random frames, so their negations are in $\mathrm{ML}^{\mathrm{as}}$. They are already in $\mathrm{ML}^{\mathrm r}$ (S205). The two simplest reasons:
+
+| example $t$ | $\neg\hat t\in\mathrm{ML}^{\mathrm{as}}$? | why |
+|---|---|---|
+| $(0,\{(0,\{1\}),(0,\{0\})\})$: one successor sees only colour 1, another only colour 0 | **yes** | any two points of a random frame have a common successor, which would need both colours (Section 5) |
+| $(1,\{(1,\{0\})\})$: every successor has colour 1 and sees only colour 0 | **yes** | in a random frame every point, including $v$ itself, is a successor of a successor of $v$ (the frame is 2-step complete). So the colours of all points, among them 1 (the colour of $v$), must occur among the successors' successors. But these all have colour 0 |
+| $(0,\{(0,\emptyset)\})$: a successor that is a dead end | **yes** | random frames have no dead ends |
+
+In general, a 2-type $(c,S)$ survives these tests only if no two types in $S$ miss different colours, and the colours $\{c\}\cup\mathrm{col}(S)$ all occur among the sets $K$ of the 1-types in $S$. The sixteen above are what is left in normal form on frames with a central point, and the recipe shows that all of them occur. So at depth 2, as at depth 1, $\mathrm{ML}^{\mathrm{as}}$ rules out only what the countable random frame already rules out. This is S205.
 
 ### Depth 2 decides nothing yet
 
