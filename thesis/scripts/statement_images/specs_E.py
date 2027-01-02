@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-252 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-253 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1143,5 +1143,34 @@ SPECS = {
                       'of the shifted sizes, no family, no pigeonhole.',
         used_by='124 of the 252 types of R2 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, ML^d open; '
                 'realised: 42,658 → 42,782, unclassified 605 → 481; the 128 of R2 need a truncation',
+    ),
+    253: dict(
+        kind='Theorem', title='A truncated second moment for the critical independent set: 64 of R2',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'N', 225, 62, 100, 46, 'N', 'N_S ≥ k points', 'blue'),
+            ('blob', 'G', 225, 215, 100, 46, 'G', 'log k − log log k', 'green'),
+            ('dot', 'r', 45, 170, '', 'ink'), ('text', 33, 175, 'r', 12, 'end'),
+            ('dot', 'w1', 120, 170, '', 'ink'), ('text', 120, 192, 'w₁', 11, 'middle'),
+            ('dot', 'w2', 165, 170, '', 'ink'), ('text', 165, 192, 'w₂', 11, 'middle'),
+            ('some', 'r', 'S'), ('some', 'S', 'r'), ('all', 'r', 'w1'), ('all', 'r', 'w2'),
+            ('none', 'w1', 'S'), ('none', 'w2', 'S'), ('none', 'r', 'N'),
+            ('all', 'w1', 'G'), ('all', 'w2', 'G'),
+        ],
+        left_heading='Example τ_253: r cut 0, w₁ and w₂ cut 2',
+        left_caption='Profile (P): r free into S, two witnesses cut off both ways; '
+                     'the core counts only if N_S ≥ k.',
+        right=[
+            ('plot', 40, 62, 340, 95, [curve(lambda x: (1 + math.log(x) - x) / math.log(2), 0.5, 1.6, -0.9, 0.1)],
+             'x = θ/θ*', 'tangent: Ψ = (1 + ln x − x)/ln 2, a = 5/2; sloped: 0 after truncation',
+             [(at(1, 0.5, 1.6), '1')], at(0, -0.9, 0.1)),
+            ('bars', 40, 182, 340, 40, [32 / 32, 32 / 32, 12 / 32, 20 / 32, 20 / 32, 12 / 32],
+             ['r_G = 0: 32', 'r_G = 1: 32', 's = 3, 4: 12', 's = 5: 20', 's = 6: 20', 's = 7, 8: 12']),
+            ('math', 20, 262, 'sloped: −0.2787 bits untruncated → 0 at N_S ≥ k', 11),
+        ],
+        right_caption='Two-sided window: c₀′ < √2 below, c₀ < √5 above 2k2^k; '
+                      'frame F⁺ of Theorem 252 (F⁻ not claimed).',
+        used_by='64 of the 128 types of R2 left by Theorem 252 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, '
+                'ML^d open; realised: 42,782 → 42,846, unclassified 481 → 417; 64 of R2 need a bounded E',
     ),
 }
