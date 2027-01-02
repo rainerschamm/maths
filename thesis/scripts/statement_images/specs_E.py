@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-254 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-255 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1203,5 +1203,37 @@ SPECS = {
                       'F_B⁺ not absent just above 2k2^k (no frame below).',
         used_by='the last 64 types of R2 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, ML^d open; '
                 'realised: 42,846 → 42,910, unclassified 417 → 353; 9 critical types of R1 left',
+    ),
+    255: dict(
+        kind='Theorem', title='The whole pool of colour 1: the last 9 critical types',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'N', 226, 62, 112, 46, 'M', 'miss S, see G', 'blue'),
+            ('blob', 'G', 215, 218, 136, 46, 'G', 'the pool, > k points', 'green'),
+            ('dot', 'e', 262, 138, '', 'ink'), ('text', 274, 143, 'ε', 12, 'start'),
+            ('dot', 'r', 45, 170, '', 'ink'), ('text', 33, 175, 'r', 12, 'end'),
+            ('dot', 'w1', 118, 150, '', 'ink'), ('text', 127, 140, 'w₁', 13, 'start'),
+            ('dot', 'w2', 150, 192, '', 'ink'), ('text', 137, 207, 'w₂', 13, 'end'),
+            ('dot', 'nu', 70, 232, '', 'ink'), ('text', 58, 237, 'ν', 12, 'end'),
+            ('some', 'r', 'S'), ('some', 'S', 'r'), ('all', 'r', 'w1'), ('all', 'r', 'w2'),
+            ('none', 'w1', 'S'), ('none', 'w2', 'S'), ('none', 'r', 'N'),
+            ('all', 'w1', 'G'), ('all', 'w2', 'G'), ('all', 'w1', 'e'),
+            ('some', 'S', 'e'), ('none', 'e', 'G'), ('all', 'r', 'nu'), ('none', 'nu', 'G'),
+        ],
+        left_heading='Theorem 253\'s core with a fourth special point ε',
+        left_caption='G: all points that see S and are seen neither by S nor by ε, '
+                     'minus the successors of ν (six types; no ν for three).',
+        right=[
+            ('math', 20, 52, 'given the core: |pool| is binomial with mean xk', 11),
+            ('math', 20, 74, 'x ≥ 1 + ε_k:  |pool| > g = ⌈(1 + ε_k/2)k⌉ whp', 11),
+            ('math', 20, 96, 'ν: exactly |pool| − g arrows into the pool', 11),
+            ('math', 20, 118, 'n·2^(−g) → 0: no second point misses G', 11),
+            ('bars', 90, 172, 240, 50, [3 / 6, 6 / 6], ['G = the pool: 3 types', 'G = pool minus succ(ν): 6']),
+            ('math', 20, 262, 'frame F_τ: classes of G, M heavier by ε_k/2', 11),
+        ],
+        right_caption='Only just above 2k2^k: ε_k ≤ n/(2k2^k) − 1 ≤ c₀√(ln k/k), ε_k√k → ∞, c₀ < √5; '
+                      'one frame per type, no family.',
+        used_by='the last 9 critical types (of R1) new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, ML^d open; '
+                'realised: 42,910 → 42,919, unclassified 353 → 344; no critical type left',
     ),
 }

@@ -107,16 +107,16 @@ def depth_three_table():
     rows = [  # (category, total, [(label, count)], ramp light -> dark)
         ('never realised', 22498, [('S220', 3840), ('S221', 1984), ('S236', 5248), ('S239', 11086), ('S246', 336), ('4 single types', 4)],
          ['#f6b9a8', '#ec8a70', '#d9573b', '#b8402a', '#8a2615', '#5e170b']),
-        ('realised by a frame that is not absent', 42910,
+        ('realised by a frame that is not absent', 42919,
          [('small frames', 758), ('S223, S224', 12083), ('S226', 20918), ('S227', 1156), ('S240', 984), ('S241', 1958),
           ('S242', 846), ('S243', 652), ('S244', 903), ('S245', 507), ('S247, in windows', 652),
           ('witness search', 765), ('S223, S226, every scheme', 17), ('S248', 148), ('S249, in windows', 104),
-          ('S250, in windows', 156), ('S251, in windows', 40), ('S252, in windows', 124), ('S253, in windows', 64), ('S254, in windows', 64), ('11 single types', 11)],
+          ('S250, in windows', 156), ('S251, in windows', 40), ('S252, in windows', 124), ('S253, in windows', 64), ('S254, in windows', 64), ('S255, just above 2k2^{k}', 9), ('11 single types', 11)],
          ['#e4eefa', '#d6e6f8', '#bcd6f3', '#a3c7ef', '#8cb8ea', '#6fa6e3', '#5594da', '#4483d0', '#3571c2', '#285eab', '#1f5299',
-          '#1a4789', '#163e78', '#133a70', '#113468', '#0f3060', '#0e2e5c', '#0d2b55', '#0c2a52', '#0b284f', '#0e2c58']),
-        ('not classified (all contain g_{1})', 353,
-         [('open (B)', 316), ('open (A)', 28), ('critical, no zero', 9)],
-         ['#ededed', '#d6d6d6', '#bdbdbd']),
+          '#1a4789', '#163e78', '#133a70', '#113468', '#0f3060', '#0e2e5c', '#0d2b55', '#0c2a52', '#0b284f', '#0a264b', '#0e2c58']),
+        ('not classified (all contain g_{1})', 344,
+         [('open (B)', 316), ('open (A)', 28)],
+         ['#ededed', '#d6d6d6']),
     ]
     s = Svg(760, 370)
     x0, bw = 20, 700
@@ -151,7 +151,10 @@ def depth_three_table():
             s.text(lx + 14, ly + 9, txt, 11, fill=INK2)
             lx += 14 + 6.3 * len(txt) + 16
         y = ly + 42
-    s.save('depth-three-table.svg', top=65)
+    top = 65
+    assert ly + 14 <= top + s.h, ('the legend leaves the viewBox', ly, top + s.h)
+    print('depth-three-table: last legend row at y =', ly, 'viewBox to', top + s.h)
+    s.save('depth-three-table.svg', top=top)
 
 
 def wpx_ok(c, scale):

@@ -367,6 +367,22 @@ $$
 
 It says three things: the point's own colour, that each colour in $K$ occurs among the successors, and that no other colour does. This "own part, $\Diamond$ for each member, $\Box$ of the disjunction" pattern is exactly how the 2-types and 3-types will be described, one level up each time.
 
+**Why each part is there.** The formula must hold at a point exactly when the point has the 1-type $(c,K)$, so it needs one piece for each thing that could go wrong.
+
+| part | formula | what it says | what would pass without it |
+|---|---|---|---|
+| own part | $\ell_c$ | the point has colour $c$ | points of the other colour: $(0,K)$ and $(1,K)$ could not be told apart |
+| $\Diamond$ for each member | $\Diamond\ell_k$ for each $k\in K$ | every colour in $K$ occurs among the successors (at least $K$) | points that see fewer colours than $K$ |
+| $\Box$ of the disjunction | $\Box\bigvee_{k\in K}\ell_k$ | every successor has a colour in $K$ (at most $K$) | points that see more colours than $K$ |
+
+The two modal parts together pin the set of successor colours to exactly $K$: the $\Diamond$ conjuncts give "at least $K$", the $\Box$ conjunct gives "at most $K$".
+
+**Example: $(1,\{0\})$.** Own part: $p$. $\Diamond$ for each member: $\Diamond\neg p$. $\Box$ of the disjunction: $\Box\neg p$. So the formula is $p\wedge\Diamond\neg p\wedge\Box\neg p$. The table above shortens it to $p\wedge\Box\neg p$, because where every point has a successor, $\Box\neg p$ already implies $\Diamond\neg p$. Here the $\Diamond$ part is redundant.
+
+**Example: $(0,\{0,1\})$.** Own part: $\neg p$. $\Diamond$ for each member: $\Diamond p\wedge\Diamond\neg p$. $\Box$ of the disjunction: $\Box(p\vee\neg p)$, which is always true and can be dropped. That gives $\neg p\wedge\Diamond p\wedge\Diamond\neg p$. Here the $\Box$ part is redundant, because $K$ already contains every colour.
+
+So with only two colours one of the two modal parts can always be dropped (on frames where every point has a successor). In general both are needed, and that shows one level up: a 2-type is $(c,S)$ with $S$ a set of 1-types, and with four 1-types available $S$ is usually neither a single type nor all of them.
+
 ### A worked example: the three-point model again
 
 Take the frame of Section 2 ($x\to y$, $x\to z$, $y\to z$, $z\to z$) with only the variable $p$, and $V(p)=\{x,z\}$:
@@ -419,6 +435,16 @@ Since a depth-1 formula sees only the colour and $K$, its truth at a point depen
 | $(1,\{0,1\})$ | T | T | **T** |
 
 So $\Diamond p\to p$ is equivalent to "the 1-type is not $(0,\{1\})$ and not $(0,\{0,1\})$". In the first colouring of the example, $y$ has 1-type $(0,\{1\})$, and indeed $\Diamond p\to p$ fails at $y$: $y$ sees $z$, which has $p$, while $y$ itself does not.
+
+Written out, the normal form is the disjunction of the characteristic formulae of the four 1-types with **T** in the last column, $(0,\{0\})$, $(1,\{0\})$, $(1,\{1\})$ and $(1,\{0,1\})$, in this order:
+
+$$
+\Diamond p\to p\;\equiv\;(\neg p\wedge\Box\neg p)\;\vee\;(p\wedge\Box\neg p)\;\vee\;(p\wedge\Box p)\;\vee\;(p\wedge\Diamond p\wedge\Diamond\neg p).
+$$
+
+(The disjuncts are in the short form of the table of 1-types, so the equivalence is on frames where every point has a successor; with the full formulae $\ell_c\wedge\bigwedge\Diamond\ell_k\wedge\Box\bigvee\ell_k$ and the two dead-end types $(0,\emptyset)$ and $(1,\emptyset)$, at which $\Diamond p\to p$ also holds, it is an equivalence on all frames.)
+
+One can check that nothing is lost. The last three disjuncts have $p$, and their modal parts $\Box\neg p$, $\Box p$, $\Diamond p\wedge\Diamond\neg p$ cover every possibility for a point with a successor, so together they are just $p$. The first is $\neg p\wedge\Box\neg p$. So the normal form simplifies to $p\vee(\neg p\wedge\Box\neg p)$, that is $p\vee\Box\neg p$, that is $p\vee\neg\Diamond p$, which is $\Diamond p\to p$. The normal form is longer than the formula, but it is canonical: two depth-1 formulae are equivalent exactly when they have the same set of disjuncts.
 
 Consequently:
 
@@ -502,7 +528,16 @@ $$
 \neg\hat t \;=\;\text{"no point has 1-type } t\text{"},
 $$
 
-which is in $\mathrm{ML}^{\mathrm{as}}$ exactly when, with probability tending to 1, **no colouring** of a random frame gives any point the 1-type $t$. So the last column asks: *is $t$ almost surely impossible?* The answers rest on two facts about a random frame with $n$ points, each with probability tending to 1: every point has a successor (it fails with probability at most $n2^{-n}$), and some point has no loop.
+read as a statement about a whole frame, that is, when it is **valid** on the frame. There are two levels here, and the wording differs between them:
+
+| formula | true **at a point** $w$ (one colouring) | **valid on the frame** (every point, every colouring) |
+|---|---|---|
+| $\hat t$ | "$w$ has 1-type $t$" | "every point has 1-type $t$ under every colouring": never the case |
+| $\neg\hat t$ | "$w$ does not have 1-type $t$" | "no point has 1-type $t$ under any colouring" |
+
+So the counterpart of "no point has 1-type $t$" is not the validity of $\hat t$. It is the statement that $\neg\hat t$ is **not valid**: "under some colouring, at least one point has 1-type $t$". One also says that $\hat t$ is *satisfiable* on the frame, or that the frame *realises* $t$. A frame either realises $t$ or validates $\neg\hat t$, never both.
+
+The formula $\neg\hat t$ is in $\mathrm{ML}^{\mathrm{as}}$ exactly when, with probability tending to 1, **no colouring** of a random frame gives any point the 1-type $t$. So the last column asks: *is $t$ almost surely impossible?* The answers rest on two facts about a random frame with $n$ points, each with probability tending to 1: every point has a successor (it fails with probability at most $n2^{-n}$), and some point has no loop.
 
 | 1-type $t$ | $\hat t$ | $\neg\hat t\in\mathrm{ML}^{\mathrm{as}}$? | why |
 |---|---|---|---|
@@ -1033,12 +1068,12 @@ For every depth-3 type with one variable, either prove it is almost surely not r
 
 ### Where the classification stands
 
-The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read 22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified. Theorem 250 brought the unclassified to 645, Theorem 251 to 605, Theorem 252 to 481, Theorem 253 to 417, and Theorem 254 to 353: it now reads **22,498 never realised, 42,910 realised by frames that are not absent, 353 unclassified**.
+The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read 22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified. Theorem 250 brought the unclassified to 645, Theorem 251 to 605, Theorem 252 to 481, Theorem 253 to 417, Theorem 254 to 353, and Theorem 255 to 344: it now reads **22,498 never realised, 42,919 realised by frames that are not absent, 344 unclassified**.
 
-The unclassified types all contain $g_1$. The ones that are still open, rather than critical, are sorted by the 2-type that the bulk of $r$'s successors is forced to take:
+The unclassified types all contain $g_1$, and all are open: no critical type of the kind of $T_2$ is left since Theorem 255 (each is realised by a frame that is not absent, and by random frames, as far as is shown, only along sizes of density 0). They are sorted by the 2-type that the bulk of $r$'s successors is forced to take:
 
 - pattern (A): the bulk is $X=(0,\{g_0,g_1,d_1\})$, which is $A$ above;
 - pattern (B): the realisation needs a nearly dominating set of $e_0$ points together with a nearly dominating set $D$ of $d_1$ points;
 - pattern (C): proved never realised by S236.
 
-What is left is 9 critical types of the kind of $T_2$, 316 open types of pattern (B) and 28 of pattern (A).
+What is left is 316 open types of pattern (B) and 28 of pattern (A).
