@@ -1,5 +1,5 @@
 """Specs of the statement images for the index section "Types of depth 3 with one variable":
-206-215, 219-224, 226-236, 238-253 (217 is in specs_examples.py)."""
+206-215, 219-224, 226-236, 238-254 (217 is in specs_examples.py)."""
 import math
 
 W0 = '#fff'      # fill of a point of colour 0 (colour 1 is filled black, as in the frames)
@@ -1172,5 +1172,36 @@ SPECS = {
                       'frame F⁺ of Theorem 252 (F⁻ not claimed).',
         used_by='64 of the 128 types of R2 left by Theorem 252 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, '
                 'ML^d open; realised: 42,782 → 42,846, unclassified 481 → 417; 64 of R2 need a bounded E',
+    ),
+    254: dict(
+        kind='Theorem', title='A single point of type e₀ for the critical independent set: the last 64 of R2',
+        left=[
+            ('blob', 'S', 75, 62, 115, 50, 'S', 'k points, d₁', 'orange'),
+            ('blob', 'N', 226, 62, 112, 46, 'M', 'miss S, see G', 'blue'),
+            ('blob', 'G', 222, 215, 122, 46, 'G', '3⌈log k⌉ points', 'green'),
+            ('dot', 'e', 262, 138, '', 'ink'), ('text', 274, 143, 'ε', 12, 'start'),
+            ('dot', 'r', 45, 170, '', 'ink'), ('text', 33, 175, 'r', 12, 'end'),
+            ('dot', 'w1', 120, 170, '', 'ink'), ('text', 114, 158, 'w₁', 11, 'middle'),
+            ('dot', 'w2', 165, 170, '', 'ink'), ('text', 172, 158, 'w₂', 11, 'middle'),
+            ('some', 'r', 'S'), ('some', 'S', 'r'), ('all', 'r', 'w1'), ('all', 'r', 'w2'),
+            ('none', 'w1', 'S'), ('none', 'w2', 'S'), ('none', 'r', 'N'), ('none', 'r', 'G'),
+            ('all', 'w1', 'G'), ('all', 'w2', 'G'), ('all', 'w1', 'e'),
+            ('some', 'S', 'e'), ('none', 'e', 'G'),
+        ],
+        left_heading='Example τ_254: the core of Theorem 253, E = {ε}',
+        left_caption='Exactly one point ε that misses S also misses G; '
+                     'half of S sees ε: (1,{g₀,e₀}) and (1,{g₀}).',
+        right=[
+            ('math', 20, 52, 'P(exactly one point of M misses G) = Θ(1/k²)', 11),
+            ('math', 20, 74, 'pairs: same ε: 2^|G∩G′| / |M_ε|; different ε: disjoint arrows', 11),
+            ('math', 20, 96, 'E[Y_G²] / E[Y_G]² = 1 + O(4^s / k)', 11),
+            ('bars', 40, 182, 340, 50, [1 / 20, 6 / 20, 15 / 20, 20 / 20, 15 / 20, 6 / 20, 1 / 20],
+             ['s = 3: 1', '4: 6', '5: 15', '6: 20', '7: 15', '8: 6', '9: 1']),
+            ('math', 20, 262, 'frame F_B⁺: S, G and M split by the arrow to ε', 11),
+        ],
+        right_caption='Window of Theorem 253: c₀′ < √2 below, c₀ < √5 above 2k2^k; '
+                      'F_B⁺ not absent just above 2k2^k (no frame below).',
+        used_by='the last 64 types of R2 new in logic.md §7; their formulae ∉ ML^as and ∉ Λ, ML^d open; '
+                'realised: 42,846 → 42,910, unclassified 417 → 353; 9 critical types of R1 left',
     ),
 }

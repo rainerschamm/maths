@@ -1033,7 +1033,7 @@ For every depth-3 type with one variable, either prove it is almost surely not r
 
 ### Where the classification stands
 
-The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read 22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified. Theorem 250 brought the unclassified to 645, Theorem 251 to 605, Theorem 252 to 481, and Theorem 253 to 417: it now reads **22,498 never realised, 42,846 realised by frames that are not absent, 417 unclassified**.
+The table of `thesis/logic.md`, section 7, is the current record. After Theorem 249 it read 22,498 never realised, 42,462 realised by frames that are not absent, 801 unclassified. Theorem 250 brought the unclassified to 645, Theorem 251 to 605, Theorem 252 to 481, Theorem 253 to 417, and Theorem 254 to 353: it now reads **22,498 never realised, 42,910 realised by frames that are not absent, 353 unclassified**.
 
 The unclassified types all contain $g_1$. The ones that are still open, rather than critical, are sorted by the 2-type that the bulk of $r$'s successors is forced to take:
 
@@ -1041,4 +1041,4 @@ The unclassified types all contain $g_1$. The ones that are still open, rather t
 - pattern (B): the realisation needs a nearly dominating set of $e_0$ points together with a nearly dominating set $D$ of $d_1$ points;
 - pattern (C): proved never realised by S236.
 
-What is left is 73 critical types of the kind of $T_2$, 316 open types of pattern (B) and 28 of pattern (A).
+What is left is 9 critical types of the kind of $T_2$, 316 open types of pattern (B) and 28 of pattern (A).
